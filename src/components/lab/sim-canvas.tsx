@@ -42,6 +42,23 @@ export function SimCanvas({ module, playback, onParam, ...view }: Props) {
 
   const canDrag = idle && editable;
 
+  // Touching the handle drags it; touching anywhere else still scrolls the page.
+  // React's own touch listeners are passive and cannot make that choice.
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas || !canDrag) return;
+    const onTouchStart = (e: TouchEvent) => {
+      const box = canvas.getBoundingClientRect();
+      const handle = scene.handle({ width: box.width, height: box.height }, input());
+      const touch = e.touches[0];
+      if (!handle || e.touches.length !== 1) return;
+      const distance = Math.hypot(touch.clientX - box.left - handle.x, touch.clientY - box.top - handle.y);
+      if (distance <= handle.radius) e.preventDefault();
+    };
+    canvas.addEventListener("touchstart", onTouchStart, { passive: false });
+    return () => canvas.removeEventListener("touchstart", onTouchStart);
+  }, [canDrag, scene, input]);
+
   const locate = (e: PointerEvent<HTMLCanvasElement>): { point: { x: number; y: number }; handle: Handle | null } => {
     const box = e.currentTarget.getBoundingClientRect();
     return {
@@ -78,7 +95,7 @@ export function SimCanvas({ module, playback, onParam, ...view }: Props) {
       ref={ref}
       role="img"
       aria-label={`${MODULES[module].title}: animated experiment. The same settings are available as sliders.`}
-      className={`absolute inset-0 size-full ${canDrag ? "touch-none" : ""} ${dragging ? "cursor-grabbing" : ""}`}
+      className={`absolute inset-0 size-full touch-pan-y ${dragging ? "cursor-grabbing" : ""}`}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={stop}

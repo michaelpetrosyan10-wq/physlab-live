@@ -5,7 +5,8 @@ import { JoinForm } from "@/components/home/join-form";
 import { LaunchDemo } from "@/components/home/launch-demo";
 import { buttonClass } from "@/components/ui/controls";
 import { Header } from "@/components/ui/header";
-import { MODULE_IDS, MODULES } from "@/lib/lab/modules";
+import { MODULES } from "@/lib/lab/modules";
+import { SIMULATIONS } from "@/lib/simulations";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -38,10 +39,12 @@ export default function Home() {
         <section className="mt-16 border-t border-line pt-8" aria-labelledby="experiments">
           <h2 id="experiments" className="text-xl font-semibold tracking-tight">Three experiments for AP and honors physics</h2>
           <ul className="mt-5 grid gap-x-8 gap-y-6 md:grid-cols-3">
-            {MODULE_IDS.map((id) => (
-              <li key={id}>
-                <h3 className="font-medium">{MODULES[id].title}</h3>
-                <p className="mt-1 text-muted">{MODULES[id].summary}</p>
+            {SIMULATIONS.map(({ slug, module, heading }) => (
+              <li key={slug}>
+                <h3 className="font-medium">
+                  <Link href={`/simulations/${slug}`} className="text-accent hover:underline">{heading}</Link>
+                </h3>
+                <p className="mt-1 text-muted">{MODULES[module].summary}</p>
               </li>
             ))}
           </ul>

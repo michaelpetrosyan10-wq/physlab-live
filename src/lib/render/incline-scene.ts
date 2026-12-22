@@ -65,6 +65,9 @@ export const inclineScene: Scene = {
     ctx.lineTo(size.width, foot.y);
     ctx.stroke();
 
+    // On phones the arrows cover most of the ramp, so labels move out of the way.
+    const narrow = size.width < 560;
+
     // Distance marks along the slope, every 2 m.
     ctx.fillStyle = theme.muted;
     ctx.strokeStyle = theme.muted;
@@ -78,7 +81,7 @@ export const inclineScene: Scene = {
       ctx.moveTo(m.x, m.y);
       ctx.lineTo(m.x - out.x * 7, m.y - out.y * 7);
       ctx.stroke();
-      if (p.angle > 12 || foot.y - m.y > 26) ctx.fillText(`${s} m`, m.x - out.x * 20, m.y - out.y * 20);
+      if (!narrow && (p.angle > 12 || foot.y - m.y > 26)) ctx.fillText(`${s} m`, m.x - out.x * 20, m.y - out.y * 20);
     }
 
     if (p.angle > 0) {
@@ -90,7 +93,8 @@ export const inclineScene: Scene = {
       ctx.textBaseline = "alphabetic";
       ctx.font = `italic 600 16px ${theme.math}`;
       ctx.textAlign = "left";
-      haloText(ctx, `θ = ${p.angle}°`, foot.x + radius + 8, foot.y - 8, theme.ink, theme);
+      const label = narrow ? { x: Math.max(8, foot.x - 40), y: foot.y + 24 } : { x: foot.x + radius + 8, y: foot.y - 8 };
+      haloText(ctx, `θ = ${p.angle}°`, label.x, label.y, theme.ink, theme);
     }
 
     // Block, sized a little by its mass.

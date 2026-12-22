@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Sandbox } from "@/components/lab/sandbox";
+import { Suspense } from "react";
+import { Sandbox, SandboxFromUrl } from "@/components/lab/sandbox";
 
 export const metadata: Metadata = {
   title: "Physics simulation sandbox",
@@ -9,5 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Sandbox />;
+  // The address is only known in the browser, so the prebuilt page shows the default.
+  return (
+    <Suspense fallback={<Sandbox module="projectile" />}>
+      <SandboxFromUrl />
+    </Suspense>
+  );
 }
