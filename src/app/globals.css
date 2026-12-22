@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Light is an engineering pad: white panels around pale green graph paper.
+ * Dark is a chalkboard. The three data colors were checked for color-blind
+ * separation and contrast against each paper color.
+ */
+:root {
+  color-scheme: light;
+  --page: #f1f5f0;
+  --surface: #ffffff;
+  --raised: #edf2ec;
+  --line: #d5dfd6;
+  --line-strong: #7d8f84;
+  --ink: #15211b;
+  --muted: #53635a;
+  --accent: #0a6b4b;
+  --accent-hover: #085a3f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0f0e7;
+  --danger: #b3261e;
+  --paper: #fbfcf8;
+  --grid: #edf3ea;
+  --grid-strong: #d6e3d3;
+  --object: #9db3a5;
+  --motion: #257de0;
+  --stored: #00957a;
+  --heat: #dd5a12;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #0e1613;
+  --surface: #16211c;
+  --raised: #1e2c26;
+  --line: #2b3b34;
+  --line-strong: #71867b;
+  --ink: #e9f0eb;
+  --muted: #9fb0a7;
+  --accent: #5fd0a4;
+  --accent-hover: #7adbb5;
+  --accent-ink: #08201a;
+  --accent-soft: #1b3a2f;
+  --danger: #ff9a90;
+  --paper: #13201b;
+  --grid: #192822;
+  --grid-strong: #24372f;
+  --object: #55705f;
+  --motion: #4a9df5;
+  --stored: #00a888;
+  --heat: #e76624;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-paper: var(--paper);
+  --color-motion: var(--motion);
+  --color-stored: var(--stored);
+  --color-heat: var(--heat);
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-math: var(--font-stix), "STIX Two Math", "Cambria Math", serif;
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  select,
+  summary,
+  input[type="range"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  math {
+    font-family: var(--font-math);
+    font-size: 1.15rem;
+  }
+}
+
+/* Sliders: a thin track with a thumb big enough for a fingertip. */
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  touch-action: pan-y;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--filled, 0%), var(--line) var(--filled, 0%));
+}
+.slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--accent);
+}
+.slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--accent);
+}
+.slider:disabled {
+  --accent: var(--line-strong);
+  opacity: 0.6;
+}
+
+.notice {
+  animation: notice 5s ease-out forwards;
+}
+@keyframes notice {
+  0% { opacity: 0; transform: translate(-50%, -8px); }
+  6%, 88% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
+}
+.panel-in {
+  animation: panel-in 0.2s ease-out;
+}
+@keyframes panel-in {
+  from { transform: translateX(24px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-in { animation: none; }
+  @keyframes notice {
+    0%, 88% { opacity: 1; transform: translate(-50%, 0); }
+    100% { opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
+  }
+}
