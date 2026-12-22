@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/controls";
 import { useCanvas, type Paint } from "@/lib/hooks/use-canvas";
 import { fixed } from "@/lib/lab/format";
@@ -8,31 +8,7 @@ import {
   lorentzFactor, ROLLERS, rollingAcceleration, skaterInertia, skaterTurnsPerSecond, toRadians,
 } from "@/lib/physics";
 import { graphPaper, haloText, vector, type Point, type Theme } from "@/lib/render";
-
-function Slider({ label, value, min, max, step, show, onChange }: {
-  label: string; value: number; min: number; max: number; step: number; show: string; onChange: (value: number) => void;
-}) {
-  return (
-    <label className="block text-sm">
-      <span className="flex justify-between"><span>{label}</span><span className="font-semibold tabular-nums">{show}</span></span>
-      <input
-        type="range" className="slider" min={min} max={max} step={step} value={value}
-        style={{ "--filled": `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-    </label>
-  );
-}
-
-function Numbers({ items }: { items: [label: string, value: string][] }) {
-  return (
-    <dl className="flex min-h-16 flex-wrap items-center gap-x-8 gap-y-1 border-t border-line px-4 py-2">
-      {items.map(([label, value]) => (
-        <div key={label}><dt className="text-[13px] text-muted">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>
-      ))}
-    </dl>
-  );
-}
+import { Numbers, Slider } from "./parts";
 
 const words = (ctx: CanvasRenderingContext2D, theme: Theme, text: string, x: number, y: number, align: CanvasTextAlign = "center") => {
   ctx.font = `600 14px ${theme.sans}`;
@@ -269,6 +245,113 @@ export function RollingRace() {
         <Button variant="primary" disabled={running} onClick={() => { time.current = 0; setDone(false); setRunning(true); }}>
           {done ? "Race again" : "Start the race"}
         </Button>
+      </div>
+    </>
+  );
+}
+
+/** Mixing red, green and blue light. */
+export function Mixer() {
+  const [c, setC] = useState({ Red: 255, Green: 255, Blue: 0 });
+  const total = c.Red + c.Green + c.Blue;
+  return (
+    <>
+      <div className="h-48" role="img" aria-label="The mixed color" style={{ background: `rgb(${c.Red} ${c.Green} ${c.Blue})` }} />
+      <Numbers items={(["Red", "Green", "Blue"] as const).map((k) => [k, total ? `${Math.round((c[k] / total) * 100)}%` : "0%"])} />
+      <div className="grid gap-x-8 gap-y-3 border-t border-line p-4 sm:grid-cols-3">
+        {(["Red", "Green", "Blue"] as const).map((k) => (
+          <Slider key={k} label={`${k} light`} value={c[k]} min={0} max={255} step={5} show={String(c[k])} onChange={(n) => setC({ ...c, [k]: n })} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Electrons landing one at a time behind two holes. */
+export function Slits() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const hits = useRef<Point[]>([]);
+  const [watching, setWatching] = useState(false);
+  const [count, setCount] = useState(0);
+  const paint = useCallback<Paint>((ctx, box, theme) => {
+    ctx.fillStyle = theme.paper;
+    ctx.fillRect(0, 0, box.width, box.height);
+    ctx.fillStyle = theme.motion;
+    for (const h of hits.current) ctx.fillRect(h.x * box.width - 1, h.y * (box.height - 10) + 5, 2.5, 2.5);
+  }, []);
+  const repaint = useCanvas(ref, paint);
+  const fire = (n: number) => {
+    for (let added = 0; added < n; ) {
+      const x = Math.random();
+      const u = (x - 0.5) * 6;
+      const envelope = Math.exp(-u * u / 2.2);
+      // Unwatched, the two ways interfere. Watched, their chances simply add.
+      if (Math.random() < envelope * (watching ? 0.5 : Math.cos(u * 4.2) ** 2)) {
+        hits.current.push({ x, y: Math.random() });
+        added++;
+      }
+    }
+    setCount(hits.current.length);
+    repaint.current();
+  };
+  const clear = () => {
+    hits.current = [];
+    setCount(0);
+    repaint.current();
+  };
+  return (
+    <>
+      <canvas ref={ref} role="img" aria-label="Marks where electrons landed" className="block h-56 w-full" />
+      <Numbers items={[["Electrons landed", String(count)], ["Do we watch the holes?", watching ? "Yes" : "No"]]} />
+      <div className="flex flex-wrap gap-2 border-t border-line p-4">
+        <Button variant="primary" onClick={() => fire(1)}>Send one</Button>
+        <Button onClick={() => fire(500)}>Send 500</Button>
+        <Button aria-pressed={watching} onClick={() => { setWatching(!watching); clear(); }}>{watching ? "Stop watching" : "Watch the holes"}</Button>
+        <Button disabled={!count} onClick={clear}>Clear</Button>
+      </div>
+    </>
+  );
+}
+
+/** A grain knocked about in random directions. */
+export function Walk() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const path = useRef<Point[]>([{ x: 0, y: 0 }]);
+  const [steps, setSteps] = useState(0);
+  const paint = useCallback<Paint>((ctx, box, theme) => {
+    const c = { x: box.width / 2, y: box.height / 2 };
+    graphPaper(ctx, box, theme, c, 80);
+    ctx.strokeStyle = theme.motion;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (const q of path.current) ctx.lineTo(c.x + q.x * 3.5, c.y + q.y * 3.5);
+    ctx.stroke();
+    const end = path.current[path.current.length - 1];
+    ctx.fillStyle = theme.heat;
+    ctx.beginPath();
+    ctx.arc(c.x + end.x * 3.5, c.y + end.y * 3.5, 6, 0, Math.PI * 2);
+    ctx.fill();
+  }, []);
+  const repaint = useCanvas(ref, paint);
+  const [away, setAway] = useState(0);
+  const go = (n: number) => {
+    for (let i = 0; i < n; i++) {
+      const last = path.current[path.current.length - 1];
+      const angle = Math.random() * 2 * Math.PI;
+      path.current.push({ x: last.x + Math.cos(angle), y: last.y + Math.sin(angle) });
+    }
+    const end = path.current[path.current.length - 1];
+    setSteps(path.current.length - 1);
+    setAway(Math.hypot(end.x, end.y));
+    repaint.current();
+  };
+  return (
+    <>
+      <canvas ref={ref} role="img" aria-label="The path of a random walk" className="block h-72 w-full" />
+      <Numbers items={[["Steps", String(steps)], ["Distance from start", fixed(away, 1)], ["Typical distance, √steps", fixed(Math.sqrt(steps), 1)]]} />
+      <div className="flex flex-wrap gap-2 border-t border-line p-4">
+        <Button variant="primary" onClick={() => go(100)}>Take 100 steps</Button>
+        <Button disabled={!steps} onClick={() => { path.current = [{ x: 0, y: 0 }]; go(0); }}>Start again</Button>
       </div>
     </>
   );

@@ -10,7 +10,8 @@ import { changeParam, defaultParams, MODULES } from "@/lib/lab/modules";
 import { Playback } from "@/lib/lab/playback";
 import type { Demo } from "@/lib/lessons";
 import { frameAt } from "@/lib/physics";
-import { LightClock, RollingRace, Skater, Vectors } from "./widgets";
+import { Plot } from "./plot";
+import { LightClock, Mixer, RollingRace, Skater, Slits, Vectors, Walk } from "./widgets";
 
 type ModuleDemo = Extract<Demo, { module: unknown }>;
 
@@ -180,13 +181,13 @@ function Coins() {
   );
 }
 
-const WIDGETS = { atoms: Atoms, coins: Coins, vectors: Vectors, lightclock: LightClock, skater: Skater, race: RollingRace };
+const WIDGETS = { atoms: Atoms, coins: Coins, vectors: Vectors, lightclock: LightClock, skater: Skater, race: RollingRace, mixer: Mixer, slits: Slits, walk: Walk };
 
 export function LessonDemo({ demo }: { demo: Demo }) {
   const Widget = "widget" in demo ? WIDGETS[demo.widget] : null;
   return (
     <div className="mt-4 overflow-hidden rounded-xl border border-line bg-surface">
-      {"module" in demo ? <Experiment {...demo} /> : Widget && <Widget />}
+      {"module" in demo ? <Experiment {...demo} /> : "plot" in demo ? <Plot id={demo.plot} /> : Widget && <Widget />}
     </div>
   );
 }
