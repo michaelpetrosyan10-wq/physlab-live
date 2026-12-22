@@ -116,7 +116,7 @@ export const PART_1B: Lesson[] = [
       { kind: "number", question: "A roller coaster starts from rest and drops 20 m through loops and turns, without friction. With g = 10 m/s², how fast is it at the bottom?", answer: 20, unit: "m/s", hint: "Ignore the loops. Only the height matters: v = √(2 g h).", why: "√(2 × 10 × 20) = √400 = 20 m/s, whatever the shape of the track." },
       { kind: "try", title: "A force that never pays back", body: ["Friction is different. First run the ramp with no sliding friction and note the final speed. Then turn it up."],
         demo: { module: "incline", params: { angle: 40, mass: 5, staticFriction: 0.6, kineticFriction: 0 }, sliders: ["kineticFriction", "angle"] },
-        saw: "With friction the block reaches the bottom more slowly. The longer the rubbing path, the more is lost, so here the route does matter." },
+        saw: "With friction the block reaches the bottom more slowly. The longer the rubbing path, the more is lost, so here the route does matter. Turn it up too far and the block does not slide at all." },
       { kind: "ask", question: "Is energy really lost to friction?", answer: 2, options: [
         { text: "Yes, friction destroys it", why: "Energy has never been seen to be destroyed." },
         { text: "Yes, but only a little", why: "Not even a little. Think about what warms up." },
@@ -288,7 +288,7 @@ export const PART_1B: Lesson[] = [
         "Roll a full soup can and an empty one down a tilted tray. Before you look, decide which should win, and why. A can of clear broth behaves differently from one of thick soup, because the liquid does not have to turn with the can.",
       ] },
     ],
-    recap: ["The center of mass is the balancing point.", "Mass times distance must match on both sides.", "Mass far from the axis is harder to turn.", "In a rolling race, only the shape matters."],
+    recap: ["The center of mass is the balancing point.", "Mass times distance must match on both sides.", "Mass far from the axis is harder to turn.", "In a rolling race, only how the mass is spread matters."],
   },
   {
     slug: "gyroscopes", title: "Gyroscopes", question: "Why doesn't a spinning top fall over?", minutes: 9,
@@ -296,7 +296,7 @@ export const PART_1B: Lesson[] = [
     steps: [
       { kind: "read", title: "Spin has a direction", body: [
         "A spin has an axis, so we give it an arrow. Curl the fingers of your right hand the way the wheel turns, and your thumb points along the arrow. Choosing the right hand is only an agreement, but we all have to keep to it.",
-        "Now angular momentum is an arrow. With no outside torque, both its length and its direction stay fixed. That is why a thrown football that spins keeps pointing the same way.",
+        "Now angular momentum is an arrow. With no outside torque, both its length and its direction stay fixed. That is why a spinning satellite, far from any air, keeps pointing the same way.",
       ] },
       { kind: "ask", question: "Seen from above, a wheel lying flat turns counterclockwise. Which way does its arrow point?", answer: 1, options: [
         { text: "Around with the wheel", why: "Around keeps changing. The one direction that stays fixed is the axis." },
@@ -313,7 +313,7 @@ export const PART_1B: Lesson[] = [
         { text: "It would stand up", why: "Only fast tops with rounded tips climb upright, and that needs spin." },
       ] },
       { kind: "read", title: "Is that a real explanation?", body: [
-        "You may feel cheated: the arrows give the right answer, but what holds the top up? Look at a small piece of the rim. As the axis turns, that piece has to follow a curved path, and to curve it something must push it. Add up the pushes on all the pieces and you get exactly the force that keeps the top from falling.",
+        "You may feel cheated: the arrows give the right answer, but what holds the top up? Look at a small piece of the rim. As the axis turns, that piece has to follow a curved path, and to curve it something must push it. Add up the pushes on all the pieces and you get exactly the twist that gravity supplies, so it is used up in turning the axis instead of tipping the top over.",
         "And it is not quite true that it does not fall. Let go of a gyroscope and it dips a little first, then swings around. That small drop is what gets the circling going. The wobble usually dies out too quickly to notice.",
       ] },
       { kind: "read", title: "The biggest top", body: [

@@ -6,8 +6,8 @@ export const PART_1: Lesson[] = [
     description: "Learn how moving atoms explain heat, pressure, melting and evaporation, with a particle simulation and questions.",
     steps: [
       { kind: "read", title: "One idea explains a lot", body: [
-        "Everything you can touch is made of atoms: tiny particles that never stop moving. They attract each other when they are a little apart, and push back hard when squeezed together.",
-        "They are extremely small. An atom is about 0.0000001 millimeters across. If an apple grew to the size of the Earth, its atoms would be about the size of the original apple.",
+        "Everything you can touch is made of atoms: tiny particles that never stop moving. Neighboring atoms cling together, but resist being pushed too close.",
+        "They are extremely small. An atom is about 0.0000001 millimeters across. About a million of them, side by side, would only just span the thickness of a sheet of paper.",
       ] },
       { kind: "try", title: "Turn up the heat", body: ["Each dot is an atom of gas in a box. Move the temperature slider and watch what changes."], demo: { widget: "atoms" },
         saw: "Hotter means faster. Temperature is a measure of how vigorously atoms jiggle. Faster atoms also hit the walls harder and more often, and that is what pressure is." },
@@ -52,7 +52,7 @@ export const PART_1: Lesson[] = [
       { kind: "read", title: "Four forces", body: [
         "As far as we know, everything that happens comes from four basic forces.",
         "Gravity pulls all matter together and rules planets and stars. The electromagnetic force acts between electric charges. It holds atoms and molecules together, so it is behind touch, friction, light and chemistry.",
-        "Two others act only inside the atomic nucleus. The strong force holds the nucleus together. The weak force lets some nuclei change type, which helps the Sun shine.",
+        "Two others reach only across tiny distances, so we notice them mainly in the atomic nucleus. The strong force holds the nucleus together. The weak force lets some nuclei change type, which helps the Sun shine.",
       ] },
       { kind: "ask", question: "You push a door open. Which basic force is really doing the pushing?", answer: 0, options: [
         { text: "Electromagnetic", why: "Right. The electrons in your hand and in the door repel. The atoms never quite touch." },
@@ -77,11 +77,11 @@ export const PART_1: Lesson[] = [
     steps: [
       { kind: "read", title: "The same atoms everywhere", body: [
         "Chemistry is about how atoms join, which comes down to how their electrons behave. That is physics, although working it out for a large molecule is often too hard to do exactly.",
-        "Biology runs on it too. Nerve signals are electrical, carried by charged atoms moving through cell walls. Proteins do their jobs because of their shapes, and those shapes come from forces between atoms.",
+        "Biology runs on it too. Nerve signals are electrical, carried by charged atoms moving through the thin membrane around each cell. Proteins do their jobs because of their shapes, and those shapes come from forces between atoms.",
       ] },
       { kind: "ask", question: "What carries a signal along a nerve?", answer: 1, options: [
         { text: "Electrons flowing, as in a wire", why: "It is electrical, but not a wire. The signal is far slower than one in copper." },
-        { text: "Charged atoms crossing the cell's wall", why: "Right. The change at one spot triggers the next, so the signal travels along." },
+        { text: "Charged atoms crossing the cell's membrane", why: "Right. The change at one spot triggers the next, so the signal travels along." },
         { text: "Sound waves", why: "Nerve signals are electrical and chemical." },
       ] },
       { kind: "read", title: "Reading the stars", body: [
@@ -111,7 +111,7 @@ export const PART_1: Lesson[] = [
     steps: [
       { kind: "read", title: "A number that never changes", body: [
         "Nature keeps a strict account. There is a quantity called energy that you can work out for any situation, and however things change, the total stays the same.",
-        "Think of a child with 28 toy blocks. Some days you count only 25, until you find three in a closed box. Blocks are never destroyed, only hidden in new places. Energy is like that, except there are no actual blocks. It is a number we can always calculate, in different forms.",
+        "Think of money moving between your pocket, a drawer and the bank. Each amount changes, but if none comes in or goes out, the total is the same. Energy is like that, except there are no actual coins. It is a number we can always calculate, in different forms.",
       ] },
       { kind: "try", title: "Height into speed", body: ["Release the pendulum. Watch the two energy numbers as it swings, and add them up at any moment."],
         demo: { module: "pendulum", params: { length: 1, mass: 2, angle: 60 }, sliders: ["angle", "mass"] },
@@ -128,7 +128,7 @@ export const PART_1: Lesson[] = [
       { kind: "number", question: "A 3 kg cat climbs a 2 m fence. With g = 9.8 m/s², how much energy did it store?", answer: 58.8, unit: "J", hint: "Multiply mass, g and height.", why: "3 × 9.8 × 2 = 58.8 joules." },
       { kind: "try", title: "Where does it go?", body: ["Now slide a block down a rough ramp. It starts with energy of height, but friction is rubbing the whole way. Change the sliding friction and run it again."],
         demo: { module: "incline", params: { angle: 35, mass: 5, staticFriction: 0.5, kineticFriction: 0.3 }, sliders: ["angle", "kineticFriction"] },
-        saw: "More friction means less speed at the bottom. The missing energy became heat: the atoms in the block and the ramp now jiggle a little faster." },
+        saw: "More friction means less speed at the bottom. The missing energy became heat: the atoms in the block and the ramp now jiggle a little faster. Turn it up too far and the block does not slide at all." },
       { kind: "ask", question: "A ball bounces lower and lower until it stops. What happened to its energy?", answer: 2, options: [
         { text: "It was used up", why: "Energy is never used up. It only changes form." },
         { text: "Gravity took it", why: "Gravity trades height for speed and back without loss." },
@@ -240,8 +240,8 @@ export const PART_1: Lesson[] = [
     description: "Learn position, velocity and acceleration with an interactive cart, graphs and worked problems.",
     steps: [
       { kind: "read", title: "How fast, right now?", body: [
-        "A police officer says you were going 60 miles an hour. “Impossible,” you say, “I have only been driving for seven minutes.” What went wrong?",
-        "Speed at an instant does not mean you covered 60 miles. It means that in a very short moment you went a distance that, kept up for an hour, would come to 60 miles. To find it, divide a tiny distance by the tiny time it took. The shorter the moment, the better the answer.",
+        "Your speedometer reads 50 miles an hour as you leave your street. But you have gone only a few hundred yards. How can it say 50 miles?",
+        "Speed at an instant does not mean you covered 50 miles. It means that in a very short moment you went a distance that, kept up for an hour, would come to 50 miles. To find it, divide a tiny distance by the tiny time it took. The shorter the moment, the better the answer.",
       ] },
       { kind: "try", title: "Read the dots", body: ["Dots mark the cart's position every second. Start with zero acceleration, then turn it up."],
         demo: { module: "motion", params: { velocity: 4, acceleration: 0, time: 5 }, sliders: ["velocity", "acceleration"] },
@@ -313,7 +313,7 @@ export const PART_1: Lesson[] = [
     steps: [
       { kind: "read", title: "Push and you are pushed", body: [
         "Newton's third law: when one thing pushes another, it is pushed back equally hard in the opposite direction. Stand on a skateboard and shove a wall, and you roll away.",
-        "This has a powerful result. Momentum is mass times velocity, m v. When two things push on each other, one gains exactly as much momentum as the other loses. So the total never changes.",
+        "This has a powerful result. Momentum is mass times velocity, m v. When two things push on each other, one gains exactly as much momentum as the other loses. So, if nothing outside pushes on them, the total never changes.",
       ] },
       { kind: "try", title: "Crash some carts", body: ["Run the collision, then change the bounciness and masses. Watch the total momentum below."],
         demo: { module: "collision", params: { mass1: 3, mass2: 1, bounciness: 1, velocity1: 2, velocity2: 0 }, sliders: ["mass1", "mass2", "bounciness"] },
@@ -339,6 +339,6 @@ export const PART_1: Lesson[] = [
         "Laws like this one, and conservation of energy, are among the most reliable things we know.",
       ] },
     ],
-    recap: ["Forces come in equal and opposite pairs.", "Total momentum, m v added up, never changes.", "Movement energy can be lost in a crash. Momentum cannot.", "Rockets move by throwing mass the other way."],
+    recap: ["Forces come in equal and opposite pairs.", "With no outside push, total momentum, m v added up, never changes.", "Movement energy can be lost in a crash. Momentum cannot.", "Rockets move by throwing mass the other way."],
   },
 ];

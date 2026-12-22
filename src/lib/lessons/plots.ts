@@ -156,8 +156,8 @@ export const PLOTS = {
     readout: (p) => [["Point", f(1 / p.d ** 2, 3)], ["Wire", f(1 / p.d, 3)], ["Sheet", "1.000"]],
   },
   dipole: {
-    x: ["Distance, in units of the gap between the charges", 2, 12], y: ["Field, compared with a single charge at 2", 0, 1.05],
-    sliders: [["d", "Distance to read off", 2, 12, 0.5, 4, ""]],
+    x: ["Distance, in units of the gap between the charges", 3, 12], y: ["Field, compared with a single charge at 2", 0, 1.05],
+    sliders: [["d", "Distance to read off", 3, 12, 0.5, 4, ""]],
     curves: [["Single charge", "motion", (x) => (2 / x) ** 2], ["Opposite pair", "heat", (x) => 4 * (1 / (x - 0.5) ** 2 - 1 / (x + 0.5) ** 2)]],
     readout: (p) => [["Single", f((2 / p.d) ** 2, 3)], ["Pair", f(4 * (1 / (p.d - 0.5) ** 2 - 1 / (p.d + 0.5) ** 2), 3)]],
   },
@@ -349,7 +349,7 @@ export const PLOTS = {
   diode: {
     x: ["Voltage, V", -0.3, 0.7], y: ["Current, mA", -10, 100],
     sliders: [["t", "Temperature", 250, 350, 10, 300, "K"]],
-    curves: [["Diode", "motion", (x, p) => 1e-9 * (exp(x / (8.617e-5 * p.t)) - 1)]],
+    curves: [["Diode", "motion", (x, p) => 1e-9 * (p.t / 300) ** 3 * exp((-1.12 / 8.617e-5) * (1 / p.t - 1 / 300)) * (exp(x / (8.617e-5 * p.t)) - 1)]],
     readout: () => [["Backward", "Almost nothing"]],
   },
   well: {

@@ -363,7 +363,7 @@ const refraction: ModuleDef = {
     { label: "Air to water", params: { angle: 45, index1: 1, index2: 1.33 }, notice: "The beam bends toward the dashed line as it slows down." },
     { label: "Air to diamond", params: { angle: 45, index1: 1, index2: 2.42 }, notice: "Diamond bends light far more. That is part of why it sparkles." },
     { label: "Water to air", params: { angle: 40, index1: 1.33, index2: 1 }, notice: "Speeding up, the beam bends away from the dashed line." },
-    { label: "Trapped light", params: { angle: 60, index1: 1.5, index2: 1 }, notice: "Too steep to escape: every bit of the light reflects back into the glass." },
+    { label: "Trapped light", params: { angle: 60, index1: 1.5, index2: 1 }, notice: "Too slanted to escape: every bit of the light reflects back into the glass." },
   ],
   timeUnit: "s",
   simulate: () => simulateLight(),
