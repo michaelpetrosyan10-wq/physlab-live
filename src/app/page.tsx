@@ -23,6 +23,10 @@ export default function Home() {
               Pick a question, move a slider and see what happens. {SIMULATIONS.length} experiments covering a first
               year of physics. Free, with no accounts.
             </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link href="/lessons" className={buttonClass("primary", "min-h-12 text-base")}>Start learning</Link>
+              <Link href="#experiments" className={buttonClass("secondary", "min-h-12 text-base")}>Browse experiments</Link>
+            </div>
           </div>
           <div className="rounded-xl border border-line bg-surface p-5">
             <JoinForm />

@@ -13,7 +13,7 @@ export function Logo() {
         <path d="M2 18C7 1 17 1 21 13" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" />
         <circle cx="22.5" cy="16" r="3" fill="var(--ink)" />
       </svg>
-      <span>PhysLab Live</span>
+      <span className="max-[430px]:sr-only">PhysLab Live</span>
     </Link>
   );
 }
@@ -35,6 +35,7 @@ export function Header({ children, nav = false }: { children?: ReactNode; nav?: 
       <Logo />
       {nav && (
         <nav aria-label="Main" className="ml-auto flex">
+          <Link href="/lessons" className={NAV}>Lessons</Link>
           <Link href="/#experiments" className={NAV}>Experiments</Link>
           <Link href="/teacher" className={NAV}>Teachers</Link>
         </nav>

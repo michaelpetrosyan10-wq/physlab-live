@@ -23,6 +23,9 @@ Twelve experiments cover a first-year course:
 | Light | Refraction of light | Why does a straw look bent in water? |
 | Light | Lenses and images | How does a magnifying glass work? |
 
+Interactive lessons teach the ideas from the beginning, with experiments built in. The
+[course plan](docs/course-plan.md) lists what is written and what is still to come.
+
 ## Run it
 
 Needs Node 20.9 or newer.

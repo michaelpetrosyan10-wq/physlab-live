@@ -91,12 +91,17 @@ interface FieldsProps {
   disabled: boolean;
   /** Only the few main settings, only the others, or everything. */
   show: "main" | "rest" | "all";
+  /** Narrows it further to these settings, in this order. */
+  only?: string[];
   className: string;
   onParam: (key: string, value: number) => void;
 }
 
-export function ParamFields({ module, params, disabled, show, className, onParam }: FieldsProps) {
-  const specs = MODULES[module].params.filter((spec) => show === "all" || (show === "main") === Boolean(spec.main));
+export function ParamFields({ module, params, disabled, show, only, className, onParam }: FieldsProps) {
+  const all = MODULES[module].params;
+  const specs = only
+    ? only.flatMap((key) => all.filter((spec) => spec.key === key))
+    : all.filter((spec) => show === "all" || (show === "main") === Boolean(spec.main));
   return (
     <div className={className}>
       {specs.map((spec) => {
