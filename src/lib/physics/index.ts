@@ -12,3 +12,4 @@ export * from "./projectile";
 export * from "./rk4";
 export * from "./types";
 export * from "./waves";
+export * from "./lessons";

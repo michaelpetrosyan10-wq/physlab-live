@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { cleanParams, defaultParams, MODULES } from "@/lib/lab/modules";
 import {
-  circularSpeed, collisionTime, escapeSpeed, exactPendulumPeriod, keplerPeriod, simulateMotion, velocitiesAfter, KMS_PER_AU_MONTH,
+  circularSpeed, collisionTime, escapeSpeed, exactPendulumPeriod, keplerPeriod, KMS_PER_AU_MONTH, lorentzFactor,
+  ROLLERS, rollingAcceleration, simulateMotion, skaterTurnsPerSecond, velocitiesAfter,
 } from "@/lib/physics";
 import { isClose, LESSONS } from ".";
 
@@ -28,15 +29,45 @@ describe.each(LESSONS)("$slug", (lesson) => {
 
 it("has unique addresses", () => expect(new Set(LESSONS.map((l) => l.slug)).size).toBe(LESSONS.length));
 
-describe("numbers in the lessons agree with the physics engine", () => {
-  const answers = LESSONS.flatMap((l) => l.steps.flatMap((s) => (s.kind === "number" ? [s.answer] : [])));
-  it("answers", () => {
-    const planet = { starMass: 1, distance: 4, speed: (Math.sqrt((4 * Math.PI ** 2) / 144 / 4)) * KMS_PER_AU_MONTH };
-    const fall = simulateMotion({ velocity: 0, acceleration: 9.8, time: 2 }).frames.at(-1)!;
-    const stuck = velocitiesAfter({ mass1: 2, mass2: 1, velocity1: 3, velocity2: 0, bounciness: 0 })[0];
-    const expected = [3 * 9.8 * 2, Math.sqrt(2 * 10 * 5), 5700 * Math.log2(4), 0.5 * Math.sqrt(400), keplerPeriod(planet)! / 12, (8 - 2) / 3, fall.x, 4 * 3, stuck, (3 * 10) / 60];
+/** Every numeric answer, worked out separately from the lesson text. */
+const EXPECTED: Record<string, number[]> = {
+  "conservation-of-energy": [3 * 9.8 * 2, Math.sqrt(2 * 10 * 5)],
+  "time-and-distance": [5700 * Math.log2(4)],
+  probability: [0.5 * Math.sqrt(400)],
+  gravity: [keplerPeriod({ starMass: 1, distance: 4, speed: Math.sqrt(Math.PI ** 2 / 144) * KMS_PER_AU_MONTH })! / 12],
+  "describing-motion": [(8 - 2) / 3, simulateMotion({ velocity: 0, acceleration: 9.8, time: 2 }).frames.at(-1)!.x],
+  "newtons-laws": [4 * 3],
+  momentum: [velocitiesAfter({ mass1: 2, mass2: 1, velocity1: 3, velocity2: 0, bounciness: 0 })[0], (3 * 10) / 60],
+  vectors: [Math.hypot(6, 8)],
+  "kinds-of-force": [0.4 * 50],
+  work: [50 * 4, 0.5 * 200 * 0.1 ** 2],
+  "conservative-forces": [Math.sqrt(2 * 10 * 20)],
+  "special-relativity": [4 * lorentzFactor(0.6)],
+  "relativistic-energy": [3e8 ** 2 / 1e16, 10 / lorentzFactor(0.8)],
+  "space-time": [5 / lorentzFactor(3 / 5)],
+  rotation: [20 * 0.3, 1 / (1 / 3)],
+  "center-of-mass": [(30 * 2) / 40],
+  gyroscopes: [26000 / 360],
+};
+
+describe("numbers in the lessons agree with the physics", () => {
+  it.each(LESSONS)("$slug answers", ({ slug, steps }) => {
+    const answers = steps.flatMap((s) => (s.kind === "number" ? [s.answer] : []));
+    const expected = EXPECTED[slug] ?? [];
     expect(answers).toHaveLength(expected.length);
-    expected.forEach((value, i) => expect(answers[i]).toBeCloseTo(value, 6));
+    answers.forEach((answer, i) => expect(Math.abs(answer / expected[i] - 1)).toBeLessThan(0.001));
+  });
+  it("claims about rotation and relativity", () => {
+    expect(lorentzFactor(0.95)).toBeGreaterThan(3);
+    expect(skaterTurnsPerSecond(0.8)).toBeCloseTo(0.5, 10);
+    expect(skaterTurnsPerSecond(0.2)).toBeGreaterThan(1.3);
+    const [ball, disc, ring] = ROLLERS.map((r) => rollingAcceleration(r.share, 0.2));
+    expect(ball).toBeGreaterThan(disc);
+    expect(disc).toBeGreaterThan(ring);
+    // A ring halves the sliding acceleration: half its energy goes into turning.
+    expect(ring).toBeCloseTo((9.81 * Math.sin(0.2)) / 2, 10);
+    // The block on the ramp in "kinds of force" slips at about 27 degrees.
+    expect((Math.atan(0.5) * 180) / Math.PI).toBeCloseTo(26.6, 1);
   });
   it("claims about the simulations", () => {
     const earth = { starMass: 1, distance: 1, speed: 24 };

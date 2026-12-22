@@ -12,9 +12,10 @@ answers as well as right ones, and has its numbers checked by tests.
 
 - [x] 1 Atoms · 2 What physics is about · 3 Physics and the other sciences · 4 Energy · 5 Time and distance
 - [x] 6 Probability · 7 Gravity · 8 Describing motion · 9 Newton's laws · 10 Momentum
-- [ ] 11 Vectors · 12 Kinds of force · 13 Work and potential energy · 14 Conservative forces and fields
-- [ ] 15 Special relativity · 16 Relativistic energy and momentum · 17 Space-time · 18 Rotation in a plane
-- [ ] 19 Center of mass and moment of inertia · 20 Rotation in space, gyroscopes · 21 Harmonic oscillator · 22 Algebra and complex numbers
+- [x] 11 Vectors · 12 Kinds of force · 13 Work and potential energy · 14 Conservative forces and fields
+- [x] 15 Special relativity · 16 Relativistic energy and momentum · 17 Space-time · 18 Rotation in a plane
+- [x] 19 Center of mass and moment of inertia · 20 Rotation in space, gyroscopes
+- [ ] 21 Harmonic oscillator · 22 Algebra and complex numbers
 - [ ] 23 Resonance · 24 Transients · 25 Linear systems · 26 Least time in optics · 27 Lenses and mirrors
 - [ ] 28 Electromagnetic radiation · 29 Interference · 30 Diffraction · 31 Why light slows in matter · 32 Radiation damping and scattering
 - [ ] 33 Polarization · 34 Relativity and radiation · 35 Color vision · 36 How eyes see · 37 Quantum behavior

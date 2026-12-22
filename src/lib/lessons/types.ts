@@ -3,7 +3,7 @@ import type { ModuleId, Params } from "@/lib/lab/modules";
 export type Demo =
   /** One of the site's experiments, showing only the settings that matter here. */
   | { module: ModuleId; params: Params; sliders: string[] }
-  | { widget: "atoms" | "coins" };
+  | { widget: "atoms" | "coins" | "vectors" | "lightclock" | "skater" | "race" };
 
 export type Step =
   | { kind: "read"; title: string; body: string[] }
