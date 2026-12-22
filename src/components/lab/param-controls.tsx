@@ -1,6 +1,5 @@
 "use client";
 
-import { Lock } from "lucide-react";
 import { useId, useState, type CSSProperties } from "react";
 import { MathSymbol } from "@/components/ui/controls";
 import { bySteps } from "@/lib/lab/format";
@@ -13,7 +12,31 @@ interface RowProps {
   onChange: (value: number) => void;
 }
 
-function ParamRow({ spec, value, disabled, onChange }: RowProps) {
+function ChoiceRow({ spec, value, disabled, onChange }: RowProps) {
+  return (
+    <div role="group" aria-label={spec.label}>
+      <p className="text-sm">{spec.label}</p>
+      <div className="mt-1.5 flex rounded-lg bg-raised p-1">
+        {spec.choices?.map((choice, i) => (
+          <button
+            key={choice}
+            type="button"
+            aria-pressed={i === value}
+            disabled={disabled}
+            onClick={() => onChange(i)}
+            className={`min-h-9 flex-1 rounded-md px-2 text-sm font-medium leading-tight disabled:cursor-not-allowed ${
+              i === value ? "bg-surface shadow-sm" : "text-muted hover:text-ink"
+            }`}
+          >
+            {choice}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function SliderRow({ spec, value, disabled, onChange }: RowProps) {
   const id = useId();
   // Holds unfinished typing such as "3." so the box does not fight the user.
   const [draft, setDraft] = useState<string | null>(null);
@@ -62,56 +85,32 @@ function ParamRow({ spec, value, disabled, onChange }: RowProps) {
   );
 }
 
-interface Props {
+interface FieldsProps {
   module: ModuleId;
   params: Params;
-  locked: boolean;
-  /** Set while a prediction is locked in: changing settings would void it. */
-  held?: boolean;
+  disabled: boolean;
+  /** Only the few main settings, only the others, or everything. */
+  show: "main" | "rest" | "all";
+  className: string;
   onParam: (key: string, value: number) => void;
-  onPreset: (params: Params) => void;
 }
 
-export function ParamControls({ module, params, locked, held = false, onParam, onPreset }: Props) {
-  const def = MODULES[module];
-  const disabled = locked || held;
+export function ParamFields({ module, params, disabled, show, className, onParam }: FieldsProps) {
+  const specs = MODULES[module].params.filter((spec) => show === "all" || (show === "main") === Boolean(spec.main));
   return (
-    <div>
-      {locked && (
-        <p className="mb-3 flex items-center gap-2 rounded-md bg-raised px-3 py-2 text-sm text-muted">
-          <Lock className="size-4 shrink-0" aria-hidden /> Your teacher has set these values.
-        </p>
-      )}
-      {!locked && held && (
-        <p className="mb-3 rounded-md bg-raised px-3 py-2 text-sm text-muted">
-          Settings are fixed while your prediction is locked in.
-        </p>
-      )}
-      {!disabled && (
-        <div className="mb-4 flex flex-wrap gap-1.5" role="group" aria-label="Presets">
-          {def.presets.map((preset) => (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => onPreset(preset.params)}
-              className="min-h-8 rounded-full border border-line bg-surface px-3 text-[13px] transition-colors hover:border-accent hover:text-accent"
-            >
-              {preset.label}
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="space-y-2.5">
-        {def.params.map((spec) => (
-          <ParamRow
+    <div className={className}>
+      {specs.map((spec) => {
+        const Row = spec.choices ? ChoiceRow : SliderRow;
+        return (
+          <Row
             key={`${module}-${spec.key}`}
             spec={spec}
             value={params[spec.key]}
             disabled={disabled}
             onChange={(value) => onParam(spec.key, value)}
           />
-        ))}
-      </div>
+        );
+      })}
     </div>
   );
 }

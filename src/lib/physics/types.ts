@@ -30,3 +30,14 @@ export interface SimulationRun {
 export const FRAME_INTERVAL = 1 / 60;
 
 export const toRadians = (degrees: number): number => (degrees * Math.PI) / 180;
+
+/** A frame with everything zero except time and state. */
+export const emptyFrame = (t: number, state: readonly number[]): Frame => ({
+  t, state, x: 0, y: 0, vx: 0, vy: 0, ke: 0, pe: 0, thermal: 0, work: 0,
+});
+
+export const toRun = (frames: Frame[]): SimulationRun => ({ frames, duration: frames[frames.length - 1].t });
+
+/** A run for things that do not change, where time only drives the animation. */
+export const steadyRun = (seconds: number, frame: (t: number) => Frame): SimulationRun =>
+  toRun(Array.from({ length: seconds * 60 + 1 }, (_, i) => frame(i * FRAME_INTERVAL)));

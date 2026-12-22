@@ -35,7 +35,7 @@ function Projectile() {
 
   return (
     <>
-      <Section title="What this simulation shows">
+      <Section title="A worked example">
         <p>
           Most textbook problems ignore the air. This simulator keeps it. The solid line is the real path of the ball,
           and the dotted line is where it would go in a vacuum. Arrows show the horizontal and vertical velocity and
@@ -87,7 +87,7 @@ function Incline() {
   const slip = (Math.atan(p.staticFriction) * 180) / Math.PI;
   return (
     <>
-      <Section title="What this simulation shows">
+      <Section title="A worked example">
         <p>
           A block starts at rest halfway up a ramp. The arrows are its free-body diagram: gravity, the normal force,
           friction and any push you add, each labeled in newtons. Tilt the ramp until static friction gives way and the
@@ -134,7 +134,7 @@ function Oscillator() {
   const period = (change: Partial<OscillatorParams> = {}) => theoreticalPeriod({ ...p, ...change }) ?? 0;
   return (
     <>
-      <Section title="What this simulation shows">
+      <Section title="A worked example">
         <p>
           Pull the mass away from its rest position and let go. The spring pulls it back while a damper resists the
           motion and turns its energy into heat. Arrows show the spring force, the damping force and the velocity.
@@ -179,7 +179,8 @@ function Oscillator() {
   );
 }
 
-export const ARTICLES: Record<ModuleId, () => ReactNode> = {
+/** Longer write-ups, for the experiments that have one. */
+export const ARTICLES: Partial<Record<ModuleId, () => ReactNode>> = {
   projectile: Projectile,
   incline: Incline,
   oscillator: Oscillator,

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { Lab, type LabProgress } from "@/components/lab/lab";
+import { Lab } from "@/components/lab/lab";
+import type { LabProgress } from "@/lib/lab/progress";
 import { Button, buttonClass } from "@/components/ui/controls";
 import { Header } from "@/components/ui/header";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
@@ -32,7 +33,7 @@ function Ended({ title, text }: { title: string; text: string }) {
       <p className="mt-2 text-muted">{text}</p>
       <div className="mt-6 flex gap-2">
         <Link href="/" className={buttonClass("primary")}>Enter another code</Link>
-        <Link href="/sandbox" className={buttonClass()}>Open the sandbox</Link>
+        <Link href="/#experiments" className={buttonClass()}>Browse experiments</Link>
       </div>
     </Message>
   );
@@ -206,10 +207,9 @@ function JoinedLab({ service, code, student, room, link, onRejected }: JoinedPro
         initial={config}
         resume={resume}
         onProgress={onProgress}
-        header={(tabs) => (
+        header={
           <Header>
-            <div className="order-last w-full sm:order-none sm:mx-auto sm:w-auto">{tabs}</div>
-            <div className="ml-auto flex items-center gap-4 sm:ml-0">
+            <div className="ml-auto flex items-center gap-4">
               <LinkBadge link={link} />
               <span className="hidden max-w-40 truncate text-sm md:block">
                 <span className="font-medium">{student.nickname}</span>
@@ -217,7 +217,7 @@ function JoinedLab({ service, code, student, room, link, onRejected }: JoinedPro
               </span>
             </div>
           </Header>
-        )}
+        }
       />
     </>
   );

@@ -6,11 +6,22 @@ Interactive physics experiments for the classroom. Students predict a result, ru
 they came. It is built for school Chromebooks: nobody needs an account. Teachers open a room with one click
 and students join with a 6-digit code.
 
-| Experiment | What students explore | What they predict |
+Twelve experiments cover a first-year course:
+
+| Topic | Experiment | Question |
 | --- | --- | --- |
-| Projectile motion | Launch angle, speed, mass, air density, drag coefficient, gravity | Range |
-| Incline and friction | Ramp angle, mass, static and kinetic friction, applied force | Acceleration |
-| Damped oscillator | Spring constant, mass, damping, release point | Period |
+| Motion | Motion in a straight line | What does acceleration really do? |
+| Motion | Circular motion | What keeps a ball moving in a circle? |
+| Motion | Projectile motion | How far will the ball fly? |
+| Forces | Friction on a ramp | When does a block start to slide? |
+| Energy | Pendulum | Does a heavier pendulum swing faster? |
+| Energy | Springs and damping | What makes a spring bounce fast or slow? |
+| Momentum | Collisions and momentum | What happens when two carts crash? |
+| Gravity | Gravity and orbits | Why doesn't the Earth fall into the Sun? |
+| Waves and sound | Standing waves on a string | How does a guitar string make different notes? |
+| Electricity | Electric circuits | Why do bulbs dim when you add more? |
+| Light | Refraction of light | Why does a straw look bent in water? |
+| Light | Lenses and images | How does a magnifying glass work? |
 
 ## Run it
 
@@ -21,7 +32,7 @@ npm install
 npm run dev
 ```
 
-Without any setup the app runs in **demo mode**: the sandbox is complete, and rooms work between tabs of one browser.
+Without any setup the app runs in **demo mode**: every experiment works, and rooms work between tabs of one browser.
 To connect real classrooms, add Supabase.
 
 ## Connect Supabase
@@ -73,7 +84,7 @@ The database tests run the real migration in an in-process Postgres, so they nee
 ## Layout
 
 ```
-src/lib/physics      RK4 solver and the three physics models
+src/lib/physics      RK4 solver and the physics models
 src/lib/lab          Module definitions, playback clock, CSV export
 src/lib/render       Canvas drawing for each experiment
 src/lib/rooms        Classroom rooms: Supabase and demo backends

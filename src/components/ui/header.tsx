@@ -27,12 +27,20 @@ export function ThemeToggle() {
   );
 }
 
-export function Header({ children }: { children?: ReactNode }) {
+const NAV = "inline-flex min-h-10 items-center rounded-md px-2 text-sm sm:px-3 font-medium text-muted hover:bg-raised hover:text-ink";
+
+export function Header({ children, nav = false }: { children?: ReactNode; nav?: boolean }) {
   return (
-    <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b border-line bg-surface px-4 py-1.5">
+    <header className="flex min-h-14 shrink-0 flex-wrap items-center gap-x-1 gap-y-1 sm:gap-x-4 border-b border-line bg-surface px-4 py-1.5">
       <Logo />
+      {nav && (
+        <nav aria-label="Main" className="ml-auto flex">
+          <Link href="/#experiments" className={NAV}>Experiments</Link>
+          <Link href="/teacher" className={NAV}>Teachers</Link>
+        </nav>
+      )}
       {children}
-      <div className={children ? "" : "ml-auto"}>
+      <div className={children || nav ? "" : "ml-auto"}>
         <ThemeToggle />
       </div>
     </header>

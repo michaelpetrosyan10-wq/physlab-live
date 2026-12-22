@@ -1,10 +1,6 @@
-"use client";
-
-import { X } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
-import { IconButton } from "@/components/ui/controls";
+import type { ReactNode } from "react";
 import { compact, fixed } from "@/lib/lab/format";
-import type { ModuleId, Params } from "@/lib/lab/modules";
+import { MODULES, type ModuleId, type Params } from "@/lib/lab/modules";
 import {
   dampingRatio, dampingRegime, dragConstant, dragForce, inclineForces, naturalFrequency,
   oscillatorForces, projectileDerivative, terminalVelocity, theoreticalPeriod, totalEnergy,
@@ -14,7 +10,7 @@ import { Equation, Frac, N, O, Pow, Rate, Sub, T, V } from "./math-tree";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="border-t border-line py-4 first:border-t-0 first:pt-0">
+    <section className="border-t border-line py-4">
       <h3 className="text-sm font-semibold">{title}</h3>
       {children}
     </section>
@@ -185,73 +181,35 @@ interface Props {
   module: ModuleId;
   params: Params;
   frame: Frame;
-  /** A prediction is still open, so live values would give the answer away. */
-  hidden: boolean;
-  onClose: () => void;
 }
 
-/**
- * Slides over the side of the lab without blocking it, so students can watch
- * the numbers change while the experiment runs.
- */
-export function MathPanel({ module, params, frame, hidden, onClose }: Props) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
+/** The rules behind the experiment, with the numbers for this moment filled in. */
+export function Equations({ module, params, frame }: Props) {
+  const def = MODULES[module];
+  const formulas = def.formulas?.(params, frame);
   return (
-    <aside
-      ref={ref}
-      tabIndex={-1}
-      aria-label="Math and equations"
-      className="panel-in fixed inset-y-0 right-0 z-30 flex w-full max-w-sm flex-col border-l border-line bg-surface shadow-xl outline-none"
-    >
-      <div className="flex min-h-14 items-center justify-between border-b border-line pl-5 pr-2">
-        <h2 className="font-semibold">Math and equations</h2>
-        <IconButton label="Close" onClick={onClose}><X className="size-5" aria-hidden /></IconButton>
-      </div>
-      <div className="flex-1 overflow-y-auto p-5">
-        {hidden ? (
-          <p className="text-sm text-muted">
-            The worked equations show the answer, so they open once you lock in your prediction.
-          </p>
-        ) : (
-          <>
-            <p className="mb-4 text-sm text-muted">
-              Time <span className="font-medium tabular-nums text-ink">{fixed(frame.t)} s</span>. Values update as
-              the experiment runs.
-            </p>
-            {module === "projectile" && <ProjectileMath p={params as ProjectileParams} frame={frame} />}
-            {module === "incline" && <InclineMath p={params as InclineParams} frame={frame} />}
-            {module === "oscillator" && <OscillatorMath p={params as OscillatorParams} frame={frame} />}
-            <Block title="Energy check">
-              <Values rows={[
-                ["Kinetic", `${compact(frame.ke)} J`],
-                ["Potential", `${compact(frame.pe)} J`],
-                ["Thermal", `${compact(frame.thermal)} J`],
-                ...(module === "incline" ? [["Minus work done by the push", `${compact(frame.work)} J`] as [string, string]] : []),
-                ["Total, which should not change", `${totalEnergy(frame).toFixed(4)} J`],
-              ]} />
-            </Block>
-            <Block title="How RK4 takes one step">
-              <Equation>
-                <msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><O>=</O>
-                <msub><mi>y</mi><mi>n</mi></msub><O>+</O><Frac top={<V>h</V>} bottom={<N>6</N>} />
-                <O>(</O><msub><mi>k</mi><mn>1</mn></msub><O>+</O><N>2</N><msub><mi>k</mi><mn>2</mn></msub>
-                <O>+</O><N>2</N><msub><mi>k</mi><mn>3</mn></msub><O>+</O><msub><mi>k</mi><mn>4</mn></msub><O>)</O>
-              </Equation>
-              <p className="text-sm text-muted">
-                Each <span className="font-math italic">k</span> is a slope: one at the start of the step, two in
-                the middle and one at the end. Halving the step makes the result about 16 times more accurate.
-              </p>
-            </Block>
-          </>
-        )}
-      </div>
-    </aside>
+    <div className="grid gap-x-10 md:grid-cols-2">
+      {formulas?.map(({ name, rule, worked }) => (
+        <section key={name} className="border-t border-line py-4">
+          <h3 className="text-sm font-semibold">{name}</h3>
+          <p className="mt-1 font-math text-xl">{rule}</p>
+          <p className="mt-1 tabular-nums text-muted">{worked}</p>
+        </section>
+      ))}
+      {module === "projectile" && <ProjectileMath p={params as ProjectileParams} frame={frame} />}
+      {module === "incline" && <InclineMath p={params as InclineParams} frame={frame} />}
+      {module === "oscillator" && <OscillatorMath p={params as OscillatorParams} frame={frame} />}
+      {!formulas && (
+        <Block title="Energy check">
+          <Values rows={[
+            ["Kinetic", `${compact(frame.ke)} J`],
+            ["Potential", `${compact(frame.pe)} J`],
+            ["Thermal", `${compact(frame.thermal)} J`],
+            ...(module === "incline" ? [["Minus work done by the push", `${compact(frame.work)} J`] as [string, string]] : []),
+            ["Total, which should not change", `${totalEnergy(frame).toFixed(4)} J`],
+          ]} />
+        </Block>
+      )}
+    </div>
   );
 }

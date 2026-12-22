@@ -5,7 +5,7 @@ import { cleanParams, defaultParams, isModuleId, type ModuleId, type Params } fr
 export interface RoomConfig {
   module: ModuleId;
   params: Params;
-  /** Students cannot move sliders or switch experiments. */
+  /** Students cannot change any settings. */
   locked: boolean;
   /** Students must lock in a prediction before they can run. */
   predictMode: boolean;

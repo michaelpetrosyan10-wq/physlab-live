@@ -93,7 +93,8 @@ export const inclineScene: Scene = {
       ctx.textBaseline = "alphabetic";
       ctx.font = `italic 600 16px ${theme.math}`;
       ctx.textAlign = "left";
-      const label = narrow ? { x: Math.max(8, foot.x - 40), y: foot.y + 24 } : { x: foot.x + radius + 8, y: foot.y - 8 };
+      // Under the ramp, clear of the arrows wherever the block is.
+      const label = { x: narrow ? Math.max(8, foot.x - 40) : foot.x + 90, y: foot.y + 24 };
       haloText(ctx, `θ = ${p.angle}°`, label.x, label.y, theme.ink, theme);
     }
 

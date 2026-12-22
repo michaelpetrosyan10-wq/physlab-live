@@ -9,6 +9,7 @@ import {
   defaultConfig, getRoomService, isDemoMode,
   type LinkStatus, type RoomConfig, type RoomState, type Student,
 } from "@/lib/rooms";
+import { defaultParams, isModuleId } from "@/lib/lab/modules";
 import { runSampleStudents } from "@/lib/rooms/sample-students";
 import { SetupPanel } from "./setup-panel";
 import { Telemetry } from "./telemetry";
@@ -40,7 +41,13 @@ export function Teacher() {
     getRoomService()
       .then((service) => service.myRoom())
       .then(
-        (open) => active && setCode(open),
+        (open) => {
+          if (!active) return;
+          setCode(open);
+          // Arriving from an experiment page picks that experiment.
+          const wanted = new URLSearchParams(window.location.search).get("module");
+          if (!open && isModuleId(wanted)) setDraft({ ...defaultConfig(), module: wanted, params: defaultParams(wanted) });
+        },
         () => {
           if (!active) return;
           setCode(null);
@@ -150,8 +157,8 @@ export function Teacher() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <Header>
-        <div className="ml-auto flex items-center gap-4">
+      <Header nav={!code}>
+        <div className={code ? "ml-auto flex items-center gap-4" : "hidden"}>
           {code && <LinkBadge link={link} />}
           {code && <Button onClick={end} disabled={busy}>End room</Button>}
         </div>

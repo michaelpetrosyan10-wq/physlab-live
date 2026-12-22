@@ -19,7 +19,7 @@ const stix = STIX_Two_Text({
 
 const title = "PhysLab Live: interactive physics simulations for the classroom";
 const description =
-  "Free physics simulations for AP and honors classes: projectile motion with air drag, friction on an incline, and damped springs. Students join with a code. No accounts.";
+  "Free interactive physics simulations for first-year physics: motion, forces, energy, momentum, orbits, waves, circuits and light. Students join with a code. No accounts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

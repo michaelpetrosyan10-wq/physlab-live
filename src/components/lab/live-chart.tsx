@@ -18,13 +18,14 @@ interface Props {
   playback: Playback;
   time: number;
   idle: boolean;
+  timeUnit: string;
 }
 
 /**
  * Plots a run against time as it plays. Drawn on canvas because SVG charts
  * rebuild their elements on every update, which is too slow at 60 fps here.
  */
-export function LiveChart({ spec, run, playback, time, idle }: Props) {
+export function LiveChart({ spec, run, playback, time, idle, timeUnit }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
   const [hoverTime, setHoverTime] = useState<number | null>(null);
 
@@ -81,10 +82,10 @@ export function LiveChart({ spec, run, playback, time, idle }: Props) {
       const tStep = niceStep(run.duration / Math.max(2, width / 70));
       for (let t = 0; t <= run.duration + 1e-9; t += tStep) {
         const x = sx(t);
-        if (x < size.width - 26) ctx.fillText(tickLabel(t, tStep), x, size.height - 6);
+        if (x < size.width - 52) ctx.fillText(tickLabel(t, tStep), x, size.height - 6);
       }
       ctx.textAlign = "right";
-      ctx.fillText("t (s)", size.width - 2, size.height - 6);
+      ctx.fillText(timeUnit, size.width - 2, size.height - 6);
 
       const end = frameIndexAt(run.frames, playback.time);
       const stride = Math.max(1, Math.floor(run.frames.length / (width * 1.5)));
@@ -125,7 +126,7 @@ export function LiveChart({ spec, run, playback, time, idle }: Props) {
         dot(index);
       }
     },
-    [domain, run, spec, playback, idle, hoverTime],
+    [domain, run, spec, playback, idle, hoverTime, timeUnit],
   );
   const repaint = useCanvas(ref, paint);
   useEffect(() => playback.onFrame(() => repaint.current()), [playback, repaint]);
@@ -146,7 +147,7 @@ export function LiveChart({ spec, run, playback, time, idle }: Props) {
           {spec.title} <span className="font-normal text-muted">({spec.unit})</span>
         </h3>
         {!idle && hoverTime !== null && (
-          <span className="text-[13px] tabular-nums text-muted">at {fixed(shown.t)} s</span>
+          <span className="text-[13px] tabular-nums text-muted">at {fixed(shown.t)} {timeUnit}</span>
         )}
       </div>
       <ul className="mt-0.5 flex min-h-6 flex-wrap items-baseline gap-x-4 text-[13px]">
@@ -154,7 +155,7 @@ export function LiveChart({ spec, run, playback, time, idle }: Props) {
           <li key={series.label} className="flex items-center gap-1.5" title={series.label}>
             <span className={`h-[3px] w-3.5 rounded-full ${SWATCH[series.color]}`} aria-hidden />
             <span className="text-muted">
-              {spec.id === "energy" ? series.label : <MathSymbol text={series.symbol} />}
+              {spec.series.length > 1 && !series.symbol.includes("_") ? series.label : <MathSymbol text={series.symbol} />}
               <span className="sr-only"> {series.label}</span>
             </span>
             {!idle && <span className="font-medium tabular-nums">{compact(series.value(shown))}</span>}

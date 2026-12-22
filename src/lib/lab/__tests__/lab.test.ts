@@ -24,6 +24,23 @@ describe.each(MODULE_IDS)("%s module", (id) => {
     }
   });
 
+  it("explains itself without breaking at any preset or moment", () => {
+    for (const preset of [{ params: {} }, ...def.presets]) {
+      const params = { ...defaultParams(id), ...preset.params };
+      const { frames } = def.simulate(params);
+      for (const frame of [frames[0], frames[frames.length >> 1], frames[frames.length - 1]]) {
+        const text = [
+          ...def.readings(params, frame).map((r) => r.value),
+          ...(def.formulas?.(params, frame) ?? []).map((f) => f.worked),
+        ].join(" ");
+        expect(text).not.toMatch(/NaN|Infinity|undefined/);
+      }
+    }
+    const main = def.params.filter((p) => p.main).length;
+    expect(main).toBeGreaterThanOrEqual(2);
+    expect(main).toBeLessThanOrEqual(3);
+  });
+
   it("only has presets that use real, in-range parameters", () => {
     for (const preset of def.presets) {
       const params = { ...defaultParams(id), ...preset.params };

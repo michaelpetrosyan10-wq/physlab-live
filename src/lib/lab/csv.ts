@@ -1,6 +1,8 @@
 import type { Frame } from "@/lib/physics";
 
-const COLUMNS: [header: string, value: (f: Frame) => number][] = [
+type Columns = [header: string, value: (f: Frame) => number][];
+
+const COLUMNS: Columns = [
   ["t (s)", (f) => f.t],
   ["x (m)", (f) => f.x],
   ["y (m)", (f) => f.y],
@@ -18,9 +20,9 @@ const cell = (value: number): string => {
   return text === "-0" ? "0" : text;
 };
 
-export function toCsv(frames: readonly Frame[]): string {
-  const rows = frames.map((frame) => COLUMNS.map(([, value]) => cell(value(frame))).join(","));
-  return [COLUMNS.map(([header]) => header).join(","), ...rows].join("\r\n") + "\r\n";
+export function toCsv(frames: readonly Frame[], columns: Columns = COLUMNS): string {
+  const rows = frames.map((frame) => columns.map(([, value]) => cell(value(frame))).join(","));
+  return [columns.map(([header]) => header).join(","), ...rows].join("\r\n") + "\r\n";
 }
 
 export function downloadCsv(filename: string, csv: string): void {
