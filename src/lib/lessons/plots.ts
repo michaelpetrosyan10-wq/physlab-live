@@ -284,6 +284,92 @@ export const PLOTS = {
     curves: [["Clock held at that height", "motion", (x) => 60.1 * (1 - 6.371 / (6.371 + x))]],
     readout: (p) => [["Gains", `${f(60.1 * (1 - 6.371 / (6.371 + p.h)), 0)} µs a day`]],
   },
+  arrows: {
+    x: ["Difference between the two paths, degrees", 0, 720], y: ["Chance", 0, 4.2],
+    sliders: [["b", "Strength of the second path", 0, 1, 0.1, 1, ""]],
+    curves: [["Paths cannot be told apart", "motion", (x, p) => 1 + p.b ** 2 + 2 * p.b * cos((x * PI) / 180)], ["Paths can be told apart", "heat", (_x, p) => 1 + p.b ** 2]],
+  },
+  crowd: {
+    x: ["Particles already in that state", 0, 20], y: ["How likely one more is to join", 0, 22],
+    sliders: [["n", "Number to read off", 0, 20, 1, 5, ""]],
+    curves: [["Bosons, such as photons", "motion", (x) => x + 1], ["Ordinary objects", "stored", () => 1]],
+    readout: (p) => [["Bosons", `${p.n + 1}× as likely`], ["Electrons", p.n > 0 ? "Not at all" : "Free to enter"]],
+  },
+  spinhalf: {
+    x: ["Angle between the two magnets, degrees", 0, 360], y: ["Chance of coming out “up” again", 0, 1.05],
+    sliders: [["a", "Angle to read off", 0, 360, 15, 90, "°"]],
+    curves: [["Electron", "motion", (x) => cos((x * PI) / 360) ** 2]],
+    readout: (p) => [["Up", `${f(100 * cos((p.a * PI) / 360) ** 2, 0)}%`], ["Down", `${f(100 * sin((p.a * PI) / 360) ** 2, 0)}%`]],
+  },
+  spinone: {
+    x: ["Angle between the two magnets, degrees", 0, 180], y: ["Chance", 0, 1.05],
+    sliders: [["a", "Angle to read off", 0, 180, 15, 90, "°"]],
+    curves: [["Up again", "motion", (x) => ((1 + cos((x * PI) / 180)) / 2) ** 2], ["Middle", "stored", (x) => sin((x * PI) / 180) ** 2 / 2], ["Down", "heat", (x) => ((1 - cos((x * PI) / 180)) / 2) ** 2]],
+    readout: (p) => {
+      const c = cos((p.a * PI) / 180);
+      return [["Up", `${f(25 * (1 + c) ** 2, 0)}%`], ["Middle", `${f(50 * (1 - c * c), 0)}%`], ["Down", `${f(25 * (1 - c) ** 2, 0)}%`]];
+    },
+  },
+  tunnel: {
+    x: ["Thickness of the barrier, nanometers", 0, 1], y: ["Chance of getting through", 0, 1.05],
+    sliders: [["h", "Height of barrier above the electron's energy", 0.2, 5, 0.2, 1, "eV"]],
+    curves: [["Electron", "motion", (x, p) => exp(-2 * 5.123 * sqrt(p.h) * x)]],
+    readout: (p) => [["Falls tenfold every", `${f(Math.LN10 / (2 * 5.123 * sqrt(p.h)), 3)} nm`]],
+  },
+  flip: {
+    x: ["Time", 0, 10], y: ["Chance", 0, 1.05],
+    sliders: [["a", "Strength of the link between the states", 0.1, 1, 0.1, 0.4, ""], ["d", "Difference in energy", 0, 2, 0.1, 0, ""]],
+    curves: [["Still in state 1", "motion", (x, p) => 1 - (4 * p.a ** 2 / (4 * p.a ** 2 + p.d ** 2)) * sin((sqrt(4 * p.a ** 2 + p.d ** 2) * x) / 2) ** 2], ["Now in state 2", "heat", (x, p) => (4 * p.a ** 2 / (4 * p.a ** 2 + p.d ** 2)) * sin((sqrt(4 * p.a ** 2 + p.d ** 2) * x) / 2) ** 2]],
+    readout: (p) => [["Most that ever changes over", `${f((400 * p.a ** 2) / (4 * p.a ** 2 + p.d ** 2), 0)}%`]],
+  },
+  levels: {
+    x: ["Difference between the two states", -4, 4], y: ["Energy", -3, 3],
+    sliders: [["a", "Strength of the link", 0, 1.5, 0.1, 0.6, ""]],
+    curves: [["Upper level", "heat", (x, p) => sqrt((x / 2) ** 2 + p.a ** 2)], ["Lower level", "motion", (x, p) => -sqrt((x / 2) ** 2 + p.a ** 2)]],
+    readout: (p) => [["Smallest gap", f(2 * p.a)]],
+  },
+  zeeman: {
+    x: ["Magnetic field, tesla", 0, 0.2], y: ["Energy, in units of the natural gap", -1.6, 1.4],
+    sliders: [["b", "Field to read off", 0, 0.2, 0.01, 0.05, "T"]],
+    // Breit-Rabi levels of hydrogen, x = B / 0.0507 T, small nuclear term left out.
+    curves: [["Both up", "motion", (x) => 0.25 + x / 0.0507 / 2], ["Both down", "stored", (x) => 0.25 - x / 0.0507 / 2], ["Mixed, high", "heat", (x) => -0.25 + sqrt(1 + (x / 0.0507) ** 2) / 2], ["Mixed, low", "ink", (x) => -0.25 - sqrt(1 + (x / 0.0507) ** 2) / 2]],
+    readout: (p) => [["Gap between the mixed pair", `${f(1420.4 * sqrt(1 + (p.b / 0.0507) ** 2), 0)} MHz`]],
+  },
+  band: {
+    x: ["Wave number × spacing", -PI, PI], y: ["Energy", -2.2, 2.2],
+    sliders: [["a", "Ease of hopping to the next atom", 0.1, 1, 0.1, 0.6, ""]],
+    curves: [["Electron in a crystal", "motion", (x, p) => -2 * p.a * cos(x)]],
+    readout: (p) => [["Width of the band", f(4 * p.a, 1)]],
+  },
+  carriers: {
+    x: ["Temperature, °C", -50, 150], y: ["Free charges, compared with 150 °C", 0, 1.05],
+    sliders: [["g", "Energy gap", 0.3, 1.5, 0.1, 1.1, "eV"]],
+    curves: [["Pure crystal", "motion", (x, p) => ((x + 273) / 423) ** 1.5 * exp((-p.g / (2 * 8.617e-5)) * (1 / (x + 273) - 1 / 423))]],
+  },
+  diode: {
+    x: ["Voltage, V", -0.3, 0.7], y: ["Current, mA", -10, 100],
+    sliders: [["t", "Temperature", 250, 350, 10, 300, "K"]],
+    curves: [["Diode", "motion", (x, p) => 1e-9 * (exp(x / (8.617e-5 * p.t)) - 1)]],
+    readout: () => [["Backward", "Almost nothing"]],
+  },
+  well: {
+    x: ["Position in the box", 0, 1], y: ["Wave and chance", -1.1, 1.1],
+    sliders: [["n", "State", 1, 6, 1, 1, ""]],
+    curves: [["Wave", "motion", (x, p) => sin(p.n * PI * x)], ["Chance of finding it there", "heat", (x, p) => sin(p.n * PI * x) ** 2]],
+    readout: (p) => [["Energy, compared with the lowest", `${p.n * p.n}×`]],
+  },
+  hydrogen: {
+    x: ["Distance from the nucleus, in units of 0.053 nm", 0, 25], y: ["Chance of finding the electron at that distance", 0, 0.6],
+    sliders: [["n", "Energy level", 1, 3, 1, 1, ""]],
+    curves: [["Electron", "motion", (r, p) => r * r * (p.n === 1 ? 2 * exp(-r) : p.n === 2 ? (1 / sqrt(2)) * (1 - r / 2) * exp(-r / 2) : (2 / (3 * sqrt(3))) * (1 - (2 * r) / 3 + (2 * r * r) / 27) * exp(-r / 3)) ** 2]],
+    readout: (p) => [["Energy", `${f(-13.6 / p.n ** 2)} eV`]],
+  },
+  squid: {
+    x: ["Magnetic field through the loop, in flux quanta", 0, 4], y: ["Largest current", 0, 1.05],
+    sliders: [["s", "Field to read off", 0, 4, 0.05, 0.5, ""]],
+    curves: [["Two junctions", "motion", (x) => abs(cos(PI * x))]],
+    readout: (p) => [["Current allowed", `${f(100 * abs(cos(PI * p.s)), 0)}%`]],
+  },
 } satisfies Record<string, PlotSpec>;
 
 export type PlotId = keyof typeof PLOTS;

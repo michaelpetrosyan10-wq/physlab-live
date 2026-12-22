@@ -6,7 +6,7 @@ import { PLOTS, type PlotId, type PlotSpec } from "@/lib/lessons/plots";
 import { niceStep, tickLabel } from "@/lib/render";
 import { Numbers, Slider } from "./parts";
 
-const PAD = { left: 48, right: 14, top: 16, bottom: 44 };
+const PAD = { left: 48, right: 24, top: 16, bottom: 44 };
 const KEY = { motion: "bg-motion", stored: "bg-stored", heat: "bg-heat", ink: "bg-ink" };
 
 /** A graph redrawn as its sliders move. */

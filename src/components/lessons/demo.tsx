@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/controls";
 import { useCanvas, type Paint } from "@/lib/hooks/use-canvas";
 import { changeParam, defaultParams, MODULES } from "@/lib/lab/modules";
 import { Playback } from "@/lib/lab/playback";
-import type { Demo } from "@/lib/lessons";
+import type { Demo } from "@/lib/lessons/types";
 import { frameAt } from "@/lib/physics";
 import { Plot } from "./plot";
 import { LightClock, Mixer, RollingRace, Skater, Slits, Vectors, Walk } from "./widgets";

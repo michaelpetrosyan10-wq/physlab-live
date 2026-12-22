@@ -3,7 +3,7 @@
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/controls";
-import { isClose, type Lesson, type Step } from "@/lib/lessons";
+import { isClose, type Lesson, type Step } from "@/lib/lessons/types";
 import { LessonDemo } from "./demo";
 
 interface StepProps<K extends Step["kind"]> {

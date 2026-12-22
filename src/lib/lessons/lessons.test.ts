@@ -4,7 +4,7 @@ import {
   circularSpeed, collisionTime, escapeSpeed, exactPendulumPeriod, lorentzFactor,
   ROLLERS, rollingAcceleration, skaterTurnsPerSecond,
 } from "@/lib/physics";
-import { isClose, LESSONS } from ".";
+import { COURSE_PARTS, isClose, LESSONS } from ".";
 import { EXPECTED } from "./answers";
 import { PLOTS, type PlotSpec } from "./plots";
 
@@ -29,6 +29,8 @@ describe.each(LESSONS)("$slug", (lesson) => {
   });
 });
 
+it("covers all 115 topics", () => expect(COURSE_PARTS.map((part) => part.lessons.length)).toEqual([52, 42, 21]));
+
 it("has unique addresses", () => expect(new Set(LESSONS.map((l) => l.slug)).size).toBe(LESSONS.length));
 
 describe("numbers in the lessons agree with the physics", () => {
@@ -36,7 +38,7 @@ describe("numbers in the lessons agree with the physics", () => {
     const answers = steps.flatMap((s) => (s.kind === "number" ? [s.answer] : []));
     const expected = EXPECTED[slug] ?? [];
     expect(answers).toHaveLength(expected.length);
-    answers.forEach((answer, i) => expect(Math.abs(answer / expected[i] - 1)).toBeLessThan(0.005));
+    answers.forEach((answer, i) => expect(Math.abs(answer - expected[i])).toBeLessThanOrEqual(Math.abs(expected[i]) * 0.005 + 1e-9));
   });
   it("claims about rotation and relativity", () => {
     expect(lorentzFactor(0.95)).toBeGreaterThan(3);
