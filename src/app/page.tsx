@@ -6,12 +6,17 @@ import { buttonClass } from "@/components/ui/controls";
 import { Header } from "@/components/ui/header";
 import { MODULES } from "@/lib/lab/modules";
 import { SIMULATIONS } from "@/lib/simulations";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Tells search engines to show the site by name instead of by address. */
+const SITE_NAME = JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "PhysLab Live", url: `${SITE_URL}/` });
 
 export default function Home() {
   return (
     <div className="flex min-h-dvh flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: SITE_NAME }} />
       <Header nav />
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 sm:px-6">
         <div className="grid items-end gap-x-14 gap-y-8 py-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:py-14">
