@@ -114,7 +114,7 @@ export const LESSON: Lesson = {
       "At 0.2 s: x = 0.490 − 0.296 × 0.1 = 0.4604, so a = −1.842. The next velocity is −0.296 − 0.1842 = −0.480 m/s.",
     ] },
     { kind: "number", question: "Take the next step. Where is the block at 0.3 seconds?", answer: 0.412, unit: "m", hint: "Old position 0.4604 m, velocity −0.480 m/s, for 0.1 s.", why: "0.4604 − 0.0480 = 0.4124 m. You have just predicted the motion of a real spring with nothing but arithmetic. The exact answer is 0.4127 m." },
-    { kind: "try", title: "How small must a step be?", body: ["Here the same block is worked out for you, over many steps, in two ways: with the velocity from the start of each step, and with the velocity from the middle. Change the size of the steps."],
+    { kind: "try", title: "How small must a step be?", body: ["Here the same block is worked out for you, over many steps, in two ways: with the velocity from the start of each step, and with the velocity from the middle. More steps in each second mean smaller steps. Go from 10 steps to 20, and read off how far each way is off after 1 second."],
       demo: { plot: "smallsteps" },
       saw: "At 0.1 s per step the plain way goes badly wrong, with swings that keep growing though nothing feeds them. With velocities from the middle of the step you can hardly tell the result from the exact curve. Smaller steps improve both, but cost more work. The middle way repays it better. After 1 second it is off by 1.5 mm with steps of 0.1 s, and by only 0.4 mm with steps of 0.05 s. Half the step gives a quarter of the error." },
     { kind: "read", title: "The answer has a name", body: [

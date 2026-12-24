@@ -45,9 +45,11 @@ function Raised({ text }: { text: string }): ReactNode {
 /** States and short brackets without words, which are never cut in two, and the spaces between factors, where no line ends either. */
 const CLOSED = /\|[^|⟨⟩]*⟩|\((?![^()]*[a-z]{3})[^()]{1,24}\)/g;
 const BETWEEN_FACTORS = /(?<![=≈≠<>≥≤→×÷+−±·,/…]|[a-z]{3}) (?![=≈≠<>≥≤→×÷+−±·/…]|[a-z]{3})/g;
+/** A slash or bar with something right behind it, as in "∂v/∂x" and "|a + b|²". Browsers would end a line there. */
+const TIED = /[/|](?=\S)/g;
 /** Makes a formula break only at its signs. "2eV/h" holds e times V, and no electronvolts. */
 const prepare = (text: string) =>
-  text.replace(CLOSED, (part) => part.replaceAll(" ", "\u00a0")).replace(BETWEEN_FACTORS, "\u00a0").replace(/(?<=\d)eV(?=\/h)/, "e\u200aV");
+  text.replace(CLOSED, (part) => part.replaceAll(" ", "\u00a0")).replace(BETWEEN_FACTORS, "\u00a0").replace(/(?<=\d)eV(?=\/h)/, "e\u200aV").replace(TIED, "$&\u2060");
 
 /** Beside "ky" and "kz" the letters "kx" are a part of the arrow k. Alone they are k times x. */
 const PART_OF_K = /(?<!\p{L})kx(?!\p{L})/gu;

@@ -14,8 +14,12 @@ import { sceneFor } from "@/lib/worlds/looks";
 import { LessonArt } from "./lesson-art";
 import { Numbers, OnStage } from "./parts";
 import { Plot } from "./plot";
+import { ArrowRow, ArrowSpiral } from "./widgets-arrows";
 import { Atoms, Coins, Mixer, Slits, Walk } from "./widgets-chance";
+import { FastCharge } from "./widgets-fast-charge";
+import { ChargeMap, DipoleMap, FlowMap, TrapMap, WhirlMap, WireMap } from "./widgets-fields";
 import { LightClock, RollingRace, Skater, Vectors } from "./widgets-motion";
+import { Ratchet } from "./widgets-ratchet";
 
 type ModuleDemo = Extract<Demo, { module: unknown }>;
 
@@ -64,7 +68,11 @@ function Experiment({ demo: { module, params: start, sliders }, title }: { demo:
   );
 }
 
-const WIDGETS = { atoms: Atoms, coins: Coins, vectors: Vectors, lightclock: LightClock, skater: Skater, race: RollingRace, mixer: Mixer, slits: Slits, walk: Walk };
+const WIDGETS = {
+  atoms: Atoms, coins: Coins, vectors: Vectors, lightclock: LightClock, skater: Skater, race: RollingRace, mixer: Mixer, slits: Slits, walk: Walk,
+  arrowrow: ArrowRow, arrowspiral: ArrowSpiral, flowmap: FlowMap, whirlmap: WhirlMap, chargemap: ChargeMap, trapmap: TrapMap, wiremap: WireMap, dipolemap: DipoleMap,
+  fastcharge: FastCharge, ratchet: Ratchet,
+};
 
 interface Props {
   demo: Demo;

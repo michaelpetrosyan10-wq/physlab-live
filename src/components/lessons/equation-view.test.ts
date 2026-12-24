@@ -45,4 +45,6 @@ it("breaks a long line at ±, but not between bars", () => {
 it("keeps a short product on one line", () => {
   const lines = (text: string) => [...draw(text).matchAll(/<span class="whitespace-nowrap">(.*?)<\/span>(?= <span class="whitespace-nowrap">|<\/span><\/span>$)/g)].map(([, line]) => line.replace(/<[^>]+>/g, "").replace(/[\s\u2009]/g, ""));
   expect(lines("true acceleration = a + 2 ω × v + ω × (ω × r)")).toEqual(["trueacceleration", "=a", "+2ω×v", "+ω×(ω×r)"]);
+  expect(lines("C = sum from 0 to 1 of (1 + s) × [1 − x (1 − 2 s)]² × (bit of s), as we set it up")).toContain("×[1−x(1−2s)]2");
+  expect(lines("slope of J₀ = −x/2 + x³/16 − x⁵/384 + x⁷/18432 − …").at(-1)).toBe("+x718432−…");
 });

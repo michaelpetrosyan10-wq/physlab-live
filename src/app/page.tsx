@@ -55,7 +55,7 @@ export default function Home() {
       <main>
         <section
           aria-label="Join a classroom"
-          className={`${COLUMN} relative z-10 -mt-10 flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-[20px] bg-surface p-[18px] text-ink md:-mt-[52px] md:py-4 md:pl-7 md:pr-4`}
+          className={`${COLUMN} relative z-10 -mt-10 flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-[20px] bg-surface p-[18px] text-ink [--focus:var(--accent)] md:-mt-[52px] md:py-4 md:pl-7 md:pr-4`}
         >
           <JoinForm />
           <p className="text-base text-muted md:pr-3">
@@ -77,7 +77,7 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="lessons" className="mt-[72px]">
-          <div className="bg-gold text-plate">
+          <div className="bg-gold text-plate [--focus:#10282d]">
             <div className={`${COLUMN} flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-11 md:pt-16`}>
               <div>
                 <h2 id="lessons" className={`${HEADING} md:text-[52px]`}>Learn physics from the start</h2>

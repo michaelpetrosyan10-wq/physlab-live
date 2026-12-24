@@ -758,9 +758,14 @@ export const PLOTS = {
   },
   smallsteps: {
     x: ["Time, s", 0, 8], y: ["Position of the block, m", -1.5, 1.5],
-    sliders: [["h", "Size of each step", 0.02, 0.2, 0.02, 0.1, "s"]],
-    curves: [["Exact answer", "ink", (x) => 0.5 * cos(2 * x)], ["Plain steps", "heat", (x, p) => springSteps(x, p.h, false)], ["Half-step speeds", "motion", (x, p) => springSteps(x, p.h, true)]],
-    readout: (p) => [["After one full swing, exact", "0.500 m"], ["Plain steps", `${f(springSteps(PI, p.h, false), 3)} m`], ["Half-step speeds", `${f(springSteps(PI, p.h, true), 3)} m`], ["Steps to do", f(8 / p.h, 0)]],
+    // Whole steps in each second, so that both ways really arrive at 1 second.
+    sliders: [["n", "Steps in each second", 5, 50, 5, 10, ""]],
+    curves: [["Exact answer", "ink", (x) => 0.5 * cos(2 * x)], ["Plain steps", "heat", (x, p) => springSteps(x, 1 / p.n, false)], ["Half-step speeds", "motion", (x, p) => springSteps(x, 1 / p.n, true)]],
+    readout: (p) => [
+      ["Size of each step", `${f(1 / p.n, 3)} s`],
+      ["Plain steps, off after 1 s", `${f(1000 * abs(springSteps(1, 1 / p.n, false) - 0.5 * cos(2)), 1)} mm`], ["Half-step speeds, off after 1 s", `${f(1000 * abs(springSteps(1, 1 / p.n, true) - 0.5 * cos(2)), 1)} mm`],
+      ["After one full swing, exact", "0.500 m"], ["Plain steps", `${f(springSteps(PI, 1 / p.n, false), 3)} m`], ["Half-step speeds", `${f(springSteps(PI, 1 / p.n, true), 3)} m`],
+    ],
   },
   rocket: {
     x: ["Mass at launch ÷ mass at the end", 1, 20], y: ["Final speed, km/s", 0, 14],

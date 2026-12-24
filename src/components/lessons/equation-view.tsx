@@ -133,16 +133,17 @@ function Part({ term, room }: { term: Term; room: Room }): ReactNode {
 
 /** Sides longer than this may also break before a plus, minus or times sign. */
 const LONG_SIDE = 26;
-/** Beyond this length square brackets may be broken open too. */
+/** Beyond this length square brackets may be broken open too, but only long ones: "[1 − x (1 − 2 s)]²" stays whole. */
 const VERY_LONG = 56;
+const LONG_BRACKET = new RegExp(`\\[[^\\]]{${LONG_SIDE},}\\]`);
 /** Products up to this length stay on one line, so that "+ ω × r" is not cut into "+ ω" and "× r". */
 const SHORT_TERM = 24;
-/** Where an equation may go on to the next line. */
+/** Where an equation may go on to the next line. The "+ …" at the end of a series never stands there alone. */
 const pieces = (formula: string): string[] =>
   cutOutside(formula, /^=/).flatMap((side) => {
     if (side.length <= LONG_SIDE) return [side];
-    const closed = side.length > VERY_LONG ? "(" : "([";
-    return cutOutside(side, /^ (?:[+−±] |\])/, closed).flatMap((term) => (term.length > SHORT_TERM ? cutOutside(term, /^ × /, closed) : [term]));
+    const closed = side.length > VERY_LONG && LONG_BRACKET.test(side) ? "(" : "([";
+    return cutOutside(side, /^ (?:[+−±] (?!…|\.{3})|\])/, closed).flatMap((term) => (term.length > SHORT_TERM ? cutOutside(term, /^ × /, closed) : [term]));
   }).filter(Boolean);
 
 /** A whole equation. It is read out as it was typed. */

@@ -1,7 +1,13 @@
 import type { ModuleId, Params } from "@/lib/lab/modules";
 import type { PlotId } from "./plots";
 
-export type WidgetId = "atoms" | "coins" | "vectors" | "lightclock" | "skater" | "race" | "mixer" | "slits" | "walk";
+export type WidgetId =
+  | "atoms" | "coins" | "vectors" | "lightclock" | "skater" | "race" | "mixer" | "slits" | "walk"
+  /** Arrows laid tip to tail: a row that curls up, and Cornu's spiral. */
+  | "arrowrow" | "arrowspiral"
+  /** Maps of small arrows with a ring to move through them. */
+  | "flowmap" | "whirlmap" | "chargemap" | "trapmap" | "wiremap" | "dipolemap"
+  | "fastcharge" | "ratchet";
 
 export type Demo =
   /** One of the site's experiments, showing only the settings that matter here. */

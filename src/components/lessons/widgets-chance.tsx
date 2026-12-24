@@ -8,18 +8,19 @@ import { fixed } from "@/lib/lab/format";
 import { stroke, type Point } from "@/lib/render";
 import { disc, paintBall, paintGlow } from "@/lib/render/shapes";
 import { Board, Buttons, Slider, Sliders, usePlaying, useTicks } from "./parts";
+import { scattered } from "./pictures";
 
 const CYAN = "#8FE8F0";
 const GOLD = "#FFD45E";
-const ATOMS = 46;
+const MOST_ATOMS = 100;
 const TRAIL = 44;
 
-/** Positions are fractions of the box; each atom keeps its own share of the speed. */
+/** Positions are fractions of the box; each atom keeps its own share of the speed. The first few are spread as evenly as all of them. */
 const startingAtoms = () =>
-  Array.from({ length: ATOMS }, (_, i) => {
+  Array.from({ length: MOST_ATOMS }, (_, i) => {
     const angle = i * 2.399963; // spreads directions evenly without randomness
     const share = 0.5 + ((i * 7) % 10) / 10;
-    return { x: ((i * 0.618034) % 1) * 0.94 + 0.03, y: ((i + 0.5) / ATOMS) * 0.9 + 0.05, vx: Math.cos(angle) * share, vy: Math.sin(angle) * share };
+    return { x: scattered(i + 1, 2) * 0.94 + 0.03, y: scattered(i + 1, 3) * 0.9 + 0.05, vx: Math.cos(angle) * share, vy: Math.sin(angle) * share };
   });
 
 /** Moves every atom and turns back those at a wall. Returns how many hit one. */
@@ -42,9 +43,10 @@ function moveAtoms(atoms: ReturnType<typeof startingAtoms>, across: number, down
 export function Atoms() {
   const ref = useRef<HTMLCanvasElement>(null);
   const [temperature, setTemperature] = useState(300);
+  const [number, setNumber] = useState(40);
   const [hits, setHits] = useState(0);
   const [playing, playButton] = usePlaying();
-  const tally = useRef({ count: 0, since: 0 });
+  const tally = useRef({ count: 0, since: 0, shown: 0 });
   const trail = useRef<Point[]>([]);
   const atoms = useRef(startingAtoms());
   const paint = useCallback<Paint>((ctx, size) => {
@@ -61,12 +63,12 @@ export function Atoms() {
     ctx.lineWidth = 5;
     ctx.stroke();
     const at = ({ x, y }: Point): Point => ({ x: left + 12 + x * (box.w - 24), y: top + 12 + y * (box.h - 24) });
-    const [followed, ...others] = atoms.current;
+    const [followed, ...others] = atoms.current.slice(0, number);
     for (const atom of others) disc(ctx, at(atom), 7, "#FFFFFF");
     // One atom is followed, so the eye has something to hold on to.
     stroke(ctx, trail.current.map(at), FLARE, 3, { dash: [0, 8] });
     paintBall(ctx, at(followed), 11);
-  }, [temperature]);
+  }, [temperature, number]);
   const repaint = useCanvas(ref, paint);
 
   useTicks((dt) => {
@@ -74,24 +76,30 @@ export function Atoms() {
     const speed = 0.35 * Math.sqrt(temperature / 300);
     const wide = (ref.current?.clientHeight ?? 1) / (ref.current?.clientWidth || 1);
     const now = tally.current;
-    now.count += moveAtoms(atoms.current, speed * dt * wide, speed * dt);
+    now.count += moveAtoms(atoms.current.slice(0, number), speed * dt * wide, speed * dt);
     const [{ x, y }] = atoms.current;
     trail.current = [...trail.current.slice(1 - TRAIL), { x, y }];
     now.since += dt;
-    if (now.since >= 2) {
+    // The average since the last change, so that it settles down and two settings can be compared.
+    if (now.since >= now.shown + 2) {
       setHits(Math.round(now.count / now.since));
-      now.count = now.since = 0;
+      now.shown = now.since;
     }
     repaint.current();
   }, playing);
+  const recount = () => {
+    tally.current = { count: 0, since: 0, shown: 0 };
+    setHits(0);
+  };
 
   return (
-    <Board canvas={ref} label="Atoms moving in a box" numbers={[["Hits on the walls", hits ? `${hits} per second` : "Counting"]]}>
+    <Board canvas={ref} label={`${number} atoms moving in a box`} numbers={[["Hits on the walls", hits ? `${hits} per second` : "Counting"]]}>
       <Sliders>
         <Slider
           label="Temperature" value={temperature} min={73} max={1273} step={10} show={`${temperature - 273} °C`.replace("-", "\u2212")}
-          onChange={(n) => { tally.current = { count: 0, since: 0 }; setTemperature(n); }}
+          onChange={(n) => { recount(); setTemperature(n); }}
         />
+        <Slider label="Number of atoms" value={number} min={20} max={MOST_ATOMS} step={10} show={String(number)} onChange={(n) => { recount(); setNumber(n); }} />
       </Sliders>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
         <Buttons>{playButton}</Buttons>

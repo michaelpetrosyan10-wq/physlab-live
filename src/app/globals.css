@@ -230,7 +230,8 @@
     border-color: var(--line);
     color: var(--muted);
   }
-  .btn-secondary[aria-pressed="true"] {
+  .btn-secondary[aria-pressed="true"],
+  .btn-secondary[aria-pressed="true"]:hover:not(:disabled) {
     border-color: var(--ink);
     background: var(--ink);
     color: var(--inverse);
