@@ -210,7 +210,7 @@ export const LESSON = lesson("sound", "Sound", "What travels when you speak?", "
     ["Of these 1.4 percent, 1 is from crowding", "This part Newton had. The other 0.4 percent is from the warming: the temperature itself goes up by 0.4 percent of 293 K. That would be 1.2 degrees. (Our very loud sound squeezes by 1 part in 10,000 only. It warms the air by a hundredth of a degree.)", "Where do the 1 and the 0.4 come from?"],
     ["c² = γ × 0.01 P/(0.01 ρ)", "For the same extra density the extra pressure is γ times what Newton had."],
     ["c² = γ P/ρ", "The 0.01 cancels as before."],
-    ["√1.4 = 1.18, and 290 × 1.18 = 343 m/s", "c² is 1.4 times larger, so c is larger by the square root of 1.4. It fits."],
+    ["√1.4 = 1.183, and 290 × 1.183 = 343 m/s", "c² is 1.4 times larger, so c is larger by the square root of 1.4. It fits."],
   ], "Notice how much this one number has told us: we never saw the warming, yet we know it is there because sound is on time."),
   graph("Try other gases", "Air has molecules 29 times as heavy as a hydrogen atom, on average. Helium has 4, and γ is 1.67. Carbon dioxide has 44, and γ is about 1.3.", "soundspeed", "In helium, sound is almost three times as fast as in air. So the hollow of your throat, which strengthens certain wavelengths, strengthens higher frequencies, and a voice in helium sounds like a duck. (The note itself is made by your vocal cords and hardly changes.) In carbon dioxide sound is slower. In every gas it is faster when warm. Newton's line is always too low."),
   read("As fast as the news can go",

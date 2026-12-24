@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CHAPTERS } from "@/components/lessons/chapters";
 import { ContinueButton, DeeperNote, DoneTick, JourneyProgress, MapKey, PartCount, ReviewLink, RoadChoice, StopMark } from "@/components/lessons/journey";
 import { LessonArt } from "@/components/lessons/lesson-art";
+import { SafeReminder } from "@/components/practice/safe-reminder";
 import { Art } from "@/components/ui/art";
 import { Footer } from "@/components/ui/footer";
 import { Header } from "@/components/ui/header";
@@ -65,8 +66,10 @@ export default function Lessons() {
       <main className="on-scene">
         <div className="bg-night">
           <div className={`${COLUMN} pb-9 pt-2 md:pb-11`}>
+            <SafeReminder />
             <RoadChoice all={ALL} main={MAIN} />
             <MapKey />
+            <p className="mt-7 max-w-[38em] text-lg">New problems without end, sizes to guess, every formula in one place: <Link href="/practice" prefetch={false} className="inline-flex min-h-11 items-center font-bold underline underline-offset-2">the practice room</Link></p>
           </div>
         </div>
         {COURSE_PARTS.map(({ title, lessons }, i) => {

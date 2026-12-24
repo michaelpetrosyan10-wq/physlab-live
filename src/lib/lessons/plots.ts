@@ -2584,7 +2584,7 @@ export const PLOTS = {
     curves: [["Up again", "motion", (x) => ((1 + cos((x * PI) / 180)) / 2) ** 2], ["Middle", "stored", (x) => sin((x * PI) / 180) ** 2 / 2], ["Down", "heat", (x) => ((1 - cos((x * PI) / 180)) / 2) ** 2]],
     readout: (p) => {
       const c = cos((p.a * PI) / 180);
-      return [["Up", `${f(25 * (1 + c) ** 2, 0)}%`], ["Middle", `${f(50 * (1 - c * c), 0)}%`], ["Down", `${f(25 * (1 - c) ** 2, 0)}%`]];
+      return [["Up", `${f(25 * (1 + c) ** 2, 0)}%`], ["Middle", `${f(50 * (1 - c * c) + 1e-9, 0)}%`], ["Down", `${f(25 * (1 - c) ** 2, 0)}%`]];
     },
   },
   twohands: {

@@ -2,18 +2,30 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { moveIdea } from "@/components/coach/notes";
 import { Button } from "@/components/ui/controls";
-import { missed, remembered } from "@/lib/study/review";
+import { readMade } from "@/lib/coach/id";
+import { missed, readIdeaCard, remembered, repaired } from "@/lib/study/review";
 import { changeCards } from "./progress";
 import { Question } from "./question";
 import type { Item } from "./spare";
 
-/** Writes down a first answer: a lesson moves on when its last question here was right, and comes back tomorrow after a wrong one. */
+/**
+ * Writes down a first answer: a lesson moves on when its last question here was right, and comes back tomorrow after a wrong one. So does
+ * an idea that was repaired. Whoever needed a hint, or guessed, was not sure yet, and gets it again tomorrow too.
+ */
 function record(items: readonly Item[], i: number, right: boolean) {
   const { slug, key } = items[i];
+  if (readIdeaCard(slug)) {
+    moveIdea(key, right);
+    return changeCards((cards, today) => (right ? remembered(cards, slug, key, today) : repaired(cards, slug, today)));
+  }
   const last = !items.slice(i + 1).some((item) => item.slug === slug);
   changeCards((cards, today) => (right ? remembered(cards, slug, key, today, last) : missed(cards, slug, key, today)));
 }
+
+/** An idea that comes back brings a new problem, whose id says which lesson it belongs to. */
+const lessonOf = ({ slug, key }: Item) => readMade(key)?.lesson ?? slug;
 
 interface Props {
   items: readonly Item[];
@@ -47,18 +59,20 @@ export function Quiz({ items, repeat = false, children }: Props) {
         key={at}
         step={item.step}
         id={`quiz-${at}`}
-        onFirst={(right) => {
+        from={{ lesson: lessonOf(item), key: item.key }}
+        onFirst={(right, { help }) => {
           setState("tried");
           if (second) return;
-          record(items, at, right);
+          record(items, at, right && !help);
           if (!right) setWrong([...wrong, item]);
         }}
+        onGuess={() => !second && record(items, at, false)}
         onDone={() => setState("answered")}
       />
       {/* Told only now: finding out which idea a question is about is half of the work. */}
       {state !== "open" && (
         <p className="mt-3 text-base text-muted">
-          From the lesson <Link href={`/lessons/${item.slug}#at-${item.key}`} target="_blank" prefetch={false} className="font-bold text-accent underline underline-offset-2">{item.title}</Link>
+          {readIdeaCard(item.slug) ? "A new problem on an idea you worked on, from" : "From"} the lesson <Link href={readIdeaCard(item.slug) ? `/lessons/${lessonOf(item)}` : `/lessons/${item.slug}#at-${item.key}`} target="_blank" prefetch={false} className="font-bold text-accent underline underline-offset-2">{item.title}</Link>
         </p>
       )}
       {state === "answered" && (

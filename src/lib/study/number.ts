@@ -1,9 +1,9 @@
 const SMALL = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const LARGE = "0123456789";
 
-/** Powers of ten as people write them: "3 × 10⁸", "3*10^8" and "3x10^-8" become "3e8" and "3e-8". */
+/** Powers of ten as people write them: "3 × 10⁸", "3*10^8" and "3x10^-8" become "3e8" and "3e-8", and "10^-4" alone becomes "1e-4". */
 const power = (text: string) =>
-  text.replace(/\s*[×x*·]\s*10\s*(?:\^\s*([+-]?\d+)|([⁺⁻]?[⁰¹²³⁴-⁹]+))$/i, (_, plain: string | undefined, small = "") =>
+  text.replace(/^([+-]?)10(?=\s*[\^⁺⁻⁰¹²³⁴-⁹])/, (_, sign: string) => `${sign}1 × 10`).replace(/\s*[×x*·]\s*10\s*(?:\^\s*([+-]?\d+)|([⁺⁻]?[⁰¹²³⁴-⁹]+))$/i, (_, plain: string | undefined, small = "") =>
     `e${plain ?? small.replace("⁻", "-").replace("⁺", "").replace(/[⁰¹²³⁴-⁹]/g, (d: string) => LARGE[SMALL.indexOf(d)])}`);
 
 /**

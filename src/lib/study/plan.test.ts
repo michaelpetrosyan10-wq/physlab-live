@@ -59,5 +59,6 @@ it("reads numbers as people type them", () => {
   expect(["12.5", " 0,5", "11,400", "−3", "1e3", "1,234,567"].map((text) => readNumber(text))).toEqual([12.5, 0.5, 11400, -3, 1000, 1234567]);
   expect(["", "abc", "1.2.3", "5 m", "1/0", "/2"].map((text) => readNumber(text))).toEqual([null, null, null, null, null, null]);
   expect(["11 400", "0,125", ",5", "3/4", "3 × 10⁸", "2*10^-3", "1.5x10⁻²"].map((text) => readNumber(text))).toEqual([11400, 0.125, 0.5, 0.75, 3e8, 0.002, 0.015]);
+  expect(["10^-4", "10⁻⁴", "-10^3", "10 ^ 2", "104", "10"].map((text) => readNumber(text))).toEqual([0.0001, 0.0001, -1000, 100, 104, 10]);
   expect([readNumber("25%", "%"), readNumber("5 m/s", "m/s"), readNumber("5 km", "m"), readNumber("%", "%")]).toEqual([25, 5, null, null]);
 });

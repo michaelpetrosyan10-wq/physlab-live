@@ -29,7 +29,7 @@ export function ThemeToggle() {
 }
 
 const NAV =
-  "inline-flex min-h-11 items-center rounded-[10px] px-2 text-[15.5px] font-semibold hover:bg-[color-mix(in_srgb,currentColor_16%,transparent)] sm:px-3.5 sm:text-base";
+  "inline-flex min-h-11 items-center rounded-[10px] px-2 text-[15.5px] font-semibold max-[350px]:px-1 hover:bg-[color-mix(in_srgb,currentColor_16%,transparent)] sm:px-3.5 sm:text-base";
 
 interface Props {
   children?: ReactNode;
@@ -47,7 +47,9 @@ export function Header({ children, nav = false, art = false }: Props) {
       {nav && (
         <nav aria-label="Main" className="ml-auto flex sm:gap-1">
           <Link href="/lessons" className={NAV}>Lessons</Link>
-          <Link href="/#experiments" className={NAV}>Experiments</Link>
+          <Link href="/practice" prefetch={false} className={NAV}>Practice</Link>
+          {/* Four do not fit on a narrow phone. The mark leads to the experiments as well. */}
+          <Link href="/#experiments" className={`${NAV} max-[460px]:hidden`}>Experiments</Link>
           <Link href="/teacher" className={NAV}>Teachers</Link>
         </nav>
       )}

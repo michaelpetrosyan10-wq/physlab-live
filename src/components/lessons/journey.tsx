@@ -4,7 +4,7 @@ import { Check, RotateCcw } from "lucide-react";
 import Link from "next/link";
 import { createContext, use, useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { Button, buttonClass } from "@/components/ui/controls";
-import { dayInWords, dueLessons, nextDue, parseCards, share, withFinished } from "@/lib/study/review";
+import { dayInWords, dueLessons, nextDue, parseCards, readIdeaCard, share, withFinished } from "@/lib/study/review";
 import { standingOf, tally, type Known, type Standing } from "@/lib/study/standing";
 import { Waits } from "./waits";
 import { goOnAlong, onProgress, parseDeeper, parseDone, parseFresh, parseStarted, readCards, readDeeper, readDone, readRoad, readStarted, readToday, saveRoad, type Road } from "./progress";
@@ -39,7 +39,7 @@ export function JourneyProgress({ stops, children }: { stops: Stop[]; children: 
   const value = useMemo(() => {
     const known = new Set(stops.map(({ slug }) => slug));
     const done = parseDone(doneText).filter((slug) => known.has(slug)), started = parseStarted(startedText);
-    const cards = Object.fromEntries(Object.entries(withFinished(parseCards(cardsText), done, today)).filter(([slug]) => known.has(slug)));
+    const cards = Object.fromEntries(Object.entries(withFinished(parseCards(cardsText), done, today)).filter(([name]) => known.has(readIdeaCard(name)?.lesson ?? name)));
     const slugs = (list: Stop[]) => list.map(({ slug }) => slug);
     const next = goOnAlong(slugs(stops.filter(({ main }) => main || road === "all")), slugs(stops), done, started, parseFresh(startedText));
     return { stops, road, opened: parseDeeper(deeperText), done, started, cards, today, next: stops.find(({ slug }) => slug === next) };

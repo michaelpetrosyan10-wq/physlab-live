@@ -1,5 +1,6 @@
 import type { ModuleId, Params } from "@/lib/lab/modules";
 import type { PlotId } from "./plots";
+import type { Sketch } from "./sketch";
 
 export type WidgetId =
   | "atoms" | "coins" | "vectors" | "lightclock" | "skater" | "race" | "mixer" | "slits" | "walk"
@@ -22,15 +23,18 @@ export interface WorkLine {
   why: string;
   /** A question to think about before the line is shown. */
   ask?: string;
+  /** Parts of the sketch that this line is about. They stand out while it is read. A plus in front, as in "+sum", says that the part is only drawn with this line. */
+  point?: string[];
 }
 
 export type Step =
-  | { kind: "read"; title: string; body: string[] }
+  /** `sketch` is a drawing on the board, computed from its numbers: see SKETCHES.md. */
+  | { kind: "read"; title: string; body: string[]; sketch?: Sketch }
   /** A calculation or a train of thought, shown one line at a time, each line with its reason. */
-  | { kind: "work"; title: string; /** What is given and what we want to know. */ body: string[]; lines: WorkLine[]; /** What came out, in plain words. */ end?: string }
+  | { kind: "work"; title: string; /** What is given and what we want to know. */ body: string[]; lines: WorkLine[]; /** What came out, in plain words. */ end?: string; sketch?: Sketch }
   | { kind: "try"; title: string; body: string[]; demo: Demo; /** What the student should have seen. */ saw: string }
   | { kind: "ask"; question: string; options: { text: string; why: string }[]; answer: number }
-  | { kind: "number"; question: string; answer: number; unit: string; hint: string; why: string };
+  | { kind: "number"; question: string; answer: number; unit: string; hint: string; why: string; /** How far off a reply may be, as a share of the answer: see `isClose`. Smaller where a likely wrong number lies close by, or where things are counted. */ within?: number };
 
 export interface Lesson {
   slug: string;
@@ -43,5 +47,5 @@ export interface Lesson {
   recap: string[];
 }
 
-/** Answers within 3% count, so rounding along the way is never punished. */
-export const isClose = (given: number, answer: number): boolean => Math.abs(given - answer) <= Math.abs(answer) * 0.03 + 1e-9;
+/** Answers within 3% count, so rounding along the way is never punished. A question can ask for more or less. */
+export const isClose = (given: number, answer: number, within = 0.03): boolean => Math.abs(given - answer) <= Math.abs(answer) * within + 1e-9;

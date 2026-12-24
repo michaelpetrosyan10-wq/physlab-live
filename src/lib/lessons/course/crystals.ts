@@ -225,7 +225,7 @@ export const LESSON = lesson("crystals", "Crystals", "Why is salt cubic and snow
     ["2, 3, 5: not in a crystal", "The next needs fifths of a turn, and no crystal has them. With 2, 3, 6 the sum is down to 1, and it is over."],
     ["5 + 4 + 2 = 11", "So there are 11 sets of turns."],
   ]),
-  number("We passed over the orders 2, 3 and 5, since no crystal can have fifths of a turn. But a soccer ball has them, and so do many viruses. How many turns are in that set, with “no turn” counted as one? Use 1/p + 1/p′ + 1/p″ = 1 + 2/N.", 60, "turns", "½ + ⅓ + ⅕ is 31/30. So 2/N is 1/30.", "½ + ⅓ + ⅕ = 15/30 + 10/30 + 6/30 = 31/30. That is 1/30 more than 1, so N = 60. You can check it on the ball: it has 12 black patches with five sides, and each fits on itself in 5 ways. 12 × 5 = 60."),
+  number("We passed over the orders 2, 3 and 5, since no crystal can have fifths of a turn. But a soccer ball has them, and so do many viruses. How many turns are in that set, with “no turn” counted as one? Use 1/p + 1/p′ + 1/p″ = 1 + 2/N.", 60, "turns", "½ + ⅓ + ⅕ is 31/30. So 2/N is 1/30.", "½ + ⅓ + ⅕ = 15/30 + 10/30 + 6/30 = 31/30. That is 1/30 more than 1, so N = 60. You can check it on the ball: it has 12 black patches with five sides, and each fits on itself in 5 ways. 12 × 5 = 60.", 0.005),
   read("Symmetry decides what a crystal can do",
     "Why all this counting? Because you can predict things from the pattern without knowing any forces.",
     "In a cube-shaped crystal, for instance, heat flows equally well in all directions. The three edges are equal, so heat has no reason to prefer one of them. That it then flows equally well along every slanted direction too is less plain, but the three equal edges turn out to be enough. The next lesson shows why."),

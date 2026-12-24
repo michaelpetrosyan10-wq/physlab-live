@@ -28,12 +28,16 @@ export const LESSON: Lesson = {
       { do: "At 20 m/s: 48 kg each second, each at 20 m/s, and 48 × 20 = 960 N", why: "Go twice as fast and you hit twice as much air each second. You also shove it twice as fast. Two times two is four, and 4 × 240 is 960.", ask: "Now the car goes twice as fast. Which of our numbers double?" },
     ], end: "But this is only a rough rule. The real flow curls into eddies, and engineers still measure c in wind tunnels. A car with a good shape lets most of the air slip aside, and its real drag is several times smaller than our count. But it still grows about as the square." },
     { kind: "number", question: "At 15 m/s the air pushes back on a car with 100 N. If drag goes as speed squared, what is it at 30 m/s?", answer: 400, unit: "N", hint: "Twice the speed. What does squaring do to the 2?", why: "2² × 100 = 400 N. This is why driving fast uses so much more fuel." },
-    { kind: "work", title: "How fast does a skydiver fall?", body: ["Drag that grows with speed is the reason why a skydiver does not fall faster and faster. Take one with a mass of 80 kg and with c = 0.25. Where does it end?"], lines: [
-      { do: "Weight: 80 × 9.8 = 784 N, all the time", why: "This is m g. It does not depend on how fast she falls." },
-      { do: "At 20 m/s: drag 0.25 × 20² = 100 N", why: "The total force is 784 − 100 = 684 N, still downward. So she goes on gaining speed, a little less quickly than at the start." },
+    { kind: "work", title: "How fast does a skydiver fall?", body: ["Drag that grows with speed is the reason why a skydiver does not fall faster and faster. Take one with a mass of 80 kg and with c = 0.25. Where does it end? The arrows in the sketch show the forces on her, drawn to scale."], sketch: {
+      kind: "pair", names: ["At 20 m/s", "At 56 m/s"],
+      left: { kind: "forces", on: "person", place: "air", forces: [{ label: "784 N", name: "weight", size: 784, angle: -90 }, { label: "100 N", name: "drag", size: 100, angle: 90, from: "top" }] },
+      right: { kind: "forces", on: "person", place: "air", forces: [{ label: "784 N", name: "weight", size: 784, angle: -90 }, { label: "784 N", name: "drag", size: 784, angle: 90 }], balanced: true },
+    }, lines: [
+      { do: "Weight: 80 × 9.8 = 784 N, all the time", why: "This is m g. It does not depend on how fast she falls, so the arrow down keeps its length.", point: ["left.weight"] },
+      { do: "At 20 m/s: drag 0.25 × 20² = 100 N", why: "The total force is 784 − 100 = 684 N, still downward. So she goes on gaining speed, a little less quickly than at the start.", point: ["+left.drag", "left.weight"] },
       { do: "At 40 m/s: drag 0.25 × 40² = 400 N", why: "Now 384 N are left. She still gets faster, but only about half as quickly as at the start." },
-      { do: "0.25 × v² = 784", why: "When the drag has grown as large as the weight, the total force is zero, and the speed stays where it is. This equation asks at what speed that is.", ask: "When does she stop getting faster?" },
-      { do: "v² = 784 / 0.25 = 3,136, so v = 56 m/s", why: "Divide by 0.25, then take the root. That is about 200 km/h." },
+      { do: "0.25 × v² = 784", why: "When the drag has grown as large as the weight, the total force is zero, and the speed stays where it is. This equation asks at what speed that is.", ask: "When does she stop getting faster?", point: ["+right"] },
+      { do: "v² = 784 / 0.25 = 3,136, so v = 56 m/s", why: "Divide by 0.25, then take the root. That is about 200 km/h.", point: ["right"] },
     ], end: "And the speed holds itself there. If she were faster, the drag would be larger than the weight and would slow her down. If she were slower, the weight would win and speed her up. She is moving fast, with no force left over." },
     { kind: "read", title: "Slow and sticky", body: [
       "For something small and slow, such as a bead sinking in shampoo, the rule changes. The shampoo is not thrown aside. It slides past in sticky layers. Push a stack of paper over from the side, and every sheet slides a little on the next. The shampoo does the same: the layer at the bead goes along with it, the next one a little slower, and so on, until far out it is at rest.",
@@ -60,13 +64,16 @@ export const LESSON: Lesson = {
     { kind: "try", title: "Push until it goes", body: ["A block lies on a level table and you push it sideways, harder and harder. The graph shows how friction answers. Change how hard the block presses down, and the two coefficients."],
       demo: { plot: "frictionpush" },
       saw: "While the block stays put, friction equals your push exactly. That is why it does not move. At 50 N it reaches its limit and lets go. After that friction is only 40 N, whatever your push, and the extra push speeds the block up." },
-    { kind: "work", title: "Work one through: a heavy crate", body: ["A 10 kg crate stands on a level floor. The coefficient is 0.5 at rest and 0.4 while sliding. You push it sideways with 60 N. Does it move, and if so, how quickly does it speed up?"], lines: [
-      { do: "Pressed together with m g = 10 × 9.8 = 98 N", why: "Both kinds of friction are a share of this force, so we need it first. The floor is level and holds up the whole weight." },
+    { kind: "work", title: "Work one through: a heavy crate", body: ["A 10 kg crate stands on a level floor. The coefficient is 0.5 at rest and 0.4 while sliding. You push it sideways with 60 N. Does it move, and if so, how quickly does it speed up?"], sketch: {
+      kind: "forces", on: "crate", place: "floor", moves: { label: "sliding", angle: 0 }, sum: "21 N",
+      forces: [{ label: "60 N", name: "push", size: 60, angle: 0 }, { label: "39 N", name: "friction", size: 39, angle: 180 }, { label: "98 N", name: "weight", size: 98, angle: -90 }, { label: "98 N", name: "floor", size: 98, angle: 90 }],
+    }, lines: [
+      { do: "Pressed together with m g = 10 × 9.8 = 98 N", why: "Both kinds of friction are a share of this force, so we need it first. The floor is level and holds up the whole weight: the arrow of the weight and the arrow of the floor are equally long.", point: ["weight", "floor"] },
       { do: "At rest, friction can give at most 0.5 × 98 = 49 N", why: "Can friction hold the crate? For that we need the coefficient at rest, because the crate has not moved yet." },
-      { do: "60 N is more than 49 N: the crate breaks loose", why: "Friction would have to give 60 N to hold it, and it cannot.", ask: "You push with 60 N. Can friction hold the crate?" },
-      { do: "Sliding friction: 0.4 × 98 = 39 N", why: "Now that it slides, the smaller coefficient counts. (Exactly it is 39.2, but nobody knows a friction coefficient that well.)" },
-      { do: "Total force: 60 − 39 = 21 N", why: "Your push goes forward, friction backward." },
-      { do: "Acceleration: 21 / 10 = 2.1 m/s²", why: "This is F = m a, with the total force, divided by the mass." },
+      { do: "60 N is more than 49 N: the crate breaks loose", why: "Friction would have to give 60 N to hold it, and it cannot.", ask: "You push with 60 N. Can friction hold the crate?", point: ["push", "+moves"] },
+      { do: "Sliding friction: 0.4 × 98 = 39 N", why: "Now that it slides, the smaller coefficient counts. (Exactly it is 39.2, but nobody knows a friction coefficient that well.)", point: ["+friction"] },
+      { do: "Total force: 60 − 39 = 21 N", why: "Your push goes forward, friction backward. What is left is the short arrow beside the crate.", point: ["push", "friction", "+sum"] },
+      { do: "Acceleration: 21 / 10 = 2.1 m/s²", why: "This is F = m a, with the total force, divided by the mass.", point: ["sum"] },
     ], end: "Keep to this order. Always ask first whether the thing slides at all, because the rule for friction is different in the two cases." },
     { kind: "ask", question: "Now you lean on the same crate with only 30 N, and it stays put. How large is the friction?", answer: 1, options: [
       { text: "49 N, because that is what friction can do at rest", why: "That is the most it can do. If it really pushed back with 49 N against your 30, the crate would start to move toward you." },
@@ -76,11 +83,11 @@ export const LESSON: Lesson = {
     { kind: "try", title: "Find the slipping point", body: ["Raise the ramp angle one step at a time and press Run. Find the angle where the block first slides. Then change the mass and try again."],
       demo: { module: "incline", params: { angle: 15, mass: 5, staticFriction: 0.5, kineticFriction: 0.4 }, sliders: ["angle", "mass"] },
       saw: "It lets go at about 27 degrees, whatever the mass. A heavier block is pulled harder, but it is also pressed harder, and the two cancel. The next step shows it line by line, and also where the 27 comes from." },
-    { kind: "work", title: "Why 27 degrees, whatever the mass", body: ["To see how, turn your map by the angle of the ramp, as Ben did in the last lesson. One direction runs down along the ramp, the other straight into it. The weight m g then has two parts: one tries to make the block slide, the other presses it on. How large are they?"], lines: [
-      { do: "The angle between the weight and the line into the ramp is θ", why: "On level ground the line into the ground points straight down, just as the weight does. Tilt the ground by θ, and this line tilts by θ with it. The weight still points straight down." },
-      { do: "Into the ramp: m g cos θ. Down the ramp: m g sin θ", why: "The weight is the long side of a right-angled triangle. The part into the ramp is next to the angle, so it takes the cosine. The part down the ramp is across from it, so it takes the sine. Check it with θ = 0: on level ground nothing pulls the block sideways, and sin 0° is 0.", ask: "Which of the two parts takes the cosine, and which the sine?" },
-      { do: "The most that friction can give: μ m g cos θ", why: "It is μ times the force that presses the block to the ramp, and only the part into the ramp presses." },
-      { do: "At the slipping angle: m g sin θ = μ m g cos θ", why: "The pull down the ramp has just reached the limit." },
+    { kind: "work", title: "Why 27 degrees, whatever the mass", body: ["To see how, turn your map by the angle of the ramp, as Ben did in the last lesson. One direction runs down along the ramp, the other straight into it. The weight m g then has two parts: one tries to make the block slide, the other presses it on. How large are they?"], sketch: { kind: "ramp", angle: 27, show: ["weight", "down", "into", "angle"] }, lines: [
+      { do: "The angle between the weight and the line into the ramp is θ", why: "On level ground the line into the ground points straight down, just as the weight does. Tilt the ground by θ, and this line tilts by θ with it. The weight still points straight down. So the angle at the foot of the ramp comes back inside the block, between the two arrows.", point: ["weight", "+into", "angle"] },
+      { do: "Into the ramp: m g cos θ. Down the ramp: m g sin θ", why: "The weight is the long side of a right-angled triangle. The part into the ramp is next to the angle, so it takes the cosine. The part down the ramp is across from it, so it takes the sine. Check it with θ = 0: on level ground nothing pulls the block sideways, and sin 0° is 0.", ask: "Which of the two parts takes the cosine, and which the sine?", point: ["weight", "+down", "into", "angle"] },
+      { do: "The most that friction can give: μ m g cos θ", why: "It is μ times the force that presses the block to the ramp, and only the part into the ramp presses.", point: ["into"] },
+      { do: "At the slipping angle: m g sin θ = μ m g cos θ", why: "The pull down the ramp has just reached the limit.", point: ["down", "into"] },
       { do: "μ = sin θ / cos θ", why: "The m g stands on both sides and cancels, and the mass is gone: twice the mass doubles the pull, and doubles the limit too. Then divide by cos θ. This quotient is called the tangent of the angle. It tells how steep the ramp is: how far up for each meter to the side." },
       { do: "26°: 0.438 / 0.899 = 0.49, and 27°: 0.454 / 0.891 = 0.51", why: "In the experiment μ was 0.5 at rest. At 26° the ramp does not reach that yet, and at 27° it is just past it. So this is where the block lets go." },
     ], end: "You can measure μ with a plank and a protractor. Tilt the plank until the thing slides, read off the angle, and take the tangent. No scales are needed." },
@@ -163,9 +170,9 @@ export const LESSON: Lesson = {
       { do: "g = G M / r², and the force is m g", why: "Gravity can be split the same way. A mass M makes a gravity field of size g = G M / r², and the force on a mass m there is m g. You have used a field for a long time without calling it one." },
     ], end: "Which way does the arrow E point? By agreement, the way a plus charge would be pushed: away from a plus, and toward a minus. A minus charge put there is pushed against the arrow." },
     { kind: "read", title: "Many charges, one field", body: [
-      "What if there are several charges around? Fields from several sources simply add as arrows, tip to tail or part by part. This is called superposition. The field of a thousand charges is the sum of a thousand simple ones, each as if the others were not there.",
+      "What if there are several charges around? Fields from several sources simply add as arrows, tip to tail or part by part. This is called superposition. The field of a thousand charges is the sum of a thousand simple ones, each as if the others were not there. The sketch does it for two, a plus and a minus charge. Each gives its own arrow at the marked place, and the thick arrow is their sum.",
       "It might have been otherwise. Two charges could have disturbed each other's work. So it must be measured. For electric fields in empty space every ordinary test agrees with it. For gravity it is very nearly true, and goes badly wrong only where gravity is enormous, as near a black hole.",
-    ] },
+    ], sketch: { kind: "charges", charges: [{ q: 1, at: [-1, 0] }, { q: -1, at: [1, 0] }], field: { at: [0.35, 1.7], label: "E" } } },
     { kind: "read", title: "Is a field a real thing?", body: [
       "Is a field only bookkeeping, a handy step on the way to the force? If nothing moved, you could say so.",
       "But wiggle a charge, and a distant one responds later, after the news has crossed the gap at the speed of light. Meanwhile something is on its way. It has left the first charge and has not yet come to the second. In the lesson on momentum we even had to count the momentum that it carries. So we take fields to be as real as things.",
@@ -178,15 +185,15 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "What a magnetic field does to a path", body: [
       "For now, two cases are enough. If the charge moves square across the field, the magnetic push has the size q v B: twice the speed, twice the push. If it moves along the field, or stands still, there is no push at all.",
-      "And a push at a right angle to the motion does no work. You know that from the last lesson: W = F · d is zero at a right angle. So a magnetic field by itself makes nothing faster or slower. It only bends the path.",
+      "And a push at a right angle to the motion does no work. You know that from the last lesson: W = F · d is zero at a right angle. So a magnetic field by itself makes nothing faster or slower. It only bends the path. In the sketch the field points straight into the picture, which the small crosses stand for: one sees the tail of an arrow. The push is always square to the velocity, so the path becomes a circle.",
       "With E, B and F = m a you can work out the path of a charge. The picture on an old television was painted this way: a beam of electrons, bent left and right by magnetic fields.",
-    ] },
-    { kind: "work", title: "Work one through: a beam between two plates", body: ["Let us follow a charge. An electron flies level at 2 × 10⁷ m/s and passes between two flat plates, 4 cm long. Between them is a steady field of 10,000 N/C, straight across its path. How far is the electron pushed aside by the time it leaves?"], lines: [
-      { do: "F = q E = 1.6 × 10⁻¹⁹ × 10⁴ = 1.6 × 10⁻¹⁵ N", why: "First the force. The charge of an electron has the size 1.6 × 10⁻¹⁹ C, and 10,000 is 10⁴. The charge is minus, so the push points against the field." },
+    ], sketch: { kind: "bend", field: "into", charge: "+" } },
+    { kind: "work", title: "Work one through: a beam between two plates", body: ["Let us follow a charge. An electron flies level at 2 × 10⁷ m/s and passes between two flat plates, 4 cm long. Between them is a steady field of 10,000 N/C, straight across its path. How far is the electron pushed aside by the time it leaves?"], sketch: { kind: "plates", beam: "−", labels: { path: "path" }, rough: "The bend is drawn much too large." }, lines: [
+      { do: "F = q E = 1.6 × 10⁻¹⁹ × 10⁴ = 1.6 × 10⁻¹⁵ N", why: "First the force. The charge of an electron has the size 1.6 × 10⁻¹⁹ C, and 10,000 is 10⁴. The charge is minus, so the push points against the field: up in the sketch.", point: ["field", "path"] },
       { do: "a = 1.6 × 10⁻¹⁵ / (9.1 × 10⁻³¹) = 1.76 × 10¹⁵ m/s²", why: "The force sounds like nothing. But the mass is only 9.1 × 10⁻³¹ kg, so a = F / m is gigantic. 1.6 / 9.1 is 0.176, and −15 − (−31) = 16, and 0.176 × 10¹⁶ is 1.76 × 10¹⁵.", ask: "The force is tiny. Is the acceleration tiny too?" },
       { do: "Its weight we leave out", why: "Gravity gives every thing 9.8 m/s². The field gives it more than a hundred million million times as much. So nobody could see the difference." },
       { do: "Time between the plates: 0.04 / (2 × 10⁷) = 2 × 10⁻⁹ s", why: "Nothing pushes the electron forward or back, so it covers the 4 cm at its steady speed." },
-      { do: "Aside: ½ a t² = ½ × 1.76 × 10¹⁵ × 4 × 10⁻¹⁸ = 0.0035 m", why: "Now it is a thrown ball turned on its side: steady motion one way, steady acceleration across. The square of 2 × 10⁻⁹ is 4 × 10⁻¹⁸. Then ½ × 1.76 × 4 is 3.5, and 15 − 18 = −3. So it is 3.5 × 10⁻³ m, or 3.5 mm." },
+      { do: "Aside: ½ a t² = ½ × 1.76 × 10¹⁵ × 4 × 10⁻¹⁸ = 0.0035 m", why: "Now it is a thrown ball turned on its side: steady motion one way, steady acceleration across. The dotted line is the way without a field. The square of 2 × 10⁻⁹ is 4 × 10⁻¹⁸. Then ½ × 1.76 × 4 is 3.5, and 15 − 18 = −3. So it is 3.5 × 10⁻³ m, or 3.5 mm.", point: ["path"] },
     ], end: "After the plates it flies straight on at a slant, so 20 cm farther along it is already nearly 4 cm off. Old measuring screens drew their curves in just this way. The field between the plates followed whatever was to be measured, and the bright spot on the screen followed the field." },
     { kind: "work", title: "Going deeper: behind the plates", body: ["Where do the 4 cm come from? After the plates there is no field any more. The electron flies on to a screen, 20 cm farther along."], lines: [
       { do: "Speed aside when it leaves: a t = 1.76 × 10¹⁵ × 2 × 10⁻⁹ = 3.5 × 10⁶ m/s", why: "It gained speed to the side all the time it was between the plates." },
@@ -221,17 +228,32 @@ export const LESSON: Lesson = {
     { kind: "work", title: "Work one through: a key on a string", body: [
       "A key hangs on a string from the roof of a car. The car speeds up steadily at 2 m/s². The string no longer hangs straight down. Which way does it lean, and how far? Take g = 10 m/s², and call the mass of the key m.",
       "First from the sidewalk, with real forces only. There are just two: gravity, and the pull of the string.",
-    ], lines: [
-      { do: "Something pulls the key forward", why: "The key speeds up along with the car, and that takes a force. Only the string can do that, since gravity points straight down." },
-      { do: "So the key hangs back, with the string slanting forward and up from it", why: "A string can pull only along itself. To pull the key forward, it must lead forward.", ask: "The string has to pull the key up and forward. So where does the key hang?" },
-      { do: "Upward part of the pull: m × 10. Forward part: m × 2", why: "The upward part carries the weight, since the key moves neither up nor down. The forward part speeds up the key. This is F = m a with the 2 m/s² of the car." },
-      { do: "2 forward for every 10 up", why: "These are the two parts of one arrow, and the string lies along this arrow." },
+    ], sketch: {
+      kind: "free", shows: "A key that hangs on a string from the roof of a car. The car speeds up to the right, and the string slants up and to the right from the key", points: { roof: [5, 8], key: [4.212, 4.06] },
+      parts: [
+        { line: [[1.6, 0.3], [1.6, 8], [7.6, 8], [7.6, 0.3]], closed: true, fill: true, tone: "blue", name: "car" }, { thing: "wheel", at: [2.9, 0.2], size: 1.3, name: "car" }, { thing: "wheel", at: [6.3, 0.2], size: 1.3, name: "car" },
+      { arrow: [[8.1, 5.6], [9.8, 5.6]], dash: true, weight: "thin", label: "2 m/s²", side: "above", name: "car" }, { line: "roof key", name: "string" },
+        { arrow: ["key", [4.212, 6.86]], tone: "gold", label: "m × 10", side: "left", name: "up" }, { arrow: [[4.212, 6.86], [4.772, 6.86]], tone: "purple", label: "m × 2", side: "above", name: "forward" },
+        { arrow: ["key", [4.772, 6.86]], tone: "orange", label: "pull", side: "right", name: "pull" }, { arrow: ["key", [4.212, 1.26]], tone: "blue", label: "m × 10", side: "right", name: "gravity" }, { dot: "key", size: 1.6, label: "key", side: "left", name: "key" },
+      ],
+    }, lines: [
+      { do: "Something pulls the key forward", why: "The key speeds up along with the car, and that takes a force. Only the string can do that, since gravity points straight down.", point: ["pull", "string"] },
+      { do: "So the key hangs back, with the string slanting forward and up from it", why: "A string can pull only along itself. To pull the key forward, it must lead forward. In the sketch the car drives to the right.", ask: "The string has to pull the key up and forward. So where does the key hang?" },
+      { do: "Upward part of the pull: m × 10. Forward part: m × 2", why: "The upward part carries the weight, since the key moves neither up nor down. The forward part speeds up the key. This is F = m a with the 2 m/s² of the car.", point: ["+up", "+forward", "gravity"] },
+      { do: "2 forward for every 10 up", why: "These are the two parts of one arrow, and the string lies along this arrow.", point: ["up", "forward", "pull", "string"] },
     ], end: "So the string leans 2 cm back for every 10 cm down." },
-    { kind: "work", title: "The same key, seen from inside", body: ["Now from inside the car. You sit next to the key, and for you it hangs still at its slant. Let us use the pretended force."], lines: [
-      { do: "All the forces on the key must add up to zero", why: "Here the key hangs still, so a′ is zero. And m a′ is the total, the extra force included." },
-      { do: "Gravity pulls down with m × 10, the pretended force −m A backward with m × 2", why: "Gravity is the same as before. The car speeds up forward with A = 2, so the extra force points backward." },
-      { do: "Together: 2 back for every 10 down", why: "Add them as arrows, part by part." },
-      { do: "The string lines up with this total: 2 cm back for every 10 cm down", why: "It has to hold against both at once, and it can pull only along itself. The answers agree, as they must.", ask: "Which way must the string run to hold against both?" },
+    { kind: "work", title: "The same key, seen from inside", body: ["Now from inside the car. You sit next to the key, and for you it hangs still at its slant. Let us use the pretended force."], sketch: {
+      kind: "free", shows: "The same key in the same car, seen from inside: the string slants, and the key hangs still", points: { roof: [5, 8], key: [4.212, 4.06], total: [3.572, 0.86] },
+      parts: [
+        { line: [[1.6, 0.3], [1.6, 8], [7.6, 8], [7.6, 0.3]], closed: true, fill: true, tone: "blue", name: "car" }, { line: "roof key", name: "string" }, { line: [[4.212, 0.86], "total"], dash: true, tone: "quiet", name: "total" }, { line: [[3.572, 4.06], "total"], dash: true, tone: "quiet", name: "total" },
+        { arrow: ["key", [4.212, 0.86]], tone: "blue", label: "m × 10", side: "right", name: "gravity" }, { arrow: ["key", [3.572, 4.06]], tone: "purple", label: "m × 2", side: "left", name: "pretended" },
+        { arrow: "key total", tone: "orange", label: "together", side: "left", name: "total" }, { arrow: ["key", [4.7, 6.5]], tone: "gold", label: "string", side: "right", name: "hold" }, { dot: "key", size: 1.6, name: "key" },
+      ],
+    }, lines: [
+      { do: "All the forces on the key must add up to zero", why: "Here the key hangs still, so a′ is zero. And m a′ is the total, the extra force included.", point: ["key"] },
+      { do: "Gravity pulls down with m × 10, the pretended force −m A backward with m × 2", why: "Gravity is the same as before. The car speeds up forward with A = 2, so the extra force points backward.", point: ["+gravity", "+pretended"] },
+      { do: "Together: 2 back for every 10 down", why: "Add them as arrows, part by part.", point: ["gravity", "pretended", "+total"] },
+      { do: "The string lines up with this total: 2 cm back for every 10 cm down", why: "It has to hold against both at once, and it can pull only along itself. The answers agree, as they must.", ask: "Which way must the string run to hold against both?", point: ["+hold", "total"] },
     ], end: "The second way was shorter, and that is the whole use of pseudo forces. Notice that m dropped out. Both pulls have the m in them, so only 2 to 10 is left. A heavy key and a light one hang at the same slant, just as if down itself had tilted." },
     { kind: "ask", question: "In a car turning left, your bag slides to the right across the seat. Seen from the sidewalk, what happened?", answer: 2, options: [
       { text: "A force pushed the bag right", why: "Look for what could be pushing it. There is nothing there." },
@@ -241,8 +263,12 @@ export const LESSON: Lesson = {
     { kind: "read", title: "When down has tilted", body: [
       "Stay in the car with the slanted key. For everybody inside, down now points along the string: 10 down and 2 back. Whatever hangs or lies loose in the car follows it. And water?",
       "Still water lies square to down. That is what level means. If its surface were not square to the pull, a part of the pull would point along the surface, and the water would flow that way until nothing was left of that part.",
-      "So in the speeding car the water stands slanted, and it is higher at the back. How steep? The surface is square to the string. Take the picture of the string and give it a quarter turn. Then the 10 down become 10 along the floor, and the 2 back become 2 up. So the water rises 2 cm for every 10 cm toward the back. In letters, the slope of the surface is A / g.",
-    ] },
+      "So in the speeding car the water stands slanted, and it is higher at the back. How steep? The surface is square to the string. Look at the small triangle that the string makes with the upright line, 10 down and 2 back, and give it a quarter turn. Then the 10 down become 10 along the floor, and the 2 back become 2 up. So the water rises 2 cm for every 10 cm toward the back. In letters, the slope of the surface is A / g.",
+    ], sketch: { after: 2, kind: "free", shows: "A slanted string above a tank of water whose surface slants just as much. The car speeds up to the right", points: { roof: [5.6, 10.6], key: [4.6, 5.6], back: [0, 4], front: [10, 2] }, parts: [
+      { line: [[0, 0], [10, 0], "front", "back"], closed: true, fill: true, tone: "blue", weight: "none", name: "water" }, { line: [[0, 5], [0, 0], [10, 0], [10, 5]], name: "tank" }, { line: "back front", tone: "blue", weight: "thick", name: "water" },
+      { line: [[0, 2], "front"], dash: true, tone: "quiet", label: "10 cm", side: "below", name: "slope" }, { line: [[0, 2], "back"], tone: "orange", weight: "thick", label: "2 cm", side: "left", name: "slope" },
+      { ground: [[8, 10.6], [3, 10.6]] }, { line: "roof key", name: "string" }, { dot: "key", size: 1.6, name: "string" }, { line: ["roof", [5.6, 5.6]], dash: true, tone: "quiet", label: "10", side: "right", name: "string" }, { line: [[5.6, 5.6], "key"], tone: "orange", weight: "thick", label: "2", side: "below", name: "string" },
+    ] } },
     { kind: "number", question: "A fish tank 40 cm long stands in a van that speeds up steadily at 2.5 m/s². With g = 10 m/s², how much higher does the water stand at the back end than at the front?", answer: 10, unit: "cm", hint: "In the van there is a pull m g down and a pretended pull m A backward. The surface tilts so that its slope is A / g.", why: "The slope is 2.5 / 10, a quarter, and a quarter of 40 cm is 10 cm. The surface sets itself at right angles to the total of the two pulls." },
     { kind: "ask", question: "A helium balloon floats on a string in a car with all windows shut. The car speeds up forward. Which way does the balloon lean?", answer: 2, options: [
       { text: "Backward, like the key", why: "The key hangs along the new “down”, which is tilted backward. But a balloon does not hang. Which way does it float when the car is parked?" },

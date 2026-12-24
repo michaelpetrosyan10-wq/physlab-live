@@ -1,0 +1,1555 @@
+import { area, type Case, fromCases, solve } from "../tools";
+import type { Idea, LessonCoach, Made, Mistake } from "../types";
+import { CHARGE, ELECTRON, HBAR, LIGHT, num, PEOPLE, PLANCK, raised, round } from "../write";
+
+const mistakes: Mistake[] = [
+  {
+    id: "little-ball", habit: "picture", name: "Saw the electron as a little ball",
+    thinking: "You pictured the electron as a tiny ball, and for a ball your answer makes sense. A ball stays behind a hill that is too high for it, sits in one place at a time, and can only push things by bumping into them.",
+    why: [
+      "Put the ball to the test. Behind a hill that is too high, a ball stays for good. The nitrogen in ammonia sits behind such a hill, far too high for it. And yet it goes over and back billions of times a second, and radio receivers pick up that rhythm. Something crosses a hill that no ball could cross, and the electron does the same.",
+      "Bumps would also work the same way in the added and in the subtracted mixture. In nature the first holds the protons together and the second drives them apart. So bumps cannot be what decides.",
+    ],
+    fix: "Think of two amplitudes, one for each home, with a link that feeds one into the other. Then ask what that does to the energy.",
+    always: "Ask what the energy does, not where the little ball is.",
+  },
+  {
+    id: "one-or-other", habit: "everyday", name: "Thought it must be one or the other",
+    thinking: "Everything you have ever held was in one state at a time. So a thing with two states seems to be in one of them and to hide it from us, or to jump between them too fast to see.",
+    why: [
+      "Benzene puts this to the test. If each molecule had one of the two pictures, it would have long and short bonds in turn. X-rays find six equal ones. If it jumped, its energy would still be that of a picture. Measured, it is 1.6 eV lower than either.",
+      "A chord may help. When two notes sound together, the air does not switch between them. It moves in one way that has both in it.",
+    ],
+    fix: "Take the mixture as a state of its own. The two pictures are only the words that we use to describe it.",
+    always: "A mixture is one steady state, with an energy of its own.",
+  },
+  {
+    id: "familiar-force", habit: "cause", name: "Blamed a force you know",
+    thinking: "Two things pull together or push apart, so there should be a force with a name behind it. Gravity, magnets and electric charges are the ones we know, so you took one from that list.",
+    why: [
+      "Check the sizes. Gravity between two protons is about 10³⁶ times weaker than the electric force between them. The magnets of two electrons in a molecule are worth about 0.0001 eV. A bond is worth several eV.",
+      "A force is the slope of an energy. Wherever the energy of the whole falls as two things come closer, they are drawn together, whatever that energy is made of. Here the link decides how low it can get.",
+    ],
+    fix: "Ask how the energy of the whole changes with the distance. It is pushed the way in which the energy falls.",
+    always: "Look for the slope of the energy, and compare sizes before you blame a force.",
+  },
+  {
+    id: "more-is-stronger", habit: "everyday", name: "More electrons, more glue",
+    thinking: "One shared electron makes a bond, and two make a stronger one. So it seems that electrons are a kind of glue, and that every further one adds to the hold.",
+    why: [
+      "Try it with helium. Two atoms bring four electrons, twice as many as two hydrogens. If electrons were glue, helium would hold together twice as well. But helium is a gas of single atoms, and no other gas is so hard to make liquid.",
+      "The low level has room for two electrons, with opposite spins. The next two must go into the upper level, and there they lose at least as much as the first two have gained.",
+    ],
+    fix: "Fill the levels from the bottom, two electrons to each. Then add up what the lower ones gain and the upper ones cost.",
+    always: "Two electrons to a level. Then count what the upper ones cost.",
+  },
+  {
+    id: "one-part-only", habit: "part", name: "Left one piece out",
+    thinking: "You worked with the piece that stands out, and that piece is right. Another one was easy to overlook, because the question mentions it more quietly, or because it was hidden in a word like \"each\" or \"swap\".",
+    why: [
+      "Try the pieces one at a time. Two states 5 eV from the middle, without a link, stay at 5. Two equal states with a link of 1 eV lie 1 from the middle. With both you get 5.1. Leave out either piece, and you have described another world.",
+      "It is the same with a swap of two electrons. The places are exchanged and the spins are exchanged. Half a swap is not a swap.",
+    ],
+    fix: "Go through the question once more and write down every number and every condition. Each one is there for a reason.",
+    always: "List all the pieces first, and tick them off as you use them.",
+  },
+  {
+    id: "added-plainly", habit: "adding", name: "Added where a triangle belongs",
+    thinking: "There are two effects, the difference and the link, so you let each give its full share, like two prices on a bill. It feels natural that a link of 1 eV should always be worth 1 eV.",
+    why: [
+      "Take a difference of 10 and a link of 1. The level lies 10.05 from the middle, not 11. Square it and see: 10.05² is 101, and that is 100 + 1. It is the squares that add.",
+      "Walk 10 steps east and then 1 step north. You are hardly farther from the start than after the 10 steps alone. The difference and the link stand at a right angle in just this way.",
+    ],
+    fix: "Draw a right triangle with D and A as the short sides. The long side tells how far the levels lie from the middle.",
+    always: "Difference and link: square both, add, take the root.",
+  },
+  {
+    id: "half-the-gap", habit: "names", name: "Mixed up a whole and its half",
+    thinking: "Much in this lesson comes as a whole and as a half: from level to level and from the middle to a level, a whole angle and half of it, a full swing and the way over. You used one where the other belongs. Everyone who works with two levels does this now and then.",
+    why: [
+      "Draw three lines: the middle, one level above it and one below. From the middle to a level is one step, which is A, or D, or μB. From level to level is two steps.",
+      "A photon lifts the molecule from level to level, so it must bring 2A. But what sharing gains is counted from the middle, so that is A. In ammonia A is 0.00005 eV and the gap is 0.0001 eV, and it is the gap that makes the 24 gigahertz.",
+      "With a spin in a sideways field it is alike. A full turn brings it from up to up again. Half a turn brings it to down.",
+    ],
+    fix: "Sketch the three lines and mark on them what is given and what is asked.",
+    always: "Draw the middle and the two levels, then ask: one step or two?",
+  },
+  {
+    id: "stopped-early", habit: "reading", name: "Stopped one step early",
+    thinking: "What you found is true, and you need it on the way. After some work it feels like the end. But the question asks for what comes after it, or for the other part of it.",
+    why: [
+      "Take homes 5 eV above and below the middle, with a link of 1 eV. The long side is 5.1. That is where the level lies. If you call it the gain, these two would gain five times as much as two equal homes with the same link, and that cannot be.",
+      "Or take benzene. The picture promises 360 kJ, and that is a true number. But nobody has looked at the measurement yet, so it cannot say how tough benzene is.",
+    ],
+    fix: "Say in words what your number is. Then read the last sentence of the question again and compare.",
+    always: "Name your number, then read the last sentence once more.",
+  },
+  {
+    id: "upside-down", habit: "sums", name: "Turned the rule over",
+    thinking: "You had the right numbers and put them together the wrong way around. When a rule says \"the more of this, the less of that\", this happens easily, because we expect more to give more.",
+    why: [
+      "Test it with an extreme. A photon has no mass, and electricity reaches to the stars. So less mass must mean more reach. If your way gives the heavy particle the longer reach, it is turned over.",
+      "The same with light. Blue light has more energy than red light, and it has the shorter wave. More energy, shorter wave.",
+    ],
+    fix: "Before you trust a rule, say it in words: if this gets larger, does that get larger or smaller?",
+    always: "Make one number huge and see which way the answer goes.",
+  },
+  {
+    id: "wrong-power", habit: "scaling", name: "Let it change at the wrong pace",
+    thinking: "You knew that one thing changes with the other, but took the wrong pace for it: evenly where it goes with the square or by factors, or with the square where it goes evenly. Or a square or a root was forgotten on the way.",
+    why: [
+      "Three paces turn up in this lesson. The turning of a spin goes evenly with the field: twice the field, twice as fast. A chance is an amplitude squared: 3/5 becomes 9/25. And a wave in forbidden country goes by factors: 37 percent after one step, 14 after two, 5 after three.",
+      "Mix them up and you soon get nonsense. If the wave lost the same 63 percent of the start in every step, nothing would be left after two, and no molecule could hold together.",
+    ],
+    fix: "Before you scale anything, say which kind of rule it is.",
+    always: "Evenly, squared, or by factors? Say it before you calculate.",
+  },
+  {
+    id: "seen-is-swallowed", habit: "cause", name: "Took the swallowed color for the seen one",
+    thinking: "A dye that works on red light sounds like a red dye. The number that comes out of the calculation is a color, and it is tempting to see the cloth in it.",
+    why: [
+      "Follow the light. White light falls on the cloth. The red stays in it, and your eye gets what is left. Leaves do the same: they swallow red and blue light for their work, and you see the green that they send back.",
+      "Or look at a red lamp through a sheet of blue glass. It turns dark. Blue glass is blue because it swallows the red.",
+    ],
+    fix: "Take the swallowed color out of white light, and ask what remains.",
+    always: "What is swallowed is missing. You see the rest.",
+  },
+  {
+    id: "average-is-answer", habit: "names", name: "Took the average for an answer",
+    thinking: "Halfway between two states you expected a value halfway between, such as zero between −μB and +μB. For the average of many tries that is right.",
+    why: [
+      "Toss a coin, and count heads as 1 and tails as 0. The average is one half. But no single toss ever shows half a head.",
+      "Send spins that stand across the field through a magnet that sorts them, and look where they land. Half go up and half go down. The place in the middle, where zero would be, stays empty.",
+    ],
+    fix: "Ask which values a single measurement can give. Then ask how often each one comes.",
+    always: "One try gives one of the definite values. Only the average lies between.",
+  },
+  {
+    id: "compass-pull", habit: "everyday", name: "Expected the field to pull it into line",
+    thinking: "A compass needle turns until it points along the field, and there it stays. A spin is a little magnet too, so the field should pull it into line in the same way.",
+    why: [
+      "Watch a compass closely. The needle swings to and fro at first. It comes to rest only because rubbing takes its energy away. Without any rubbing it would go on swinging.",
+      "A spin has nothing to rub on, and it behaves like a top. Gravity pulls on a leaning top, and yet it does not fall over. It goes around. So does a spin: around the field, always at the same tilt.",
+    ],
+    fix: "Draw the field as an axis, and let the spin go around it at a fixed angle.",
+    always: "A spin goes around the field. It does not fall into line.",
+  },
+  {
+    id: "fast-and-far", habit: "names", name: "Mixed up how fast and how far",
+    thinking: "A stronger field does more. So it seems that it must also carry the spin farther over. It does do more of something: everything goes faster.",
+    why: [
+      "Think of a clock. If you make it run twice as fast, its hand does not get longer. The strength of the field is the speed of the hand. The direction of the field is what the hand goes around.",
+      "Look at the lesson's graph with the field at 45° from up. At most half goes over, whether the field has 1 or 2 thousandths of a tesla. With 2 it only gets there in half the time.",
+    ],
+    fix: "Ask two questions one after the other. Where does the field point? That tells how far. How strong is it? That tells how fast.",
+    always: "Strength sets the pace. Direction sets how far.",
+  },
+  {
+    id: "heat-means-tough", habit: "direction", name: "Took more heat for a tougher molecule",
+    thinking: "A lot of heat sounds like a lot of strength, so a molecule that gives more seems to be the tougher one. Then the missing heat ends up on the wrong side.",
+    why: [
+      "Let two balls roll into the same valley. The one that arrives faster has started higher. In the same way a molecule that gives out much heat, on the way to the same end product, has started high. And from high up it is easily brought down.",
+      "Benzene gives only 208 kJ where 360 were promised. It had less to give, because it already lay lower. That is just why it is hard to attack.",
+    ],
+    fix: "Draw the common end at the bottom, and draw each start as high above it as the heat it gives out.",
+    always: "Same end: less heat out means it started lower.",
+  },
+  {
+    id: "lost-sign", habit: "direction", name: "Lost a minus sign",
+    thinking: "The pieces are right, and one of them went in the other way around: plus for minus, higher for lower, or parallel for opposite. With one level above and one below, and with mixtures that differ only by a minus, that is easily done.",
+    why: [
+      "Here a sign decides whether there is a molecule at all. E₀ − A holds two protons together, and E₀ + A drives them apart.",
+      "It is the same with a swap. \"Up, down\" minus \"down, up\" turns into minus itself when you exchange the two. Put a plus in the middle, and it stays as it is.",
+    ],
+    fix: "Say in words whether the thing must come out higher or lower, or change its sign or keep it. Then compare with what you wrote.",
+    always: "Say in words which way it goes, and only then look at the sign.",
+  },
+];
+
+/** The lowest or the highest average energy that any mixture of two linked states has, found by trying the mixtures one after another. */
+const tryMixtures = (first: number, second: number, link: number, best: (a: number, b: number) => number) => {
+  let found = first;
+  for (let i = 1; i < 6000; i++) { const c = Math.cos((Math.PI * i) / 6000), s = Math.sin((Math.PI * i) / 6000); found = best(found, first * c * c + second * s * s - 2 * link * c * s); }
+  return found;
+};
+/** Lets the law of change work in small steps, starting surely in state 1. Energies are counted in ħ per unit of time. `see` is told the chance for state 2 after each step. */
+const follow = (first: number, second: number, link: number, time: number, see?: (chance: number) => void) => {
+  const rate = ([a, b, c, d]: number[]) => [first * b - link * d, link * c - first * a, second * d - link * b, link * a - second * c];
+  const steps = Math.ceil(40 * time * (Math.abs(first) + Math.abs(second) + link)) + 200, dt = time / steps;
+  let z = [1, 0, 0, 0];
+  const go = (by: number[], much: number) => z.map((q, i) => q + by[i] * much);
+  for (let i = 0; i < steps; i++) {
+    const k1 = rate(z), k2 = rate(go(k1, dt / 2)), k3 = rate(go(k2, dt / 2)), k4 = rate(go(k3, dt));
+    z = z.map((q, j) => q + (dt * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])) / 6);
+    see?.(z[2] ** 2 + z[3] ** 2);
+  }
+  return z[2] ** 2 + z[3] ** 2;
+};
+/** The most that ever goes over, read off while the law of change runs for at least one full swing. */
+const mostOver = (half: number, link: number) => { let most = 0; follow(half, -half, link, Math.PI / link, (c) => { most = Math.max(most, c); }); return most; };
+/** Right triangles in whole numbers: two short sides and the long one. */
+const TRIPLES = [[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10], [8, 15, 17], [15, 8, 17], [7, 24, 25], [24, 7, 25], [9, 12, 15], [12, 9, 15], [20, 21, 29], [21, 20, 29], [12, 16, 20], [16, 12, 20]] as const;
+/** Planck's constant in millionths of an eV times billionths of a second, rounded as in the questions, and the exact one divided by 2π for the proofs. */
+const H = 4.14, HB = 4.1357 / (2 * Math.PI);
+
+const sharedBond: Idea = {
+  id: "shared-bond", name: "Why sharing makes a bond", concept: true,
+  spot: "One electron and two atoms, or anything else that can leak from one home to another. You are asked what pulls together, what pushes apart, or how the distance matters.",
+  teach: [
+    "Two neighbors share one snow shovel. If they live door to door, it goes back and forth all day, and both are well off. If they live a day's walk apart, sharing is worth nothing. So it pays to move closer. Nobody pulls them together. They end up close because being close is worth something.",
+    "The electron shares itself between two protons in much the same way. How well it gets across is the link A. In the added mixture the sharing brings the energy down by A. At 0.2 nanometers the pair lies 1.4 eV below an atom and a far proton. At 0.14 nanometers it lies 2.4 eV below. Closer is cheaper, and where the energy falls, things are pushed. That push is the bond.",
+    "Then why do they not fall into each other? Because the two protons also repel, and very close up this rises faster than the sharing gains. At 0.08 nanometers the energy is back up to −2.3 eV. So there is a lowest point in between, at 0.106 nanometers, and there the pair settles.",
+    "Everything hangs on the link. It is made by a wave that dies away in forbidden country, by the same factor in every step. Twice as far apart is therefore not half as strong, but very much weaker. And in the subtracted mixture the same link brings the energy up, so there the two fly apart.",
+  ],
+  see: {
+    demo: { plot: "ionbond" },
+    guess: "Read off the lowest point of the lower curve with the full link: 2.8 eV below zero. Now make the link half as strong. Will the bond be half as deep? Guess, then slide the link to 50% and look for the new lowest point.",
+    saw: "It is only about 0.7 eV deep, a quarter and not a half, and it lies farther out, near 0.17 nm. With half the link the repulsion of the protons wins much earlier. So a bond is very sensitive to how well the electron gets across.",
+  },
+  plan: [
+    "Name the two homes and what goes between them.",
+    "Ask what the change does to the link: closer, or an easier hill, makes it larger.",
+    "Choose the mixture. Added lies at E₀ − A, subtracted at E₀ + A.",
+    "See which way the energy falls. That is the way things are pushed.",
+    "Remember that E₀ rises steeply when the two protons come very close.",
+  ],
+  say: {
+    ask: "How can one electron hold two protons together, when protons push each other away?",
+    points: ["The electron can be with either proton, and there is an amplitude to go across", "In the added mixture the energy lies lower than in either home", "The closer the protons, the stronger the link and the lower the energy", "Very close up the repulsion wins, so they stay at a certain distance"],
+    model: "The electron does not belong to one proton. It is in a mixture of both homes, and in the added mixture its energy lies lower than in either home alone. The closer the protons are, the more easily it gets across and the lower the energy falls. So they are drawn together, until their own repulsion rises faster than the sharing gains. There they stay.",
+  },
+  step: "So that is a bond",
+  before: { lesson: "maser", what: "the two mixtures of ammonia, one above and one below the middle" },
+  make: fromCases({
+    1: [
+      (r) => {
+        const [thing, hill, home] = r.pick([["The electron of a hydrogen atom", "a hill of energy to a bare proton 0.5 nm away", "at the other proton"], ["The nitrogen of an ammonia molecule", "the hill in the middle of the three hydrogens", "on the other side"], ["A proton that sits at one of two equal oxygens in a small molecule", "a low hill between the two", "at the other oxygen"], ["An electron in a tiny box on a chip", "a thin wall to a second box", "in the second box"]] as const);
+        return {
+          question: `${thing} faces ${hill}. It has too little energy to get over. Can it ever be found ${home}?`,
+          right: ["Yes, because its wave reaches through the hill", "Inside the hill the wave dies away, but it does not stop. What is left of it on the far side is the amplitude to be there."],
+          wrong: [["No, because it lacks the energy", "A ball would stay for good. A wave only dies away in forbidden country, and through a thin hill something is left.", "little-ball"], ["Only if something gives it the energy first", "That is another way over, and heat can do it. But it is not needed. The wave leaks through without any help.", "little-ball"]],
+          solution: ["For a ball the answer would be no: too little energy, no way over.", "But the wave does not end at the foot of the hill. It dies away by the same factor in every step.", `The hill is thin, so a little is left on the far side. That is an amplitude to be found ${home}.`],
+          sense: "Whether it matters depends on the thickness. Through a thick hill so little is left that you could wait forever.",
+          because: "Such crossings are measured: without them ammonia would have one level where the experiment finds two.",
+        };
+      },
+      (r) => {
+        const [near, far] = r.pick([[0.12, 0.2], [0.14, 0.24], [0.16, 0.3], [0.14, 0.2], [0.12, 0.16]] as const);
+        return {
+          question: `The two protons of H₂⁺ are moved from ${far} nm apart to ${near} nm, and the electron stays in the added mixture. What happens to the link and to the energy?`,
+          right: ["The link grows and the energy falls", "The electron has a shorter way to go, so more of its wave arrives. And the energy of the added mixture is E₀ − A, so a larger A brings it down."],
+          wrong: [["The link grows and the energy rises", "The link does grow. But in the added mixture it is taken away from E₀, so the energy goes down.", "lost-sign"], ["The link shrinks and the energy rises", "The link is not a string that gets weaker when it is slack. It is how easily the electron gets across, and a shorter way is easier.", "upside-down"]],
+          solution: [`At ${near} nm the electron has a shorter way from one proton to the other than at ${far} nm.`, "The wave dies away less on the way, so the link A grows.", "The added mixture has the energy E₀ − A, and that falls."],
+          sense: "This holds down to 0.106 nm. Closer than that, the repulsion of the protons takes over.",
+          because: `Let the protons go at ${far} nm, and they move toward each other by themselves. Nothing that starts from rest moves by itself to where its energy is higher.`,
+        };
+      },
+      (r) => {
+        const [a, b, e] = r.pick([["a hydrogen atom and a proton", "protons", "the electron"], ["a cesium atom and a cesium ion", "ions", "the outer electron"], ["a lithium atom and a lithium ion", "ions", "the outer electron"], ["a sodium atom and a sodium ion", "ions", "the outer electron"]] as const);
+        return {
+          question: `You bring ${a} close together and wait until ${e} is in the lowest state of the pair. At which of the two is it now?`,
+          right: [`At either one with equal chance, in one steady mixture`, "The two homes are alike, so the state of lowest energy uses both of them equally."],
+          wrong: [["At the one where it started, because it belongs there", "In the lowest state nothing is left of where it started. Nothing tells the one home from the other, so neither can be preferred.", "one-or-other"], ["First at one and then at the other, back and forth", "That would happen if you had just put it at one of them. In the lowest state nothing changes with time.", "one-or-other"]],
+          solution: [`The two ${b} are alike, so the electron has the same energy E₀ at each.`, "With a link the states of definite energy are the added and the subtracted mixture.", "In both, the two amplitudes are equally large, so the chance is one half for each side."],
+          sense: "Nothing in the pair could tell you which side is which, so the answer has to be fair to both.",
+          because: `Turn the pair around, and the ${b} have changed places, but nothing you can measure is different. So neither can have more than half.`,
+        };
+      },
+      (r) => {
+        const [near, e1, far, e2] = r.pick([[0.14, "−2.43", 0.2, "−1.42"], [0.16, "−2.09", 0.24, "−0.90"], [0.12, "−2.71", 0.16, "−2.09"], [0.2, "−1.42", 0.3, "−0.41"]] as const);
+        return {
+          question: `The energy of a pair of protons that share an electron is ${e1} eV at ${near} nm and ${e2} eV at ${far} nm. In between it changes smoothly. Which way are the protons pushed there?`,
+          right: ["Toward each other", "The energy is lower where they are closer, and things are pushed the way the energy falls."],
+          wrong: [["Away from each other, because the energy is below zero", "Below zero only says that they are held. What pushes is the slope, and the energy falls toward the smaller distance.", "lost-sign"], ["Away from each other, because both have a plus charge", "Their repulsion is there, and it is already counted in this energy. The electron is counted too, and the sum falls as they come closer.", "familiar-force"]],
+          solution: [`Compare the two energies: ${e1} eV at ${near} nm is lower than ${e2} eV at ${far} nm.`, "So the energy falls when they come closer.", "Force is the slope of the energy, and it points the way the energy falls: toward each other."],
+          sense: "Picture a ball on a slope whose lower end lies at the smaller distance. It rolls there.",
+          because: "To pull them apart, somebody would have to raise the energy and so do work. They must be holding on to each other.",
+        };
+      },
+    ],
+    2: [
+      (r) => {
+        const [r0, e, e0] = r.pick([[0.08, "−2.27", "0.08 nm"], [0.09, "−2.65", "0.09 nm"], [0.06, "−0.23", "0.06 nm"]] as const);
+        return {
+          question: `The energy of H₂⁺ is lowest at 0.106 nm, with −2.80 eV. You press the protons together to ${r0} nm, where it is ${e} eV, and let go. What do they do?`,
+          right: ["They move apart, back toward 0.106 nm", "On this side of the valley the energy falls as the distance grows. The repulsion of the protons rises faster there than the sharing gains."],
+          wrong: [["They move on together, because the link is stronger there", "The link is stronger, that is true. But E₀ holds the repulsion of the protons, and so close up it has risen even more.", "one-part-only"], ["They stay there, because the energy is still below zero", "Below zero means that they are held together, not that they are at rest. At rest they are only at the bottom of the valley.", "stopped-early"]],
+          solution: [`Compare: ${e} eV at ${e0} is higher than −2.80 eV at 0.106 nm.`, "So from here the energy falls as the distance grows.", "They are pushed apart, back toward the bottom of the valley."],
+          sense: "It acts like a spring. Pressed, it pushes back. Pulled, it pulls back.",
+          because: "Going closer would cost energy that nobody gives them, and at the bottom the slope is zero, so only there can they rest.",
+        };
+      },
+      (r) => {
+        const [who, d] = [r.pick(PEOPLE), r.pick(["1 centimeter", "1 millimeter", "10 centimeters"])];
+        return {
+          question: `${who} says: \"If an electron is shared by all the protons it can leak to, then the atom in my hand shares its electron with an atom ${d} away.\" What is the best answer?`,
+          right: ["True on paper, but crossing would take unimaginably long", "The wave falls to 37 percent in every 0.053 nm. After millions of such steps the time to go over has millions of digits."],
+          wrong: [["Quite right, and it goes back and forth all the time", "The link shrinks by the same factor in every tiny step. It is not a little weaker at this distance, but weaker beyond all measure.", "wrong-power"], ["Wrong, because without enough energy an electron can never leave its atom", "Between two atoms side by side it does cross, without the energy. What saves the atom in the hand is the distance.", "little-ball"]],
+          solution: ["The link dies away by a factor in every step, and a step is only 0.053 nm.", `In ${d} there are many millions of steps.`, "The time to go over is h/(4A). With so tiny a link it is a number with millions of digits, far longer than the age of the universe."],
+          sense: "At 0.1 nm it takes less than a thousandth of a millionth of a millionth of a second. Nothing but the distance has changed.",
+          because: "Atoms in a thin gas behave as if each had its own electron, and nobody has ever seen one leak across such a gap.",
+        };
+      },
+      (r) => {
+        const [what, away] = r.pick([["the electron is in the subtracted mixture", "0.106 nm"], ["the electron is in the upper of the two states", "0.12 nm"], ["the two amplitudes of the electron are equal but point opposite ways", "0.14 nm"]] as const);
+        return {
+          question: `Two protons are ${away} apart, and ${what}. You let go of the protons. What happens?`,
+          right: ["They fly apart", "In this mixture the energy is E₀ + A. The link raises it, and more so the closer they are, so the energy falls outward."],
+          wrong: [["They hold together, only more weakly", "Weaker would mean a shallower valley. But here the sign has turned: the link adds to the energy, and there is no valley to speak of.", "lost-sign"], ["They hold together just as well, because the electron is shared equally in both mixtures", "It is shared equally in both, that is true. But the energy decides, and it is E₀ − A in one and E₀ + A in the other.", "one-part-only"]],
+          solution: ["This mixture is the subtracted one, with the energy E₀ + A.", "When the protons come closer, A grows, so this energy rises. The repulsion in E₀ rises too.", "The energy falls outward all the way, so the protons are pushed apart."],
+          sense: "At 0.106 nm this level lies about 9 eV above a free atom and a far proton. Nothing stays up there.",
+          because: "Light that lifts the electron from the lower to the upper state is seen to break such molecules in two.",
+        };
+      },
+      (r) => {
+        const who = r.pick(PEOPLE), depth = r.pick(["2.8 eV", "about 270 kJ for a mole"]);
+        return {
+          question: `${who} asks what the depth of the valley of H₂⁺, ${depth}, really means. What do you say?`,
+          right: ["It is the energy you must pay to pull the proton and the atom far apart", "Far apart the energy is zero, and in the valley it lies that much below. Getting out costs the difference."],
+          wrong: [["It is the energy stored in the bond, which comes out when you break it", "It goes the other way around. Energy comes out when the bond is made. To break it you have to pay.", "lost-sign"], ["It is the energy needed to pull the electron out of the molecule", "That is a different price. Here the electron stays with one of the protons, and only the two halves are separated.", "one-part-only"]],
+          solution: ["Zero is an atom with the other proton far away.", "In the valley the energy is lower than that by the depth.", "So to get from the valley to far apart, somebody has to bring in just this energy."],
+          sense: "It is like a ball in a pit: to lift it out you pay for the depth.",
+          because: "When a proton and an atom come together, this energy is given off, for example as light, and what was given off must be paid back.",
+        };
+      },
+      (r) => {
+        const [thing, change] = r.pick([["H₂⁺", "the hill between the protons were made much higher and wider"], ["two linked boxes on a chip", "the wall between them were made much thicker"], ["H₂⁺", "the electron could no longer leak from one proton to the other"]] as const);
+        return {
+          question: `Imagine that in ${thing} ${change}, and everything else stayed the same. What would become of the two levels?`,
+          right: ["They would move together, and sharing would gain nothing", "The levels lie at E₀ − A and E₀ + A. When the link A goes to zero, both go to E₀."],
+          wrong: [["Both would sink, because the electron is held more firmly", "The middle E₀ stays where it is. Only the link gets smaller, and it moves the lower level up and the upper one down.", "one-part-only"], ["They would move farther apart, because the homes are more separated", "Separated homes mean a weaker link, and it is the link that pushes the levels apart.", "upside-down"]],
+          solution: ["The harder it is to cross, the smaller the link A.", "The levels are E₀ − A and E₀ + A, so their distance is 2A.", "As A goes to zero, both arrive at E₀. Then no mixture is cheaper than a single home, and sharing gains nothing."],
+          sense: "With no way across, it cannot matter that there is a second home at all.",
+          because: "Without any crossing the two homes are two separate worlds, and each has just the energy it would have alone.",
+        };
+      },
+    ],
+    3: [
+      (r) => {
+        const factor = r.pick(["about 200 times", "207 times"]);
+        return {
+          question: `A muon is like an electron, but ${factor} as heavy. Let a muon hold two protons together instead of an electron. How large is this molecule, compared with H₂⁺?`,
+          right: ["Roughly 200 times smaller", "The wave dies away with q = √(2mW), and in a muon atom W is larger in step with m. So q grows about 200 times, and every distance shrinks by as much."],
+          wrong: [["The same size, because the charges are the same", "The charges are the same. But how far the wave reaches depends on the mass, and the link lives on that reach.", "one-part-only"], ["Larger, because a heavy particle pushes the protons apart", "A heavier particle does not push harder. Its wave is shorter, so it sits closer in and draws the protons after it.", "little-ball"]],
+          solution: ["The size of the molecule follows from how far the wave leaks: a step is ħ/√(2mW).", "In an atom with a muon, m is about 200 times larger, and so is the energy W that holds it.", "√(200 × 200) = 200, so every step is 200 times shorter.", "The protons must come about 200 times closer before the link is as good."],
+          sense: "So close, two heavy hydrogen nuclei can leak into each other and fuse. This has been seen, at room temperature.",
+          because: "Put 200 times shorter lengths and 200 times larger energies into the whole problem, and it looks just like H₂⁺ again.",
+        };
+      },
+      (r) => {
+        const [atom, W, bond] = r.pick([["sodium", "5.1", "0.35"], ["lithium", "5.4", "0.31"]] as const);
+        return {
+          question: `It takes 13.6 eV to pull the electron out of hydrogen, but only ${W} eV for the outer electron of ${atom}. How far apart do you expect two ${atom} ions that share one electron, compared with the 0.106 nm of H₂⁺?`,
+          right: ["Farther apart, and more weakly held", `With less energy missing, the wave dies away more slowly and the link reaches farther. Measured is about ${bond} nm.`],
+          wrong: [["Closer, because the electron gets across more easily", "It does get across more easily. That is why the link is good already at a larger distance, and the larger ions need not and cannot come closer.", "upside-down"], ["The same, because the shared electron and its charge are the same", "The electron is the same, but the energy it lacks in between is not. That sets how fast its wave dies away.", "one-part-only"]],
+          solution: ["In between, the wave dies away with q = √(2mW), and W is the energy that is missing.", `Here W is smaller, so q is smaller and the wave reaches farther.`, `The link is then strong at a greater distance, and the ions settle farther out, at about ${bond} nm.`, "All energies here are smaller than in hydrogen, so the bond is weaker as well, about 1 eV."],
+          sense: "Atoms that hold their electron loosely are large, and so are their molecules.",
+          because: "The outer electron of such an atom already lives three or more times as far out as in hydrogen, and two such clouds touch at a larger distance.",
+        };
+      },
+      (r) => {
+        const what = r.pick(["A flash of ultraviolet light", "A fast electron flying past", "A collision"]);
+        return {
+          question: `${what} lifts the electron of H₂⁺ from the lower to the upper mixture. The protons are at 0.106 nm and have had no time to move. What happens next?`,
+          right: ["The molecule falls apart, and the two pieces fly off fast", "In the upper mixture the energy falls outward all the way. From about 9 eV down to 0, the difference becomes motion."],
+          wrong: [["It stays together and slowly swings back and forth", "Swinging needs a valley. In the subtracted mixture there is none, only a slope that leads outward.", "lost-sign"], ["Nothing, because the electron is still shared by the same two protons", "It is still shared half and half. But the sign between the two amplitudes has changed, and with it the energy.", "one-part-only"]],
+          solution: ["Now the energy is E₀ + A instead of E₀ − A. At 0.106 nm that is about +9 eV.", "Far apart it is 0, and in between it falls all the way.", "So the protons are pushed apart. About 9 eV turn into the motion of the two pieces."],
+          sense: "The lift itself costs about 2.8 + 9 = 11.8 eV, so visible light, with 3 eV at most, cannot do it.",
+          because: "Pieces with several eV of motion are what counters catch when H₂⁺ is broken by light.",
+        };
+      },
+      (r) => {
+        const [d1, d2, n1, n2] = r.pick([[0.5, 1, "ten", "twenty"], [0.6, 1.2, "eleven", "twenty-two"], [0.7, 1.4, "thirteen", "twenty-six"]] as const);
+        return {
+          question: `Two protons are ${d1} nm apart, and the electron needs a certain time to go over. Now you double the distance to ${d2} nm. How does the time change?`,
+          right: ["It grows many thousands of times", `It was about ${n1} steps of 0.053 nm and is now about ${n2}. Every step costs nearly the same factor, so the whole factor of the first half comes in once more.`],
+          wrong: [["It doubles", "That would be so for something that runs across at a steady speed. A leaking wave loses a factor in every step.", "little-ball"], ["It is four times as long", "A square would be a natural guess for a force that spreads out. Here the wave dies away by factors, and that is far steeper.", "wrong-power"]],
+          solution: ["The time to go over is h/(4A), so ask what becomes of the link.", `The wave falls to 37 percent in every 0.053 nm. Doubling the distance adds about ${n1} more steps.`, `Each step multiplies the time by about 2.7, and ${n1} factors of 2.7 make many thousands. (The exact link has the distance in front too, which softens this a little.)`],
+          sense: "From 0.1 nm to 1 nm the lesson found a factor of millions.",
+          because: "Double the distance three times more, and the time runs far past the age of the universe, which no doubling or squaring could do.",
+        };
+      },
+    ],
+  }),
+};
+
+/** Two states with a difference and a link, as they turn up in real things. The unit, and what the energies are about. */
+const PAIRS = [
+  ["An electron can sit at either of two different atoms", "eV", "with the electron at the one atom", "with it at the other"],
+  ["An electron can sit in either of two tiny boxes on a chip", "millionths of an eV", "in the one box", "in the other"],
+  ["A molecule can flip like ammonia, and an electric field makes its two sides unequal", "millionths of an eV", "on the one side", "on the other"],
+  ["A proton can sit at either of two different oxygens", "thousandths of an eV", "at the one oxygen", "at the other"],
+] as const;
+
+const unequalHomes: Idea = {
+  id: "unequal-homes", name: "What a link does to two levels",
+  spot: "Two states have a link A, and are either alike or lie D above and D below the middle. You are asked where the levels lie, how large the gap is, or what sharing gains.",
+  teach: [
+    "Put a finger on the edge of a table and walk 5 cm along the edge. Now walk 1 cm straight in from the edge. How far are you from the start? Not 6 cm. Only 5.1. A small step sideways hardly adds to a long way. But if you had not walked along the edge at all, the same 1 cm would be your whole distance.",
+    "The two levels work just like this. The way along the edge is D, how far each home lies from the middle. The step sideways is the link A. How far you end up from the start is how far each level lies from the middle: √(D² + A²).",
+    "So the link is worth its full A only when the homes are equal. With D = 5 and A = 1 the lower level lies at 5.1 instead of 5, and sharing gains 0.1. Unequal partners do not share well.",
+    "And both levels move, always away from each other. The upper one goes up by as much as the lower one goes down. So the middle stays where it is, and from level to level it is twice the long side.",
+  ],
+  see: {
+    demo: { plot: "levels" },
+    guess: "Set the link to 1. In the middle of the picture, where the homes are equal, the lower level lies 1 below zero. Now look at a difference of 4, so that each home lies 2 from the middle. How far below 2 does the lower curve lie there? Guess first.",
+    saw: "At a difference of 4 it is at −2.24. Without a link the lower home would be at −2, so the same link now gains only 0.24. Far out, the curves hug the straight lines, and there the link is worth almost nothing.",
+  },
+  plan: [
+    "Find the middle of the two energies, and D, the distance of each from it.",
+    "Write down the link A. Its sign does not matter for the levels.",
+    "Long side = √(D² + A²). The levels lie that far above and below the middle.",
+    "Read what is asked. A level: middle ± long side. The gap: twice the long side. The gain: long side − D.",
+  ],
+  say: {
+    ask: "Why does an electron tie two equal atoms together well, and two very different ones badly?",
+    points: ["What counts is how much deeper the lower level lies because of the link", "With equal homes that is the whole link A", "With unequal homes it is √(D² + A²) − D, which is much smaller", "The electron then sits with the cheaper atom nearly all the time, so it is hardly shared"],
+    model: "Sharing helps by pushing the lower level down. With equal atoms it goes down by the whole link. With unequal atoms the level already lies low because one atom is cheaper, and the link adds only a little, since the two combine like the sides of a right triangle. The electron then stays with the cheaper atom nearly all the time, and that is hardly sharing.",
+  },
+  step: "What does sharing gain now?",
+  before: { lesson: "maser", what: "how the levels of ammonia move in a field, worked out line by line" },
+  make: (r, level): Made | null => {
+    const who = r.pick(PEOPLE);
+    if (level === 1 && r.chance(0.5)) {
+      const [story, unit, low, high] = r.pick([["A single electron is shared by two equal atoms. Stuck at one of them, its energy would be", "eV", -14, -4], ["An electron can sit in either of two equal boxes on a chip. Stuck in one, its energy would be", "thousandths of an eV", 8, 30], ["Two pictures of a molecule look exactly alike. Each picture alone would have the energy", "eV", -20, -6]] as const);
+      const E0 = r.int(low * 2, high * 2) / 2, A = r.int(4, 30) / 10, up = r.chance(0.35), s = up ? 1 : -1, value = E0 + s * A;
+      const show = (x: number) => `${num(x)} ${unit}`, line = (k: number) => `${num(E0)} ${k < 0 ? "−" : "+"} ${num(Math.abs(k))} = ${num(E0 + k)}`;
+      return {
+        question: `${story} ${num(E0)} ${unit}. The link between the two is ${num(A)} ${unit}. What is the ${up ? "highest" : "lowest"} level?`,
+        right: { text: show(value), value, why: `The two are equal, so the levels lie at E₀ − A and E₀ + A. The ${up ? "upper" : "lower"} one is ${line(s * A)}.` },
+        wrong: [
+          { text: show(E0 - s * A), value: E0 - s * A, why: `That is the other level. The ${up ? "highest" : "lowest"} one lies ${up ? "above" : "below"} the ${num(E0)}.`, mistake: "lost-sign", work: [line(-s * A)] },
+          { text: show(E0), value: E0, why: "That is the energy of one home alone. You left out what the link does.", mistake: "one-part-only", work: [`E₀ = ${num(E0)}`] },
+          { text: show(E0 + 2 * s * A), value: E0 + 2 * s * A, why: `Twice ${num(A)} is the distance from level to level. From the middle to one level it is ${num(A)}.`, mistake: "half-the-gap", work: [line(2 * s * A)] },
+        ],
+        solution: [`The two homes are alike, so D = 0 and the levels lie at E₀ ± A.`, `The ${up ? "highest" : "lowest"} level takes the ${up ? "plus" : "minus"}: ${line(s * A)} ${unit}.`],
+        sense: `Sharing makes one level lower and one higher, and ${num(E0)} lies halfway between them.`,
+        proof: () => tryMixtures(E0, E0, A, up ? Math.max : Math.min),
+      };
+    }
+    if (level === 1) {
+      const [story, unit] = r.pick(PAIRS), [a, b, c] = r.pick(TRIPLES), k = r.pick(unit === "eV" ? [0.1, 0.2] : [1, 2, 5]), D = round(a * k, 5), A = round(b * k, 5), L = round(c * k, 5), up = r.chance(0.5);
+      return {
+        question: `${story}. The two states lie ${num(D)} above and ${num(D)} below the middle, and the link is ${num(A)}, all in ${unit}. How far ${up ? "above" : "below"} the middle is the ${up ? "upper" : "lower"} level?`,
+        right: { value: L, why: `The long side of the triangle: √(${num(D)}² + ${num(A)}²) = ${num(L)}.` },
+        wrong: [
+          { value: D + A, why: "You added them plainly. The difference and the link stand at a right angle, so their squares add.", mistake: "added-plainly", work: [`${num(D)} + ${num(A)} = ${num(D + A)}`] },
+          { value: D, why: "That is where the level would be without a link. The link pushes it farther from the middle.", mistake: "one-part-only", work: [`D = ${num(D)}`] },
+          { value: A, why: "That would be right for two equal states. These two also differ.", mistake: "one-part-only", work: [`A = ${num(A)}`] },
+          { value: 2 * L, why: "That is the distance from the lower to the upper level. From the middle it is half of that.", mistake: "half-the-gap", work: [`2 × ${num(L)} = ${num(2 * L)}`] },
+        ],
+        typed: { unit, hint: "D and the link are the two short sides of a right triangle. How long is the third side?" },
+        solution: [`D is ${num(D)} and A is ${num(A)}. They are the short sides of a right triangle.`, `${num(D)}² + ${num(A)}² = ${num(D * D, 5)} + ${num(A * A, 5)} = ${num(L * L, 5)}, and the root is ${num(L)}.`],
+        sense: `It is more than ${num(Math.max(D, A))} and less than ${num(D + A)}, as a long side has to be.`,
+        proof: () => Math.abs(tryMixtures(D, -D, A, up ? Math.max : Math.min)),
+      };
+    }
+    if (level === 2) {
+      const [story, unit, here, there] = r.pick(PAIRS), k = unit === "eV" ? 0.5 : r.pick([5, 10]), A = k * r.pick([1, 2, 3, 4]), D = k * r.int(1, 12);
+      if (D < A * 0.7 || D > A * 7) return null;
+      const L = Math.hypot(D, A), g = round(L - D, L - D < 10 ? 3 : 4), long = round(D + g, 7);
+      if (r.chance(0.5)) return {
+        question: `${story}. Without a link its energy would be ${num(2 * D)} higher ${here} than ${there}. The link is ${num(A)}. All is in ${unit}. How much lower does the link make the lowest level?`,
+        right: { value: L - D, why: `Each state lies ${num(D)} from the middle. √(${num(D)}² + ${num(A)}²) − ${num(D)} = ${num(long, 7)} − ${num(D)} = ${num(g)}.` },
+        wrong: [
+          { value: A, why: `The link gives its full ${num(A)} only to two equal homes. These differ by ${num(2 * D)}.`, mistake: "added-plainly", work: [`The link is ${num(A)}, so the gain is ${num(A)}.`] },
+          { value: L, why: `That is how far the level lies from the middle. Without the link it was already ${num(D)} below.`, mistake: "stopped-early", work: [`√(${num(D)}² + ${num(A)}²) = ${num(long, 7)}`] },
+          { value: Math.hypot(2 * D, A) - 2 * D, why: `${num(2 * D)} is the distance between the two states. From the middle each lies only half as far.`, mistake: "half-the-gap", work: [`√(${num(2 * D)}² + ${num(A)}²) − ${num(2 * D)} = ${num(round(Math.hypot(2 * D, A) - 2 * D, 2))}`] },
+        ],
+        typed: { unit, hint: `How far is each state from the middle? Then find the long side, and see how much deeper it goes than before.` },
+        solution: [`The two differ by ${num(2 * D)}, so each lies D = ${num(D)} from the middle.`, `With the link the lower level lies √(${num(D)}² + ${num(A)}²) = ${num(long, 7)} below the middle.`, `Without the link it was ${num(D)} below. The gain is ${num(long, 7)} − ${num(D)} = ${num(g)}.`],
+        sense: `Two equal homes with this link would gain ${num(A)}. The difference has cost ${g < A / 2 ? "most" : "a part"} of it${D > 2 * A ? ". The quick estimate A²/(2D) gives " + num(round((A * A) / (2 * D), 3)) : ""}.`,
+        proof: () => -D - tryMixtures(D, -D, A, Math.min),
+      };
+      if (L < 1.08 * D) return null;
+      const mid = k * r.int(-16, -4), E1 = mid + D, E2 = mid - D;
+      return {
+        question: `${story}. Without a link the energies would be ${num(E1)} ${here} and ${num(E2)} ${there}, and the link is ${num(A)}, all in ${unit}. How far apart are the two levels?`,
+        right: { value: 2 * L, why: `Half the difference is ${num(D)}. The levels lie √(${num(D)}² + ${num(A)}²) = ${num(L, 4)} above and below the middle, so they are ${num(2 * L)} apart.` },
+        wrong: [
+          { value: L, why: "That is from the middle to one level. The question asks from level to level.", mistake: "half-the-gap", work: [`√(${num(D)}² + ${num(A)}²) = ${num(L, 4)}`] },
+          { value: 2 * D, why: "That is how far apart they would be without a link. A link always pushes them farther apart.", mistake: "one-part-only", work: [`${num(E1)} − (${num(E2)}) = ${num(2 * D)}`] },
+          { value: 2 * D + 2 * A, why: "You let the link give its full share on top. The difference and the link add as squares.", mistake: "added-plainly", work: [`${num(2 * D)} + 2 × ${num(A)} = ${num(2 * D + 2 * A)}`] },
+          { value: Math.hypot(2 * D, A), why: `You put the whole difference ${num(2 * D)} beside the single link. Both must be counted from the middle, or both doubled.`, mistake: "half-the-gap", work: [`√(${num(2 * D)}² + ${num(A)}²) = ${num(Math.hypot(2 * D, A))}`] },
+        ],
+        typed: { unit, hint: "First find how far each energy lies from the middle. The gap is twice the long side." },
+        solution: [`The two energies differ by ${num(2 * D)}, so D = ${num(D)}.`, `Long side: √(${num(D)}² + ${num(A)}²) = ${num(L, 4)}.`, `One level lies that far above the middle, the other that far below: 2 × ${num(L, 4)} = ${num(2 * L)}.`],
+        sense: `It is more than the ${num(2 * D)} without a link and more than the ${num(2 * A)} of two equal homes.`,
+        proof: () => tryMixtures(E1, E2, A, Math.max) - tryMixtures(E1, E2, A, Math.min),
+      };
+    }
+    const kind = r.int(0, 2);
+    if (kind === 0) {
+      const [a, b, c] = r.pick(TRIPLES), k = r.pick([1, 2, 3, 4]), G0 = a * k, diff = b * k, G = c * k;
+      if (G > 100 || G0 < 5) return null;
+      return {
+        question: `A molecule flips like ammonia. Without a field its two levels are ${G0} gigahertz apart. (Divide a gap by h, and you can count it in gigahertz.) In a certain field the gap is ${G} gigahertz. By how many gigahertz do the energies of the two sides now differ?`,
+        right: { value: diff, why: `The gap is the long side over the difference and the ${G0} of the link: √(${G}² − ${G0}²) = ${diff}.` },
+        wrong: [
+          { value: G - G0, why: `The gap did grow by ${G - G0}. But the difference between the sides adds to the link as squares, so it is larger than that.`, mistake: "added-plainly", work: [`${G} − ${G0} = ${G - G0}`] },
+          { value: diff / 2, why: "That is how far each side has moved from the middle. The question asks how far apart they are.", mistake: "half-the-gap", work: [`√(${G}² − ${G0}²) / 2 = ${num(diff / 2)}`] },
+          { value: Math.hypot(G, G0), why: `You added the squares. But ${G} is already the long side, and you are looking for a short one.`, mistake: "upside-down", work: [`√(${G}² + ${G0}²) = ${num(Math.hypot(G, G0))}`] },
+        ],
+        typed: { unit: "gigahertz", hint: "Double all three sides of the triangle and it stays a right triangle: 2D, 2A and the gap. Which of the three is asked?" },
+        solution: [`Without a field the gap is 2A = ${G0}.`, `In the field it is 2√(D² + A²) = ${G}. That is the long side of a triangle with the short sides 2D and 2A.`, `So (2D)² = ${G}² − ${G0}² = ${num(G * G)} − ${num(G0 * G0)} = ${num(diff * diff)}.`, `The two sides differ by 2D = ${diff} gigahertz.`],
+        sense: `Check it forward: √(${diff}² + ${G0}²) = ${G}.`,
+        proof: () => solve((d) => tryMixtures(d / 2, -d / 2, G0 / 2, Math.max) * 2 - G, 0, 400),
+      };
+    }
+    if (kind === 1) {
+      const A = r.pick([1, 1.2, 1.5, 2, 2.4, 3]), share = r.pick([0.1, 0.2, 0.25, 0.4, 0.5]), g = round(A * share, 4), D = (A * A - g * g) / (2 * g);
+      if (D > 10) return null;
+      return {
+        question: `${who} is looking for two different atoms that one electron can still hold together. The link will be ${num(A)} eV, and sharing must lower the energy by at least ${num(g)} eV. How far above and below the middle may the two homes lie at most?`,
+        right: { value: D, why: `√(D² + A²) must be D + ${num(g)}. Square it: A² = 2 × ${num(g)} × D + ${num(g)}², so D = (${num(A * A)} − ${num(g * g, 5)}) / ${num(2 * g)} = ${num(D)} eV.` },
+        wrong: [
+          { value: 2 * D, why: "That is how far apart the two homes may be. The question asks how far each may lie from the middle.", mistake: "half-the-gap", work: [`(${num(A * A)} − ${num(g * g, 5)}) / ${num(g)} = ${num(2 * D)}`] },
+          { value: A - g, why: `You let the difference eat up the link evenly. It does not: at first a difference costs a lot, and later less and less.`, mistake: "added-plainly", work: [`${num(A)} − ${num(g)} = ${num(A - g)}`] },
+          { value: A * A - g * g, why: `This is 2 × ${num(g)} × D. One division is left.`, mistake: "stopped-early", work: [`${num(A * A)} − ${num(g * g, 5)} = ${num(A * A - g * g)}`] },
+        ],
+        typed: { unit: "eV", hint: "Write the condition: √(D² + A²) = D + gain. Square both sides, and D² drops out." },
+        solution: [`The gain is √(D² + A²) − D. Set it equal to ${num(g)}.`, `So √(D² + A²) = D + ${num(g)}.`, `Square both sides: D² + A² = D² + 2 × ${num(g)} × D + ${num(g)}². The D² drops out.`, `${num(A * A)} = ${num(2 * g)} D + ${num(g * g, 5)}, so D = (${num(A * A)} − ${num(g * g, 5)}) / ${num(2 * g)} = ${num(D)} eV.`],
+        sense: `Equal homes would gain the full ${num(A)} eV. The less gain you ask for, the more the homes may differ.`,
+        proof: () => solve((d) => -d - tryMixtures(d, -d, A, Math.min) - g, 0, 60),
+      };
+    }
+    const U = r.pick([6, 8, 9, 10, 12, 14, 15, 16, 20]), a = r.pick([1, 1.5, 2, 2.5, 3, 4]), D = U / 2, L = Math.hypot(D, a), push = L - D, p = round(push, 3);
+    if (U < 2.4 * a) return null;
+    const costly = r.pick(["the state in which both electrons sit at the same proton", "a state in which the electron cloud is pushed out of shape", "one more picture of the molecule, a costly one", "the state with the electron in a higher level of its atom"]);
+    return {
+      question: `For a first sketch of a molecule you left out ${costly}. It lies ${U} eV above the lowest level of your sketch and is linked to it with ${num(a)} eV. By how much does the lowest level move when you put it in?`,
+      right: { text: `Down by ${num(p)} eV`, value: "right", why: `The two lie ${num(D)} eV from their middle. √(${num(D)}² + ${num(a)}²) − ${num(D)} = ${num(p)} eV, and a link always pushes the lower one down.` },
+      wrong: [
+        { text: `Up by ${num(p)} eV`, value: "up", why: "The size is right. But a link pushes two levels apart, so the lower one goes down.", mistake: "lost-sign", work: ["The costly state pulls it up."] },
+        { text: `Down by ${num(a)} eV`, value: "whole link", why: `A link of ${num(a)} is worth ${num(a)} only for two equal states. These lie ${U} eV apart.`, mistake: "added-plainly", work: [`The link is ${num(a)}, so it moves by ${num(a)}.`] },
+        { text: `Down by ${num(round(Math.hypot(U, a) - U, 3))} eV`, value: "whole gap", why: `${U} eV is the whole distance between the two. In the triangle stands the distance from the middle, ${num(D)}.`, mistake: "half-the-gap", work: [`√(${U}² + ${num(a)}²) − ${U} = ${num(round(Math.hypot(U, a) - U, 3))}`] },
+        { text: "Not at all, because the state is too costly to be used", value: "nothing", why: "A link always mixes a little of the costly state in, however high it lies.", mistake: "one-part-only", work: ["Too costly, so it does not count."] },
+      ],
+      solution: [`Take the two states by themselves. They lie ${U} eV apart, so each is D = ${num(D)} eV from their middle.`, `With the link the lower one lies √(${num(D)}² + ${num(a)}²) = ${num(round(D + p, 7), 7)} eV below the middle.`, `Before, it was ${num(D)} below. So it has moved down by ${num(p)} eV.`],
+      sense: "Every state that you add can only lower the bottom level. For H₂⁺ the shortest list gave a valley of 1.8 eV, and with all states it is 2.8.",
+      proof: () => (Math.abs(tryMixtures(U, 0, a, Math.min) + push) < push / 200 ? "right" : "another value"),
+    };
+  },
+};
+
+const pairBond: Idea = {
+  id: "pair-bond", name: "Two electrons to a level", concept: true,
+  spot: "Two or more electrons, with their spins. You are asked whether atoms hold together, what a swap does, or why parallel spins push away.",
+  teach: [
+    "Two identical twins sit in two chairs. If they change chairs, you cannot tell. For electrons nature keeps a stricter account: when two electrons change places, everything about them changes places, and the amplitude of the pair must turn into minus itself.",
+    "The amplitude is a product of two parts, like a word written in two halves. One half says who is at which proton. The other says whose spin points which way. Minus one can come from the one half or from the other, but not from both, because minus times minus is plus.",
+    "The low level is the added one, \"left, right\" plus \"right, left\". It stays as it is in a swap. So the minus must come from the spins, and only one spin half does that: \"up, down\" minus \"down, up\". That is why two electrons in the low level have opposite spins. If the spins are parallel, their half does not change, and the places must bring the minus. Then the pair is in the upper level, and the atoms push each other away.",
+    "From this comes the whole counting of chemistry. Two electrons fill the low level. The next two have to go up. If as many are up as down, nothing is gained.",
+  ],
+  see: {
+    demo: { plot: "ionbond" },
+    guess: "These are the two levels for one electron, but the picture for more electrons is much the same. Read off both curves at 0.106 nm. If two electrons are in the lower level and two in the upper one, do gain and cost cancel exactly?",
+    saw: "The lower curve is at −2.8 eV, the upper one at +9 eV. The upper level costs far more than the lower one gains, since the protons repel as well. So with both levels full the atoms do not merely fail to hold. They push each other apart.",
+  },
+  plan: [
+    "Count the electrons that are to be shared.",
+    "Fill the low level first, two with opposite spins. The others must go up.",
+    "More below than above: it holds. As many above as below: it does not.",
+    "For a swap, exchange places and spins, and count the minus signs. There must be exactly one.",
+  ],
+  say: {
+    ask: "Why do two hydrogen atoms make a molecule, but two helium atoms do not?",
+    points: ["The two atoms have a low and a high shared level", "Each level has room for two electrons with opposite spins", "Hydrogen brings two electrons, and both fit into the low level", "Helium brings four, so two must go up, and that costs what the others gain"],
+    model: "When two atoms meet, their homes make one lower and one higher level, and each has room for two electrons with opposite spins. Two hydrogens bring two electrons. Both go into the low level, and the energy falls. Two heliums bring four. Two go low, but the other two have to go high, and that takes back all that was gained. So helium stays single.",
+  },
+  step: "Which spins go with which mixture?",
+  before: { lesson: "identical-particles", what: "why the amplitude of two electrons changes its sign when they are swapped" },
+  make: fromCases({
+    1: [
+      (r) => {
+        const [state, sign, what] = r.pick([["\"up, up\"", "plus", "Both words are the same, so exchanging them changes nothing"], ["\"down, down\"", "plus", "Both words are the same, so exchanging them changes nothing"], ["\"up, down\" + \"down, up\"", "plus", "The two parts only trade their roles, and a sum does not care about the order"], ["\"up, down\" − \"down, up\"", "minus", "It becomes \"down, up\" − \"up, down\", and that is the old one with every sign turned"]] as const);
+        const plus = sign === "plus";
+        return {
+          question: `The spins of two electrons are in the state ${state}. The first word is for electron a, the second for electron b. What does this spin part do when you swap the two?`,
+          right: [plus ? "It stays as it is" : "It turns into minus itself", `${what}.`],
+          wrong: [[plus ? "It turns into minus itself, because electrons always change the sign" : "It stays as it is, because it is a mixture of the same two parts", plus ? "The whole amplitude must change its sign, places and spins together. This part alone need not." : "The parts are the same, but the minus now stands in front of the other one. That turns every sign around.", plus ? "one-part-only" : "lost-sign"], ["It becomes zero", "Nothing gets lost in a swap. The amplitudes only change places, and at most their sign turns.", "lost-sign"]],
+          solution: ["Swap means: exchange the first and the second word everywhere.", `${what}.`, plus ? "So this spin part brings a plus. The minus must come from the places." : "So this spin part brings the minus, and the places may stay as they are."],
+          sense: plus ? "Such spins go with the subtracted places, the upper level." : "Such spins go with the added places, the lower level.",
+          because: "Swap twice, and you must be back at the start. A sign of plus one or minus one does that, and nothing else is possible here.",
+        };
+      },
+      (r) => {
+        const [part, other, swap] = r.pick([["\"left, right\" + \"right, left\"", "the spins must bring the minus, and only opposite ones do that: \"up, down\" − \"down, up\"", "stays as it is"], ["\"left, right\" − \"right, left\"", "the spins must stay as they are, and parallel spins do", "turns into minus itself"]] as const);
+        const added = swap === "stays as it is";
+        return {
+          question: `Two electrons share two protons, and the part of the amplitude for the places is ${part}. What must the spins be like?`,
+          right: [added ? "Opposite, in the mixture with a minus" : "Such as \"up, up\", which stays the same in a swap", `In a swap the places part ${swap}. The product has to change its sign. So ${other}.`],
+          wrong: [[added ? "Parallel, such as \"up, up\"" : "Opposite, in the mixture with a minus", added ? "Then neither part would change its sign, and the whole would stay the same. For electrons that is forbidden." : "Then both parts would change their sign, and minus times minus is plus. For electrons that is forbidden.", "lost-sign"], ["Anything, because the spins have nothing to do with the places", "The two halves are written separately, but the rule is about their product. One of them, and only one, must change its sign.", "one-part-only"]],
+          solution: [`Swap the places: this part ${swap}.`, "The whole amplitude, places times spins, must turn into minus itself.", `So ${other}.`],
+          sense: added ? "This is the low level, the one that makes the bond." : "This is the high level, in which the atoms push apart.",
+          because: added ? "Hydrogen molecules in their lowest state show no magnetism from the electrons' spins, as opposite spins should." : "Three mixtures of the spins stay the same in a swap: \"up, up\", \"down, down\" and \"up, down\" + \"down, up\". And this level is indeed found as a group of three.",
+        };
+      },
+      (r) => {
+        const [who, n] = [r.pick(PEOPLE), r.pick(["third", "fourth"])];
+        return {
+          question: `The low shared level of two atoms holds two electrons with opposite spins. ${who} wants to put a ${n} one into it as well. Why does that fail?`,
+          right: ["Its spin would match one of the spins that are there", "Two alike in the same level are forbidden. There are only two directions of the spin along any line. Both are taken."],
+          wrong: [["The level has no room, because electrons are little balls that take up space", "It is not a question of space. Two electrons with opposite spins sit in the same place without any trouble.", "little-ball"], ["The magnets of the electrons push it out", "Their magnets are worth about 0.0001 eV. That could never lift an electron by several eV.", "familiar-force"]],
+          solution: ["A level is one way of being in space. An electron in it can still have its spin up or down.", "Two electrons that agree in everything would not change in a swap, but the amplitude must change its sign. Only zero does both.", "So there is room for one with spin up and one with spin down. The next must take a higher level."],
+          sense: "This is why chemists draw a bond as two dots.",
+          because: "Atoms show the same count: the lowest level of every atom holds two electrons, and the third one of lithium sits much higher.",
+        };
+      },
+      (r) => {
+        const [spins, good] = r.pick([["opposite spins, in the mixture with a minus", true], ["parallel spins, both up", false], ["parallel spins, both down", false]] as const);
+        return {
+          question: `Two hydrogen atoms come together. Their electrons have ${spins}. What happens?`,
+          right: [good ? "They can form a molecule, since both electrons may use the low level" : "They push each other away", good ? "Opposite spins bring the minus of the swap, so the places may be in the added mixture." : "Parallel spins leave only the subtracted mixture of the places, and its energy rises as the atoms approach."],
+          wrong: [[good ? "They push each other away, because opposite spins do not match" : "They form a molecule, because spins that agree hold together", good ? "Opposite spins are just what the low level needs." : "It sounds friendly, but here it is the other way around. Agreeing spins keep both electrons out of the low level.", "lost-sign"], ["It does not matter, because spins are far too weak to hold atoms", "As magnets they are too weak, that is right. But the spins decide which mixture of places is allowed, and that is worth several eV.", "one-part-only"]],
+          solution: [`Swap the two electrons. The spins ${good ? "bring a minus" : "stay the same"}.`, `So the places must ${good ? "stay the same: the added mixture" : "bring the minus: the subtracted mixture"}.`, `Its energy ${good ? "falls as the atoms come together, down to 4.7 eV below two single atoms" : "rises as the atoms come together"}.`],
+          sense: "The force has the size of electric energies, though it is sorted by the spins.",
+          because: good ? "Hydrogen gas is made of pairs, H₂, and their electron spins cancel." : "Hydrogen with all spins held parallel, in a strong magnetic field and extreme cold, has been kept as single atoms.",
+        };
+      },
+    ],
+    2: [
+      (r) => {
+        type Row = [string, number, number, string, Case["wrong"]];
+        const [what, low, high, fact, wrong] = r.pick<Row>([
+          ["Two helium atoms come close together. They bring 4 electrons in all", 2, 2, "Helium is a gas of single atoms.", [["Yes, twice as well as two hydrogens, with twice as many electrons", "Electrons are not glue. Only those in the low level help, and it has room for two.", "more-is-stronger"], ["No, because helium atoms have no charge", "Hydrogen atoms have no charge as a whole either, and they bind.", "familiar-force"]]],
+          ["A helium atom and a helium ion with one electron come close together. They bring 3 electrons in all", 2, 1, "This ion, He₂⁺, is really found in discharges, held with about 2.5 eV.", [["No, because a bond must be exactly one pair", "A pair makes the best bond, but what counts is whether more are below than above.", "one-part-only"], ["Yes, because every electron adds to the bond", "Only those below add to it. The one above takes from it.", "more-is-stronger"]]],
+          ["Two protons come close together, and they have a single electron between them", 1, 0, "This is H₂⁺, held with 2.8 eV.", [["No, because one electron is too few for a bond", "A pair makes a better bond. But one electron in the low level already gains, and nothing is above to take it back.", "one-part-only"], ["Yes, but only because the electron runs around both", "Nothing has to run around anything. The electron is in the added mixture, and there the energy is lower.", "little-ball"]]],
+          ["Two hydrogen atoms whose electrons have opposite spins come close together. They bring 2 electrons in all", 2, 0, "This is H₂, held with 4.7 eV.", [["No, because the two electrons repel each other", "They do, and that takes back a part of the gain. But a good part is left.", "one-part-only"], ["No, that would need spins that agree", "It is the other way around. Agreeing spins would keep the two out of the low level.", "lost-sign"]]],
+        ]);
+        const holds = low > high, above = high === 0 ? "none" : high;
+        return {
+          question: `${what}. The two homes make a low and a high shared level. Do they hold together?`,
+          right: [holds ? `Yes, with ${low} electrons below and ${above} above` : `No, with ${low} electrons below and ${high} above`, holds ? "More is gained below than is lost above, so the energy falls." : "What the lower two gain, the upper two lose, and a little more."],
+          wrong,
+          solution: ["The low level holds two electrons with opposite spins, and the high level holds the next two.", `Here ${low} ${low === 1 ? "is" : "are"} below and ${above} above.`, holds ? "The gain is larger than the loss, so the energy falls as they come together. They hold." : "The gain is taken back, so nothing holds them."],
+          sense: fact,
+          because: holds ? "Taking them apart again costs measured energy, so together they must lie lower." : "Helium boils at only 4 degrees above absolute zero, so the pull between its atoms is next to nothing.",
+        };
+      },
+      (r) => {
+        const [size, times] = r.pick([["0.0001 eV", "tens of thousands of"], ["a ten-thousandth of an eV", "tens of thousands of"]] as const), who = r.pick(PEOPLE);
+        return {
+          question: `${who} says: \"Two hydrogen atoms with parallel spins push each other away because their electrons are little magnets.\" At this distance the magnets are worth ${size}. The push is worth several eV. What do you answer?`,
+          right: ["No. The spins only decide which mixture is allowed", `The magnets are ${times} times too weak. Parallel spins force the places into the subtracted mixture. Its high energy is electric, not magnetic.`],
+          wrong: [["Yes. Equal poles repel, even those of tiny magnets", "Two such magnets do act on each other. But what they are worth is lost in the size of the real push.", "familiar-force"], ["Yes. Many weak pushes can add up to a strong one", "There are only two electrons here, so there is only this one pair of magnets.", "more-is-stronger"]],
+          solution: [`Compare the sizes: ${size} from the magnets, several eV measured.`, "So the push must come from something else that depends on the spins.", "It is the swap rule. Parallel spins leave only the subtracted places, and they have a high electric energy."],
+          sense: "The same trick makes iron magnetic: electric energy, sorted by spins.",
+          because: "Turn both spins sideways together, still parallel to each other. The magnets now lie differently, but the push stays the same.",
+        };
+      },
+      (r) => {
+        const who = r.pick(PEOPLE), [d1, d2] = r.pick([["2.8 eV", "4.7 eV"], ["2.8 eV", "4.7 eV, and not 5.6"]] as const);
+        return {
+          question: `One shared electron holds two protons with ${d1}. Two shared electrons hold them with ${d2}. ${who} asks why a second electron does not double the bond. Why not?`,
+          right: ["The two electrons also repel each other", "That takes a part of the gain back. Both use the low level, so both gain. But they are close together, and equal charges cost energy."],
+          wrong: [["The second one has to go into the upper level", "With opposite spins both fit into the low level. If one were in the upper level, the bond would be much weaker still.", "one-part-only"], ["The second one is farther out and hardly takes part", "Both are in the same mixture and have the same share. No electron is first or second here.", "little-ball"]],
+          solution: ["Both electrons go into the low level, one with spin up and one with spin down.", "Each of them gains by the sharing, so you would expect twice the gain.", "But they repel each other, and this new cost takes a part of it back."],
+          sense: "The bond is shorter too, 0.074 nm instead of 0.106. Two electrons draw the protons closer.",
+          because: "The repulsion of two electrons does not appear for one electron at all, so it must make the count differ from two times one.",
+        };
+      },
+      (r) => {
+        const who = r.pick(PEOPLE), both = r.chance(0.5);
+        return {
+          question: `${who} writes for two electrons: places \"left, right\" ${both ? "−" : "+"} \"right, left\", spins \"up, down\" ${both ? "−" : "+"} \"down, up\". Is this allowed?`,
+          right: [both ? "No, because in a swap the two minus signs cancel" : "No, because in a swap neither part changes its sign", "The whole amplitude must turn into minus itself. For that exactly one of the two parts has to change."],
+          wrong: [["Yes, because the spins of the two are opposite", both ? "The words are opposite, but the sign of the whole must be checked with both parts, and here two minus signs cancel." : "The words are opposite in each part, that is true. But with a plus between them this mixture stays the same in a swap, just like \"up, up\".", "one-part-only"], [both ? "Yes, because a minus is just what electrons need" : "Yes, because a sum treats the two electrons alike", both ? "There are two, and that is one too many." : "It does. But for electrons a sum is allowed in one part only if the other part brings the minus.", "lost-sign"]],
+          solution: [`Swap the places: this part ${both ? "turns into minus itself" : "stays as it is"}.`, `Swap the spins: this part ${both ? "turns into minus itself too" : "stays as it is too"}.`, `${both ? "Minus times minus is plus" : "Plus times plus is plus"}. But two electrons need a minus, so nature does not have this state.`],
+          sense: "Change the sign in one of the two parts, and it would be fine.",
+          because: "Write out all four products and exchange a and b in each. You get the same four back with the same signs, and that is what electrons may not do.",
+        };
+      },
+    ],
+    3: [
+      (r) => {
+        const who = r.pick(PEOPLE), n = r.pick(["four", "all four"]);
+        return {
+          question: `${who} imagines a world in which electrons are not bound by the rule of the minus sign, so that any number may use the same level. Two helium atoms meet. What would happen there?`,
+          right: ["They would bind, with all four electrons in the low level", "Only the rule sends two of them up. Without it all four would gain."],
+          wrong: [["Nothing would change, because helium atoms have no charge", "Hydrogen atoms have no charge as a whole, and they bind. What keeps helium apart is the full low level.", "familiar-force"], ["They would push apart even more, because more electrons repel more", "The repulsion of electrons is the same in both worlds. What is new is that none of them has to go up.", "one-part-only"]],
+          solution: ["In our world the low level holds two, so two of the four electrons go up.", `In that world ${n} could go into the low level.`, "Each of them would gain and none would have to pay the high price. The atoms would hold together."],
+          sense: "In that world all atoms would stick and shrink into each other. The rule is what keeps matter as roomy as it is.",
+          because: "In our world He₂⁺, with one electron fewer above, does hold together. Taking the second one out of the upper level helps even more.",
+        };
+      },
+      (r) => {
+        const how = r.pick(["A passing electron", "A collision in an electric discharge", "A hit by a slow electron"]);
+        return {
+          question: `${how} turns around one of the two spins in a hydrogen molecule, so that both are now parallel. What becomes of the molecule?`,
+          right: ["It falls apart into two atoms", "With parallel spins only the subtracted mixture of the places is left, and there the energy falls outward."],
+          wrong: [["Nothing, because a spin is far too weak to break a bond", "The magnet of a spin is weak. But with the new spins the electrons are no longer allowed in the low level.", "familiar-force"], ["It holds even better, because the spins now agree", "Agreeing spins keep the two electrons out of the level that makes the bond.", "lost-sign"]],
+          solution: ["Before, the spins were opposite, and both electrons used the low level.", "Parallel spins do not change in a swap. So the places must bring the minus: the subtracted mixture.", "This has no valley. The two atoms are pushed apart. Changing the spin this way costs much energy, and the hit had to bring it."],
+          sense: "Hydrogen lamps work this way. Molecules lifted into such states fall apart, and they glow in a broad band of ultraviolet.",
+          because: "Run it backward: two atoms with parallel spins are never seen to join into a molecule when they meet.",
+        };
+      },
+      (r) => {
+        const [third, name] = r.pick([["a third hydrogen atom", "H₃"], ["one more hydrogen atom", "H₃"]] as const), who = r.pick(PEOPLE);
+        return {
+          question: `H₂ is a good bond. ${who} brings up ${third} and hopes for a good molecule ${name}. Why does hydrogen stop at two?`,
+          right: ["The third electron must go up, for the low level is full", "In a higher level it pushes the atom away. Its spin matches one of the two that are there. For that pair only the upper mixture is allowed."],
+          wrong: [["Three protons repel each other too strongly", "They do repel, but three protons with two electrons, H₃⁺, hold together well. So it is not the protons that forbid it.", "familiar-force"], ["It does not stop. Every further atom is held just as well", "Then hydrogen would be a solid lump and not a gas of pairs. The low level is full with two.", "more-is-stronger"]],
+          solution: ["In H₂ the two electrons fill the low level with opposite spins.", "The third electron has its spin up or down, so it agrees with one of them.", "It is forced into a higher level, and there the energy rises as the atom approaches. So the pair is left alone."],
+          sense: "This is what chemists call a full bond: one pair, and no more partners.",
+          because: "Hydrogen gas is made of pairs, and it takes a cold of about 20 degrees above absolute zero even to make it liquid.",
+        };
+      },
+      (r) => {
+        const [atom, inner, gap] = r.pick([["Lithium", 2, "1.1 eV"], ["Sodium", 10, "0.7 eV"]] as const);
+        return {
+          question: `${atom} atoms have ${inner} inner electrons in full levels and one outer electron. Two such atoms do form a molecule, with a weak bond of ${gap}. Which electrons make it?`,
+          right: ["The two outer ones, as a pair with opposite spins", "They share a low level of their own that has room for both. The full inner levels gain and lose the same."],
+          wrong: [[`All ${2 * inner + 2} of them, each adding a little`, "The inner ones fill both their low and their high shared levels. What some gain, the others lose.", "more-is-stronger"], ["None, because full inner levels push the atoms apart", "Very close up they would. But the outer electrons reach much farther, and they bind before that.", "one-part-only"]],
+          solution: ["The inner electrons fill the low and the high shared level alike, as in helium. They add nothing.", "Each atom brings one outer electron. Two of them fit into the low level of the outer homes, with opposite spins.", "The upper level of the outer homes stays empty. So there is a gain, and a bond."],
+          sense: "The outer electrons are held loosely and far out, so the bond is long and weak compared with hydrogen.",
+          because: "Take away the one outer electron of each atom, and two such ions only push each other apart.",
+        };
+      },
+    ],
+  }),
+};
+
+/** Things that can be traded, with m c² in millions of eV. The last few are made up, for a theorist's notebook. */
+const CARRIERS = [["pion", 140], ["kaon", 494], ["eta", 548], ["rho", 775], ["omega", 783], ["phi", 1020], ["Higgs particle", 125000], ["W particle of the weak force", 80400], ["Z particle of the weak force", 91200]] as const;
+/** In millions of eV times 10⁻¹⁵ m, rounded as in the questions. The proofs work with the constants themselves. */
+const HC = 197;
+/** How far e^(−m c R/ħ) reaches, from the constants in kilograms, meters and seconds: the distance where it has fallen to e^(−1). In 10⁻¹⁵ m. */
+const reachOf = (mev: number) => { const m = (mev * 1e6 * CHARGE) / LIGHT ** 2; return solve((R) => Math.exp(-1) - Math.exp((-m * LIGHT * R * 1e-15) / HBAR), 1e-6, 1000); };
+/** Atoms, and the energy in eV that holds their outermost electron. */
+const HOLDS = [["cesium", 3.89], ["potassium", 4.34], ["sodium", 5.14], ["lithium", 5.39], ["calcium", 6.11], ["magnesium", 7.65], ["copper", 7.73], ["iron", 7.9], ["gold", 9.23], ["mercury", 10.4], ["carbon", 11.3], ["neon", 21.6], ["helium", 24.6]] as const;
+
+const reach: Idea = {
+  id: "reach", name: "How far a force reaches",
+  spot: "Something is traded across forbidden country: a pion, a rho, a photon, or an electron through a hill. You are asked how far it reaches or how much is left.",
+  teach: [
+    "Stand in a long hall and let someone walk away with a lamp through thick fog. After 10 meters about a third of the light is left. After 20 meters a third of that third, about a tenth. After 50 meters less than a hundredth. Fog has no edge where the light stops. It has a length in which the light falls to a certain share, and after a few such lengths it is as good as gone.",
+    "A traded particle that nobody can pay for is in such a fog all the way. Its wave falls to 37 percent in the length ħ/(m c). We call this the reach. The heavier the particle, the more energy is missing, and the thicker the fog.",
+    "In numbers: ħ c is 197, if you count energy in millions of eV and length in units of 10⁻¹⁵ m. So the reach is 197 ÷ (m c²). The pion with 140 gets 1.4 units, a little less than the width of a proton. A particle ten times as heavy gets a tenth of that.",
+    "And without mass there is no fog at all. Then only the spreading out is left, 1/R, and that never quite ends. That is electricity.",
+  ],
+  see: {
+    demo: { plot: "yukawafield" },
+    guess: "With the pion's 140 MeV, about 24% is left at distance 2, compared with a carrier without mass. Now double the mass to 280 MeV. Will half of the 24% be left? Guess, then slide.",
+    saw: "Only about 6% is left. The exponent has doubled, so the share is squared: 0.24 × 0.24 = 0.06. Heavier carriers do not fade a little faster. They fade by factors.",
+  },
+  plan: [
+    "Ask what is missing: the whole m c² of a traded particle, or only a few eV for a slow electron.",
+    "Reach of a traded particle: 197 ÷ (m c² in millions of eV), in 10⁻¹⁵ m. For a slow electron: ħ/√(2mW).",
+    "Count the distance in reaches. Each one leaves 37 percent of what was there.",
+    "If the wave spreads in all directions, divide by the distance as well.",
+    "Check: heavier must mean shorter.",
+  ],
+  say: {
+    ask: "Why does the nuclear force end so soon, while electricity reaches to the stars?",
+    points: ["Both can be seen as the trading of a particle", "The pion has mass, and nobody can pay for it, so its wave dies away", "The heavier the particle, the shorter the reach, ħ/(m c)", "The photon has no mass, so nothing dies away and only 1/R is left"],
+    model: "Both forces can be seen as the trading of a particle. The nuclear force trades pions. A pion has mass, and nobody has the energy for it, so its wave dies away on the way across. The heavier the particle, the sooner. After a few times 10⁻¹⁵ meters hardly anything is left. The photon has no mass. Its wave does not die away. It only spreads out and gets thinner, so electricity never quite ends.",
+  },
+  step: "A wave without energy",
+  before: { lesson: "relativistic-energy", what: "how energy, momentum and mass belong together" },
+  make: (r, level): Made | null => {
+    if (level === 1) {
+      const known = r.chance(0.35), [name, mass] = known ? r.pick(CARRIERS) : ["", r.pick([2, 5, 10, 17, 20, 25, 35, 40, 50, 60, 70, 80, 100, 120, 180, 220, 250, 300, 350, 400, 450, 600, 700, 900, 1200, 1500, 2000, 3000])] as const;
+      const R = HC / mass, pion = HC / 140;
+      if (r.chance(0.65)) return {
+        question: known ? `The ${name} has m c² = ${num(mass)} MeV (million eV). How far does a force reach that comes from trading it? Take ħ c = 197 MeV times 10⁻¹⁵ m.` : `A theorist proposes a new particle with m c² = ${num(mass)} MeV (million eV) that nuclei could trade. How far would such a force reach? Take ħ c = 197 MeV times 10⁻¹⁵ m.`,
+        right: { value: R, why: `The reach is ħ c ÷ (m c²) = 197 ÷ ${num(mass)} = ${num(197 / mass)}, in units of 10⁻¹⁵ m.` },
+        wrong: [
+          { value: mass / HC, why: "You divided the other way around. Then a heavy particle would reach farther than a light one.", mistake: "upside-down", work: [`${num(mass)} ÷ 197 = ${num(mass / 197)}`] },
+          { value: (pion * mass) / 140, why: `You started from the pion and let the reach grow with the mass. A particle ${mass > 140 ? "heavier" : "lighter"} than the pion reaches ${mass > 140 ? "less far" : "farther"}.`, mistake: "upside-down", work: [`${num(mass)} ÷ 140 = ${num(mass / 140, 4)}`, `1.41 × ${num(mass / 140, 4)} = ${num(round((1.41 * mass) / 140, 3))}`] },
+          { value: pion * (140 / mass) ** 2, why: "You used the square of the mass. The mass stands in ħ/(m c) only once.", mistake: "wrong-power", work: [`1.41 × (140 ÷ ${num(mass)})² = ${num(1.407 * (140 / mass) ** 2)}`] },
+        ],
+        typed: { unit: "× 10⁻¹⁵ m", hint: "The reach is ħ/(m c). Multiply above and below by c: it is ħ c divided by m c²." },
+        solution: ["Nobody can pay for the particle, so its wave dies away, to 37 percent in every ħ/(m c).", `With ħ c = 197 that is 197 ÷ ${num(mass)} = ${num(197 / mass)}, in units of 10⁻¹⁵ m.`],
+        sense: `The pion, with 140 MeV, reaches 1.41. This one is ${mass > 140 ? "heavier and reaches less far" : mass < 140 ? "lighter and reaches farther" : "that very pion"}.`,
+        proof: () => reachOf(mass),
+      };
+      const d = r.pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.2, 1.6, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20, 30, 50]), m = HC / d;
+      return {
+        question: `Suppose you find a new force between nuclei that reaches about ${num(d)} × 10⁻¹⁵ m. What m c² does the particle have that is traded? Take ħ c = 197 MeV times 10⁻¹⁵ m.`,
+        right: { value: m, why: `The reach is ħ c ÷ (m c²), so m c² = 197 ÷ ${num(d)} = ${num(197 / d)} MeV.` },
+        wrong: [
+          { value: HC * d, why: "You multiplied. Then a long reach would mean a heavy particle, and it is the other way around.", mistake: "upside-down", work: [`197 × ${num(d)} = ${num(197 * d)}`] },
+          { value: (140 * d) / pion, why: "You compared with the pion, but let the mass grow with the reach.", mistake: "upside-down", work: [`${num(d)} ÷ 1.41 = ${num(d / 1.41, 4)}`, `140 × ${num(d / 1.41, 4)} = ${num(round((140 * d) / 1.41, 3))}`] },
+          { value: d / HC, why: "The fraction is turned over. As it stands, it is no energy at all.", mistake: "upside-down", work: [`${num(d)} ÷ 197 = ${num(d / 197)}`] },
+        ],
+        typed: { unit: "MeV", hint: "Reach = ħ c ÷ (m c²). Solve it for m c²." },
+        solution: ["Reach = ħ c ÷ (m c²). Exchange the two: m c² = ħ c ÷ reach.", `197 ÷ ${num(d)} = ${num(197 / d)} MeV.`],
+        sense: `The pion's 140 MeV go with a reach of 1.41. ${d > 1.41 ? "This force reaches farther, so its particle is lighter." : "This force ends sooner, so its particle is heavier."} In 1935 Yukawa found the pion on paper in this way.`,
+        proof: () => solve((q) => reachOf(q) - d, 1, 1200),
+      };
+    }
+    if (level === 2) {
+      if (r.chance(0.5)) {
+        const r0 = r.pick([0.5, 0.8, 1, 1.4, 2, 2.5]), n1 = r.pick([1, 1, 2]), n2 = n1 + r.pick([1, 2, 3, 4]), [R1, R2] = [round(n1 * r0, 4), round(n2 * r0, 4)], step = n2 - n1, value = (n2 / n1) * Math.exp(step), power = step === 1 ? "e" : `e${raised(step)}`;
+        return {
+          question: `A force between nuclei comes from trading a particle with a reach of ${num(r0)} × 10⁻¹⁵ m. The energy between the two goes as e^(−R/reach)/R. How many times smaller is it at a distance of ${num(R2)} than at ${num(R1)}, in the same unit?`,
+          right: { value, why: `The way from ${num(R1)} to ${num(R2)} is ${step === 1 ? "one reach" : `${step} reaches`}, a factor of ${num(Math.exp(step))}. The spreading out gives ${num(R2)} ÷ ${num(R1)} = ${num(n2 / n1)} more.` },
+          wrong: [
+            { value: Math.exp(step), why: "That is the fading alone. The energy is also divided by the distance, because the wave spreads out.", mistake: "one-part-only", work: [`${power} = ${num(Math.exp(step))}`] },
+            { value: n2 / n1, why: "That is the spreading out alone, as for a particle without mass. This one also fades on the way.", mistake: "one-part-only", work: [`${num(R2)} ÷ ${num(R1)} = ${num(n2 / n1)}`] },
+            { value: (n2 / n1) ** 2, why: "You took the square law, as for gravity and light. Here the wave fades, and that makes it fall much faster.", mistake: "wrong-power", work: [`${num(n2 / n1)}² = ${num((n2 / n1) ** 2)}`] },
+          ],
+          typed: { unit: "times", hint: "Two things make it smaller: the fading, a factor of e = 2.72 for each reach, and the spreading out." },
+          solution: [`Count the way in reaches: (${num(R2)} − ${num(R1)}) ÷ ${num(r0)} = ${step}.`, `The fading makes it ${power} = ${num(Math.exp(step))} times smaller.`, `The spreading out makes it ${num(R2)} ÷ ${num(R1)} = ${num(n2 / n1)} times smaller.`, `Both together: ${num(n2 / n1)} × ${num(Math.exp(step), 4)} = ${num(value)}.`],
+          sense: `Electricity would fall only by the ${num(n2 / n1)}. The mass makes all the difference.`,
+          // Another way: watch the slope. The energy loses 1/reach + 1/R of itself on every bit of the way.
+          proof: () => Math.exp(area((x) => 1 / r0 + 1 / x, R1, R2)),
+        };
+      }
+      const s = r.pick([0.053, 0.06, 0.08, 0.1, 0.12]), n = r.pick([2, 3, 4, 5]), x = round(s * n, 4), left = 100 * 0.368 ** n;
+      const [where, thing] = r.pick([["between two atoms", "an electron"], ["through a thin layer of oxide on a wire", "an electron"], ["from a sharp metal tip to a surface below it", "an electron"], ["through the wall between two boxes on a chip", "an electron"]] as const);
+      return {
+        question: `On its way ${where} the wave of ${thing} falls to 37 percent (36.8, to be exact) in every ${num(s)} nm. How many percent of the wave are left after ${num(x)} nm?`,
+        right: { value: left, why: `${num(x)} ÷ ${num(s)} = ${n} steps. ${n} factors of 0.368 make ${num(left / 100)}, so ${num(left)} percent.` },
+        wrong: [
+          { value: 36.8 / n, why: "You shared the 37 percent out over the steps. But each step takes the same share of what is still there.", mistake: "wrong-power", work: [`37 ÷ ${n} = ${num(37 / n)}`] },
+          { value: 36.8, why: `That is after the first ${num(s)} nm. The wave has ${n === 2 ? "one more step" : `${n - 1} more steps`} to go.`, mistake: "stopped-early", work: ["After one step: 37 percent"] },
+          { value: 100 * Math.exp(-2 * n), why: "That is the chance, the square of the wave. The question asks for the wave itself.", mistake: "wrong-power", work: [`${num(left / 100, 4)}² = ${num((left / 100) ** 2)}`] },
+        ],
+        typed: { unit: "%", hint: "How many steps are there? In each one the wave falls to 37 percent of what it was at the start of that step." },
+        solution: [`Count the steps: ${num(x)} ÷ ${num(s)} = ${n}.`, `Each step leaves 37 percent of what comes in: 0.368 × 0.368${n > 2 ? " × 0.368".repeat(n - 2) : ""} = ${num(left / 100)}.`, `That is ${num(left)} percent.`],
+        sense: "The link between the two homes shrinks in the same way, and so a bond needs neighbors.",
+        proof: () => { let wave = 100; for (let i = 0; i < 20000; i++) wave -= (wave * (x / s)) / 20000; return wave; },
+      };
+    }
+    const kind = r.int(0, 2);
+    if (kind === 0) {
+      const [atom, W] = r.pick(HOLDS), s = 0.053 * Math.sqrt(13.6 / W);
+      return {
+        question: `For the 13.6 eV of hydrogen, the wave of the electron falls to 37 percent in every 0.053 nm of forbidden country. The outermost electron of ${atom} is held with ${num(W)} eV. In how many nanometers does its wave fall to 37 percent outside the atom?`,
+        right: { value: s, why: `The step is ħ/√(2mW), so it goes with 1/√W: 0.053 × √(13.6 ÷ ${num(W)}) = ${num(s)} nm.` },
+        wrong: [
+          { value: (0.053 * 13.6) / W, why: "You let the step go with 1/W. In q = √(2mW) the energy stands under a root.", mistake: "wrong-power", work: [`0.053 × 13.6 ÷ ${num(W)} = ${num((0.053 * 13.6) / W)}`] },
+          { value: 0.053 * Math.sqrt(W / 13.6), why: `The fraction is turned over. ${W < 13.6 ? "Less" : "More"} energy is missing here than in hydrogen, so the wave reaches ${W < 13.6 ? "farther" : "less far"}.`, mistake: "upside-down", work: [`0.053 × √(${num(W)} ÷ 13.6) = ${num(0.053 * Math.sqrt(W / 13.6))}`] },
+          { value: 0.053, why: "That is hydrogen. How fast the wave dies away depends on the energy that is missing.", mistake: "one-part-only", work: ["The same electron, the same 0.053 nm"] },
+        ],
+        typed: { unit: "nm", hint: "q = √(2mW), and the step is ħ/q. Only W has changed. What does that do to q?" },
+        solution: ["The wave dies away as e^(−q r/ħ) with q = √(2mW). The step for 37 percent is ħ/q.", `The mass is the same, so only W counts. W has changed by the factor ${num(W)} ÷ 13.6 = ${num(W / 13.6)}.`, `Then q has changed by its root, ${num(Math.sqrt(W / 13.6), 4)}, and the step by 1 over that.`, `0.053 ÷ ${num(Math.sqrt(W / 13.6), 4)} = ${num(s)} nm.`],
+        sense: W < 13.6 ? "A loosely held electron reaches out farther. Such atoms are large, and their bonds are long." : "A tightly held electron hardly reaches out. Such an atom keeps to itself.",
+        proof: () => solve((x) => Math.exp(-1) - Math.exp((-Math.sqrt(2 * ELECTRON * W * CHARGE) * x * 1e-9) / HBAR), 0.001, 1),
+      };
+    }
+    if (kind === 1) {
+      const [name, m2] = r.pick(CARRIERS.filter((c) => c[1] > 500 && c[1] < 1100)), R = r.pick([0.5, 0.8, 1, 1.2, 1.5, 2]), many = Math.exp((R * (m2 - 140)) / HC);
+      if (many > 5000) return null;
+      return {
+        question: `Two nuclear particles are ${num(R)} × 10⁻¹⁵ m apart. They can trade a pion (140 MeV) or the ${name} (${num(m2)} MeV). Compare only the fading, e^(−m c R/ħ). How many times more is left of the pion's wave than of the other one's? Take ħ c = 197 in these units.`,
+        right: { value: many, why: `The two exponents differ by (${num(m2)} − 140) × ${num(R)} ÷ 197 = ${num((R * (m2 - 140)) / HC, 4)}, and e to that is ${num(many)}.` },
+        wrong: [
+          { value: Math.exp((R * m2) / HC), why: `You left the pion's wave at full size. It fades too, only less.`, mistake: "one-part-only", work: [`e^(${num(m2)} × ${num(R)} ÷ 197) = ${num(Math.exp((R * m2) / HC))}`] },
+          { value: m2 / 140, why: "That is how many times heavier it is. The fading goes by factors, and the mass stands in the exponent.", mistake: "wrong-power", work: [`${num(m2)} ÷ 140 = ${num(m2 / 140)}`] },
+          { value: (R * (m2 - 140)) / HC, why: "That is the difference of the two exponents. It still has to go up on the e.", mistake: "stopped-early", work: [`${num(m2 - 140)} × ${num(R)} ÷ 197 = ${num((R * (m2 - 140)) / HC, 4)}`] },
+        ],
+        typed: { unit: "times", hint: "Write both as e to a power. Dividing them means taking the difference of the powers." },
+        solution: [`For the pion the exponent is 140 × ${num(R)} ÷ 197 = ${num((140 * R) / HC, 4)}.`, `For the ${name} it is ${num(m2)} × ${num(R)} ÷ 197 = ${num((m2 * R) / HC, 4)}.`, `Divide the two waves: the exponents are subtracted, which leaves ${num((R * (m2 - 140)) / HC, 4)}.`, `e^${num((R * (m2 - 140)) / HC, 4)} = ${num(many)}.`],
+        sense: "From outside you feel mostly pions. The heavier ones matter only when the two nearly touch.",
+        proof: () => { const [a, b] = [HC / 140, HC / m2]; let [p, q] = [1, 1]; for (let i = 0; i < 20000; i++) { p *= 1 - R / a / 20000; q *= 1 - R / b / 20000; } return p / q; },
+      };
+    }
+    const n = r.pick([2, 3, 4]), share = [0, 0, 14, 5, 1.8][n], R = r.pick([0.4, 0.6, 0.8, 1, 1.2, 1.5, 2, 2.5, 3, 4]), m = (HC * n) / R;
+    return {
+      question: `Somebody measures a force between nuclei and compares it with one that only thins out as 1/R. At ${num(R)} × 10⁻¹⁵ m only ${share} percent is left of what the other one would have. (0.37² = 0.14, 0.37³ = 0.05, 0.37⁴ = 0.018.) What is m c² of the particle that is traded? Take ħ c = 197 MeV times 10⁻¹⁵ m.`,
+      right: { value: m, why: `${share} percent means ${n} reaches. So one reach is ${num(R)} ÷ ${n} = ${num(R / n, 4)}, and 197 ÷ ${num(R / n, 4)} = ${num((197 * n) / R)} MeV.` },
+      wrong: [
+        { value: HC / R, why: `You took ${num(R)} itself for the reach. But after one reach there would still be 37 percent.`, mistake: "one-part-only", work: [`197 ÷ ${num(R)} = ${num(197 / R)}`] },
+        { value: HC / (R * n), why: `The distance holds ${n} reaches, so the reach is shorter than ${num(R)}, not longer.`, mistake: "upside-down", work: [`${num(R)} × ${n} = ${num(R * n)}`, `197 ÷ ${num(R * n)} = ${num(197 / (R * n))}`] },
+        { value: (HC * share) / 100 / R, why: "You let the mass go evenly with what is left. It goes by the number of steps: each leaves 37 percent.", mistake: "wrong-power", work: [`197 ÷ ${num(R)} × ${num(share / 100)} = ${num(((197 / R) * share) / 100)}`] },
+      ],
+      typed: { unit: "MeV", hint: "How many factors of 0.37 make what is left? That many reaches fit into the distance." },
+      solution: [`${num(share / 100)} is what ${n} factors of 0.37 make. So the distance is ${n} reaches.`, `One reach is ${num(R)} ÷ ${n} = ${num(R / n, 4)}, in units of 10⁻¹⁵ m.`, `m c² = ħ c ÷ reach = 197 ÷ ${num(R / n, 4)} = ${num((197 * n) / R)} MeV.`],
+      sense: `The pion has 140 MeV. This particle would be ${m > 145 ? "heavier" : m < 135 ? "lighter" : "that pion"}.`,
+      proof: () => solve((q) => Math.exp(-R / reachOf(q)) - Math.exp(-n), 1, 3000),
+    };
+  },
+};
+
+/** Molecules with several double bonds on paper, and the heat in kJ that a mole of them really gives when hydrogen is added to all of it. */
+const RINGS = [["Toluene, a ring of six with a small tail", 3, 205], ["Naphthalene, two rings side by side", 5, 333], ["Anthracene, three rings in a row", 7, 486]] as const;
+
+const belowBoth: Idea = {
+  id: "below-both", name: "A mixture lies below its pictures",
+  spot: "A molecule can be drawn in two ways, such as benzene. You are asked what it really does, or how much lower it lies, usually from heats that were measured.",
+  teach: [
+    "Two hikers walk down to the same lake. The first loses 360 meters of height on the way, the second only 208. Who started lower? The second, by 152 meters. You need not know the height of either hut. The common lake is enough.",
+    "Chemists do this with molecules. Add hydrogen to every double bond, and different molecules arrive at the same end product. The heat that comes out is the height they came down. The benzene on paper, with three double bonds, should give 3 × 120 = 360 kJ for a mole. The real one gives 208. So it started 152 kJ lower.",
+    "Why does it lie lower? Because there are two pictures of it, exactly alike, with a link between them. The real molecule is in neither of them. It is in the added mixture, and that lies below both by A. It is not here now and there a moment later. In this state nothing changes with time, and all six bonds are the same length.",
+    "To turn a mole into one molecule, divide by 96: if each molecule gives 1 eV, a mole gives 96 kJ. So 152 kJ are 1.6 eV for each molecule, and in the picture with two states that is A.",
+  ],
+  see: {
+    demo: { plot: "levels" },
+    guess: "Take the unit of energy as 1 eV and set the link to 1.5, close to benzene's 1.6. How far below its two pictures does the molecule lie when they are equal? And if one picture becomes 4 eV costlier than the other, will the molecule lie farther below the cheaper one, or less far?",
+    saw: "With equal pictures it lies 1.5 below. At a difference of 4 the lower level is at −2.5, and the cheaper picture alone is at −2, so only 0.5 is left. Two pictures help each other most when they are exactly alike.",
+  },
+  plan: [
+    "Count the double bonds on paper, and multiply by the heat of one. That is what the picture promises.",
+    "Take away the measured heat. What is missing is how much lower the real molecule lies.",
+    "For one molecule in eV divide the kJ of a mole by 96. With two equal pictures that is A.",
+    "Check the direction: less heat out means it started lower, so it is tougher.",
+  ],
+  say: {
+    ask: "People say that benzene \"flips\" between two forms. What is wrong with that?",
+    points: ["If it flipped, its energy would be that of the two forms, and it is lower", "All six bonds have the same length, between single and double", "It is in one steady mixture of both", "A state of definite energy does not change with time"],
+    model: "Flipping would mean that it has the one form now and the other a moment later, with the energy of either. But benzene lies 1.6 eV lower than both, and all its bonds are equally long at every moment. It is in one steady mixture, and nothing about that changes with time. The two forms are our two drawings of it, and neither is what the molecule looks like.",
+  },
+  step: "Measure it with heat",
+  make: (r, level): Made | null => {
+    const heat = r.int(112, 126), n = r.int(3, 6), low = r.int(Math.ceil(n * 14), n * 55), given = n * heat - low, promise = n * heat, who = r.pick(PEOPLE);
+    const thing = r.pick(["A chemist makes a new flat ring molecule", `${who} finds a flat molecule in coal tar`, "A dye maker uses a flat molecule", `${who} works with a molecule made of flat rings`]);
+    if (level === 1) {
+      const kind = r.int(0, 5);
+      if (kind < 2) {
+        const [real, m, q] = r.pick(RINGS), known = kind === 0 && r.chance(0.5), [N, h, Q, name] = known ? [m, 120, q, `${real}, has ${m} double bonds on paper`] : [n, heat, given, `${thing}. On paper it has ${n} double bonds`] as const, lower = N * h - Q;
+        return {
+          question: `${name}. Adding hydrogen to one such bond alone gives ${h} kJ of heat for a mole. Adding it to all of this molecule gives only ${num(Q)} kJ. How many kJ lower does it lie than its picture?`,
+          right: { value: lower, why: `The picture promises ${N} × ${h} = ${num(N * h)} kJ. Measured are ${num(Q)}, so ${num(lower)} kJ are missing.` },
+          wrong: [
+            { value: N * h, why: "That is what the picture promises. How much of it is missing?", mistake: "stopped-early", work: [`${N} × ${h} = ${num(N * h)} kJ`] },
+            { value: Math.abs(Q - h), why: `You compared with one double bond. The picture has ${N} of them.`, mistake: "one-part-only", work: [`${num(Math.max(Q, h))} − ${num(Math.min(Q, h))} = ${num(Math.abs(Q - h))} kJ`] },
+            { value: N * h + Q, why: "You added the two heats. Both start somewhere and end at the same place, so it is their difference that tells how far apart they started.", mistake: "lost-sign", work: [`${num(N * h)} + ${num(Q)} = ${num(N * h + Q)} kJ`] },
+          ],
+          typed: { unit: "kJ", hint: "First ask what the picture promises. Then compare with what was measured." },
+          solution: [`${N} separate double bonds would give ${N} × ${h} = ${num(N * h)} kJ.`, `The real molecule gives ${num(Q)} kJ on its way to the same end.`, `So it started ${num(N * h)} − ${num(Q)} = ${num(lower)} kJ lower.`],
+          sense: `For one molecule that is ${num(lower / 96, 2)} eV. For benzene it is 1.6.`,
+          proof: () => { let missing = 0; for (let bond = 1; bond <= N; bond++) missing += h - Q / N; return missing; },
+        };
+      }
+      if (kind < 4) {
+        const [X, Y] = r.pick([["A", "B"], ["P", "Q"], ["X", "Y"]] as const), qx = r.int(180, 420), d = r.int(12, 90), qy = qx + r.sign() * d, lower = qx < qy ? X : Y, higher = lower === X ? Y : X, small = Math.min(qx, qy), large = Math.max(qx, qy);
+        return {
+          question: `Two substances, ${X} and ${Y}, are made of the same atoms. Add hydrogen, and both turn into the same end product. A mole of ${X} gives ${qx} kJ of heat on the way, a mole of ${Y} gives ${qy} kJ. Which one lies lower in energy, and by how much?`,
+          right: { text: `${lower}, by ${d} kJ`, value: `${lower}${d}`, why: `Both end at the same place. ${lower} gave out less on the way down, so it started lower.` },
+          wrong: [
+            { text: `${higher}, by ${d} kJ`, value: `${higher}${d}`, why: `${higher} gave out more heat, so it came from higher up.`, mistake: "heat-means-tough", work: [`${higher} gives more, ${large} kJ, so it must be the tougher one.`] },
+            { text: `${lower}, by ${small} kJ`, value: `${lower}${small}`, why: `That is how far ${lower} lies above the end product. The question compares it with ${higher}.`, mistake: "stopped-early", work: [`${lower} gives ${small} kJ.`] },
+            { text: "You cannot tell without knowing the energy of the end product", value: "unknown", why: "You need not know it. It is the same for both, so it drops out when you compare.", mistake: "one-part-only", work: ["The end product is not given."] },
+          ],
+          solution: [`Draw the end product at the bottom. ${X} lies ${qx} kJ above it and ${Y} lies ${qy} kJ above it.`, `The smaller height is ${small}, so ${lower} lies lower, by ${large} − ${small} = ${d} kJ.`],
+          sense: `${lower} is the tougher of the two. It has less to give.`,
+          proof: () => { let [x, y] = [0, 0]; for (let i = 0; i < qx; i++) x += 1; for (let i = 0; i < qy; i++) y += 1; return x < y ? `${X}${y - x}` : `${Y}${x - y}`; },
+        };
+      }
+      return {
+        question: `${thing}. On paper it has ${n} double bonds, and one alone would give ${heat} kJ when hydrogen is added. The mixing of its pictures lowers it by ${low} kJ. How much heat does a mole of it give when hydrogen is added everywhere?`,
+        right: { value: given, why: `The picture promises ${n} × ${heat} = ${num(promise)} kJ. The molecule starts ${low} lower, so it gives ${num(promise)} − ${low} = ${num(given)} kJ.` },
+        wrong: [
+          { value: promise + low, why: "You added what the mixing saves. But a molecule that already lies lower has less far to come down.", mistake: "heat-means-tough", work: [`${num(promise)} + ${low} = ${num(promise + low)} kJ`] },
+          { value: promise, why: "That is what the picture promises. The mixing has already taken a part of it.", mistake: "one-part-only", work: [`${n} × ${heat} = ${num(promise)} kJ`] },
+          { value: Math.abs(heat - low), why: `You counted one double bond. There are ${n}.`, mistake: "one-part-only", work: [`${Math.max(heat, low)} − ${Math.min(heat, low)} = ${Math.abs(heat - low)} kJ`] },
+        ],
+        typed: { unit: "kJ", hint: "How much would the picture give? And does the real molecule start higher or lower than that?" },
+        solution: [`${n} separate double bonds would give ${n} × ${heat} = ${num(promise)} kJ.`, `The real molecule starts ${low} kJ lower, so it gives ${num(promise)} − ${low} = ${num(given)} kJ.`],
+        sense: "Less than promised, as for every molecule of this kind.",
+        proof: () => solve((q) => promise - q - low, 0, 2000),
+      };
+    }
+    if (level === 2) {
+      const A = low / 96;
+      if (r.chance(0.6)) return {
+        question: `${thing}. On paper it has ${n} double bonds, and adding hydrogen to one alone would give ${heat} kJ for a mole. For the whole molecule ${num(given)} kJ are measured. How many eV does the mixing gain for each molecule? (1 eV for each molecule makes 96 kJ for a mole.)`,
+        right: { value: A, why: `${n} × ${heat} − ${num(given)} = ${low} kJ are missing for a mole, and ${low} ÷ 96 = ${num(A)} eV for each molecule.` },
+        wrong: [
+          { value: given / 96, why: "That is the heat that did come out. The gain is what did not.", mistake: "stopped-early", work: [`${num(given)} ÷ 96 = ${num(given / 96)}`] },
+          { value: promise / 96, why: "That is what the picture promises for each molecule. Take away first what was measured.", mistake: "stopped-early", work: [`${num(promise)} ÷ 96 = ${num(promise / 96)}`] },
+          { value: Math.abs(given - heat) / 96, why: `You compared with one double bond. The picture has ${n}.`, mistake: "one-part-only", work: [`${num(Math.max(given, heat))} − ${num(Math.min(given, heat))} = ${num(Math.abs(given - heat))}`, `${num(Math.abs(given - heat))} ÷ 96 = ${num(Math.abs(given - heat) / 96)}`] },
+          { value: 96 / low, why: "The division is turned over. More missing heat must mean a larger gain.", mistake: "upside-down", work: [`96 ÷ ${low} = ${num(96 / low)}`] },
+        ],
+        typed: { unit: "eV", hint: "First the missing heat for a mole. Then share it out: 96 kJ for a mole are 1 eV for each molecule." },
+        solution: [`The picture promises ${n} × ${heat} = ${num(promise)} kJ.`, `Measured are ${num(given)}. So ${num(promise)} − ${num(given)} = ${low} kJ are missing.`, `96 kJ for a mole are 1 eV for each molecule, so this is ${low} ÷ 96 = ${num(A)} eV.`],
+        sense: "The heat of a warm room is worth about 0.026 eV for each molecule. That is far too little to undo this.",
+        proof: () => (promise * 1000 - given * 1000) / 6.022e23 / CHARGE,
+      };
+      const gain = r.int(4, 30) / 10, kJ = 96 * gain, out = promise - kJ;
+      if (out < heat * 0.6) return null;
+      return {
+        question: `Two equal pictures of a molecule are linked with A = ${num(gain)} eV. Each picture has ${n} double bonds, and one alone would give ${heat} kJ for a mole when hydrogen is added. What heat do you expect for a mole of the real molecule? (1 eV for each molecule makes 96 kJ for a mole.)`,
+        right: { value: out, why: `The mixture lies ${num(gain)} eV below the pictures, and that is ${num(gain)} × 96 = ${num(kJ, 4)} kJ for a mole. So ${num(promise)} − ${num(kJ, 4)} = ${num(out, 4)} kJ.` },
+        wrong: [
+          { value: promise + kJ, why: "You added the gain. But the mixture lies lower, so it has less heat to give.", mistake: "heat-means-tough", work: [`${num(promise)} + ${num(kJ, 4)} = ${num(promise + kJ, 4)}`] },
+          { value: promise - 2 * kJ, why: `2A is the distance from the lower to the upper mixture. Below the pictures it is only A.`, mistake: "half-the-gap", work: [`2 × ${num(gain)} × 96 = ${num(2 * kJ, 4)}`, `${num(promise)} − ${num(2 * kJ, 4)} = ${num(promise - 2 * kJ, 4)}`] },
+          { value: promise, why: "That is the picture alone. The link has already lowered the real molecule.", mistake: "one-part-only", work: [`${n} × ${heat} = ${num(promise)}`] },
+        ].filter((w) => w.value > 0),
+        typed: { unit: "kJ", hint: "How far below the pictures does the added mixture lie? Turn that into kJ for a mole." },
+        solution: [`Two equal states with a link: the lower mixture lies A = ${num(gain)} eV below the pictures.`, `For a mole that is ${num(gain)} × 96 = ${num(kJ, 4)} kJ.`, `A picture would give ${n} × ${heat} = ${num(promise)} kJ, so the real molecule gives ${num(promise)} − ${num(kJ, 4)} = ${num(out, 4)} kJ.`],
+        sense: "The tougher the mixing makes it, the less heat is left to give.",
+        proof: () => (tryMixtures(promise / 96, promise / 96, gain, Math.min)) * 96,
+      };
+    }
+    const [a, b, c] = r.pick(TRIPLES.filter((t) => t[2] < 27)), k = r.pick([0.1, 0.2, 0.25]), D = round(a * k, 4), A = round(b * k, 4), L = round(c * k, 4), gain = round(L - D, 4), kJ = 96 * gain, out = promise - kJ;
+    if (r.chance(0.45)) {
+      if (A > 3 || A < 0.5 || D > 2.5 || kJ < 12 || out < heat * 0.6) return null;
+      return {
+        question: `A molecule has two pictures with equally many double bonds. But one of them costs ${num(2 * D)} eV more than the other, because in it a plus and a minus charge are pulled apart. The link between the two is ${num(A)} eV. The cheaper picture would give ${num(promise)} kJ for a mole when hydrogen is added. What do you expect to measure? (1 eV for each molecule makes 96 kJ for a mole.)`,
+        right: { value: out, why: `Each picture lies ${num(D)} eV from their middle, so the link gains √(${num(D)}² + ${num(A)}²) − ${num(D)} = ${num(gain)} eV, or ${num(kJ, 4)} kJ. ${num(promise)} − ${num(kJ, 4)} = ${num(out, 4)}.` },
+        wrong: [
+          { value: promise - 96 * A, why: `The link gives its full ${num(A)} eV only to two equal pictures.`, mistake: "added-plainly", work: [`${num(A)} × 96 = ${num(96 * A, 4)}`, `${num(promise)} − ${num(96 * A, 4)} = ${num(promise - 96 * A, 4)}`] },
+          { value: promise + kJ, why: "The size of the gain is right. But a molecule that lies lower gives out less heat.", mistake: "heat-means-tough", work: [`${num(promise)} + ${num(kJ, 4)} = ${num(promise + kJ, 4)}`] },
+          { value: promise - 96 * L, why: `${num(L)} eV is how far the level lies below the middle. The cheaper picture was already ${num(D)} below.`, mistake: "stopped-early", work: [`${num(L)} × 96 = ${num(96 * L, 4)}`, `${num(promise)} − ${num(96 * L, 4)} = ${num(promise - 96 * L, 4)}`] },
+        ].filter((w) => w.value > 0),
+        typed: { unit: "kJ", hint: "First find what the link gains for two unequal pictures: long side minus D. Then turn it into kJ for a mole." },
+        solution: [`The pictures differ by ${num(2 * D)} eV, so D = ${num(D)}. The lower level lies √(${num(D)}² + ${num(A)}²) = ${num(L)} eV below the middle.`, `The cheaper picture is ${num(D)} below, so the gain is ${num(L)} − ${num(D)} = ${num(gain)} eV.`, `For a mole that is ${num(gain)} × 96 = ${num(kJ, 4)} kJ.`, `The molecule starts lower by this, so it gives ${num(promise)} − ${num(kJ, 4)} = ${num(out, 4)} kJ.`],
+        sense: `With two equal pictures it would have been ${num(96 * A, 4)} kJ less, not ${num(kJ, 4)}.`,
+        proof: () => promise + 96 * (tryMixtures(D, -D, A, Math.min) + D),
+      };
+    }
+    const gap = (2 * low) / 96, wave = 1240 / gap;
+    if (gap < 1.6 || gap > 9) return null;
+    return {
+      question: `${thing}. It has two equal pictures with ${n} double bonds each. One such bond gives ${heat} kJ for a mole when hydrogen is added, but the whole molecule gives only ${num(given)} kJ. On the sketch with two states, light of which wavelength lifts it to its upper mixture? (96 kJ for a mole are 1 eV for each molecule. Wavelength in nm = 1,240 ÷ energy in eV.)`,
+      right: { value: wave, why: `The missing ${low} kJ are A = ${num(low / 96, 4)} eV. The gap is twice that, ${num(gap, 4)} eV, and 1,240 ÷ ${num(gap, 4)} = ${num(wave)} nm.` },
+      wrong: [
+        { value: 2 * wave, why: `You used A, which is the step from the pictures down to the lower mixture. The light must lift it from the lower to the upper one, and that is 2A.`, mistake: "half-the-gap", work: [`1,240 ÷ ${num(low / 96, 4)} = ${num(2 * wave)}`] },
+        { value: 1240 / (given / 96), why: "You used the heat that came out. The mixing shows in the heat that is missing.", mistake: "stopped-early", work: [`${num(given)} ÷ 96 = ${num(given / 96, 4)}`, `1,240 ÷ ${num(given / 96, 4)} = ${num(1240 / (given / 96))}`] },
+        { value: 1240 * gap, why: "You multiplied. More energy means a shorter wave.", mistake: "upside-down", work: [`1,240 × ${num(gap, 4)} = ${num(1240 * gap)}`] },
+      ],
+      typed: { unit: "nm", hint: "From the heats find A in eV. From the lower to the upper mixture it is 2A." },
+      solution: [`The picture promises ${n} × ${heat} = ${num(promise)} kJ, so ${num(promise)} − ${num(given)} = ${low} kJ are missing.`, `For each molecule: ${low} ÷ 96 = ${num(low / 96, 4)} eV. With two equal pictures that is A.`, `The upper mixture lies as far above the pictures, so the gap is 2A = ${num(gap, 4)} eV.`, `1,240 ÷ ${num(gap, 4)} = ${num(wave)} nm.`],
+      sense: `${wave < 400 ? "That is ultraviolet, so the substance looks clear" : wave < 700 ? "That is visible light, so the substance would have a color" : "That is infrared, which our eyes do not see"}. Trust the kind more than the number: for benzene this sketch says 390 nm, and 250 is measured.`,
+      proof: () => { const e0 = promise / 96, a = e0 - given / 96, joules = (tryMixtures(e0, e0, a, Math.max) - tryMixtures(e0, e0, a, Math.min)) * CHARGE; return (PLANCK * LIGHT * 1e9) / joules; },
+    };
+  },
+};
+
+/** Three wide bands of visible light: what is swallowed, and what the cloth looks like then. */
+const BANDS = [[440, 480, "blue", "yellow"], [510, 555, "green", "magenta"], [620, 690, "red", "blue-green"]] as const;
+
+const gapAndColor: Idea = {
+  id: "gap-and-color", name: "From the gap to the color",
+  spot: "A dye with its gap, its link or its wavelength. You are asked which light it swallows, how it looks, or how strongly light can grip it.",
+  teach: [
+    "A coin slot takes only one size of coin. A molecule with two levels is just as picky: it swallows a photon only if the photon brings the energy from the lower level to the upper one. With two equal pictures that is twice the link, 2A, once from the lower level to the middle and once more to the upper one.",
+    "Turn the energy into a wavelength. A photon of 1 eV has a wavelength of 1,240 nm, and one with twice the energy has half of that. So wavelength = 1,240 ÷ energy. A gap of 2 eV takes 620 nm, which is red. A gap of 3.1 eV takes 400 nm, the last violet that we can see. Make the chain between the two ends longer, and the link gets weaker, the gap smaller and the wave longer.",
+    "Then ask what you see. The dye has taken one color out of white light. What reaches your eye is the rest.",
+    "How strongly it swallows is another matter. Light must have a handle, a charge that sits at one end in the one picture and at the other end in the other. The longer the way of the charge, the better the handle, and the chance to jump goes with the square of it.",
+  ],
+  see: {
+    demo: { plot: "chainlevels" },
+    guess: "Here an electron can sit at any atom of a chain, so there are more levels than two, but the idea is the same. With 4 atoms the gap to the next level is 1.24 A. Make the chain 8 atoms long. Does the gap grow or shrink, and which way does the color that is swallowed move?",
+    saw: "It shrinks to 0.69 A. A smaller gap means a longer wave. So short chains swallow only ultraviolet and look clear, and long ones, as in carrots, swallow blue light and look orange.",
+  },
+  plan: [
+    "Find the gap. For two equal pictures it is 2A, for unequal ones 2√(D² + A²).",
+    "Wavelength in nm = 1,240 ÷ gap in eV.",
+    "Below 400 nm is ultraviolet, above 700 nm infrared, and in between lies a color.",
+    "If the look is asked, take that color out of white and name the rest.",
+  ],
+  say: {
+    ask: "A dye swallows red light. Why does the cloth not look red?",
+    points: ["White light has all colors in it", "The dye takes the red out, because the photons of red light fit its gap", "Your eye gets only what is sent back", "White without red looks blue-green"],
+    model: "Red photons have just the energy that lifts the dye from its lower to its upper level, so they stay in the cloth. The other colors do not fit, and they come back to my eye. White light without its red looks blue-green. I see what the dye leaves over, not what it takes.",
+  },
+  step: "Which color goes missing?",
+  before: { lesson: "color", what: "what the eye makes of light when a part of the colors is missing" },
+  make: (r, level): Made | null => {
+    const who = r.pick(PEOPLE), dye = r.pick(["A dye", "A food color", "The ink of a pen", "A dye for wool", "A plant color", "A dye in a solar cell"]);
+    const nm = (e: number) => 1240 / e, hue = (w: number) => (w < 440 ? "violet" : w < 485 ? "blue" : w < 505 ? "blue-green" : w < 565 ? "green" : w < 590 ? "yellow" : w < 620 ? "orange" : "red");
+    if (level === 1) {
+      const gap = r.int(178, 308) / 100, w = nm(gap);
+      if (r.chance(0.6)) return {
+        question: `${dye} has a gap of ${num(gap)} eV between its lower and its upper level. Light of which wavelength does it swallow? (Wavelength in nm = 1,240 ÷ energy in eV.)`,
+        right: { value: w, why: `The photon must bring the whole gap: 1,240 ÷ ${num(gap)} = ${num(w)} nm.` },
+        wrong: [
+          { value: 1240 * gap, why: "You multiplied. Then a larger gap would need a longer wave, but photons with more energy have shorter waves.", mistake: "upside-down", work: [`1,240 × ${num(gap)} = ${num(1240 * gap)}`] },
+          { value: 2 * w, why: `You used half of the gap. The ${num(gap)} eV already reach from level to level.`, mistake: "half-the-gap", work: [`${num(gap)} ÷ 2 = ${num(gap / 2)}`, `1,240 ÷ ${num(gap / 2)} = ${num(2 * w)}`] },
+          { value: w / 2, why: `You doubled the energy. The ${num(gap)} eV are the whole gap already, not the link.`, mistake: "half-the-gap", work: [`2 × ${num(gap)} = ${num(2 * gap)}`, `1,240 ÷ ${num(2 * gap)} = ${num(w / 2)}`] },
+        ],
+        typed: { unit: "nm", hint: "One photon must bring the whole gap. Put its energy into the rule." },
+        solution: [`To get from the lower to the upper level, one photon must bring ${num(gap)} eV.`, `Its wavelength is 1,240 ÷ ${num(gap)} = ${num(w)} nm.`],
+        sense: `That is ${hue(w)} light, between the 400 and 700 nm that our eyes can see. The dye keeps it, and you see the rest.`,
+        proof: () => { const f = (gap * CHARGE) / PLANCK; return (LIGHT / f) * 1e9; },
+      };
+      const L = 5 * r.int(82, 138), e = 1240 / L, linkAsked = r.chance(0.5);
+      return {
+        question: linkAsked ? `${dye} with two equal pictures swallows light of ${L} nm. How large is the link A between the two pictures? (Energy in eV = 1,240 ÷ wavelength in nm.)` : `${dye} swallows light of ${L} nm. How large is the gap between its two levels? (Energy in eV = 1,240 ÷ wavelength in nm.)`,
+        right: { value: linkAsked ? e / 2 : e, why: linkAsked ? `The gap is 1,240 ÷ ${L} = ${num(e, 4)} eV. That is 2A, so A = ${num(e / 2)} eV.` : `The photon brings 1,240 ÷ ${L} = ${num(e, 4)} eV, and that is the whole gap.` },
+        wrong: [
+          { value: linkAsked ? e : e / 2, why: linkAsked ? "That is the gap, from the lower to the upper level. The link is half of it." : "That is from the middle to one level. The photon lifts it from level to level.", mistake: "half-the-gap", work: [linkAsked ? `1,240 ÷ ${L} = ${num(e, 4)}` : `1,240 ÷ ${L} ÷ 2 = ${num(e / 2)}`] },
+          { value: L / 1240, why: "The fraction is turned over. A shorter wave must mean more energy.", mistake: "upside-down", work: [`${L} ÷ 1,240 = ${num(L / 1240)}`] },
+          { value: 2 * e, why: "You doubled. The photon already brings the whole way from level to level.", mistake: "half-the-gap", work: [`2 × ${num(e, 4)} = ${num(2 * e)}`] },
+        ],
+        typed: { unit: "eV", hint: linkAsked ? "First the energy of the photon. That is the gap. How many links is it?" : "The energy of one photon of this light is the gap." },
+        solution: linkAsked ? [`A photon of ${L} nm brings 1,240 ÷ ${L} = ${num(e, 4)} eV. That is the gap.`, `The two levels lie A above and A below the pictures, so the gap is 2A and A = ${num(e / 2)} eV.`] : [`A photon of ${L} nm brings 1,240 ÷ ${L} = ${num(e, 4)} eV.`, "It is swallowed because this is just the way from the lower to the upper level. So this is the gap."],
+        sense: `This is ${hue(L)} light. Our eyes see photons from about 1.8 eV, deep red, to 3.1 eV, the last violet.`,
+        proof: () => ((PLANCK * LIGHT) / (L * 1e-9) / CHARGE) * (linkAsked ? 0.5 : 1),
+      };
+    }
+    if (level === 2) {
+      if (r.chance(0.55)) {
+        const [from, to, eaten, seen] = r.pick(BANDS), w = r.int(from, to), A = round(1240 / w / 2, 3), other = r.pick(BANDS.filter((b) => b[3] !== seen));
+        return {
+          question: `${dye} has two equal pictures, with the charge at one end or at the other, and a link of ${num(A)} eV. In white light, what color does it look? (Wavelength in nm = 1,240 ÷ energy in eV.)`,
+          right: { text: `It swallows ${eaten} and looks ${seen}`, value: seen, why: `The gap is 2A = ${num(2 * A, 4)} eV, and 1,240 ÷ ${num(2 * A, 4)} = ${num(nm(2 * A))} nm is ${eaten}. White without ${eaten} looks ${seen}.` },
+          wrong: [
+            { text: `It swallows ${eaten} and looks ${eaten}`, value: eaten, why: `The ${eaten} light stays in the dye. It is just the color that does not come back to you.`, mistake: "seen-is-swallowed", work: [`1,240 ÷ ${num(2 * A, 4)} = ${num(nm(2 * A))} nm`, `That is ${eaten}, so it looks ${eaten}.`] },
+            { text: "It looks clear, because it swallows only infrared", value: "clear", why: `You used A as the gap. From the lower to the upper level it is 2A, and that is in visible light.`, mistake: "half-the-gap", work: [`1,240 ÷ ${num(A)} = ${num(nm(A))} nm, infrared`] },
+            { text: `It swallows ${other[2]} and looks ${other[3]}`, value: other[3], why: `${num(nm(2 * A))} nm is ${eaten}, not ${other[2]}. Red has the longest waves, from about 620 nm, then comes green, and blue lies below 490.`, mistake: "upside-down", work: [`A gap of ${num(2 * A, 4)} eV, so ${other[2]}`] },
+          ],
+          solution: [`The gap between the two mixtures is 2A = ${num(2 * A, 4)} eV.`, `It swallows light of 1,240 ÷ ${num(2 * A, 4)} = ${num(nm(2 * A))} nm. That is ${eaten}.`, `Take ${eaten} out of white light, and what is left looks ${seen}.`],
+          sense: "Look at a bottle of the dye with a lamp behind it, and you see the same: the swallowed color is missing.",
+          // The other way around: which color of light lifts the energy of a photon to the gap?
+          proof: () => { const f = (2 * A * CHARGE) / PLANCK; return BANDS.find((b) => LIGHT / f > b[0] * 0.99e-9 && LIGHT / f < b[1] * 1.01e-9)![3]; },
+        };
+      }
+      const half = r.pick([0.2, 0.25, 0.3, 0.4, 0.6, 0.7, 0.8]), k = r.pick([1.5, 2, 2.5, 3, 4]), far = round(half * k, 4);
+      if (far > 2) return null;
+      return {
+        question: `In one dye a whole electron charge sits ${num(half)} nm to the left or to the right of the middle. In a second, longer dye it sits ${num(far)} nm to one side. How many times larger is the chance that a molecule of the second dye swallows a photon, in light that fits it, if nothing else differs?`,
+        right: { value: k * k, why: `The dipole, charge times distance, is ${num(far)} ÷ ${num(half)} = ${num(k)} times as large. The amplitude goes with it, and the chance with its square: ${num(k)}² = ${num(k * k)}.` },
+        wrong: [
+          { value: k, why: "That is how many times larger the dipole is. It gives the amplitude. The chance is the square.", mistake: "wrong-power", work: [`${num(far)} ÷ ${num(half)} = ${num(k)}`] },
+          { value: (2 * k) ** 2, why: "You measured one from end to end and the other from the middle. Measure both in the same way.", mistake: "half-the-gap", work: [`2 × ${num(far)} ÷ ${num(half)} = ${num(2 * k)}`, `${num(2 * k)}² = ${num((2 * k) ** 2)}`] },
+          { value: k ** 3, why: "The charge enters once and the distance once, and then the whole is squared. There is no third power.", mistake: "wrong-power", work: [`${num(k)}³ = ${num(k ** 3)}`] },
+        ],
+        typed: { unit: "times", hint: "Which quantity is the handle for the light? And how does the chance go with it?" },
+        solution: ["The handle of the light is the dipole, charge times distance from the middle.", `The charge is the same, and the distance is ${num(k)} times as large. So the dipole is ${num(k)} times as large.`, `The amplitude to jump goes with the dipole. The chance is its square: ${num(k)} × ${num(k)} = ${num(k * k)}.`],
+        sense: "Long molecules with a charge that moves from end to end make the strongest dyes.",
+        proof: () => { const push = (d: number) => follow(0, 0, CHARGE * d * 1e18, 0.1); return push(far) / push(half); },
+      };
+    }
+    if (r.chance(0.5)) {
+      const [a, b] = r.pick(TRIPLES.filter((t) => t[2] < 30)), A = r.int(90, 140) / 100, D = round((A * a) / b, 3), L = Math.hypot(D, A), w = nm(2 * L);
+      if (D < 0.25 || D > 3.5) return null;
+      const why = r.pick(["Now a piece that attracts electrons is fixed to one end", "Now acid is added. It sticks to one end", "Now one end is replaced by a different group"]);
+      return {
+        question: `${dye} with two equal ends has a link of ${num(A)} eV, so it swallows ${num(nm(2 * A))} nm. ${why}, and the two pictures come to lie ${num(D)} eV above and below their middle. The link stays the same. Which wavelength is swallowed now? (Wavelength in nm = 1,240 ÷ energy in eV.)`,
+        right: { value: w, why: `The gap is now 2√(${num(D)}² + ${num(A)}²) = ${num(2 * L, 4)} eV, and 1,240 ÷ ${num(2 * L, 4)} = ${num(w)} nm.` },
+        wrong: [
+          { value: nm(2 * A), why: "You used the link alone. The two ends are no longer alike, and that pushes the levels farther apart.", mistake: "one-part-only", work: [`1,240 ÷ ${num(2 * A, 4)} = ${num(nm(2 * A))}`] },
+          { value: nm(2 * (D + A)), why: "You added the difference and the link plainly. They are the short sides of a right triangle.", mistake: "added-plainly", work: [`2 × (${num(D)} + ${num(A)}) = ${num(2 * (D + A))}`, `1,240 ÷ ${num(2 * (D + A))} = ${num(nm(2 * (D + A)))}`] },
+          { value: nm(L), why: `${num(L, 4)} eV is from the middle to one level. The photon lifts it from level to level, twice as far.`, mistake: "half-the-gap", work: [`√(${num(D)}² + ${num(A)}²) = ${num(L, 4)}`, `1,240 ÷ ${num(L, 4)} = ${num(nm(L))}`] },
+        ],
+        typed: { unit: "nm", hint: "The two pictures now differ. What is the gap of two unequal states with a link?" },
+        solution: [`With unequal ends the levels lie √(D² + A²) above and below the middle.`, `√(${num(D)}² + ${num(A)}²) = ${num(L, 4)} eV, so the gap is ${num(2 * L, 4)} eV.`, `1,240 ÷ ${num(2 * L, 4)} = ${num(w)} nm.`],
+        sense: `The wave got shorter${w < 400 ? ", and it is ultraviolet now: the color is gone" : ""}. Spoiling the match between the ends always moves the color this way.`,
+        proof: () => (PLANCK * LIGHT * 1e9) / ((tryMixtures(D, -D, A, Math.max) - tryMixtures(D, -D, A, Math.min)) * CHARGE),
+      };
+    }
+    const w1 = 5 * r.int(60, 100), q = r.pick([0.8, 0.85, 0.9]), k = r.pick([2, 3, 4]), w = w1 / q ** k;
+    return {
+      question: `A molecule with two equal pictures swallows ${w1} nm. ${who} makes the chain between its two ends longer. Each new piece of chain leaves ${num(q * 100)} percent of the link. Which wavelength does it swallow with ${k} new pieces?`,
+      right: { value: w, why: `${k} factors of ${q} make ${num(q ** k, 4)}, and that much of the link is left. The gap shrinks by as much, and the wave grows: ${w1} ÷ ${num(q ** k, 4)} = ${num(w)} nm.` },
+      wrong: [
+        { value: w1 * q ** k, why: "You made the wave shorter. A weaker link means a smaller gap, and photons with less energy have longer waves.", mistake: "upside-down", work: [`${w1} × ${num(q ** k, 4)} = ${num(w1 * q ** k)}`] },
+        { value: w1 / q, why: `That is one new piece. There are ${k} of them.`, mistake: "one-part-only", work: [`${w1} ÷ ${q} = ${num(w1 / q)}`] },
+        { value: w1 / (1 - k * (1 - q)), why: `You took away the same ${num((1 - q) * 100)} percent of the start each time. Every piece leaves ${num(q * 100)} percent of what was there before it.`, mistake: "wrong-power", work: [`1 − ${k} × ${num(1 - q)} = ${num(1 - k * (1 - q), 4)}`, `${w1} ÷ ${num(1 - k * (1 - q), 4)} = ${num(w1 / (1 - k * (1 - q)))}`] },
+      ],
+      typed: { unit: "nm", hint: "What becomes of the link after all the new pieces? The gap goes with it. And the wave?" },
+      solution: [`Each piece leaves ${num(q * 100)} percent of the link, so ${k} of them leave ${`${q} × `.repeat(k - 1)}${q} = ${num(q ** k, 4)} of it.`, "The gap is 2A, so it shrinks by the same factor.", `The wavelength is 1,240 ÷ gap, so it grows by 1 over that: ${w1} ÷ ${num(q ** k, 4)} = ${num(w)} nm.`],
+      sense: "Longer chains move the light that is swallowed from violet toward red. Dye makers use this every day.",
+      proof: () => { let link = 1240 / w1 / 2; for (let i = 0; i < k; i++) link -= link * (1 - q); return 1240 / (tryMixtures(0, 0, link, Math.max) - tryMixtures(0, 0, link, Math.min)); },
+    };
+  },
+};
+
+/** Spins one half: how many million times they turn in a second for each tesla, and the strength of their magnet in joules per tesla, measured on its own. */
+const SPINS = [["A proton", 42.58, 1.41061e-26], ["The nucleus of carbon-13", 10.71, 3.5477e-27], ["The nucleus of fluorine", 40.08, 1.32779e-26], ["The nucleus of phosphorus", 17.24, 5.7155e-27], ["The nucleus of helium-3", 32.43, 1.07461e-26], ["A neutron", 29.16, 9.6624e-27], ["A muon", 135.5, 4.49045e-26]] as const;
+/** Arrows with three parts and a whole length. */
+const ARROWS = [[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [6, 6, 7, 11], [3, 4, 12, 13], [2, 5, 14, 15], [2, 10, 11, 15], [4, 5, 20, 21]] as const;
+
+const spinInField: Idea = {
+  id: "spin-in-field", name: "A spin in a magnetic field",
+  spot: "A spin one half sits in a magnetic field. You are asked for its energies, which states have a definite one, or how fast it turns.",
+  teach: [
+    "Spin a top and let it lean. It does not fall over. Its axis goes slowly around the vertical and keeps its tilt. A spin in a magnetic field does the same: it goes around the field, always at the same angle.",
+    "Behind this are two clock hands. A spin that leans is a mixture of \"along the field\" and \"against the field\". These two have the energies −μB and +μB, so their hands turn opposite ways. Neither hand can be seen. But the angle between them tells which way around the spin leans, and that angle grows with the difference of the two energies, 2μB.",
+    "So the rate is 2μB/h turns in a second. Twice the field gives twice the rate, no more and no less. A proton in 1 tesla makes 42.58 million turns in a second, and in 3 tesla three times as many.",
+    "Only two states have a definite energy, and they point along the field and straight against it. Any other direction is a mixture of the two. Measure its energy, and you find −μB or +μB, each with its chance, and never a value in between. And no direction in space is special: a field with three parts has the length √(Bx² + By² + Bz²), and only this length matters for the energies.",
+  ],
+  see: {
+    demo: { plot: "tiltfield" },
+    guess: "The field points sideways, at 90°, and has 1 thousandth of a tesla. The electron goes once around in 35.7 billionths of a second. Double the field. Does the spin get farther over, or faster around, or both?",
+    saw: "It was going all the way to down before, and it still does. But now one turn takes only 17.8 billionths of a second. The strength of the field sets the pace, and nothing else.",
+  },
+  plan: [
+    "Find the whole length B of the field, from its parts if they are given.",
+    "The two energies are −μB along the field and +μB against it. The gap is 2μB.",
+    "The rate is the gap divided by h. It goes evenly with the field.",
+    "For any other direction of the spin ask how much there is of each of the two states.",
+  ],
+  say: {
+    ask: "Why does a spin circle around a magnetic field, when a compass needle lines up with it?",
+    points: ["A leaning spin is a mixture of along and against the field", "The two parts have different energies, so their hands turn at different rates", "The sizes stay the same, so the tilt stays", "The needle lines up only because rubbing takes its energy away"],
+    model: "A leaning spin is a mixture of two states, along the field and against it. In a steady field neither part feeds the other, so their sizes stay and the tilt stays. But the two hands turn at different rates, and that carries the spin around the field. A compass needle would also swing forever. It lines up only because rubbing takes its energy away.",
+  },
+  step: "Two hands drift apart",
+  before: { lesson: "spin-half", what: "how the two amplitudes of a spin tell which way it points" },
+  make: (r, level): Made | null => {
+    if (level === 1) {
+      const [who, rate, magnet] = r.pick(SPINS), B1 = r.pick([1, 1, 0.5, 1.5, 2, 3]), k = r.pick([0.5, 1.5, 2, 3, 4, 6, 7]), B2 = B1 * k, f1 = rate * B1, f2 = rate * B2, back = r.chance(0.35);
+      const place = B2 < 1.5 ? "a small magnet" : [1.5, 3].includes(B2) && who.startsWith("The nucleus") ? "a hospital scanner" : "a laboratory magnet";
+      if (B2 > 20) return null;
+      const real = (2 * magnet) / PLANCK / 1e6;
+      if (back) return {
+        question: `${who} turns ${num(f1, 4)} million times a second in a field of ${num(B1)} tesla. In ${place} it turns ${num(f2, 4)} million times a second. How strong is the field there?`,
+        right: { value: B2, why: `The rate goes evenly with the field. It is ${num(f2, 4)} ÷ ${num(f1, 4)} = ${num(k)} times as fast, so the field is ${num(k)} × ${num(B1)} = ${num(B2)} tesla.` },
+        wrong: [
+          { value: B1 * Math.sqrt(k), why: "You took the root. The rate goes evenly with the field, not with its square.", mistake: "wrong-power", work: [`√${num(k)} × ${num(B1)} = ${num(B1 * Math.sqrt(k))}`] },
+          { value: B1 / k, why: `You turned the fraction over. ${k > 1 ? "Faster turning needs a stronger field" : "Slower turning means a weaker field"}.`, mistake: "upside-down", work: [`${num(B1)} ÷ ${num(k)} = ${num(B1 / k)}`] },
+          { value: B1 * k * k, why: "You squared the factor. The energies are ±μB, and the B stands there only once.", mistake: "wrong-power", work: [`${num(k)}² × ${num(B1)} = ${num(B1 * k * k)}`] },
+        ],
+        typed: { unit: "tesla", hint: "How many times as fast does it turn? The rate goes evenly with the field." },
+        solution: [`Compare the two rates: ${num(f2, 4)} ÷ ${num(f1, 4)} = ${num(k)}.`, `The rate is 2μB/h, so it goes evenly with B. The field is ${num(k)} × ${num(B1)} = ${num(B2)} tesla.`],
+        sense: "Laboratories really measure fields in this way. Counting turns is more exact than any other method.",
+        proof: () => solve((b) => real * b - f2, 0, 100),
+      };
+      return {
+        question: `${who} is a spin one half. In a field of ${num(B1)} tesla it turns ${num(f1, 4)} million times a second. How many million turns a second does it make in ${place} of ${num(B2)} tesla?`,
+        right: { value: f2, why: `The rate goes evenly with the field: ${num(f1, 4)} × ${num(B2)} ÷ ${num(B1)} = ${num(f2)} million a second.` },
+        wrong: [
+          { value: f1 * k * k, why: "You let the rate go with the square of the field. The two energies are ±μB, so it goes evenly.", mistake: "wrong-power", work: [`${num(f1, 4)} × ${num(k)}² = ${num(f1 * k * k)}`] },
+          { value: f1 / k, why: "The fraction is turned over. A stronger field makes the hands run apart faster.", mistake: "upside-down", work: [`${num(f1, 4)} ÷ ${num(k)} = ${num(f1 / k)}`] },
+          { value: f1, why: `That is the rate in ${num(B1)} tesla. The turning depends on the field.`, mistake: "one-part-only", work: ["The same particle, the same rate"] },
+        ],
+        typed: { unit: "million a second", hint: `How many times as strong is the new field? The rate goes with it.` },
+        solution: [`The field is ${num(B2)} ÷ ${num(B1)} = ${num(k)} times as strong.`, `The rate is 2μB/h, so it is ${num(k)} times as large: ${num(k)} × ${num(f1, 4)} = ${num(f2)} million a second.`],
+        sense: "These are the rhythms of radio waves. That is why hospital scanners, which turn the protons of your body, work with radio.",
+        proof: () => real * B2,
+      };
+    }
+    if (level === 2) {
+      if (r.chance(0.25)) {
+        const X = r.pick([6, 10, 12, 20, 24, 30, 40, 50, 58, 90]), angle = r.pick([60, 90, 90, 120]), part = 100 * Math.cos((angle * Math.PI) / 360) ** 2, low = num(round(part)), high = num(round(100 - part)), who = r.pick(["an electron", "a proton", "a neutron", "a muon"]);
+        const lean = angle === 90 ? "stands at a right angle to a magnetic field" : `leans by ${angle}° from a magnetic field`, mean = -X * Math.cos((angle * Math.PI) / 180);
+        return {
+          question: `The little magnet of ${who} ${lean}. Along the field it would have the energy −${X}, against the field +${X}, in millionths of an eV. You measure its energy once. What can come out?`,
+          right: { text: angle === 90 ? `−${X} or +${X}, each with 50 percent` : `−${X} with ${low} percent, or +${X} with ${high} percent`, value: "two", why: `Only these two states have a definite energy, and one measurement gives one of the two. The chance for "along" is cos² of half the angle, cos² ${angle / 2}° = ${num(part / 100)}.` },
+          wrong: [
+            { text: angle === 90 ? "0 every time" : `${mean > 0 ? "+" : ""}${num(round(mean))} every time`, value: "mean", why: "That is the average over many tries. No single try gives it.", mistake: "average-is-answer", work: [`−${X} × cos ${angle}° = ${num(round(mean))}`] },
+            { text: `−${X} every time, because the field pulls it into line first`, value: "low", why: "The field does not pull it into line. The spin goes around the field and keeps its angle.", mistake: "compass-pull", work: ["It turns like a compass needle, and then it lies along the field."] },
+            ...(angle === 90 ? [{ text: `Any value from −${X} to +${X}`, value: "any", why: "Between the two there is no state with a definite energy, so no measurement ever ends there.", mistake: "average-is-answer", work: ["It stands in between, so its energy is somewhere in between."] }] : [{ text: `−${X} with ${high} percent, or +${X} with ${low} percent`, value: "turned", why: `The two answers are right, but the chances are exchanged. At ${angle}° it points more ${angle < 90 ? "along the field than against it" : "against the field than along it"}.`, mistake: "lost-sign", work: [`sin² ${angle / 2}° = ${num(1 - part / 100)} for "along"`] }]),
+          ],
+          solution: [`Only two states have a definite energy: along the field with −${X}, and against it with +${X}.`, `A spin at ${angle}° to the field is a mixture of the two. The amplitude for "along" is cos ${angle / 2}° = ${num(Math.cos((angle * Math.PI) / 360))}, and for "against" it is sin ${angle / 2}° = ${num(Math.sin((angle * Math.PI) / 360))}.`, `One measurement gives one of the two energies. The chances are the squares, ${low} and ${high} percent.`],
+          sense: `Over many tries the average is ${num(round(mean))}, but no single try gives that number.`,
+          // The average of many tries is the energy of an ordinary little magnet at this angle, −μB cos θ. Which chance makes that average?
+          proof: () => { const p = solve((q) => q * -X + (1 - q) * X - mean, 0, 1); return Math.abs(100 * p - part) < 1e-6 && Math.abs(p - round(part) / 100) < 1e-6 ? "two" : "another"; },
+        };
+      }
+      if (r.chance(0.5)) {
+        const [a, b, c, len] = r.pick(ARROWS), k = r.pick([1, 2, 5, 10]), [x, y, z] = r.shuffle([a, b, c]).map((q) => q * k), L = len * k, gap = r.chance(0.5), value = gap ? 2 * L : L;
+        const signs = [r.sign(), r.sign(), r.sign()], [mx, my, mz] = [x * signs[0], y * signs[1], z * signs[2]];
+        return {
+          question: `An electron sits in a magnetic field that points along none of the axes. Multiply its three parts by μ, and you get μBx = ${num(mx)}, μBy = ${num(my)} and μBz = ${num(mz)}, in millionths of an eV. ${gap ? "How far apart are its two energies?" : "What is the higher one of its two energies?"}`,
+          right: { value, why: `Only the length of the field counts: √(${x}² + ${y}² + ${z}²) = ${L}. The energies are +${L} and −${L}${gap ? `, so they are ${2 * L} apart` : ""}.` },
+          wrong: [
+            { value: gap ? L : 2 * L, why: gap ? "That is from the middle to one level. The question asks from level to level." : "That is the distance between the two levels. They lie evenly around zero.", mistake: "half-the-gap", work: [gap ? `√(${x}² + ${y}² + ${z}²) = ${L}` : `2 × ${L} = ${2 * L}`] },
+            { value: (x + y + z) * (gap ? 2 : 1), why: "You added the parts plainly. They stand at right angles, so their squares add.", mistake: "added-plainly", work: [`${x} + ${y} + ${z} = ${x + y + z}`, ...(gap ? [`2 × ${x + y + z} = ${2 * (x + y + z)}`] : [])] },
+            { value: z * (gap ? 2 : 1), why: "You used only the part along z, the numbers on the diagonal. The other two parts make the links, and they count as well.", mistake: "one-part-only", work: [gap ? `2 × ${z} = ${2 * z}` : `+μBz has the size ${z}`] },
+            { value: Math.hypot(x, z) * (gap ? 2 : 1), why: "The part along y was left out. It makes an i in the links, but it counts like the others.", mistake: "one-part-only", work: [`√(${x}² + ${z}²) = ${num(Math.hypot(x, z), 4)}`, ...(gap ? [`2 × ${num(Math.hypot(x, z), 4)} = ${num(2 * Math.hypot(x, z))}`] : [])] },
+          ],
+          typed: { unit: "millionths of an eV", hint: "No direction is special. What is the length of an arrow with these three parts?" },
+          solution: [`On the diagonal stand −μBz and +μBz, so D = ${z}.`, `The link has the size √((μBx)² + (μBy)²), so A² = ${x}² + ${y}² = ${num(x * x + y * y)}.`, `√(D² + A²) = √(${num(z * z)} + ${num(x * x + y * y)}) = √${num(L * L)} = ${L}. That is μ times the length of the field.`, `The energies are −${L} and +${L}${gap ? `, and they are ${2 * L} apart` : ""}.`],
+          sense: "Turn the whole laboratory so that the field points up. The energies cannot change by that, and then they are ±μB.",
+          // The first line of the law and the second, for any E: the two ratios of the amplitudes must agree. Their difference is zero at the level.
+          proof: () => { const A = Math.hypot(mx, my); return solve((E) => (E - Math.abs(mz)) - (A * A) / (E + Math.abs(mz)), 0.001, 1000) * (gap ? 2 : 1); },
+        };
+      }
+      const electron = r.chance(0.5), B = r.pick(electron ? [0.1, 0.2, 0.3, 0.34, 0.5, 0.8, 1, 1.25, 2, 3, 3.4, 5] : [0.5, 1, 1.5, 2, 3, 4, 5, 7, 9.4, 11.7, 14, 18, 21]), mu = electron ? 57.9 : 0.088, f = (2 * mu * B) / H;
+      const thing = electron ? "An electron" : "A proton";
+      return {
+        question: `${thing} sits in a field of ${num(B)} tesla. Its magnet has the strength μ = ${num(mu)} millionths of an eV per tesla. ${electron ? "Microwaves" : "Radio waves"} can turn it over from the lower to the upper energy. How many billion times a second must they swing? (h = 4.14 millionths of an eV for each billion a second.)`,
+        right: { value: f, why: `The photon must bring the whole gap, 2 × ${num(mu)} × ${num(B)} = ${num(2 * mu * B)}. Divided by 4.14 that is ${num((2 * mu * B) / 4.14)} billion a second.` },
+        wrong: [
+          { value: f / 2, why: "You used μB. That is from the middle to one level, and the photon must lift it from the lower to the upper one.", mistake: "half-the-gap", work: [`${num(mu)} × ${num(B)} ÷ 4.14 = ${num((mu * B) / 4.14)}`] },
+          { value: 2 * mu * B, why: "That is the gap, an energy. Divide by h to get swings in a second.", mistake: "stopped-early", work: [`2 × ${num(mu)} × ${num(B)} = ${num(2 * mu * B)}`] },
+          { value: 2 * mu * B * H, why: "You multiplied by h. The energy of a photon is h times its frequency, so the frequency is energy divided by h.", mistake: "upside-down", work: [`${num(2 * mu * B)} × 4.14 = ${num(2 * mu * B * 4.14)}`] },
+          { value: (2 * mu * B * B) / H, why: "The field went in twice. The energies are −μB and +μB, so it counts evenly.", mistake: "wrong-power", work: [`2 × ${num(mu)} × ${num(B)}² ÷ 4.14 = ${num((2 * mu * B * B) / 4.14)}`] },
+        ],
+        typed: { unit: "billion a second", hint: "The energies are −μB and +μB. One photon must bring the whole way, and its energy is h times the frequency." },
+        solution: [`Along the field the energy is −μB, against it +μB. The gap is 2μB = 2 × ${num(mu)} × ${num(B)} = ${num(2 * mu * B)} millionths of an eV.`, "A photon with the frequency f brings h f, so f is the gap divided by h.", `${num(2 * mu * B)} ÷ 4.14 = ${num((2 * mu * B) / 4.14)} billion a second.`],
+        sense: "It is the same rhythm in which the spin goes around the field. The wave pushes in step with it.",
+        proof: () => ((electron ? 28.025 : 0.04258) * B),
+      };
+    }
+    const kind = r.int(0, 2);
+    if (kind === 0) {
+      const [who, rate] = r.pick([["A proton", 0.04258], ["An electron", 28.03], ["A carbon-13 nucleus", 0.01071], ["A fluorine nucleus", 0.04008], ["A neutron", 0.02916]] as const), mT = r.pick([0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1]), half = r.chance(0.6);
+      /** Thousand turns in a second. */
+      const f = rate * mT * 1000, t = (half ? 500 : 250) / f;
+      if (f < 1 || f > 5000) return null;
+      const field = mT < 1 ? `${num(round(1000 * mT))} millionths` : "1 thousandth", full = num(1000 / f, 4), shown = (x: number) => num(x, x < 1000 ? 3 : 4);
+      const goal = half ? "surely down" : "an even mixture of up and down";
+      return {
+        question: `${who} is up. You switch on a field that points sideways, with ${field} of a tesla. In it the spin turns ${num(f)} thousand times a second. After how many microseconds must you switch the field off, so that the spin is ${goal} for the first time?`,
+        right: { value: t, why: `One turn takes 1,000 ÷ ${num(f)} = ${full} microseconds. From up to ${half ? "down is half" : "sideways is a quarter of"} a turn: ${shown(t)}.` },
+        wrong: [
+          { value: 1000 / f, why: "That is a whole turn. Then the spin is up again.", mistake: "stopped-early", work: [`1,000 ÷ ${num(f)} = ${full}`] },
+          { value: half ? 250 / f : 500 / f, why: half ? "That is a quarter of a turn. The spin lies sideways then, half up and half down." : "That is half a turn. The spin is surely down then.", mistake: "half-the-gap", work: [`${full} ÷ ${half ? 4 : 2} = ${shown(half ? 250 / f : 500 / f)}`] },
+          { value: (half ? 0.5 : 0.25) * f, why: "You multiplied the part of the turn by the rate. Faster turning must need less time.", mistake: "upside-down", work: [`${half ? "0.5" : "0.25"} × ${num(f)} = ${num((half ? 0.5 : 0.25) * f)}`] },
+        ],
+        typed: { unit: "microseconds", hint: `The spin goes around the field like a hand around a clock. What part of a full turn takes it from up to ${half ? "down" : "sideways"}?` },
+        solution: ["The spin goes around the sideways field. The way leads from up through sideways to down and back up.", `One whole turn takes 1,000 ÷ ${num(f)} = ${full} microseconds, since a second has a million of them and it makes ${num(f)} thousand turns.`, `To get ${half ? "to down it needs half a turn" : "sideways it needs a quarter of a turn"}: ${full} ÷ ${half ? 2 : 4} = ${shown(t)}.`],
+        sense: half ? "Wait exactly as long again, and it is back up. The switch must be quick and well timed." : "Such a push is how a scanner tips the protons in your body.",
+        // The law of change with only a link in the table: turn it on, and watch the clock until the chance is reached.
+        proof: () => { const w = (Math.PI * f) / 1000; let at = 0, step = 0, was = 0; const T = 1000 / f; follow(0, 0, w, T, (c) => { step++; if (!at && (half ? c < was : c >= 0.5)) at = step; was = c; }); const steps = Math.ceil(40 * T * w) + 200; return ((half ? at - 1 : at) / steps) * T; },
+      };
+    }
+    if (kind === 1) {
+      const B = r.pick([1.5, 3, 7]), extra = r.pick([2, 3, 4, 5, 6, 8, 10, 20, 25, 40, 50]), full = r.chance(0.5), drift = 42.58 * extra, t = (full ? 1000 : 500) / drift;
+      return {
+        question: `In a scanner of ${num(B)} tesla two protons sit in different places. The second one feels ${extra} millionths of a tesla more. Both start out pointing the same way sideways. After how many milliseconds do they point ${full ? "the same way again for the first time" : "opposite ways for the first time"}? (A proton makes 42.58 million turns a second for each tesla.)`,
+        right: { value: t, why: `Only the difference counts: 42.58 × ${extra} = ${num(drift, 4)} turns a second. ${full ? "A whole" : "Half a"} turn of lead takes ${full ? "1" : "0.5"} ÷ ${num(drift, 4)} seconds, or ${num(t)} milliseconds.` },
+        wrong: [
+          { value: full ? t / 2 : 2 * t, why: full ? "That is half a turn of lead. They point opposite ways then." : "That is a whole turn of lead. They point the same way again then.", mistake: "half-the-gap", work: [`${full ? "0.5" : "1"} ÷ ${num(drift, 4)} = ${num((full ? t / 2 : 2 * t) / 1000)} seconds, or ${num(full ? t / 2 : 2 * t)} milliseconds`] },
+          { value: (full ? 1 : 0.5) / (42.58 * B) / 1000, why: `That is ${full ? "one turn" : "half a turn"} of a single proton in the whole field. Both do that together. What separates them is the difference.`, mistake: "one-part-only", work: [`42.58 × ${num(B)} = ${num(42.58 * B, 5)} million turns a second`, `${full ? "1" : "0.5"} ÷ ${num(42.58 * B, 5)} = ${num((full ? 1 : 0.5) / (42.58 * B))} millionths of a second`] },
+          { value: drift / 1000 * (full ? 1 : 0.5), why: "You multiplied. A larger difference must separate them sooner.", mistake: "upside-down", work: [`${full ? "1" : "0.5"} × ${num(drift, 4)} ÷ 1,000 = ${num(round((drift * (full ? 1 : 0.5)) / 1000, 3))}`] },
+        ],
+        typed: { unit: "milliseconds", hint: "Both race around at nearly the same rate. How many turns does the faster one gain in a second?" },
+        solution: [`Both go around the field about ${num(42.58 * B)} million times a second. What matters is how much faster the second one is.`, `The rate goes evenly with the field, so the difference is 42.58 × ${extra} = ${num(drift, 4)} turns a second. (Millions and millionths cancel.)`, `They point ${full ? "the same way again after a lead of one turn" : "opposite ways after a lead of half a turn"}: ${full ? "1" : "0.5"} ÷ ${num(drift, 4)} = ${num(t / 1000)} seconds.`, `That is ${num(t)} milliseconds.`],
+        sense: "A scanner finds out in this way where a proton sits. It makes the field a little stronger from one side to the other.",
+        proof: () => { const [a, b] = [(2 * SPINS[0][2] * B) / PLANCK, (2 * SPINS[0][2] * (B + extra * 1e-6)) / PLANCK]; return ((full ? 1 : 0.5) / (b - a)) * 1000; },
+      };
+    }
+    const f = r.pick([2, 4, 5, 8, 10, 20, 25, 40, 50]), part = r.pick([0.1, 0.125, 0.15, 0.2, 0.25, 0.3, 0.35, 0.375, 0.4]), t = round((1000 * part) / f, 6), turn = round(360 * part, 6), down = 100 * Math.sin((turn * Math.PI) / 360) ** 2;
+    if (down > 97) return null;
+    const who = r.pick(["An electron", "A proton", "A spin in a quantum computer", "A neutron"]);
+    return {
+      question: `${who} is up. A sideways field turns it at ${f} million turns a second. You switch the field off after ${num(t)} billionths of a second. What is the chance, in percent, to find it down?`,
+      right: { value: down, why: `It has turned by ${f} × ${num(t)} ÷ 1,000 = ${num((f * t) / 1000)} of a circle, or ${num(turn)}°. The chance for down is sin² of half of that: ${num(down)} percent.` },
+      wrong: [
+        { value: 100 * Math.sin((turn * Math.PI) / 180) ** 2, why: "You took the whole angle. Spin one half wants half the angle: at a lean of 180° it is surely down.", mistake: "half-the-gap", work: [`sin² ${num(turn)}° = ${num(Math.sin((turn * Math.PI) / 180) ** 2)}`] },
+        { value: (100 * turn) / 180, why: "You let the chance grow evenly with the turning. It starts slowly, is fastest in the middle and ends slowly.", mistake: "wrong-power", work: [`${num(turn)} ÷ 180 = ${num(turn / 180)}`] },
+        { value: 100 * Math.sin((turn * Math.PI) / 360), why: "That is the amplitude. Square it to get the chance.", mistake: "wrong-power", work: [`sin ${num(turn / 2)}° = ${num(Math.sin((turn * Math.PI) / 360))}`] },
+        { value: 100 - down, why: "That is the chance that it is still up.", mistake: "stopped-early", work: [`cos² ${num(turn / 2)}° = ${num(1 - down / 100)}`] },
+      ].filter((w) => w.value > 0.5),
+      typed: { unit: "%", hint: "By how many degrees has it turned? Then use the rule for a spin that leans by this angle." },
+      solution: [`In ${num(t)} billionths of a second it makes ${f} × ${num(t)} ÷ 1,000 = ${num((f * t) / 1000)} turns. That is ${num(turn)}°.`, "The field is sideways, so the spin leans from up by just this angle.", `The amplitude for down is the sine of half the lean: sin ${num(turn / 2)}° = ${num(Math.sin((turn * Math.PI) / 360))}.`, `Squared: ${num(down / 100)}, or ${num(down)} percent.`],
+      sense: `At 90° it would be 50 percent. Here it leans by ${num(turn)}°, so ${turn < 89.9 ? "less" : turn > 90.1 ? "more" : "just that"}.`,
+      proof: () => 100 * follow(0, 0, Math.PI * f * 0.001, t),
+    };
+  },
+};
+
+/** Two-state things for the story of going over, with the unit of their energies. */
+const GOERS = [
+  ["An electron starts out in the first of two tiny boxes on a chip", "millionths of an eV", "in the second box", "The two boxes lie"], ["A molecule that flips like ammonia starts out on one side, in an electric field", "millionths of an eV", "on the other side", "The two sides lie"],
+  ["A bit of a quantum computer starts out in state 1", "millionths of an eV", "in state 2", "The two states lie"], ["A spin starts out up in a slanted field. The upright part of the field makes up and down differ in energy, and its part to the side is the link", "millionths of an eV", "down", "Up and down lie"],
+] as const;
+
+const goingOver: Idea = {
+  id: "going-over", name: "How much goes over",
+  spot: "Something starts surely in one of two linked states, or a spin starts up in a slanted field. You are asked how much can ever go over, when, or how the field must point.",
+  teach: [
+    "Stick a pencil into an apple at a slant and spin the apple around its stem. The tip of the pencil runs around a cone. If the pencil lies nearly along the stem, its tip draws a tiny circle. If it stands out at a right angle, the tip swings all the way to the opposite side.",
+    "Any two-state thing has such an arrow. Up is state 1, down is state 2. The table of energies is a field that the arrow runs around: the link A is its part to the side, and D is its part up or down. With equal states D is zero, the field lies flat, and the arrow goes from up all the way to down. With a large D the field stands nearly upright. The arrow starts almost along it and hardly gets away.",
+    "The farthest point of the cone gives the most that ever goes over: A²/(D² + A²). With A = 3 and D = 4 that is 9 of 25 parts, or 36 percent. Compare the square of the link with the square of the long side.",
+    "How fast it goes is another question. The arrow runs around at the rate 2√(D² + A²)/h. It reaches the farthest point after half a turn, h/(4√(D² + A²)). So a difference makes the trip shorter and quicker. It gets there sooner, but not as far.",
+  ],
+  see: {
+    demo: { plot: "flip" },
+    guess: "In this graph the difference in energy is the whole one, 2D. Set the link to 0.5 and the difference to 1, so that D is 0.5 too. What is the most that goes over? Then keep the difference and make the link 1. Guess both.",
+    saw: "It is 50% with D equal to the link, and 80% with a link twice as large as D. And look at the time: with the stronger link the first top comes much earlier.",
+  },
+  plan: [
+    "Write down A, and D counted from the middle, so half of the difference.",
+    "Long side: √(D² + A²).",
+    "The most that goes over is A² ÷ (long side)². Square, and do not forget it.",
+    "The first time it is there: h/(4 × long side).",
+    "For a spin in a field at an angle θ from up, the most for down is sin² θ.",
+  ],
+  say: {
+    ask: "An electron can leak from one box to another. Why does it never get over completely when the boxes differ in energy?",
+    points: ["Picture an arrow: up is box 1, down is box 2", "The table of energies is a field that the arrow runs around", "With equal boxes the field lies sideways, and the arrow gets all the way down", "A difference tilts the field, and the arrow only goes around a cone"],
+    model: "I picture an arrow that points up for box 1 and down for box 2. It runs around a pretended field. The link is the sideways part of that field, and the difference in energy is the upright part. If the boxes are equal, the field lies sideways and the arrow swings all the way down. If they differ, the field leans, and the arrow only runs around a cone and comes back.",
+  },
+  step: "Around the cone",
+  before: { lesson: "hamiltonian", what: "how the chance goes back and forth between two equal states" },
+  make: (r, level): Made | null => {
+    const [start, unit, end, lie] = r.pick(GOERS);
+    if (level === 1) {
+      const [a, b, c] = r.pick(TRIPLES), k = r.pick([1, 1, 2, 3, 5]), D = a * k, A = b * k, L = c * k, share = (100 * A * A) / (L * L), ask = r.chance(0.75), value = ask ? share : 100 - share;
+      if (share < 4 || value < 3) return null;
+      return {
+        question: `${start}. ${lie} ${D} above and ${D} below the middle, and the link is ${A}, all in ${unit}. ${ask ? `What is the greatest chance, in percent, to find it ${end} later?` : "What is the smallest chance, in percent, that it is still where it started?"}`,
+        right: { value, why: `The long side is √(${D}² + ${A}²) = ${L}. At most ${num(A * A)}/${num(L * L)} = ${num(share)} percent go over${ask ? "" : `, so at least ${num(100 - share)} percent stay`}.` },
+        wrong: [
+          { value: ask ? (100 * A) / L : 100 - (100 * A) / L, why: "You compared the sides themselves. That is an amplitude. The chance is its square.", mistake: "wrong-power", work: [`${A}/${L} = ${num(A / L, 4)}`, ...(ask ? [] : [`1 − ${num(A / L, 4)} = ${num(1 - A / L)}`])] },
+          { value: 100 - value, why: ask ? "That is the part that never leaves. The question asks for the other part." : "That is the part that goes over. The question asks for what stays.", mistake: "stopped-early", work: [ask ? `${num(D * D)}/${num(L * L)} = ${num((D * D) / (L * L))}` : `${num(A * A)}/${num(L * L)} = ${num(share / 100)}`] },
+          { value: ask ? (100 * A) / (A + D) : (100 * D) / (A + D), why: "You added the difference and the link plainly. They stand at a right angle, and squares count.", mistake: "added-plainly", work: [`${ask ? A : D}/(${D} + ${A}) = ${num((ask ? A : D) / (A + D))}`] },
+          { value: ask ? (100 * A * A) / (4 * D * D + A * A) : 100 - (100 * A * A) / (4 * D * D + A * A), why: `You took the whole difference ${2 * D} for D. D is counted from the middle, like the link.`, mistake: "half-the-gap", work: [`${num(A * A)}/(${num(4 * D * D)} + ${num(A * A)}) = ${num((A * A) / (4 * D * D + A * A))}`, ...(ask ? [] : [`1 − ${num((A * A) / (4 * D * D + A * A))} = ${num(1 - (A * A) / (4 * D * D + A * A))}`])] },
+        ],
+        typed: { unit: "%", hint: "Find the long side over D and A. Then compare the square of the link with the square of the long side." },
+        solution: [`D = ${D} and A = ${A}, so the long side is √(${num(D * D)} + ${num(A * A)}) = ${L}.`, `The most that goes over is A² ÷ (long side)² = ${num(A * A)}/${num(L * L)} = ${num(share)} percent.`, ...(ask ? [] : [`What stays is the rest: 100 − ${num(share)} = ${num(100 - share)} percent.`])],
+        sense: `The link is ${A > D ? "larger" : "smaller"} than D, so ${A > D ? "more" : "less"} than half goes over.`,
+        proof: () => (ask ? 100 * mostOver(D, A) : 100 - 100 * mostOver(D, A)),
+      };
+    }
+    if (level === 2) {
+      if (r.chance(0.4)) {
+        const who = r.pick(["An electron", "A proton", "A neutron", "A muon"]), angle = r.pick([20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70]), rad = (angle * Math.PI) / 180, B = r.pick([1, 2, 3, 5]), value = 100 * Math.sin(rad) ** 2;
+        return {
+          question: `${who} is up. A field of ${B} thousandths of a tesla is switched on, and it points ${angle}° away from up. What is the greatest chance, in percent, to find the spin down at some later time?`,
+          right: { value, why: `The spin runs around the field on a cone. On the far side it leans by 2 × ${angle}° = ${2 * angle}°, and the chance for down is sin² of half of that: sin² ${angle}° = ${num(value)} percent.` },
+          wrong: [
+            { value: 100 * Math.sin(rad / 2) ** 2, why: `That is the chance for a spin that points along the field, ${angle}° from up. But it swings past the field, just as far to the other side.`, mistake: "compass-pull", work: [`sin² ${num(angle / 2)}° = ${num(Math.sin(rad / 2) ** 2)}`] },
+            { value: 100 * Math.sin(rad), why: "That is the amplitude. Square it to get the chance.", mistake: "wrong-power", work: [`sin ${angle}° = ${num(Math.sin(rad))}`] },
+            { value: 100, why: `Only a field at a right angle carries it all the way, however strong the field is. This one stands at ${angle}°.`, mistake: "fast-and-far", work: ["Wait long enough, and it gets to down."] },
+            { value: 100 - value, why: "That is the chance to be still up at that moment.", mistake: "stopped-early", work: [`cos² ${angle}° = ${num(1 - value / 100)}`] },
+          ],
+          typed: { unit: "%", hint: "How far does the spin lean when it is on the far side of the cone? Then take half of that angle." },
+          solution: [`The spin starts up, ${angle}° from the field. It keeps this angle while it runs around.`, `On the far side it is ${angle}° beyond the field, so it leans by ${2 * angle}° from up.`, `The amplitude for down is the sine of half the lean, sin ${angle}° = ${num(Math.sin(rad))}.`, `Squared, that is ${num(value)} percent.`],
+          sense: `The strength of the field does not matter here. ${num(2 * B)} thousandths of a tesla would only be quicker.`,
+          proof: () => 100 * mostOver(Math.cos(rad), Math.sin(rad)),
+        };
+      }
+      const A = r.pick([1, 2, 3, 4, 5, 6, 8, 10, 12, 20]), D = round(A * r.pick([0.5, 0.75, 1, 1.5, 2, 2.5]), 4), L = Math.hypot(D, A), t = H / (4 * L);
+      return {
+        question: `${start}. ${lie} ${num(2 * D)} ${unit} apart, and the link is ${A}. After how many billionths of a second is the chance to find it ${end} greatest for the first time? (h = 4.14 millionths of an eV times a billionth of a second.)`,
+        right: { value: t, why: `Each state lies ${num(D)} from the middle, so the long side is √(${num(D)}² + ${A}²) = ${num(L, 4)}. The time is h/(4 × ${num(L, 4)}) = ${num(t)}.` },
+        wrong: [
+          { value: H / (4 * A), why: "You used the link alone. That is the time for two equal states. The difference makes everything go around faster.", mistake: "one-part-only", work: [`4.14/(4 × ${A}) = ${num(H / (4 * A))}`] },
+          { value: H / (2 * L), why: "By then it has come all the way back. The farthest point is reached after half of this time.", mistake: "half-the-gap", work: [`4.14/(2 × ${num(L, 4)}) = ${num(H / (2 * L))}`] },
+          { value: H / (4 * (D + A)), why: "You added the difference and the link plainly. They are the short sides of a right triangle.", mistake: "added-plainly", work: [`4.14/(4 × (${num(D)} + ${A})) = ${num(H / (4 * (D + A)))}`] },
+        ],
+        typed: { unit: "billionths of a second", hint: "With equal states the time to go over is h/(4A). What stands in the place of A when the states differ?" },
+        solution: [`They lie ${num(2 * D)} apart, so D = ${num(D)}. The long side is √(${num(D)}² + ${A}²) = ${num(L, 4)}.`, `The gap is twice that, ${num(2 * L, 4)}, and the arrow runs around ${num(2 * L, 4)} ÷ 4.14 = ${num((2 * L) / H, 4)} times in a billionth of a second.`, `The far side is half a turn away: 0.5 ÷ ${num((2 * L) / H, 4)} = ${num(t)} billionths of a second.`],
+        sense: `At that moment the chance to find it ${end} is ${num((100 * A * A) / (L * L))} percent, and it never gets larger.`,
+        proof: () => { const T = H / (2 * A), steps = Math.ceil((40 * T * (2 * D + A)) / HB) + 200; let step = 0, at = 0, was = 0; follow(D / HB, -D / HB, A / HB, T, (c) => { step++; if (!at && c < was) at = step - 1; was = c; }); return (at / steps) * T; },
+      };
+    }
+    if (r.chance(0.5)) {
+      const A = r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30]), p = r.pick([50, 60, 75, 80, 90, 95, 98, 99, 99.9]), D = A * Math.sqrt(100 / p - 1);
+      return {
+        question: `${start}. The link is ${A} ${unit}. At its best moment, the chance to find it ${end} must be at least ${num(p)} percent. How far apart may the energies of the two states be at most?`,
+        right: { value: 2 * D, why: `A²/(D² + A²) = ${num(p / 100)} gives D² = A² × (1/${num(p / 100)} − 1), so D = ${num(D)}. The two states may differ by 2D = ${num(2 * D)}.` },
+        wrong: [
+          { value: D, why: "That is how far each may lie from the middle. The question asks how far apart they may be.", mistake: "half-the-gap", work: [`${A} × √(1/${num(p / 100)} − 1) = ${num(D)}`] },
+          { value: 2 * A * (1 - p / 100), why: `You let the loss grow evenly with the difference. It goes with the square, so a small difference costs very little.`, mistake: "wrong-power", work: [`${num(100 - p)} percent of ${A} is ${num((A * (100 - p)) / 100)}`, `2 × ${num((A * (100 - p)) / 100)} = ${num((2 * A * (100 - p)) / 100)}`] },
+          { value: (2 * D * D) / A, why: "The root is missing. The condition gives D², not D.", mistake: "wrong-power", work: [`${A} × (1/${num(p / 100)} − 1) = ${num((D * D) / A, 4)}`, `2 × ${num((D * D) / A, 4)} = ${num((2 * D * D) / A)}`] },
+        ],
+        typed: { unit, hint: "Set A²/(D² + A²) equal to the chance that you need, and solve for D. How far apart are the two then?" },
+        solution: [`The most that goes over is A²/(D² + A²), and that must be ${num(p / 100)}.`, `So D² + A² = A²/${num(p / 100)}, and D² = ${num(A * A)} × (1/${num(p / 100)} − 1) = ${num(D * D)}.`, `The root is D = ${num(D)}, counted from the middle.`, `Apart they may be 2D = ${num(2 * D)} ${unit}.`],
+        sense: p > 97 ? `That is ${num((200 * D) / A, 2)} percent of the link. Builders of quantum computers must tune this well.` : "Test it with an extreme: for exactly 100 percent the two would have to be equal.",
+        proof: () => 2 * solve((d) => 100 * mostOver(d, A) - p, A * 1e-4, 2 * A),
+      };
+    }
+    const f0 = r.pick([1, 2, 3, 4, 5, 6, 8, 10, 12, 15]), k = r.pick([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 6, 10], [15, 8, 17]] as const), inTune = f0 * 2, off = round((inTune * k[1]) / k[0], 4), all = Math.hypot(inTune, off), part = r.pick([0.25, 0.3, 0.4, 0.5]), t = round((1000 * part) / all, 2), most = (inTune / all) ** 2, turned = 2 * Math.PI * all * t * 0.001, chance = 100 * most * Math.sin(turned / 2) ** 2;
+    if (chance < 5) return null;
+    return {
+      question: `Microwaves turn the arrow of a quantum bit. In perfect tune the pretended field lies sideways, and the arrow makes ${inTune} million turns a second around it. Now the waves are out of tune, and this adds an upright part worth ${num(off)} million turns a second. The bit starts in state 1. What is the chance, in percent, to find it in state 2 after ${num(t)} billionths of a second?`,
+      right: { value: chance, why: `Together the field is worth √(${inTune}² + ${num(off)}²) = ${num(all, 4)} million turns a second. At most ${num(100 * most)} percent go over, and after ${num(round((all * t) / 1000, 3))} of a turn it is ${num(chance)}.` },
+      wrong: [
+        { value: 100 * Math.sin(Math.PI * inTune * t * 0.001) ** 2, why: "You left out the upright part. It makes the field lean and the turning faster.", mistake: "one-part-only", work: [`sin² of half of ${num(round(0.36 * inTune * t, 3))}° = ${num(Math.sin(Math.PI * inTune * t * 0.001) ** 2)}`] },
+        { value: 100 * most, why: "That is the most that ever goes over. At this moment the arrow is only on its way.", mistake: "stopped-early", work: [`${inTune}²/${num(all, 4)}² = ${num(most, 4)}`] },
+        { value: 100 * Math.sin(turned / 2) ** 2, why: "You found how far around the arrow is. But it runs on a cone, and even the far side of it is not state 2.", mistake: "one-part-only", work: [`sin² of half of ${num((turned * 180) / Math.PI, 4)}° = ${num(Math.sin(turned / 2) ** 2, 4)}`] },
+      ],
+      typed: { unit: "%", hint: "Two questions. How much can go over at most? And how far around the field is the arrow by then? The chance is the most, times sin² of half the turning." },
+      solution: [
+        `The two parts of the field stand at a right angle: √(${inTune}² + ${num(off)}²) = ${num(all, 4)} million turns a second.`,
+        `The most that goes over is ${inTune}²/${num(all, 4)}² = ${num(most, 4)}.`,
+        `In ${num(t)} billionths of a second the arrow makes ${num(round((all * t) / 1000, 3))} of a turn, which is ${num((turned * 180) / Math.PI, 4)}°.`,
+        `On the way the chance goes as sin² of half this angle: sin² ${num((turned * 90) / Math.PI, 4)}° = ${num(Math.sin(turned / 2) ** 2, 4)}. That is the same rule as for equal states, only faster.`,
+        `Together ${num(most, 4)} × ${num(Math.sin(turned / 2) ** 2, 4)} = ${num(chance / 100)}, or ${num(chance)} percent.`,
+      ],
+      sense: "In perfect tune and with the right time it would be 100 percent. That is why the waves have to fit so well.",
+      proof: () => 100 * follow(Math.PI * off * 0.001, -Math.PI * off * 0.001, Math.PI * inTune * 0.001, t),
+    };
+  },
+};
+
+export const coach: LessonCoach = {
+  lesson: "two-states", mistakes, ideas: [sharedBond, unequalHomes, pairBond, reach, belowBoth, gapAndColor, spinInField, goingOver],
+  questions: {
+    // What pulls the two protons of H₂⁺ together?
+    "1x4vf7x": {
+      idea: "shared-bond", level: 1, options: [{ mistake: "little-ball" }, null, { mistake: "familiar-force" }],
+      solution: ["In the added mixture the electron has the energy E₀ − A.", "When the protons come closer, the electron gets across more easily and the link A grows. So this energy falls.", "Force is the slope of the energy, and it pushes the way the energy falls. That is toward each other.", "Very close up the repulsion of the protons in E₀ rises faster, and there they stay, at 0.106 nm."],
+      sense: "Turn the link down to nothing in the graph \"Find the valley\", and the valley all but disappears. So it is the link that does it.",
+    },
+    // Two equal states have a link of 1 eV. Now make them unequal, 5 eV above and below the middle.
+    atqu6j: {
+      idea: "unequal-homes", level: 2,
+      typed: [
+        { value: 1, why: "The link gives its full 1 eV only to two equal homes. These lie 10 eV apart.", mistake: "added-plainly", work: ["The link is 1 eV, so the gain is 1 eV."] },
+        { value: 5.099, why: "That is how far the level lies below the middle. Without the link it was already 5 below. What is new?", mistake: "stopped-early", work: ["√(5² + 1²) = 5.099"] },
+        { value: 0.05, why: "You put the whole 10 eV into the triangle. From the middle each home is only 5 away.", mistake: "half-the-gap", work: ["√(10² + 1²) − 10 = 0.05"] },
+        { value: 0.2, why: "Half is missing in the quick rule. The gain is about A²/(2D), and here that is 1/10.", mistake: "half-the-gap", work: ["1² / 5 = 0.2"] },
+      ],
+      solution: ["Each home lies D = 5 eV from the middle, and the link is A = 1 eV.", "With the link the lower level lies √(5² + 1²) = √26 = 5.099 eV below the middle.", "Without it the lower home was 5 below. So the link lowers it by 5.099 − 5 = 0.099 eV.", "The quick rule says the same: A²/(2D) = 1/10 = 0.1."],
+      sense: "Ten times less than for equal homes. A shared electron is worth much only between partners that are alike.",
+    },
+    // Two hydrogen atoms meet, with parallel spins. They repel each other. Why?
+    "1hqnhqj": {
+      idea: "pair-bond", level: 2, options: [{ mistake: "familiar-force" }, { mistake: "familiar-force" }, null],
+      solution: ["Swap the two electrons, and the whole amplitude must turn into minus itself. It is a product of places and spins.", "Parallel spins look the same after the swap. So they bring a plus.", "The minus must then come from the places: \"left, right\" minus \"right, left\".", "That is the subtracted mixture, the upper level. Its energy rises as the atoms approach, and that is a push apart."],
+      sense: "The magnets of the two electrons are worth about 0.0001 eV here, and the push is worth several eV. So it cannot be magnetism.",
+    },
+    // Another particle that protons and neutrons can trade is the rho.
+    "1y95899": {
+      idea: "reach", level: 1,
+      typed: [
+        { value: 3.934, why: "You divided the other way around. Then the heavy rho would reach farther than the pion.", mistake: "upside-down", work: ["775 ÷ 197 = 3.93"] },
+        { value: 7.81, why: "You started from the pion's 1.41 and let the reach grow with the mass. A heavier particle reaches less far.", mistake: "upside-down", work: ["775 ÷ 140 = 5.54", "1.41 × 5.54 = 7.81"] },
+        { value: 0.046, why: "You used the square of the mass. In ħ/(m c) the mass stands only once.", mistake: "wrong-power", work: ["1.41 × (140 ÷ 775)² = 0.046"] },
+        { value: 1.41, why: "That is the reach of the pion, with 140 MeV. The rho is much heavier.", mistake: "one-part-only", work: ["197 ÷ 140 = 1.41"] },
+      ],
+      solution: ["The wave of a traded particle falls to 37 percent in every ħ/(m c). That is its reach.", "Multiply above and below by c: ħ c ÷ (m c²). In these units ħ c is 197.", "197 ÷ 775 = 0.254, so the reach is 0.25 × 10⁻¹⁵ m."],
+      sense: "The rho is 5.54 times as heavy as the pion, so its reach is 5.54 times shorter: 1.41 ÷ 5.54 = 0.25.",
+    },
+    // Benzene gives only 208 kJ. How many kJ lower does it lie than its picture promises?
+    h1z187: {
+      idea: "below-both", level: 2,
+      typed: [
+        { value: 360, why: "That is what the picture promises. How much of it is missing in the measurement?", mistake: "stopped-early", work: ["3 × 120 = 360"] },
+        { value: 88, why: "You compared with one double bond. The picture of benzene has three.", mistake: "one-part-only", work: ["208 − 120 = 88"] },
+        { value: 568, why: "You added the two heats. Both lead down to the same end, so their difference tells how far apart they started.", mistake: "lost-sign", work: ["360 + 208 = 568"] },
+        { value: 208, why: "That is how far the real molecule lies above the end product. The question compares it with the picture.", mistake: "stopped-early", work: ["Measured: 208 kJ"] },
+      ],
+      solution: ["If the three double bonds were separate, adding hydrogen would give 3 × 120 = 360 kJ.", "Real benzene ends at the same product and gives only 208 kJ.", "So it started lower, by 360 − 208 = 152 kJ.", "For one molecule that is 152 ÷ 96 = 1.6 eV. That is the link A between its two pictures."],
+      sense: "The 152 kJ are more than one whole double bond gives. No wonder that benzene is so hard to attack.",
+    },
+    // Benzene has two ways to arrange its double bonds. What does the real molecule do?
+    "1hynq3i": {
+      idea: "below-both", level: 2, options: [null, { mistake: "one-or-other" }, { mistake: "one-or-other" }],
+      solution: ["The two pictures look exactly alike, and there is a link between them. So the states of definite energy are the added and the subtracted mixture.", "The molecule is in the lower one, at E₀ − A. That is below either picture.", "A state of definite energy does not change with time. So nothing jumps, and all six bonds are alike at every moment."],
+      sense: "Both measurements agree with it: six bonds of 0.140 nm, between single and double, and 152 kJ less heat than either picture promises.",
+    },
+    // The gap 2A in a dye is 2.27 eV. What wavelength does it take in?
+    iy73t9: {
+      idea: "gap-and-color", level: 1,
+      typed: [
+        { value: 1092.5, why: "You halved the 2.27 eV first. But that is already the whole gap 2A, from level to level.", mistake: "half-the-gap", work: ["2.27 ÷ 2 = 1.135", "1,240 ÷ 1.135 = 1,093"] },
+        { value: 273, why: "You doubled the 2.27 eV. The 2 is already in it: the gap is 2A.", mistake: "half-the-gap", work: ["2 × 2.27 = 4.54", "1,240 ÷ 4.54 = 273"] },
+        { value: 2814.8, why: "You multiplied. More energy means a shorter wave, so the energy stands below the line.", mistake: "upside-down", work: ["1,240 × 2.27 = 2,815"] },
+        { value: 0.00183, why: "The fraction is turned over. A wave of visible light is some hundred nanometers long.", mistake: "upside-down", work: ["2.27 ÷ 1,240 = 0.00183"] },
+      ],
+      solution: ["The photon must lift the dye from the lower to the upper level, so it must bring the whole gap, 2.27 eV.", "Its wavelength is 1,240 ÷ 2.27 = 546 nm.", "That is green. The dye takes the green out of white light, and red and blue are left. So the cloth looks magenta, not green."],
+      sense: "Visible light runs from about 400 to 700 nm, and 546 lies in the middle of it.",
+    },
+    // A field points sideways, along x. A spin in it is up, along z. Does this spin have a definite energy?
+    hcvfdj: {
+      idea: "spin-in-field", level: 2, options: [{ mistake: "compass-pull" }, { mistake: "average-is-answer" }, null],
+      solution: ["The states with a definite energy point along the field and against it, so along x and against x. They have −μB and +μB.", "Up along z stands at a right angle to both. Its amplitudes for them are 1/√2 each in size.", "So a measurement gives −μB half of the time and +μB the other half. There is no definite energy.", "And so the spin does not stay as it is. It turns around the field."],
+      sense: "The average is zero, but no single measurement ever gives zero.",
+    },
+    // Two states are linked with A = 3 units. One lies 4 units above the middle, the other 4 below.
+    g5f2qp: {
+      idea: "going-over", level: 2,
+      typed: [
+        { value: 60, why: "3/5 is the sine, an amplitude. The chance is its square.", mistake: "wrong-power", work: ["3/5 = 0.6"] },
+        { value: 64, why: "That is the part that never leaves. The question asks for the part that goes over.", mistake: "stopped-early", work: ["4²/5² = 0.64"] },
+        { value: 42.9, why: "You added the 3 and the 4 plainly. They stand at a right angle, and the long side is 5.", mistake: "added-plainly", work: ["3/(3 + 4) = 0.43"] },
+        { value: 12.3, why: "You took the whole difference of 8 for D. Each state lies only 4 from the middle.", mistake: "half-the-gap", work: ["8² + 3² = 73", "9/73 = 0.123"] },
+      ],
+      solution: ["Picture the arrow: it starts upright and runs around a pretended field with the parts 3 to the side and 4 along the vertical.", "This field is √(3² + 4²) = 5 long, and it leans from the vertical by an angle whose sine is 3/5.", "On the far side of the cone the arrow leans twice as much. The chance for the other state is sin² of half that lean, so sin² of the first angle.", "(3/5)² = 9/25 = 0.36, or 36 percent."],
+      sense: "The difference is larger than the link, so less than half goes over. With equal states it would be all.",
+    },
+    // A proton turns 42.58 million times a second in 1 tesla. How many in 3 tesla?
+    ikmrxh: {
+      idea: "spin-in-field", level: 1,
+      typed: [
+        { value: 383.22, why: "You let the rate go with the square of the field. The energies are −μB and +μB, so it goes evenly.", mistake: "wrong-power", work: ["42.58 × 3² = 383.2"] },
+        { value: 14.19, why: "You divided. A stronger field makes the two hands run apart faster.", mistake: "upside-down", work: ["42.58 ÷ 3 = 14.19"] },
+        { value: 255.48, why: "The 2 of the gap 2μB is already in the 42.58. You counted it once more.", mistake: "half-the-gap", work: ["2 × 3 × 42.58 = 255.5"] },
+        { value: 42.58, why: "That is the rate in 1 tesla. The turning depends on the field.", mistake: "one-part-only", work: ["The same proton, the same rate"] },
+      ],
+      solution: ["The rate is 2μB/h, so it goes evenly with the field.", "The field is 3 times as strong, so the rate is 3 times as large.", "3 × 42.58 = 127.7 million turns a second."],
+      sense: "A radio wave of 128 megahertz, a little above the FM stations. That is the hum on which a scanner works.",
+    },
+    // A spin starts out up. You want to turn it exactly to down with a steady magnetic field.
+    "1sb3o1p": {
+      idea: "going-over", level: 2, options: [{ mistake: "compass-pull" }, null, { mistake: "fast-and-far" }],
+      solution: ["A spin goes around the field and keeps its angle to it.", "If the field points up or down, the spin lies along it, and there is nothing to go around. It stays up, however strong the field is.", "Only a field at a right angle carries it around a circle that passes through down.", "After half a turn it is there. If you do not switch off, it goes on and comes back up."],
+      sense: "With a field that leans by 45° it would get no farther than sideways, and there it is found down in half of the tries.",
+    },
+  },
+};

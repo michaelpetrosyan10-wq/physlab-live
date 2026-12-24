@@ -1,0 +1,101 @@
+/*
+ * The board that sketches are drawn on: paper by day, a night-blue one in the
+ * dark theme. Each color comes as a line (also for letters), as a flat fill
+ * that dark letters can be read on, and as a pale one for areas.
+ */
+.sketch {
+  --sk-board: #f8f3e7;
+  --sk-ink: #10282d;
+  --sk-quiet: #6d7f80;
+  --sk-quiet-text: #52656a;
+  --sk-orange: #cf4410;
+  --sk-orange-text: #bb3908;
+  --sk-blue: #0b6b86;
+  /* Lines may be brighter than letters, which have to be read. */
+  --sk-gold: #bb7c00;
+  --sk-gold-text: #875900;
+  --sk-green: #1d7a48;
+  --sk-pink: #b52f6d;
+  --sk-purple: #5a4bc2;
+  --sk-soft: 24%;
+  --sk-ink-soft: #dcd6c6;
+  --sk-person: #35525a;
+
+  --sk-orange-fill: #ff7a45;
+  --sk-blue-fill: #6cc7dc;
+  --sk-gold-fill: #ffcb4a;
+  --sk-green-fill: #7fcf97;
+  --sk-pink-fill: #ff9cc0;
+  --sk-purple-fill: #b3a6fb;
+  --sk-quiet-fill: #a9b7b5;
+  /* The faces of a cube, which arrows in all colors stand on. */
+  --sk-face-front: #a9dfeb;
+  --sk-face-side: #c3e9f1;
+  --sk-face-top: #dcf3f7;
+  --sk-dark: #10282d;
+  --sk-light: #ffffff;
+  --sk-skin: #f3c9a2;
+  --sk-orange-soft: color-mix(in srgb, var(--sk-orange-fill) var(--sk-soft), var(--sk-board));
+  --sk-blue-soft: color-mix(in srgb, var(--sk-blue-fill) var(--sk-soft), var(--sk-board));
+  --sk-gold-soft: color-mix(in srgb, var(--sk-gold-fill) 34%, var(--sk-board));
+  --sk-green-soft: color-mix(in srgb, var(--sk-green-fill) var(--sk-soft), var(--sk-board));
+  --sk-pink-soft: color-mix(in srgb, var(--sk-pink-fill) var(--sk-soft), var(--sk-board));
+  --sk-purple-soft: color-mix(in srgb, var(--sk-purple-fill) var(--sk-soft), var(--sk-board));
+  --sk-quiet-soft: color-mix(in srgb, var(--sk-quiet-fill) 30%, var(--sk-board));
+
+  color: var(--sk-ink);
+  background: var(--sk-board);
+}
+.dark .sketch {
+  --sk-board: #10223f;
+  --sk-ink: #f6f2e6;
+  --sk-quiet: #8ea5bd;
+  --sk-quiet-text: #a9bdd1;
+  --sk-orange: #ff8c5e;
+  --sk-orange-text: #ff9a70;
+  --sk-blue: #7fdff0;
+  --sk-gold: #ffd45e;
+  --sk-gold-text: #ffd45e;
+  --sk-green: #8de3a8;
+  --sk-pink: #ffaecd;
+  --sk-purple: #c3b9ff;
+  --sk-soft: 26%;
+  --sk-ink-soft: #2b3f60;
+  --sk-person: #dfe6ea;
+  --sk-face-front: #1f4a6c;
+  --sk-face-side: #2a5b80;
+  --sk-face-top: #376e95;
+  --sk-gold-soft: color-mix(in srgb, var(--sk-gold-fill) 28%, var(--sk-board));
+}
+
+/* What a line points at stands out, and everything else steps back. */
+.sketch [data-part] {
+  transition: opacity 0.3s;
+}
+.sketch [data-part="back"] {
+  opacity: 0.24;
+}
+/* It is drawn when its line comes. */
+.sketch [data-part="waiting"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch [data-part] {
+    transition: none;
+  }
+}
+
+/* The board takes the place of the picture on the stage. */
+.sketch-in {
+  animation: sketch-in 0.35s ease-out;
+}
+@keyframes sketch-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch-in {
+    animation: none;
+  }
+}

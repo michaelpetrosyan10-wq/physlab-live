@@ -2,11 +2,14 @@
 
 import { BookOpen, Check } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent, type ReactNode } from "react";
+import { CoachLayer } from "@/components/coach/layer";
 import { Button, buttonClass } from "@/components/ui/controls";
 import { Header } from "@/components/ui/header";
 import { TOPICS, type Topic } from "@/lib/art/lessons/topics";
+import { hasCoach } from "@/lib/coach";
 import type { Demo, Lesson, Step } from "@/lib/lessons/types";
+import type { StepSketch } from "@/lib/sketch/lesson";
 import { deeperTitle } from "@/lib/study/deeper";
 import { findPlace } from "@/lib/study/place";
 import type { Plan } from "@/lib/study/plan";
@@ -21,6 +24,8 @@ import { MathText } from "./math-text";
 import { OnStage } from "./parts";
 import { cardsNow, changeCards, markDeeper, markDone, onProgress, parseDeeper, parseDone, readDeeper, readDone, readPlace, readRoad, readToday, savePlace } from "./progress";
 import { Question } from "./question";
+import type { Finger } from "./sketch";
+import { StageSketch, TextSketch, useReading } from "./sketch-stage";
 import { Before, WarmUp, WelcomeBack } from "./start";
 import { Heading, Text, Try, Work } from "./steps";
 import { Waits } from "./waits";
@@ -92,6 +97,8 @@ function arrive(slug: string, { keys, part, sittings, before }: Plan): Arrival {
 
 interface Props {
   lesson: Lesson;
+  /** Drawings on the board, by step. */
+  sketches: Record<number, StepSketch>;
   plan: Plan;
   topic: Topic;
   /** The name of the part of the course. */
@@ -109,9 +116,10 @@ const add = (set: ReadonlySet<number>, i: number): ReadonlySet<number> => new Se
 /**
  * A lesson: a picture beside a calm column of text. When there is something to
  * try, it takes over the picture's place on wide screens, and on phones it runs
- * from edge to edge between the paragraphs.
+ * from edge to edge between the paragraphs. The same goes for a sketch, but only
+ * while its step is the one being read. Then what was there before comes back.
  */
-export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onRoad, children }: Props) {
+export function LessonScreen({ lesson, sketches, plan, topic, part: coursePart, place, onRoad, children }: Props) {
   const { slug, title: name, steps, recap } = lesson;
   const { keys, part, sittings, words } = plan;
   const total = steps.length;
@@ -149,6 +157,12 @@ export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onR
   /** An earlier demo the student has asked to see again. */
   const [recalled, setRecalled] = useState<number | null>(null);
   const [shown, setShown] = useState<Shown>(null);
+  /** Where a line points in each sketch just now. */
+  const [fingers, setFingers] = useState<Record<number, Finger>>({});
+  /** The learner wants to keep the experiment on the stage, and the sketches in the text. */
+  const [aside, setAside] = useState(false);
+  const ids = useMemo(() => [...keys.map((key) => `at-${key}`), "rest", "end"], [keys]);
+  const [reading, setReading] = useReading(ids, resting);
   /** Where to scroll next. A new object each time, so that the same place can be asked for twice. */
   const [target, setTarget] = useState<{ id: string } | null>(null);
 
@@ -184,6 +198,9 @@ export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onR
   const showing = recalled ?? latest;
   const demo = wide && demos ? demoAt(showing) : null;
   const inWorld = demo !== null && "module" in demo;
+  const readNow = reading ?? last;
+  const board = wide && !aside && visible(readNow) && !closed(readNow) ? sketches[readNow] : undefined;
+  const thing = demo && "plot" in demo ? "graph" : "experiment";
 
   useDottedWords(text, words, `${last} ${opened.size}`);
   const scrollTo = (id: string) => {
@@ -207,6 +224,7 @@ export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onR
     setRecalled(null);
     setVisiting(null);
     setTarget({ id: step >= total ? "end" : rest ? "rest" : `at-${keys[step]}` });
+    setReading(step >= total ? total + 1 : rest ? total : step);
   };
   const goOn = (next: number) => {
     // Someone who only came to look something up keeps their old place.
@@ -222,11 +240,19 @@ export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onR
     setOpened(add(opened, head));
     if (head < from) setVisiting(head);
     setTarget({ id: `at-${keys[head]}` });
+    setReading(head);
   };
-  const firstAnswer = (i: number, right: boolean) => {
+  const firstAnswer = (i: number, right: boolean, help: boolean) => {
     if (!right) setStumbled((old) => add(old, i));
+    note(i, right && !help);
+  };
+  /** A question that went wrong, or right only with a hint or by a guess, is asked first in the next review. */
+  const note = (i: number, right: boolean) => {
     if (plan.spare.includes(keys[i])) changeCards((cards, today) => (right ? remembered(cards, slug, keys[i], today, false) : missed(cards, slug, keys[i], today)));
   };
+
+  const pointers = useMemo(() => steps.map((_, i) => (finger: Finger) => setFingers((old) => ({ ...old, [i]: finger }))), [steps]);
+  const keepAside = useCallback(() => setAside(true), []);
 
   const deeperRow = (head: number) => ({ head, title: deeperTitle(steps[head]), minutes: plan.deeper[head] });
   const leftClosed = Object.keys(plan.deeper).map(Number).filter(closed);
@@ -256,13 +282,21 @@ export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onR
         </Try>
       );
     }
-    const same = plan.sameIdea[keys[i]];
+    const sketch = sketches[i];
+    // On the stage the drawing is out of the way of a screen reader, so its description stands in the text.
+    const drawn = sketch && (i <= last && (!wide || aside) ? (
+      <TextSketch sketch={sketch} finger={fingers[i]} hides={!wide} stays={step.kind === "work" && step.lines.some(({ point }) => point)}>
+        {wide && <Button variant="quiet" onClick={() => setAside(false)}>Show it large on the left</Button>}
+      </TextSketch>
+    ) : <div className="sr-only">Sketch: {sketch.drawing.words}</div>);
+    // Where the coach makes new problems, nobody needs a second offer of old ones.
+    const same = hasCoach(slug) ? undefined : plan.sameIdea[keys[i]];
     return (
       <>
-        {step.kind === "read" ? <><Heading>{step.title}</Heading><Text body={step.body} /></> : step.kind === "work" ? (
-          <Work step={step} seen={i < reached && part[i] !== visiting} next={next} />
+        {step.kind === "read" ? <><Heading>{step.title}</Heading><Text body={step.body} sketch={drawn} after={sketch?.after} /></> : step.kind === "work" ? (
+          <Work step={step} seen={i < reached && part[i] !== visiting} next={next} sketch={drawn} after={sketch?.after} onPoint={sketch && pointers[i]} />
         ) : (
-          <Question step={step} id={id} extra={i < reached} onFirst={(right) => firstAnswer(i, right)} onDone={() => setAnswered((old) => add(old, i))} />
+          <Question step={step} id={id} extra={i < reached} from={{ lesson: slug, key: keys[i] }} onFirst={(right, { help }) => firstAnswer(i, right, help)} onGuess={() => note(i, false)} onDone={() => setAnswered((old) => add(old, i))} />
         )}
         {same && stumbled.has(i) && answered.has(i) && <SameIdea links={same} id={id} here={slug} />}
         {next && step.kind !== "work" && <div className="mt-5">{next}</div>}
@@ -277,26 +311,35 @@ export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onR
     <div className="min-[740px]:grid min-[740px]:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]">
       <WordStyle />
       <Waits slug={slug} />
+      <CoachLayer />
       <div
         id="stage"
         tabIndex={-1}
-        className="relative outline-none grid grid-rows-[auto_76vw] overflow-hidden min-[740px]:sticky min-[740px]:top-0 min-[740px]:h-svh min-[740px]:grid-rows-[auto_minmax(200px,1fr)_auto] min-[740px]:overflow-y-auto max-[1100px]:min-[740px]:[&_header_a>span]:hidden max-[899px]:min-[740px]:[&_header]:px-4 max-[899px]:min-[740px]:[&_header_nav_a]:px-1.5"
-        style={{ background: TOPICS[topic].sky, "--art-ink": titleColor(demo, topic) } as CSSProperties}
+        className={`${board ? "sketch" : ""} transition-colors duration-300 relative outline-none grid grid-rows-[auto_76vw] overflow-hidden min-[740px]:sticky min-[740px]:top-0 min-[740px]:h-svh min-[740px]:grid-rows-[auto_minmax(200px,1fr)_auto] min-[740px]:overflow-y-auto max-[1100px]:min-[740px]:[&_header_a>span]:hidden max-[899px]:min-[740px]:[&_header]:px-4 max-[899px]:min-[740px]:[&_header_nav_a]:px-1.5`}
+        style={{ background: board ? undefined : TOPICS[topic].sky, "--art-ink": board ? "var(--sk-ink)" : titleColor(demo, topic) } as CSSProperties}
       >
         <Header art nav />
-        {demo && demos ? (
-          <OnStage value={true}>
-            <demos.LessonDemo key={showing} demo={demo} topic={topic} title={title} />
-          </OnStage>
-        ) : (
-          <div className="absolute inset-0"><LessonArt topic={topic} first /></div>
+        {/* What a sketch covers stays as it was left, and comes back when the sketch goes. */}
+        <div className={`contents ${board ? "invisible" : ""}`}>
+          {demo && demos ? (
+            <OnStage value={true}>
+              <demos.LessonDemo key={showing} demo={demo} topic={topic} title={title} />
+            </OnStage>
+          ) : (
+            <div className="absolute inset-0"><LessonArt topic={topic} first /></div>
+          )}
+        </div>
+        {board && (
+          <StageSketch key={readNow} sketch={board} finger={fingers[readNow]}>
+            {demo && <Button variant="secondary" onClick={keepAside}>Back to the {thing}</Button>}
+          </StageSketch>
         )}
         <div ref={title} className="on-art pointer-events-none z-10 col-start-1 row-start-1 self-start px-4 pb-5 pt-[58px] min-[900px]:px-7 min-[740px]:pb-7 min-[740px]:pt-[72px]">
           <p className="font-semibold max-[739px]:sr-only">{coursePart}, lesson {place}</p>
           {/* Narrower than the picture, so it stays clear of the small thing at the top right. */}
           <h1 className={`max-w-[82%] max-[1100px]:min-[740px]:max-w-[72%] text-[30px] leading-[1.08] font-extrabold tracking-[-0.01em] ${size}`}>{name}</h1>
           {/* An experiment needs the room, and its own sky has things in it that would cross the words. */}
-          <p className={`mt-1 max-w-[82%] max-[1100px]:min-[740px]:max-w-[72%] text-[17px] leading-snug min-[740px]:text-[19px] ${inWorld ? "min-[740px]:sr-only" : ""}`}>{lesson.question}</p>
+          <p className={`mt-1 max-w-[82%] max-[1100px]:min-[740px]:max-w-[72%] text-[17px] leading-snug min-[740px]:text-[19px] ${inWorld || board ? "min-[740px]:sr-only" : ""}`}>{lesson.question}</p>
         </div>
       </div>
 

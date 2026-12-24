@@ -1,0 +1,66 @@
+/* Paper is white with dark ink, also when the site is dark. For the pages of the practice room that can be printed. */
+.paper {
+  color-scheme: light;
+  --page: #ffffff;
+  --surface: #ffffff;
+  --raised: #e9f2ef;
+  --line: #c9d8d5;
+  --line-strong: #7f9599;
+  --ink: #10282d;
+  --muted: #4a6268;
+  --accent: #14606b;
+  background: #ffffff;
+  color: #10282d;
+}
+
+@media print {
+  @page {
+    margin: 14mm 13mm;
+  }
+  html, body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .paper {
+    --ink: #000000;
+    --muted: #333333;
+    --accent: #000000;
+    max-width: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+    color: #000000;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+  /* The formula collection is an ordinary page on the screen, light or dark, and only on paper it is black on white. */
+  .formulas {
+    color-scheme: light;
+    --page: #ffffff;
+    --raised: #ffffff;
+    --line: #b8c4c2;
+    --ink: #000000;
+    --muted: #333333;
+    --accent: #000000;
+    color: #000000;
+  }
+  .formulas h2, .formulas h3 {
+    break-after: avoid;
+  }
+  .formulas .keep {
+    break-inside: avoid;
+  }
+  /* Nothing is cut in two by the end of a page, and the answers begin on a new one. */
+  .paper .keep {
+    break-inside: avoid;
+  }
+  .paper .new-page {
+    break-before: page;
+  }
+  .paper a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { buttonClass } from "@/components/ui/controls";
 import { TOPICS, type Topic } from "@/lib/art/lessons/topics";
 import { LESSONS, type Lesson } from "@/lib/lessons";
+import { withDrawings } from "@/lib/sketch/lesson";
 import { onMainRoad } from "@/lib/study/path";
 import { planFor, type Plan } from "@/lib/study/plan";
 import { LessonArt } from "./lesson-art";
@@ -20,12 +21,13 @@ interface Props {
 
 /**
  * A lesson with what a teacher prepares around it. The plan looks at the whole
- * course, so it is made here, on the server: the browser gets this lesson only.
+ * course, so it is made here, on the server: the browser gets this lesson only,
+ * and its sketches as finished drawings.
  */
 export function LessonView(props: Props) {
   const plan = planFor(props.lesson, LESSONS);
   const isEnd = props.lesson.slug === LESSONS.findLast(({ slug }) => onMainRoad(slug))?.slug;
-  return <LessonScreen {...props} plan={plan} onRoad={plan.roadNext ? <NextOnRoad {...plan.roadNext} /> : isEnd && <EndOfRoad />} />;
+  return <LessonScreen {...props} {...withDrawings(props.lesson)} plan={plan} onRoad={plan.roadNext ? <NextOnRoad {...plan.roadNext} /> : isEnd && <EndOfRoad />} />;
 }
 
 /** After the last lesson of the main road. The next one in the list may need others that were passed by. */

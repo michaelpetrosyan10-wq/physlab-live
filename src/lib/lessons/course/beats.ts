@@ -13,7 +13,7 @@ export const LESSON = lesson("beats", "Beats", "What do two almost equal notes d
     ["So 1 beat a second, and 101 − 100 = 1", "From loud to loud, one string has to gain exactly one vibration on the other."],
     ["With 100 and 104: 4 beats a second", "Now the fast one gains 4 whole vibrations in every second. So 4 times a second they come into step."],
   ], "The number of beats in a second is the number of vibrations that one gains on the other in a second. And that is the difference of the two frequencies."),
-  number("A tuning fork gives 440 Hz (vibrations a second). Your string beats against it 3 times a second and is too low. What is its frequency?", 437, "Hz", "The beats are the difference.", "440 − 3 = 437 Hz."),
+  number("A tuning fork gives 440 Hz (vibrations a second). Your string beats against it 3 times a second and is too low. What is its frequency?", 437, "Hz", "The beats are the difference.", "440 − 3 = 437 Hz.", 0.002),
   work("The same in symbols", ["Let us get it from a rule about waves. Take two equal waves, cos a and cos b. The angles a and b grow with time, one a bit faster: for a note of 440 vibrations a second, the angle makes 440 full turns in every second. What is the sum of the two?"], [
     ["u = their average, d = half their difference", "The average is what the two have in common, and that is what we want to get out. With 440 and 444 the average is 442, and half the difference is 2."],
     ["a = u + d and b = u − d", "Start at the average. Go up by half the difference and you are at the larger one, down and you are at the smaller one: 442 + 2 = 444 and 442 − 2 = 440."],

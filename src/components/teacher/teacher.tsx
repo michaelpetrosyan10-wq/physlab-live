@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink, Users } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Board, ChalkDoodles, Classroom } from "@/components/room/classroom";
 import { LinkBadge } from "@/components/room/link-badge";
@@ -223,6 +224,7 @@ function Welcome({ error, busy, onCreate }: { error: string | null; busy: boolea
       </div>
       {error && <p role="alert" className="mt-4 text-lg font-semibold text-danger">{error}</p>}
       <p className="mt-4 text-muted">No account needed. The room stays with this browser and closes after 12 hours.</p>
+      <p className="text-lg">On paper instead? <Link href="/practice/worksheet" prefetch={false} className="inline-flex min-h-11 items-center font-bold underline underline-offset-2">Print a worksheet</Link></p>
     </>
   );
 }

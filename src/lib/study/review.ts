@@ -114,8 +114,25 @@ export function nextDue(cards: Cards): number | null {
 /** A day to come, in words. */
 export const dayInWords = (day: number, today: number): string => (day <= today ? "today" : day === today + 1 ? "tomorrow" : `in ${day - today} days`);
 
+/**
+ * An idea that was repaired with new problems has a card of its own beside those
+ * of the lessons, and comes back after the same gaps, each time as a new problem.
+ */
+const IDEA = "new:";
+export const ideaCard = (lesson: string, idea: string): string => `${IDEA}${lesson}.${idea}`;
+/** The lesson and the idea of such a card, or null for the card of a lesson. */
+export function readIdeaCard(name: string): { lesson: string; idea: string } | null {
+  const [lesson, idea] = name.startsWith(IDEA) ? name.slice(IDEA.length).split(".") : [];
+  return lesson && idea ? { lesson, idea } : null;
+}
+export const repaired = (cards: Cards, name: string, today: number): Cards => ({ ...cards, [name]: { level: 0, due: today + GAPS[0], missed: [] } });
+/** At most this many ideas in one review. Each brings one problem, and what is needed to make it has to be fetched. */
+const IDEAS_AT_ONCE = 3;
+
 /** How many questions to take from each lesson, so that a review has about eight. */
 export function share(slugs: readonly string[], size = REVIEW_SIZE): [slug: string, count: number][] {
+  const ideas = slugs.filter(readIdeaCard).slice(0, IDEAS_AT_ONCE);
+  if (ideas.length > 0) return [...share(slugs.filter((name) => !readIdeaCard(name)), size - ideas.length), ...ideas.map((name): [string, number] => [name, 1])];
   const lessons = slugs.slice(0, size);
   const each = Math.min(PER_LESSON, Math.floor(size / Math.max(1, lessons.length)));
   const extra = each < PER_LESSON ? size - each * lessons.length : 0;
@@ -149,5 +166,5 @@ export function warmUp(buildsOn: readonly string[], cards: Cards, today: number)
   };
   const near = buildsOn.filter(settled);
   const due = near.filter((slug) => isDue(cards[slug], today));
-  return [...new Set([...due, ...near, ...dueLessons(cards, today)])].slice(0, 3);
+  return [...new Set([...due, ...near, ...dueLessons(cards, today).filter((name) => !readIdeaCard(name))])].slice(0, 3);
 }

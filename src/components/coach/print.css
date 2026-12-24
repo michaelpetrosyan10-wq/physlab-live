@@ -1,0 +1,46 @@
+/* On paper the coach is black on white, without pictures and buttons, and the lesson that lies under it stays away. */
+@media print {
+  @page {
+    margin: 14mm 13mm;
+  }
+  html:has([data-coach-page]), html:has([data-coach-page]) body {
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  body:has(dialog[data-coach]) :not(:has(dialog[data-coach]), dialog[data-coach], dialog[data-coach] *) {
+    display: none !important;
+  }
+  dialog[data-coach] {
+    position: absolute !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  [data-coach-page] {
+    color-scheme: light;
+    --page: #ffffff;
+    --surface: #ffffff;
+    --raised: #ffffff;
+    --line: #b8c4c2;
+    --line-strong: #7f9599;
+    --ink: #000000;
+    --muted: #333333;
+    --accent: #000000;
+    --success: #000000;
+    --success-soft: #ffffff;
+    --danger: #000000;
+    --danger-soft: #ffffff;
+    display: block !important;
+    color: #000000;
+  }
+  /* The choices of a question are buttons too, and they belong on the paper. */
+  [data-coach-page] button:not([aria-pressed]) {
+    display: none !important;
+  }
+  [data-coach-page] :is(li, p, h2, h3) {
+    break-inside: avoid;
+  }
+  [data-coach-page] :is(h2, h3) {
+    break-after: avoid;
+  }
+}
