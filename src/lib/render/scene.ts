@@ -1,9 +1,25 @@
 import type { Frame, SimulationRun } from "@/lib/physics";
 import type { Params } from "@/lib/lab/modules";
-import type { Handle, Size, Theme } from "./draw";
+import type { Palette } from "@/lib/worlds/types";
+import type { Handle, Theme } from "./draw";
+import type { Stage } from "./stage";
+
+/** Canvas colors for one world: arrows and plates, plus what only a world has. */
+export interface SceneTheme extends Theme {
+  /** The moving thing. */
+  flare: string;
+  ground: string;
+}
+
+/** Swaps the page's colors for the world's, keeping the fonts. */
+export const sceneTheme = (page: Theme, { panel, label, ink, motion, stored, heat, flare, ground }: Palette): SceneTheme => ({
+  ...page, paper: panel, label, ink, muted: ink, motion, stored, heat, flare, ground,
+});
 
 /** Everything a scene needs to draw one instant. Scenes keep no state. */
 export interface SceneInput {
+  /** Which version of the scenery is showing, such as "mars". */
+  variant: string;
   params: Params;
   run: SimulationRun;
   /** State at the current playback time. */
@@ -25,8 +41,12 @@ export interface SceneInput {
   dragging: boolean;
 }
 
+/**
+ * Draws the moving and explanatory parts of an experiment. The canvas is
+ * transparent and already cleared; the scenery and the ground are behind it.
+ */
 export interface Scene {
-  draw: (ctx: CanvasRenderingContext2D, size: Size, theme: Theme, input: SceneInput) => void;
+  draw: (ctx: CanvasRenderingContext2D, stage: Stage, theme: SceneTheme, input: SceneInput) => void;
   /** The draggable part of the scene, if any. */
-  handle: (size: Size, input: SceneInput) => Handle | null;
+  handle: (stage: Stage, input: SceneInput) => Handle | null;
 }

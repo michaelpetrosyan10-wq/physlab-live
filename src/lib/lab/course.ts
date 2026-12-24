@@ -17,10 +17,10 @@ const speedOf = (f: { vx: number; vy: number }) => Math.hypot(f.vx, f.vy);
 const motion: ModuleDef = {
   id: "motion", topic: "Motion", title: "Motion in a straight line", shortTitle: "Speeding up",
   question: "What does acceleration really do?",
-  summary: "Drive a cart and see how speed and acceleration change where it ends up.",
+  summary: "Drive a car and see how speed and acceleration change where it ends up.",
   explain: [
     "Velocity says how fast something moves and in which direction. Acceleration says how quickly the velocity itself is changing.",
-    "With steady acceleration the cart covers more ground every second, so the distance grows faster and faster. If the acceleration points against the motion, the cart slows, stops and comes back.",
+    "With steady acceleration the car covers more ground every second, so the distance grows faster and faster. If the acceleration points against the motion, the car slows, stops and comes back.",
   ],
   params: [
     { key: "velocity", label: "Starting speed", symbol: "v_0", unit: "m/s", min: -10, max: 20, step: 0.5, initial: 4, main: true },
@@ -28,7 +28,7 @@ const motion: ModuleDef = {
     { key: "time", label: "Time", symbol: "t", unit: "s", min: 1, max: 10, step: 0.5, initial: 5, main: true },
   ],
   presets: [
-    { label: "Steady speed", params: { velocity: 6, acceleration: 0, time: 5 }, notice: "No acceleration, so the cart covers the same distance every second." },
+    { label: "Steady speed", params: { velocity: 6, acceleration: 0, time: 5 }, notice: "No acceleration, so the car covers the same distance every second." },
     { label: "Speeding up", params: { velocity: 0, acceleration: 3, time: 5 }, notice: "The gaps between the dots grow: each second it goes farther than the last." },
     { label: "Slow down and return", params: { velocity: 12, acceleration: -4, time: 6 }, notice: "It stops for an instant, then rolls back to where it started." },
   ],
@@ -43,7 +43,7 @@ const motion: ModuleDef = {
     { name: "Position", rule: "x = v₀ t + ½ a t²", worked: `x = ${p.velocity} × ${fixed(f.t)} + ½ × ${p.acceleration} × ${fixed(f.t)}² = ${fixed(f.x)} m` },
   ],
   prediction: {
-    label: "Final position", unit: "m", question: "How far from the start will the cart finish? Ignore direction.",
+    label: "Final position", unit: "m", question: "How far from the start will the car finish? Ignore direction.",
     measure: (run) => Math.abs(run.frames[run.frames.length - 1].x), undefinedReason: "",
   },
   charts: [
@@ -154,14 +154,14 @@ const collision: ModuleDef = {
     "Movement energy is different. Bouncy carts keep it, but carts that stick together lose some as heat, sound and bending.",
   ],
   params: [
-    { key: "mass1", label: "Blue cart mass", symbol: "m_1", unit: "kg", min: 0.5, max: 10, step: 0.5, initial: 2, main: true },
+    { key: "mass1", label: "Orange cart mass", symbol: "m_1", unit: "kg", min: 0.5, max: 10, step: 0.5, initial: 2, main: true },
     { key: "mass2", label: "Green cart mass", symbol: "m_2", unit: "kg", min: 0.5, max: 10, step: 0.5, initial: 2, main: true },
     { key: "bounciness", label: "Bounciness", symbol: "e", unit: "", min: 0, max: 1, step: 0.05, initial: 1, main: true },
-    { key: "velocity1", label: "Blue cart velocity", symbol: "u_1", unit: "m/s", min: 0, max: 5, step: 0.1, initial: 2 },
+    { key: "velocity1", label: "Orange cart velocity", symbol: "u_1", unit: "m/s", min: 0, max: 5, step: 0.1, initial: 2 },
     { key: "velocity2", label: "Green cart velocity", symbol: "u_2", unit: "m/s", min: -5, max: 3, step: 0.1, initial: 0 },
   ],
   presets: [
-    { label: "Equal and bouncy", params: { mass1: 2, mass2: 2, bounciness: 1, velocity1: 2, velocity2: 0 }, notice: "The blue cart stops dead and hands all its motion to the green one." },
+    { label: "Equal and bouncy", params: { mass1: 2, mass2: 2, bounciness: 1, velocity1: 2, velocity2: 0 }, notice: "The orange cart stops dead and hands all its motion to the green one." },
     { label: "Stick together", params: { mass1: 2, mass2: 2, bounciness: 0, velocity1: 2, velocity2: 0 }, notice: "Twice the mass moves at half the speed. Half the movement energy is lost." },
     { label: "Heavy hits light", params: { mass1: 8, mass2: 1, bounciness: 1, velocity1: 2, velocity2: 0 }, notice: "The light cart shoots off faster than the heavy one was ever moving." },
     { label: "Head-on", params: { mass1: 2, mass2: 2, bounciness: 0, velocity1: 2, velocity2: -2 }, notice: "Equal and opposite momentum adds up to zero, so everything stops." },
@@ -169,14 +169,14 @@ const collision: ModuleDef = {
   timeUnit: "s",
   simulate: (p) => simulateCollision(p as CollisionParams),
   readings: (p, f) => [
-    { label: "Blue velocity", value: `${fixed(f.state[2])} m/s` },
+    { label: "Orange velocity", value: `${fixed(f.state[2])} m/s` },
     { label: "Green velocity", value: `${fixed(f.state[3])} m/s` },
     { label: "Total momentum", value: `${fixed(p.mass1 * f.state[2] + p.mass2 * f.state[3])} kg·m/s` },
     { label: "Movement energy", value: `${fixed(f.ke)} J` },
   ],
   formulas: (p) => {
     const q = p as CollisionParams;
-    if (collisionTime(q) === null) return [{ name: "No collision", rule: "u₁ ≤ u₂", worked: "The blue cart never catches up." }];
+    if (collisionTime(q) === null) return [{ name: "No collision", rule: "u₁ ≤ u₂", worked: "The orange cart never catches up." }];
     const [v1, v2] = velocitiesAfter(q);
     return [
       { name: "Momentum is conserved", rule: "m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂", worked: `${p.mass1} × ${fixed(p.velocity1, 1)} + ${p.mass2} × ${fixed(p.velocity2, 1)} = ${p.mass1} × ${fixed(v1)} + ${p.mass2} × ${fixed(v2)} = ${fixed(p.mass1 * p.velocity1 + p.mass2 * p.velocity2)} kg·m/s` },
@@ -193,7 +193,7 @@ const collision: ModuleDef = {
   },
   charts: [
     { id: "velocity", title: "Velocity", unit: "m/s", series: [
-      { label: "Blue", symbol: "v_1", color: "motion", value: (f) => f.state[2] },
+      { label: "Orange", symbol: "v_1", color: "motion", value: (f) => f.state[2] },
       { label: "Green", symbol: "v_2", color: "stored", value: (f) => f.state[3] },
     ] },
     { id: "energy", title: "Energy", unit: "J", series: [
@@ -240,7 +240,7 @@ const orbit: ModuleDef = {
       { name: "Newton's law of gravity", rule: "a = G M / r²", worked: `At ${fixed(Math.hypot(f.x, f.y))} AU the star pulls ${fixed(p.distance ** 2 / (f.x ** 2 + f.y ** 2))} times as hard as at launch.` },
       { name: "Speed for a circle", rule: "v = √(G M / r)", worked: `${fixed(circularSpeed(q), 1)} km/s here. This launch: ${fixed(p.speed, 1)} km/s.` },
       { name: "Escape speed", rule: "v = √(2 G M / r)", worked: `${fixed(escapeSpeed(q), 1)} km/s from this distance.` },
-      { name: "Kepler's third law", rule: "T² = a³ / M  (years, AU, Suns)", worked: period === null ? "Too fast to come back, so there is no period." : `T = ${fixed(period / 12)} years` },
+      { name: "Kepler's third law", rule: "T² = a³ / M", worked: period === null ? "Too fast to come back, so there is no period." : `T = ${fixed(period / 12)} years, with a in AU and M in Suns.` },
     ];
   },
   prediction: {
@@ -384,7 +384,7 @@ const refraction: ModuleDef = {
       { name: "Snell's law", rule: "n₁ sin θ₁ = n₂ sin θ₂", worked: out === null
         ? `sin θ₂ would be ${fixed((p.index1 * Math.sin((p.angle * Math.PI) / 180)) / p.index2)}. A sine cannot pass 1, so no light gets through.`
         : `${fixed(p.index1)} × sin ${p.angle}° = ${fixed(p.index2)} × sin ${fixed(out, 1)}°` },
-      { name: "Critical angle", rule: "sin θc = n₂ / n₁", worked: critical === null ? "Only exists when light goes into a faster material." : `θc = ${fixed(critical, 1)}°` },
+      { name: "Critical angle", rule: "sin θ_c = n₂ / n₁", worked: critical === null ? "Only exists when light goes into a faster material." : `The critical angle is ${fixed(critical, 1)}° here.` },
     ];
   },
   prediction: {
@@ -430,8 +430,8 @@ const lens: ModuleDef = {
     const image = lensImage(p as LensParams);
     const f = p.diverging ? -p.focalLength : p.focalLength;
     return [
-      { name: "Thin lens equation", rule: "1/f = 1/dₒ + 1/dᵢ", worked: image ? `1/${f < 0 ? `(${fixed(f, 1)})` : fixed(f, 1)} = 1/${p.objectDistance} + 1/dᵢ, so dᵢ = ${fixed(image.distance, 1)} cm` : "The object is at the focal point, so the rays never meet." },
-      ...(image ? [{ name: "Magnification", rule: "m = −dᵢ / dₒ", worked: `m = ${fixed(image.magnification)}. ${image.magnification < 0 ? "Negative means upside down." : "Positive means upright."}` }] : []),
+      { name: "Thin lens equation", rule: "1/f = 1/d_o + 1/d_i", worked: image ? `1/${f < 0 ? `(${fixed(f, 1)})` : fixed(f, 1)} = 1/${p.objectDistance} + 1/dᵢ, so dᵢ = ${fixed(image.distance, 1)} cm` : "The object is at the focal point, so the rays never meet." },
+      ...(image ? [{ name: "Magnification", rule: "m = −d_i / d_o", worked: `m = ${fixed(image.magnification)}. ${image.magnification < 0 ? "Negative means upside down." : "Positive means upright."}` }] : []),
     ];
   },
   prediction: {

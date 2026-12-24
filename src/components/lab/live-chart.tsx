@@ -7,7 +7,7 @@ import { compact, fixed } from "@/lib/lab/format";
 import type { ChartSpec, ColorRole } from "@/lib/lab/modules";
 import type { Playback } from "@/lib/lab/playback";
 import { frameIndexAt, type SimulationRun } from "@/lib/physics";
-import { haloText, niceStep, tickLabel } from "@/lib/render";
+import { niceStep, plate, tickLabel } from "@/lib/render";
 
 const PAD = { left: 44, right: 12, top: 10, bottom: 22 };
 const SWATCH: Record<ColorRole, string> = { motion: "bg-motion", stored: "bg-stored", heat: "bg-heat" };
@@ -54,7 +54,7 @@ export function LiveChart({ spec, run, playback, time, idle, timeUnit }: Props) 
       const sy = (v: number) => PAD.top + ((high - v) / (high - low)) * height;
 
       ctx.clearRect(0, 0, size.width, size.height);
-      ctx.font = `12px ${theme.sans}`;
+      ctx.font = `600 13px ${theme.sans}`;
       ctx.lineWidth = 1;
       ctx.textBaseline = "middle";
       ctx.textAlign = "right";
@@ -76,7 +76,7 @@ export function LiveChart({ spec, run, playback, time, idle, timeUnit }: Props) 
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "center";
       if (idle) {
-        haloText(ctx, "Press Run to plot", PAD.left + width / 2, PAD.top + height / 2 + 4, theme.muted, theme);
+        plate(ctx, theme, "Press Run to plot", PAD.left + width / 2, PAD.top + height / 2 + 4, { color: theme.muted });
         return;
       }
       const tStep = niceStep(run.duration / Math.max(2, width / 70));
@@ -89,7 +89,7 @@ export function LiveChart({ spec, run, playback, time, idle, timeUnit }: Props) 
 
       const end = frameIndexAt(run.frames, playback.time);
       const stride = Math.max(1, Math.floor(run.frames.length / (width * 1.5)));
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 3;
       ctx.lineJoin = ctx.lineCap = "round";
       for (const series of spec.series) {
         ctx.strokeStyle = theme[series.color];
@@ -141,30 +141,30 @@ export function LiveChart({ spec, run, playback, time, idle, timeUnit }: Props) 
   const shown = run.frames[frameIndexAt(run.frames, Math.min(time, hoverTime ?? time))];
 
   return (
-    <section className="flex min-w-0 flex-col rounded-lg border border-line bg-paper p-3" aria-label={`${spec.title} graph`}>
+    <section className="flex min-w-0 flex-col rounded-[14px] bg-surface px-4 pb-2.5 pt-3.5" aria-label={`${spec.title} graph`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-        <h3 className="text-sm font-semibold">
-          {spec.title} <span className="font-normal text-muted">({spec.unit})</span>
+        <h3 className="text-lg font-bold">
+          {spec.title} <span className="text-base font-semibold text-muted">({spec.unit})</span>
         </h3>
         {!idle && hoverTime !== null && (
-          <span className="text-[13px] tabular-nums text-muted">at {fixed(shown.t)} {timeUnit}</span>
+          <span className="text-[15px] tabular-nums text-muted">at {fixed(shown.t)} {timeUnit}</span>
         )}
       </div>
-      <ul className="mt-0.5 flex min-h-6 flex-wrap items-baseline gap-x-4 text-[13px]">
+      <ul className="mt-0.5 flex min-h-6 flex-wrap items-baseline gap-x-4 text-[15px]">
         {spec.series.map((series) => (
           <li key={series.label} className="flex items-center gap-1.5" title={series.label}>
-            <span className={`h-[3px] w-3.5 rounded-full ${SWATCH[series.color]}`} aria-hidden />
+            <span className={`h-1 w-4 rounded-full ${SWATCH[series.color]}`} aria-hidden />
             <span className="text-muted">
               {spec.series.length > 1 && !series.symbol.includes("_") ? series.label : <MathSymbol text={series.symbol} />}
               <span className="sr-only"> {series.label}</span>
             </span>
-            {!idle && <span className="font-medium tabular-nums">{compact(series.value(shown))}</span>}
+            {!idle && <span className="font-bold tabular-nums">{compact(series.value(shown))}</span>}
           </li>
         ))}
       </ul>
       <canvas
         ref={ref}
-        className="mt-1 h-36 w-full touch-pan-y"
+        className="mt-1 h-40 w-full touch-pan-y"
         role="img"
         aria-label={`${spec.title} against time. Export the CSV for the full table of values.`}
         onPointerMove={idle ? undefined : onMove}

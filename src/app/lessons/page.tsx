@@ -1,8 +1,14 @@
+import { ArrowDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DoneMark } from "@/components/lessons/done-mark";
+import { CHAPTERS } from "@/components/lessons/chapters";
+import { ContinueButton, JourneyProgress, PartCount, StopMark } from "@/components/lessons/journey";
+import { LessonArt } from "@/components/lessons/lesson-art";
+import { Art } from "@/components/ui/art";
+import { Footer } from "@/components/ui/footer";
 import { Header } from "@/components/ui/header";
-import { COURSE_PARTS, LESSONS } from "@/lib/lessons";
+import { TOPICS } from "@/lib/art/lessons/topics";
+import { COURSE_PARTS, LESSONS, type Lesson } from "@/lib/lessons";
 
 export const metadata: Metadata = {
   title: "Interactive physics lessons",
@@ -10,42 +16,106 @@ export const metadata: Metadata = {
   alternates: { canonical: "/lessons" },
 };
 
+const COLUMN = "wrap [--wrap:1240px]";
+/** The land of each part: its ground, the color of its mountain, and where the hill line before it starts and bends. */
+const LANDS = [
+  { ground: "#0c2a30", hill: "" },
+  { ground: "#3a1712", hill: "M0 46Q200 8 460 30T940 22T1240 34V60H0Z" },
+  { ground: "#1e1850", hill: "M0 30Q240 52 520 24T980 34T1240 14V60H0Z" },
+];
+const STOPS = LESSONS.map(({ slug, title }) => ({ slug, title }));
+
 export default function Lessons() {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Header nav />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-20 pt-10 sm:px-6">
-        <h1 className="text-balance text-4xl font-semibold tracking-tight">Learn physics from the start</h1>
-        <p className="mt-3 max-w-xl text-pretty text-lg text-muted">
-          Short lessons in plain words. Read a little, try it yourself, then answer a question. {LESSONS.length} lessons, from atoms to quantum mechanics.
-        </p>
-        {COURSE_PARTS.map((part) => (
-          <section key={part.title} className="mt-10">
-            <h2 className="text-2xl font-semibold tracking-tight">{part.title}</h2>
-            <p className="mt-1 text-sm text-muted">{part.lessons.length} lessons</p>
-            <ol className="mt-4 divide-y divide-line rounded-xl border border-line bg-surface">
-              {part.lessons.map(({ slug, title, question, minutes }, i) => (
-                <li key={slug}>
-                  <Link href={`/lessons/${slug}`} prefetch={false} className="group flex items-center gap-4 px-5 py-4 hover:bg-raised">
-                    <span className="w-6 shrink-0 text-right tabular-nums text-muted">{i + 1}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold group-hover:text-accent">{title}</span>
-                      <span className="block text-sm text-muted">{question}</span>
-                    </span>
-                    <DoneMark slug={slug} />
-                    <span className="shrink-0 text-sm tabular-nums text-muted">{minutes} min</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))}
-        <p className="mt-6 text-sm text-muted">
+    <JourneyProgress stops={STOPS}>
+      <div className="relative overflow-hidden bg-gold text-plate [--art-ink:#10282d] [--focus:#10282d]">
+        <Header art nav />
+        <div className={`${COLUMN} pt-[84px] md:pt-[104px]`}>
+          <h1 className="text-[42px] font-extrabold leading-none md:text-[60px]">Learn physics from the start</h1>
+          <div className="mt-3.5 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+            <p className="max-w-[31em] text-[19px]">
+              Lessons in plain words. Read a little, try it yourself, then answer a question. {LESSONS.length} lessons, from atoms to quantum mechanics.
+            </p>
+            <ContinueButton />
+          </div>
+        </div>
+        {/* Each mountain is a part of the course, and leads down to it. */}
+        <div className="relative mt-4 aspect-[1240/330]">
+          <Art name="peaks" first />
+          {/* The mountains can be clicked too. For the keyboard and screen readers, the names below do the same. */}
+          <div aria-hidden className="absolute inset-0 grid grid-cols-[42fr_35fr_23fr]">
+            {COURSE_PARTS.map(({ title }, i) => <a key={title} href={`#part-${i + 1}`} tabIndex={-1} className="block" />)}
+          </div>
+        </div>
+        <nav aria-label="Parts of the course" className="on-scene bg-night pb-5 md:grid md:grid-cols-[42fr_35fr_23fr] md:pb-8">
+          {COURSE_PARTS.map(({ title }, i) => (
+            <a key={title} href={`#part-${i + 1}`} className="mx-auto flex min-h-11 w-fit items-center gap-2 px-3 text-center font-display text-lg font-bold underline-offset-4 hover:underline">
+              {title} <ArrowDown className="size-4 shrink-0" strokeWidth={3} aria-hidden />
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <main className="on-scene">
+        {COURSE_PARTS.map(({ title, lessons }, i) => {
+          const from = LESSONS.indexOf(lessons[0]);
+          let taken = 0;
+          return (
+            <section key={title} aria-labelledby={`part-${i + 1}`} style={{ background: LANDS[i].ground }}>
+              {i > 0 && (
+                <svg viewBox="0 0 1240 60" preserveAspectRatio="none" className="block h-9 w-full md:h-[60px]" style={{ background: LANDS[i - 1].ground }} aria-hidden>
+                  <path d={LANDS[i].hill} fill={LANDS[i].ground} />
+                </svg>
+              )}
+              <div className={`${COLUMN} pb-14 pt-8 md:pb-20 md:pt-10`}>
+                <h2 id={`part-${i + 1}`} className="scroll-mt-6 text-[34px] font-extrabold md:text-[46px]">{title}</h2>
+                <p className="mt-1 text-lg text-muted"><PartCount from={from} to={from + lessons.length} /></p>
+                <div className="mt-7 space-y-10 md:space-y-12">
+                  {CHAPTERS[i].map((chapter) => {
+                    const first = taken + 1;
+                    taken += chapter.lessons;
+                    return <Chapter key={chapter.title} {...chapter} first={first} lessons={lessons.slice(first - 1, taken)} />;
+                  })}
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </main>
+      <div className="bg-night text-white">
+        <p className={`${COLUMN} pt-8 text-base text-[#c6dad8]`}>
           The order of topics follows{" "}
-          <a href="https://www.feynmanlectures.caltech.edu" className="text-accent hover:underline">The Feynman Lectures on Physics</a>,
+          <a href="https://www.feynmanlectures.caltech.edu" className="font-bold text-white underline underline-offset-2">The Feynman Lectures on Physics</a>,
           which is free to read online. These lessons are original and are not affiliated with it.
         </p>
-      </main>
+      </div>
+      <Footer />
+    </JourneyProgress>
+  );
+}
+
+/** A picture and the few lessons that belong to it. */
+function Chapter({ title, picture, first, lessons }: { title: string; picture: keyof typeof TOPICS; first: number; lessons: Lesson[] }) {
+  return (
+    <div className="grid gap-x-9 gap-y-3 md:grid-cols-[250px_minmax(0,1fr)] lg:grid-cols-[300px_minmax(0,1fr)]">
+      <div>
+        <div className="h-[210px] overflow-hidden rounded-[18px] md:h-[200px]" style={{ background: TOPICS[picture].sky }}><LessonArt topic={picture} /></div>
+        <h3 className="mt-3 text-2xl font-bold">{title}</h3>
+      </div>
+      <ol className="gap-x-8 self-start lg:columns-2">
+        {lessons.map(({ slug, title: name, question, minutes }, i) => (
+          <li key={slug} className="break-inside-avoid">
+            <Link href={`/lessons/${slug}`} prefetch={false} className="group -mx-2 flex items-center gap-3.5 rounded-xl px-2 py-2 hover:bg-white/10">
+              <StopMark slug={slug} place={first + i} />
+              <span className="min-w-0 flex-1">
+                <span className="block text-lg font-bold leading-tight">{name}</span>
+                <span className="block text-base leading-snug text-muted">{question}</span>
+              </span>
+              <span className="shrink-0 text-[15px] tabular-nums text-muted">{minutes} min</span>
+            </Link>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

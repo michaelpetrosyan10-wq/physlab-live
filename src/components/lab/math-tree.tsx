@@ -23,5 +23,6 @@ export const Rate = ({ of }: { of: ReactNode }) => (
 );
 
 export const Equation = ({ children }: { children: ReactNode }) => (
-  <math display="block" className="my-2 !text-left">{children}</math>
+  // Scrolls by itself on a phone, should it still be too long.
+  <div className="my-2 overflow-x-auto"><math display="block" className="w-fit max-md:text-[1.05rem]">{children}</math></div>
 );

@@ -7,15 +7,17 @@ import {
 import { Button, IconButton, Switch } from "@/components/ui/controls";
 import { downloadCsv, toCsv } from "@/lib/lab/csv";
 import { fixed } from "@/lib/lab/format";
-import { changeParam, cleanParams, defaultParams, MODULES, type Params, type Preset } from "@/lib/lab/modules";
+import { changeParam, cleanParams, defaultParams, MODULES, type ModuleDef, type Params, type Preset } from "@/lib/lab/modules";
 import { Playback } from "@/lib/lab/playback";
 import type { LabProgress } from "@/lib/lab/progress";
-import { frameAt } from "@/lib/physics";
+import { frameAt, type SimulationRun } from "@/lib/physics";
 import type { RoomConfig } from "@/lib/rooms";
+import { sceneFor } from "@/lib/worlds/looks";
 import { LiveChart } from "./live-chart";
 import { Equations } from "./math-panel";
 import { ParamFields } from "./param-controls";
 import { PredictPanel, type Prediction } from "./predict-panel";
+import { PresetRow } from "./preset-row";
 import { SimCanvas } from "./sim-canvas";
 
 interface Props {
@@ -26,6 +28,7 @@ interface Props {
   /** Solo users choose predict mode themselves; in a room the teacher does. */
   solo?: boolean;
   onProgress?: (progress: LabProgress) => void;
+  /** Lies over the scenery: pass `<Header art>`. */
   header: ReactNode;
   /** Shown under the experiment, such as an explanation. */
   children?: ReactNode;
@@ -34,8 +37,9 @@ interface Props {
 type Tab = "graphs" | "equations" | "settings";
 
 /**
- * One experiment: a question, a picture, a few sliders and a Run button.
- * Everything else waits in tabs underneath, for those who want it.
+ * One experiment: a question over a living picture, whose ground runs down into
+ * a Run button and a few sliders. Everything else waits behind the links at the
+ * end of that ground, for those who want it.
  */
 export function Lab({ initial, resume, solo = false, onProgress, header, children }: Props) {
   const moduleId = initial.module;
@@ -52,7 +56,10 @@ export function Lab({ initial, resume, solo = false, onProgress, header, childre
   const [showVectors, setShowVectors] = useState(true);
   const [showIdeal, setShowIdeal] = useState(true);
   const [tab, setTab] = useState<Tab | null>(null);
-  const tabsId = useId();
+  const detailId = useId();
+  const detail = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLElement>(null);
 
   /** Nothing develops over time, so sliders can move without restarting. */
   const steady = def.charts.length === 0;
@@ -122,221 +129,281 @@ export function Lab({ initial, resume, solo = false, onProgress, header, childre
     ["settings", "More settings"],
   ];
   const { time, duration } = snapshot;
+  const { palette } = sceneFor(moduleId, params);
+
+  const toggleTab = (id: Tab) => {
+    const next = tab === id ? null : id;
+    setTab(next);
+    if (next) requestAnimationFrame(() => detail.current?.scrollIntoView({ block: "nearest" }));
+  };
+
+  /** On phones the controls are longer than the screen: come back up, so a run is never missed. */
+  const showStage = () => {
+    const box = stage.current?.getBoundingClientRect();
+    if (!box || box.bottom > PHONE_STAGE || !matchMedia(PHONE).matches) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: box.top, behavior: still ? "auto" : "smooth" });
+  };
+  const start = () => {
+    playback.play();
+    showStage();
+  };
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="relative" style={{ "--art-ink": palette.title } as CSSProperties}>
       {header}
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:py-8">
-        <p className="text-sm text-muted">{def.title}</p>
-        <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{def.question}</h1>
+      <main>
+        <section
+          ref={stage}
+          aria-label="Experiment"
+          className={`relative grid ${predictMode ? "h-[430px] md:h-[clamp(360px,calc(100svh-400px),640px)]" : "h-[430px] md:h-[clamp(440px,calc(100svh-232px),720px)]"}`}
+        >
+          <div className="relative col-start-1 row-start-1 max-md:mb-[62px]">
+            <SimCanvas
+              module={moduleId}
+              params={params}
+              run={run}
+              playback={playback}
+              idle={idle}
+              editable={!frozen}
+              showNumbers={!secret}
+              prediction={moduleId === "projectile" ? (prediction?.value ?? null) : null}
+              showVectors={showVectors}
+              showIdeal={showIdeal}
+              under={title}
+              onParam={onParam}
+            />
+          </div>
 
-        <div className={`mt-5 grid items-start gap-5 ${predictMode ? "lg:grid-cols-[19rem_minmax(0,1fr)]" : ""}`}>
-          {predictMode && (
-            <section className="rounded-xl border border-line bg-surface p-4" aria-label="Prediction">
-              <PredictPanel
-                key={attempt}
-                module={moduleId}
-                prediction={prediction}
-                finished={finished}
-                actual={actual}
-                onLock={setPrediction}
-                // With locked settings the answer is now known, so no second try.
-                onAgain={locked ? undefined : again}
-              />
-            </section>
-          )}
-
-          <section className="min-w-0 overflow-hidden rounded-xl border border-line bg-surface" aria-label="Experiment">
-            <div className="relative h-[42dvh] max-h-[28rem] min-h-72">
-              <SimCanvas
-                module={moduleId}
-                params={params}
-                run={run}
-                playback={playback}
-                idle={idle}
-                editable={!frozen}
-                showNumbers={!secret}
-                prediction={moduleId === "projectile" ? (prediction?.value ?? null) : null}
-                showVectors={showVectors}
-                showIdeal={showIdeal}
-                onParam={onParam}
-              />
+          <div
+            ref={title}
+            className="on-art pointer-events-none z-10 col-start-1 row-start-1 flex flex-wrap items-start justify-between gap-x-8 gap-y-3 self-start px-4 pt-[58px] md:px-7 md:pt-[76px]"
+          >
+            <div className="min-w-0">
+              <p className="font-semibold max-md:sr-only">{def.title}</p>
+              {/* Long questions are set a little smaller, to leave room for the board beside them. */}
+              <h1 className={`text-[27px] font-extrabold tracking-[-0.01em] md:mt-0.5 md:text-4xl ${def.question.length > 32 ? "xl:text-[40px]" : "xl:text-[44px]"}`}>
+                {def.question}
+              </h1>
             </div>
-
-            {/* Fixed height, so the controls never jump while numbers change. */}
-            <dl className="flex min-h-[4.25rem] flex-wrap items-center gap-x-10 gap-y-1 border-t border-line px-5 py-2.5">
+            {/* On phones the board leaves this row and closes the scene instead. */}
+            <dl style={{ background: palette.panel }} className="flex items-center rounded-[14px] px-1.5 py-2.5 text-white max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:h-[62px] max-md:justify-between max-md:rounded-none max-md:py-1">
               {secret ? (
-                <div className="text-muted">Results appear after you lock in a prediction.</div>
+                <div className="px-3 text-base">Results appear after you lock in a prediction.</div>
               ) : (
                 def.readings(params, frame).map(({ label, value }) => (
-                  <div key={label} className="min-w-20">
-                    <dt className="text-[13px] text-muted">{label}</dt>
-                    <dd className="text-lg font-semibold tabular-nums leading-snug">{value}</dd>
+                  <div key={label} className="px-1.5 md:min-w-[90px] md:px-3.5">
+                    <dt className="text-[13px] leading-[1.3] text-[#c6dad8] md:text-sm">{label}</dt>
+                    <dd className="whitespace-nowrap font-display text-base font-bold leading-tight tabular-nums md:text-[21px]">{value}</dd>
                   </div>
                 ))
               )}
             </dl>
+          </div>
+        </section>
 
-            <div className="border-t border-line p-5">
-              {locked && (
-                <p className="mb-3 flex items-center gap-2 text-sm text-muted">
-                  <Lock className="size-4 shrink-0" aria-hidden /> Your teacher set these values.
-                </p>
-              )}
-              <ParamFields
-                module={moduleId}
-                params={params}
-                disabled={frozen}
-                // A fair prediction needs every value, not only the main ones.
-                show={predictMode ? "all" : "main"}
-                className={`grid gap-x-8 gap-y-4 sm:grid-cols-2 ${predictMode ? "" : "lg:grid-cols-3"}`}
-                onParam={onParam}
-              />
-              <div className="mt-5 flex flex-wrap items-center gap-2">
+        <section aria-label="Controls" className="on-scene" style={{ background: palette.ground }}>
+          {/* On phones the line about what happens moves up under the Run button, next to the scene it is about. */}
+          <div className="wrap max-md:flex max-md:flex-col">
+            {predictMode && (
+              <div className="border-b border-line pb-4 pt-2">
+                <PredictPanel
+                  key={attempt}
+                  module={moduleId}
+                  prediction={prediction}
+                  finished={finished}
+                  actual={actual}
+                  onLock={setPrediction}
+                  // With locked settings the answer is now known, so no second try.
+                  onAgain={locked ? undefined : again}
+                />
+              </div>
+            )}
+            <div className="items-start gap-x-9 gap-y-3 pb-3 max-md:contents md:grid md:pt-4 min-[1180px]:grid-cols-[auto_minmax(0,1fr)]">
+              <div className="flex gap-2.5 max-md:pb-3 max-md:pt-3.5 min-[1180px]:pt-2.5">
                 <Button
                   variant="primary"
-                  className="min-h-12 min-w-36 text-base"
+                  className="min-h-14 rounded-2xl text-[23px] max-md:flex-1 md:min-h-16 md:min-w-[200px]"
                   disabled={secret}
-                  onClick={playing ? playback.pause : playback.play}
+                  onClick={playing ? playback.pause : start}
                 >
-                  {playing ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
+                  {playing ? <Pause className="size-6 fill-current" aria-hidden /> : <Play className="size-6 fill-current" aria-hidden />}
                   {playing ? "Pause" : snapshot.status === "paused" ? "Resume" : snapshot.status === "done" ? "Run again" : "Run"}
                 </Button>
-                <Button className="min-h-12" disabled={idle} onClick={playback.reset}>
-                  <RotateCcw className="size-4" aria-hidden /> Reset
+                <Button className={SQUARE} aria-label="Reset" title="Reset" disabled={idle} onClick={playback.reset}>
+                  <RotateCcw className="size-6" strokeWidth={2.4} aria-hidden />
                 </Button>
                 <Button
-                  className="min-h-12"
+                  className={SQUARE}
+                  aria-label="Slow motion"
+                  title="Slow motion"
                   aria-pressed={snapshot.rate < 1}
                   onClick={() => playback.setRate(snapshot.rate < 1 ? 1 : 0.25)}
                 >
-                  Slow motion: {snapshot.rate < 1 ? "on" : "off"}
+                  Slow
                 </Button>
-                {secret && <p className="text-sm text-muted">Lock in your prediction to run.</p>}
+              </div>
+              <div className="max-md:order-2 max-md:pb-3">
+                {locked && (
+                  <p className="mb-1 flex items-center gap-2 text-base">
+                    <Lock className="size-4 shrink-0" aria-hidden /> Your teacher set these values.
+                  </p>
+                )}
+                <ParamFields
+                  module={moduleId}
+                  params={params}
+                  disabled={frozen}
+                  // A fair prediction needs every value, not only the main ones.
+                  show={predictMode ? "all" : "main"}
+                  // Four sliders stand two by two, so none is left alone on a row.
+                  className={`grid gap-x-8 gap-y-1 ${predictMode && def.params.length === 4 ? "md:grid-cols-2" : "md:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]"}`}
+                  onParam={onParam}
+                />
               </div>
             </div>
-          </section>
-        </div>
 
-        {!frozen && !secret && (
-          <section className="mt-6" aria-labelledby={`${tabsId}-try`}>
-            <h2 id={`${tabsId}-try`} className="font-semibold">Try this</h2>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {def.presets.map((option) => (
-                <Button
-                  key={option.label}
-                  aria-pressed={preset === option}
-                  className={preset === option ? "!border-accent !bg-accent-soft" : ""}
-                  onClick={() => changeSetup(cleanParams(moduleId, { ...defaultParams(moduleId), ...option.params }), option)}
-                >
-                  {option.label}
-                </Button>
-              ))}
+            <div className="flex flex-wrap items-center gap-2 border-t border-line pb-2.5 pt-2 max-md:order-2 max-md:pb-5 md:gap-2.5 md:pt-3">
+              {!frozen && !secret && (
+                <PresetRow
+                  module={moduleId}
+                  presets={def.presets}
+                  current={preset}
+                  onPick={(option) => {
+                    changeSetup(cleanParams(moduleId, { ...defaultParams(moduleId), ...option.params }), option);
+                    showStage();
+                  }}
+                />
+              )}
+              <div className="flex max-md:w-full max-md:justify-between md:ml-auto md:gap-0.5">
+                {tabs.map(([id, name]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-expanded={tab === id}
+                    aria-controls={detailId}
+                    onClick={() => toggleTab(id)}
+                    className={`min-h-12 whitespace-nowrap rounded-[10px] px-2 text-base font-bold md:px-3 ${
+                      tab === id ? "bg-ink text-inverse" : "underline decoration-line-strong decoration-[1.5px] underline-offset-[5px] hover:bg-white/15"
+                    }`}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
             </div>
-            <p className="mt-3 min-h-12 max-w-2xl" aria-live="polite">
-              {preset ? preset.notice : <span className="text-muted">Pick one, press Run, and we will tell you what to look for.</span>}
+            {/* Tall enough for any note, so the page below stays put. */}
+            <p className={`max-md:order-1 max-md:pb-2.5 max-md:empty:hidden md:pb-5 md:text-lg md:leading-normal ${frozen || secret ? "" : "md:min-h-12"}`} aria-live="polite">
+              {!secret && <Note def={def} run={run} params={params} preset={preset} done={snapshot.status === "done"} free={!frozen} />}
             </p>
-          </section>
-        )}
-
-        <section className="mt-6 rounded-xl border border-line bg-surface" aria-label="More detail">
-          <div role="tablist" className="flex overflow-x-auto px-2">
-            {tabs.map(([id, name]) => (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                id={`${tabsId}-${id}`}
-                aria-selected={tab === id}
-                aria-controls={`${tabsId}-panel`}
-                onClick={() => setTab(tab === id ? null : id)}
-                className={`min-h-12 whitespace-nowrap border-b-2 px-4 text-sm font-medium ${
-                  tab === id ? "border-accent" : "border-transparent text-muted hover:text-ink"
-                }`}
-              >
-                {name}
-              </button>
-            ))}
           </div>
-          {tab && (
-            <div role="tabpanel" id={`${tabsId}-panel`} aria-labelledby={`${tabsId}-${tab}`} className="border-t border-line p-4 sm:p-5">
-              {tab !== "settings" && secret && (
-                <p className="text-muted">This would give the answer away, so it opens once you lock in a prediction.</p>
-              )}
-              {tab === "graphs" && !secret && (
-                <>
-                  <div className={`grid gap-3 ${def.charts.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-                    {def.charts.map((spec) => (
-                      <LiveChart
-                        key={spec.id}
-                        spec={spec}
-                        run={run}
-                        playback={playback}
-                        time={time}
-                        idle={idle}
-                        timeUnit={def.timeUnit}
-                      />
-                    ))}
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
-                    <IconButton label="Step forward one frame" disabled={snapshot.status === "done"} onClick={playback.step}>
-                      <StepForward className="size-[18px]" aria-hidden />
-                    </IconButton>
-                    <input
-                      type="range"
-                      aria-label="Time"
-                      aria-valuetext={`${fixed(time)} ${def.timeUnit}`}
-                      className="slider min-w-40 flex-1"
-                      style={{ "--filled": `${duration ? (time / duration) * 100 : 0}%` } as CSSProperties}
-                      min={0}
-                      max={duration}
-                      step="any"
-                      value={time}
-                      disabled={idle}
-                      onChange={(e) => playback.seek(Number(e.target.value))}
+        </section>
+
+        <div id={detailId} ref={detail} hidden={!tab} className="bg-raised">
+          <div className="wrap py-7">
+            {tab !== "settings" && secret && (
+              <p>This would give the answer away, so it opens once you lock in a prediction.</p>
+            )}
+            {tab === "graphs" && !secret && (
+              <>
+                <div className={`grid gap-5 ${def.charts.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+                  {def.charts.map((spec) => (
+                    <LiveChart
+                      key={spec.id}
+                      spec={spec}
+                      run={run}
+                      playback={playback}
+                      time={time}
+                      idle={idle}
+                      timeUnit={def.timeUnit}
                     />
-                    <span className="min-w-20 text-right text-sm tabular-nums text-muted">{fixed(time)} {def.timeUnit}</span>
-                    <Button
-                      disabled={predictMode ? !finished : idle}
-                      onClick={() => downloadCsv(`physlab-${moduleId}.csv`, toCsv(run.frames, def.columns))}
-                    >
-                      <Download className="size-4" aria-hidden /> Export lab data (.csv)
-                    </Button>
-                  </div>
-                </>
-              )}
-              {tab === "equations" && !secret && <Equations module={moduleId} params={params} frame={frame} />}
-              {tab === "settings" && (
-                <div className="grid gap-x-10 gap-y-5 md:grid-cols-2">
-                  {!predictMode && (
-                    <ParamFields
-                      module={moduleId} params={params} disabled={frozen} show="rest" className="space-y-3 empty:hidden" onParam={onParam}
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <IconButton label="Step forward one frame" disabled={snapshot.status === "done"} onClick={playback.step}>
+                    <StepForward className="size-5" aria-hidden />
+                  </IconButton>
+                  <input
+                    type="range"
+                    aria-label="Time"
+                    aria-valuetext={`${fixed(time)} ${def.timeUnit}`}
+                    className="slider min-w-40 flex-1"
+                    style={{ "--filled": `${duration ? (time / duration) * 100 : 0}%` } as CSSProperties}
+                    min={0}
+                    max={duration}
+                    step="any"
+                    value={time}
+                    disabled={idle}
+                    onChange={(e) => playback.seek(Number(e.target.value))}
+                  />
+                  <span className="min-w-20 text-right text-base tabular-nums text-muted">{fixed(time)} {def.timeUnit}</span>
+                  <Button
+                    disabled={predictMode ? !finished : idle}
+                    onClick={() => downloadCsv(`physlab-${moduleId}.csv`, toCsv(run.frames, def.columns))}
+                  >
+                    <Download className="size-5" aria-hidden /> Export lab data (.csv)
+                  </Button>
+                </div>
+              </>
+            )}
+            {tab === "equations" && !secret && <Equations module={moduleId} params={params} frame={frame} />}
+            {tab === "settings" && (
+              <div className="grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+                {!predictMode && (
+                  <ParamFields
+                    module={moduleId} params={params} disabled={frozen} show="rest"
+                    className="grid gap-x-8 gap-y-2 empty:hidden sm:grid-cols-2" onParam={onParam}
+                  />
+                )}
+                <div className="space-y-1.5">
+                  {solo && (
+                    <Switch
+                      label="Predict first"
+                      hint="Guess the result before each run"
+                      checked={predictMode}
+                      onChange={(on) => {
+                        setPredictMode(on);
+                        again();
+                      }}
                     />
                   )}
-                  <div className="space-y-1">
-                    {solo && (
-                      <Switch
-                        label="Predict first"
-                        hint="Guess the result before each run"
-                        checked={predictMode}
-                        onChange={(on) => {
-                          setPredictMode(on);
-                          again();
-                        }}
-                      />
-                    )}
-                    {!steady && <Switch label="Show arrows" checked={showVectors} onChange={setShowVectors} />}
-                    {moduleId === "projectile" && (
-                      <Switch label="Show the path without air" checked={showIdeal} onChange={setShowIdeal} />
-                    )}
-                  </div>
+                  {!steady && <Switch label="Show arrows" checked={showVectors} onChange={setShowVectors} />}
+                  {moduleId === "projectile" && (
+                    <Switch label="Show the path without air" checked={showIdeal} onChange={setShowIdeal} />
+                  )}
                 </div>
-              )}
-            </div>
-          )}
-        </section>
+              </div>
+            )}
+          </div>
+        </div>
         {children}
       </main>
     </div>
+  );
+}
+
+const PHONE = "(max-width: 767px)";
+/** The scene counts as out of sight when less than this much of it is left on a phone, in px. */
+const PHONE_STAGE = 300;
+const SQUARE = "min-h-14 w-14 shrink-0 rounded-2xl !px-0 text-[17px] md:min-h-16 md:w-16";
+
+interface NoteProps {
+  def: ModuleDef;
+  run: SimulationRun;
+  params: Params;
+  preset: Preset | null;
+  done: boolean;
+  /** The student may change the setup. */
+  free: boolean;
+}
+
+/** One line under the controls: what to look for, and then what happened. */
+function Note({ def, run, params, preset, done, free }: NoteProps) {
+  const outcome = done && def.outcome?.(run, params);
+  if (!outcome && !preset && !free) return null;
+  return (
+    <>
+      {outcome && <strong className="font-bold">{outcome} </strong>}
+      {preset ? preset.notice : !outcome && <span className="max-md:hidden">Pick one, press Run, and we will tell you what to look for.</span>}
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Equation as Rule } from "@/components/lessons/equation-view";
 import { compact, fixed } from "@/lib/lab/format";
 import { MODULES, type ModuleId, type Params } from "@/lib/lab/modules";
 import {
@@ -10,8 +11,8 @@ import { Equation, Frac, N, O, Pow, Rate, Sub, T, V } from "./math-tree";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="border-t border-line py-4">
-      <h3 className="text-sm font-semibold">{title}</h3>
+    <section className="min-w-0 border-b border-line py-4">
+      <h3 className="text-lg font-bold">{title}</h3>
       {children}
     </section>
   );
@@ -22,11 +23,11 @@ const plug = (n: number, digits = 2) => (n < 0 ? `(${fixed(n, digits)})` : fixed
 
 function Values({ rows }: { rows: [label: string, value: string][] }) {
   return (
-    <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
+    <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-base">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
           <dt className="text-muted">{label}</dt>
-          <dd className="text-right font-medium tabular-nums">{value}</dd>
+          <dd className="text-right font-bold tabular-nums">{value}</dd>
         </div>
       ))}
     </dl>
@@ -53,9 +54,9 @@ function ProjectileMath({ p, frame }: { p: ProjectileParams; frame: Frame }) {
         <Equation>
           <V>c</V><O>=</O><Frac top={<N>1</N>} bottom={<N>2</N>} />
           <V>ρ</V><Sub of="C" sub="d" /><V>A</V>
-          <O>=</O><N>{c.toFixed(5)}</N><T> kg/m</T>
+          <O>=</O><N>{c.toFixed(5)}</N><T>{"\u00a0"}kg/m</T>
         </Equation>
-        <p className="text-sm text-muted">
+        <p className="text-base text-muted">
           Drag links the two directions through the speed <span className="font-math italic">v</span>, so
           there is no exact formula for the path. RK4 finds it step by step.
         </p>
@@ -101,7 +102,7 @@ function InclineMath({ p, frame }: { p: InclineParams; frame: Frame }) {
             ? <><O>≤</O><Sub of="μ" sub="s" /><Sub of="F" sub="N" /></>
             : <><O>=</O><Sub of="μ" sub="k" /><Sub of="F" sub="N" /></>}
         </Equation>
-        <p className="text-sm text-muted">
+        <p className="text-base text-muted">
           {still
             ? "The block is held. Static friction matches whatever is needed, up to its limit."
             : "The block is sliding. Kinetic friction has a fixed size and opposes the motion."}
@@ -110,7 +111,7 @@ function InclineMath({ p, frame }: { p: InclineParams; frame: Frame }) {
       <Block title="With this moment's values">
         <Equation>
           <Sub of="F" sub="N" /><O>=</O><N>{p.mass}</N><O>×</O><N>{p.gravity}</N><O>×</O>
-          <mi>cos</mi><N>{p.angle}°</N><O>=</O><N>{fixed(f.normal)}</N><T> N</T>
+          <mi>cos</mi><N>{p.angle}°</N><O>=</O><N>{fixed(f.normal)}</N><T>{"\u00a0"}N</T>
         </Equation>
         <Equation>
           <V>a</V><O>=</O>
@@ -149,13 +150,9 @@ function OscillatorMath({ p, frame }: { p: OscillatorParams; frame: Frame }) {
           <Frac top={<><Pow of={<V>d</V>} to="2" /><V>x</V></>} bottom={<><V>d</V><Pow of={<V>t</V>} to="2" /></>} />
           <O>=</O><O>−</O><V>k</V><V>x</V><O>−</O><V>b</V><Rate of={<V>x</V>} />
         </Equation>
-        {/* A plain √ sign: <msqrt> draws nothing without a dedicated math font. */}
-        <Equation>
-          <V>ζ</V><O>=</O>
-          <Frac top={<V>b</V>} bottom={<><N>2</N><O>√</O><O>(</O><V>k</V><V>m</V><O>)</O></>} />
-          <O>=</O><N>{fixed(dampingRatio(p), 3)}</N>
-        </Equation>
-        <p className="text-sm text-muted">{REGIMES[dampingRegime(p)]}</p>
+        {/* Not MathML: <msqrt> draws nothing without a dedicated math font. */}
+        <p className="my-2 text-[1.3rem]"><Rule text={`ζ = b/(2 √(k m)) = ${fixed(dampingRatio(p), 3)}`} /></p>
+        <p className="text-base text-muted">{REGIMES[dampingRegime(p)]}</p>
       </Block>
       <Block title="With this moment's values">
         <Equation>
@@ -188,13 +185,12 @@ export function Equations({ module, params, frame }: Props) {
   const def = MODULES[module];
   const formulas = def.formulas?.(params, frame);
   return (
-    <div className="grid gap-x-10 md:grid-cols-2">
+    <div className="-mt-4 grid grid-cols-[minmax(0,1fr)] gap-x-10 md:grid-cols-2">
       {formulas?.map(({ name, rule, worked }) => (
-        <section key={name} className="border-t border-line py-4">
-          <h3 className="text-sm font-semibold">{name}</h3>
-          <p className="mt-1 font-math text-xl">{rule}</p>
-          <p className="mt-1 tabular-nums text-muted">{worked}</p>
-        </section>
+        <Block key={name} title={name}>
+          <p className="mt-1.5 text-[26px] leading-[1.4]"><Rule text={rule} /></p>
+          <p className="mt-1.5 tabular-nums text-muted">{worked}</p>
+        </Block>
       ))}
       {module === "projectile" && <ProjectileMath p={params as ProjectileParams} frame={frame} />}
       {module === "incline" && <InclineMath p={params as InclineParams} frame={frame} />}

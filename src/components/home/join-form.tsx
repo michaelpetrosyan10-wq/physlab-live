@@ -37,25 +37,25 @@ export function JoinForm() {
   };
 
   return (
-    <form onSubmit={submit} noValidate>
-      <label htmlFor="room-code" className="font-medium">Join a classroom</label>
-      <div className="mt-2 flex gap-2">
-        <input
-          id="room-code"
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder="6-digit code"
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-          aria-invalid={error !== null}
-          aria-describedby={error ? "room-code-error" : undefined}
-          className="h-12 w-full min-w-0 rounded-md border border-line-strong bg-surface px-3 text-xl font-medium tabular-nums tracking-[0.12em] placeholder:text-base placeholder:font-normal placeholder:tracking-normal placeholder:text-muted aria-invalid:border-danger"
-        />
-        <Button type="submit" variant="primary" className="min-h-12 px-6 text-base" disabled={busy}>
-          {busy ? "Joining" : "Join"}
-        </Button>
-      </div>
-      {error && <p id="room-code-error" role="alert" className="mt-2 text-sm text-danger">{error}</p>}
+    <form onSubmit={submit} noValidate className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-2.5">
+      <label htmlFor="room-code" className="mr-3 whitespace-nowrap font-display text-[23px] font-bold leading-tight max-md:w-full">
+        Join a classroom
+      </label>
+      <input
+        id="room-code"
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder="6-digit code"
+        value={code}
+        onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+        aria-invalid={error !== null}
+        aria-describedby={error ? "room-code-error" : undefined}
+        className="field h-14 w-[270px] min-w-0 font-display text-[26px] font-bold tabular-nums tracking-[0.16em] placeholder:font-sans placeholder:text-lg placeholder:font-normal placeholder:tracking-normal max-md:w-0 max-md:flex-1"
+      />
+      <Button type="submit" variant="dark" className="btn-large min-h-14 dark:bg-ink dark:text-inverse" disabled={busy}>
+        {busy ? "Joining" : "Join"}
+      </Button>
+      {error && <p id="room-code-error" role="alert" className="text-base leading-snug text-danger max-xl:w-full xl:max-w-72">{error}</p>}
     </form>
   );
 }

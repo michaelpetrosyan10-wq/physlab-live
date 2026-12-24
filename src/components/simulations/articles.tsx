@@ -4,6 +4,7 @@
  */
 import type { ReactNode } from "react";
 import { Equation, Frac, N, O, Pow, Rate, Sub, V } from "@/components/lab/math-tree";
+import { Equation as Rule } from "@/components/lessons/equation-view";
 import { fixed } from "@/lib/lab/format";
 import { defaultParams, type ModuleId } from "@/lib/lab/modules";
 import {
@@ -11,16 +12,17 @@ import {
   type InclineParams, type OscillatorParams, type ProjectileParams,
 } from "@/lib/physics";
 
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="mt-10">
-    <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
-    <div className="mt-3 space-y-3">{children}</div>
+/** One part of the article. Parts flow into two columns, so each stays in one piece. A `wide` part has the page to itself and sets its paragraphs side by side. */
+export const Section = ({ title, wide = false, children }: { title: string; wide?: boolean; children: ReactNode }) => (
+  <section className="mb-10 break-inside-avoid">
+    <h2 className="mb-3.5 text-[30px] font-extrabold">{title}</h2>
+    <div className={`text-lg leading-[1.55] ${wide ? "grid gap-x-[72px] gap-y-3 md:grid-cols-2" : "space-y-3"}`}>{children}</div>
   </section>
 );
 
 const Question = ({ ask, children }: { ask: string; children: ReactNode }) => (
-  <div className="border-t border-line pt-4">
-    <h3 className="font-semibold">{ask}</h3>
+  <div className="pt-2 first:pt-0">
+    <h3 className="font-sans text-xl font-bold leading-[1.3]">{ask}</h3>
     <p className="mt-1">{children}</p>
   </div>
 );
@@ -38,8 +40,7 @@ function Projectile() {
       <Section title="A worked example">
         <p>
           Most textbook problems ignore the air. This simulator keeps it. The solid line is the real path of the ball,
-          and the dotted line is where it would go in a vacuum. Arrows show the horizontal and vertical velocity and
-          the drag force at each moment.
+          and the dotted line is where it would go in a vacuum. Arrows show the speed and the air drag at each moment.
         </p>
         <p>
           With the starting settings, a {p.mass} kg ball launched at {p.speed} m/s and {p.angle}° lands{" "}
@@ -153,9 +154,7 @@ function Oscillator() {
           <O>=</O><O>−</O><V>k</V><V>x</V><O>−</O><V>b</V><Rate of={<V>x</V>} />
         </Equation>
         <p>The damping ratio decides what kind of motion you get:</p>
-        <Equation>
-          <V>ζ</V><O>=</O><Frac top={<V>b</V>} bottom={<><N>2</N><O>√</O><O>(</O><V>k</V><V>m</V><O>)</O></>} />
-        </Equation>
+        <p className="text-[1.3rem]"><Rule text="ζ = b/(2 √(k m))" /></p>
         <ul className="list-disc space-y-1 pl-5">
           <li><strong>Underdamped</strong> (ζ less than 1): it swings, a little less each time.</li>
           <li><strong>Critically damped</strong> (ζ equal to 1): it returns as fast as possible without overshooting.</li>

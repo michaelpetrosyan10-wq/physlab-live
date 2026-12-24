@@ -15,8 +15,8 @@ interface RowProps {
 function ChoiceRow({ spec, value, disabled, onChange }: RowProps) {
   return (
     <div role="group" aria-label={spec.label}>
-      <p className="text-sm">{spec.label}</p>
-      <div className="mt-1.5 flex rounded-lg bg-raised p-1">
+      <p className="flex min-h-9 items-center text-base font-bold leading-tight">{spec.label}</p>
+      <div className="mt-0.5 flex rounded-xl bg-raised p-1">
         {spec.choices?.map((choice, i) => (
           <button
             key={choice}
@@ -24,8 +24,8 @@ function ChoiceRow({ spec, value, disabled, onChange }: RowProps) {
             aria-pressed={i === value}
             disabled={disabled}
             onClick={() => onChange(i)}
-            className={`min-h-9 flex-1 rounded-md px-2 text-sm font-medium leading-tight disabled:cursor-not-allowed ${
-              i === value ? "bg-surface shadow-sm" : "text-muted hover:text-ink"
+            className={`min-h-10 flex-1 rounded-[9px] px-2 py-1 text-[15px] font-bold leading-tight disabled:cursor-not-allowed ${
+              i === value ? "bg-ink text-inverse" : "text-muted hover:text-ink"
             }`}
           >
             {choice}
@@ -49,25 +49,23 @@ function SliderRow({ spec, value, disabled, onChange }: RowProps) {
   };
 
   return (
-    <div>
-      <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-sm">
-          {spec.label} <span className="ml-0.5 text-muted"><MathSymbol text={spec.symbol} /></span>
+    <div className="min-w-0">
+      <div className="flex items-center gap-2">
+        <label htmlFor={id} className="mr-auto text-base font-bold leading-tight">
+          {spec.label} <span className="ml-0.5 whitespace-nowrap font-normal"><MathSymbol text={spec.symbol} /></span>
         </label>
-        <span className="flex items-baseline gap-1 text-sm">
-          <input
-            type="text"
-            inputMode="decimal"
-            aria-label={`${spec.label}${spec.unit ? ` in ${spec.unit}` : ""}`}
-            className="h-8 w-16 rounded-md border border-line bg-surface px-2 text-right tabular-nums disabled:border-transparent disabled:bg-transparent"
-            disabled={disabled}
-            value={draft ?? bySteps(value, spec.step).replace("\u2212", "-")}
-            onChange={(e) => setDraft(e.target.value)}
-            onBlur={commit}
-            onKeyDown={(e) => e.key === "Enter" && commit()}
-          />
-          <span className="w-11 text-[13px] text-muted">{spec.unit}</span>
-        </span>
+        <input
+          type="text"
+          inputMode="decimal"
+          aria-label={`${spec.label}${spec.unit ? ` in ${spec.unit}` : ""}`}
+          className="h-10 w-[70px] shrink-0 rounded-[10px] border-[1.5px] border-line-strong bg-transparent px-2 text-right text-base font-bold tabular-nums disabled:border-transparent"
+          disabled={disabled}
+          value={draft ?? bySteps(value, spec.step).replace("\u2212", "-")}
+          onChange={(e) => setDraft(e.target.value)}
+          onBlur={commit}
+          onKeyDown={(e) => e.key === "Enter" && commit()}
+        />
+        {spec.unit && <span className="min-w-6 text-base">{spec.unit}</span>}
       </div>
       <input
         id={id}
@@ -97,6 +95,7 @@ interface FieldsProps {
   onParam: (key: string, value: number) => void;
 }
 
+/** Sliders for an experiment. They take their colors from `on-scene` when they sit on a world's ground. */
 export function ParamFields({ module, params, disabled, show, only, className, onParam }: FieldsProps) {
   const all = MODULES[module].params;
   const specs = only

@@ -1,0 +1,213 @@
+import type { Lesson } from "../types";
+
+export const LESSON: Lesson = {
+  slug: "gyroscopes", title: "Gyroscopes", question: "Why doesn't a spinning top fall over?", minutes: 61,
+  description: "Learn how spinning tops and gyroscopes work: direction of spin, precession, and the slow wobble of the Earth.",
+  steps: [
+    { kind: "read", title: "Spin has a direction", body: [
+      "A wheel can spin fast or slowly. It can also spin about an upright axle, a level one or a slanted one. To say all of that at once, we give the spin an arrow. It lies along the axle, and its length shows how fast the wheel turns.",
+      "An axle has two ends, so which way should the arrow point? Curl the fingers of your right hand the way the wheel turns, and your thumb points along the arrow. Choosing the right hand is only an agreement, but we all have to keep to it.",
+    ] },
+    { kind: "ask", question: "Seen from above, a wheel lying flat turns counterclockwise. Which way does its arrow point?", answer: 1, options: [
+      { text: "Around with the wheel", why: "Around keeps changing. The one direction that stays fixed is the axis." },
+      { text: "Up", why: "Right. Fingers curl counterclockwise, thumb points up." },
+      { text: "Down", why: "That is for a clockwise wheel. Check with your right hand." },
+    ] },
+    { kind: "read", title: "Three twists make one arrow", body: [
+      "Torque is a twist, and we met it on a flat sheet of paper: x times the upward force minus y times the force across. In space there are three such sheets, at right angles to each other: the floor, and two walls. A push can twist a thing in each of them, so a torque in space is three numbers. With position (x, y, z) and force (P, Q, R) they are y R − z Q, z P − x R and x Q − y P.",
+      "Now turn your axes to a new direction and work out the three numbers again. They change in exactly the way the three parts of an arrow change. So we may draw the torque as an arrow too. The twist in the floor, x Q − y P, is the part that points straight up, at right angles to the floor. Do not take this for granted. It works because space has three directions and also three flat sheets, so each sheet can be paired with the one direction that sticks out of it. In a space with four directions there would be six sheets, and no arrow could do the job.",
+    ] },
+    { kind: "read", title: "Checking that it is an arrow", body: [
+      "Let us test the claim in one case. Keep the floor, but turn your x and y directions through an angle θ. How do the parts of an ordinary arrow change? The new x is x cos θ + y sin θ, and the new y is y cos θ − x sin θ. The force parts P and Q mix in the same way. The heights z and R stay as they were.",
+      "The first part of the torque was y R − z Q. In the new directions it is (y cos θ − x sin θ) R − z (Q cos θ − P sin θ). Collect the pieces with cos θ and those with sin θ. You get (y R − z Q) cos θ + (z P − x R) sin θ.",
+      "Look at what stands in the brackets: the old first part and the old second part. So the new first part is the old first times cos θ plus the old second times sin θ. That is just the rule for x. The torque parts mix as the parts of an arrow do, and we may use everything we know about arrows.",
+    ] },
+    { kind: "read", title: "Multiplying two arrows", body: [
+      "This way of combining two arrows into a third turns up so often that it has a name and a sign: the cross product, a × b. It points at right angles to both a and b. Curl the fingers of your right hand from a toward b, and your thumb shows which way. Its length is a b sin θ, where θ is the angle between them. That is the area of the slanted four-sided figure the two arrows make.",
+      "It does not behave like ordinary multiplication. Two arrows along the same line give zero, so a × a = 0. And the order matters: b × a is the opposite of a × b, because your fingers curl the other way. One thing is as you would expect: brackets multiply out, a × (b + c) = a × b + a × c. That is why we may work with parts.",
+      "In parts, a × b is the same pattern we had for torque: (a₂ b₃ − a₃ b₂, a₃ b₁ − a₁ b₃, a₁ b₂ − a₂ b₁), where 1, 2 and 3 stand for the three directions.",
+      "With it, the laws of turning become short. Torque: τ = r × F, where r is the arrow from the pivot to where you push. Its length is the r F sin θ you know. Angular momentum: L = r × p, where p is the momentum, mass times velocity. Sound them out as “r cross F” and so on. The power of a twist, torque × ω for a single axle, becomes the dot product τ · ω.",
+    ] },
+    { kind: "read", title: "Adding two spins", body: [
+      "Is a spin really an arrow? Try big turns first. Lay a book in front of you. Tip it a quarter turn away from you, then turn it a quarter turn to the left about an upright line. Now start again and do the two in the other order. The book ends up facing another way. Arrows can be added in either order, so big turns are not arrows.",
+      "Tiny turns are different. Do the same with turns of one degree and you can hardly see any difference between the two orders. The smaller the turns, the more perfectly they agree. A spin is a stream of tiny turns, so many each second. So spins do add as arrows, and we may split the spin arrow ω into parts.",
+      "The spin arrow also gives the speed of every point. Put r as the arrow from any point on the axis to a bit of the body. If θ is the angle between r and the axis, the bit is r sin θ away from the axis, so it moves at ω r sin θ. It moves at right angles to both arrows. That is a cross product: v = ω × r.",
+    ] },
+    { kind: "ask", question: "A wheel spins with its arrow pointing east. You add an equal spin about an upright line, with its arrow pointing up. About what line does the wheel turn at that moment?", answer: 0, options: [
+      { text: "About a slanted line, halfway between east and up", why: "Right. The two spins add as arrows of equal length, and the sum slants at 45 degrees. It is also 1.41 times as long." },
+      { text: "About both lines at once", why: "At any one moment a stiff body turns about a single line. The points on that line are momentarily at rest, as the two motions cancel there." },
+      { text: "Still about the east line, only faster", why: "A second spin along the same line would do that. This one points another way." },
+    ] },
+    { kind: "number", question: "A lever ends 3 m east of its pivot. You push there with a force that has a part of 2 N toward the east and a part of 5 N toward the north. How large is the torque?", answer: 15, unit: "N·m", hint: "x is 3 and y is 0. The twist in the floor is x × (north part) − y × (east part).", why: "3 × 5 − 0 × 2 = 15. The part along the lever does nothing. Curl your fingers from east to north, and your thumb says the torque arrow points up." },
+    { kind: "read", title: "Three arrows at once: the box", body: [
+      "Two rules for three arrows save a great deal of work, here and later with electricity. The first is",
+      "a · (b × c) = (a × b) · c",
+      "Both sides are the volume of the slanted box with the edges a, b and c. On the left, b and c make the floor of the box. b × c has the size of that floor and stands square to it, so the dot product with a takes the height of a above the floor. Floor times height is volume. On the right the same box stands on another side, the one made by a and b. (Keep the three arrows in the same order around, a to b to c and back to a, or the sign turns over.)",
+      "See what it does for power. You push with a force F on a turning body, at the point r. The torque is r × F, and we said that its power is ω · (r × F). By the box rule this is (ω × r) · F. But ω × r is the velocity v of the very point you push on. So τ · ω = F · v. The power of the twist and the power of the push are the same thing, counted in two ways.",
+    ] },
+    { kind: "ask", question: "A wheel spins freely on its axle. You press on its rim, but exactly parallel to the axle. Your push has a lever arm, so there is a torque. How much power do you give to the wheel?", answer: 1, options: [
+      { text: "The size of the torque times ω, since there is a torque", why: "That would be right if the torque arrow lay along the axle. Work out which way r × F points here." },
+      { text: "None", why: "Right. The rim moves at right angles to your push, so F · v is zero. The torque says the same: its arrow is square to the axle, so τ · ω is zero. It tries to tilt the wheel, not to speed it up." },
+      { text: "It depends on how hard you press", why: "The torque does grow with the push. But however large it is, no part of it lies along the spin." },
+    ] },
+    { kind: "read", title: "Three arrows at once: cross upon cross", body: [
+      "The second rule is for a cross product inside another:",
+      "a × (b × c) = b (a · c) − c (a · b)",
+      "Why should it look like this? b × c stands square to the sheet in which b and c lie. Crossing with a gives something square to that, so it is back in the sheet, made of some b and some c. How much of each? Lay the first direction along b, and let c lie in the floor, with the parts c₁ and c₂. Then b × c points straight up and has the size b c₂. Cross a with it, by the pattern for parts, and you get a₂ b c₂ along the first direction and −a₁ b c₂ along the second.",
+      "Now the right side. Along the first direction it is b (a₁ c₁ + a₂ c₂) − c₁ a₁ b, and that leaves a₂ b c₂. Along the second it is −c₂ a₁ b. Both agree. And since every piece is an arrow or a plain number that all observers share, what is true for one choice of directions is true for all.",
+      "Use it on a spinning body. A bit at r moves with v = ω × r. At a steady spin the arrow v is itself carried around, just as r is, so its rate of change is ω × v. The acceleration is therefore ω × (ω × r), and the rule makes that ω (ω · r) − r ω². Measure r straight out from the axis. Then ω · r is zero, and a = −ω² r. The minus sign says inward, and the size is ω² r. With v = ω r this is v²/r, which you once got from a drawing of two arrows. Now it comes out of the rules alone.",
+    ] },
+    { kind: "read", title: "The law of turning, in space", body: [
+      "The law keeps its old form, but with arrows: torque = the rate at which the angular momentum arrow changes. It is three laws in one, one for each direction. They hold separately, so if there is no twist about one line, the part of the arrow along that line stays the same. With no torque at all from outside, nothing about the arrow can change, neither its length nor its direction. That is why a spinning satellite, far from any air, keeps pointing the same way.",
+      "The sideways push you need on a carousel can be written with arrows as well. If you move with velocity v over something that turns with spin ω, you seem to feel an extra force 2 m v × ω. This is the Coriolis force again, now for every direction of motion. For the Earth, ω points from the South Pole to the North Pole. In the north, someone looking down sees moving things drift to the right. In the south they drift to the left.",
+    ] },
+    { kind: "read", title: "Going deeper: where 2 m v × ω comes from", body: [
+      "In the lesson “Balance and rolling” we found the size 2 m ω v by walking outward and around on a carousel. Arrows give every direction in one go. The idea is to ask how fast an arrow changes, once as a rider on the turning floor sees it, and once as someone on the ground does.",
+      "Paint an arrow A on the floor. For the rider it does not change. From the ground it is carried around, so it changes at the rate ω × A, just as a point at r moves at ω × r. If the arrow also changes for the rider, the two add:",
+      "rate from the ground = rate for the rider + ω × A",
+      "Use this twice. First on your place r. For the rider it changes at the rate v, so from the ground your velocity is u = v + ω × r. Now use it on u. For the rider, v changes at the rate a, and ω × r at the rate ω × v, since the spin is steady. To see it from the ground, add ω × u, which is ω × v + ω × (ω × r). Altogether:",
+      "true acceleration = a + 2 ω × v + ω × (ω × r)",
+      "The 2 is there because the same amount comes in twice: once because you keep coming to places that are carried along at another speed, and once because your own velocity arrow is being turned.",
+      "The real force F is m times the true acceleration. Move the extra pieces to the other side. Changing the order of a cross product turns its sign around. And measured straight out from the axis, ω × (ω × r) is −ω² r, as we found with the rule for cross upon cross. So the rider may write:",
+      "m a = F + 2 m v × ω + m ω² r",
+      "The second piece is the Coriolis force, and the last, pointing outward, is the centrifugal force. Test the direction. On a carousel that turns counterclockwise ω points up. Walk east, and east cross up is south, to your right, as it should be. And why do you never notice it in a car? The Earth turns once a day, so its ω is only 7.3 × 10⁻⁵ radians a second. On a 1,000 kg car at 30 m/s the force is at most 2 × 1,000 × 30 × 7.3 × 10⁻⁵ = 4.4 N, the weight of a few apples.",
+    ] },
+    { kind: "ask", question: "You stand on a turning carousel and watch a lamppost on the ground outside. To you, it goes around in a circle, and no rope holds it. As you see it, what keeps it on that circle?", answer: 1, options: [
+      { text: "The centrifugal force", why: "That one points outward. Alone it would drive the lamppost away from you." },
+      { text: "The Coriolis force, which pulls inward twice as hard as needed, while the centrifugal force takes half of that back", why: "Right. To you the post moves at the speed ω r. So the Coriolis force on it is 2 m ω² r, inward. The centrifugal force is m ω² r, outward. That leaves m ω² r inward, just what a circle at this speed needs." },
+      { text: "Nothing can, so Newton's law is useless for a rider", why: "It works for the rider too, once both extra forces are put in. That is what they are for." },
+    ] },
+    { kind: "ask", question: "A plane flies due north. Where on Earth does the force 2 m v × ω on it vanish?", answer: 2, options: [
+      { text: "At the North Pole", why: "Near the pole the plane flies at right angles to the Earth's axis, so there the force is greatest." },
+      { text: "Nowhere, it is the same all over the Earth", why: "The spin is the same everywhere, but the angle between the velocity and the axis is not." },
+      { text: "At the equator", why: "Right. There, north is parallel to the Earth's axis. Two arrows along the same line have a cross product of zero." },
+    ] },
+    { kind: "read", title: "A wheel and a swivel chair", body: [
+      "Sit still on a chair that turns freely. Hold a spinning bicycle wheel flat in front of you, its arrow pointing up. Now flip the wheel over, so that its arrow points down. The chair starts to turn, with you on it.",
+      "Count the upright part of the angular momentum. The chair turns freely about an upright axis, so nothing outside can twist you about that axis, and the total must stay the same. Say the wheel has L up. After the flip it has L down, which counts as −L. The total was L and is still L, so you and the chair must now carry 2L up.",
+      "But who gave you the push? You did, through your hands. As you tilt the axle, you feel the wheel shove sideways against you. If you hold it firmly, that shove turns the chair. Let us find out where the shove comes from.",
+    ] },
+    { kind: "ask", question: "The wheel turns counterclockwise as seen from above. You sit at rest and flip it over. Seen from above, how do you turn?", answer: 0, options: [
+      { text: "Counterclockwise, the way the wheel first turned", why: "Right. The wheel now counts as down, so you must supply more up than there was before. Up means counterclockwise." },
+      { text: "Clockwise, against the way the wheel first turned", why: "Then you would be adding still more down, and the total would have changed from L up to 3L down." },
+      { text: "Not at all, since you pushed only on the wheel", why: "The wheel pushes back on you. If you stayed still, the total would have gone from L up to L down with no outside torque." },
+    ] },
+    { kind: "read", title: "Push it and it goes sideways", body: [
+      "Hold a spinning wheel by its axle and try to tilt it. It swings off to the side instead. It feels like magic, but it is the same law. A torque does not set the direction of the spin arrow. It says which way the arrow changes. The new arrow is the old one plus a small piece along the torque.",
+      "That settles the shove on the chair. Halfway through the flip the axle is level, and you are swinging its arrow downward. The change points down, so your hands must be twisting the wheel about an upright line. The wheel twists you back the other way about that line, and the chair turns.",
+      "Now a leaning top. Gravity pulls down at its center, and the tip is held by the floor. The torque r × F is at right angles to the pull, so it is level. It is also at right angles to the axle, so it points off to one side. The small piece added to the arrow is therefore sideways. The arrow turns a little, the torque turns with it, and so on, around in a slow circle. This is called precession.",
+    ] },
+    { kind: "ask", question: "What would happen to the leaning top if it were not spinning?", answer: 1, options: [
+      { text: "It would still circle slowly", why: "Precession needs a spin to redirect. No spin, no circling." },
+      { text: "It would fall straight over", why: "Right. With no spin arrow to turn, the torque simply starts it tipping. The law is the same: angular momentum grows along the torque, and that is a tipping motion." },
+      { text: "It would stand up", why: "Some fast tops with rounded tips do climb upright, because the tip rubs on the floor. That needs spin." },
+    ] },
+    { kind: "read", title: "How fast does it circle?", body: [
+      "Take a fast wheel with a level axle, held up at one end only. Its angular momentum L is a level arrow. Let the axle circle at a rate Ω (a capital omega), in radians per second. In a short time t the arrow swings through the angle Ω t, so its tip moves sideways by L × Ω t. Change divided by time is L Ω, and that must be the torque. So τ = L Ω, or Ω = τ/L. For any direction the arrow form is τ = Ω × L.",
+      "Put in the pieces. If the weight M g hangs at distance d from the support, τ = M g d. The spin gives L = I ω. So",
+      "Ω = M g d/(I ω)",
+      "A faster spin means slower circling. If the top leans at some other angle the answer is the same, as long as it spins fast. The more upright the top stands, the smaller the torque, but the level part of the arrow, the only part that has to turn, shrinks in the same measure.",
+    ] },
+    { kind: "read", title: "Work one through", body: [
+      "Take a bicycle wheel of 2 kg, with nearly all of it in the rim, 0.3 m from the axle. Spin it 3 times a second, axle level, and hang it by a string 0.2 m from its center. How fast does it circle?",
+      "First the spin arrow. For a rim I = M R², which is 2 × 0.3² = 0.18 kg·m². Three turns a second are 3 × 2π = 18.85 radians a second. So L = I ω is 0.18 × 18.85 = 3.39 kg·m²/s.",
+      "Then the twist. The weight is 2 × 9.8 = 19.6 N, and it pulls 0.2 m from the string. So the torque is 19.6 × 0.2 = 3.92 N·m.",
+      "Last, divide the twist by the arrow it has to turn: 3.92 ÷ 3.39 = 1.16 radians a second. A full circle is 6.28 radians, so one circle takes 5.4 seconds. That is about 11 circles a minute, while the wheel itself makes 180 turns.",
+    ] },
+    { kind: "try", title: "Hang a wheel by one end of its axle", body: [
+      "A bicycle wheel, 30 cm in radius with its mass in the rim, spins with its axle level. A string holds one end of the axle. How does the circling change when you spin it faster, or hold it farther out?",
+    ], demo: { plot: "precess" },
+      saw: "Twice the spin, half the circling. Twice the distance, twice the circling. At 3 turns a second and 20 cm the axle goes around about 11 times a minute, slow enough to walk along with. As the spin runs down, the circling gets faster. You can see that in any toy top just before it falls." },
+    { kind: "number", question: "A spinning wheel has an angular momentum of 6 kg·m²/s. It weighs 30 N, and it hangs from a point on the axle 0.1 m from its center. How fast does the axle swing around?", answer: 0.5, unit: "rad/s", hint: "First the torque: weight times distance. Then Ω = τ/L.", why: "30 × 0.1 = 3 N·m, and 3 ÷ 6 = 0.5 radians per second. A full circle is 6.28 radians, so it takes about 12.6 seconds." },
+    { kind: "read", title: "The propeller that lifts the nose", body: [
+      "Now use the arrows on something that flies. The propeller of a small plane turns clockwise as the pilot sees it. The pilot steers to the left. What does the spinning propeller do to the plane?",
+      "First, which way does L point? Curl your right hand clockwise, as seen from behind, and the thumb points away from you. So L points forward.",
+      "Next, how must L change? To point a little to the left, it needs a small added piece that points left. So the plane has to give the propeller a twist whose arrow points left. Point your right thumb to the left, and your fingers go forward over the top and down in front. That is a nose-down twist.",
+      "Last, who feels what? The plane twists the propeller nose down. So by Newton's third law the propeller twists the plane the other way, and the nose comes up. In the Sopwith Camel, a fighter of the First World War, the whole engine spun around with the propeller. Its pilots had to learn to hold against this in every turn.",
+    ] },
+    { kind: "ask", question: "The same plane, with the same propeller, now steers to the right. What does the propeller do to the nose?", answer: 1, options: [
+      { text: "It lifts the nose again, since it still spins the same way", why: "The spin is the same, but now its arrow must swing to the right. The added piece is reversed, and so is the twist." },
+      { text: "It pushes the nose down", why: "Right. The added piece now points right, so everything is turned over. The plane twists the propeller nose up, and the propeller twists the plane nose down." },
+      { text: "Nothing, it only makes the plane turn faster", why: "A fast wheel does not answer in the direction you turn it. It answers at right angles: steer it sideways and it pushes up or down." },
+    ] },
+    { kind: "read", title: "Is that a real explanation?", body: [
+      "You may feel cheated. The arrows give the right answer, but what holds the wheel up? Forget arrows and follow one piece of the rim. The axle is level and slowly swings around, so the plane of the wheel swings around too. At the top of the rim the piece is moving level, say northward. A moment later the plane has turned, and pieces at the top are moving a little east of north. To bend a path, something must push. So the top of the rim must be pushed one way along the axle. At the bottom the rim moves southward, so there it must be pushed the opposite way.",
+      "A push one way at the top and the other way at the bottom is a twist. Add up all the pieces and it is exactly the twist that gravity gives through the support. So gravity's twist is used up in bending the paths of the rim, and none is left over for tipping the wheel. There is nothing here but Newton's laws. Spinning only makes the pieces move so fast that a gentle bend takes a large push.",
+    ] },
+    { kind: "try", title: "It does fall, a little", body: [
+      "Hold the free end of the axle still, and then let go. The circling cannot simply appear. It is a turning about an upright line, and gravity has no twist about that line. So the axle dips first. Say the spin arrow points outward, away from the support. After the dip it points slightly down, and that small downward part makes up for the upward part of the circling.",
+      "Then the circling is too fast, the axle climbs again, stops, and dips once more. This nodding is called nutation. The graph follows the first moments for the same wheel, held 20 cm from its center.",
+    ], demo: { plot: "nutation" },
+      saw: "Without spin the axle drops 60 degrees in about a third of a second. At 3 turns a second it never dips more than about 7 degrees, and at 10 turns a second not even 1 degree. The faster it spins, the smaller and quicker the nods. Rubbing soon wears them away, and the axle is left circling steadily, slightly lower than where you let go. The height it lost has paid for the circling and the rubbing." },
+    { kind: "read", title: "Going deeper: how deep and how quick are the nods?", body: [
+      "Two laws fix the whole motion, as long as the dip is small. The spin gives the wheel the arrow L, pointing out along the axle. Nothing twists the wheel about its own axle, so L keeps its length. Let J be the moment of inertia for swinging the wheel about the support, down or sideways. Call the dip δ, an angle in radians, and the rate of circling s, in radians a second.",
+      "First, nothing twists about the upright line. That part of the angular momentum was zero, so it stays zero. The dipped arrow has the part L δ pointing down (for a small angle, sin δ is δ). The circling has J s pointing up. So J s = L δ. Write n for L / J, and s = n δ. The deeper the dip, the faster it circles.",
+      "Second, gravity's twist τ = M g d. Some of it goes into turning the spin arrow sideways, and we know how much that takes: L s. Only the rest, τ − L s, can speed up the dipping. Divide it by J and put in s = n δ:",
+      "acceleration of δ = τ / J − n² δ",
+      "You know this motion. It is a block on a spring, with a steady pull added, like a weight you hang on the spring and let go. The right side is zero at the dip δ₀ = τ / (n² J), which is τ J / L². The axle swings about that place. In the lesson “Newton's laws of motion” a block with a = −4 x followed the cosine of 2 t, so here we get the cosine of n t. With no dip at the start:",
+      "δ = δ₀ (1 − cos(n t))",
+      "The dip runs between zero and 2 δ₀. The circling s = n δ grows and shrinks with it. On average it is n δ₀ = τ / L, the steady circling from before. At the top of each nod the axle stands still for an instant, so its end draws a row of arches, like a spot on the rim of a rolling wheel.",
+      "Put in our wheel, with L = 3.39 and τ = 3.92. Carrying it around the support counts M d² = 0.08, and tilting it about a line across itself ½ M R² = 0.09, so J = 0.17. Then n is 3.39 / 0.17 = 20, about 3 nods a second. And δ₀ is 3.92 × 0.17 / 3.39² = 0.058 radians, or 3.3 degrees. The deepest dip is twice that, 6.6 degrees, as the graph shows.",
+      "Do the energies fit? At the lowest point gravity's twist has done the work τ × 2 δ₀ = 2 τ² J / L². There s = 2 τ / L, and ½ J s² is 2 τ² J / L² as well. So the fall pays exactly for the circling. Once rubbing has ended the nods, the axle rests at δ₀. Half of what it paid is then in the circling, and the other half has become heat.",
+    ] },
+    { kind: "ask", question: "You spin the same wheel twice as fast and let go of the axle in the same way. How deep is the deepest dip now?", answer: 2, options: [
+      { text: "Half as deep", why: "The steady circling is half as fast. But the nods are also twice as quick, so there is only half the time to fall. Look at where L stands in δ₀ = τ J / L²." },
+      { text: "Just as deep, because gravity is the same", why: "Gravity's twist is the same, but the longer arrow uses it up at a smaller dip." },
+      { text: "A quarter as deep", why: "Right. The dip goes as 1/L². That is why a really fast wheel seems to float sideways without falling at all." },
+    ] },
+    { kind: "read", title: "What gyroscopes are good for", body: [
+      "Mount a fast wheel in rings that swing freely, one inside the other. Now you can turn the case any way you like and almost no torque reaches the wheel. Its arrow keeps its direction. In an airplane it can show which way is up inside a cloud, or keep a heading while the magnetic compass swings about. Nothing is perfect: the bearings rub a little, the arrow drifts, and it has to be set right from time to time. Many modern instruments use light going around a loop, or tiny vibrating pieces of silicon, in place of a wheel.",
+      "You can also use the shove instead of the steadiness. A heavy spinning wheel inside a ship can be tilted on purpose. It pushes sideways as it is tilted, just as it pushed your hands on the chair, and the push can be aimed against the rolling of the waves. Some spacecraft turn themselves in the same way, without using fuel.",
+    ] },
+    { kind: "read", title: "The biggest top", body: [
+      "The Earth is a spinning top. It bulges at the equator by about 21 km, and its axis leans. The Sun and the Moon pull a little harder on the nearer side of the bulge than on the farther side. That makes a small torque that tries to set the axis upright. Like any top, the Earth answers sideways. Its axis slowly circles, once in about 26,000 years. The North Star has not always marked the north, and it will not stay there.",
+      "The axis does something else, much smaller. The Earth does not spin exactly about its own axis of symmetry, so the poles wander over the ground in a rough circle several meters across, about once in 14 months. It is called the Chandler wobble. For a perfectly stiff Earth it should take about 10 months. The difference tells us that the Earth gives a little. Rubbing should have stopped this wobble long ago, so something keeps pushing it. Shifting water and air seem to be the main cause. But the details are still being worked out. After about 2015 the wobble faded almost to nothing for some years, and the reason is still being argued over. So is the question of how the liquid part of the core follows along.",
+    ] },
+    { kind: "number", question: "The Earth's axis takes 26,000 years to go around once, which is 360 degrees. How many years for 1 degree?", answer: 72.2, unit: "years", hint: "Divide 26,000 by 360.", why: "About 72 years, roughly one lifetime. Ancient astronomers noticed it by comparing old records." },
+    { kind: "read", title: "When the two arrows disagree", body: [
+      "So far L pointed along the spin. That is true for a wheel on its axle, but not for everything that turns. Take the simplest crooked thing: a light stick with an equal weight at each end, fixed at a slant through its middle to an upright shaft. Turn the shaft.",
+      "Catch the moment when the stick lies flat in this page, its right end high. The right weight is moving straight into the page, the left one straight out of it. For each weight L = r × p is at right angles to both r and p. So it lies in the page, at right angles to the stick, and both weights give the same direction. The whole L stands square to the stick, and not along the shaft.",
+      "As the shaft turns, L is carried around with the stick. An arrow that turns is an arrow that changes. So there must be a twist all the time, though the spin is perfectly steady. You can see it without arrows too. Each weight would rather fly straight on, so it pulls outward, the one high on the right and the other low on the left. Together they try to lay the stick level, and the shaft has to hold it back.",
+    ] },
+    { kind: "read", title: "Three special axes", body: [
+      "What about any shape at all? Every stiff body, however lopsided, has three special axes at right angles to each other, called principal axes. (Why always three? The lesson “When direction matters” has the proof.) One of them has the largest moment of inertia of all, another has the smallest. Spin it about any of the three, and L lies along the spin.",
+      "For any other spin, split the spin arrow into three parts along these axes, ω₁, ω₂ and ω₃. Each part goes with the moment of inertia about its own axis: I₁, I₂ or I₃. So L has the parts I₁ ω₁, I₂ ω₂ and I₃ ω₃. If the three I's differ, the parts are stretched by different amounts, and L points somewhere else. The energy of turning is simply the three added together: ½ I₁ ω₁² + ½ I₂ ω₂² + ½ I₃ ω₃². That is half the dot product of the two arrows, ½ L · ω: multiply them part by part and add. The box rule shows that this holds for any body and any spin. A bit with momentum p has the energy ½ p · v, which is ½ p · (ω × r). Go around the box in the same order, and that is ½ ω · (r × p), and r × p is the bit's own share of L.",
+      "You can feel the three axes in a book held shut with a rubber band. Toss it spinning like a wheel lying flat, or like a rolling pin along its long side, and it turns cleanly. Toss it end over end about the third axis, the one with the middle moment of inertia, and it twists over in the air every time. Spinning about that axis is allowed by the law, but the smallest error grows.",
+    ] },
+    { kind: "read", title: "Going deeper: why the middle axis fails", body: [
+      "After the toss nothing twists the book, so from the ground the arrow L stays fixed. Now ride on the book, and use our rule for riders: 0 = rate for the rider + ω × L. The book turns under the arrow, so to you L is carried around backward, at the rate −ω × L, which is the same as L × ω. Let us see where that takes it.",
+      "Lay your three directions along the special axes, with I₁ the smallest and I₃ the largest. Then ω has the parts L₁/I₁, L₂/I₂ and L₃/I₃, and the pattern for the parts of a cross product gives:",
+      "rate of L₁ = −(1/I₂ − 1/I₃) L₂ L₃",
+      "rate of L₂ = (1/I₁ − 1/I₃) L₁ L₃",
+      "rate of L₃ = −(1/I₁ − 1/I₂) L₁ L₂",
+      "All three brackets are above zero, because a smaller I makes a larger 1/I. Only the signs matter now: minus, plus, minus.",
+      "Spin the book about axis 3, with a small slip. L₃ is large, and L₁ and L₂ are small. The rate of L₁ is then minus some number times L₂, and the rate of L₂ is plus some number times L₁. So L₁ builds up L₂, and L₂ takes L₁ down again. The slip only goes around in a small loop, like the place and the speed of a block on a spring. About axis 1 it is the same, one plus and one minus.",
+      "Now axis 2. L₂ is large, and the slip is in L₁ and L₃. Both have a minus. Say L₁ is a little above zero and L₃ a little below. Then L₁ grows, because L₃ is below zero. And L₃ sinks further, because L₁ is above. Each drives the other away from zero, and the larger they are, the faster they go. (If both start above zero they shrink at first. But unless they match perfectly, one of them passes through zero, and then the growing begins.)",
+      "How quick is it? Take a book of 20 by 14 by 3 cm, let its axis start 1 degree away from L, and follow the three rates in small steps. After one turn about the middle axis it is usually 10 to 40 degrees away. After two turns it is mostly nearly upside down. About either of the other axes it never gets much beyond 2 degrees. Nobody can throw a book exactly enough to stop that.",
+    ] },
+    { kind: "ask", question: "A box has edges of 30, 20 and 5 cm. You can toss it spinning about a line along any of the three. About which line does it tumble?", answer: 1, options: [
+      { text: "Along the 30 cm edge", why: "The mass is close to that line, so this has the smallest moment of inertia. A slip there only goes around in a small loop." },
+      { text: "Along the 20 cm edge", why: "Right. The mass beside this line reaches out by 30 and 5 cm. That is more than for the longest edge, and less than for the shortest. The middle edge always goes with the middle moment of inertia." },
+      { text: "Along the 5 cm edge", why: "That is like a wheel lying flat, with the largest moment of inertia. It turns cleanly." },
+    ] },
+    { kind: "try", title: "A wheel put on crooked", body: [
+      "Fix a wheel on a shaft at a slant. The graph shows the angle between the shaft, which is the direction of spin, and L. Try different shapes. A thin disc has the number 2, a ball 1, and a long rod nearly 0.",
+    ], demo: { plot: "tiltedwheel" },
+      saw: "At 0 and at 90 degrees the shaft lies along a principal axis, and the arrows agree. In between they do not. For a disc they are at most about 19.5 degrees apart. For a ball every axis is alike, so they always agree. Long thin shapes are the worst." },
+    { kind: "ask", question: "A wheel sits crooked on its shaft, but its center of mass is exactly on the shaft. The shaft turns at a steady rate. Do the bearings feel anything besides the weight?", answer: 2, options: [
+      { text: "No, because the center of mass does not move", why: "That shows that the forces add up to zero. The torques need not. Two equal and opposite pushes at the two bearings still make a twist." },
+      { text: "No, because the spin is steady and needs no torque", why: "The spin is steady, but L is at a slant and is carried around with the wheel. An arrow that turns is an arrow that changes." },
+      { text: "Yes, they are shaken once in every turn", why: "Right. L goes around with the wheel, so there must be a torque that goes around too, and the bearings supply it. A garage puts small weights on a car wheel to bring L back in line with the axle." },
+    ] },
+  ],
+  recap: [
+    "Spin, torque and angular momentum are arrows along an axis, with the right hand to say which way.",
+    "The cross product a × b is at right angles to both, with length a b sin θ. Torque is r × F, and its power is τ · ω = F · v.",
+    "Spins add as arrows, and a point of a turning body moves at v = ω × r.",
+    "Torque is the rate at which the L arrow changes, so a push on a spinning wheel sends it sideways.",
+    "A leaning top circles at the rate Ω = τ/L: the faster the spin, the slower the circling. When let go it first dips a little.",
+    "The Earth's axis circles once in about 26,000 years.",
+    "L lies along the spin only for special axes. Otherwise a turning body shakes its bearings.",
+    "What comes next: things that swing back and forth. The simplest of them, a weight on a spring, will turn up again and again after that.",
+  ],
+};

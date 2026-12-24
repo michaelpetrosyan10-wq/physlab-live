@@ -81,6 +81,8 @@ export interface ModuleDef {
   simulate: (params: Params) => SimulationRun;
   /** The few numbers worth showing under the picture. */
   readings: (params: Params, frame: Frame) => Reading[];
+  /** What happened, in one sentence, once the run is over. */
+  outcome?: (run: SimulationRun, params: Params) => string;
   /** Left out for the experiments that have their own equation panel. */
   formulas?: (params: Params, frame: Frame) => Formula[];
   prediction: {

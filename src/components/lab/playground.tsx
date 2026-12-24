@@ -11,7 +11,7 @@ export function Playground({ module, children }: { module: ModuleId; children: R
     <Lab
       solo
       initial={{ module, params: defaultParams(module), locked: false, predictMode: false }}
-      header={<Header nav />}
+      header={<Header art nav />}
     >
       {children}
     </Lab>

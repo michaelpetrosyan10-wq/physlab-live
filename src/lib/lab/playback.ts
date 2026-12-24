@@ -121,7 +121,8 @@ export class Playback {
 
   private moveTo(time: number) {
     this.time = Math.max(0, time);
-    if (this.time >= this.duration) {
+    // A range input rounds its value, so its far end can land a hair short of the end of the run.
+    if (this.time >= this.duration - 1e-9) {
       this.time = this.duration;
       this.status = "done";
     }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LessonArt } from "@/components/lessons/lesson-art";
 import { LessonView } from "@/components/lessons/lesson-view";
 import { buttonClass } from "@/components/ui/controls";
-import { Header } from "@/components/ui/header";
-import { COURSE_PARTS, LESSONS } from "@/lib/lessons";
+import { topicOf } from "@/lib/art/lessons/map";
+import { TOPICS } from "@/lib/art/lessons/topics";
+import { COURSE_PARTS, LESSONS, type Lesson } from "@/lib/lessons";
 
 type Props = PageProps<"/lessons/[slug]">;
 
@@ -29,19 +31,26 @@ export default async function Page({ params }: Props) {
   const { index, lesson, part, place } = await find(params);
   const next = LESSONS[index + 1];
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Header nav />
-      <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-24 pt-8">
-        <p className="text-sm text-muted">{part.title}, lesson {place}, about {lesson.minutes} minutes</p>
-        <h1 className="mt-1 text-balance text-4xl font-semibold tracking-tight">{lesson.title}</h1>
-        <p className="mb-2 mt-2 text-lg text-muted">{lesson.question}</p>
-        <LessonView key={lesson.slug} lesson={lesson}>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {next && <Link href={`/lessons/${next.slug}`} className={buttonClass("primary", "min-h-12 text-base")}>Next: {next.title}</Link>}
-            <Link href="/lessons" className={buttonClass("secondary", "min-h-12 text-base")}>All lessons</Link>
-          </div>
-        </LessonView>
-      </main>
-    </div>
+    <LessonView key={lesson.slug} lesson={lesson} topic={topicOf(lesson.slug)} part={part.title} place={place}>
+      {next && <NextLesson lesson={next} />}
+      <Link href="/lessons" className={buttonClass("secondary", "btn-large mt-4")}>All lessons</Link>
+    </LessonView>
+  );
+}
+
+/** The next lesson, as a picture to step into. */
+function NextLesson({ lesson: { slug, title, question } }: { lesson: Lesson }) {
+  const topic = topicOf(slug);
+  return (
+    <Link href={`/lessons/${slug}`} className="group mt-7 block overflow-hidden rounded-[20px] text-white" style={{ background: TOPICS[topic].ground }}>
+      <span className="block aspect-[2/1] overflow-hidden" style={{ background: TOPICS[topic].sky }}><LessonArt topic={topic} /></span>
+      <span className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 pb-5 pt-3">
+        <span className="min-w-0">
+          <span className="block font-display text-2xl font-extrabold leading-tight">{title}</span>
+          <span className="block leading-snug">{question}</span>
+        </span>
+        <span className={buttonClass("primary", "btn-large group-hover:bg-[var(--flare-hover)]")}>Next lesson</span>
+      </span>
+    </Link>
   );
 }

@@ -3,54 +3,63 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Light is an engineering pad: white panels around pale green graph paper.
- * Dark is a chalkboard. The three data colors were checked for color-blind
- * separation and contrast against each paper color.
+ * Two surfaces. Reading pages use the light and dark tokens below. Illustrated
+ * worlds keep their own colors in both themes: inside .on-scene (controls on a
+ * world's ground) and .on-art (text on a world's sky) the same tokens are
+ * redefined, so every component works in all three places.
  */
 :root {
   color-scheme: light;
-  --page: #f1f5f0;
+  --page: #ffffff;
   --surface: #ffffff;
-  --raised: #edf2ec;
-  --line: #d5dfd6;
-  --line-strong: #7d8f84;
-  --ink: #15211b;
-  --muted: #53635a;
-  --accent: #0a6b4b;
-  --accent-hover: #085a3f;
-  --accent-ink: #ffffff;
-  --accent-soft: #e0f0e7;
-  --danger: #b3261e;
-  --paper: #fbfcf8;
-  --grid: #edf3ea;
-  --grid-strong: #d6e3d3;
-  --object: #9db3a5;
-  --motion: #257de0;
-  --stored: #00957a;
-  --heat: #dd5a12;
+  --raised: #e9f2ef;
+  --line: #c9d8d5;
+  --line-strong: #7f9599;
+  --ink: #10282d;
+  --muted: #4a6268;
+  /* Text on a block of --ink. */
+  --inverse: #ffffff;
+  --accent: #14606b;
+  /* The one orange: the main action, and the thing that moves. */
+  --flare: #ff6b35;
+  --flare-hover: #ff834f;
+  --flare-ink: #10282d;
+  --success: #0c5b38;
+  --success-soft: #d5f0df;
+  --danger: #9b2c10;
+  --danger-soft: #fce1d8;
+  --focus: #0b7bc1;
+  /* The ring that lifts a slider's knob off its track. */
+  --thumb-ring: #10282d;
+  /* Graphs. The three data colors were checked for color-blind separation. */
+  --paper: #ffffff;
+  --grid-strong: #c9d8d5;
+  --motion: #14606b;
+  --stored: #c2410c;
+  --heat: #6c5fc7;
 }
 
 .dark {
   color-scheme: dark;
-  --page: #0e1613;
-  --surface: #16211c;
-  --raised: #1e2c26;
-  --line: #2b3b34;
-  --line-strong: #71867b;
-  --ink: #e9f0eb;
-  --muted: #9fb0a7;
-  --accent: #5fd0a4;
-  --accent-hover: #7adbb5;
-  --accent-ink: #08201a;
-  --accent-soft: #1b3a2f;
-  --danger: #ff9a90;
-  --paper: #13201b;
-  --grid: #192822;
-  --grid-strong: #24372f;
-  --object: #55705f;
-  --motion: #4a9df5;
-  --stored: #00a888;
-  --heat: #e76624;
+  --page: #0f2c33;
+  --surface: #143a42;
+  --raised: #1b454e;
+  --line: #2d555d;
+  --line-strong: #7f9fa3;
+  --ink: #eaf4f1;
+  --muted: #a9c1c2;
+  --inverse: #10282d;
+  --accent: #7fd6cf;
+  --success: #b9f2d0;
+  --success-soft: #17503b;
+  --danger: #ffcdbb;
+  --danger-soft: #5a2a20;
+  --focus: #8ed0ff;
+  --paper: #143a42;
+  --grid-strong: #2d555d;
+  --motion: #7fd6cf;
+  --stored: #ff8f61;
+  --heat: #b9afff;
 }
 
 @theme inline {
@@ -61,16 +70,22 @@
   --color-line-strong: var(--line-strong);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-inverse: var(--inverse);
   --color-accent: var(--accent);
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
+  --color-flare: var(--flare);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --color-danger: var(--danger);
-  --color-paper: var(--paper);
+  --color-danger-soft: var(--danger-soft);
   --color-motion: var(--motion);
   --color-stored: var(--stored);
   --color-heat: var(--heat);
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  /* Fixed colors of the home page and of plates over art. */
+  --color-night: #0c2a30;
+  --color-plate: #10282d;
+  --color-gold: #f9dc8c;
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-display: var(--font-national-park), "Trebuchet MS", sans-serif;
   --font-math: var(--font-stix), "STIX Two Math", "Cambria Math", serif;
 }
 
@@ -78,7 +93,20 @@
   body {
     background: var(--page);
     color: var(--ink);
+    /* Without this, low-density Chromebook screens round every letter to whole pixels and text looks spaced out. */
+    text-rendering: geometricPrecision;
     -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button, input, select, textarea {
+    text-rendering: inherit;
   }
   button:not(:disabled),
   select,
@@ -87,57 +115,210 @@
     cursor: pointer;
   }
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
   math {
     font-family: var(--font-math);
-    font-size: 1.15rem;
+    font-size: 1.3rem;
   }
 }
 
-/* Sliders: a thin track with a thumb big enough for a fingertip. */
+@layer components {
+  /* Controls that sit in a world's own ground: always white on a deep color. */
+  .on-scene {
+    color: #ffffff;
+    --ink: #ffffff;
+    --muted: rgb(255 255 255 / 0.86);
+    --inverse: #10282d;
+    --surface: transparent;
+    --raised: rgb(0 0 0 / 0.28);
+    --line: rgb(255 255 255 / 0.24);
+    --line-strong: rgb(255 255 255 / 0.62);
+    --accent: #ffffff;
+    --danger: #ffd9cc;
+    --focus: #ffffff;
+    --track-rest: rgb(255 255 255 / 0.34);
+    --thumb-ring: rgb(0 0 0 / 0.45);
+  }
+  /* The header and title on a world's sky. A bright world sets --art-ink dark. */
+  .on-art {
+    color: var(--art-ink, #ffffff);
+    --ink: var(--art-ink, #ffffff);
+    --muted: var(--art-ink, #ffffff);
+    --accent: var(--art-ink, #ffffff);
+    --line-strong: var(--art-ink, #ffffff);
+    --focus: var(--art-ink, #ffffff);
+  }
+
+  /*
+   * Sky behind the question. A short, wide scene crops the top of its picture,
+   * which would put clouds and snow behind white text; plain sky covers them.
+   */
+  .sky-frame {
+    container-type: size;
+  }
+  .sky-shade {
+    display: none;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 210px;
+    background: linear-gradient(var(--sky) 58%, transparent);
+  }
+  /* Over a lesson's experiment the title is one or two lines, close to the scene. */
+  .lesson-scene .sky-shade {
+    display: block;
+    height: 170px;
+    background: linear-gradient(var(--sky) 40%, transparent);
+  }
+  @container (min-aspect-ratio: 3.1) {
+    .sky-shade {
+      display: block;
+    }
+  }
+
+  /* Page column. Set --wrap for another width. */
+  .wrap {
+    width: min(var(--wrap, 1310px), 100% - 56px);
+    margin-inline: auto;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding-inline: 18px;
+    font: 700 1rem/1.1 var(--font-display);
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(2px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+  .btn-large {
+    min-height: 52px;
+    border-radius: 14px;
+    padding-inline: 24px;
+    font-size: 1.125rem;
+  }
+  .btn-primary {
+    background: var(--flare);
+    color: var(--flare-ink);
+  }
+  .btn-primary:hover {
+    background: var(--flare-hover);
+  }
+  .btn-primary:disabled {
+    background: color-mix(in srgb, var(--ink) 16%, transparent);
+    color: var(--muted);
+  }
+  .btn-secondary {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .btn-secondary:disabled {
+    border-color: var(--line);
+    color: var(--muted);
+  }
+  .btn-secondary[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--inverse);
+  }
+  .btn-dark {
+    background: #10282d;
+    color: #ffffff;
+  }
+  .btn-dark:hover {
+    background: #1d4249;
+  }
+  .btn-white {
+    background: #ffffff;
+    color: #10282d;
+  }
+  .btn-white:hover {
+    background: #e9f2ef;
+  }
+  .btn-quiet {
+    color: var(--muted);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    color: var(--ink);
+  }
+
+  /* Text and number boxes. */
+  .field {
+    border: 2px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    padding-inline: 14px;
+  }
+  .field::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  @media (max-width: 767px) {
+    .wrap {
+      width: calc(100% - 32px);
+    }
+  }
+}
+
+/* Sliders: a thick track with a knob big enough for a fingertip. */
 .slider {
+  display: block;
   appearance: none;
   width: 100%;
-  height: 28px;
+  height: 40px;
   background: transparent;
   touch-action: pan-y;
 }
 .slider::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(to right, var(--accent) var(--filled, 0%), var(--line) var(--filled, 0%));
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--track-fill, var(--accent)) var(--filled, 0%), var(--track-rest, var(--line)) var(--filled, 0%));
 }
 .slider::-moz-range-track {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--line);
-}
-.slider::-moz-range-progress {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--accent);
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(to right, var(--track-fill, var(--accent)) var(--filled, 0%), var(--track-rest, var(--line)) var(--filled, 0%));
 }
 .slider::-webkit-slider-thumb {
   appearance: none;
-  width: 20px;
-  height: 20px;
-  margin-top: -8px;
+  width: 28px;
+  height: 28px;
+  margin-top: -9px;
+  border: 4px solid #ffffff;
   border-radius: 50%;
-  background: var(--surface);
-  border: 2.5px solid var(--accent);
+  background: var(--flare);
+  box-shadow: 0 0 0 2px var(--thumb-ring);
 }
 .slider::-moz-range-thumb {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
+  border: 4px solid #ffffff;
   border-radius: 50%;
-  background: var(--surface);
-  border: 2.5px solid var(--accent);
+  background: var(--flare);
+  box-shadow: 0 0 0 2px var(--thumb-ring);
 }
 .slider:disabled {
-  --accent: var(--line-strong);
-  opacity: 0.6;
+  --flare: #93a7a5;
+  cursor: not-allowed;
 }
 
 .notice {
@@ -148,14 +329,8 @@
   6%, 88% { opacity: 1; transform: translate(-50%, 0); }
   100% { opacity: 0; visibility: hidden; transform: translate(-50%, 0); }
 }
-.panel-in {
-  animation: panel-in 0.2s ease-out;
-}
-@keyframes panel-in {
-  from { transform: translateX(24px); opacity: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .panel-in { animation: none; }
+  *, *::before, *::after { transition: none !important; }
   @keyframes notice {
     0%, 88% { opacity: 1; transform: translate(-50%, 0); }
     100% { opacity: 0; visibility: hidden; transform: translate(-50%, 0); }

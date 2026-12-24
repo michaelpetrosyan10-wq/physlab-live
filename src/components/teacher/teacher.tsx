@@ -1,9 +1,10 @@
 "use client";
 
-import { Copy, ExternalLink, Send, Users } from "lucide-react";
+import { ExternalLink, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Board, ChalkDoodles, Classroom } from "@/components/room/classroom";
 import { LinkBadge } from "@/components/room/link-badge";
-import { Button, buttonClass, Notice } from "@/components/ui/controls";
+import { Button, buttonClass } from "@/components/ui/controls";
 import { Header } from "@/components/ui/header";
 import {
   defaultConfig, getRoomService, isDemoMode,
@@ -11,6 +12,8 @@ import {
 } from "@/lib/rooms";
 import { defaultParams, isModuleId } from "@/lib/lab/modules";
 import { runSampleStudents } from "@/lib/rooms/sample-students";
+import { FrontRow } from "./front-row";
+import { RoomCode } from "./room-code";
 import { SetupPanel } from "./setup-panel";
 import { Telemetry } from "./telemetry";
 
@@ -156,108 +159,97 @@ export function Teacher() {
   const pending = room !== null && JSON.stringify(draft) !== JSON.stringify(room.config);
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Header nav={!code}>
-        <div className={code ? "ml-auto flex items-center gap-4" : "hidden"}>
-          {code && <LinkBadge link={link} />}
-          {code && <Button onClick={end} disabled={busy}>End room</Button>}
-        </div>
-      </Header>
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 lg:px-6">
-        {error && <div className="mb-4"><Notice tone="danger">{error}</Notice></div>}
-        {isDemoMode && (
-          <div className="mb-4">
-            <Notice>
-              Demo mode: rooms work between tabs of this browser only. Add Supabase keys to reach student Chromebooks.
-            </Notice>
-          </div>
-        )}
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-          <div className="min-w-0 space-y-6">
-            {code === undefined ? null : code ? (
-              <>
-                <RoomCode code={code} samples={samples} onSamples={() => setSamples(true)} />
-                {room && <Telemetry room={room} students={students} onRemove={removeStudent} />}
-              </>
-            ) : (
-              <div className="py-6 lg:py-14">
-                <h1 className="text-balance text-4xl font-semibold tracking-tight">Host a live lab</h1>
-                <p className="mt-3 max-w-lg text-pretty text-lg text-muted">
-                  Create a room and put the 6-digit code on the board. Students join with a nickname, and their
-                  predictions show up here as they lock them in.
-                </p>
-                <Button variant="primary" className="mt-6 min-h-12 px-6 text-base" onClick={create} disabled={busy}>
-                  {busy ? "Creating room" : "Create live room"}
-                </Button>
-                <p className="mt-3 text-sm text-muted">No account needed. The room stays with this browser and closes after 12 hours.
-                </p>
-              </div>
-            )}
-          </div>
-
-          <section aria-labelledby="setup-heading" className="rounded-lg border border-line bg-surface lg:sticky lg:top-6">
-            <h2 id="setup-heading" className="px-4 pt-4 text-lg font-semibold tracking-tight">Student setup</h2>
-            <div className="p-4 lg:max-h-[calc(100dvh-15rem)] lg:overflow-y-auto">
-              <SetupPanel config={draft} onChange={setDraft} />
+    <div className="relative min-h-dvh bg-page lg:grid lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="absolute inset-x-0 top-0 z-20 lg:right-[400px]">
+        <Header art nav={!code}>
+          {code && (
+            <div className="ml-auto flex items-center gap-4">
+              <LinkBadge link={link} />
+              <Button onClick={end} disabled={busy}>End room</Button>
             </div>
-            {code && (
-              <div className="border-t border-line p-4">
-                <Button variant="primary" className="min-h-11 w-full" onClick={send} disabled={busy || !room}>
-                  <Send className="size-4" aria-hidden /> {pending ? "Send to class" : "Send again to restart"}
-                </Button>
-                <p className="mt-2 text-[13px] text-muted">
-                  {pending
-                    ? "Students still have the previous setup."
-                    : "Students have this setup. Sending again clears their predictions."}
-                </p>
+          )}
+        </Header>
+      </div>
+
+      <main className="contents">
+        <div className="flex min-w-0 flex-col">
+          {code ? (
+            <Classroom wall="bare">
+              <div className="px-4 pt-[62px] sm:px-7 sm:pt-[66px]">
+                <Board><RoomCode code={code} /></Board>
               </div>
-            )}
-          </section>
+              <FrontRow joined={students.length} />
+            </Classroom>
+          ) : (
+            <Classroom rows="class" className="min-h-[620px] flex-1 max-lg:min-h-[640px]">
+              <div className="mx-auto w-full max-w-[750px] px-4 pb-5 pt-[66px] sm:px-7 lg:pt-[clamp(66px,11svh,130px)]">
+                <Board>
+                  <div className="min-h-[330px] px-5 pb-8 pt-7 sm:px-8">
+                    {code === null && <Welcome error={error} busy={busy} onCreate={create} />}
+                  </div>
+                </Board>
+              </div>
+            </Classroom>
+          )}
+          {code && error && <p role="alert" className="bg-danger-soft px-4 py-3 text-lg text-danger sm:px-7 lg:hidden">{error}</p>}
+          {code && room && <Telemetry room={room} students={students} onRemove={removeStudent} />}
+          {isDemoMode && <DemoBar code={code ?? null} samples={samples} onSamples={() => setSamples(true)} />}
         </div>
+
+        <SetupPanel
+          config={draft}
+          onChange={setDraft}
+          sending={code ? { pending, disabled: busy || !room, error, onSend: send } : undefined}
+        />
       </main>
     </div>
   );
 }
 
-function RoomCode({ code, samples, onSamples }: { code: string; samples: boolean; onSamples: () => void }) {
-  const [copied, setCopied] = useState(false);
-  const url = `${window.location.origin}/lab/${code}`;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2_000);
-    } catch {
-      window.prompt("Copy this link:", url);
-    }
-  };
-
+/** Written on the board before there is a room. */
+function Welcome({ error, busy, onCreate }: { error: string | null; busy: boolean; onCreate: () => void }) {
   return (
-    <section aria-label="Room code" className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-      <div>
-        <h1 className="text-muted">
-          Join at <span className="font-medium text-ink">{window.location.host}</span> with code
-        </h1>
-        <p className="text-6xl font-semibold leading-tight tabular-nums tracking-tight sm:text-7xl" aria-label={code.split("").join(" ")}>
-          {code.slice(0, 3)}<span className="inline-block w-[0.2em]" />{code.slice(3)}
-        </p>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {isDemoMode && (
-          <>
-            <Button onClick={onSamples} disabled={samples}>
-              <Users className="size-4" aria-hidden /> Add sample students
-            </Button>
-            <a href={url} target="_blank" rel="noopener" className={buttonClass()}>
-              <ExternalLink className="size-4" aria-hidden /> Open a student tab
-            </a>
-          </>
-        )}
-        <Button onClick={copy}>
-          <Copy className="size-4" aria-hidden /> {copied ? "Copied" : "Copy link"}
+    <>
+      <h1 className="text-[44px] font-extrabold leading-none tracking-[-0.015em] sm:text-[64px]">Host a live lab</h1>
+      <p className="mt-4 max-w-[31em] text-lg sm:text-xl">
+        Create a room and put the 6-digit code on the board. Students join with a nickname, and their predictions show
+        up here as they lock them in.
+      </p>
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button variant="primary" className="btn-large min-h-14 text-xl" onClick={onCreate} disabled={busy}>
+          {busy ? "Creating room" : "Create live room"}
         </Button>
+        <ChalkDoodles className="h-20 max-sm:hidden" />
       </div>
-    </section>
+      {error && <p role="alert" className="mt-4 text-lg font-semibold text-danger">{error}</p>}
+      <p className="mt-4 text-muted">No account needed. The room stays with this browser and closes after 12 hours.</p>
+    </>
+  );
+}
+
+interface DemoBarProps {
+  code: string | null;
+  samples: boolean;
+  onSamples: () => void;
+}
+
+/** Only shown without a server, to try rooms out in one browser. */
+function DemoBar({ code, samples, onSamples }: DemoBarProps) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 bg-raised px-4 py-3 text-base text-ink sm:px-7">
+      <p className="min-w-60 flex-1 leading-snug">
+        Demo mode: rooms work between tabs of this browser only. Add Supabase keys to reach student Chromebooks.
+      </p>
+      {code && (
+        <div className="flex flex-wrap gap-2.5">
+          <Button onClick={onSamples} disabled={samples}>
+            <Users className="size-5" aria-hidden /> Add sample students
+          </Button>
+          <a href={`/lab/${code}`} target="_blank" rel="noopener" className={buttonClass()}>
+            <ExternalLink className="size-5" aria-hidden /> Open a student tab
+          </a>
+        </div>
+      )}
+    </div>
   );
 }

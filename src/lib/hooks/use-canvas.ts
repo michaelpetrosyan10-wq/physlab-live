@@ -35,6 +35,7 @@ export function useCanvas(ref: RefObject<HTMLCanvasElement | null>, paint: Paint
       canvas.width = Math.round(box.width * ratio);
       canvas.height = Math.round(box.height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.textRendering = "geometricPrecision"; // the same letter spacing as the page
       repaint.current();
     };
 

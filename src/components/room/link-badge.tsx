@@ -7,11 +7,12 @@ const LABELS: Record<LinkStatus, string> = {
   offline: "Reconnecting",
 };
 
+/** Sits on art, so it takes the color of the text around it. */
 export function LinkBadge({ link }: { link: LinkStatus }) {
   const good = link === "live" || link === "polling";
   return (
-    <span className="flex items-center gap-1.5 text-[13px] text-muted" role="status">
-      <span className={`size-2 rounded-full ${good ? "bg-accent" : "border-2 border-line-strong"}`} aria-hidden />
+    <span className="flex items-center gap-2 text-[15px] font-semibold leading-tight" role="status">
+      <span className={`size-2.5 shrink-0 rounded-full ${good ? "bg-current" : "border-2 border-current"}`} aria-hidden />
       {LABELS[link]}
     </span>
   );

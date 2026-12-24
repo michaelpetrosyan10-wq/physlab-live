@@ -48,6 +48,7 @@ const projectile: ModuleDef = {
       { label: "Air drag", value: `${fixed(Math.hypot(drag.x, drag.y))} N` },
     ];
   },
+  outcome: (run) => `It landed ${fixed(measureRange(run), 1)} m away.`,
   shortTitle: "Throwing a ball",
   summary: "Launch a ball through air and compare it with the same shot in a vacuum.",
   params: [
@@ -172,7 +173,7 @@ const oscillator: ModuleDef = {
   presets: [
     { label: "No damping", params: { damping: 0 }, notice: "Nothing drains the energy, so it would swing forever." },
     { label: "Light damping", params: { springConstant: 20, mass: 1, damping: 0.5 }, notice: "Each swing is a little smaller, but takes the same time." },
-    { label: "Near critical", params: { springConstant: 25, mass: 1, damping: 10 }, notice: "The quickest stop with no bounce. Car suspension aims for close to this." },
+    { label: "Near critical", params: { springConstant: 25, mass: 1, damping: 10 }, notice: "The quickest stop with no bounce. A good door closer is set close to this." },
     { label: "Overdamped", params: { springConstant: 10, mass: 1, damping: 15 }, notice: "So much damping that it creeps back, like a slow-closing door." },
   ],
   simulate: (p) => simulateOscillator(p as OscillatorParams),

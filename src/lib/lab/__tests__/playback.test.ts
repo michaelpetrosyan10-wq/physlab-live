@@ -67,6 +67,13 @@ describe("Playback", () => {
     expect(playback.time).toBe(0);
   });
 
+  it("finishes from the far end of a slider, which rounds its value", () => {
+    const playback = loaded(1.1923456789012345);
+    playback.seek(1.19234567890123);
+    expect(playback.time).toBe(1.1923456789012345);
+    expect(playback.getSnapshot().status).toBe("done");
+  });
+
   it("does not jump ahead after the tab was hidden", () => {
     const playback = loaded(60);
     playback.play();

@@ -1,0 +1,116 @@
+import type { Lesson } from "../types";
+
+export const LESSON: Lesson = {
+  slug: "conservative-forces", title: "Forces that pay you back", question: "Does the route matter?", minutes: 46,
+  description: "Learn conservative forces, potential energy and fields: why the path up a hill does not matter but friction does.",
+  steps: [
+    { kind: "read", title: "Two ways up a hill", body: [
+      "Climb a hill by the steep path or the long gentle one. The gentle one takes less force but more distance. The work against gravity comes out exactly the same.",
+      "It must. Suppose one route were cheaper. You could go up by the cheap one, come down by the other, and gain energy on every lap, for nothing. Nature does not offer that deal.",
+    ] },
+    { kind: "number", question: "You need to raise a 50 kg crate by 2 m, and you use a smooth ramp 10 m long. With g = 10 m/s² and no friction, what push along the ramp is enough?", answer: 100, unit: "N", hint: "The work is m g h either way. Spread it over 10 m.", why: "50 × 10 × 2 = 1,000 joules, and 1,000 ÷ 10 = 100 N. Lifting it straight up would take 500 N. The ramp makes the job easier, not cheaper." },
+    { kind: "read", title: "Any road, near or far", body: [
+      "Is this true far from the Earth, where gravity weakens with distance? Try it. Gravity points straight to the center. So replace any curved road by many tiny steps of two kinds: some straight in or out, and some around, at a fixed distance.",
+      "The steps around are sideways to the pull and cost nothing. The steps in and out cost an amount that depends only on how far from the center you are. If two roads join the same two places, their in and out steps add up to the same total. So the work is the same. With many planets pulling at once, it holds for each of them, so it holds for the total.",
+      "Say it another way: go around any closed loop and come back to where you started, and gravity's total work is zero. What you paid on the way out, you got back on the way home.",
+    ] },
+    { kind: "ask", question: "You carry a stone up a tower by the stairs, walk around the top, and come down by a long spiral ramp to where you began. What total work did gravity do on the stone?", answer: 1, options: [
+      { text: "A negative amount, because you climbed", why: "On the way up it was negative. But you also came down." },
+      { text: "Zero", why: "Right. Up it took, down it gave back, and walking on the level cost nothing. Your legs disagree, but that is the muscles' own waste, as you saw in the lesson “Work and stored energy”." },
+      { text: "It depends on the length of the ramp", why: "A longer ramp is gentler, so less of the pull points along it. The two effects cancel." },
+    ] },
+    { kind: "read", title: "Energy of position", body: [
+      "When the work depends only on where you start and finish, we call the force conservative. Then every place can be given a number, its potential energy U. Pick a starting place and call it zero. The U of any other place is the work you must do against the force to get there, slowly and by any route. In symbols: U = −∫ F · ds, added up from the starting place. The minus is there because you push against F.",
+      "The force does work on a thing as it moves, and that becomes kinetic energy T. How much, going from a place A to a place B? Any route will do, so choose the one through the starting place. As far as there, the force pays out the U of A. From there on, it takes back the U of B. So its work is just the drop in U. What T gains, U loses, so T + U = constant. That is what conservative means: energy is conserved between these two accounts alone.",
+      "Only differences matter, so you may put the zero wherever you like: the floor, the table or the sea. Move it, and every U changes by the same amount. No speed and no force changes at all.",
+    ] },
+    { kind: "read", title: "The track does no work", body: [
+      "A bead slides along a bent wire. A car rolls along a track. A weight swings on a string. In each case something besides gravity pushes: the wire, the track, the string. These are called constraints. They keep the motion on a chosen path. Their forces are complicated and change all the time. Must we know them?",
+      "No. A smooth wire that is held still can only push at right angles to itself, and the bead moves along it. A sideways force does no work. (If the wire itself moves, it can do work, as a swinging bat does on a ball.) So the track can steer the bead, but it cannot give or take energy. Only the height matters. That is a great saving, because we can find the speed without ever working out the forces.",
+    ] },
+    { kind: "number", question: "A roller coaster starts from rest and drops 20 m through loops and turns, without friction. With g = 10 m/s², how fast is it at the bottom?", answer: 20, unit: "m/s", hint: "Ignore the loops. All of m g h turns into ½ m v², so v = √(2 g h).", why: "√(2 × 10 × 20) = √400 = 20 m/s, whatever the shape of the track." },
+    { kind: "try", title: "Trust the string", body: ["The string always pulls at right angles to the swing. Compare a 1 meter pendulum released at 60° with a 2 meter one released at 41°. Both start about half a meter above the lowest point. Read the top speed of each, at the bottom of the swing."],
+      demo: { module: "pendulum", params: { length: 1, mass: 1, angle: 60 }, sliders: ["length", "angle", "mass"] },
+      saw: "Both reach about 3.1 m/s at the bottom. The curves are different, the times are different and the pulls in the string are different, but the drop is the same. The mass does not matter either." },
+    { kind: "read", title: "A short price list", body: [
+      "Many forces are conservative, and each has its own formula for the stored energy. Near the ground, gravity stores U = m g h. A spring stretched or squeezed by x stores U = ½ k x². Two masses a distance r apart store U = −G M m / r.",
+      "Two electric charges, q₁ and q₂, store U = k q₁ q₂ / r. The k here is electricity's own constant, not a spring's. It has the same shape as gravity, with one difference. Charges come with two signs. Two alike give a positive energy, because you must push them together. Two unlike give a negative one, because they pull.",
+      "If several of these act at once, the works add, so the energies simply add too.",
+    ] },
+    { kind: "number", question: "A toy launcher has a spring with k = 400 N/m, squeezed by 0.1 m. It fires a 0.04 kg ball across a level table. How fast does the ball leave?", answer: 10, unit: "m/s", hint: "Find ½ k x² first. Then set it equal to ½ m v².", why: "½ × 400 × 0.01 = 2 joules. Then v² = 2 × 2 ÷ 0.04 = 100, so v = 10 m/s." },
+    { kind: "try", title: "A force that never pays back", body: ["Friction is different. First run the ramp with no sliding friction and note the final speed. Then turn it up, a little at a time."],
+      demo: { module: "incline", params: { angle: 40, mass: 5, staticFriction: 0.6, kineticFriction: 0 }, sliders: ["kineticFriction", "angle"] },
+      saw: "Without friction the block arrives at about 7.9 m/s, with 0.3 at only about 6.4 m/s. The missing energy is friction times the distance rubbed, so a longer route would lose more. Here the route does matter. Past 0.6 nothing changes, because on this ramp the grip at rest is 0.6 and sliding friction cannot be stronger than that." },
+    { kind: "read", title: "Work one through", body: [
+      "A 2 kg box starts from rest at the top of a rough slope. The slope is 6 m long and 3 m high, and friction holds back with 4 N. How fast is the box at the bottom, with g = 10 m/s²?",
+      "Gravity first. It is conservative, so the shape of the road does not matter, only the height: 2 × 10 × 3 = 60 J paid out. Now friction. It is not conservative, so we need the whole length of the road: 4 N over 6 m takes 24 J, and that ends as heat.",
+      "What is left is movement: 60 − 24 = 36 J. So ½ × 2 × v² = 36, and the speed is 6 m/s. Without friction it would be √60, about 7.7 m/s.",
+      "Now make the slope twice as long but no higher, with the same 4 N. Gravity still pays 60 J, but friction takes 48. That is the difference between the two kinds of force: gravity asks how high, friction asks how far.",
+    ] },
+    { kind: "number", question: "You push a crate 5 m across a floor and then 5 m back. Friction is 20 N all the way. How much energy has the round trip cost?", answer: 200, unit: "J", hint: "Friction points against the motion both ways, so it never pays back.", why: "20 × 10 = 200 joules. For gravity a round trip costs zero. For friction it does not, so no potential energy can be written for it." },
+    { kind: "ask", question: "Water in a wide round tub swirls steadily. A toy boat goes around with it, a bit slower than the water, so the water pushes it forward all the way. Can we give every spot in the tub a potential energy for this push?", answer: 2, options: [
+      { text: "Yes, because every spot has a definite push", why: "A definite push at each spot is not enough. Ask what happens when the boat comes back to where it began." },
+      { text: "Yes, highest where the water is fastest", why: "Then the boat would lose that energy again on its way back to the start. But it is pushed forward the whole way." },
+      { text: "No, because a full lap adds energy", why: "Right. After one lap the boat is at the same spot with more energy. One spot would need two different numbers. The energy comes from whatever keeps the water turning." },
+    ] },
+    { kind: "read", title: "Is any force truly wasteful?", body: [
+      "As far as anyone knows, no. Look closely enough and the basic forces of nature all keep the books exactly. Friction only seems different because we watch the crate and not the atoms in it and in the floor, far more than 10²⁶ of them. To follow each one is hopeless, so we lump their motion together and call it heat. In practice we keep the simple account and correct it: T + U goes down by the work done against friction, and just that much appears as heat.",
+      "This was not obvious. Each time energy seemed to go missing, people looked for a new column in the account, and found it: heat, the energy of chemical bonds, light, and later the energy in mass itself. With every column included, the sum has always balanced. That is an observation, not a proof. But nobody has ever found an exception.",
+      "Two cases need a remark. A magnet's force on a moving charge changes with its speed, so it has no potential energy of the simple kind. But that force always points sideways to the motion, so it does no work at all. And when electric forces change with time, some of the energy travels off through space as waves. Count that energy too, and the books balance again.",
+    ] },
+    { kind: "read", title: "Friction made of nothing but gravity", body: [
+      "Here is a case where you can watch “friction” come out of a force that wastes nothing. Take two clusters of stars, each with a hundred thousand stars or so, and let them pass right through each other. The stars almost never hit, because there is so much room between them. The only force is gravity, and gravity keeps its books exactly.",
+      "Yet the two clusters part more slowly than they met. If they were slow to begin with, they may never part at all. Where has the energy gone? Into the motions of the stars inside each cluster, as every star was tugged about by all the others on the way through.",
+      "Someone with a poor telescope sees only two blurred balls, and would say that energy was lost to rubbing. Someone who follows every star finds that nothing was lost. Two sliding blocks are the same story, with atoms for stars and electric forces for gravity. Whether a force looks wasteful depends on how closely you look.",
+    ] },
+    { kind: "read", title: "Force is a slope", body: [
+      "If you know the force, you can find U by adding up work. Can you go back? Yes. Move a small step s in one direction. The force there, F, does the work F s, and U drops by that much. So the force is the drop in U divided by the step. In symbols, F = −dU/dx. Read it as: the force is how steeply U changes as you move along x, with a minus sign because things are pushed downhill.",
+      "Test it. For a spring, U = ½ k x². Go from x to x + s, and x² grows by 2 x s, plus a speck s² that we can forget. So U grows by k x s in a step s, and its slope is k x. So the force is −k x, back toward the middle. For gravity near the ground, U = m g h has the same slope everywhere. So the force is m g, down, at any height.",
+    ] },
+    { kind: "ask", question: "Along a line, the potential energy of a ball falls from 8 J at x = 0 to 2 J at x = 3 m, in a straight line. What force acts on the ball?", answer: 0, options: [
+      { text: "2 N, toward larger x", why: "Right. It drops 6 joules in 3 meters, which is 2 newtons, and the push is downhill." },
+      { text: "2 N, toward smaller x", why: "The size is right, but that is uphill. Things are pushed toward lower potential energy." },
+      { text: "It changes, because U changes", why: "The force follows the steepness of U, not its value. A straight slope has the same steepness all along." },
+    ] },
+    { kind: "try", title: "Reading an energy valley", body: ["The curve is a rough sketch of the potential energy of two atoms, for each distance between them. The flat line is their total energy. The gap between the two is what they have as movement. Where the lines meet there is none left, and the atoms turn around. Raise the total from the bottom of the valley to above zero."],
+      demo: { plot: "atomvalley" },
+      saw: "At the bottom the slope is zero, so there is no force, and the atoms rest. With a little more energy they swing in and out between two turning points. The left wall is steep, so atoms pressed together push back hard. The right side is gentler, so they swing farther out than in. That is why most solids grow when they are heated. At zero or above, nothing turns them back, and the pair breaks up. The depth of the valley is the energy it takes to break the bond." },
+    { kind: "read", title: "Fields", body: [
+      "How does the Sun pull the Earth across empty space? One useful way to say it: the Sun changes the space around it, so that every point has an arrow saying what force a mass would feel there. That is a gravitational field, written g. Its size is the force on each kilogram. At the Earth's surface that is 9.8 N on every kilogram.",
+      "Then the problem splits in two. First, what field do the Sun and planets make? Each makes its own, and the arrows simply add. Second, how does a thing respond to the field where it is? Force is mass times field: F = m g.",
+      "Is the field only bookkeeping? For slow things it might be. But shake a charge, and a distant one feels it only later, when the news has crossed the gap at the speed of light. On the way, the energy is in the field. The same is true of gravity. In 2015 detectors first felt gravitational waves, sent out by two black holes that had merged more than a billion years before. So we take fields to be real.",
+    ] },
+    { kind: "read", title: "Adding numbers instead of arrows", body: [
+      "Adding arrows is a nuisance. There is a shortcut. Give each point a number instead: the potential energy a single kilogram would have there. This is called the potential, written φ (the Greek letter phi), and around a mass M it is φ = −G M / r. To find it for many masses, just add the numbers. No directions to worry about. A thing of mass m then has the potential energy U = m φ.",
+      "The field is then the slope of the potential. In space there are three slopes to find: along x, along y and along z. For each, you change one and hold the other two still. Mathematicians call these partial derivatives, and write them with a curly d: ∂φ/∂x is the slope along x alone. The arrow made of all three is called the gradient, written ∇φ. So the field is minus the gradient of the potential: g = −∇φ. It points down the steepest way. In the same way, force is minus the gradient of potential energy: F = −∇U.",
+      "Electricity works in just the same way, with charge in place of mass. There the potential is the energy for each unit of charge, and as long as the charges stay still, the electric field is E = −∇φ. The unit of this potential is printed on every battery: the volt. One volt is one joule for each coulomb of charge. So a 9 volt battery gives 9 joules to every coulomb that passes through it.",
+      "Join its two ends to two flat metal plates, 2 mm apart. Between wide plates the field is the same everywhere, as it was near the flat sheet of matter in the last lesson. So the potential climbs in an even slope: 9 volts in 0.002 m. The field is that slope, 9 ÷ 0.002 = 4,500 volts per meter. That is the same as 4,500 newtons on each coulomb. It points from the plus plate to the minus plate, down the slope.",
+    ] },
+    { kind: "number", question: "On a slanted board, the potential energy of a marble rises by 3 J for each meter you go east and by 4 J for each meter you go north. How large is the force on it along the board?", answer: 5, unit: "N", hint: "The force has two parts, one for each slope. They are at right angles, so add them as arrows.", why: "The parts are 3 N toward the west and 4 N toward the south, because the push is downhill. Together √(3² + 4²) = 5 N. Two slopes gave us an arrow." },
+    { kind: "read", title: "Check it: from the number back to the arrow", body: [
+      "Does the gradient of −G M / r really give back Newton's pull? Put the mass M at the origin, and stand at the point (x, y, z). Pythagoras in space says r² = x² + y² + z².",
+      "Take a small step s along x and hold y and z still. Then r² grows by 2 x s. But when r grows by a little, r² grows by 2 r times that little. So r grows by x s / r. And 1/r drops by that growth divided by r², as you found in the last lesson when climbing away from a planet. That makes x s / r³. So φ = −G M / r rises by G M x s / r³. Divide by the step s, put in the minus sign of the gradient, and you have the x part of the field:",
+      "gx = −G M x / r³",
+      "The y and z parts come out in the same way, with y and z on top. So the field is the arrow (x, y, z), which is as long as r, times the number −G M / r³. Its size is G M / r², and the minus sign turns it inward, toward the mass. Newton's law is back, direction and all.",
+      "This is how one finds the pull of something lumpy, such as a mountain. Cut it into small bits of mass, dm each, and add up plain numbers, φ = −∫ G dm / r, where r is the distance from the bit to you. Then take the three slopes. That is one sum. With arrows you would need three, one for each direction.",
+    ] },
+    { kind: "number", question: "A mass sits at the origin, and its G M is 250, with distances in meters and the field in N/kg. You are at the point x = 3, y = 4, z = 0. How large is the x part of the field? Leave out the sign.", answer: 6, unit: "N/kg", hint: "r = √(3² + 4²) = 5, so r³ = 125. Then G M x / r³.", why: "250 × 3 / 125 = 6, and it points back toward the mass. The y part is 250 × 4 / 125 = 8. Together they make √(6² + 8²) = 10, which is just 250 / 5², as Newton says." },
+    { kind: "try", title: "Potential and pull of a shell", body: ["Here is a hollow shell of matter, like an empty planet. One curve is the potential, the other the pull toward the center. Change the size of the shell and compare the slope of the first curve with the height of the second."],
+      demo: { plot: "shell" },
+      saw: "Outside, the potential rises as you leave, steeply at first, and the pull is strong where it is steep. The total mass stays the same, so the outside curves do not change with the size of the shell. Inside, the potential is flat. No slope, no pull." },
+    { kind: "ask", question: "You float inside that hollow planet, close to one wall. Why doesn't the near wall pull you in?", answer: 0, options: [
+      { text: "The far side has more matter in view, and that balances the closer wall exactly", why: "Right. Look along a narrow cone both ways. Twice as far, the cone meets 4 times the wall, and each part of it pulls a quarter as hard. For any force that falls off as distance squared, the two balance everywhere inside." },
+      { text: "The wall is too light to pull at all", why: "Every piece of it pulls. The surprise is that the pulls cancel." },
+      { text: "You are held at the center", why: "There is nothing at the center to hold you. You could float anywhere inside, and stay." },
+    ] },
+  ],
+  recap: [
+    "For conservative forces only the start and finish matter, and a round trip costs nothing.",
+    "Potential energy gives each place a number, and T + U stays constant.",
+    "A smooth track or a string steers but does no work.",
+    "Friction hides energy in the motion of atoms. The basic forces lose nothing.",
+    "Force is the slope of the potential energy, pointing downhill: F = −dU/dx, or F = −∇U in space.",
+    "A field is the force on each kilogram, or each unit of charge, at every point. It is minus the gradient of the potential.",
+    "What comes next: motion near the speed of light. Much later, electricity uses this same potential, measured in volts.",
+  ],
+};

@@ -1,15 +1,12 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "quiet";
+/**
+ * primary: the one main action, in orange. secondary: outlined. quiet: no box.
+ * dark and white: solid buttons for colored bands and art.
+ */
+type Variant = "primary" | "secondary" | "quiet" | "dark" | "white";
 
-const VARIANTS: Record<Variant, string> = {
-  primary: "bg-accent text-accent-ink hover:bg-accent-hover disabled:bg-raised disabled:text-muted",
-  secondary: "border border-line bg-surface text-ink hover:border-line-strong disabled:text-muted disabled:hover:border-line",
-  quiet: "text-muted hover:bg-raised hover:text-ink disabled:opacity-50",
-};
-
-export const buttonClass = (variant: Variant = "secondary", extra = "") =>
-  `inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3.5 text-sm font-medium transition-colors disabled:cursor-not-allowed ${VARIANTS[variant]} ${extra}`;
+export const buttonClass = (variant: Variant = "secondary", extra = "") => `btn btn-${variant} ${extra}`;
 
 export function Button({
   variant = "secondary",
@@ -29,7 +26,7 @@ export function IconButton({
       type="button"
       aria-label={label}
       title={label}
-      className={`inline-flex size-10 shrink-0 items-center justify-center rounded-md text-muted transition-colors hover:bg-raised hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
+      className={buttonClass("quiet", `size-11 shrink-0 !px-0 disabled:opacity-40 ${className}`)}
       {...props}
     />
   );
@@ -45,10 +42,10 @@ export function Switch({
   disabled?: boolean;
 }) {
   return (
-    <label className={`flex min-h-10 items-center justify-between gap-4 ${disabled ? "opacity-60" : "cursor-pointer"}`}>
+    <label className={`flex min-h-11 items-center justify-between gap-4 ${disabled ? "opacity-60" : "cursor-pointer"}`}>
       <span>
-        <span className="block text-sm font-medium">{label}</span>
-        {hint && <span className="block text-[13px] text-muted">{hint}</span>}
+        <span className="block text-base font-semibold">{label}</span>
+        {hint && <span className="block text-[15px] leading-snug text-muted">{hint}</span>}
       </span>
       <input
         type="checkbox"
@@ -60,7 +57,7 @@ export function Switch({
       />
       <span
         aria-hidden
-        className="relative h-6 w-10 shrink-0 rounded-full bg-line-strong transition-colors after:absolute after:left-0.5 after:top-0.5 after:size-5 after:rounded-full after:bg-surface after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-4 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
+        className="relative h-7 w-12 shrink-0 rounded-full bg-line-strong transition-colors after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-inverse after:transition-transform peer-checked:bg-accent peer-checked:after:translate-x-5 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-[var(--focus)]"
       />
     </label>
   );
@@ -74,16 +71,5 @@ export function MathSymbol({ text }: { text: string }) {
       {base}
       {sub && <sub className="text-[0.7em] not-italic">{sub}</sub>}
     </span>
-  );
-}
-
-export function Notice({ tone = "info", children }: { tone?: "info" | "danger"; children: ReactNode }) {
-  return (
-    <p
-      role={tone === "danger" ? "alert" : undefined}
-      className={`rounded-md px-3 py-2 text-sm ${tone === "danger" ? "border border-danger text-danger" : "bg-accent-soft text-ink"}`}
-    >
-      {children}
-    </p>
   );
 }

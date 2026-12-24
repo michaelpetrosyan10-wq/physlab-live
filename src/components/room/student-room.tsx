@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { Lab } from "@/components/lab/lab";
 import type { LabProgress } from "@/lib/lab/progress";
 import { Button, buttonClass } from "@/components/ui/controls";
@@ -13,44 +13,75 @@ import {
 } from "@/lib/rooms";
 import { StudentReporter } from "@/lib/rooms/reporter";
 import { loadStudent, newId, storeStudent, type StudentSession } from "@/lib/rooms/session";
+import { Board, Classroom } from "./classroom";
+import { spaced } from "./code";
 import { LinkBadge } from "./link-badge";
 
-function Message({ title, children }: { title: string; children?: ReactNode }) {
+interface MessageProps extends Pick<ComponentProps<typeof Classroom>, "light" | "rows"> {
+  title: string;
+  children?: ReactNode;
+}
+
+/** One message on the classroom's board, with the class sitting in front of it. */
+function Message({ title, light, rows, children }: MessageProps) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Header />
-      <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-4 pb-24">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {children}
-      </main>
+    <div className="relative">
+      <Header art />
+      <Classroom light={light} rows={rows} className="min-h-dvh">
+        <main className="mx-auto w-full max-w-[680px] px-4 pb-6 pt-[68px] sm:pt-20">
+          <Board>
+            <div className="flex min-h-56 flex-col justify-center px-4 pb-8 pt-6 sm:min-h-72 sm:px-10 sm:pb-10">
+              <h1 className="text-[34px] font-extrabold tracking-[-0.01em] sm:text-5xl">{title}</h1>
+              {children}
+            </div>
+          </Board>
+        </main>
+      </Classroom>
     </div>
   );
 }
 
-function Ended({ title, text }: { title: string; text: string }) {
+interface EndedProps extends MessageProps {
+  text: string;
+}
+
+function Ended({ text, ...message }: EndedProps) {
   return (
-    <Message title={title}>
-      <p className="mt-2 text-muted">{text}</p>
-      <div className="mt-6 flex gap-2">
-        <Link href="/" className={buttonClass("primary")}>Enter another code</Link>
-        <Link href="/#experiments" className={buttonClass()}>Browse experiments</Link>
+    <Message {...message}>
+      <p className="mt-3 max-w-[30em] text-lg sm:text-xl">{text}</p>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/" className={buttonClass("primary", "btn-large max-sm:w-full")}>Enter another code</Link>
+        <Link href="/#experiments" className={buttonClass("secondary", "btn-large max-sm:w-full")}>Browse experiments</Link>
       </div>
     </Message>
   );
 }
 
-const REJECTED: Record<Exclude<SaveResult, "ok">, [title: string, text: string]> = {
-  closed: ["This room has ended", "Your teacher closed the room, or it has been open for 12 hours."],
-  removed: ["You were removed from this room", "Talk to your teacher if you think this was a mistake."],
-  full: ["This room is full", "A room holds up to 60 students. Let your teacher know."],
+const REJECTED: Record<Exclude<SaveResult, "ok">, EndedProps> = {
+  closed: {
+    title: "This room has ended",
+    text: "Your teacher closed the room, or it has been open for 12 hours.",
+    light: "evening",
+    rows: "empty",
+  },
+  removed: {
+    title: "You were removed from this room",
+    text: "Talk to your teacher if you think this was a mistake.",
+    rows: "free-seat",
+  },
+  full: {
+    title: "This room is full",
+    text: "A room holds up to 60 students. Let your teacher know.",
+    rows: "class",
+  },
 };
 
 export function StudentRoom({ code }: { code: string }) {
   const hydrated = useHydrated();
   if (!isRoomCode(code)) {
-    return <Ended title="That code does not look right" text="Room codes are 6 digits, such as 482913." />;
+    return <Ended rows="empty" title="That code does not look right" text="Room codes are 6 digits, such as 482913." />;
   }
-  return hydrated ? <Room key={code} code={code} /> : <Message title="Opening the room" />;
+  return hydrated ? <Room key={code} code={code} /> : <Message rows="free-seat" title="Opening the room" />;
 }
 
 function Room({ code }: { code: string }) {
@@ -85,12 +116,13 @@ function Room({ code }: { code: string }) {
     };
   }, [code]);
 
-  if (rejected) return <Ended title={REJECTED[rejected][0]} text={REJECTED[rejected][1]} />;
-  if (gone && room) return <Ended title={REJECTED.closed[0]} text={REJECTED.closed[1]} />;
+  if (rejected) return <Ended {...REJECTED[rejected]} />;
+  if (gone && room) return <Ended {...REJECTED.closed} />;
   if (gone) {
     return (
       <Ended
-        title={`Room ${code} was not found`}
+        rows="empty"
+        title={`Room ${spaced(code)} was not found`}
         text={
           isDemoMode
             ? "This site is in demo mode, so rooms only open in the browser that created them."
@@ -101,8 +133,8 @@ function Room({ code }: { code: string }) {
   }
   if (!room || !service) {
     return (
-      <Message title="Opening the room">
-        {link === "offline" && <p className="mt-2 text-muted">Cannot reach the room yet. Still trying.</p>}
+      <Message rows="free-seat" title="Opening the room">
+        {link === "offline" && <p className="mt-3 text-lg sm:text-xl">Cannot reach the room yet. Still trying.</p>}
       </Message>
     );
   }
@@ -137,25 +169,27 @@ function Join({ code, onJoin }: { code: string; onJoin: (nickname: string) => vo
     if (nickname.trim()) onJoin(nickname.trim());
   };
   return (
-    <Message title={`Join room ${code}`}>
-      <form onSubmit={submit} className="mt-6">
-        <label htmlFor="nickname" className="font-medium">Your nickname</label>
-        <p id="nickname-hint" className="text-sm text-muted">
+    <Message rows="free-seat" title={`Join room ${spaced(code)}`}>
+      <form onSubmit={submit} className="mt-5">
+        <label htmlFor="nickname" className="text-xl font-bold">Your nickname</label>
+        <p id="nickname-hint" className="mt-0.5 text-muted">
           Your teacher sees this and may show it on the board. Leave out your last name.
         </p>
-        <input
-          id="nickname"
-          aria-describedby="nickname-hint"
-          autoFocus
-          autoComplete="off"
-          maxLength={NICKNAME_MAX}
-          value={nickname}
-          onChange={(e) => setNickname(e.target.value)}
-          className="mt-3 h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-lg"
-        />
-        <Button type="submit" variant="primary" className="mt-3 min-h-12 w-full text-base" disabled={!nickname.trim()}>
-          Join
-        </Button>
+        <div className="mt-4 flex gap-3 max-sm:flex-col">
+          <input
+            id="nickname"
+            aria-describedby="nickname-hint"
+            autoFocus
+            autoComplete="off"
+            maxLength={NICKNAME_MAX}
+            value={nickname}
+            onChange={(e) => setNickname(e.target.value)}
+            className="field h-14 w-full min-w-0 text-2xl font-bold"
+          />
+          <Button type="submit" variant="primary" className="btn-large min-h-14 sm:min-w-32" disabled={!nickname.trim()}>
+            Join
+          </Button>
+        </div>
       </form>
     </Message>
   );
@@ -197,7 +231,7 @@ function JoinedLab({ service, code, student, room, link, onRejected }: JoinedPro
         <p
           key={round}
           role="status"
-          className="notice pointer-events-none fixed left-1/2 top-16 z-40 rounded-md bg-ink px-4 py-2 text-sm font-medium text-page shadow-lg"
+          className="notice pointer-events-none fixed left-1/2 top-3 z-40 whitespace-nowrap rounded-2xl border-2 border-white bg-plate px-5 py-3 font-display text-lg font-bold text-white"
         >
           Your teacher sent a new setup
         </p>
@@ -208,12 +242,11 @@ function JoinedLab({ service, code, student, room, link, onRejected }: JoinedPro
         resume={resume}
         onProgress={onProgress}
         header={
-          <Header>
+          <Header art>
             <div className="ml-auto flex items-center gap-4">
               <LinkBadge link={link} />
-              <span className="hidden max-w-40 truncate text-sm md:block">
-                <span className="font-medium">{student.nickname}</span>
-                <span className="text-muted"> in {code}</span>
+              <span className="hidden max-w-64 truncate text-base md:block">
+                <span className="font-bold">{student.nickname}</span> in {spaced(code)}
               </span>
             </div>
           </Header>
