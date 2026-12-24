@@ -41,9 +41,9 @@ const MOLECULE = /^(?:(?:[HCNOS]|Fe|Cl|Na|CO)[₂-₉]*){2,}$/;
 
 /** False for words and molecules. */
 function isSymbols(letters: string): boolean {
-  // Next to a Greek letter or a mark two plain letters are never a word: "σex", "ik₁x".
-  const marked = /[₀-₉α-ωħΔΦΩ]/u.test(letters);
-  const runs = letters.replace(/_[A-Za-zα-ω]+/gu, "₀").match(/[A-Za-z]{2,}/g) ?? [];
+  // Next to a Greek letter or a mark two plain letters are never a word: "σex", "ik₁x", "dg_I".
+  const plain = letters.replace(/_[A-Za-zα-ω]+/gu, "₀"), marked = /[₀-₉α-ωħΔΦΩ]/u.test(plain);
+  const runs = plain.match(/[A-Za-z]{2,}/g) ?? [];
   return !MOLECULE.test(letters) && runs.every((run) => PRODUCT.test(run) || (marked && run.length === 2));
 }
 

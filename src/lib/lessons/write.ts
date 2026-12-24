@@ -9,6 +9,11 @@ export const lesson = (
 
 export const read = (title: string, ...body: string[]): Step => ({ kind: "read", title, body });
 
+/** `lines` are [what we do, why, and maybe a question to ask before it is shown]. */
+export const work = (title: string, body: string[], lines: [does: string, why: string, ask?: string][], end?: string): Step => ({
+  kind: "work", title, body, lines: lines.map(([does, why, first]) => ({ do: does, why, ...(first && { ask: first }) })), ...(end && { end }),
+});
+
 export const ask = (question: string, answer: number, options: [text: string, why: string][]): Step => ({
   kind: "ask", question, answer, options: options.map(([text, why]) => ({ text, why })),
 });

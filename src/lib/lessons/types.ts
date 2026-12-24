@@ -15,8 +15,19 @@ export type Demo =
   | { widget: WidgetId }
   | { plot: PlotId };
 
+export interface WorkLine {
+  /** One small move: "20 / 5 = 4 m/s every second". */
+  do: string;
+  /** Why we may do this, or where a number comes from. */
+  why: string;
+  /** A question to think about before the line is shown. */
+  ask?: string;
+}
+
 export type Step =
   | { kind: "read"; title: string; body: string[] }
+  /** A calculation or a train of thought, shown one line at a time, each line with its reason. */
+  | { kind: "work"; title: string; /** What is given and what we want to know. */ body: string[]; lines: WorkLine[]; /** What came out, in plain words. */ end?: string }
   | { kind: "try"; title: string; body: string[]; demo: Demo; /** What the student should have seen. */ saw: string }
   | { kind: "ask"; question: string; options: { text: string; why: string }[]; answer: number }
   | { kind: "number"; question: string; answer: number; unit: string; hint: string; why: string };

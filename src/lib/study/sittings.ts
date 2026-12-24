@@ -12,13 +12,14 @@ export interface Sitting {
 /** What a sitting aims for. */
 const MINUTES = 12;
 /** Extra seconds for thinking, working out or playing, on top of reading. */
-const EXTRA = { read: 0, ask: 30, number: 75, try: 90 };
+const EXTRA = { read: 0, work: 40, ask: 30, number: 75, try: 90 };
 const WORDS_PER_SECOND = 2.6;
 
 const words = (text: string) => text.split(/\s+/).length;
 function seconds(step: Step): number {
   const text =
     step.kind === "read" ? step.body.join(" ")
+    : step.kind === "work" ? [...step.body, ...step.lines.flatMap((line) => [line.do, line.why]), step.end ?? ""].join(" ")
     : step.kind === "try" ? `${step.body.join(" ")} ${step.saw}`
     : step.kind === "number" ? `${step.question} ${step.why}`
     // Nobody reads the reply to every choice.

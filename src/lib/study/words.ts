@@ -19,6 +19,7 @@ export interface Word {
 /** Everything a reader sees in a step. */
 export const textsOf = (step: Step): string[] =>
   step.kind === "read" ? [step.title, ...step.body]
+  : step.kind === "work" ? [step.title, ...step.body, ...step.lines.flatMap((line) => [line.do, line.why, line.ask ?? ""]), step.end ?? ""]
   : step.kind === "try" ? [step.title, ...step.body, step.saw]
   : step.kind === "number" ? [step.question, step.hint, step.why]
   : [step.question, ...step.options.flatMap((o) => [o.text, o.why])];
@@ -80,7 +81,7 @@ export function wordsOf(lesson: Lesson, course: readonly Lesson[]): Word[] {
     const first = (sign: RegExp, steps = course[at].steps) => steps.find((step) => textsOf(step).some((t) => sign.test(t)));
     const explained =
       heading ? course[at].steps.find((step) => nameOf(step) === heading)
-      : (symbol ? first(naming(joined), course[at].steps.filter(({ kind }) => kind === "read")) : undefined) ?? first(pattern);
+      : (symbol ? first(naming(joined), course[at].steps.filter(({ kind }) => kind === "read" || kind === "work")) : undefined) ?? first(pattern);
     known.meanings.push({ means, slug, title: course[at].title, ...(explained && { at: keyOf(explained) }) });
     words.set(id, known);
   };

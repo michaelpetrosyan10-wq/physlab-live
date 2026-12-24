@@ -1,12 +1,18 @@
 import type { Lesson } from "../types";
 
 export const LESSON: Lesson = {
-  slug: "momentum", title: "Momentum", question: "What stays the same in every collision?", minutes: 48,
+  slug: "momentum", title: "Momentum", question: "What stays the same in every collision?", minutes: 87,
   description: "Learn conservation of momentum with colliding carts, recoil and rockets, why symmetry demands it, and what light has to do with it.",
   steps: [
     { kind: "read", title: "Push and you are pushed", body: [
-      "Newton's third law: when one thing pushes another, it is pushed back equally hard in the opposite direction. Stand on a skateboard and shove a wall, and you roll away.",
+      "Newton's third law: when one thing pushes another, it is pushed back equally hard in the opposite direction. Stand on a skateboard and shove a wall, and you roll away. Something must have pushed you, and only the wall was there.",
+      "How can a wall push? It does what the table did under the book in the last lesson. It is like a very stiff spring. It gives way by far less than you can see, and presses back.",
+      "And how do we know that it is equally hard? Take two spring scales and hook one into the other. Let a strong person pull at one end and a weak one at the other. However they try, both scales always show the same number.",
+    ] },
+    { kind: "read", title: "Two pushes on two things", body: [
       "But if every push has an equal and opposite partner, why don't the two cancel, so that nothing ever moves? Because they act on two different things. Your push acts on the wall. The wall's push acts on you. To find out how you move, add up the forces on you, and only one of the two is among them.",
+      "Put in numbers. You have 60 kg and push the wall with 30 N. Then the wall pushes you with 30 N, and nothing else pushes you along the floor. So your acceleration is 30 / 60 = 0.5 m/s², away from the wall.",
+      "The wall gets 30 N as well. But it stands fast in the ground, so those 30 N would have to move the whole Earth.",
     ] },
     { kind: "ask", question: "A loaded truck and a small car crash head-on. During the crash, which of them is pushed harder?", answer: 1, options: [
       { text: "The car, because the truck is so much heavier", why: "The car comes off far worse, but not because its push is larger. Pushes come in equal pairs. Ask what the same push does to a small mass." },
@@ -19,29 +25,55 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "What one gains, the other loses", body: [
       "Two carts crash. For a short time t, the first pushes the second with a force F. By the third law, the second pushes the first with −F. The minus sign means the other direction.",
-      "Newton's second law says how fast a push changes the momentum of a thing. Momentum is mass times velocity:",
+      "What do these pushes do? Newton's second law says how fast a push changes the momentum of a thing. Momentum is mass times velocity:",
       "p = m v",
-      "Its unit has no short name. We say kilogram meters per second, kg·m/s. The force is the change of momentum in each second, so a push F lasting t seconds changes it by F t. So during the crash the second cart gains F t and the first gains −F t. Add the two changes and you get zero.",
-      "That holds in every instant of the crash, even if the force jumps about wildly. So the total never changes:",
+      "Its unit has no short name. We say kilogram meters per second, kg·m/s.",
+      "The force is the change of momentum in each second, so a push F lasting t seconds changes it by F t. A push of 40 N brings 40 kg·m/s in one second, 80 in two seconds, and only 4 in a tenth of a second.",
+      "So during the crash the second cart gains F t and the first gains −F t. The time t is the same for both, because they touch each other equally long. Add the two changes and you get zero.",
+    ] },
+    { kind: "work", title: "A crash in three moments", body: [
+      "But a real push is not steady. It grows as the carts squeeze each other, and fades as they part. Let us follow such a crash. A 2 kg cart at 3 m/s runs into a 4 kg cart at rest. They push each other for three short moments of 0.01 seconds each, with 100 N, then 300 N, then 200 N.",
+    ], lines: [
+      { do: "Before: 2 × 3 = 6 and 4 × 0 = 0. Total 6", why: "The momentum of each cart, mass times velocity, in kg·m/s." },
+      { do: "First moment: 5 and 1. Total 6", why: "100 N for 0.01 seconds is 100 × 0.01 = 1. The second cart gains 1, and the first loses 1, because it is pushed back just as hard." },
+      { do: "Second moment: 2 and 4. Total 6", why: "300 × 0.01 = 3. One gains 3, the other loses 3.", ask: "Now the push is three times as hard. What happens to the total?" },
+      { do: "Third moment: 0 and 6. Total 6", why: "200 × 0.01 = 2." },
+      { do: "After: the second cart goes at 6 / 4 = 1.5 m/s", why: "Momentum is mass times velocity, so divide it by the mass to get the velocity. The first cart has none left and stands still." },
+    ], end: "That holds in every instant of the crash, even if the force jumps about wildly. Cut the crash into moments as short as you like. What one cart gains in a moment, the other loses in the same moment." },
+    { kind: "read", title: "The total never changes", body: [
+      "So the total never changes:",
       "m₁ v₁ + m₂ v₂ = constant",
+      "The small numbers are only labels. m₁ and v₁ belong to the first cart, m₂ and v₂ to the second. “Constant” means that the sum is one and the same number at every moment.",
       "In words: the mass of the first times its velocity, plus the mass of the second times its velocity, is the same before, during and after. We say that momentum is conserved.",
-      "Momentum has a direction. If motion to the right counts as plus, motion to the left counts as minus.",
+      "Momentum has a direction. If motion to the right counts as plus, motion to the left counts as minus. So two equal carts that rush toward each other at the same speed have the total zero, though both of them move.",
     ] },
     { kind: "try", title: "Crash some carts", body: ["Run the collision, then change the bounciness and masses. Watch the number for the total momentum."],
       demo: { module: "collision", params: { mass1: 3, mass2: 1, bounciness: 1, velocity1: 2, velocity2: 0 }, sliders: ["mass1", "mass2", "bounciness"] },
       saw: "The total momentum is the same before and after, every time. The movement energy stays the same only when the carts are perfectly bouncy." },
-    { kind: "read", title: "Work one through: two carts meet", body: [
+    { kind: "work", title: "Work one through: two carts meet", body: [
       "A 3 kg cart rolls to the right at 2 m/s. A 1 kg cart comes toward it, to the left, also at 2 m/s. They stick together. What happens then?",
-      "First choose which way is plus. Say right. Then the small cart's velocity is −2 m/s. Forgetting that minus is the most common mistake in problems like this.",
-      "Next, the total before the crash: 3 × 2 + 1 × (−2) = 6 − 2 = 4, in kg·m/s.",
-      "Afterward there is one lump of 3 + 1 = 4 kg, moving at some speed v. The total has not changed, so 4 v = 4, and v = 1 m/s. It came out plus, so the lump goes on to the right.",
-      "Why could we skip the crash itself? Because its pushes come in a pair and add nothing to the total. Check it: the big cart went from 2 to 1 and lost 3 × 1 = 3. The small one went from −2 to 1 and gained 1 × 3 = 3.",
-    ] },
+    ], lines: [
+      { do: "Right is plus: 2 m/s and −2 m/s", why: "First choose which way is plus. Say right. Then the small cart's velocity is −2 m/s. Forgetting that minus is the most common mistake in problems like this." },
+      { do: "Before: 3 × 2 + 1 × (−2) = 6 − 2 = 4 kg·m/s", why: "Next, the total before the crash: the momentum of one plus the momentum of the other." },
+      { do: "After: one lump of 3 + 1 = 4 kg, with 4 v", why: "They stick, so afterward there is one lump, moving at some speed v. Its momentum is its mass times v." },
+      { do: "4 v = 4, so v = 1 m/s", why: "The total has not changed.", ask: "How large must the total be after the crash?" },
+      { do: "It goes on to the right", why: "v came out plus, and plus is to the right." },
+      { do: "Check: −3 for the big cart, +3 for the small one", why: "The big cart went from 2 to 1 and lost 3 × 1 = 3. The small one went from −2 to 1. That is a change of 3 m/s, so it gained 1 × 3 = 3." },
+    ], end: "Why could we skip the crash itself? Because its pushes come in a pair and add nothing to the total." },
     { kind: "number", question: "A 2 kg cart at 3 m/s hits a 1 kg cart at rest and they stick. How fast do they move together?", answer: 2, unit: "m/s", hint: "Total momentum before is 2 × 3. Divide by the total mass.", why: "6 / 3 = 2 m/s. We never had to ask how strong the push was or how long it lasted." },
     { kind: "read", title: "A whole crowd of things", body: [
-      "Now take a million particles, all pushing on each other. Every push inside the crowd has a partner, equal and opposite. In the total they all cancel, pair by pair. Only pushes from outside are left. So the total outside force tells you how fast the total momentum changes. No outside force, no change.",
+      "Now take a million particles, all pushing on each other. Every push inside the crowd has a partner, equal and opposite. In the total they all cancel, pair by pair.",
+      "See it with three. A pushes B with 5 N, so B pushes A with −5 N. B pushes C with 2 N, so C pushes B with −2 N. And if A and C push each other, that is one more pair. Add up all these pushes, and you get zero. With a million particles the list is only longer.",
+      "Only pushes from outside are left. So the total outside force tells you how fast the total momentum changes. That is F = dp/dt once more, now for the whole crowd. No outside force, no change.",
+    ] },
+    { kind: "read", title: "Does the Earth fall toward the ball?", body: [
       "Drop a ball and its momentum grows. Is that a problem? No, the Earth pulls it from outside. If you count the Earth as part of the crowd, the total stays fixed. The Earth rises to meet the ball, but it is so heavy that nobody will ever notice.",
-      "Momentum is an arrow, so there are really three laws, one for each direction. If the only outside force points down, the sideways momentum is still conserved, and that alone is often enough.",
+      "How far does it rise? The two get equal and opposite momentum. The Earth has 6 × 10²⁴ times the mass of a 1 kg ball, so it moves that many times more slowly, and less far. While the ball falls 5 m, the Earth comes up by less than a billionth of the width of an atom's core.",
+    ] },
+    { kind: "read", title: "One law for each direction", body: [
+      "Momentum is an arrow, so there are really three laws, one for each direction. This goes back to the last lesson: a push across changes only the motion across.",
+      "If the only outside force points down, the sideways momentum is still conserved, and that alone is often enough.",
+      "Think of a firework that bursts high in the air. The pieces fly off to all sides, and gravity pulls every one of them down. But nothing outside pushes them across. So however it bursts, their momenta across add up to what the firework had across just before.",
     ] },
     { kind: "ask", question: "A book lies on a table. The Earth pulls it down with 10 N. By the third law, what is the partner of that pull?", answer: 0, options: [
       { text: "The book pulls the Earth up with 10 N", why: "Right. The two partners are always the same kind of pull or push between the same two things, here gravity between the Earth and the book." },
@@ -54,39 +86,107 @@ export const LESSON: Lesson = {
       { text: "It drops", why: "Right. Rain brings mass but no sideways momentum. The same m v is now shared by more mass, so v goes down." },
     ] },
     { kind: "read", title: "Watching from a train", body: [
-      "Play table tennis on a train that runs perfectly smoothly, and the ball behaves just as it does at home. Without looking out, no experiment in the carriage will tell you how fast you are going. Galileo saw this for ships. It fits Newton's laws, which speak only of changes in velocity. A steady extra speed, added to everything, changes no changes. This is called the principle of relativity, and a later lesson takes it much further.",
-      "This is a useful tool. You may watch any crash from any steadily moving train, and the laws must still work. To change over, subtract the train's velocity from every velocity. A cart going at 5 m/s, seen from a train going the same way at 2 m/s, goes at 3.",
-      "The total momentum is then a different number. It is smaller by the whole mass times the speed of the train. But it is smaller by the same amount before and after the crash. So if it is conserved for people on the ground, it is conserved for you as well.",
+      "Play table tennis on a train that runs perfectly smoothly, and the ball behaves just as it does at home. Without looking out, no experiment in the carriage will tell you how fast you are going. Galileo saw this for ships.",
+      "It fits Newton's laws, which speak only of changes in velocity. A steady extra speed, added to everything, changes no changes. Say you hit the ball on the train, and it goes from 1 m/s to 4 m/s. That is a change of 3. The train does 30 m/s. For people on the ground the ball goes from 31 to 34. That is a change of 3 as well, in the same time. So both need the same force to explain it.",
+      "This is called the principle of relativity, and a later lesson takes it much further.",
     ] },
+    { kind: "work", title: "Change over to the train", body: [
+      "This is a useful tool. You may watch any crash from any steadily moving train, and the laws must still work. Try it: a 1 kg cart at 5 m/s hits a 4 kg cart at rest, and they stick. On the ground the total is 5 and the mass is 5 kg, so they go on at 5 / 5 = 1 m/s. You sit in a train that goes the same way at 2 m/s.",
+    ], lines: [
+      { do: "The first cart: 5 − 2 = 3 m/s", why: "To change over, subtract the train's velocity from every velocity. A cart going at 5 m/s, seen from a train going the same way at 2 m/s, goes at 3. In each second it gets 5 m farther and you get 2." },
+      { do: "The second cart: 0 − 2 = −2 m/s", why: "It stands on the ground, and for you it slides backward, as houses and trees do.", ask: "The second cart is at rest on the ground. What does it do for you?" },
+      { do: "Total before: on the ground 5, for you 1 × 3 + 4 × (−2) = −5", why: "The total momentum is then a different number." },
+      { do: "The difference: (1 + 4) × 2 = 10", why: "Each kilogram loses 2 when we change over. So the total is smaller by the whole mass times the speed of the train." },
+      { do: "Total after: on the ground 5, for you 5 × (1 − 2) = −5", why: "The mass is the same as before, so the total is again smaller by 10." },
+    ], end: "It is smaller by the same amount before and after the crash. So if momentum is conserved for people on the ground, it is conserved for you as well." },
     { kind: "read", title: "Momentum from pure symmetry", body: [
-      "Can we get to momentum without the third law? Put a squeezed spring between two identical blocks at rest and let it go. Left and right are alike in every way. So there is no reason for one block to leave faster than the other. They part at equal speeds.",
+      "Can we get to momentum without the third law? If a second road, quite different from the first, leads to the same place, we can trust the place much more. This road uses only one thought: what is alike must behave alike.",
+      "Put a squeezed spring between two identical blocks at rest and let it go. Left and right are alike in every way. So there is no reason for one block to leave faster than the other. They part at equal speeds.",
       "Now the reverse. Two identical lumps of clay fly at each other, each at speed v, and stick. By the same argument they must stop dead. If they drifted left, why not right?",
-      "Watch that crash from a train that keeps pace with one of the lumps. That lump now seems to stand still. The other comes in at 2 v. After the crash the double lump, at rest on the ground, moves past you at v. So one unit of mass at speed 2 v has become two units at speed v. Before: m × 2 v. After: 2 m × v. The product is the same.",
+      "That does not sound like much. But now watch the same crash from a train.",
     ] },
+    { kind: "work", title: "The same crash from the train", body: [
+      "Two lumps of mass m fly at each other, each at speed v, and stop dead. Your train keeps pace with one of the lumps, the one that goes to the right. So the train does v to the right as well.",
+    ], lines: [
+      { do: "Your lump: v − v = 0", why: "That lump now seems to stand still." },
+      { do: "The other lump: −v − v = −2 v", why: "It goes to the left, so its velocity is −v on the ground. Subtract the v of the train. The other comes in at 2 v." },
+      { do: "The double lump after the crash: 0 − v = −v", why: "At rest on the ground, it moves past you at v.", ask: "On the ground the two lumps have stopped. What do you see?" },
+      { do: "Before: m × 2 v. After: 2 m × v", why: "One unit of mass at speed 2 v has become two units at speed v. We leave out the minus signs, since both go the same way." },
+      { do: "2 m v = 2 m v", why: "The product is the same." },
+    ], end: "Mass times velocity has come through the crash unchanged. And we have not said a word about forces." },
     { kind: "number", question: "Two equal lumps fly at each other, each at 3 m/s, and stick. You ride in a train that keeps pace with one of them. How fast does the stuck pair move past you?", answer: 3, unit: "m/s", hint: "First ask what the pair does as seen from the ground. Then ask how fast you are moving.", why: "On the ground the pair stands still, and you go past it at 3 m/s. For you, one lump at 6 m/s has become two lumps at 3 m/s: twice the mass, half the speed. We need just that in the next step." },
-    { kind: "read", title: "Unequal blocks", body: [
-      "Those lumps were equal. What about one block against two? Set three equal blocks A, B and C in a row on smooth ice. Put the squeezed spring between A and B. Put sticky tape on C, facing B, with a tiny gap between them.",
-      "Let the spring go. A and B are equal, so A leaves to the left at speed v and B to the right at speed v. A moment later B hits C, which is at rest, and sticks. We have just seen from the train what that does: one block at some speed becomes two blocks at half that speed.",
-      "So a single block and a double one, pushed apart from rest, leave at v and ½ v. That is m × v to the left and 2 m × ½ v to the right. The products match again. Go on adding blocks like this and you get m v for any masses.",
-      "We used no third law, but we did assume two things. Two equal blocks together count as exactly twice the mass. And changing trains means simply adding or subtracting a speed. Only experiment can say if that is so. For everyday things it is.",
+    { kind: "work", title: "Unequal blocks", body: [
+      "Those lumps were equal. What about one block against two? Set three equal blocks A, B and C in a row on smooth ice. Put the squeezed spring between A and B. Put sticky tape on C, facing B, with a tiny gap between them. Let the spring go.",
+    ], lines: [
+      { do: "A leaves to the left at v, B to the right at v", why: "A and B are equal, so they part at equal speeds." },
+      { do: "B hits C and sticks: together ½ v", why: "C is at rest. We have just seen from the train what that does: one block at some speed becomes two blocks at half that speed.", ask: "B runs into C, which is at rest. How fast do the two go on?" },
+      { do: "So one block at v, and a double block at ½ v", why: "The gap was tiny, so B and C were as good as one block from the start. In the end the spring has pushed a single block and a double one apart from rest." },
+      { do: "m × v to the left, 2 m × ½ v to the right", why: "The products match again." },
+    ], end: "Twice the mass, half the speed. Go on adding blocks like this and you get m v for any masses." },
+    { kind: "work", title: "Going deeper: one block against three", body: [
+      "How do you go on adding blocks? Let us do one more, to see it. First we need to know what happens when a single block runs into a double one at rest.",
+    ], lines: [
+      { do: "Film backward: one at v and two at ½ v meet and stop", why: "Take the last result, a spring that pushes a single block and a double one apart, and run the film backward. The two come together, press the spring flat, and stand still. Let a latch hold the spring, and the three are one lump." },
+      { do: "From the train: the double one at rest, the single one at v + ½ v = 3/2 v", why: "Now ride along with the double block. It goes at ½ v, and the single one comes the other way." },
+      { do: "After the crash: three blocks at ½ v", why: "On the ground they stand still, so from the train they go past at the speed of the train." },
+      { do: "A third of the speed: ½ v is a third of 3/2 v", why: "So one block that runs into two at rest goes on with them at a third of its speed.", ask: "The single block came with 3/2 v. How does ½ v compare with that?" },
+      { do: "Spring again: A at v, and three blocks at ⅓ v", why: "Now put a double block in the place of C, with a small spring and a latch to catch B. B sets off at v, hits the double block, and the three go on at a third of v." },
+      { do: "m × v to the left, 3 m × ⅓ v to the right", why: "Again the products match." },
+    ], end: "With this result you can do four blocks, and so on. Every time, mass times velocity is the same on both sides." },
+    { kind: "read", title: "What we had to assume", body: [
+      "We used no third law, but we did assume two things. Two equal blocks together count as exactly twice the mass. And changing trains means just adding or subtracting a speed. (Whoever goes on to three blocks and more also takes it that a film of the blocks may run backward.)",
+      "Only experiment can say if that is so. For everyday things it is.",
     ] },
-    { kind: "try", title: "Solve a bounce from a train", body: [
-      "A 1 kg cart at 3 m/s hits a 2 kg cart at rest, and they bounce perfectly. What are the speeds after? The trick is to choose the train from which the total momentum is zero. On the ground it is 3, and the total mass is 3 kg. A train at 1 m/s takes 3 × 1 off the total, so ride along at 1 m/s. From there the carts come in at 2 and at −1. The momenta are 2 and −2, and the total is zero.",
-      "After the bounce the total must still be zero. So the carts must again go opposite ways, the light one twice as fast as the heavy one. And in a perfect bounce no movement energy is lost, so the speeds can be neither larger nor smaller than before. The carts cannot pass through each other, so only one answer is left: each keeps its speed and turns around, −2 and 1. Step off the train by adding 1 to each. Now run it and see.",
-    ],
+    { kind: "work", title: "A train where the total is zero", body: [
+      "Trains can also solve problems. A 1 kg cart at 3 m/s hits a 2 kg cart at rest, and they bounce perfectly. What are the speeds after?",
+      "Now there are two unknown speeds, and the total momentum is only one number. The trick is to choose the train from which the total momentum is zero.",
+    ], lines: [
+      { do: "On the ground: total 1 × 3 = 3, mass 1 + 2 = 3 kg", why: "The second cart is at rest and adds no momentum, but it adds its mass." },
+      { do: "Ride along at 1 m/s", why: "A train at 1 m/s takes 1 off every velocity, and so 3 × 1 off the total. That leaves zero.", ask: "Each 1 m/s of the train takes away the whole mass times 1. How fast must it go to take away all 3?" },
+      { do: "The carts come in at 3 − 1 = 2 and 0 − 1 = −1 m/s", why: "Subtract the speed of the train from both." },
+      { do: "The momenta are 1 × 2 = 2 and 2 × (−1) = −2", why: "The total is zero, as we wanted." },
+    ], end: "From here the crash looks as even as it can be: two equal and opposite momenta meet." },
+    { kind: "work", title: "The bounce, seen from there", body: [
+      "Stay on this train. The carts come in at 2 and −1 m/s. How do they leave?",
+    ], lines: [
+      { do: "The total is still zero", why: "After the bounce the total must still be zero. So m v is equally large for both, and the carts must again go opposite ways, the light one twice as fast as the heavy one." },
+      { do: "Movement energy: ½ × 1 × 2² + ½ × 2 × 1² = 2 + 1 = 3 J", why: "This is ½ m v² for both. In a perfect bounce no movement energy is lost. So afterward it must be 3 J again." },
+      { do: "At 4 and 2 m/s: 12 J. At 1 and ½ m/s: 0.75 J", why: "The light one twice as fast as the heavy one: there are many speeds like that. But they give a wrong energy. So the speeds can be neither larger nor smaller than before." },
+      { do: "Left over: 2 and −1, or −2 and 1", why: "These are the only two ways to have the old speeds and the total zero.", ask: "Which velocities have the right sizes and a total momentum of zero?" },
+      { do: "−2 and 1 m/s", why: "The first way is how they came in. It would mean that the carts pass through each other, and they cannot. So only one answer is left: each keeps its speed and turns around." },
+      { do: "On the ground: −2 + 1 = −1 and 1 + 1 = 2 m/s", why: "Step off the train by adding 1 to each." },
+    ] },
+    { kind: "try", title: "Solve a bounce from a train", body: ["We expect that the light cart comes back at 1 m/s and the heavy one leaves at 2 m/s. Now run it and see. Then choose other masses, find the train with the total zero, and work out the bounce before you run it."],
       demo: { module: "collision", params: { mass1: 1, mass2: 2, bounciness: 1, velocity1: 3, velocity2: 0 }, sliders: ["mass1", "mass2", "velocity2", "bounciness"] },
       saw: "The orange cart comes back at 1 m/s and the green one leaves at 2 m/s, as we worked out: −2 + 1 = −1, and 1 + 1 = 2. The momentum is 3 before, and −1 + 4 = 3 after." },
     { kind: "read", title: "Put it to the test", body: [
       "An argument is not a fact. To check it we need carts without friction. Teachers use an air track: a long rail full of tiny holes, with air blowing out, so that the carts float on a thin cushion.",
-      "Tie two carts together with a squeezed spring between them and burn the thread. Do you need a clock? Not even that. Equal carts, let go in the middle, should hit the two ends at the same moment, and you hear one click. If one cart has twice the mass, it should go half as fast. So start at a point where the light cart has twice as far to go. One click again.",
-      "It works for springs, magnets, glue and small explosions, always with the same m v. It also gives you a way to compare masses without any scales: let two things push each other apart, and see how fast each one goes.",
-      "That even tells us what “equal mass” means for a block of copper and a block of aluminum, which are not alike at all. Call the masses equal if the two fly apart at equal speeds. Then nature still has to play along. The same two blocks must also stop dead when they meet head-on at equal speeds and stick. They do. No rule of logic says that they must. We know it from trying.",
+      "Tie two carts together with a squeezed spring between them and burn the thread. Do you need a clock? Not even that. Equal carts, let go in the middle, should hit the two ends at the same moment, and you hear one click.",
+      "If one cart has twice the mass, it should go half as fast. So start at a point where the light cart has twice as far to go. On a track of 3 m that is 2 m for the light cart and 1 m for the heavy one. Twice the way at twice the speed takes the same time. One click again.",
+      "It works for springs, magnets, glue and small explosions, always with the same m v.",
+    ] },
+    { kind: "read", title: "What does “equal mass” mean?", body: [
+      "It also gives you a way to compare masses without any scales: let two things push each other apart, and see how fast each one goes. If one goes three times as fast, it has a third of the mass.",
+      "That even tells us what “equal mass” means for a block of copper and a block of aluminum, which are not alike at all. Call the masses equal if the two fly apart at equal speeds.",
+      "Then nature still has to play along. The same two blocks must also stop dead when they meet head-on at equal speeds and stick. They do. No rule of logic says that they must. We know it from trying.",
     ] },
     { kind: "number", question: "An air track is 2 m long. A 1 kg cart and a 3 kg cart start at one place and are pushed apart by a spring. Both should hit the ends of the track at the same time. How far must the start be from the end that the light cart runs to?", answer: 1.5, unit: "m", hint: "The light cart goes 3 times as fast, so in the same time it goes 3 times as far.", why: "Split 2 m into 4 equal parts. The light cart covers 3 of them, 1.5 m, while the heavy one covers 1, 0.5 m." },
-    { kind: "read", title: "What happens to the energy?", body: [
-      "Movement energy is ½ m v². Let a lump at speed v hit an equal lump at rest and stick. The two go on at ½ v. The mass that moves has doubled, but the square of the speed has dropped to a quarter. Twice a quarter is a half. So half of the energy has gone from the movement we can see. It is now heat, sound and bent clay.",
-      "Hard steel balls lose very little. They squeeze a tiny bit, like stiff springs, and spring back. A perfect bounce, with no movement energy lost, is called elastic. The bounciness in the experiment is the speed at which the carts part, divided by the speed at which they met. It is 1 for elastic and 0 for sticking.",
-      "Now go down to single atoms. When two atoms of helium meet gently, the bounce is perfectly elastic. It has to be. Heat is the jiggling of atoms, and a single atom has no smaller parts that can jiggle a little. In a harder crash an atom can take up energy inside itself or give off light, but only in certain fixed amounts. Then movement energy is lost after all. Momentum never is, if you count the light.",
+    { kind: "work", title: "What happens to the energy?", body: [
+      "Momentum comes through every crash unchanged. Does the movement energy as well? Movement energy is ½ m v². Let a lump at speed v hit an equal lump at rest and stick. We know that the two go on at ½ v.",
+    ], lines: [
+      { do: "Before: ½ × 2 × 6² = 36 J", why: "Try it with numbers first. A lump of 2 kg comes in at 6 m/s." },
+      { do: "After: ½ × 4 × 3² = 18 J", why: "Now 4 kg go on at 3 m/s. The momentum is 12 before and 12 after, but half of the movement energy is missing." },
+      { do: "The mass counts 2 times, the speed squared ¼ times", why: "Is it always half? The mass that moves has doubled, but the square of the speed has dropped to a quarter, because ½ × ½ = ¼.", ask: "For any lump: the speed drops to a half. What happens to its square?" },
+      { do: "2 × ¼ = ½", why: "Twice a quarter is a half. So half of the energy has gone from the movement we can see." },
+    ], end: "It is now heat, sound and bent clay. Could momentum hide there too? No. The jiggling atoms of the warm clay move in all directions, and as many to the left as to the right. So their momenta cancel. But their energies have no direction, and all add up." },
+    { kind: "read", title: "Perfect bounces", body: [
+      "Hard steel balls lose very little. They squeeze a tiny bit, like stiff springs, and spring back. A perfect bounce, with no movement energy lost, is called elastic.",
+      "The bounciness in the experiment is the speed at which the carts part, divided by the speed at which they met. It is 1 for elastic and 0 for sticking.",
+      "Look back at our bounce. The carts met at 3 m/s, for one did 3 and the other stood still. Afterward they went at −1 and 2: in each second one got 1 m to the left and the other 2 m to the right. So they moved apart at 3 m/s. And 3 / 3 is 1. Had they parted at only 1.5 m/s, the bounciness would be 0.5.",
+    ] },
+    { kind: "read", title: "When single atoms bounce", body: [
+      "Now go down to single atoms. When two atoms of helium meet gently, the bounce is perfectly elastic. It has to be. The lost energy of a lump goes into heat, and heat is the jiggling of atoms. A single atom has no smaller parts that can jiggle a little.",
+      "In a harder crash an atom can take up energy inside itself or give off light, but only in certain fixed amounts. Then movement energy is lost after all. Momentum never is, if you count the light.",
     ] },
     { kind: "number", question: "A 1 kg lump at 4 m/s hits a 3 kg lump at rest and they stick. How much movement energy turns into other forms?", answer: 6, unit: "J", hint: "Find the speed after from momentum. Then compare ½ m v² before and after.", why: "They go on at 4 ÷ 4 = 1 m/s. Before: ½ × 1 × 16 = 8 joules. After: ½ × 4 × 1 = 2. So 6 joules became heat, sound and bending." },
     { kind: "ask", question: "A gliding puck hits an identical puck at rest, straight on, and the bounce is perfectly elastic. What happens?", answer: 0, options: [
@@ -96,32 +196,76 @@ export const LESSON: Lesson = {
     ] },
     { kind: "number", question: "A 60 kg skater at rest throws a 3 kg ball forward at 10 m/s over the ice. How fast does the skater slide back?", answer: 0.5, unit: "m/s", hint: "The total was zero, so the skater's momentum backward equals the ball's forward, 3 × 10.", why: "30 / 60 = 0.5 m/s. A gun kicks back for the same reason." },
     { kind: "read", title: "Rockets push on nothing", body: [
-      "Give the skater a huge sack of balls. Each throw adds a little speed. That is a rocket. It does not push against air or the ground. It throws gas backward, the gas carries momentum one way, and the rocket gains the same amount the other way. In empty space it works even better, since there is no air to push through.",
-      "Say the rocket has mass M and throws out a little gas of mass m at speed u, as seen from the rocket. The gas carries off momentum m u, so the rocket gains m u the other way. Divide by its mass, and the gain in speed is m u / M. The same puff of gas counts for more as the rocket gets lighter, since M in the formula has shrunk.",
-      "Now add up all the tiny gains. Each is u times the share m / M of the rocket that was just thrown out. Shrinking from 8 tons to 4 takes the same row of shares as shrinking from 4 tons to 2. So every time the total mass halves, the rocket gains the same extra speed. For one halving the shares add up to about 0.69, so that speed is 0.69 u.",
+      "Give the skater a huge sack of balls. Each throw adds a little speed. That is a rocket.",
+      "It does not push against air or the ground. It throws gas backward, the gas carries momentum one way, and the rocket gains the same amount the other way. In empty space it works even better, since there is no air to push through.",
+      "But what presses on the rocket? The gas itself. In the engine the hot gas presses on the walls all around. At the back there is an opening and no wall. So nothing balances the push on the front wall, and it drives the rocket on.",
+    ] },
+    { kind: "work", title: "One puff of gas", body: [
+      "Say the rocket has mass M and throws out a little gas of mass m at speed u, as seen from the rocket. How much speed does it gain?",
+    ], lines: [
+      { do: "Fly along beside it: the total is 0", why: "Choose a train that goes just as fast as the rocket before the puff. From there the rocket is at rest, so it has no momentum." },
+      { do: "The gas: m u backward", why: "The gas carries off momentum m u." },
+      { do: "The rocket: m u forward", why: "So the rocket gains m u the other way, and the total stays zero.", ask: "The total was zero. What must the rocket have now?" },
+      { do: "Gain in speed: m u / M", why: "Divide by its mass, and the gain in speed is m u / M. (After the puff the mass is a tiny bit less than M. For a small puff that hardly counts.)" },
+      { do: "10 × 3,000 / 4,000 = 7.5 m/s", why: "Try it: 10 kg of gas at 3,000 m/s, from a rocket of 4,000 kg." },
+      { do: "10 × 3,000 / 2,000 = 15 m/s", why: "Later, when half of the rocket has been burned. The same puff of gas counts for more as the rocket gets lighter, since M in the formula has shrunk." },
+    ], end: "You can also read m u / M as u times m / M: the speed of the gas, times the share of the rocket that was just thrown out." },
+    { kind: "work", title: "Every halving adds the same speed", body: [
+      "Now add up all the tiny gains. (Each gain is seen from a train that goes along with the rocket. Changing trains only adds speeds, so for someone on the ground the gains add up.) Each is u times the share m / M of the rocket that was just thrown out. So we need the sum of the shares, while the rocket shrinks. Take one that shrinks from 8 tons to 4.",
+    ], lines: [
+      { do: "Puffs of 1 ton: 1/8 + 1/7 + 1/6 + 1/5 = 0.63", why: "A coarse try. The first puff is 1 ton of 8. Then 7 tons are left, so the next one is 1 ton of 7, and so on until 4 are left." },
+      { do: "Puffs of 0.1 tons: 0.687", why: "Real puffs are small. With 40 small ones, from 0.1/8 to 0.1/4.1, a computer finds this." },
+      { do: "Smaller and smaller puffs: 0.693", why: "The sum settles, as the sum of the strips did when they got thin. For one halving the shares add up to about 0.69, so that speed is 0.69 u." },
+      { do: "4 tons to 2, puffs of ½ ton: ½/4 + ½/3.5 + ½/3 + ½/2.5", why: "Now the next halving, with puffs half as large. Every number is half of what it was, above the line and below it. So these are the shares 1/8, 1/7, 1/6 and 1/5 once more.", ask: "Now it shrinks from 4 tons to 2. Is this sum larger or smaller than the first?" },
+      { do: "Every halving: 0.69 u", why: "Shrinking from 8 tons to 4 takes the same row of shares as shrinking from 4 tons to 2. So every time the total mass halves, the rocket gains the same extra speed." },
+      { do: "8 → 4 → 2 → 1 tons: 3 × 0.69 u = 2.07 u", why: "Three halvings, three times the same gain." },
+    ] },
+    { kind: "read", title: "The function that counts halvings", body: [
+      "So the speed does not depend on how much fuel there is in tons. It depends on how often the mass has halved. We need a function that counts that.",
       "A function that grows by the same amount each time its number doubles is called a logarithm. The one that adds up just these tiny shares is the natural logarithm, written ln:",
       "final speed = u × ln(M₀ / M₁)",
-      "Here M₀ is the mass at launch and M₁ the mass at the end. The ln of 2 is 0.69, the ln of 4 is two times that, and the ln of 8 three times that. A later lesson, on algebra, shows how such numbers are worked out.",
+      "Here M₀ is the mass at launch and M₁ the mass at the end. So M₀ / M₁ says how many times heavier the rocket was at the start. The ln of 2 is 0.69, the ln of 4 is two times that, and the ln of 8 three times that.",
+      "Try it. The gas leaves at 3 km/s, and the rocket shrinks from 8 tons to 2. Then M₀ / M₁ is 4, which means two halvings. So the final speed is 3 × 2 × 0.693 = 4.2 km/s.",
+      "For numbers in between, such as 3, your calculator has a key ln. A later lesson, on algebra, shows how such numbers are worked out.",
     ] },
     { kind: "try", title: "Why rockets are mostly fuel", body: ["The graph shows the speed a rocket reaches from rest, far from any planet. Change the exhaust speed and the mass ratio. What ratio do you need for a low orbit around the Earth?"],
       demo: { plot: "rocket" },
-      saw: "With exhaust at 3 km/s, a rocket that is three quarters fuel gets to 4.2 km/s. For 7.8 km/s it needs a mass ratio between 13 and 14. A real launch needs more, because gravity and air fight back. That is why rockets drop their empty tanks on the way up." },
+      saw: "With exhaust at 3 km/s, a rocket that is three quarters fuel gets to 4.2 km/s. For 7.8 km/s it needs a mass ratio between 13 and 14. Count the halvings: each brings 2.1 km/s, so three of them are not enough and four are too many. And a ratio of 13 means that of 13 tons at launch 12 are fuel. A real launch needs more, because gravity and air fight back. That is why rockets drop their empty tanks on the way up." },
     { kind: "ask", question: "A rocket with exhaust at 3 km/s burns down to a quarter of its launch mass. You may double one thing: the speed of the exhaust, or the launch mass, by adding fuel. Which gives the higher final speed?", answer: 1, options: [
       { text: "Doubling the launch mass, since there is much more fuel to throw", why: "There is, but most of it is spent on pushing the rest of the fuel. Burning it off is one more halving of the mass, and each halving adds only 0.69 × 3, about 2.1 km/s." },
       { text: "Doubling the speed of the exhaust", why: "Right. The exhaust speed multiplies the whole formula, so the final speed doubles too, from 4.2 to 8.3 km/s. Doubling the launch mass adds just one more halving and gives 6.2." },
       { text: "Both the same, since the gas carries twice the momentum either way", why: "The gas must also push the fuel that has not burned yet. The formula shows it: the exhaust speed stands in front and multiplies, while the mass sits inside the logarithm, where doubling only adds." },
     ] },
-    { kind: "try", title: "Near the speed of light", body: [
-      "Push things close to the speed of light, which we call c, and the sum of m v is no longer conserved. Is the law dead? No. Our formula for momentum was only nearly right. One of the things we assumed, that you change trains by simply adding a speed, fails up there. The lesson on special relativity shows why.",
+    { kind: "read", title: "When m v is no longer enough", body: [
+      "Push things close to the speed of light, which we call c, and the sum of m v is no longer conserved. Is the law dead? No. Our formula for momentum was only nearly right.",
+      "One of the things we assumed, that you change trains by just adding a speed, fails up there. We used it to get m v, so m v fails with it. The lesson on special relativity shows why.",
       "The formula that works at every speed is:",
       "p = m v / √(1 − v²/c²)",
-      "In words: the old m v, divided by a number that is almost 1 for everyday speeds and shrinks toward zero as v nears c. With this p, momentum is conserved again, in every crash ever measured. Slide the speed and compare.",
-    ],
+      "Read it from the inside. v/c is the speed as a share of the speed of light, and v²/c² is that share squared. For everyday speeds it is nearly nothing, so 1 − v²/c² is nearly 1, and its root too.",
+      "In words: the old m v, divided by a number that is almost 1 for everyday speeds and shrinks toward zero as v nears c. With this p, momentum is conserved again, in every crash ever measured.",
+    ] },
+    { kind: "try", title: "Near the speed of light", body: ["The graph shows the old m v and the new p. Slide the speed and compare."],
       demo: { plot: "fastmomentum" },
       saw: "At 0.6 of light speed the true momentum is 0.75 on this scale, not 0.6. At 0.99 Newton is short by a factor of seven. At the speed of a jet plane you could never tell the difference." },
+    { kind: "work", title: "The new formula in numbers", body: [
+      "Where do the 0.75 and the seven come from? Count speed in shares of c, as the graph does. Then the old m v is as large as the share itself.",
+    ], lines: [
+      { do: "0.6² = 0.36", why: "This is v²/c² for 0.6 of light speed." },
+      { do: "√(1 − 0.36) = √0.64 = 0.8", why: "And this is the root below the line." },
+      { do: "0.6 / 0.8 = 0.75", why: "The old m v is 0.6. Divide it by 0.8, and it gets larger." },
+      { do: "0.99: √(1 − 0.9801) = √0.0199 = 0.141", why: "The same for 0.99. Now hardly anything is left under the root.", ask: "Will the root be larger or smaller than 0.8 when the speed is 0.99?" },
+      { do: "1 / 0.141 = 7.1", why: "The old m v must be divided by 0.141. That makes it seven times as large." },
+      { do: "Jet plane: v²/c² = 0.0000000000007", why: "At 250 m/s v/c is less than a millionth, and it is still to be squared. Take that from 1, and nobody could measure the difference." },
+    ], end: "The closer to c, the smaller the number we divide by. So the momentum can grow without limit, though the speed always stays below c." },
     { kind: "read", title: "Light and empty space carry it too", body: [
-      "Hold two electric charges some way apart, then quickly move one of them closer. It feels a stronger push at once, because it has come nearer to the other. But the other cannot know yet. The news travels at the speed of light, which is fast but not infinitely fast. For that moment the two pushes are not equal and opposite. The third law, in its simple form, fails.",
-      "Where is the missing momentum? In between, in the electric and magnetic field. Count that, and the total is right at every instant. A field that carries momentum sounds strange, but you can feel it, just barely. Light is such a field. Sunlight pushes on whatever it hits. Out here at the Earth's distance from the Sun, on a mirror as large as 15 soccer fields, the push is about 1 newton. That is enough to help sweep the dust of a comet into a tail.",
+      "Hold two electric charges some way apart, then quickly move one of them closer. It feels a stronger push at once, because it has come nearer to the other. Around the other charge there is a field, and it was already there, waiting at the new place.",
+      "But the other cannot know yet. The news travels at the speed of light, which is fast but not infinitely fast. For that moment the two pushes are not equal and opposite. The third law, in its simple form, fails.",
+      "Then the momentum of the two charges together changes, though nothing pushes from outside. Where is the missing momentum? In between, in the electric and magnetic field. Count that, and the total is right at every instant.",
+    ] },
+    { kind: "read", title: "Sunlight pushes", body: [
+      "A field that carries momentum sounds strange, but you can feel it, just barely. Light is such a field. Sunlight pushes on whatever it hits.",
+      "Out here at the Earth's distance from the Sun, on a mirror as large as 15 soccer fields, the push is about 1 newton, the weight of an apple. On one square meter it is only about 9 millionths of a newton. A mirror gets twice the push that a black sheet gets, because it does not only stop the light but sends it back.",
+      "That is enough to help sweep the dust of a comet into a tail.",
     ] },
     { kind: "ask", question: "A dish sends a short pulse of radio waves out into space in one direction. So far, nothing out there has felt it. Is momentum still conserved?", answer: 1, options: [
       { text: "No, it is lost until something catches the waves", why: "A law that takes breaks would not be much of a law. Something is on its way, and it carries momentum." },
@@ -132,7 +276,21 @@ export const LESSON: Lesson = {
       "Inside atoms m v fails once more. There a particle has no exact path, and so no exact velocity to put into the formula. It behaves like a wave, and its momentum depends on how closely the waves are packed:",
       "p = h / λ",
       "Here λ, the Greek letter lambda, is the length of one wave. The letter h stands for Planck's constant, a fixed and very tiny number of nature. In words: the shorter the wave, the larger the momentum. It holds for electrons and for light alike.",
-      "Newton's picture of pushes and paths is gone, yet momentum is still conserved. How can the result outlive the laws we got it from? Because it rests on something deeper. As far as anyone can tell, the laws of nature are the same here as over there. The next lesson looks at that idea, and a much later one shows how it leads to conservation of momentum.",
+      "Why, then, does nobody see the wave of a thrown ball? Because h is so tiny. The ball's wave is far shorter than the core of an atom is wide. But an electron has very little mass and so very little momentum, and its wave in an atom is as long as the way around the atom. There you can never forget it.",
+    ] },
+    { kind: "work", title: "Going deeper: how long is the wave of a ball?", body: [
+      "Let us work out both waves, that of a ball and that of an electron. In our units h is 6.6 × 10⁻³⁴. We want the length of the wave, so we turn p = h / λ around: λ = h / p.",
+    ], lines: [
+      { do: "Ball: p = 0.1 × 10 = 1 kg·m/s", why: "A ball of 0.1 kg, thrown at 10 m/s." },
+      { do: "λ = 6.6 × 10⁻³⁴ / 1 = 6.6 × 10⁻³⁴ m", why: "This is more than a million million million times smaller than a proton." },
+      { do: "Electron: p = 9.1 × 10⁻³¹ × 2.2 × 10⁶ = 2.0 × 10⁻²⁴", why: "An electron has only 9.1 × 10⁻³¹ kg. In a hydrogen atom it goes at something like 2,200 km/s, or 2.2 × 10⁶ m/s." },
+      { do: "λ = 6.6 × 10⁻³⁴ / (2.0 × 10⁻²⁴) = 3.3 × 10⁻¹⁰ m", why: "6.6 / 2.0 is 3.3. And for the powers of ten: −34 − (−24) = −10. The atom is about 1 × 10⁻¹⁰ m across, and the way around is about 3 times as long. So one wave just fits around it.", ask: "Will this wave be longer or shorter than that of the ball?" },
+    ], end: "So with a thing that you can hold in your hand you will never see the wave, and m v is good enough." },
+    { kind: "read", title: "Why the law outlives its proof", body: [
+      "Newton's picture of pushes and paths is gone, yet momentum is still conserved. How can the result outlive the laws we got it from? Because it rests on something deeper. As far as anyone can tell, the laws of nature are the same here as over there.",
+      "Here is a glimpse of how that leads to our law. Take two charges that push each other apart. The energy stored between them depends on how far apart they are. It does not depend on where in the world the pair is, for the laws are the same everywhere. So shift both together by one small step, say to the right, and the energy stays the same.",
+      "Now look at each of them alone. The one that is pushed to the right goes along with its push, and that gives energy: force times distance. The other is pushed to the left and has to be moved against its push, and that costs energy. In total nothing may change, so gain and cost are equal. The step was the same for both. So the two pushes are equal and opposite, and that is the third law we began with.",
+      "The next lesson looks at that idea, and a much later one shows how it leads to conservation of momentum, for waves too.",
     ] },
   ],
   recap: [

@@ -27,7 +27,7 @@ const NEED_IT = [
   "Why must the state with the lowest average energy",
 ];
 
-export const isDeeper = (step: Step): boolean => step.kind === "read" && TITLE.test(step.title);
+export const isDeeper = (step: Step): boolean => (step.kind === "read" || step.kind === "work") && TITLE.test(step.title);
 
 /** "Going deeper: where the 6 comes from" as a heading of its own. */
 export const deeperTitle = (step: Step): string => {

@@ -22,7 +22,7 @@ import { OnStage } from "./parts";
 import { cardsNow, changeCards, markDeeper, markDone, onProgress, parseDeeper, parseDone, readDeeper, readDone, readPlace, readRoad, readToday, savePlace } from "./progress";
 import { Question } from "./question";
 import { Before, WarmUp, WelcomeBack } from "./start";
-import { Heading, Text, Try } from "./steps";
+import { Heading, Text, Try, Work } from "./steps";
 import { Waits } from "./waits";
 import { forgetOrigin, lookedUpFrom, lookUpFrom, stepAddress, touchedWord, useDottedWords, WordsPanel, WordStyle, type Shown } from "./words-panel";
 
@@ -259,11 +259,13 @@ export function LessonScreen({ lesson, plan, topic, part: coursePart, place, onR
     const same = plan.sameIdea[keys[i]];
     return (
       <>
-        {step.kind === "read" ? <><Heading>{step.title}</Heading><Text body={step.body} /></> : (
+        {step.kind === "read" ? <><Heading>{step.title}</Heading><Text body={step.body} /></> : step.kind === "work" ? (
+          <Work step={step} seen={i < reached && part[i] !== visiting} next={next} />
+        ) : (
           <Question step={step} id={id} extra={i < reached} onFirst={(right) => firstAnswer(i, right)} onDone={() => setAnswered((old) => add(old, i))} />
         )}
         {same && stumbled.has(i) && answered.has(i) && <SameIdea links={same} id={id} here={slug} />}
-        {next && <div className="mt-5">{next}</div>}
+        {next && step.kind !== "work" && <div className="mt-5">{next}</div>}
         {visiting === part[i] && visiting >= 0 && part.lastIndexOf(visiting) === i && (
           <Button className="btn-large mt-5" onClick={() => setTarget({ id: finished ? "end" : resting ? "rest" : `at-${keys[reached]}` })}>Back to where I was</Button>
         )}

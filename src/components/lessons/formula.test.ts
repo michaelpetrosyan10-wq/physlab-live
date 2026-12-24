@@ -22,7 +22,7 @@ it("sets only whole formulas in the course", () => {
     expect(formula, "ends on a sign").not.toMatch(/[=×/÷+−√(^ ]$/);
     // Words stand only in brackets, in a state, or beside a sign: "V = L × (rate of change of I)", "|both right⟩", "μ = I × area".
     const bare = formula.replace(/\((?:[^()]|\([^()]*\))*\)|\|[^|⟨⟩]*⟩|⟨[^⟨⟩]*⟩|(?<=[=×/÷+−] ?)(?:a fixed number|(?:the )?(?:average|sum(?: over [a-z](?: and [a-z])?)?) of|the [a-z]+(?: [a-z]+)?|[a-z]{4,}(?: of \p{L})?)/gu, "()");
-    expect((bare.match(/(?<![\p{L}_])[A-Za-z]{2,}(?![\p{L}₀-₉])/gu) ?? []).filter((word) => isWord(word) && !/^[A-Z]t$|^[kMG]?eV$/.test(word)), formula).toEqual([]);
+    expect((bare.match(/(?<![\p{L}_])[A-Za-z]{2,}(?![\p{L}₀-₉_])/gu) ?? []).filter((word) => isWord(word) && !/^[A-Z]t$|^[kMG]?eV$/.test(word)), formula).toEqual([]);
   }
 });
 

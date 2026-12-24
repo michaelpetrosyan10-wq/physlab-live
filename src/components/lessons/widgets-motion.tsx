@@ -127,7 +127,7 @@ export function LightClock() {
   return (
     <Board
       canvas={ref} label="Two light clocks, one still and one moving"
-      numbers={[["Still clock, ticks", String(ticks)], ["Moving clock, ticks", String(Math.floor(ticks / gamma))], ["Runs slow by", `${fixed(gamma, 2)}×`]]}
+      numbers={[["Still clock, ticks", String(ticks)], ["Moving clock, ticks", String(Math.floor(ticks / gamma + 1e-9))], ["Runs slow by", `${fixed(gamma, 2)}×`]]}
     >
       <Sliders>
         <Slider

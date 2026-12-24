@@ -204,3 +204,12 @@ describe("words and symbols", () => {
 });
 
 it("reads the names of steps", () => expect([nameOf(read("One")), nameOf(ask("Two?"))]).toEqual(["One", "Two?"]));
+
+describe("a calculation shown line by line", () => {
+  const work: Step = { kind: "work", title: "One", body: ["Given."], lines: [{ do: "2 + 2 = 4", why: "Counting." }, { do: "4 / 2 = 2", why: "Sharing the momentum.", ask: "What is half of it?" }], end: "Two." };
+  it("keeps the key, and so the saved places, of the text it was made from", () => expect(keyOf(work)).toBe(keyOf(read("One"))));
+  it("can be a deeper part, and is read when time is counted", () => {
+    expect(isDeeper({ ...work, title: "Going deeper: why" })).toBe(true);
+    expect(stepMinutes([work, read("Two", "One word.")], 10)[0]).toBeGreaterThan(5);
+  });
+});
