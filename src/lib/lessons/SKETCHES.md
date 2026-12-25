@@ -370,7 +370,7 @@ Curves on axes. A formula in x: `"1 / x^2"`, `"2 sin(3 x)"`, `"exp(-x^2 / 2)"`, 
 | Field | What it does |
 | --- | --- |
 | `x`, `y`, `names` | From and to, and what the axes count |
-| `curves` | `{ of, label, tone, from, to, dash }` |
+| `curves` | `{ of, label, tone, from, to, dash }`. The description calls a curve without a label by its color |
 | `ticks` | `{ x: [[2, "2 s"]] }`: only the marks that the text speaks of. Point at one with `tick 2 s`, at 4,900 with `tick 4900` |
 | `slope` | `{ at, run, labels }`: a small step to the side and the rise. Names: `slope`, `run`, `rise` |
 | `area` | `{ from, to, label, strips, strip }`. Names: `area`, `strip` |

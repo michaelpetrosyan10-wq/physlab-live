@@ -1,15 +1,19 @@
 import type { Lesson } from "../types";
 
 export const LESSON: Lesson = {
-  slug: "gyroscopes", title: "Gyroscopes", question: "Why doesn't a spinning top fall over?", minutes: 114,
+  slug: "gyroscopes", title: "Gyroscopes", question: "Why doesn't a spinning top fall over?", minutes: 116,
   description: "Learn how spinning tops and gyroscopes work: direction of spin, precession, and the slow wobble of the Earth.",
   steps: [
     { kind: "read", title: "Spin has a direction", body: [
       "A wheel can spin fast or slowly. It can also spin about an upright axle, a level one or a slanted one. To say all of that at once, we give the spin an arrow. It lies along the axle, and its length shows how fast the wheel turns.",
       "Why along the axle? Nothing moves along it. But every spoke and every bit of the rim points somewhere else a moment later. The axle is the one line that stays where it is.",
-      "An axle has two ends, so which way should the arrow point? Curl the fingers of your right hand the way the wheel turns, and your thumb points along the arrow. Choosing the right hand is only an agreement, but we all have to keep to it.",
+      "An axle has two ends, so which way should the arrow point? Curl the fingers of your right hand the way the wheel turns, and your thumb points along the arrow. In the sketch the axle is level, and the arrow is orange. Choosing the right hand is only an agreement, but we all have to keep to it.",
       "Try it on a clock on the wall. Curl your right hand the way the clock hands go. Your thumb points into the wall. A screw does the same: turn it clockwise, and it goes in.",
-    ] },
+    ], sketch: {
+      kind: "pair", after: 3, names: ["Your right hand", "The wheel"], left: { kind: "hand", thumb: 0, labels: { thumb: "", fingers: "" } },
+      right: { kind: "wheel", axle: "side", show: ["axis", "turning"], labels: { axis: "", turning: "" } },
+      alt: "Two pictures. Your right hand: the thumb points to the right, along an orange arrow, and the fingers curl around it. The wheel: it turns on a level axle the way the fingers curl, its near side going down, and its orange arrow points to the right along the axle.",
+    } },
     { kind: "ask", question: "Seen from above, a wheel lying flat turns counterclockwise. Which way does its arrow point?", answer: 1, options: [
       { text: "Around with the wheel", why: "Around keeps changing. The one direction that stays fixed is the axis." },
       { text: "Up", why: "Right. Fingers curl counterclockwise, thumb points up." },
@@ -17,11 +21,23 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Three twists make one arrow", body: [
       "Torque is a twist, and we met it on a flat sheet of paper. You push at the point x across and y up, with a force that has a part P across and a part Q up. Then the torque is x Q − y P: x times the upward force minus y times the force across.",
-      "In space there are three such sheets, at right angles to each other: the floor, and two walls. Look into a corner of the room and you see them. A push can twist a thing in each of them, so a torque in space is three numbers.",
+      "In space there are three such sheets, at right angles to each other: the floor, and two walls. Look into a corner of the room, as in the sketch, and you see them. A push can twist a thing in each of them, so a torque in space is three numbers.",
       "Let x and y run along the floor, and z straight up. You push at the position (x, y, z), and the force has three parts as well, (P, Q, R): P along x, Q along y and R along z. Each sheet holds two of the directions:",
       "In the sheet of y and z, the twist is y R − z Q. In the sheet of z and x it is z P − x R. In the sheet of x and y, the floor, it is x Q − y P, as before.",
-      "All three are made alike. Go around from x to y, from y to z, and from z back to x, and in the same way from P to Q to R and back. Each twist then turns into the next.",
-    ] },
+      "All three are made alike. Go around from x to y, from y to z, and from z back to x, as the bent arrows do, and in the same way from P to Q to R and back. Each twist then turns into the next.",
+    ], sketch: {
+      kind: "free", shows: "The corner of a room with three flat sheets", after: 2, view: { turn: 128, lift: 28 },
+      parts: [
+        { line: [[0, 0, 0], [3, 0, 0], [3, 3, 0], [0, 3, 0]], closed: true, fill: true, weight: "none", tone: "gold", name: "floor" },
+        { line: [[0, 0, 0], [0, 3, 0], [0, 3, 3], [0, 0, 3]], closed: true, fill: true, weight: "none", tone: "blue", name: "wall" },
+        { line: [[0, 0, 0], [3, 0, 0], [3, 0, 3], [0, 0, 3]], closed: true, fill: true, weight: "none", tone: "purple", name: "wall" },
+        { arrow: [[0, 0, 0], [3.5, 0, 0]], tone: "ink", weight: "thin", name: "x" }, { arrow: [[0, 0, 0], [0, 3.5, 0]], tone: "ink", weight: "thin", name: "y" },
+        { arrow: [[0, 0, 0], [0, 0, 3.5]], tone: "ink", weight: "thin", name: "z" }, { text: "x", at: [3.95, 0, 0], name: "x" }, { text: "y", at: [0, 3.95, 0], name: "y" }, { text: "z", at: [0, 0, 3.95], name: "z" }, { arc: [0, 0, 0], r: 1.5, from: 6, to: 82, around: [0, 0, 1], tip: true, tone: "gold", name: "floor" },
+        { arc: [0, 0, 0], r: 1.5, from: 6, to: 82, around: [1, 0, 0], tip: true, tone: "blue", name: "wall" }, { arc: [0, 0, 0], r: 1.5, from: 96, to: 172, around: [0, 1, 0], tip: true, tone: "purple", name: "wall" },
+        { text: "floor", at: [2.15, 2.15, 0], tone: "gold", name: "floor" }, { text: "wall", at: [0, 2.2, 2.3], tone: "blue", name: "wall" }, { text: "wall", at: [2.2, 0, 2.3], tone: "purple", name: "wall" },
+      ],
+      alt: "The corner of a room with three flat sheets at right angles: the floor and two walls. The edges are the arrows x and y along the floor and z upward. A bent arrow on the floor leads from x to y, one on the first wall from y to z, and one on the other wall from z back to x.",
+    } },
     { kind: "read", title: "When three numbers are an arrow", body: [
       "Not every three numbers make an arrow. The lesson on arrows gave the test. Turn your axes to a new direction, and work out the three numbers again. They must change in the same way as the parts of a step do.",
       "The three twists pass this test. They change in exactly the way the three parts of an arrow change. We try it in a moment. So we may draw the torque as an arrow too.",
@@ -42,8 +58,8 @@ export const LESSON: Lesson = {
       "This way of combining two arrows into a third turns up so often that it has a name and a sign: the cross product, a × b. For the torque the two arrows are the position and the force. But the recipe works for any two.",
       "It points at right angles to both a and b. Curl the fingers of your right hand from a toward b, and your thumb shows which way.",
       "Its length is a b sin θ, where θ is the angle between them. You know this from the torque, r F sin θ, in which only the part of the push across the arm counts.",
-      "There is a picture for the length too. Draw both arrows from one point, and complete them to a slanted four-sided figure. Its base is a. Its height is the part of b that stands square to a, and that is b sin θ. Base times height is the area. So a b sin θ is the area of the slanted four-sided figure the two arrows make.",
-    ] },
+      "There is a picture for the length too. Draw both arrows from one point, and complete them to a slanted four-sided figure. Its base is a. Its height, the dotted line, is the part of b that stands square to a, and that is b sin θ. Base times height is the area. So a b sin θ is the area of the slanted four-sided figure the two arrows make.",
+    ], sketch: { kind: "cross", after: 3, size: [3, 2.3], angle: 52, labels: { angle: "θ" }, also: [{ line: [[1.227, 0, 0], "b"], dash: true, tone: "ink", name: "height" }, { text: "b sin θ", at: [1.74, 0.74, 0], name: "height" }] } },
     { kind: "read", title: "How this product behaves", body: [
       "It does not behave like ordinary multiplication. Two arrows along the same line give zero, because then the slanted figure is flat and has no area. So a × a = 0.",
       "And the order matters: b × a is the opposite of a × b, because your fingers curl the other way.",
@@ -51,13 +67,23 @@ export const LESSON: Lesson = {
       "In parts, a × b is the same pattern we had for torque: (a₂ b₃ − a₃ b₂, a₃ b₁ − a₁ b₃, a₁ b₂ − a₂ b₁), where 1, 2 and 3 stand for the three directions.",
     ] },
     { kind: "work", title: "The pattern on two real arrows", body: [
-      "Take two arrows that lie on the floor. The arrow a goes 4 to the east. The arrow b goes 1 to the east and 2 to the north. Let 1 be east, 2 north and 3 up. In parts, a = (4, 0, 0) and b = (1, 2, 0). What is a × b?",
-    ], lines: [
-      { do: "a₂ b₃ − a₃ b₂ = 0 × 0 − 0 × 2 = 0", why: "The first part, to the east. There is none." },
-      { do: "a₃ b₁ − a₁ b₃ = 0 × 1 − 4 × 0 = 0", why: "The second part, to the north. None either." },
-      { do: "a₁ b₂ − a₂ b₁ = 4 × 2 − 0 × 1 = 8", why: "The third part, up." },
-      { do: "a × b = (0, 0, 8)", why: "So the arrow points straight up. It must, for only an upright line is square to two arrows on the floor. And the hand agrees: curl from east toward north, and the thumb points up.", ask: "Which way should it point, by the right hand?" },
-      { do: "area = 4 × 2 = 8", why: "The slanted figure has the base 4, along a. And b reaches 2 away from that base, so 2 is the height. The area is the length we found." },
+      "Take two arrows that lie on the floor. The arrow a goes 4 to the east. The arrow b goes 1 to the east and 2 to the north. Let 1 be east, 2 north and 3 up. In parts, a = (4, 0, 0) and b = (1, 2, 0). What is a × b? The sketch is a map of the floor, seen from above.",
+    ], sketch: {
+      kind: "free", shows: "Two arrows on a map of the floor", points: { O: [0, 0], a: [4, 0], b: [1, 2], ab: [5, 2] },
+      parts: [
+        { line: "O a ab b", closed: true, fill: true, tone: "gold", weight: "thin", name: "area" }, { line: ["b", [1, 0]], dash: true, tone: "ink", weight: "normal", label: "2", side: "right", name: "height" },
+        { angle: ["a", [1, 0], "b"], tone: "ink", name: "height" }, { arrow: "O a", tone: "blue", label: "a, 4 long", side: "below", name: "a" }, { arrow: "O b", tone: "purple", label: "b", side: "left", name: "b" },
+        { dot: "O", sign: "out", tone: "orange", size: 1.3, name: "up" }, { text: "8 up", at: [-0.62, -0.32], tone: "orange", name: "up" },
+        { arrow: [[5.7, 0.3], [6.4, 0.3]], tone: "quiet", weight: "thin", name: "map" }, { arrow: [[5.7, 0.3], [5.7, 1]], tone: "quiet", weight: "thin", name: "map" },
+        { text: "east", at: [6.15, 0.02], tone: "quiet", name: "map" }, { text: "north", at: [5.95, 1.22], tone: "quiet", name: "map" },
+      ],
+      alt: "A map of the floor, seen from above, with north up. The arrow a goes 4 to the east. The arrow b goes 1 to the east and 2 to the north. Together they make a slanted four-sided figure with the base 4 and the height 2. The product, 8 up, points out of the map toward you.",
+    }, lines: [
+      { do: "a₂ b₃ − a₃ b₂ = 0 × 0 − 0 × 2 = 0", why: "The first part, to the east. There is none.", point: ["a", "b"] },
+      { do: "a₃ b₁ − a₁ b₃ = 0 × 1 − 4 × 0 = 0", why: "The second part, to the north. None either.", point: ["a", "b"] },
+      { do: "a₁ b₂ − a₂ b₁ = 4 × 2 − 0 × 1 = 8", why: "The third part, up.", point: ["a", "b"] },
+      { do: "a × b = (0, 0, 8)", why: "So the arrow points straight up. It must, for only an upright line is square to two arrows on the floor. And the hand agrees: curl from east toward north, and the thumb points up.", ask: "Which way should it point, by the right hand?", point: ["+up", "a", "b"] },
+      { do: "area = 4 × 2 = 8", why: "The slanted figure has the base 4, along a. And b reaches 2 away from that base, so 2 is the height. The area is the length we found.", point: ["area", "+height", "a"] },
     ] },
     { kind: "read", title: "The laws of turning, written short", body: [
       "With the cross product, the laws of turning become short. Torque: τ = r × F, where r is the arrow from the pivot to where you push. (τ, say “tau”, is the usual letter for torque.) Its length is the r F sin θ you know.",
@@ -65,19 +91,60 @@ export const LESSON: Lesson = {
       "For a single axle the power of a twist was torque × ω. In space only the part of the twist that lies along the axle can speed up the turning. Picking out the part along another arrow is what the dot product does: one length, times the part of the other that lies along it. So the power of a twist, torque × ω for a single axle, becomes the dot product τ · ω.",
     ] },
     { kind: "read", title: "Adding two spins", body: [
-      "Is a spin really an arrow? Try big turns first. Lay a book in front of you, cover up. Tip it a quarter turn away from you, then turn it a quarter turn to the left about an upright line. Now it stands on its head, and the cover faces left.",
-      "Now start again and do the two in the other order: first to the left, then away from you. The book ends up facing another way. It stands on a long side, and the cover faces away from you. Arrows can be added in either order, so big turns are not arrows.",
+      "Is a spin really an arrow? Try big turns first. Lay a book in front of you, cover up. Tip it a quarter turn away from you, then turn it a quarter turn to the left about an upright line. Now it stands on its head, and the cover faces left. That is the upper row of the sketch. The orange side is the cover, and the bar on it is near its head.",
+      "Now start again and do the two in the other order: first to the left, then away from you. The book ends up facing another way. It stands on a long side, and the cover faces away from you, as in the lower row. Arrows can be added in either order, so big turns are not arrows.",
       "Tiny turns are different. Do the same with turns of one degree and you can hardly see any difference between the two orders. The two ends differ by about a sixtieth of a degree. With turns of a tenth of a degree they differ by a hundred times less. The smaller the turns, the more perfectly they agree.",
       "The reason is that in a tiny turn each bit of the book makes only a tiny step. The book has hardly moved after the first turn, so the second makes the same steps as if it had come first. And steps are arrows, which add in either order.",
       "A spin is a stream of tiny turns, so many each second. So spins do add as arrows, and we may split the spin arrow ω into parts.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 1, shows: "A book, turned twice", view: { turn: -32, lift: 26 },
+      parts: [
+        { line: [[-0.75, -1.05, 4.205], [0.75, -1.05, 4.205], [0.75, 1.05, 4.205], [-0.75, 1.05, 4.205]], closed: true, fill: true, tone: "orange", weight: "thin", name: "first" },
+        { line: [[-0.75, -1.05, 3.805], [-0.75, 1.05, 3.805], [-0.75, 1.05, 4.205], [-0.75, -1.05, 4.205]], closed: true, fill: true, tone: "blue", weight: "thin", name: "first" },
+        { line: [[-0.75, -1.05, 3.805], [0.75, -1.05, 3.805], [0.75, -1.05, 4.205], [-0.75, -1.05, 4.205]], closed: true, fill: true, tone: "blue", weight: "thin", name: "first" },
+        { line: [[-0.5, 0.62, 4.205], [0.5, 0.62, 4.205]], tone: "orange", weight: "thick", name: "first" },
+        { line: [[2.642, -2.32, 5.055], [4.142, -2.32, 5.055], [4.142, -2.32, 2.955], [2.642, -2.32, 2.955]], closed: true, fill: true, tone: "blue", weight: "thin", name: "first" },
+        { line: [[2.642, -2.32, 5.055], [2.642, -2.32, 2.955], [2.642, -1.92, 2.955], [2.642, -1.92, 5.055]], closed: true, fill: true, tone: "blue", weight: "thin", name: "first" },
+        { line: [[2.642, -2.32, 5.055], [4.142, -2.32, 5.055], [4.142, -1.92, 5.055], [2.642, -1.92, 5.055]], closed: true, fill: true, tone: "blue", weight: "thin", name: "first" },
+        { line: [[6.584, -4.989, 5.055], [6.584, -3.489, 5.055], [6.584, -3.489, 2.955], [6.584, -4.989, 2.955]], closed: true, fill: true, tone: "orange", weight: "thin", name: "first" },
+        { line: [[6.984, -4.989, 5.055], [6.984, -4.989, 2.955], [6.584, -4.989, 2.955], [6.584, -4.989, 5.055]], closed: true, fill: true, tone: "blue", weight: "thin", name: "first" },
+        { line: [[6.984, -4.989, 5.055], [6.984, -3.489, 5.055], [6.584, -3.489, 5.055], [6.584, -4.989, 5.055]], closed: true, fill: true, tone: "blue", weight: "thin", name: "first" },
+        { line: [[6.584, -4.739, 3.385], [6.584, -3.739, 3.385]], tone: "orange", weight: "thick", name: "first" },
+        { line: [[-0.75, -1.05, 0.2], [0.75, -1.05, 0.2], [0.75, 1.05, 0.2], [-0.75, 1.05, 0.2]], closed: true, fill: true, tone: "orange", weight: "thin", name: "second" },
+        { line: [[-0.75, -1.05, -0.2], [-0.75, 1.05, -0.2], [-0.75, 1.05, 0.2], [-0.75, -1.05, 0.2]], closed: true, fill: true, tone: "blue", weight: "thin", name: "second" },
+        { line: [[-0.75, -1.05, -0.2], [0.75, -1.05, -0.2], [0.75, -1.05, 0.2], [-0.75, -1.05, 0.2]], closed: true, fill: true, tone: "blue", weight: "thin", name: "second" },
+        { line: [[-0.5, 0.62, 0.2], [0.5, 0.62, 0.2]], tone: "orange", weight: "thick", name: "second" },
+        { line: [[4.442, -2.87, 0.2], [4.442, -1.37, 0.2], [2.342, -1.37, 0.2], [2.342, -2.87, 0.2]], closed: true, fill: true, tone: "orange", weight: "thin", name: "second" },
+        { line: [[4.442, -2.87, -0.2], [2.342, -2.87, -0.2], [2.342, -2.87, 0.2], [4.442, -2.87, 0.2]], closed: true, fill: true, tone: "blue", weight: "thin", name: "second" },
+        { line: [[2.342, -2.87, -0.2], [2.342, -1.37, -0.2], [2.342, -1.37, 0.2], [2.342, -2.87, 0.2]], closed: true, fill: true, tone: "blue", weight: "thin", name: "second" },
+        { line: [[2.772, -2.62, 0.2], [2.772, -1.62, 0.2]], tone: "orange", weight: "thick", name: "second" },
+        { line: [[7.834, -4.439, 0.75], [7.834, -4.439, -0.75], [5.734, -4.439, -0.75], [5.734, -4.439, 0.75]], closed: true, fill: true, tone: "blue", weight: "thin", name: "second" },
+        { line: [[7.834, -4.439, 0.75], [5.734, -4.439, 0.75], [5.734, -4.039, 0.75], [7.834, -4.039, 0.75]], closed: true, fill: true, tone: "blue", weight: "thin", name: "second" },
+        { line: [[5.734, -4.439, 0.75], [5.734, -4.439, -0.75], [5.734, -4.039, -0.75], [5.734, -4.039, 0.75]], closed: true, fill: true, tone: "blue", weight: "thin", name: "second" },
+        { arrow: [[1.314, -0.821, 3.393], [2.078, -1.298, 3.393]], tone: "quiet", weight: "thin", name: "first" }, { text: "tip", at: [1.696, -1.06, 3.95], name: "first" },
+        { arrow: [[4.707, -2.941, 3.393], [5.47, -3.418, 3.393]], tone: "quiet", weight: "thin", name: "first" }, { text: "turn", at: [5.088, -3.18, 3.95], name: "first" },
+        { arrow: [[1.314, -0.821, -0.612], [2.078, -1.298, -0.612]], tone: "quiet", weight: "thin", name: "second" }, { text: "turn", at: [1.696, -1.06, -0.056], name: "second" },
+        { arrow: [[5.72, -0.55], [6.62, -0.55]], tone: "quiet", weight: "thin", name: "second" }, { text: "tip", at: [6.17, -0.05], name: "second" },
+      ],
+      alt: "A book in three stages, twice. Upper row: it lies flat with its cover up. Tipped away from you it stands on its head, and the cover faces away. Turned to the left it still stands on its head, and the cover faces left. Lower row: it lies flat again. Turned to the left first, it still lies flat with its cover up. Then tipped away from you it stands on a long side, and the cover faces away.",
+    } },
     { kind: "work", title: "How each point moves", body: [
-      "The spin arrow also gives the speed of every point. Take any point on the axis, and draw the arrow r from there to a bit of the body. How fast does this bit go, and which way?",
-    ], lines: [
-      { do: "distance from the axis = r sin θ", why: "If θ is the angle between r and the axis, the bit is r sin θ away from the axis. It is the side across from θ in a triangle with the long side r." },
-      { do: "speed = ω r sin θ", why: "Speed is the turning speed times the distance from the axis, as always." },
-      { do: "it moves at right angles to ω and to r", why: "The bit goes in a circle around the axis. So it never moves along the axis, and never nearer to it or farther from it." },
-      { do: "v = ω × r", why: "An arrow square to two others, with the length ω r sin θ. That is a cross product.", ask: "Which product of two arrows has this length and this direction?" },
+      "The spin arrow also gives the speed of every point. Take any point on the axis, and draw the arrow r from there to a bit of the body, as in the sketch. How fast does this bit go, and which way?",
+    ], sketch: {
+      kind: "free", shows: "A spinning body with its axis and one bit of it", view: { turn: 22, lift: 24 }, points: { O: [0, 0, 0], H: [0, 0, 2.2], B: [1.678, -0.892, 2.2] },
+      parts: [
+        { circle: "H", r: 1.9, around: [0, 0, 1], dash: true, tone: "quiet", name: "circle" }, { line: [[0, 0, -0.4], [0, 0, 2.2]], tone: "ink", name: "axis" },
+        { arrow: ["H", [0, 0, 3.6]], tone: "gold", weight: "thick", label: "ω", side: "right", name: "spin" }, { line: "H B", tone: "purple", name: "distance" },
+        { text: "r sin θ", at: [0.74, 2.14], tone: "purple", name: "distance" }, { angle: "O H B", tone: "purple", name: "distance" }, { arrow: "O B", tone: "blue", label: "r", side: "right", name: "r" },
+        { angle: "H O B", label: "θ", name: "angle" }, { arrow: ["B", [2.476, 0.609, 2.2]], tone: "orange", weight: "thick", label: "v", side: "above", name: "v" }, { dot: "B", tone: "ink", size: 1.7, name: "bit" },
+        { dot: "O", tone: "ink" },
+      ],
+      alt: "An upright axis with the spin arrow ω pointing up along it. The arrow r leads from a point on the axis up and out to a bit of the body, at the angle θ from the axis. The level line r sin θ is the distance of the bit from the axis. The bit goes around on a level circle, and its velocity v points along this circle, against the clock as seen from above.",
+    }, lines: [
+      { do: "distance from the axis = r sin θ", why: "If θ is the angle between r and the axis, the bit is r sin θ away from the axis. It is the side across from θ in a triangle with the long side r.", point: ["r", "angle", "distance"] },
+      { do: "speed = ω r sin θ", why: "Speed is the turning speed times the distance from the axis, as always.", point: ["spin", "distance"] },
+      { do: "it moves at right angles to ω and to r", why: "The bit goes in a circle around the axis. So it never moves along the axis, and never nearer to it or farther from it.", point: ["+v", "circle", "spin", "r"] },
+      { do: "v = ω × r", why: "An arrow square to two others, with the length ω r sin θ. That is a cross product.", ask: "Which product of two arrows has this length and this direction?", point: ["v", "spin", "r"] },
       { do: "up × east = north", why: "Test the order. Let a wheel lie flat and turn counterclockwise, so that ω points up. Its east side moves to the north, and that is what the right hand says." },
     ], end: "It does not matter from which point on the axis you draw r. From a point farther away r is longer, but the angle is smaller, and r sin θ stays the distance from the axis." },
     { kind: "ask", question: "A wheel spins with its arrow pointing east. You add an equal spin about an upright line, with its arrow pointing up. About what line does the wheel turn at that moment?", answer: 0, options: [
@@ -89,13 +156,25 @@ export const LESSON: Lesson = {
     { kind: "work", title: "Three arrows at once: the box", body: [
       "Two rules for three arrows save a great deal of work, here and later with electricity. The first is",
       "a · (b × c) = (a × b) · c",
-      "In words: the dot and the cross may change places. Both sides are the volume of the slanted box with the edges a, b and c. Let us see why.",
-    ], lines: [
-      { do: "length of b × c = area of the floor", why: "On the left, b and c make the floor of the box, a slanted four-sided figure. Its area is the length of b × c." },
-      { do: "b × c stands square to the floor", why: "A cross product is at right angles to both of its arrows." },
-      { do: "a · (b × c) = floor × height", why: "A dot product takes one length, times the part of the other arrow that lies along it. The part of a that points square to the floor is the height of a above the floor. So the dot product with a takes the height." },
-      { do: "floor × height = volume", why: "This holds for a slanted box too. Think of a stack of cards that you push askew. The floor, the height and the amount of card stay the same." },
-      { do: "(a × b) · c = the same volume", why: "On the right the same box stands on another side, the one made by a and b. Now c gives the height. It is still the same box." },
+      "In words: the dot and the cross may change places. Both sides are the volume of the slanted box with the edges a, b and c, the one in the sketch. Let us see why.",
+    ], sketch: {
+      kind: "free", shows: "A slanted box with the edges a, b and c", after: 3, view: { turn: 24, lift: 24 }, points: { O: [0, 0, 0], a: [0.8, 0.5, 2.2], b: [3, 0, 0], c: [1, 2, 0], foot: [0.8, 0.5, 0] },
+      parts: [
+        { line: ["O", "b", [3.8, 0.5, 2.2], "a"], closed: true, fill: true, tone: "blue", weight: "none", name: "side" },
+        { line: ["O", "b", [4, 2, 0], "c"], closed: true, fill: true, tone: "gold", weight: "thin", name: "floor, box" },
+        { line: ["c", [1.8, 2.5, 2.2], [4.8, 2.5, 2.2], [4, 2, 0]], tone: "quiet", weight: "thin", name: "box" },
+        { line: ["a", [3.8, 0.5, 2.2], [4.8, 2.5, 2.2], [1.8, 2.5, 2.2]], closed: true, tone: "quiet", weight: "thin", name: "box" }, { line: ["b", [3.8, 0.5, 2.2]], tone: "quiet", weight: "thin", name: "box" },
+        { arrow: ["O", [0, 0, 3]], tone: "orange", weight: "thick", label: "b × c", side: "left", name: "normal" }, { line: ["a", "foot"], dash: true, tone: "green", name: "height" },
+        { text: "height", at: [1.5, 1.42], tone: "green", name: "height" }, { angle: ["O", "foot", "a"], tone: "green", name: "height" }, { arrow: "O c", tone: "purple", label: "c", side: "above", name: "c" },
+        { arrow: "O b", tone: "blue", label: "b", side: "below", name: "b" }, { arrow: "O a", tone: "green", label: "a", side: "above", name: "a" },
+      ],
+      alt: "A slanted box. The arrows b and c lie along two edges of its floor, and the arrow a goes up at a slant along a third edge. The arrow b × c stands straight up from the floor. A dotted line from the tip of a down to the floor is the height. The side made by a and b is colored too.",
+    }, lines: [
+      { do: "length of b × c = area of the floor", why: "On the left, b and c make the floor of the box, a slanted four-sided figure. Its area is the length of b × c.", point: ["floor", "b", "c"] },
+      { do: "b × c stands square to the floor", why: "A cross product is at right angles to both of its arrows.", point: ["+normal", "floor"] },
+      { do: "a · (b × c) = floor × height", why: "A dot product takes one length, times the part of the other arrow that lies along it. The part of a that points square to the floor is the height of a above the floor. So the dot product with a takes the height.", point: ["a", "+height", "normal", "floor"] },
+      { do: "floor × height = volume", why: "This holds for a slanted box too. Think of a stack of cards that you push askew. The floor, the height and the amount of card stay the same.", point: ["box", "height"] },
+      { do: "(a × b) · c = the same volume", why: "On the right the same box stands on another side, the one made by a and b. Now c gives the height. It is still the same box.", point: ["+side", "a", "b", "c"] },
       { do: "2 × 6 = 12 and 6 × 2 = 12", why: "Test it with numbers. Let a be 2 up, let b be 3 east, and let c be 1 east and 2 north. Then b × c is 6 up, and the dot with a makes 12. And a × b is 6 north, and the dot with c makes 12." },
     ], end: "One caution: keep the three arrows in the same order around, a to b to c and back to a. Otherwise two arrows in a cross product change places, and the sign turns over." },
     { kind: "work", title: "Two ways to count power", body: [
@@ -115,9 +194,20 @@ export const LESSON: Lesson = {
       "The second rule is for a cross product inside another:",
       "a × (b × c) = b (a · c) − c (a · b)",
       "Read the right side like this. The two dot products are plain numbers. So it is so much of the arrow b, less so much of the arrow c.",
-      "Why should it look like this? b × c stands square to the sheet in which b and c lie. Crossing with a gives something square to that, so it is back in the sheet. And everything in this sheet can be reached by going some way along b and then some way along c. So the answer must be made of some b and some c.",
+      "Why should it look like this? b × c stands square to the sheet in which b and c lie. Crossing with a gives something square to that, so it is back in the sheet, like the orange arrow in the sketch. And everything in this sheet can be reached by going some way along b and then some way along c. The dotted lines show how far for the orange arrow. So the answer must be made of some b and some c.",
       "How much of each? That takes a short calculation with parts.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 3,
+      shows: "A flat sheet with the arrows b and c in it. The arrow b × c stands straight up from the sheet, and the arrow a sticks out of it at a slant. The arrow a × (b × c) lies in the sheet again",
+      view: { turn: 18, lift: 36 }, points: { O: [0, 0, 0] },
+      parts: [
+        { line: [[-0.6, -0.6, 0], [2.25, -0.6, 0], [2.6, 1.6, 0], [-0.25, 1.6, 0]], closed: true, fill: true, tone: "gold", weight: "thin", name: "sheet" },
+        { arrow: ["O", [0, 0, 1.575]], tone: "ink", label: "b × c", side: "right", name: "up" }, { arrow: ["O", [-0.62, 0.95, 1.05]], tone: "green", label: "a", side: "left", name: "a" },
+        { line: [[0.419, 0.977, 0], [1.496, 0.977, 0]], dash: true, tone: "quiet", name: "parts" }, { line: [[1.078, 0, 0], [1.496, 0.977, 0]], dash: true, tone: "quiet", name: "parts" },
+        { arrow: ["O", [1.5, 0, 0]], tone: "blue", label: "b", side: "below", name: "b" }, { arrow: ["O", [0.45, 1.05, 0]], tone: "purple", label: "c", side: "above", name: "c" },
+        { arrow: ["O", [1.496, 0.977, 0]], tone: "orange", weight: "thick", label: "a × (b × c)", side: "right", name: "result" },
+      ],
+    } },
     { kind: "work", title: "How much of b, how much of c", body: [
       "We may choose the directions, since the arrows do not depend on our map. Lay the first direction along b, and let c lie in the floor, with the parts c₁ and c₂. Then b = (b, 0, 0) and c = (c₁, c₂, 0). (Inside the bracket, b is the length of the arrow b.) The arrow a may point anywhere: (a₁, a₂, a₃).",
       "First we work out the left side of the rule, then the right side.",
@@ -140,16 +230,27 @@ export const LESSON: Lesson = {
       { do: "ω² r = v²/r", why: "With v = ω r, the speed squared is ω² r². Divide by r, and ω² r is left." },
     ], end: "That is v²/r, which you once got from a drawing of two arrows. Now it comes out of the rules alone." },
     { kind: "read", title: "The law of turning, in space", body: [
-      "The law keeps its old form, but with arrows: torque = the rate at which the angular momentum arrow changes. To see such a change, draw the old arrow and the new one from the same point. The change is the small arrow from the old tip to the new tip.",
+      "The law keeps its old form, but with arrows: torque = the rate at which the angular momentum arrow changes. To see such a change, draw the old arrow and the new one from the same point. The change is the small arrow from the old tip to the new tip, blue in the sketch.",
       "It is three laws in one, one for each direction. They hold separately, so if there is no twist about one line, the part of the arrow along that line stays the same. The other parts may change meanwhile. You will use this on a swivel chair.",
       "With no torque at all from outside, nothing about the arrow can change, neither its length nor its direction. That is why a spinning satellite, far from any air, keeps pointing the same way.",
-    ] },
+    ], sketch: { kind: "arrows", chain: true, arrows: [{ label: "old L", name: "old", to: [4.2, 0.9], tone: "gold" }, { label: "change", to: [-0.7, 1.5], tone: "blue" }], sum: "new L" } },
     { kind: "read", title: "The push on a carousel, as an arrow", body: [
       "The sideways push you need on a carousel can be written with arrows as well. If you move with velocity v over something that turns with spin ω, you seem to feel an extra force 2 m v × ω. This is the Coriolis force again, now for every direction of motion.",
       "Compare it with what we had. When you walk on the floor of a carousel, v lies level and ω stands upright. They are square to each other, so v × ω has the length v ω, and the force is 2 m ω v as before. If you move along the axis, v and ω lie along one line, and the cross product is zero. That fits too.",
       "For the Earth, ω points from the South Pole to the North Pole. Curl your fingers toward the east, the way the ground is carried, and your thumb points north.",
-      "In the north this arrow sticks up out of the ground, as on a carousel that turns counterclockwise. So someone looking down sees moving things drift to the right. In the south the same arrow goes into the ground. It is like a carousel that turns clockwise, and they drift to the left.",
-    ] },
+      "Look at the two orange arrows in the sketch. In the north this arrow sticks up out of the ground, as on a carousel that turns counterclockwise. So someone looking down sees moving things drift to the right. In the south the same arrow goes into the ground. It is like a carousel that turns clockwise, and they drift to the left.",
+    ], sketch: {
+      kind: "free", shows: "The Earth with the arrow ω along its axis", after: 2, view: { turn: 0, lift: 14 }, points: { n: [1.486, 0, 1.338], s: [1.486, 0, -1.338] },
+      parts: [
+        { circle: [0, 0], r: 2, fill: true, tone: "blue", name: "Earth" }, { line: [[0, 0, -2.5], [0, 0, 2]], dash: true, tone: "quiet", name: "axis" },
+        { arrow: [[0, 0, 2], [0, 0, 3.3]], tone: "gold", weight: "thick", label: "ω", side: "right", name: "spin" }, { circle: [0, 0, 0], r: 2, around: [0, 0, 1], dash: true, tone: "quiet", name: "equator" },
+        { arc: [0, 0, 0], r: 2, from: 235, to: 305, around: [0, 0, 1], tip: true, tone: "gold", name: "spin" }, { line: [[2.022, 0, 0.744], [0.951, 0, 1.933]], tone: "ink", name: "north" },
+        { arrow: [[1.486, 0, 1.338], [1.486, 0, 2.588]], tone: "orange", name: "north" }, { line: [[0.951, 0, -1.933], [2.022, 0, -0.744]], tone: "ink", name: "south" },
+        { arrow: [[1.486, 0, -1.338], [1.486, 0, -0.088]], tone: "orange", name: "south" }, { text: "out of\nthe ground", at: [3.05, 0, 2.1], tone: "orange", name: "north" },
+        { text: "into\nthe ground", at: [3.05, 0, -1.35], tone: "orange", name: "south" },
+      ],
+      alt: "The Earth with its axis upright. The arrow ω points up along it, out of the North Pole, and the ground is carried to the east. The same arrow is drawn at a place in the north, where it sticks out of the ground, and at a place in the south, where it goes into the ground.",
+    } },
     { kind: "read", title: "Going deeper: where 2 m v × ω comes from", body: [
       "In the lesson “Balance and rolling” we found the size 2 m ω v by walking outward and around on a carousel. Arrows give every direction in one go. The idea is to ask how fast an arrow changes, once as a rider on the turning floor sees it, and once as someone on the ground does.",
       "Paint an arrow A on the floor. For the rider it does not change. From the ground it is carried around, so it changes at the rate ω × A, just as a point at r moves at ω × r. (Slide the arrow so that its tail sits on the axis. Then its tip is such a point.)",
@@ -189,12 +290,23 @@ export const LESSON: Lesson = {
     ] },
     { kind: "work", title: "A wheel and a swivel chair", body: [
       "Sit still on a chair that turns freely. Hold a spinning bicycle wheel flat in front of you, its arrow pointing up. Now flip the wheel over, so that its arrow points down. The chair starts to turn, with you on it.",
-      "Count the upright part of the angular momentum. The chair turns freely about an upright axis. It can hold you up and keep you from tipping, but nothing outside can twist you about that axis. So the upright part of the total must stay the same. Up counts as plus.",
-    ], lines: [
-      { do: "before: L + 0 = L", why: "Say the wheel has L up. You and the chair sit still and have nothing." },
-      { do: "the wheel after the flip: −L", why: "It spins as fast as before, but now it has L down, which counts as −L." },
-      { do: "−L + yours = L", why: "The total was L and is still L." },
-      { do: "yours = 2L", why: "Add L on both sides. So you and the chair must now carry 2L up.", ask: "What must you add to −L to come back to L?" },
+      "Count the upright part of the angular momentum. The chair turns freely about an upright axis. It can hold you up and keep you from tipping, but nothing outside can twist you about that axis. So the upright part of the total must stay the same. Up counts as plus. The sketch shows the wheel and the arrows.",
+    ], sketch: {
+      kind: "free", shows: "Upright arrows of angular momentum before and after the flip", after: 2,
+      parts: [
+        { line: [[-0.8, 0], [0.8, 0]], tone: "quiet", name: "before" }, { line: [[2.2, 0], [7.4, 0]], tone: "quiet", name: "flip" }, { circle: [0, 0], r: [0.62, 0.19], fill: true, tone: "gold", name: "before" }, { circle: [3, 0], r: [0.62, 0.19], fill: true, tone: "gold", name: "wheel" }, { line: [[1.5, -1.9], [1.5, 2.5]], dash: true, tone: "quiet", name: "flip" },
+        { arrow: [[0, 0], [0, 1.2]], tone: "gold", weight: "thick", label: "L", side: "right", name: "before" }, { text: "before", at: [0, -0.5], name: "before" },
+        { arrow: [[3, 0], [3, -1.2]], tone: "gold", weight: "thick", label: "−L", side: "right", name: "wheel" }, { text: "wheel", at: [3, 0.52], name: "wheel" },
+        { arrow: [[4.8, 0], [4.8, 2.4]], tone: "blue", weight: "thick", label: "2L", side: "right", name: "you" }, { text: "you", at: [4.8, -0.5], name: "you" },
+        { arrow: [[6.6, 0], [6.6, 1.2]], tone: "orange", weight: "thick", label: "L", side: "right", name: "total" }, { text: "total", at: [6.6, -0.5], name: "total" },
+        { text: "after the flip", at: [4.8, -1.75], tone: "quiet", name: "flip" },
+      ],
+      alt: "Arrows for the angular momentum, up and down. Before the flip there is only the wheel, with L up. After the flip the wheel has L down, written as −L. You have an arrow of twice the length up, 2L. The total is again L up.",
+    }, lines: [
+      { do: "before: L + 0 = L", why: "Say the wheel has L up. You and the chair sit still and have nothing.", point: ["before"] },
+      { do: "the wheel after the flip: −L", why: "It spins as fast as before, but now it has L down, which counts as −L.", point: ["+wheel"] },
+      { do: "−L + yours = L", why: "The total was L and is still L.", point: ["before", "wheel", "+total"] },
+      { do: "yours = 2L", why: "Add L on both sides. So you and the chair must now carry 2L up.", ask: "What must you add to −L to come back to L?", point: ["wheel", "+you", "total"] },
     ] },
     { kind: "read", title: "Who gave you the push?", body: [
       "But who gave you the push? You did, through your hands. As you tilt the axle, you feel the wheel shove sideways against you. If you hold it firmly, that shove turns the chair.",
@@ -208,22 +320,47 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Push it and it goes sideways", body: [
       "Hold a spinning wheel by its axle and try to tilt it. It swings off to the side instead. It feels like magic, but it is the same law.",
       "A torque does not set the direction of the spin arrow. It says which way the arrow changes. The new arrow is the old one plus a small piece along the torque.",
-      "You have met this before, with a force and a velocity. The Sun pulls on the Earth, but the Earth does not move toward the Sun. The pull only says which way the velocity changes. It is square to the velocity, or very nearly. So the velocity swings around and grows no longer. In the same way a torque square to the spin arrow swings the arrow around.",
-    ] },
+      "You have met this before, with a force and a velocity. The Sun pulls on the Earth, but the Earth does not move toward the Sun. The pull only says which way the velocity changes. It is square to the velocity, or very nearly. So the velocity swings around and grows no longer. In the same way a torque square to the spin arrow swings the arrow around. Compare the two halves of the sketch.",
+    ], sketch: {
+      kind: "pair", names: ["The Earth", "The wheel"], after: 3,
+      left: { kind: "free", shows: "The velocity of the Earth, to the right, with the Sun below. A small piece toward the Sun is added at its tip, and the new velocity points a little downward and is no longer than before", parts: [
+        { arc: [0, 0], r: 3, from: 12, to: -52, dash: true, tone: "quiet", name: "circle" }, { arrow: [[0, 0], [3, 0]], tone: "blue", label: "velocity", side: "above", name: "old" },
+        { arrow: [[3, 0], [2.649, -1.408]], tone: "gold", label: "pull", side: "right", name: "change" }, { arrow: [[0, 0], [2.649, -1.408]], tone: "orange", label: "new", side: "below", name: "new" },
+        { thing: "planet", at: [0, 0], size: 0.7, name: "planet" }, { thing: "sun", at: [0, -2.9], size: 1.1, name: "sun" },
+      ] },
+      right: { kind: "free", shows: "The spin arrow of a wheel, seen from above. A small piece square to it is added at its tip, and the new spin arrow points a little to the side and is no longer than before", parts: [
+        { arc: [0, 0], r: 3, from: 12, to: -52, dash: true, tone: "quiet", name: "circle" }, { arrow: [[0, 0], [3, 0]], tone: "blue", label: "spin", side: "above", name: "old" },
+        { arrow: [[3, 0], [2.649, -1.408]], tone: "gold", label: "torque", side: "right", name: "change" }, { arrow: [[0, 0], [2.649, -1.408]], tone: "orange", label: "new", side: "below", name: "new" },
+        { line: [[-0.16, -0.95], [0.16, -0.95], [0.16, 0.95], [-0.16, 0.95]], closed: true, fill: true, tone: "ink", weight: "thin", name: "wheel" },
+      ] },
+      alt: "Two pictures that look alike. The Earth: its velocity points to the right, and the Sun is below. The pull adds a small piece toward the Sun at the tip. The new velocity points a little downward, and it is as long as before. The wheel: its spin arrow points to the right. The torque adds a small piece to the side at the tip. The new spin arrow is turned a little, and it is as long as before.",
+    } },
     { kind: "read", title: "Where the shove on the chair comes from", body: [
       "That settles the shove on the chair. Flip the wheel over slowly. Halfway through the flip the axle is level, and you are swinging its arrow downward. So the change points down.",
-      "The torque points the same way as the change, so its arrow points down too. And a torque arrow that points up or down belongs to a twist about an upright line. So your hands must be twisting the wheel about an upright line, though you only meant to tilt it.",
+      "The torque points the same way as the change, so its arrow points down too. And a torque arrow that points up or down belongs to a twist about an upright line. So your hands must be twisting the wheel about an upright line, the purple turn in the sketch, though you only meant to tilt it.",
       "By Newton's third law the wheel twists you back the other way about that line. That twist has its arrow up, and the chair turns.",
-    ] },
+    ], sketch: {
+      kind: "wheel", after: 1, axle: "side", show: ["axis"], labels: { axis: "spin" },
+      also: [
+        { arrow: [[2.6, 0, 0], [2.6, 0, -1.5]], tone: "gold", label: "change", side: "right", name: "change" },
+        { arc: [0, 0, -1.9], r: 1.5, from: 20, to: 200, around: [0, 0, -1], tip: true, tone: "purple", weight: "normal", name: "twist" },
+        { text: "twist by your hands", at: [0, 0, -2.75], tone: "purple", name: "twist" },
+      ],
+    } },
     { kind: "work", title: "Why a leaning top goes around", body: [
-      "Now a leaning top. Gravity pulls down at its center, and the tip is held by the floor. The spin arrow L lies along the axle. Which way does it change?",
-    ], lines: [
-      { do: "torque = r × F", why: "The arrow r goes from the tip, along the axle, to the center of the top. The force F is the weight, straight down." },
-      { do: "the torque is level", why: "The torque r × F is at right angles to the pull. The pull is upright, so the torque lies level." },
-      { do: "the torque points off to one side", why: "It is also at right angles to the axle. So it points neither the way the top leans nor back from there." },
-      { do: "new L = old L + a small piece to the side", why: "The small piece added to the arrow goes along the torque. It is therefore sideways." },
-      { do: "the arrow turns a little, at the same slant", why: "The piece is square to the arrow, so the arrow grows no longer. And the piece is level, so the arrow's tip gets no lower." },
-      { do: "the torque turns with it", why: "Now the axle leans a little to another side. The torque is again square to it, and so on, around in a slow circle." },
+      "Now a leaning top. Gravity pulls down at its center, and the tip is held by the floor. The spin arrow L lies along the axle. Which way does it change? The sketch shows a top that leans to the right.",
+    ], sketch: {
+      kind: "top", labels: { change: "small piece", weight: "F" },
+      also: [
+        { arrow: ["foot", "middle"], tone: "blue", name: "r" }, { text: "r", at: [0.66, 0, 0.36], tone: "blue", name: "r" }, { arrow: ["middle", [1.007, 1.7, 1.611]], tone: "gold", label: "torque", side: "right", name: "torque" },
+      ],
+    }, lines: [
+      { do: "torque = r × F", why: "The arrow r goes from the tip, along the axle, to the center of the top. The force F is the weight, straight down.", point: ["r", "weight"] },
+      { do: "the torque is level", why: "The torque r × F is at right angles to the pull. The pull is upright, so the torque lies level.", point: ["+torque", "weight"] },
+      { do: "the torque points off to one side", why: "It is also at right angles to the axle. So it points neither the way the top leans nor back from there, but away from you in the sketch.", point: ["torque", "r"] },
+      { do: "new L = old L + a small piece to the side", why: "The small piece added to the arrow goes along the torque. It is therefore sideways.", point: ["spin", "+change"] },
+      { do: "the arrow turns a little, at the same slant", why: "The piece is square to the arrow, so the arrow grows no longer. And the piece is level, so the arrow's tip gets no lower.", point: ["spin", "change"] },
+      { do: "the torque turns with it", why: "Now the axle leans a little to another side. The torque is again square to it, and so on, around in a slow circle.", point: ["circle", "torque"] },
     ], end: "This is called precession. Gravity tries to tip the top over, and the top answers by going around." },
     { kind: "ask", question: "What would happen to the leaning top if it were not spinning?", answer: 1, options: [
       { text: "It would still circle slowly", why: "Precession needs a spin to redirect. No spin, no circling." },
@@ -231,13 +368,27 @@ export const LESSON: Lesson = {
       { text: "It would stand up", why: "Some fast tops with rounded tips do climb upright, because the tip rubs on the floor. That needs spin." },
     ] },
     { kind: "work", title: "How fast does it circle?", body: [
-      "Take a fast wheel with a level axle, held up at one end only. Its angular momentum L is a level arrow. Let the axle circle at a rate Ω (a capital omega), in radians per second. Do not mix up the two: ω is the fast spin of the wheel, Ω the slow circling of its axle.",
-    ], lines: [
-      { do: "the arrow swings through the angle Ω t", why: "In a short time t. The angle is the rate times the time." },
-      { do: "its tip moves sideways by L × Ω t", why: "The tip goes along a circle with the radius L, and a piece of a circle is as long as the radius times the angle." },
-      { do: "change ÷ time = L Ω", why: "Divide by t. This is the rate at which the arrow changes." },
+      "Take a fast wheel with a level axle, held up at one end only. Its angular momentum L is a level arrow. Let the axle circle at a rate Ω (a capital omega), in radians per second. The sketch shows it from above and from the side. Do not mix up the two: ω is the fast spin of the wheel, Ω the slow circling of its axle.",
+    ], sketch: {
+      kind: "pair", names: ["From above", "From the side"],
+      left: { kind: "free", shows: "The level arrow L at two times. It has swung through a small angle about the support, and its tip has moved sideways along a circle", parts: [
+        { arc: [0, 0], r: 3, from: -12, to: 58, dash: true, tone: "quiet", name: "circle" }, { arrow: [[0, 0], [3, 0]], tone: "gold", label: "L", side: "below", name: "L" },
+        { arrow: [[0, 0], [2.487, 1.678]], tone: "gold", name: "L" }, { arrow: [[3, 0], [2.487, 1.678]], tone: "orange", label: "L × Ω t", side: "right", name: "change" },
+        { angle: [[1, 0], [0, 0], [0.829, 0.559]], label: "Ω t", name: "angle" }, { dot: [0, 0], size: 1.6, tone: "ink", name: "support" },
+      ] },
+      right: { kind: "free", shows: "The same wheel seen edge-on. Its level axle rests with one end on a support, and the weight pulls down at its center", parts: [
+        { line: [[0, -2.2], [0, 0]], weight: "thick", tone: "quiet", name: "support" }, { line: [[0, 0], [1.9, 0]], tone: "ink", name: "axle" },
+        { line: [[1.75, -1.15], [2.05, -1.15], [2.05, 1.15], [1.75, 1.15]], closed: true, fill: true, tone: "blue", name: "wheel" }, { arrow: [[1.9, 0], [3.4, 0]], tone: "gold", label: "L", side: "above", name: "L" },
+        { arrow: [[1.9, 0], [1.9, -2]], tone: "purple", name: "weight" }, { text: "M g", at: [2.86, -1.55], tone: "purple", name: "weight" }, { dot: [0, 0], size: 1.6, tone: "ink", name: "support" },
+        { line: [[0, 0.35], [1.75, 0.35]], tone: "blue", label: "d", side: "above", name: "d" },
+      ] },
+      alt: "Two pictures of the wheel. From above: the arrow L starts at the support. It has swung through the small angle Ω t, and its tip has moved sideways by L × Ω t along a circle. From the side: a level axle rests with one end on a support. The wheel sits on it at the distance d from the support, its arrow L points outward along the axle, and the weight M g pulls down at its center.",
+    }, lines: [
+      { do: "the arrow swings through the angle Ω t", why: "In a short time t. The angle is the rate times the time.", point: ["left.angle", "left.L"] },
+      { do: "its tip moves sideways by L × Ω t", why: "The tip goes along a circle with the radius L, and a piece of a circle is as long as the radius times the angle.", point: ["+left.change", "left.L"] },
+      { do: "change ÷ time = L Ω", why: "Divide by t. This is the rate at which the arrow changes.", point: ["left.change"] },
       { do: "τ = L Ω, so Ω = τ/L", why: "The rate of change must be the torque, by the law of turning. Then divide by L." },
-      { do: "τ = M g d and L = I ω", why: "What are the two here? The weight M g hangs at distance d from the support, and it pulls square to the level axle. The spin gives L, with I for turning like a wheel." },
+      { do: "τ = M g d and L = I ω", why: "What are the two here? The weight M g hangs at distance d from the support, and it pulls square to the level axle. The spin gives L, with I for turning like a wheel.", point: ["right.weight", "right.d", "right.L"] },
       { do: "Ω = M g d/(I ω)", why: "Put them in. So this is the rate of circling.", ask: "Will a faster spin make the circling faster or slower?" },
     ], end: "A faster spin means slower circling, since the longer arrow needs a larger change to swing by the same angle. For any direction the arrow form is τ = Ω × L, where the arrow Ω stands upright, on the line around which the axle circles." },
     { kind: "work", title: "Work one through", body: [
@@ -257,20 +408,43 @@ export const LESSON: Lesson = {
     { kind: "number", question: "A spinning wheel has an angular momentum of 6 kg·m²/s. It weighs 30 N, and it hangs from a point on the axle 0.1 m from its center. How fast does the axle swing around?", answer: 0.5, unit: "rad/s", hint: "First the torque: weight times distance. Then Ω = τ/L.", why: "30 × 0.1 = 3 N·m, and 3 ÷ 6 = 0.5 radians per second. A full circle is 6.28 radians, so it takes about 12.6 seconds." },
     { kind: "read", title: "And if the top leans?", body: [
       "Our axle was level so far. If the top leans at some other angle the answer is the same, as long as it spins fast. Two things change, but in the same measure. Let θ be the angle between the axle and the upright line.",
-      "First the torque. The weight pulls straight down, so what counts is how far the center lies to the side of the tip, and that is d sin θ. The torque is M g d sin θ. The more upright the top stands, the smaller it is.",
-      "Then the arrow. Split L into an upright and a level part. While the axle circles, the upright part stays as it is. Only the level part has to turn, and that is L sin θ. So the law now says",
+      "First the torque. The weight pulls straight down, so what counts is how far the center lies to the side of the tip, and that is d sin θ, the lower dotted line. The torque is M g d sin θ. The more upright the top stands, the smaller it is.",
+      "Then the arrow. Split L into an upright and a level part. While the axle circles, the upright part stays as it is. Only the level part has to turn, and that is L sin θ, the upper dotted line. So the law now says",
       "L sin θ × Ω = M g d sin θ",
       "The sine stands on both sides and cancels. What is left is Ω = M g d/L, as before.",
       "Why must it spin fast? The slow circling has some angular momentum of its own, and we left that out. For a fast wheel it is small beside L. For a slow one it is not, and then the angle does matter.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A leaning top seen from the side", after: 1, points: { O: [0, 0], C: [1.007, 1.611], T: [2.226, 3.562], H: [0, 1.611], K: [0, 3.562] },
+      parts: [
+        { ground: [[-1.4, 0], [2.6, 0]] }, { line: ["O", [0, 4.2]], tone: "quiet", weight: "thin", name: "upright" }, { line: "O C", tone: "ink", weight: "thick", name: "axle" },
+        { line: [[1.818, 0.928], [1.977, 1.182], [0.196, 2.295], [0.037, 2.04]], closed: true, fill: true, tone: "blue", name: "top" },
+        { arrow: "C T", tone: "gold", weight: "thick", label: "L", side: "right", name: "L" }, { line: "K T", dash: true, tone: "orange", label: "L sin θ", side: "above", name: "level part" },
+        { line: "H C", dash: true, tone: "purple", name: "d sin θ" }, { text: "d sin θ", at: [-0.62, 1.61], tone: "purple", name: "d sin θ" },
+        { arrow: ["C", [1.007, 0.15]], tone: "purple", label: "M g", side: "right", name: "weight" }, { angle: ["H", "O", "C"], label: "θ", name: "angle" },
+      ],
+      alt: "A leaning top seen from the side. Its axle makes the angle θ with the upright line through its tip. The weight M g pulls down at the center of the top, and the arrow L runs on along the axle. The lower dotted line leads from the upright line to the center and is d sin θ long. The upper one leads to the tip of L and is L sin θ long.",
+    } },
     { kind: "work", title: "The propeller that lifts the nose", body: [
-      "Now use the arrows on something that flies. The propeller of a small plane turns clockwise as the pilot sees it. The pilot steers to the left. What does the spinning propeller do to the plane?",
-    ], lines: [
-      { do: "L points forward", why: "First, which way does L point? Curl your right hand clockwise, as seen from behind, and the thumb points away from you." },
-      { do: "the change of L points to the left", why: "Next, how must L change? The plane swings the propeller's axle to the left. To point a little to the left, L needs a small added piece that points left." },
-      { do: "the twist on the propeller points to the left", why: "The torque goes along the change. So the plane has to give the propeller a twist whose arrow points left." },
+      "Now use the arrows on something that flies. The propeller of a small plane turns clockwise as the pilot sees it. The pilot steers to the left. What does the spinning propeller do to the plane? The sketch shows the plane from behind and above, as it flies away from you.",
+    ], sketch: {
+      kind: "free", shows: "A propeller plane seen from behind", view: { turn: 38, lift: 24 }, points: { nose: [0, 2, 0], tip: [0, 4.6, 0] },
+      parts: [
+        { line: [[-2.7, 0.35, 0], [2.7, 0.35, 0], [2.4, -0.45, 0], [-2.4, -0.45, 0]], closed: true, fill: true, tone: "blue", name: "plane" },
+        { line: [[-1, -2.1, 0], [1, -2.1, 0], [0.9, -2.55, 0], [-0.9, -2.55, 0]], closed: true, fill: true, tone: "blue", name: "plane" },
+        { line: [[0, -2.55, 0], [0.22, -0.4, 0], [0.24, 1.6, 0], [0, 2, 0], [-0.24, 1.6, 0], [-0.22, -0.4, 0]], closed: true, fill: true, tone: "blue", name: "plane" },
+        { line: [[0, -2.55, 0], [0, -1.8, 0], [0, -2.55, 0.8]], closed: true, fill: true, tone: "blue", name: "plane" }, { circle: "nose", r: 0.85, around: [0, 1, 0], dash: true, tone: "quiet", name: "propeller" },
+        { line: [[-0.5, 2, -0.69], [0.5, 2, 0.69]], tone: "ink", weight: "thick", name: "propeller" }, { arc: "nose", r: 1.15, from: 100, to: 200, around: [0, 1, 0], tip: true, tone: "ink", name: "propeller" },
+        { arrow: "nose tip", tone: "gold", weight: "thick", label: "L", side: "below", name: "L" }, { arrow: ["tip", [-1.2, 4.6, 0]], tone: "orange", label: "change", side: "above", name: "change" },
+        { line: ["nose", [-1.2, 4.6, 0]], tone: "gold", dash: true, name: "change" }, { arc: [0, 0, 0], r: 2.35, from: 12, to: 50, around: [1, 0, 0], tip: true, tone: "purple", weight: "thick", name: "nose up" },
+        { text: "nose up", at: [-1, 1.35, 1.95], tone: "purple", name: "nose up" },
+      ],
+      alt: "A propeller plane that flies away from us, seen from behind and above. Its propeller turns clockwise, and the arrow L points forward from the nose. A small arrow at the tip of L, the change, points to the left. A thick bent arrow in front shows that the nose is lifted.",
+    }, lines: [
+      { do: "L points forward", why: "First, which way does L point? Curl your right hand clockwise, as seen from behind, and the thumb points away from you.", point: ["L", "propeller"] },
+      { do: "the change of L points to the left", why: "Next, how must L change? The plane swings the propeller's axle to the left. To point a little to the left, L needs a small added piece that points left.", point: ["+change", "L"] },
+      { do: "the twist on the propeller points to the left", why: "The torque goes along the change. So the plane has to give the propeller a twist whose arrow points left.", point: ["change", "propeller"] },
       { do: "this twist is nose down", why: "Which twist is that? Point your right thumb to the left, and your fingers go forward over the top and down in front.", ask: "Point your right thumb to the left. Which way do your fingers curl?" },
-      { do: "the twist on the plane is nose up", why: "Last, who feels what? The plane twists the propeller nose down. So by Newton's third law the propeller twists the plane the other way, and the nose comes up." },
+      { do: "the twist on the plane is nose up", why: "Last, who feels what? The plane twists the propeller nose down. So by Newton's third law the propeller twists the plane the other way, and the nose comes up.", point: ["+nose up", "plane"] },
     ], end: "In the Sopwith Camel, a fighter of the First World War, the whole engine spun around with the propeller. Its pilots had to learn to hold against this in every turn." },
     { kind: "ask", question: "The same plane, with the same propeller, now steers to the right. What does the propeller do to the nose?", answer: 1, options: [
       { text: "It lifts the nose again, since it still spins the same way", why: "The spin is the same, but now its arrow must swing to the right. The added piece is reversed, and so is the twist." },
@@ -279,25 +453,63 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Is that a real explanation?", body: [
       "You may feel cheated. The arrows give the right answer, but what holds the wheel up? Forget arrows and follow one piece of the rim.",
-      "The axle is level and slowly swings around, so the plane of the wheel swings around too. At the top of the rim the piece is moving level, say northward. A moment later the plane has turned, and pieces at the top are moving a little east of north.",
-      "To bend a path, something must push. So the top of the rim must be pushed one way along the axle, here to the east. At the bottom the rim moves southward, and a moment later a little west of south. So there it must be pushed the opposite way.",
+      "The axle is level and slowly swings around, so the plane of the wheel swings around too. At the top of the rim the piece is moving level, say northward, along the blue arrow. A moment later the plane has turned, and pieces at the top are moving a little east of north.",
+      "To bend a path, something must push. So the top of the rim must be pushed one way along the axle, here to the east. The orange arrow shows this push. At the bottom the rim moves southward, and a moment later a little west of south. So there it must be pushed the opposite way.",
       "A push one way at the top and the other way at the bottom is a twist. It is the kind of twist that would tip a wheel at rest over. How large is it?",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A wheel with a level axle on a string", after: 1, view: { turn: 56, lift: 27 }, points: { up: [0, 0, 1.7], low: [0, 0, -1.7], W: [-2.3, 0, 0] },
+      parts: [
+        { line: ["W", [-2.3, 0, 2.3]], tone: "ink", weight: "thin", name: "string" }, { line: ["W", [0, 0, 0]], tone: "ink", weight: "thick", name: "axle" },
+        { arrow: ["low", [-1.6, 0, -1.7]], tone: "orange", weight: "thick", name: "bottom" }, { circle: [0, 0, 0], r: 1.7, around: [1, 0, 0], tone: "gold", weight: "thick", name: "wheel" },
+        { line: [[0, 1.7, 0], [0, -1.7, 0]], tone: "gold", weight: "thin", name: "wheel" }, { line: [[0, 1.202, 1.202], [0, -1.202, -1.202]], tone: "gold", weight: "thin", name: "wheel" },
+        { line: [[0, 0, 1.7], [0, 0, -1.7]], tone: "gold", weight: "thin", name: "wheel" }, { line: [[0, -1.202, 1.202], [0, 1.202, -1.202]], tone: "gold", weight: "thin", name: "wheel" },
+        { line: [[0, 0, 0], [0.5, 0, 0]], tone: "ink", weight: "thick", name: "axle" }, { arrow: ["up", [0, 1.6, 1.7]], tone: "blue", label: "north", side: "above", name: "top" },
+        { arrow: ["up", [1.6, 0, 1.7]], tone: "orange", weight: "thick", label: "push", side: "below", name: "top" }, { dot: "up", tone: "ink", size: 1.6, name: "top" },
+        { arrow: ["low", [0, -1.6, -1.7]], tone: "blue", label: "south", side: "below", name: "bottom" }, { dot: "low", tone: "ink", size: 1.6, name: "bottom" },
+        { arc: [-2.3, 0, 1.3], r: 0.55, from: -20, to: 250, around: [0, 0, -1], tip: true, tone: "purple", name: "circling" },
+      ],
+      alt: "A wheel with a level axle that points east and west. Its west end hangs on a string, and the axle circles clockwise as seen from above. At the top of the rim a blue arrow points north, the way the rim moves there, and an orange arrow points east, the way it is pushed. At the bottom the rim moves south and is pushed to the west.",
+    } },
     { kind: "work", title: "Add up the pushes on the rim", body: [
-      "The slowly circling wheel is like a carousel with the spin Ω, and the rim runs along a flat sheet that turns with it. We know what anything needs that moves level over a carousel: a sideways push of 2 m Ω times its level speed. Now take a bit of the rim, of mass m, at the height z above the axle. Below the axle z is minus.",
-    ], lines: [
-      { do: "level speed = ω z", why: "How fast does the bit move level? On a wheel that is ω times its height above the axle, as we found on the grid in the lesson on rotation. It is largest at the top, zero at the height of the axle, and backward below it." },
-      { do: "push = 2 m Ω ω z", why: "The push from the carousel, along the axle. The bit's motion up or down needs no such push, since it goes along the upright line about which the axle circles. (Going around that line also takes an inward push, but this is alike at the top and at the bottom, and it twists nothing.)" },
-      { do: "twist = 2 m Ω ω z²", why: "This push acts at the height z, so it twists the wheel with push × z. Below the axle both are minus, and the twist goes the same way." },
-      { do: "sum = 2 Ω ω × (m₁ z₁² + m₂ z₂² + …)", why: "Add up all the pieces. The 2, the Ω and the ω are the same for all." },
+      "The slowly circling wheel is like a carousel with the spin Ω, and the rim runs along a flat sheet that turns with it. We know what anything needs that moves level over a carousel: a sideways push of 2 m Ω times its level speed. Now take a bit of the rim, of mass m, at the height z above the axle. Below the axle z is minus. In the sketch we see the wheel from its edge.",
+    ], sketch: {
+      kind: "free", shows: "The wheel seen from its edge",
+      parts: [
+        { ground: [[-1.9, 2.4], [-3.3, 2.4]] }, { line: [[-2.6, 2.4], [-2.6, 0]], tone: "ink", weight: "thin", name: "string" }, { line: [[-2.6, 0], [0, 0]], tone: "ink", weight: "thick", name: "axle" },
+        { line: [[0, -2.1], [0, 2.1]], tone: "blue", weight: "thick", name: "wheel" }, { arrow: [[0, 2], [1.5, 2]], tone: "orange", weight: "thin", name: "pushes" },
+        { arrow: [[0, 1.5], [1.125, 1.5]], tone: "orange", weight: "thin", name: "pushes" }, { arrow: [[0, 1], [0.75, 1]], tone: "orange", weight: "thin", name: "pushes" },
+        { arrow: [[0, 0.5], [0.375, 0.5]], tone: "orange", weight: "thin", name: "pushes" }, { arrow: [[0, -0.5], [-0.375, -0.5]], tone: "orange", weight: "thin", name: "pushes" },
+        { arrow: [[0, -1], [-0.75, -1]], tone: "orange", weight: "thin", name: "pushes" }, { arrow: [[0, -1.5], [-1.125, -1.5]], tone: "orange", weight: "thin", name: "pushes" },
+        { arrow: [[0, -2], [-1.5, -2]], tone: "orange", weight: "thin", name: "pushes" }, { text: "push", at: [2.15, 2], tone: "orange", name: "pushes" },
+        { line: [[-0.35, 0], [-0.35, 1.5]], tone: "purple", weight: "thick", label: "z", side: "left", name: "z" }, { line: [[-0.35, 1.5], [0, 1.5]], dash: true, tone: "quiet", name: "z" },
+        { arrow: [[0, 0], [0, -1.6]], tone: "gold", weight: "thick", name: "weight" }, { text: "M g", at: [0.62, -1.15], tone: "gold", name: "weight" },
+        { arrow: [[-2.6, 0], [-2.6, 1.6]], tone: "gold", weight: "thick", name: "weight" },
+      ],
+      alt: "The wheel seen from its edge, as an upright line on a level axle that hangs on a string at its left end. The pushes on the rim point to the right above the axle and to the left below it. They grow evenly with the height z. The weight M g pulls down at the wheel, and the string pulls up equally hard at the other end. Both pairs twist the same way.",
+    }, lines: [
+      { do: "level speed = ω z", why: "How fast does the bit move level? On a wheel that is ω times its height above the axle, as we found on the grid in the lesson on rotation. It is largest at the top, zero at the height of the axle, and backward below it.", point: ["z", "wheel"] },
+      { do: "push = 2 m Ω ω z", why: "The push from the carousel, along the axle. The bit's motion up or down needs no such push, since it goes along the upright line about which the axle circles. (Going around that line also takes an inward push, but this is alike at the top and at the bottom, and it twists nothing.)", point: ["pushes"] },
+      { do: "twist = 2 m Ω ω z²", why: "This push acts at the height z, so it twists the wheel with push × z. Below the axle both are minus, and the twist goes the same way.", point: ["pushes", "z"] },
+      { do: "sum = 2 Ω ω × (m₁ z₁² + m₂ z₂² + …)", why: "Add up all the pieces. The 2, the Ω and the ω are the same for all.", point: ["pushes"] },
       { do: "m₁ z₁² + m₂ z₂² + … = ½ I", why: "This is the shortcut for flat things. The I of the wheel is the sum of m z² and of m x², where x is the distance to the side. A wheel is round, so the two are equal, and each is half of I." },
-      { do: "sum = Ω I ω = L Ω", why: "Twice a half is one, and I ω is L.", ask: "Do you know this product?" },
+      { do: "sum = Ω I ω = L Ω", why: "Twice a half is one, and I ω is L.", ask: "Do you know this product?", point: ["pushes", "weight"] },
     ], end: "Add up all the pieces and it is exactly the twist that gravity gives through the support, τ = L Ω. So gravity's twist is used up in bending the paths of the rim, and none is left over for tipping the wheel. There is nothing here but Newton's laws. Spinning only makes the pieces move so fast that a gentle bend takes a large push." },
     { kind: "read", title: "How does the circling begin?", body: [
       "So far the axle was circling already. Now hold the free end of the axle still, and then let go. The circling cannot simply appear. It is a turning about an upright line, and gravity has no twist about that line. It pulls straight down, and a pull along the line of the hinges never turns a door. So the angular momentum about that line is zero at first and must stay zero.",
-      "So the axle dips first. Say the spin arrow points outward, away from the support. After the dip it points slightly down, and that small downward part makes up for the upward part of the circling.",
+      "So the axle dips first. Say the spin arrow points outward, away from the support. After the dip it points slightly down, as in the sketch, and that small downward part makes up for the upward part of the circling.",
       "While it dips, the axle picks up speed downward. At a certain depth the circling is just fast enough to use up gravity's twist. But the axle is still on its way down and shoots past, like a ball that rolls through the lowest point of a bowl. Then the circling is too fast. Swinging the arrow around at that rate takes more twist than gravity gives, and the axle climbs again, stops, and dips once more. This nodding is called nutation.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2,
+      shows: "A wheel seen from its edge, whose axle is held at the left end and has dipped a little below the level line. The spin arrow along it has a small part that points down. An equally long arrow at the support points up",
+      parts: [
+        { line: [[0, -2.4], [0, 0]], tone: "quiet", weight: "thick", name: "support" }, { line: [[0, 0], [5.2, 0]], dash: true, tone: "quiet", name: "level" },
+        { line: [[0, 0], [2.329, -0.581]], tone: "ink", weight: "thick", name: "axle" },
+        { line: [[2.486, 0.669], [2.777, 0.596], [2.172, -1.83], [1.881, -1.757]], closed: true, fill: true, tone: "blue", name: "wheel" },
+        { arrow: [[2.329, -0.581], [5.046, -1.258]], tone: "gold", weight: "thick", label: "spin", side: "below", name: "spin" },
+        { arrow: [[5.046, 0], [5.046, -1.258]], tone: "orange", label: "part down", side: "right", name: "down" }, { arrow: [[0, 0], [0, 1.258]], tone: "purple", label: "circling", side: "right", name: "circling" },
+        { dot: [0, 0], tone: "ink", size: 1.6, name: "support" },
+      ],
+    } },
     { kind: "try", title: "It does fall, a little", body: [
       "The graph follows the first moments for the same wheel, held 20 cm from its center. One curve shows how far the axle has dipped, the other how far it has swung to the side. How does the dip change when the wheel spins faster?",
     ], demo: { plot: "nutation" },
@@ -331,8 +543,19 @@ export const LESSON: Lesson = {
     ], end: "The cosine runs between 1 and −1. So the dip runs between zero and 2 δ₀." },
     { kind: "read", title: "Going deeper: the path of the axle's end", body: [
       "The circling s = n δ grows and shrinks with the dip. On average the cosine is zero, so the average dip is δ₀, and the average circling is n δ₀. That is L / J times τ J / L², which makes τ / L, the steady circling from before.",
-      "At the top of each nod δ is zero, and so is s. There the axle stands still for an instant. Then it dips and circles on, and comes to rest again a little farther along. So its end draws a row of arches, like a spot on the rim of a rolling wheel.",
-    ] },
+      "At the top of each nod δ is zero, and so is s. There the axle stands still for an instant. Then it dips and circles on, and comes to rest again a little farther along. So its end draws a row of arches, like a spot on the rim of a rolling wheel. In the sketch the arches hang down, because each of them begins and ends at the top.",
+    ], sketch: {
+      kind: "free", shows: "The path of the end of the axle", after: 1,
+      parts: [
+        { line: [[-0.6, 0], [13.2, 0]], dash: true, tone: "quiet", name: "level" }, { line: [[-0.6, -1], [13.2, -1]], dash: true, tone: "blue", name: "average" },
+        { line: [[0, 0], [0.015, -0.099], [0.116, -0.377], [0.371, -0.777], [0.82, -1.223], [1.462, -1.623], [2.259, -1.901], [3.142, -2], [4.024, -1.901], [4.821, -1.623], [5.463, -1.223], [5.912, -0.777], [6.167, -0.377], [6.268, -0.099], [6.283, 0]], smooth: true, tone: "orange", weight: "thick", name: "path" },
+        { line: [[6.283, 0], [6.298, -0.099], [6.399, -0.377], [6.655, -0.777], [7.103, -1.223], [7.745, -1.623], [8.542, -1.901], [9.425, -2], [10.307, -1.901], [11.104, -1.623], [11.746, -1.223], [12.195, -0.777], [12.451, -0.377], [12.551, -0.099], [12.566, 0]], smooth: true, tone: "orange", weight: "thick", name: "path" },
+        { dot: [0, 0], tone: "ink", size: 1.4, name: "stops" }, { dot: [6.283, 0], tone: "ink", size: 1.4, name: "stops" }, { dot: [12.566, 0], tone: "ink", size: 1.4, name: "stops" },
+        { text: "stands still", at: [6.283, 0.75], name: "stops" }, { line: [[3.142, 0], [3.142, -2]], tone: "purple", name: "deepest" }, { text: "2 δ₀", at: [3.142, -2.65], tone: "purple", name: "deepest" },
+        { text: "δ₀", at: [13.9, -1], tone: "blue", name: "average" },
+      ],
+      alt: "The path of the end of the axle, from left to right: two arches that hang down from a level line and meet it in sharp points. At these points the axle stands still. Each arch is 2 δ₀ deep in its middle, and a dotted line at δ₀ marks the average.",
+    } },
     { kind: "work", title: "Going deeper: the nods of our wheel", body: [
       "Put in our wheel, with L = 3.39 and τ = 3.92. How quick are the nods, and how deep?",
     ], lines: [
@@ -357,19 +580,52 @@ export const LESSON: Lesson = {
       { text: "A quarter as deep", why: "Right. The dip goes as 1/L². That is why a really fast wheel seems to float sideways without falling at all." },
     ] },
     { kind: "read", title: "What gyroscopes are good for", body: [
-      "Mount a fast wheel in rings that swing freely, one inside the other. When you turn the case, the rings swing on their bearings and the wheel is not taken along. So now you can turn the case any way you like and almost no torque reaches the wheel. Its arrow keeps its direction.",
+      "Mount a fast wheel in rings that swing freely, one inside the other, as in the sketch. The gold wheel spins in the blue ring. The blue ring swings in the purple one, and the purple ring in the case, of which you see the two holders above and below. When you turn the case, the rings swing on their bearings and the wheel is not taken along. So now you can turn the case any way you like and almost no torque reaches the wheel. Its arrow keeps its direction.",
       "In an airplane it can show which way is up inside a cloud, or keep a heading while the magnetic compass swings about. Nothing is perfect: the bearings rub a little, the arrow drifts, and it has to be set right from time to time. Many modern instruments use light going around a loop, or tiny vibrating pieces of silicon, in place of a wheel.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A spinning wheel inside two rings", view: { turn: 32, lift: 17 },
+      parts: [
+        { line: [[0, 0, 2.6], [0, 0, 3.1]], tone: "ink", weight: "thick", name: "case" }, { line: [[0, 0, -2.6], [0, 0, -3.1]], tone: "ink", weight: "thick", name: "case" },
+        { line: [[-1.1, 0, 3.1], [1.1, 0, 3.1]], tone: "ink", weight: "thick", name: "case" }, { line: [[-1.1, 0, -3.1], [1.1, 0, -3.1]], tone: "ink", weight: "thick", name: "case" },
+        { circle: [0, 0, 0], r: 2.6, around: [0, 1, 0], tone: "purple", weight: "thick", name: "outer ring" }, { line: [[-2.6, 0, 0], [-2.05, 0, 0]], tone: "ink", weight: "thick", name: "inner ring" },
+        { line: [[2.05, 0, 0], [2.6, 0, 0]], tone: "ink", weight: "thick", name: "inner ring" }, { line: [[0, -1.901, -0.768], [0, 0, 0]], tone: "ink", name: "wheel" },
+        { circle: [0, 0, 0], r: 1.35, around: [0, 0.927, 0.375], fill: true, tone: "gold", weight: "thick", name: "wheel" },
+        { circle: [0, 0, 0], r: 2.05, around: [0, -0.375, 0.927], tone: "blue", weight: "thick", name: "inner ring" },
+        { arrow: [[0, 0, 0], [0, -3.338, -1.349]], tone: "orange", weight: "thick", label: "spin", side: "below", name: "arrow" }, { text: "case", at: [1.62, 2.78], name: "case" },
+      ],
+      alt: "A spinning wheel inside two rings. The wheel turns on an axle in the inner ring, and its arrow points along this axle. The inner ring swings about a level line in the outer ring. The outer ring swings about an upright line in the case.",
+    } },
     { kind: "read", title: "Using the shove", body: [
       "You can also use the shove instead of the steadiness. A heavy spinning wheel inside a ship can be tilted on purpose. It pushes sideways as it is tilted, just as it pushed your hands on the chair, and the push can be aimed against the rolling of the waves.",
-      "Follow the arrows. Let the wheel lie flat, with its arrow up, and tip the top of its axle toward the bow. The arrow gains a small piece that points to the bow. So the twist on the wheel has its arrow along the ship, and the wheel gives the ship the opposite one. A twist about the long line of the ship is just what rolling is. Tip the axle toward the stern, and the twist goes the other way.",
+      "Follow the arrows. Let the wheel lie flat, with its arrow up, and tip the top of its axle toward the bow. The arrow gains a small piece that points to the bow, the blue one in the sketch. So the twist on the wheel has its arrow along the ship, and the wheel gives the ship the opposite one. A twist about the long line of the ship is just what rolling is. Tip the axle toward the stern, and the twist goes the other way.",
       "Some spacecraft turn themselves in the same way, without using fuel.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A ship with a spinning wheel on its deck", after: 2, view: { turn: 16, lift: 27 },
+      parts: [
+        { line: [[-3.4, -0.75, -1], [-3.4, -1, 0], [1.4, -1, 0], [3.6, 0, 0.15], [2.9, 0, -1], [1.2, -0.7, -1]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "ship" },
+        { line: [[-3.4, -1, 0], [1.4, -1, 0], [2.7, -0.55, 0.08], [3.6, 0, 0.15], [2.7, 0.55, 0.08], [1.4, 1, 0], [-3.4, 1, 0]], closed: true, fill: true, tone: "quiet", name: "ship" },
+        { text: "bow", at: [4.25, 0, 0.1], name: "ship" }, { circle: [-0.4, 0, 0.12], r: 0.75, around: [0, 0, 1], fill: true, tone: "gold", weight: "thick", name: "wheel" },
+        { arrow: [[-0.4, 0, 0.12], [-0.4, 0, 2.7]], tone: "gold", weight: "thick", name: "arrow" }, { text: "spin", at: [-1.1, 0, 1.9], tone: "gold", name: "arrow" },
+        { arrow: [[-0.4, 0, 2.7], [0.95, 0, 2.7]], tone: "blue", label: "small piece", side: "above", name: "piece" }, { line: [[-0.4, 0, 0.12], [0.95, 0, 2.7]], dash: true, tone: "gold", name: "piece" },
+        { arc: [-2.5, 0, 0.1], r: 1.6, from: -28, to: 128, around: [-1, 0, 0], tip: true, tone: "orange", weight: "normal", name: "roll" }, { text: "roll", at: [-2.75, 0, 2.2], tone: "orange", name: "roll" },
+      ],
+      alt: "A ship, seen from the side and from above, with its bow to the right. A wheel lies flat on the deck with its arrow up. A small piece at the tip of the arrow points to the bow. A bent arrow around the long line of the ship shows the twist that the ship gets: the near side goes up, and the far side goes down.",
+    } },
     { kind: "read", title: "The biggest top", body: [
       "The Earth is a spinning top. It bulges at the equator by about 21 km, and its axis leans.",
-      "On a perfect ball the pull of the Sun would have no twist. It would act as if at the center. The bulge changes that. The Sun and the Moon pull a little harder on the nearer side of the bulge than on the farther side. Because the axis leans, the near side of the bulge mostly lies above or below the line to the Sun, and the stronger pull tries to draw it into that line. That makes a small torque that tries to set the axis upright.",
+      "On a perfect ball the pull of the Sun would have no twist. It would act as if at the center. The bulge changes that. The Sun and the Moon pull a little harder on the nearer side of the bulge than on the farther side, as the two orange arrows show. Because the axis leans, the near side of the bulge mostly lies above or below the line to the Sun, and the stronger pull tries to draw it into that line. That makes a small torque that tries to set the axis upright.",
       "Like any top, the Earth answers sideways. Its axis slowly circles, once in about 26,000 years. The torque is small and the arrow L of the Earth is huge, and Ω is τ divided by L. That is why it takes so long. The North Star has not always marked the north, and it will not stay there.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "The Earth with its bulge and its leaning axis, and the Sun", after: 2, rough: "The bulge and the difference of the pulls are drawn far too large, the Sun far too near.",
+      parts: [
+        { thing: "sun", at: [-5.4, 0], size: 1.5, name: "sun" }, { line: [[-4.5, 0], [3, 0]], dash: true, tone: "quiet", name: "line" },
+        { circle: [0, 0], r: [2, 1.55], turn: -23.4, fill: true, tone: "blue", name: "Earth" }, { line: [[0.993, 2.294], [-0.993, -2.294]], tone: "ink", name: "axis" },
+        { text: "axis", at: [1.643, 2.294], name: "axis" }, { line: [[-1.836, 0.794], [1.836, -0.794]], tone: "blue", weight: "thin", name: "bulge" },
+        { arrow: [[-1.836, 0.794], [-3.687, 0.367]], tone: "orange", weight: "thick", name: "near" }, { arrow: [[1.836, -0.794], [0.841, -0.69]], tone: "orange", name: "far" },
+        { arc: [0, 0], r: 2.95, from: 64, to: 88, tip: true, tone: "purple", name: "twist" },
+      ],
+      alt: "The Earth with its bulge, and the Sun on the left. The axis leans away from the Sun. So the near side of the bulge lies above the line to the Sun, and the far side below it. The pull on the near side is drawn larger. A small bent arrow shows that this turns the axis toward upright. (The bulge and the difference of the pulls are drawn far too large, the Sun far too near.)",
+    } },
     { kind: "number", question: "The Earth's axis takes 26,000 years to go around once, which is 360 degrees. How many years for 1 degree?", answer: 72.2, unit: "years", hint: "Divide 26,000 by 360.", why: "About 72 years, roughly one lifetime. Ancient astronomers noticed it by comparing old records." },
     { kind: "read", title: "The poles wander", body: [
       "The axis does something else, much smaller. The Earth does not spin exactly about its own axis of symmetry, the middle line of its bulge. So the poles wander over the ground in a rough circle several meters across, about once in 14 months. It is called the Chandler wobble.",
@@ -378,30 +634,55 @@ export const LESSON: Lesson = {
     ] },
     { kind: "work", title: "When the two arrows disagree", body: [
       "So far L pointed along the spin. That is true for a wheel on its axle, but not for everything that turns. Take the simplest crooked thing: a light stick with an equal weight at each end, fixed at a slant through its middle to an upright shaft. Turn the shaft.",
-      "Catch the moment when the stick lies flat in this page, its right end high. The shaft runs straight up the page. Which way does L = r × p point? Measure r from the middle of the stick.",
-    ], lines: [
-      { do: "right weight: r in the page, p into the page", why: "Its place is up and to the right. It circles the shaft, so at this moment it is moving straight into the page." },
-      { do: "its L lies in the page, square to the stick", why: "L = r × p is at right angles to both r and p. Square to p means that it lies in the page. Square to r means square to the stick. By the right hand it points up and to the left." },
-      { do: "left weight: both arrows turned around", why: "Its place is down and to the left, and it is moving straight out of the page." },
-      { do: "its L points the same way", why: "Turn one arrow around, and the cross product changes its sign. Turn both around, and it is as before.", ask: "What happens to r × p when r and p are both reversed?" },
-      { do: "the whole L stands square to the stick", why: "Both weights give the same direction, so the sum has it too. It does not point along the shaft." },
+      "Catch the moment when the stick lies flat in this page, its right end high, as in the sketch. The shaft runs straight up the page. Which way does L = r × p point? Measure r from the middle of the stick.",
+    ], sketch: {
+      kind: "free", shows: "A slanted stick with two weights on an upright shaft", after: 2, points: { O: [0, 0], R: [1.951, 1.219], Q: [-1.951, -1.219] },
+      parts: [
+        { line: [[0, -2.1], [0, 1.6]], tone: "quiet", weight: "thick", name: "shaft" }, { arrow: [[0, 1.6], [0, 2.9]], tone: "gold", weight: "thick", label: "spin", side: "right", name: "spin" },
+        { line: "R Q", tone: "ink", name: "stick" }, { arrow: "O R", tone: "blue", label: "r", side: "below", name: "right" }, { arrow: "O Q", tone: "blue", name: "left" },
+        { dot: "R", sign: "into", tone: "purple", size: 1.6, name: "right" }, { text: "p into\nthe page", at: [3.451, 1.319], tone: "purple", name: "right" },
+        { dot: "Q", sign: "out", tone: "purple", size: 1.6, name: "left" }, { text: "p out of\nthe page", at: [-3.471, -1.219], tone: "purple", name: "left" },
+        { arrow: ["O", [-1.272, 2.035]], tone: "orange", weight: "thick", label: "L", side: "left", name: "L" }, { angle: ["R", "O", [-1.272, 2.035]], tone: "orange", name: "L" },
+      ],
+      alt: "An upright shaft with the spin arrow up along it. A light stick is fixed to it at a slant, its right end high, with a weight at each end. The arrow r leads to the right weight, whose momentum p goes into the page. The momentum of the left weight comes out of the page. The arrow L is square to the stick and points up and to the left, not along the shaft.",
+    }, lines: [
+      { do: "right weight: r in the page, p into the page", why: "Its place is up and to the right. It circles the shaft, so at this moment it is moving straight into the page.", point: ["right"] },
+      { do: "its L lies in the page, square to the stick", why: "L = r × p is at right angles to both r and p. Square to p means that it lies in the page. Square to r means square to the stick. By the right hand it points up and to the left.", point: ["right", "+L"] },
+      { do: "left weight: both arrows turned around", why: "Its place is down and to the left, and it is moving straight out of the page.", point: ["left"] },
+      { do: "its L points the same way", why: "Turn one arrow around, and the cross product changes its sign. Turn both around, and it is as before.", ask: "What happens to r × p when r and p are both reversed?", point: ["left", "L"] },
+      { do: "the whole L stands square to the stick", why: "Both weights give the same direction, so the sum has it too. It does not point along the shaft.", point: ["L", "stick", "spin"] },
     ] },
     { kind: "read", title: "What the shaft has to do", body: [
       "As the shaft turns, L is carried around with the stick. An arrow that turns is an arrow that changes. So there must be a twist all the time, though the spin is perfectly steady.",
-      "You can see it without arrows too. Each weight would rather fly straight on, so it pulls outward, the one high on the right and the other low on the left. Together they try to lay the stick level, and the shaft has to hold it back.",
-    ] },
+      "You can see it without arrows too. Each weight would rather fly straight on, so it pulls outward, the one high on the right and the other low on the left, as the orange arrows show. Together they try to lay the stick level, along the dotted line, and the shaft has to hold it back.",
+    ], sketch: {
+      kind: "free", shows: "The slanted stick on its shaft, with the pulls of its two weights", after: 2, points: { O: [0, 0], R: [1.951, 1.219], Q: [-1.951, -1.219] },
+      parts: [
+        { line: [[0, -1.9], [0, 1.9]], tone: "quiet", weight: "thick", name: "shaft" }, { line: [[-2.7, 0], [2.7, 0]], dash: true, tone: "quiet", name: "level" }, { line: "R Q", tone: "ink", weight: "thick", name: "stick" },
+        { arrow: ["R", [3.451, 1.219]], tone: "orange", label: "pull", side: "above", name: "pulls" }, { arrow: ["Q", [-3.451, -1.219]], tone: "orange", label: "pull", side: "below", name: "pulls" },
+        { dot: "R", tone: "blue", size: 2.2, name: "weights" }, { dot: "Q", tone: "blue", size: 2.2, name: "weights" }, { arc: "O", r: 1.55, from: 28, to: 6, tip: true, tone: "purple", name: "turning" },
+        { arc: "O", r: 1.55, from: 208, to: 186, tip: true, tone: "purple", name: "turning" },
+      ],
+      alt: "An upright shaft with a light stick fixed to it at a slant. The weight at its right end, high up, pulls to the right. The weight at its left end, low down, pulls to the left. Two small bent arrows show that this would turn the stick toward a level dotted line.",
+    } },
     { kind: "read", title: "Three special axes", body: [
       "What about any shape at all? Every stiff body, however lopsided, has three special axes at right angles to each other, called principal axes. (Why always three? The lesson “When direction matters” has the proof.) One of them has the largest moment of inertia of all, another has the smallest. Spin it about any of the three, and L lies along the spin.",
       "For a brick they are the three lines through its middle that run the same way as its edges. For the slanted stick one of them lies along the stick, and two are square to it. The shaft was none of these.",
     ] },
     { kind: "work", title: "Any other spin", body: [
       "For any other spin, split the spin arrow into three parts along these axes, ω₁, ω₂ and ω₃. Where does L point then?",
-    ], lines: [
+    ], sketch: {
+      kind: "arrows", arrows: [{ label: "ω", name: "spin", to: [1, 1], tone: "gold" }, { label: "L", to: [1, 2], tone: "orange" }], axes: [{ names: ["axis 1", "axis 2"] }],
+      also: [
+        { line: [[1, 0], [1, 2], [0, 2]], dash: true, tone: "quiet", name: "L" }, { line: [[0, 1], [1, 1]], dash: true, tone: "quiet", name: "spin" }, { text: "1", at: [1, -0.16], name: "spin" },
+        { text: "1", at: [-0.13, 1], name: "spin" }, { text: "2", at: [-0.13, 2], tone: "orange", name: "L" }, { angle: [[1, 0], [0, 0], [1, 1]], label: "45°", tone: "gold", name: "spin" },
+      ],
+    }, lines: [
       { do: "L = (I₁ ω₁, I₂ ω₂, I₃ ω₃)", why: "Each part of the spin, taken alone, turns the body about a special axis, and there L lies along the spin: I₁ ω₁ along the first axis, and so on. Spins add as arrows, and so do their L's. That is L = I ω, three times over." },
-      { do: "I₁ = 1, I₂ = 2 and ω = (1, 1, 0)", why: "Try easy numbers. This spin points halfway between the first two axes, at 45 degrees." },
-      { do: "L = (1, 2, 0)", why: "The first part is 1 × 1, the second 2 × 1. This arrow goes 2 along the second axis for each 1 along the first. That is 63 degrees, no longer 45.", ask: "Will L still point halfway between the two axes?" },
+      { do: "I₁ = 1, I₂ = 2 and ω = (1, 1, 0)", why: "Try easy numbers. This spin points halfway between the first two axes, at 45 degrees, as in the sketch.", point: ["spin"] },
+      { do: "L = (1, 2, 0)", why: "The first part is 1 × 1, the second 2 × 1. This arrow goes 2 along the second axis for each 1 along the first. That is 63 degrees, no longer 45.", ask: "Will L still point halfway between the two axes?", point: ["+L", "spin"] },
       { do: "energy = ½ I₁ ω₁² + ½ I₂ ω₂² + ½ I₃ ω₃²", why: "The energy of turning is the three added together. In our numbers it is ½ + 1 = 1.5. (Why nothing else comes in is shown right after this, under “Going deeper”.)" },
-      { do: "energy = ½ L · ω", why: "That is half the dot product of the two arrows: multiply them part by part and add. L₁ ω₁ is I₁ ω₁², and so on. In our numbers, ½ × (1 × 1 + 2 × 1) = 1.5." },
+      { do: "energy = ½ L · ω", why: "That is half the dot product of the two arrows: multiply them part by part and add. L₁ ω₁ is I₁ ω₁², and so on. In our numbers, ½ × (1 × 1 + 2 × 1) = 1.5.", point: ["L", "spin"] },
     ], end: "If the three I's differ, the parts are stretched by different amounts, and L points somewhere else. If all three are alike, as for a ball, L always lies along the spin." },
     { kind: "work", title: "Going deeper: why the energy is ½ L · ω", body: [
       "The box rule shows that this holds for any body and any spin. Take one bit with momentum p.",
@@ -412,9 +693,24 @@ export const LESSON: Lesson = {
       { do: "½ ω · (r × p)", why: "And r × p is the bit's own share of L. The spin ω is the same for all bits. So add them all up, and the energy is ½ ω · L." },
     ], end: "And since L has the parts I₁ ω₁, I₂ ω₂ and I₃ ω₃, this is the three energies added together, and nothing else." },
     { kind: "read", title: "Feel the three axes", body: [
-      "You can feel the three axes in a book held shut with a rubber band. Toss it spinning like a wheel lying flat, or like a rolling pin along its long side, and it turns cleanly.",
-      "Toss it end over end about the third axis, the one with the middle moment of inertia, and it twists over in the air every time. Spinning about that axis is allowed by the law, but the smallest error grows.",
-    ] },
+      "You can feel the three axes in a book held shut with a rubber band. Toss it spinning like a wheel lying flat, about the blue line in the sketch, or like a rolling pin along its long side, about the gold one, and it turns cleanly.",
+      "Toss it end over end about the third axis, the orange one with the middle moment of inertia, and it twists over in the air every time. Spinning about that axis is allowed by the law, but the smallest error grows.",
+    ], sketch: {
+      kind: "free", shows: "A book with three lines through its middle", after: 1, view: { turn: -28, lift: 27 },
+      parts: [
+        { line: [[2, 0, 0], [3.4, 0, 0]], tone: "gold", weight: "thick", name: "long" }, { line: [[0, 1.4, 0], [0, 3, 0]], tone: "orange", weight: "thick", name: "middle" },
+        { line: [[0, 0, -0.3], [0, 0, -1.4]], tone: "blue", weight: "thick", name: "upright" },
+        { line: [[-2, -1.4, 0.3], [2, -1.4, 0.3], [2, 1.4, 0.3], [-2, 1.4, 0.3]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "book" },
+        { line: [[-2, -1.4, -0.3], [2, -1.4, -0.3], [2, -1.4, 0.3], [-2, -1.4, 0.3]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "book" },
+        { line: [[-2, -1.4, -0.3], [-2, 1.4, -0.3], [-2, 1.4, 0.3], [-2, -1.4, 0.3]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "book" },
+        { line: [[-2, 0, 0], [-3.4, 0, 0]], tone: "gold", weight: "thick", name: "long" }, { line: [[0, -1.4, 0], [0, -3, 0]], tone: "orange", weight: "thick", name: "middle" },
+        { line: [[0, 0, 0.3], [0, 0, 1.9]], tone: "blue", weight: "thick", name: "upright" }, { arc: [0, 0, 1.5], r: 0.45, from: 74, to: 384, around: [0, 0, 1], tip: true, tone: "blue", name: "upright" },
+        { arc: [-2.95, 0, 0], r: 0.45, from: 200, to: 510, around: [1, 0, 0], tip: true, tone: "gold", name: "long" },
+        { arc: [0, -2.5, 0], r: 0.45, from: 60, to: 370, around: [0, 1, 0], tip: true, tone: "orange", name: "middle" }, { text: "clean", at: [0.9, 0, 1.75], tone: "blue", name: "upright" },
+        { text: "clean", at: [-2.98, 0.12], tone: "gold", name: "long" }, { text: "tumbles", at: [1.1, -3, 0], tone: "orange", name: "middle" },
+      ],
+      alt: "A book that lies flat, with three lines through its middle. Around the upright line and around the line along its long side it turns cleanly. Around the line along its shorter side it tumbles.",
+    } },
     { kind: "read", title: "Going deeper: why the middle axis fails", body: [
       "After the toss nothing twists the book, so from the ground the arrow L stays fixed. (Its weight pulls at the center of mass and gives no twist.)",
       "Now ride on the book. For every arrow, the rate from the ground is the rate for the rider plus ω × the arrow, as we found for the carousel. From the ground L does not change at all, so: 0 = rate for the rider + ω × L. The book turns under the arrow, so to you L is carried around backward, at the rate −ω × L, which is the same as L × ω. Let us see where that takes it.",
@@ -438,9 +734,26 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Going deeper: a slip that grows", body: [
       "Now axis 2. L₂ is large, and the slip is in L₁ and L₃. Both have a minus: the rate of L₁ is minus some number times L₃, and the rate of L₃ is minus some number times L₁.",
-      "Say L₁ is a little above zero and L₃ a little below. Then L₁ grows, because L₃ is below zero, and minus times minus is plus. And L₃ sinks further, because L₁ is above. Each drives the other away from zero, and the larger they are, the faster they go.",
+      "Say L₁ is a little above zero and L₃ a little below. Then L₁ grows, because L₃ is below zero, and minus times minus is plus. And L₃ sinks further, because L₁ is above. Each drives the other away from zero, and the larger they are, the faster they go. In the sketch a point stands for the two small parts. About axis 3 it goes around, about axis 2 it runs away.",
       "(If both start above zero they shrink at first. But unless they match perfectly, one of them passes through zero, and then the growing begins.)",
-    ] },
+    ], sketch: {
+      kind: "pair", names: ["About axis 3", "About axis 2"], after: 2,
+      left: { kind: "free", shows: "The two small parts of L for a spin about axis 3. The point goes around in a small loop, against the clock", parts: [
+        { arrow: [[-2.5, 0], [2.5, 0]], tone: "quiet", weight: "thin", name: "axes" }, { arrow: [[0, -2.5], [0, 2.5]], tone: "quiet", weight: "thin", name: "axes" }, { text: "L₁", at: [2.4, -0.5], name: "axes" },
+        { text: "L₂", at: [0.65, 2.25], name: "axes" }, { arc: [0, 0], r: 0.9, from: 8, to: 180, tip: true, tone: "blue", weight: "normal", name: "loop" },
+        { arc: [0, 0], r: 0.9, from: 188, to: 360, tip: true, tone: "blue", weight: "normal", name: "loop" }, { arc: [0, 0], r: 1.7, from: 8, to: 180, tip: true, tone: "blue", weight: "normal", name: "loop" },
+        { arc: [0, 0], r: 1.7, from: 188, to: 360, tip: true, tone: "blue", weight: "normal", name: "loop" },
+      ] },
+      right: { kind: "free", shows: "The two small parts of L for a spin about axis 2. A point that starts close to the middle runs away faster and faster, down to the right", parts: [
+        { arrow: [[-2.5, 0], [2.5, 0]], tone: "quiet", weight: "thin", name: "axes" }, { arrow: [[0, -2.5], [0, 2.5]], tone: "quiet", weight: "thin", name: "axes" }, { text: "L₁", at: [2.4, -0.5], name: "axes" },
+        { text: "L₃", at: [0.65, 2.25], name: "axes" },
+        { line: [[0.3, -0.12], [0.358, -0.229], [0.457, -0.365], [0.608, -0.542], [0.828, -0.781], [1.142, -1.108], [1.586, -1.562]], smooth: true, tone: "orange", name: "away" },
+        { arrow: [[1.586, -1.562], [2.211, -2.193]], tone: "orange", name: "away" }, { dot: [0.3, -0.12], tone: "ink", size: 1.2, name: "away" },
+        { line: [[1.75, 1.35], [1.388, 0.828], [1.183, 0.401], [1.114, 0.019], [1.171, -0.361], [1.361, -0.782], [1.706, -1.292]], smooth: true, tone: "gold", name: "shrinks first" },
+        { arrow: [[1.706, -1.292], [2.245, -1.949]], tone: "gold", name: "shrinks first" }, { dot: [1.75, 1.35], tone: "ink", size: 1.2, name: "shrinks first" },
+      ] },
+      alt: "Two maps of the small parts of L. About axis 3: L₁ to the right and L₂ up. The point goes around in small loops, against the clock. About axis 2: L₁ to the right and L₃ up. A point that starts near the middle, with L₁ a little above zero and L₃ a little below, runs away down to the right, faster and faster. A point that starts with both above zero first comes closer to the middle, then L₃ passes through zero, and it runs away too.",
+    } },
     { kind: "read", title: "Going deeper: how quickly it tumbles", body: [
       "How quick is it? Take a book of 20 by 14 by 3 cm, let its axis start 1 degree away from L, and follow the three rates in small steps. After one turn about the middle axis it is usually 10 to 40 degrees away. After two turns it is mostly nearly upside down.",
       "About either of the other axes it never gets much beyond 2 degrees.",

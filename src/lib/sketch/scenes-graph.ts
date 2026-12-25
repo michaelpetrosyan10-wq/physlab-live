@@ -35,6 +35,11 @@ export function curves(p: Of<"curves">): Scene {
   const toneOf = (i: number): Tone => p.curves[i]?.tone ?? TONES[i % TONES.length];
   const nameOf = (i: number) => p.curves[i].name ?? p.curves[i].label ?? `curve${i}`;
   const said: string[] = [`A graph${p.names?.[1] ? ` of ${spoken(p.names[1])}` : ""}${p.names?.[0] ? ` against ${spoken(p.names[0])}` : ""}.`];
+  /** A curve that has no label is called by its color, as in the text beside it, unless another one has that color too. */
+  const called = (i: number) => {
+    const [tone, bare] = [toneOf(i), p.curves.flatMap(({ label }, k) => (label ? [] : [toneOf(k)]))];
+    return bare.filter((other) => other === tone).length > 1 ? `curve ${i + 1}` : `${tone === "quiet" ? "gray" : tone === "ink" ? "dark" : tone} curve`;
+  };
   const place = (x: number, on?: number): V => [x, f(on)(x)];
   const under = (on: number | undefined, from: number, to: number): V[] => spread(from, to, 60).map((x): V => [x, clamp(f(on)(x), y0, y1)]);
   const shape = (i: number): string => {
@@ -81,7 +86,7 @@ export function curves(p: Of<"curves">): Scene {
   });
   p.curves.forEach(({ of, from = x0, to = x1, label, dash }, i) => {
     pieces.push({ curve: of, from, to, label, dash, tone: toneOf(i), name: nameOf(i), cut: true });
-    said.push(`The ${p.curves.length > 1 ? `curve ${label ? spoken(label) : i + 1}` : "curve"} ${shape(i)}.`);
+    said.push(`The ${p.curves.length === 1 ? "curve" : label ? `curve ${spoken(label)}` : called(i)} ${shape(i)}.`);
     if (!spread(from, to, 41).some((x) => f(i)(x) >= y0 && f(i)(x) <= y1)) problems.push(`the curve "${of}" lies outside the graph`);
   });
   if (p.slope) {

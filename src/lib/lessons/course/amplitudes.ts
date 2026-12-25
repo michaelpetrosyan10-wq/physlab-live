@@ -1,13 +1,68 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Of, Part, Tone } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do you calculate a chance in quantum mechanics?", "Learn to combine probability amplitudes: one after another, side by side, with a lamp at the holes, for neutrons in a crystal, and for two particles nobody can tell apart.", 93, [
+/** An upright wall at `x`, from −end to end, with holes at these heights, the highest one first. */
+const wall = (x: number, end: number, holes: number[], half = 0.25): Part[] => {
+  const edges = [end, ...holes.flatMap((y) => [y + half, y - half]), -end];
+  return edges.flatMap((from, i): Part[] => (i % 2 ? [] : [{ line: [[x, from], [x, edges[i + 1]]], weight: "thick" }]));
+};
+/** A drawing that is described in whole sentences, because its many small lines say nothing one by one. */
+const drawn = (sketch: Omit<Of<"free">, "kind">): Of<"free"> => ({ kind: "free", alt: `${sketch.shows}.`, ...sketch });
+/** So far from a place, in this direction in degrees. */
+const from = ([x, y]: [number, number], far: number, angle: number): [number, number] => [x + far * Math.cos((angle * Math.PI) / 180), y + far * Math.sin((angle * Math.PI) / 180)];
+/** Equal arrows tip to tail, each turned by the same angle from the last. */
+const chain = (start: [number, number], count: number, turn: number, tone: Tone, name: string, first = 0): Part[] => {
+  let at = start;
+  return Array.from({ length: count }, (_, i): Part => ({ arrow: [at, (at = from(at, 1, (first + i) * turn))], tone, name }));
+};
+
+/** An electron that comes by hole 1 (blue) or by hole 2 (gold), and its photon, which ends in the detector above (1) or below (−1). */
+const flash = (into: 1 | -1): Of<"free"> => ({ kind: "free", shows: "An electron by hole 1 or hole 2, and its photon", parts: [
+  ...wall(0, 1.45, [0.8, -0.8], 0.2), { dot: [-1.2, 0], size: 1.2 }, { dot: [2, 0], size: 1.2, label: "x", side: "below" },
+  ...([["blue", "φ₁", 1], ["gold", "φ₂", -1]] as const).flatMap(([tone, label, y]): Part[] => { const near = y === into, photon = near ? "near" : "far"; return [
+    { line: [[-1.2, 0], [0, 0.8 * y], [2, 0]], tone, name: near ? "one" : "two" }, { text: label, at: [-0.85, 0.95 * y], tone, name: near ? "one" : "two" },
+    { wave: [[0.5, 0.6 * y], near ? [0.72, 1.62 * into] : [1.02, 1.62 * into]], waves: near ? 2.5 : 5, high: 0.08, tip: true, tone, name: photon }, { text: near ? "a" : "b", at: near ? [0.28, 1.14 * into] : [1.2, 1.02 * into], tone, name: photon },
+  ]; }),
+  { thing: "detector", at: [0.87, 1.66 * into], turn: 90 * into, size: 0.8, name: "detector" }, { text: into > 0 ? "D₁" : "D₂", at: [1.62, 1.95 * into], name: "detector" },
+] });
+
+/** A neutron with spin up flies through a crystal whose nuclei all point down. Behind it, everything is as before, or two spins have changed places. */
+const spins = (flip: boolean): Of<"free"> => { const spin = (at: [number, number], up: boolean, tone: Tone, name: string): Part[] => [{ circle: at, r: 0.44, fill: true, tone, weight: "thin", name }, { arrow: up ? [[at[0], at[1] - 0.36], [at[0], at[1] + 0.36]] : [[at[0], at[1] + 0.36], [at[0], at[1] - 0.36]], tone, name }]; return { kind: "free", shows: "A neutron that flies through a crystal", parts: [
+  { arrow: [[-1.3, 0.35], [0.5, 0.9], [2.55, 2.75]], tone: "quiet", dash: true, weight: "thin" }, ...spin([-1.8, 0.2], true, "orange", "neutron"), ...spin([3, 3.1], !flip, "orange", "neutron"),
+  ...[0, 1, 2].flatMap((k) => [0, 1].flatMap((i) => { const hit = flip && i === 0 && k === 1; return spin([0.5 + 1.1 * i, 1.1 * k - 0.2], hit, hit ? "purple" : "blue", hit ? "marked" : "nuclei"); })),
+] }; };
+
+/** Two nuclei meet, and a counter stands at 30°. Either the one from the left (blue) is turned into it, or the one from the right (gold). */
+const click = (left: boolean): Of<"free"> => ({ kind: "free", shows: "Two nuclei meet, and one of them flies into the counter", points: { O: [0, 0], C: [1.75, 1.01], D: [-1.75, -1.01], R: [2, 0], L: [-2, 0] }, parts: [
+  { line: left ? "O R" : "O L", dash: true, tone: left ? "blue" : "gold", name: "turn" }, { arrow: [[-2, 0.16], [-0.35, 0.16]], tone: "blue", name: "helium" }, { arrow: [[2, -0.16], [0.35, -0.16]], tone: "gold", name: "neon" },
+  { arrow: "O C", tone: left ? "blue" : "gold", name: left ? "helium" : "neon" }, { arrow: "O D", tone: left ? "gold" : "blue", name: left ? "neon" : "helium" }, { angle: left ? "R O C" : "L O C", label: left ? "30°" : "150°", out: left ? 1.05 : 1.3, name: "turn" },
+  { thing: "detector", at: "C", turn: 30, size: 0.75, name: "counter" }, { dot: [-2.1, 0.16], tone: "blue", size: 1.8, name: "helium" }, { dot: [2.1, -0.16], tone: "gold", size: 1.8, name: "neon" },
+] });
+
+/** Two helium nuclei meet, and one of them flies up into the counter: the one from the left (blue way) or the one from the right (gold way). */
+const twins = (left: boolean): Of<"free"> => ({ kind: "free", shows: "Two helium nuclei meet, and one of them flies up into the counter", parts: [
+  { line: [[-2, 0], [-0.12, 0], [-0.12, left ? 1.35 : -1.35]], tone: "blue", dash: true, name: "ways" }, { line: [[2, 0], [0.12, 0], [0.12, left ? -1.35 : 1.35]], tone: "gold", dash: true, name: "ways" },
+  { thing: "detector", at: [0, 1.95], turn: 90, size: 0.8, name: "counter" }, { dot: [0, 1.6], tone: "orange", size: 2.2, name: "nuclei" }, { arrow: [[0, -1.6], [0, -2.35]], tone: "orange", name: "nuclei" }, { dot: [0, -1.6], tone: "orange", size: 2.2, name: "nuclei" },
+] });
+
+/** The two equal arrows for a counter at 90°, tip to tail: the second as it is (1), or turned half around (−1). */
+const atRightAngle = (sign: 1 | -1): Of<"free"> => ({ kind: "free", shows: "Two equal arrows, tip to tail", parts: [
+  { arrow: [[0, 0], [1.6, 0]], tone: "blue", weight: "thick", label: "f", side: "above", name: "first" }, { arrow: sign > 0 ? [[1.6, 0], [3.2, 0]] : [[1.6, -0.32], [0, -0.32]], tone: "gold", weight: "thick", label: sign > 0 ? "f" : "−f", side: sign > 0 ? "above" : "below", name: "second" },
+  ...(sign > 0 ? [{ arrow: [[0, -1.1], [3.2, -1.1]], tone: "orange", weight: "thick", label: "2f", side: "below", name: "sum" }] : [{ dot: [-0.06, -0.16], tone: "orange", size: 1.4, name: "sum" }, { text: "0", at: [0.8, -1.45], tone: "orange", name: "sum" }]) as Part[],
+] });
+
+export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do you calculate a chance in quantum mechanics?", "Learn to combine probability amplitudes: one after another, side by side, with a lamp at the holes, for neutrons in a crystal, and for two particles nobody can tell apart.", 96, [
   read("Two simple rules",
     "Let two helium nuclei fly at each other, and put a counter off to the side, at right angles to their path. How often will it click? Both have a plus charge, so they push each other away. You would think the electric push between them settles that. It does not. The count also depends on whether the two can be told apart. At the end of this lesson you will work it out in one line, and then do the same for two electrons, with a result no push could give.",
     "The tools come from the two-hole puzzle. An amplitude is a little arrow with a length and a direction. To find the chance of something, find its amplitude and square the length. So all the work is in finding the arrow, and for that there are two rules.",
     "For things that happen one after another, multiply: multiply the lengths and add the angles. For things that could happen in different ways, add the arrows tip to tail. In the end, square the length. With that you can do a large part of quantum mechanics.",
     "In this lesson we use the rules four times, and each time a little more comes out: two holes, a lamp beside the holes, a crystal, and two particles that collide."),
   read("What kind of arrow is it?",
-    "The arrow does not point anywhere in the room. Think of it as drawn on paper, like the hand of a clock. Its length says how strongly something may happen. Its angle says where the wave is in its swing, as with the water waves in the harbor.",
+    "The arrow does not point anywhere in the room. Think of it as drawn on paper, like the hand of a clock. The sketch shows one. Its length says how strongly something may happen. Its angle says where the wave is in its swing, as with the water waves in the harbor.",
+    drawn({ shows: "A dial with one arrow, like the hand of a clock. Its length says how strongly something may happen. Its angle, counted from a dotted level line, says where the wave is in its swing", points: { O: [0, 0], E: [2, 0], P: from([0, 0], 2, 50) }, parts: [
+      { circle: "O", r: 2, tone: "quiet", weight: "thin" }, { line: "O E", dash: true, tone: "quiet" }, { arrow: "O P", tone: "orange", weight: "thick", name: "length" }, { angle: "E O P", tone: "blue", out: 0.8, name: "angle" }, { dot: "O", size: 1.2 },
+      { text: "length:\nhow strongly", at: [-3.9, 1.1], tone: "orange", name: "length" }, { text: "angle: where\nin its swing", at: [4, 0.75], tone: "blue", name: "angle" },
+    ] }),
     "A single arrow shows us only its length. We can count how often a thing happens, and the count goes as the square of the length, whichever way the arrow points. The angle begins to matter when there is a second arrow to add to the first.",
     "Two things we leave out for now. How the arrows change with time comes in a later lesson, so we pretend that every source runs steadily. Then all the arrows turn at the same rate, like the hands of clocks that keep the same time, and the angles between them stay as they are. Only those angles count.",
     "We also forget that particles have spin, a turning of their own that never stops, until we need it."),
@@ -17,37 +72,72 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
     "Read it from right to left: starts at s, ends at x. The right side is always the beginning, the left side the end. The brackets and the bar have no other meaning.",
     "The whole sign stands for one arrow, or in the language of algebra for one complex number. You may remember that the number 3 + 4 i is an arrow too: go 3 to the right and 4 up, and you have an arrow of length 5.",
     "Paul Dirac invented this shorthand, and everybody uses it."),
-  work("From the arrow to the chance", ["An arrow is nothing you can count. The first law makes a number out of it. Let us say it in these letters and try it."], [
+  work("From the arrow to the chance", ["An arrow is nothing you can count. The first law makes a number out of it. Let us say it in these letters and try it. In the sketch a square stands on the arrow.",
+    drawn({ shows: "Two arrows, one 0.1 long and one 0.2 long, each with a square on it. The square on the short one stands for 1 in 100. The one on the long arrow holds four such squares, 4 in 100", parts: [
+      { line: [[0, 0], [1, 0], [1, 1], [0, 1]], closed: true, fill: true, tone: "blue", name: "first" }, { arrow: [[0, -0.22], [1, -0.22]], tone: "blue", weight: "thick", label: "0.1", side: "below", name: "first" }, { text: "1 in 100", at: [0.5, 1.22], name: "first" },
+      { line: [[2.2, 0], [4.2, 0], [4.2, 2], [2.2, 2]], closed: true, fill: true, tone: "orange", name: "second" }, { line: [[3.2, 0], [3.2, 2]], tone: "orange", weight: "thin", name: "second" }, { line: [[2.2, 1], [4.2, 1]], tone: "orange", weight: "thin", name: "second" },
+      { arrow: [[2.2, -0.22], [4.2, -0.22]], tone: "orange", weight: "thick", label: "0.2", side: "below", name: "second" }, { text: "4 in 100", at: [3.2, 2.22], name: "second" },
+    ] })], [
     ["P = |⟨x | s⟩|²", "The first law, in these letters: the chance of arriving at x is the square of the arrow's length. The two bars on the outside mean: take the length of the arrow between them."],
-    ["Arrow 0.1 long: P = 0.1² = 0.01", "So one electron in 100 lands there."],
-    ["Arrow 0.2 long: P = 0.2² = 0.04", "That is 4 electrons in 100. The arrow is twice as long, and four times as many electrons land.", "At another place the arrow is twice as long. How many land there?"],
+    ["Arrow 0.1 long: P = 0.1² = 0.01", "So one electron in 100 lands there.", point("first")],
+    ["Arrow 0.2 long: P = 0.2² = 0.04", "That is 4 electrons in 100. The arrow is twice as long, and four times as many electrons land: the small square fits into the large one four times.", "At another place the arrow is twice as long. How many land there?", point("first", "+second")],
   ], "There is some small print. A point has no size, so to be exact this gives the chance for each small patch of screen around x. It is as with rain. Nobody can say how many drops fall on a point, but you can say how many fall on each square centimeter. For comparing one place with another it makes no difference, as long as you take patches of the same size everywhere."),
   read("Two ways to the same place",
     "Now put a wall with two holes, 1 and 2, between s and x. There are two ways to go, and nothing tells which was used. The second law says: add.",
     "⟨x | s⟩ = ⟨x | s⟩₁ + ⟨x | s⟩₂",
-    "In words: the arrow for arriving is the arrow by way of hole 1 plus the arrow by way of hole 2. The small number behind the bracket is only the name of the hole.",
-    "To add two arrows, lay them tip to tail and draw the line from the start to the end. We need arrows here, because of what the electrons did in the two-hole puzzle. At some places fewer of them land when a second hole is opened. Two chances can never do that, since a chance is never less than nothing. Two arrows can, when they point against each other.",
+    "In words: the arrow for arriving is the arrow by way of hole 1, the blue way, plus the arrow by way of hole 2, the gold one. The small number behind the bracket is only the name of the hole.",
+    drawn({ shows: "Above, the source s on the left, the place x on the right, and between them a wall with hole 1 and hole 2. A blue way leads from s through hole 1 to x, and a gold way through hole 2. Below, the two arrows that belong to them: the blue one, ⟨x | s⟩₁, and at its tip the gold one, ⟨x | s⟩₂. The line from the start of the first to the tip of the second is the orange arrow ⟨x | s⟩", points: { s: [-3.2, 0], one: [0, 0.75], two: [0, -0.75], x: [3.2, 0.3], A: [-2.1, -3.6], B: from([-2.1, -3.6], 2.5, 38), C: from(from([-2.1, -3.6], 2.5, 38), 2.1, -12) }, parts: [
+      ...wall(0, 1.5, [0.75, -0.75], 0.2), { line: "s one x", tone: "blue", name: "one" }, { line: "s two x", tone: "gold", name: "two" }, { text: "1", at: [0.3, 1.25] }, { text: "2", at: [0.3, -1.25] },
+      { dot: "s", label: "s", side: "left", size: 1.4 }, { dot: "x", label: "x", side: "right", size: 1.4 },
+      { arrow: "A C", tone: "orange", weight: "thick", label: "⟨x | s⟩", side: "below", name: "sum" }, { arrow: "A B", tone: "blue", label: "⟨x | s⟩₁", side: "left", name: "one" }, { arrow: "B C", tone: "gold", label: "⟨x | s⟩₂", side: "above", name: "two" },
+    ] }),
+    "To add two arrows, lay them tip to tail and draw the line from the start to the end, the orange one in the sketch. We need arrows here, because of what the electrons did in the two-hole puzzle. At some places fewer of them land when a second hole is opened. Two chances can never do that, since a chance is never less than nothing. Two arrows can, when they point against each other.",
     "And remember when the law holds: only if nothing anywhere keeps a record of the way."),
   read("Cut each way into pieces",
     "Look at the way by hole 1. The electron first goes from s to hole 1, and then from hole 1 to x. The third law says: the arrow for the whole way is the product of the arrows for its parts. So",
     "⟨x | s⟩ = ⟨x | 1⟩⟨1 | s⟩ + ⟨x | 2⟩⟨2 | s⟩",
-    "In words, reading from the right: from s to 1 and from 1 to x, or from s to 2 and from 2 to x. “And then” becomes a multiplication. “Or” becomes an addition.",
+    "In words, reading from the right: from s to 1 and from 1 to x, the blue way, or from s to 2 and from 2 to x, the gold one. “And then” becomes a multiplication. “Or” becomes an addition.",
+    drawn({ shows: "The same two ways, each cut in two at its hole. The blue way has the pieces ⟨1 | s⟩ and ⟨x | 1⟩, the gold way the pieces ⟨2 | s⟩ and ⟨x | 2⟩", points: { s: [-3.2, 0], one: [0, 1], two: [0, -1], x: [3.2, 0.5] }, parts: [
+      ...wall(0, 2, [1, -1]), { line: "s one x", tone: "blue", name: "one" }, { line: "s two x", tone: "gold", name: "two" },
+      { text: "⟨1 | s⟩", at: [-2.1, 1.15], tone: "blue", name: "one" }, { text: "⟨x | 1⟩", at: [2, 1.3], tone: "blue", name: "one" }, { text: "⟨2 | s⟩", at: [-2.1, -1.15], tone: "gold", name: "two" }, { text: "⟨x | 2⟩", at: [2.1, -0.85], tone: "gold", name: "two" },
+      { dot: "one", label: "1", side: "above", size: 1.4 }, { dot: "two", label: "2", side: "below", size: 1.4 }, { dot: "s", label: "s", side: "left", size: 1.4 }, { dot: "x", label: "x", side: "right", size: 1.4 },
+    ] }),
     "How do you multiply arrows? The lengths multiply, and the angles add. An arrow of length 0.5 at 30° times one of length 0.4 at 20° is an arrow of length 0.2 at 50°. In algebra it is just the multiplication of two complex numbers."),
-  work("Why must it be a product?", ["Let us see that this law fits what we know about chances. Say that one in 4 of the electrons that leave s gets to hole 1. And of those that start from hole 1, say 4 in 100 land on our patch at x. The other hole is closed."], [
-    ["¼ × 4/100 = 1/100", "25 of them get to the hole, and 4 in 100 of these 25 is one electron. If a thing needs two steps, one after the other, the chances multiply.", "Send 100 electrons from s. How many will land on the patch?"],
-    ["The arrow from s to 1 is 0.5 long", "The chance is the square of the length, and 0.5² = 0.25 is one in 4."],
-    ["The arrow from 1 to x is 0.2 long", "Its square must be 4 in 100, and 0.2² = 0.04."],
-    ["0.5 × 0.2 = 0.1, and 0.1² = 0.01", "Multiply the lengths, and square at the end. Out comes 1 in 100, the same as we counted. So if chances multiply, lengths must multiply too."],
-    ["Turn by 30°, then by 20° more: 50°", "Now the angles. On its way the arrow turns, one full turn for each wavelength of the path. What it has turned on the first piece stays, and the second piece turns it further. So the angles add."],
+  work("Why must it be a product?", ["Let us see that this law fits what we know about chances. Say that one in 4 of the electrons that leave s gets to hole 1. And of those that start from hole 1, say 4 in 100 land on our patch at x. The other hole is closed. The sketch shows this way.",
+    drawn({ shows: "The way from s through hole 1 to x. 100 electrons leave s, 25 get to hole 1, and 1 lands at x. Below, the arrow of the first piece, 0.5 long at 30 degrees, times the arrow of the second, 0.2 long at 20 degrees, makes the arrow of the whole way, 0.1 long at 50 degrees", points: { s: [0, 0], one: [2.6, 0.4], x: [5.2, 0.1], A: [0.1, -2.9], B: [3, -2.9], C: [4.75, -2.9] }, parts: [
+      ...wall(2.6, 1, [0.4], 0.2), { line: "s one", tone: "blue", name: "to hole" }, { line: "one x", tone: "gold", name: "to x" }, { dot: "s", size: 1.4, label: "s", side: "below" }, { dot: "x", size: 1.4, label: "x", side: "below" },
+      { text: "100 leave", at: [0.35, 0.75], name: "start" }, { text: "25 at hole 1", at: [2.6, 1.38], name: "middle" }, { text: "1 arrives", at: [5, 0.72], name: "end" },
+      { arrow: ["A", from([0.1, -2.9], 2.5, 30)], tone: "blue", label: "0.5", side: "above", name: "half" }, { arrow: ["B", from([3, -2.9], 1, 20)], tone: "gold", label: "0.2", side: "above", name: "fifth" }, { arrow: ["C", from([4.75, -2.9], 0.5, 50)], tone: "orange", label: "0.1", side: "above", name: "tenth" },
+      { text: "×", at: [2.62, -2.55], name: "tenth" }, { text: "=", at: [4.35, -2.55], name: "tenth" },
+      { line: ["A", [2.1, -2.9]], dash: true, tone: "quiet", name: "angles" }, { line: ["B", [4.1, -2.9]], dash: true, tone: "quiet", name: "angles" }, { line: ["C", [5.6, -2.9]], dash: true, tone: "quiet", name: "angles" },
+      { text: "30°", at: [1.05, -3.25], name: "angles" }, { text: "20°", at: [3.5, -3.25], name: "angles" }, { text: "50°", at: [5.1, -3.25], name: "angles" },
+    ] })], [
+    ["¼ × 4/100 = 1/100", "25 of them get to the hole, and 4 in 100 of these 25 is one electron. If a thing needs two steps, one after the other, the chances multiply.", "Send 100 electrons from s. How many will land on the patch?", point("start", "to hole", "+middle", "to x", "+end")],
+    ["The arrow from s to 1 is 0.5 long", "The chance is the square of the length, and 0.5² = 0.25 is one in 4.", point("to hole", "+half")],
+    ["The arrow from 1 to x is 0.2 long", "Its square must be 4 in 100, and 0.2² = 0.04.", point("to x", "+fifth")],
+    ["0.5 × 0.2 = 0.1, and 0.1² = 0.01", "Multiply the lengths, and square at the end. Out comes 1 in 100, the same as we counted. So if chances multiply, lengths must multiply too.", point("half", "fifth", "+tenth")],
+    ["Turn by 30°, then by 20° more: 50°", "Now the angles. On its way the arrow turns, one full turn for each wavelength of the path. What it has turned on the first piece stays, and the second piece turns it further. So the angles add.", point("half", "fifth", "tenth", "+angles")],
   ], "The lengths multiply and the angles add. That is what happens when you multiply two complex numbers, so one multiplication does both jobs. The numbers show that the law makes sense. That it is true we know because it has never failed."),
   read("More walls, more holes",
-    "You can go on forever. Put up a second wall with three holes, 3, 4 and 5. The way by hole 1 and then by hole 3 has three pieces:",
+    "You can go on forever. Put up a second wall with three holes, 3, 4 and 5. The way by hole 1 and then by hole 3, the orange one, has three pieces:",
     "⟨x | 3⟩⟨3 | 1⟩⟨1 | s⟩",
     "In words, from the right: from s to 1, from 1 to 3, from 3 to x. See how the pieces fit: each one starts at the hole where the one before it ended, so the same number stands on both sides of the join.",
-    "The way by hole 2 and then by hole 5 is ⟨x | 5⟩⟨5 | 2⟩⟨2 | s⟩. There is one such product for each choice of holes. Write them all down and add them."),
+    drawn({ shows: "A wall with the holes 1 and 2, and behind it a wall with the holes 3, 4 and 5. An orange way leads from s by hole 1 and hole 3 to x. Its pieces are marked ⟨1 | s⟩, ⟨3 | 1⟩ and ⟨x | 3⟩. A dotted way leads by hole 2 and hole 5", points: { s: [-2.7, 0], one: [0, 0.8], two: [0, -0.8], three: [2.9, 1.5], four: [2.9, 0], five: [2.9, -1.5], x: [5.6, 0.2] }, parts: [
+      ...wall(0, 2.2, [0.8, -0.8]), ...wall(2.9, 2.2, [1.5, 0, -1.5]), { line: "s two five x", dash: true, tone: "blue", name: "other" },
+      { line: "s one three x", tone: "orange", name: "way" }, { text: "⟨1 | s⟩", at: [-1.75, 0.95], tone: "orange", name: "way" }, { text: "⟨3 | 1⟩", at: [1.2, 1.72], tone: "orange", name: "way" }, { text: "⟨x | 3⟩", at: [4.75, 1.4], tone: "orange", name: "way" },
+      { text: "1", at: [0.3, 0.42] }, { text: "2", at: [0.3, -0.5] }, { text: "3", at: [3.2, 1.75] }, { text: "4", at: [3.2, 0] }, { text: "5", at: [3.2, -1.75] },
+      { dot: "s", label: "s", side: "left", size: 1.4 }, { dot: "x", label: "x", side: "right", size: 1.4 },
+    ] }),
+    "The way by hole 2 and then by hole 5, the dotted one, is ⟨x | 5⟩⟨5 | 2⟩⟨2 | s⟩. There is one such product for each choice of holes. Write them all down and add them."),
   read("Until no wall is left",
     "Now a wild thought. Put up more and more walls, and cut more and more holes in each, until nothing is left of any wall. You are back in empty space. And the rule still says: add one product for every way through.",
-    "What is a way through now? Suppose there are a thousand walls, one close behind the other. Choose one hole in the first, one in the second, and so on to the last. Join these thousand points, and you have drawn a line from s to x. It may be nearly straight, or it may run wildly up and down. So each choice of holes is a path, and the product is the arrow for this path.",
+    "What is a way through now? Suppose there are a thousand walls, one close behind the other. Choose one hole in the first, one in the second, and so on to the last. Join these thousand points, and you have drawn a line from s to x. It may be nearly straight, like the orange one, or it may run wildly up and down, like the blue one. So each choice of holes is a path, and the product is the arrow for this path.",
+    drawn({ shows: "Nine walls, one close behind the other, each with seven holes. The orange path from s to x is nearly straight. The blue path jumps up and down from hole to hole", parts: [
+      ...Array.from({ length: 9 }, (_, i) => wall(0.8 * (i + 1), 2.2, [1.8, 1.2, 0.6, 0, -0.6, -1.2, -1.8], 0.15)).flat(),
+      { line: [[0, 0], ...[-1.2, 0.6, 1.8, 0, -1.8, -0.6, 1.8, 0.6, -1.2].map((y, i): [number, number] => [0.8 * (i + 1), y]), [8, 0]], tone: "blue", name: "wild" },
+      { line: [[0, 0], ...[0, 0, 0.6, 0.6, 0.6, 0, 0, 0, 0].map((y, i): [number, number] => [0.8 * (i + 1), y]), [8, 0]], tone: "orange", weight: "thick", name: "straight" },
+      { dot: [0, 0], label: "s", side: "left", size: 1.4 }, { dot: [8, 0], label: "x", side: "right", size: 1.4 },
+    ] }),
     "That is the sum over all paths, which you met in the lesson on least action. There you saw why a thrown ball still seems to take only one: near the true path the arrows agree, and everywhere else they cancel."),
   ask("To go from A to C, a particle must pass B. How do you combine the amplitudes?", 1, [["Add them", "You add for alternatives, when it goes this way or that way. Here both steps have to happen."], ["Multiply them", "Right. First this, and then that. The lengths multiply and the angles add."], ["Take the larger", "Both steps have to happen, so both must count."]]),
   number("An electron meets a wall with 2 holes, then a wall with 3 holes, then a screen. Nothing records its way. How many arrows must you add to find the amplitude for one spot on the screen?", 6, "arrows", "For each hole in the first wall, any hole in the second may follow.", "2 × 3 = 6 ways. Each arrow is a product of three pieces: source to first wall, first wall to second, second wall to screen."),
@@ -57,19 +147,25 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
     "Take it apart. The e with its exponent is an arrow of length 1, turned by the angle p r/ħ. This is the e^(i θ) from the lesson on algebra. The angle is counted in radians there, and 2π radians are one full turn. (And ħ is Planck's constant h divided by 2π.) The 1/r makes the arrow shorter with distance.",
     "“Up to a constant factor” means that one more number stands in front, the same for every distance and every direction. It says how strong the source is. When we compare one place with another, it drops out.",
     "But why this angle, and why 1/r? Let us take them one at a time."),
-  work("How far does the arrow turn?", ["We walk away from the source with the arrow in hand. Its angle is p r/ħ. From the last lesson we know the momentum: p = h/λ, where λ is the wavelength."], [
-    ["After one wavelength the angle is p λ/ħ = h/ħ", "We put λ in the place of r. Since p = h/λ, the product p λ is h."],
-    ["h/ħ = 2π, one full turn", "ħ is h divided by 2π. So h is 2π times as large as ħ, and 2π radians are 360°.", "How many times ħ is h?"],
-    ["At the distance r: r/λ turns, or 360° × r/λ", "Each wavelength adds one turn. After three wavelengths it is three turns, after half a wavelength half a turn."],
+  work("How far does the arrow turn?", ["We walk away from the source with the arrow in hand. Its angle is p r/ħ. From the last lesson we know the momentum: p = h/λ, where λ is the wavelength. The sketch shows the arrow at five places along the way.",
+    drawn({ shows: "Five places on a line away from the source, a quarter of a wavelength apart, each with a small dial. The arrow points to the right at the source, up after a quarter wavelength, to the left after half a wavelength, down after three quarters, and to the right again after a whole wavelength λ", parts: [
+      { arrow: [[-0.5, -0.85], [9.1, -0.85]], tone: "quiet", weight: "thin", name: "way" }, { text: "source", at: [0, 0.98], name: "source" },
+      ...[0, 90, 180, 270, 360].flatMap((angle, i): Part[] => { const name = ["source", "quarter", "half", "later", "whole"][i]; return [{ circle: [2.1 * i, 0], r: 0.68, tone: "quiet", weight: "thin", name }, { arrow: [[2.1 * i, 0], from([2.1 * i, 0], 0.68, angle)], tone: "orange", name }, { dot: [2.1 * i, -0.85], name }]; }),
+      { text: "½ turn", at: [4.2, 0.98], name: "half turn" }, { text: "1 turn", at: [8.4, 0.98], name: "one turn" }, { span: [[0, -1.5], [8.4, -1.5]], label: "λ", side: "below", name: "wavelength" },
+    ] })], [
+    ["After one wavelength the angle is p λ/ħ = h/ħ", "We put λ in the place of r. Since p = h/λ, the product p λ is h.", point("wavelength", "source", "whole")],
+    ["h/ħ = 2π, one full turn", "ħ is h divided by 2π. So h is 2π times as large as ħ, and 2π radians are 360°. The arrow points as it did at the start.", "How many times ħ is h?", point("wavelength", "source", "whole", "+one turn")],
+    ["At the distance r: r/λ turns, or 360° × r/λ", "Each wavelength adds one turn. After three wavelengths it is three turns, after half a wavelength half a turn.", point("source", "quarter", "half", "later", "whole", "one turn", "+half turn")],
   ], "So the arrow turns steadily as the distance grows, once around for each wavelength λ = h/p. Two paths of different length end with arrows at different angles, and that is all we need for stripes."),
   read("What fixes the momentum?",
     "The angle depends on the momentum p. And what fixes p? The source does. A slow particle that leaves with the energy E has p²/2m = E. That is the energy of motion ½ m v², written with the momentum p = m v. For p² is m² v², and divided by 2m it is ½ m v².",
     "For a fast one relativity gives p²c² = E² − (m c²)², where E also counts the energy m c² of the particle at rest. Try it at both ends. For a particle at rest, E is just m c², so the right side is zero and p is zero, as it should be. A photon has no mass, so for light p c = E.",
     "So once we know the energy of the particles, we know p, then the wavelength, and then how fast the arrow turns."),
-  work("Why is it divided by r?", ["Now the 1/r. Why just so? In the last lesson all the arrows of a free particle were equally long. There the wave ran straight on with a broad front. Here it comes from one point and spreads. So think of a small source that sends particles out evenly on all sides. Put a sphere around it, with the radius r. Every particle must pass through this skin somewhere."], [
-    ["Area of the sphere: 4π r²", "This is the rule for the skin of a ball. What matters is the r²."],
-    ["Twice as far, four times the area", "A sphere twice as large has four times the area, because 2² = 4.", "How much more skin has a sphere of twice the radius?"],
-    ["On each small patch: a quarter of the chance", "The same particles are spread over four times the area. Then nothing is lost on the way."],
+  work("Why is it divided by r?", ["Now the 1/r. Why just so? In the last lesson all the arrows of a free particle were equally long. There the wave ran straight on with a broad front. Here it comes from one point and spreads. So think of a small source that sends particles out evenly on all sides. Put a sphere around it, with the radius r. Every particle must pass through this skin somewhere. The sketch shows a small patch of the skin, and what flies out through it.",
+    { kind: "spread", labels: { near: "r", far: "2 r" } }], [
+    ["Area of the sphere: 4π r²", "This is the rule for the skin of a ball. What matters is the r².", point("near", "source")],
+    ["Twice as far, four times the area", "A sphere twice as large has four times the area, because 2² = 4. The rays that crossed one patch at r now cross four such patches.", "How much more skin has a sphere of twice the radius?", point("near", "+far")],
+    ["On each small patch: a quarter of the chance", "The same particles are spread over four times the area. Then nothing is lost on the way.", point("rays", "far")],
     ["So the chance goes as 1/r²", "Three times as far it is 1/9, ten times as far 1/100."],
     ["The length of the arrow goes as 1/r", "The chance goes as the square, 1/r². So the length is the root of it. Twice as far, the arrow is half as long, and ½ × ½ = ¼."],
   ], "The 1/r keeps the number of particles right, and nothing else would. The turning part cannot disturb this, for it has the length 1 at every distance."),
@@ -81,56 +177,98 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
     "In the two-hole puzzle we found how much longer one path is: about d x/L. Here d is the distance between the holes, L the distance to the screen, and x says how far our place lies from the middle of the screen. The farther you go to the side, the larger the difference.",
     "Each wavelength of difference turns one arrow once around relative to the other. So the angle between them is",
     "δ = 360° × d x/(λ L)",
-    "Add the two arrows and square. Let each arrow be 1 long, so that one hole alone gives 1² = 1. Our numbers are λ = 0.05 nanometers, d = 250 nanometers and L = 0.3 meters.",
+    "Add the two arrows and square. Let each arrow be 1 long, so that one hole alone gives 1² = 1. Our numbers are λ = 0.05 nanometers, d = 250 nanometers and L = 0.3 meters. The sketch shows places on the screen, the bright ones in orange, each with its two arrows.",
+    drawn({ shows: "A piece of the screen with three places, 0, 30 and 60 micrometers from the middle. At 0 the two arrows point the same way, δ is 0 degrees, and the place is bright. At 30 they point opposite ways, δ is 180 degrees, and the place is dark. At 60 they point the same way again, δ is 360 degrees, and the place is bright", parts: [
+      { line: [[0, -0.7], [0, 3.7]] }, { text: "x in\nmicrometers", at: [-0.1, 4.45] }, { text: "δ", at: [5.05, 4.2] },
+      { text: "0", at: [-0.75, 0], name: "middle" }, { text: "30", at: [-0.75, 1.5], name: "place" }, { text: "60", at: [-0.75, 3], name: "bright" },
+      { line: [[0, -0.4], [0, 0.4]], tone: "orange", weight: "thick", name: "middle" }, { line: [[0, 2.6], [0, 3.4]], tone: "orange", weight: "thick", name: "bright" },
+      { arrow: [[1.1, 0], [2.5, 0]], tone: "blue", weight: "thick", name: "middle" }, { arrow: [[2.5, 0], [3.9, 0]], tone: "gold", weight: "thick", name: "middle" }, { text: "0°", at: [5.05, 0], name: "middle" },
+      { arrow: [[1.1, 1.67], [2.5, 1.67]], tone: "blue", weight: "thick", name: "dark" }, { arrow: [[2.5, 1.33], [1.1, 1.33]], tone: "gold", weight: "thick", name: "dark" }, { text: "180°", at: [5.05, 1.5], name: "dark" },
+      { arrow: [[1.1, 3], [2.5, 3]], tone: "blue", weight: "thick", name: "bright" }, { arrow: [[2.5, 3], [3.9, 3]], tone: "gold", weight: "thick", name: "bright" }, { text: "360°", at: [5.05, 3], name: "bright" },
+    ] }),
   ], [
-    ["At x = 0: (1 + 1)² = 4", "In the middle both paths are equally long, and δ is 0°. The arrows point the same way, so together they are 2 long."],
-    ["At x = 30 micrometers: d x/L = 0.025 nanometers", "250 nanometers × 30 micrometers ÷ 0.3 meters. In meters it is 250 × 10⁻⁹ × 30 × 10⁻⁶ ÷ 0.3 = 2.5 × 10⁻¹¹."],
-    ["That is half a wavelength: (1 − 1)² = 0", "So δ is 180°. The arrows point opposite ways, and nothing arrives.", "By what angle do the arrows differ, and what is their sum?"],
-    ["At x = 60 micrometers: 4 again", "The difference is one whole wavelength, and one arrow has gone once around. They agree again."],
+    ["At x = 0: (1 + 1)² = 4", "In the middle both paths are equally long, and δ is 0°. The arrows point the same way, so together they are 2 long.", point("middle")],
+    ["At x = 30 micrometers: d x/L = 0.025 nanometers", "250 nanometers × 30 micrometers ÷ 0.3 meters. In meters it is 250 × 10⁻⁹ × 30 × 10⁻⁶ ÷ 0.3 = 2.5 × 10⁻¹¹.", point("place")],
+    ["That is half a wavelength: (1 − 1)² = 0", "So δ is 180°. The arrows point opposite ways, and nothing arrives.", "By what angle do the arrows differ, and what is their sum?", point("place", "+dark")],
+    ["At x = 60 micrometers: 4 again", "The difference is one whole wavelength, and one arrow has gone once around. They agree again.", point("+bright")],
   ], "Bright, dark, bright. And there are the stripes, 60 micrometers from one bright one to the next. That is the λ L/d you worked out in the two-hole puzzle. This time it came from the arrows alone."),
-  work("Going deeper: how much longer is one path?", ["In the two-hole puzzle two leaning lines gave us d x/L. Here is another way to it, with nothing but Pythagoras. It also shows how good the “about” is.", "Seen from one hole, our place lies x + d/2 to the side. Seen from the other it lies x − d/2 to the side. Call the two paths r₁ and r₂."], [
-    ["r₁² = L² + (x + d/2)²", "Go L forward and x + d/2 to the side. The path is the long side of a right triangle, so this is Pythagoras."],
-    ["r₂² = L² + (x − d/2)²", "The same for the nearer hole."],
+  work("Going deeper: how much longer is one path?", ["In the two-hole puzzle two leaning lines gave us d x/L. Here is another way to it, with nothing but Pythagoras. It also shows how good the “about” is.", "In the sketch the wall is below and the screen above. The middle of the screen lies straight across from the point halfway between the holes, and from there each hole is d/2 away. So seen from one hole, our place lies x + d/2 to the side. Seen from the other it lies x − d/2 to the side. Call the two paths r₁ and r₂.",
+    drawn({ shows: "Seen from above: the wall with its two holes below, the screen above, a distance L away. The blue path r₁ runs from the left hole to a place on the right part of the screen. It is the long side of a right triangle with the sides L and x + d/2. The gold path r₂ runs from the right hole to the same place, and its triangle has the sides L and x − d/2", rough: "The holes are drawn much too far apart.",
+      points: { A: [-0.8, 0], B: [0.8, 0], P: [3.4, 4], C: [-0.8, 4], D: [0.8, 4] }, parts: [
+        { line: [[-2.2, 4], [4.2, 4]], tone: "quiet" }, { line: [[-2.2, 0], [-1, 0]], weight: "thick" }, { line: [[-0.6, 0], [0.6, 0]], weight: "thick" }, { line: [[1, 0], [4.2, 0]], weight: "thick" },
+        { line: "A C", dash: true, tone: "blue", name: "first" }, { text: "L", at: [-1.15, 1.95], tone: "blue", name: "first, second" }, { line: "B D", dash: true, tone: "gold", name: "second" }, { angle: "A C P", name: "first" }, { angle: "B D P", name: "second" },
+        { line: "A P", tone: "blue", name: "first, paths" }, { text: "r₁", at: [0.2, 1.75], tone: "blue", name: "first, paths" }, { line: "B P", tone: "gold", label: "r₂", side: "below", name: "second, paths" },
+        { span: "C P", away: 47, tone: "blue", label: "x + d/2", side: "above", name: "first" }, { span: "D P", away: 13, tone: "gold", label: "x − d/2", side: "above", name: "second" }, { span: "A B", away: -14, label: "d", side: "below" }, { dot: "P", size: 1.4 },
+      ] })], [
+    ["r₁² = L² + (x + d/2)²", "Go L forward and x + d/2 to the side. The path is the long side of a right triangle, the blue one, so this is Pythagoras.", point("first")],
+    ["r₂² = L² + (x − d/2)²", "The same for the nearer hole, in gold.", point("second")],
     ["r₁² − r₂² = 2 d x", "L² drops out. The first bracket squared is x² + d x + d²/4, the second x² − d x + d²/4. Only d x is left, twice.", "Multiply out both brackets and subtract. What is left?"],
     ["(r₁ − r₂)(r₁ + r₂) = 2 d x", "A difference of two squares is always this product. We want its first bracket."],
-    ["r₁ − r₂ ≈ d x/L", "Both paths are very nearly L long, so the second bracket is 2L. Divide by it."],
+    ["r₁ − r₂ ≈ d x/L", "Both paths are very nearly L long, so the second bracket is 2L. Divide by it.", point("paths")],
   ], "The only thing we left out is that the paths are a bit longer than L. For x = 60 micrometers and L = 0.3 meters that makes two parts in 100 million."),
   work("Work one through", [
     "Here is the whole method once more, with numbers for every piece. A particle can reach a detector in two ways, and nothing tells which one it took. These are the arrows for the pieces.",
     "Way 1: 0.6 long at 10°, then 0.5 long at 20°. Way 2: 0.8 long at 50°, then 0.5 long at 70°. What is the chance?",
+    drawn({ shows: "Above, two ways from a start to a detector, each in two pieces: 0.6 at 10 degrees and 0.5 at 20 degrees, or 0.8 at 50 degrees and 0.5 at 70 degrees. Below, the arrow of way 1, 0.30 long at 30 degrees, and at its tip the arrow of way 2, 0.40 long at 120 degrees, at a right angle to the first. Their sum is 0.50 long", points: { O: [2.2, -4.9], P: from([2.2, -4.9], 1.95, 30), Q: from(from([2.2, -4.9], 1.95, 30), 2.6, 120) }, parts: [
+      { line: [[0, 0], [2.6, 0.75], [5.2, 0.05]], tone: "blue", name: "one" }, { line: [[0, 0], [2.6, -0.75], [5.2, -0.05]], tone: "gold", name: "two" }, { dot: [0, 0], size: 1.4 }, { dot: [2.6, 0.75], tone: "blue" }, { dot: [2.6, -0.75], tone: "gold" }, { thing: "detector", at: [5.2, 0], size: 0.7 },
+      { text: "0.6 at 10°", at: [0.8, 0.85], tone: "blue", name: "one" }, { text: "0.5 at 20°", at: [4.4, 0.95], tone: "blue", name: "one" }, { text: "0.8 at 50°", at: [0.8, -0.85], tone: "gold", name: "two" }, { text: "0.5 at 70°", at: [4.4, -0.95], tone: "gold", name: "two" },
+      { line: ["O", [4.2, -4.9]], dash: true, tone: "quiet", name: "arrow 1" }, { arrow: "O P", tone: "blue", label: "0.30", side: "below", name: "arrow 1" }, { line: ["P", from([3.889, -3.925], 1.3, 0)], dash: true, tone: "quiet", name: "arrow 2" }, { arrow: "P Q", tone: "gold", label: "0.40", side: "right", name: "arrow 2" },
+      { angle: "O P Q", name: "corner" }, { arrow: "O Q", tone: "orange", weight: "thick", label: "0.50", side: "left", name: "sum" },
+    ] }),
   ], [
-    ["Way 1: 0.6 × 0.5 = 0.30, at 10° + 20° = 30°", "First go along each way and multiply, because both pieces have to happen. The lengths multiply and the angles add.", "What comes first here, adding or multiplying?"],
-    ["Way 2: 0.8 × 0.5 = 0.40, at 50° + 70° = 120°", "The same along the other way."],
-    ["The arrows are 120° − 30° = 90° apart", "Now add the two ways, because they lead to the same end. How long the sum is depends on the angle between the arrows."],
-    ["The total has the length √(0.30² + 0.40²) = 0.50", "At 90° the arrows, laid tip to tail, are two sides of a right triangle. Pythagoras: 0.09 + 0.16 = 0.25, and the root of that is 0.50."],
-    ["The chance is 0.50² = 0.25", "Square last. One particle in four reaches the detector."],
+    ["Way 1: 0.6 × 0.5 = 0.30, at 10° + 20° = 30°", "First go along each way and multiply, because both pieces have to happen. The lengths multiply and the angles add.", "What comes first here, adding or multiplying?", point("one", "+arrow 1")],
+    ["Way 2: 0.8 × 0.5 = 0.40, at 50° + 70° = 120°", "The same along the other way.", point("two", "+arrow 2")],
+    ["The arrows are 120° − 30° = 90° apart", "Now add the two ways, because they lead to the same end. How long the sum is depends on the angle between the arrows.", point("arrow 1", "arrow 2", "+corner")],
+    ["The total has the length √(0.30² + 0.40²) = 0.50", "At 90° the arrows, laid tip to tail, are two sides of a right triangle. Pythagoras: 0.09 + 0.16 = 0.25, and the root of that is 0.50.", point("arrow 1", "arrow 2", "corner", "+sum")],
+    ["The chance is 0.50² = 0.25", "Square last. One particle in four reaches the detector.", point("sum")],
   ]),
   read("Only the angle has changed",
     "Turn the second arrow a quarter turn farther, from 120° to 210°. The first one is at 30°, so they are 180° apart, and the two point opposite ways. The total is 0.40 − 0.30 = 0.10, and the chance drops to 0.01.",
     "Turn it a quarter turn back instead, from 120° to 30°, and they agree. The total is 0.40 + 0.30 = 0.70, and that makes a chance of 0.49.",
+    drawn({ shows: "The blue arrow, 0.30 long at 30 degrees. Around its tip runs a dotted circle with the radius 0.40, the length of the gold arrow. Three places on the circle are marked: at 120 degrees, 0.50 from the start, at 30 degrees, 0.70 from the start, and at 210 degrees, only 0.10 from the start", points: { O: [0, 0], T: from([0, 0], 3, 30), far: from([0, 0], 7, 30), square: from(from([0, 0], 3, 30), 4, 120), near: from([0, 0], 1, 210) }, parts: [
+      { circle: "T", r: 4, dash: true, tone: "gold" }, { arrow: "T far", tone: "gold", weight: "thin" }, { arrow: "T square", tone: "gold" }, { arrow: "T near", tone: "gold", weight: "thin" }, { arrow: "O T", tone: "blue", weight: "thick" }, { line: "O square", tone: "orange" },
+      { dot: "O", size: 1.4 }, { dot: "far", tone: "orange", size: 1.6, label: "0.70", side: "right" }, { dot: "square", tone: "orange", size: 1.6, label: "0.50", side: "above" }, { dot: "near", tone: "orange", size: 1.6, label: "0.10", side: "left" },
+    ] }),
+    "In the sketch the tip of the gold arrow can be anywhere on the dotted circle. The number at each mark is the total, its distance from the start of the blue arrow.",
     "The ways are the same and the lengths are the same, yet one chance is 49 times the other. The angle between the arrows does all of that."),
   number("Two ways lead to a detector, and nothing tells them apart. On the first way the pieces have lengths 0.5 and 0.6. On the second they have 0.5 and 0.2. The two arrows point the same way in the end. What is the chance?", 0.16, "", "Multiply along each way. Add the ways. Square last.", "0.5 × 0.6 = 0.30 and 0.5 × 0.2 = 0.10. Together 0.40, and 0.40² = 0.16. If the ways could be told apart it would be 0.09 + 0.01 = 0.10."),
   graph("Two alternatives", "Change the strength of the second path, and look at the curve for paths that cannot be told apart.", "arrows", "When the two are equal they can cancel completely. When one is weak, it only makes a ripple. But notice how large the ripple is: with a strength of 0.1, a chance of only 0.01 by itself, the total still swings between 0.81 and 1.21."),
   read("How can something so weak do so much?",
     "With a strength of 0.1 the second way alone gives a chance of only 0.1² = 0.01. Yet the total swings between (1 − 0.1)² = 0.81 and (1 + 0.1)² = 1.21. Where does so large a ripple come from?",
-    "Multiply out the larger one: (1 + 0.1)² = 1² + 0.1² + 2 × 1 × 0.1, and that is 1 + 0.01 + 0.2. The last piece, twice the product, makes the ripple. There the weak arrow meets the strong one. It is 0.2 up or down, twenty times the 0.01 of the weak way alone.",
+    "Multiply out the larger one: (1 + 0.1)² = 1² + 0.1² + 2 × 1 × 0.1, and that is 1 + 0.01 + 0.2. The last piece, twice the product, makes the ripple. In the sketch these are the two long strips. There the weak arrow meets the strong one. It is 0.2 up or down, twenty times the 0.01 of the weak way alone, which is the small corner.",
+    drawn({ shows: "A square with the side 1 + 0.1, cut into four pieces: a large square 1 by 1, two long strips, each 1 by 0.1, and a tiny square in the corner, 0.1 by 0.1", points: { O: [0, 0], A: [10, 0], B: [11, 0], C: [0, 10], D: [0, 11] }, parts: [
+      { line: [[0, 0], [10, 0], [10, 10], [0, 10]], closed: true, fill: true, tone: "blue" }, { text: "1² = 1", at: [5, 5] },
+      { line: [[10, 0], [11, 0], [11, 10], [10, 10]], closed: true, fill: true, tone: "orange" }, { line: [[0, 10], [10, 10], [10, 11], [0, 11]], closed: true, fill: true, tone: "orange" }, { line: [[10, 10], [11, 10], [11, 11], [10, 11]], closed: true, fill: true, tone: "purple" },
+      { text: "1 × 0.1 = 0.1", at: [14.2, 5], tone: "orange" }, { text: "1 × 0.1 = 0.1", at: [5, 11.8], tone: "orange" }, { text: "0.1² = 0.01", at: [14.2, 10.9], tone: "purple" }, { span: "O A", away: -14, label: "1" }, { span: "A B", away: -14, label: "0.1", side: "right" },
+    ] }),
     "Before you square, the weak arrow is a tenth of the strong one. Squared by itself it is only a hundredth. So interference shows things that are much too weak to be counted alone. We shall meet this again with the lamp."),
   read("Put a lamp at the holes",
     "In the two-hole puzzle a lamp wiped out the stripes, and light of very long waves gave them back. What happens in between, when a flash gives only a hint? The rules now tell us exactly what a lamp does.",
     "Put a light behind the wall, between the holes, and two light detectors: D₁ looks at hole 1 and D₂ looks at hole 2. Each electron scatters one photon.",
-    "Call φ₁ the electron's whole arrow by way of hole 1, ⟨x | 1⟩⟨1 | s⟩, and φ₂ the one by way of hole 2."),
+    drawn({ shows: "A wall with hole 1 above and hole 2 below, and behind it, between the holes, a lamp. The light detector D₁ stands above and looks down at hole 1, D₂ stands below and looks up at hole 2. Two ways of the electron lead from s to x: the blue one through hole 1, marked φ₁, the gold one through hole 2, marked φ₂", points: { s: [-3, 0], one: [0, 1.05], two: [0, -1.05], x: [4, 0.4] }, parts: [
+      ...wall(0, 2.3, [1.05, -1.05], 0.28), { line: "s one x", tone: "blue", name: "φ₁" }, { line: "s two x", tone: "gold", name: "φ₂" }, { text: "φ₁", at: [-1.75, 0.98], tone: "blue", name: "φ₁" }, { text: "φ₂", at: [-1.75, -1.02], tone: "gold", name: "φ₂" },
+      { thing: "lamp", at: [0.75, 0], size: 0.8, label: "lamp", side: "right" }, { thing: "detector", at: [0.7, 1.75], turn: 90, size: 0.9, label: "D₁", side: "right" }, { thing: "detector", at: [0.7, -1.75], turn: -90, size: 0.9, label: "D₂", side: "right" },
+      { text: "1", at: [-0.3, 1.5] }, { text: "2", at: [-0.3, -1.5] }, { dot: "s", label: "s", side: "left", size: 1.4 }, { dot: "x", label: "x", side: "right", size: 1.4 },
+    ] }),
+    "Call φ₁ the electron's whole arrow by way of hole 1, the blue way, ⟨x | 1⟩⟨1 | s⟩, and φ₂ the one by way of hole 2, the gold way."),
   read("The right detector and the wrong one",
-    "An electron at hole 1 will most likely send its photon into D₁. Call that amplitude a. If the wavelength of the light is longer than the distance between the holes, it may also send it into the wrong one, D₂. Call that amplitude b.",
+    "An electron at hole 1 will most likely send its photon into D₁. Call that amplitude a. If the wavelength of the light is longer than the distance between the holes, it may also send it into the wrong one, D₂. Call that amplitude b. In the sketch the electron is the blue dot.",
+    drawn({ shows: "A wall with hole 1 above and hole 2 below, and behind it the light detectors D₁ above and D₂ below. An electron, the blue dot, has come from s to hole 1. Its photon takes the short way up to D₁, marked a, or the long way down to D₂, marked b", points: { s: [-3, 0], e: [0.12, 1] }, parts: [
+      ...wall(0, 2.3, [1, -1], 0.28), { line: "s e", tone: "blue" }, { wave: [[0.3, 1.12], [1.42, 1.72]], waves: 2.5, high: 0.1, tip: true, tone: "gold", name: "a" }, { wave: [[0.3, 0.85], [1.55, -1.62]], waves: 5, high: 0.1, tip: true, tone: "gold", name: "b" }, { dot: "e", tone: "blue", size: 1.9 },
+      { text: "a", at: [0.75, 1.75], tone: "gold", name: "a" }, { text: "b", at: [1.35, -0.2], tone: "gold", name: "b" }, { thing: "detector", at: [1.5, 1.76], turn: 28, size: 0.9, label: "D₁", side: "right" }, { thing: "detector", at: [1.6, -1.7], turn: -63, size: 0.9, label: "D₂", side: "right" },
+      { text: "1", at: [-0.3, 1.55] }, { text: "2", at: [-0.3, -1.5] }, { dot: "s", label: "s", side: "left", size: 1.4 },
+    ] }),
     "Why the wrong one? Seen with light, a small thing is a blur about one wavelength wide. If the blur covers both holes, no lens can send all of the light to the detector where it belongs.",
     "These are amplitudes, so the squares are the chances: a² is the share of the photons that go to the near detector, and b² the share that go to the far one. If each photon goes into one of the two, a² + b² = 1.",
     "By symmetry, an electron at hole 2 has amplitude a for D₂ and b for D₁. Turn the whole thing upside down, and hole 2 with D₂ stands where hole 1 with D₁ stood.",
     "(The amplitudes a and b are arrows too. We let them point the same way, so that plain numbers will do.)"),
-  work("Four ways and two ends", ["Now ask: what is the amplitude that the electron lands at x and the photon lands in D₁? There are two ways."], [
-    ["By hole 1: a φ₁", "By hole 1 and then the photon goes to the near detector. The electron must come by this hole, φ₁, and the photon must go into D₁, a. Both have to happen, so multiply.", "The electron comes by hole 1. What must the photon do, and how do you combine the two arrows?"],
-    ["By hole 2: b φ₂", "Or by hole 2, and then the photon goes to the far one."],
-    ["For D₁: a φ₁ + b φ₂", "Same end, so add. In both cases the electron is at x and the photon in D₁, and nothing in the world tells the two ways apart."],
-    ["For D₂: a φ₂ + b φ₁", "In the same way. Now hole 2 is the near one, so φ₂ goes with a."],
-    ["P = |a φ₁ + b φ₂|² + |a φ₂ + b φ₁|²", "And if we only count electrons, and do not care about the photon? A photon in D₁ and a photon in D₂ are two different ends. So square each, then add.", "Two ends. Do we add before or after squaring?"],
+  work("Four ways and two ends", ["Now ask: what is the amplitude that the electron lands at x and the photon lands in D₁? There are two ways. You see them in the left half of the sketch.",
+    { kind: "pair", names: ["Photon in D₁", "Photon in D₂"], left: flash(1), right: flash(-1), alt: "Two pictures to compare. On the left the photon ends in D₁, the detector above. An electron by hole 1 sends it there with the amplitude a, and an electron by hole 2 with the amplitude b, a longer way across. On the right the photon ends in D₂, the detector below. Now an electron by hole 2 sends it there with the amplitude a, and one by hole 1 with the amplitude b." }], [
+    ["By hole 1: a φ₁", "By hole 1 and then the photon goes to the near detector. The electron must come by this hole, φ₁, and the photon must go into D₁, a. Both have to happen, so multiply.", "The electron comes by hole 1. What must the photon do, and how do you combine the two arrows?", point("left.one", "+left.near", "left.detector")],
+    ["By hole 2: b φ₂", "Or by hole 2, and then the photon goes to the far one.", point("left.two", "+left.far", "left.detector")],
+    ["For D₁: a φ₁ + b φ₂", "Same end, so add. In both cases the electron is at x and the photon in D₁, and nothing in the world tells the two ways apart.", point("left")],
+    ["For D₂: a φ₂ + b φ₁", "In the same way. Now hole 2 is the near one, so φ₂ goes with a.", point("+right")],
+    ["P = |a φ₁ + b φ₂|² + |a φ₂ + b φ₁|²", "And if we only count electrons, and do not care about the photon? A photon in D₁ and a photon in D₂ are two different ends. So square each, then add.", "Two ends. Do we add before or after squaring?", point("left", "right")],
   ], "In words: the chance to land at x with a flash in detector 1, plus the chance to land at x with a flash in detector 2."),
   graph("From perfect lamp to blur", "Look at the formula before you touch the slider. What should be left of it at 0%, where b is zero? And at 50%, where a and b are equal? Then change the share of flashes that end up in the wrong detector and see.", "flashcount", "At 0% only |φ₁|² + |φ₂|² is left: each flash gives away the hole, and there are two plain hills. At 50% a flash says nothing at all. Both parts of the formula then contain φ₁ + φ₂, and the full stripes are back, even though every electron was hit. So it is not the hit that spoils the stripes. It is what the hit gives away. In between, a little doubt gives back a lot of stripes. With only 5% of the flashes in the wrong detector, 44% of the stripes are already there."),
   work("Going deeper: where the 44% comes from", ["With 5% wrong flashes you read off that 44% of the stripes are there. The formula can tell us why. Look at the places in the middle of a bright or a dark stripe. There the arrows φ₁ and φ₂ point the same way or opposite ways, so plain numbers will do, with a minus sign for opposite."], [
@@ -145,21 +283,34 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
   ask("Why not also add the arrows for “photon in D₁” and “photon in D₂” and square the sum? After all, we did not care where the photon went.", 1, [["Because light and electrons are different things", "They obey the same rules. An amplitude can perfectly well contain both an electron and a photon, and ours just did."], ["Because they are different ends, and you may add arrows only for ways to the same end", "Right. Whether you care does not matter. In one case the photon is here, in the other it is there, and anyone could find out."], ["Because the photon arrives before the electron does", "The order in time plays no part. What counts is how the world differs when all is over."]]),
   read("Neutrons and crystals",
     "Now a crystal, with atoms in regular rows. Shoot slow neutrons at it, one after another. (Slow, because then their wavelength is about as long as the distance between atoms, as you found in the last lesson.) A neutron has no charge. It passes the electrons almost as if they were not there and scatters from a nucleus. Then it goes into a counter in some direction.",
-    "From which nucleus? Nobody can tell. So there is one arrow for each atom: from the source to the atom, then scattered, then to the counter. Three things one after another, so each of these arrows is a product of three.",
+    "From which nucleus? Nobody can tell. So there is one arrow for each atom: from the source to the atom, then scattered, then to the counter. Three things one after another, so each of these arrows is a product of three. The sketch shows three of the many ways.",
+    drawn({ shows: "On the left a source of neutrons, in the middle a crystal with atoms in regular rows, at the upper right a counter. Three ways lead from the source to the counter, each by a different atom", points: { s: [-3.4, 1.5], c: [5.6, 4.6] }, parts: [
+      ...[0, 1, 2].flatMap((i) => [0, 1, 2].map((k): Part => ({ dot: [i, k], tone: "quiet", size: 1.6 }))),
+      ...([["blue", 0, 2], ["orange", 0, 1], ["gold", 2, 0]] as const).flatMap(([tone, x, y]): Part[] => [{ line: ["s", [x, y], "c"], tone, name: tone }, { dot: [x, y], tone, size: 1.9, name: tone }]),
+      { thing: "source", at: "s", size: 1, turn: -6, label: "source", side: "below" }, { thing: "detector", at: "c", size: 1, turn: 43, label: "counter", side: "left" }, { text: "crystal", at: [1, -0.75] },
+    ] }),
     "A nucleus is tiny compared with the wavelength of a slow neutron, so it scatters equally in all directions. Why does tiny mean equally? A large thing sends out waves from many places at once, and in some directions these cancel. The nucleus is more than ten thousand times smaller than the wavelength. So all its parts are in step, whichever way you look.",
     "All the arrows have about the same length, but the paths are not equally long, so the arrows point in different directions. Add them."),
-  work("Eight atoms in a row", ["Take a row of 8 atoms, and let each give an arrow of length 1. In some direction, the path by each atom is a bit longer than the path by its neighbor. So each arrow is turned a bit farther than the one before, always by the same angle. Lay the eight tip to tail."], [
-    ["Each path ¼ wavelength longer: sum 0", "Each arrow is turned by 90°. Four of them go right, up, left and down, and you are back at the start. The next four do the same."],
-    ["Each path ⅛ wavelength longer: sum 0", "Now each turns by 45°, and 8 × 45° = 360°. The row closes into a ring.", "How far have the eight turned in all?"],
-    ["Each path a whole wavelength longer: sum 8", "Each arrow makes a full turn and points the same way as the one before. They lie in one straight line."],
-    ["The chance is 8² = 64", "One atom alone would give 1. If the chances were added, it would be 8."],
+  work("Eight atoms in a row", ["Take a row of 8 atoms, and let each give an arrow of length 1. In some direction, the path by each atom is a bit longer than the path by its neighbor. So each arrow is turned a bit farther than the one before, always by the same angle. Lay the eight tip to tail.",
+    drawn({ shows: "Three rows of eight equal arrows, laid tip to tail. Turned by 90 degrees each, they run around a small square twice and end at the start. Turned by 45 degrees each, they close into a ring with eight corners. All in the same direction, they make a straight line 8 long", parts: [
+      ...chain([0.8, 1.7], 8, 90, "blue", "square"), { text: "90° each,\ntwice around", at: [1.3, 0.95], name: "square" }, { dot: [0.8, 1.7], name: "square" },
+      ...chain([5, 1.35], 8, 45, "gold", "ring"), { text: "45° each", at: [5.5, 2.55], name: "ring" }, { dot: [5, 1.35], name: "ring" },
+      ...chain([0, 0], 8, 0, "orange", "line"), { span: [[0, 0], [8, 0]], away: -16, label: "8", side: "below", name: "line" }, { dot: [0, 0], name: "line" },
+    ] })], [
+    ["Each path ¼ wavelength longer: sum 0", "Each arrow is turned by 90°. After four of them you are back at the start, and the next four do the same.", point("square")],
+    ["Each path ⅛ wavelength longer: sum 0", "Now each turns by 45°, and 8 × 45° = 360°. The row closes into a ring.", "How far have the eight turned in all?", point("+ring")],
+    ["Each path a whole wavelength longer: sum 8", "Each arrow makes a full turn and points the same way as the one before. They lie in one straight line.", point("+line")],
+    ["The chance is 8² = 64", "One atom alone would give 1. If the chances were added, it would be 8.", point("line")],
     ["For N atoms in step: N²", "The sum is N times one arrow, and the chance is N² times that of one atom."],
   ], "In most directions the arrows point every which way, and the sum is nearly nothing. But in a few directions, each path is just a whole number of wavelengths longer than its neighbor's. Then all the arrows line up. So you get sharp beams. It is the same thing that X-rays do."),
   read("Is the kick a trace?",
     "But wait. The nucleus that was hit gets a kick. Is that not a trace? It would be, if the atoms were loose.",
     "In a crystal the neighbors hold each atom in its own small place, and a thing held in a small place has a blurred momentum. That is the uncertainty principle again. If the kick is smaller than this blur, the atom is mostly left in just the state it was in, and the crystal takes up the push as a whole.",
     "Put in numbers. A neutron with a wavelength of 0.2 nanometers has the momentum h/λ = 3.3 × 10⁻²⁴ kilogram meters a second. When it is turned aside, the kick is of about that size. In diamond an atom keeps within about 0.004 nanometers of its place. So its momentum is blurred by at least ħ/(2 Δx) = 1.3 × 10⁻²³, four times as much.",
-    "Think of a smudge of chalk. Push it aside by a quarter of its own width, and you can hardly say whether it was pushed at all."),
+    "Think of a smudge of chalk. Push it aside by a quarter of its own width, and you can hardly say whether it was pushed at all. The sketch shows this for the momentum of the atom.",
+    { kind: "curves", x: [0, 7.2], y: [0, 1.3], names: ["momentum of the atom", ""], curves: [{ of: "exp(-(x-3.4)^2/2)", tone: "blue", name: "before" }, { of: "exp(-(x-3.65)^2/2)", tone: "orange", name: "after" }], also: [
+      { span: [[3.4, 1.1], [3.65, 1.1]], label: "kick", side: "above", tone: "orange", name: "kick" }, { span: [[2.4, 0.45], [3.4, 0.45]], label: "blur", side: "below", tone: "blue", name: "blur" }, { line: [[3.4, 0], [3.4, 1]], dash: true, tone: "blue" }, { text: "before", at: [1.2, 0.62], tone: "blue", name: "before" }, { text: "after", at: [5.75, 0.62], tone: "orange", name: "after" },
+    ], alt: "Two hills of the same shape, which show how likely each momentum of the atom is, before the kick and after it. The second hill is moved aside by the kick, a quarter of the width called blur. The two hills lie almost on each other." }),
   read("Who takes the push?",
     "Somebody must take up the momentum. It is the crystal as a whole. It is so many times heavier than an atom that you would never notice it move. And if you did, it would not say which atom was hit.",
     "We said that the atom is “mostly” left in its state, and that is an honest word. Now and then a hit does set the atoms shaking, and then it leaves a mark. Those neutrons do not belong to the sharp beams.",
@@ -168,8 +319,9 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
   read("The atom that remembers",
     "Do the experiment with some crystals and you find the sharp beams. But under them lies a smooth glow, the same in all directions. Where does that come from?",
     "Neutrons have spin. They can point up or down like tiny magnets, and so can many nuclei. (Choose any line you like, and ask which way the neutron points along it. You get one of two answers, and we call them up and down.) Send in neutrons that are all up, to nuclei that are all down. Mostly the neutron comes out still up. But sometimes the two swap: the neutron comes out down, and one nucleus is now up.",
+    { kind: "pair", names: ["No flip", "A flip"], left: spins(false), right: spins(true), alt: "Two pictures to compare. In both a neutron with spin up comes from the left and flies through a crystal of six nuclei, all with spin down. Without a flip it leaves with spin up, and all nuclei still point down. With a flip it leaves with spin down, and one nucleus now points up." },
     "Why both at once? Spin is a turning, and the total amount of turning is conserved. If the neutron goes from up to down, somebody else must go from down to up.",
-    "See what that means. If nothing flipped, every atom looks as before, nobody can tell which one it was, and the arrows add. If there was a flip, then one atom in the whole crystal has been changed. You could in principle go and find it."),
+    "See what that means. If nothing flipped, every atom looks as before, nobody can tell which one it was, and the arrows add. If there was a flip, then one atom in the whole crystal has been changed, the purple one in the sketch. You could in principle go and find it."),
   read("Each marked atom is an end of its own",
     "So for the neutrons that flipped, each atom is a separate end, and we square first and then add. No beams, only an even glow, N times what one atom gives.",
     "In letters, write f for an atom's arrow without a flip and g for its arrow with one. The small number counts the atoms:",
@@ -188,9 +340,13 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
     "Now take carbon-12. Its nucleus has no spin, so it cannot be marked in this way, and it gives almost no glow. Ordinary hydrogen, whose nucleus is a single proton with spin, glows more than almost anything else. (In an ordinary piece of matter the nuclei point both ways, all mixed. The arrow f is not the same for a nucleus that points with the neutron and for one that points against it. So the arrows are unequal, they never cancel completely, and that adds to the glow.)",
     "People who study the molecules of life with neutrons often put heavy hydrogen in its place, partly to be rid of the glow. Its nucleus has a neutron beside the proton. To a chemist it is still hydrogen, but it glows about forty times less."),
   graph("Beams and glow", "Raise the share of neutrons that flip. Then put more atoms in the row.", "neutronglow", "Without flips there are only beams. With all of them flipped there is only the flat glow. More atoms make the beams narrower, and they rise ever higher above the glow, because N² grows faster than N."),
-  work("Going deeper: why more atoms make a sharper beam", ["How exactly must you hit the right direction to be in a beam? Let each arrow be 1 long again, and go a little off, so that each arrow is turned by 5° against the one before."], [
-    ["8 atoms: the sum is still 7.8 long", "From the first to the last they turn by only 7 × 5° = 35°. The row bends a little, and nearly all of the 8 is left."],
-    ["72 atoms: the sum is 0", "72 × 5° = 360°. The same small turn, repeated 72 times, closes the row into a ring.", "How far have 72 arrows turned?"],
+  work("Going deeper: why more atoms make a sharper beam", ["How exactly must you hit the right direction to be in a beam? Let each arrow be 1 long again, and go a little off, so that each arrow is turned by 5° against the one before. The sketch has the arrows of 8 atoms.",
+    drawn({ shows: "Eight arrows tip to tail, each turned by 5 degrees from the last, make a row that bends only a little. From its start to its end it is 7.8 long. With 72 such arrows the row bends all the way around and closes into a ring", parts: [
+      ...chain([0, 0], 72, 5, "quiet", "ring").slice(8), ...chain([0, 0], 8, 5, "orange", "eight"), { line: [[0, 0], from([0, 0], 7.841, 17.5)], tone: "blue", name: "sum" }, { text: "7.8", at: [2.6, 2.3], tone: "blue", name: "sum" }, { text: "8 arrows", at: [6.6, -0.6], tone: "orange", name: "eight" },
+      { text: "72 arrows", at: [0.2, 12], name: "ring" }, { dot: [0, 0] },
+    ] })], [
+    ["8 atoms: the sum is still 7.8 long", "From the first to the last they turn by only 7 × 5° = 35°. The row bends a little, and nearly all of the 8 is left.", point("eight", "+sum")],
+    ["72 atoms: the sum is 0", "72 × 5° = 360°. The same small turn, repeated 72 times, closes the row into a ring.", "How far have 72 arrows turned?", point("eight", "sum", "+ring")],
     ["More atoms, narrower beam", "The longer the row, the smaller the turn that is enough to curl it up. So you must be closer to the right direction."],
   ]),
   ask("A neutron flipped the spin of one atom in the crystal, but nobody checked which. Does it interfere?", 2, [["Yes, since nobody looked", "It does not depend on people."], ["Yes, but only a bit", "Not at all, for that part. The neutrons that did not flip still make their beams."], ["No, because it left a trace", "Right. One nucleus in the crystal now points the other way. That it could be found is enough, even if nobody searches for it."]]),
@@ -200,18 +356,24 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
     "Square its length and you get the chance of the first times the chance of the second. That is how it should be for two things that do not care about each other, like two dice. The chance of a six is 1/6, and the chance of two sixes is 1/6 × 1/6 = 1/36."),
   read("Now let them meet",
     "But let them meet. Two atomic nuclei fly at each other with equal and opposite momentum and repel. They must also leave in opposite directions. For before they met, the two momenta added up to zero, and the total cannot change. Two arrows that add up to zero point opposite ways.",
-    "So both are turned by the same angle. If the one from the left goes off 30° upward from its line, the one from the right goes off 30° downward from its own.",
+    "So both are turned by the same angle. If the one from the left, the blue one, goes off 30° upward from its line, the one from the right, the gold one, goes off 30° downward from its own.",
+    drawn({ shows: "Two nuclei fly at each other along one line, a blue one from the left and a gold one from the right. After they have met, the blue one goes off to the upper right, 30 degrees above its old line, and the gold one to the lower left, 30 degrees below its own", points: { O: [0, 0], P: [3.29, 1.9], Q: [-3.29, -1.9], R: [3.6, 0], L: [-3.6, 0] }, parts: [
+      { line: "O R", dash: true, tone: "blue" }, { line: "O L", dash: true, tone: "gold" }, { arrow: [[-3.6, 0.18], [-0.45, 0.18]], tone: "blue", name: "blue" }, { arrow: [[3.6, -0.18], [0.45, -0.18]], tone: "gold", name: "gold" },
+      { arrow: "O P", tone: "blue", name: "blue" }, { arrow: "O Q", tone: "gold", name: "gold" }, { angle: "R O P", label: "30°", out: 1.7 }, { angle: "L O Q", label: "30°", out: 1.7 }, { dot: [-3.75, 0.18], tone: "blue", size: 2, name: "blue" }, { dot: [3.75, -0.18], tone: "gold", size: 2, name: "gold" },
+    ] }),
     "Call f(θ) the arrow for the two to be turned by the angle θ (theta). The bracket is no multiplication. It says: the arrow that belongs to this angle. For each angle there is another arrow. Small turns are common and sharp turns are rare, so the arrows for small angles are longer."),
-  work("Two ways to make the counter click", ["Say a helium nucleus, also called an alpha particle, comes from the left, and a neon nucleus comes from the right. Put a counter at the angle θ from the line on which the helium flies in. It clicks for both kinds, so it can click in two ways. Let the counter stand at 30° first."], [
-    ["Helium in the counter: turned by 30°", "It was flying straight to the right, and we count the angle from there. That is a small turn. Its arrow is f(30°)."],
-    ["Neon in the counter: turned by 180° − 30° = 150°", "Remember that the neon came from the other side. It was flying at 180° and must end up at 30°, nearly all the way back. Its arrow is f(150°).", "The neon was flying to the left. By how much must it be turned to get into the same counter?"],
-    ["At any angle: f(θ) or f(180° − θ)", "If the helium is in it, the two were turned by θ. If the neon is in it, they were turned by what is left of the half circle."],
-    ["P = |f(θ)|² + |f(180° − θ)|²", "These are different ends, whether or not our counter can see the difference. So square each and add."],
+  work("Two ways to make the counter click", ["Say a helium nucleus, also called an alpha particle, comes from the left, and a neon nucleus comes from the right. Put a counter at the angle θ from the line on which the helium flies in. It clicks for both kinds, so it can click in two ways. Let the counter stand at 30° first. In the sketch helium is blue and neon is gold. The dotted line shows where the nucleus would have gone on.",
+    { kind: "pair", names: ["Helium in it", "Neon in it"], left: click(true), right: click(false), alt: "Two pictures to compare. Helium comes from the left and neon from the right, and a counter stands 30 degrees above the line, on the right. In the first picture the helium flies into the counter. It is turned by 30 degrees from its old way. In the second the neon flies into the counter. It came from the right, so it is turned by 150 degrees." }], [
+    ["Helium in the counter: turned by 30°", "It was flying straight to the right, and we count the angle from there. That is a small turn. Its arrow is f(30°).", point("left.helium", "left.turn", "left.counter")],
+    ["Neon in the counter: turned by 180° − 30° = 150°", "Remember that the neon came from the other side. It was flying at 180° and must end up at 30°, nearly all the way back. Its arrow is f(150°).", "The neon was flying to the left. By how much must it be turned to get into the same counter?", point("+right")],
+    ["At any angle: f(θ) or f(180° − θ)", "If the helium is in it, the two were turned by θ. If the neon is in it, they were turned by what is left of the half circle.", point("left.turn", "right.turn")],
+    ["P = |f(θ)|² + |f(180° − θ)|²", "These are different ends, whether or not our counter can see the difference. So square each and add.", point("left", "right")],
     ["At 90°: P = 2 |f|²", "180° − 90° is 90° again. The two are equal, so we have the same square twice."],
   ]),
   ask("Now let both be helium nuclei, with the same push between them. The counter stands at 90°, and each of the two ways has the arrow f. How many clicks do you expect, compared with the 2 |f|² for helium and neon?", 1, [["The same, because the push is the same", "The push is the same. But think about the two ends. Helium in the counter or neon in the counter: anyone could check which. Can anyone check now?"], ["Twice as many", "Right. Nothing in the world can say which of the two is in the counter. So the two ways have the same end, and we add the arrows first: f + f = 2f, and squared that is 4 |f|²."], ["Half as many, because only one kind of particle is left", "A click is a click, whichever nucleus makes it, and there are still two ways to get one. The only question is whether to add them before squaring or after."]]),
   read("Who hit the counter?",
-    "Is it the one from the left or the one from the right? They carry no names and no scratches. The two ends are one and the same end! So we add the arrows first:",
+    "Is it the one from the left or the one from the right? They carry no names and no scratches. In the sketch only the dotted ways differ. What is there at the end, in orange, is the same in both pictures. The two ends are one and the same end! So we add the arrows first:",
+    { kind: "pair", names: ["One way", "The other way"], left: twins(true), right: twins(false), alt: "Two pictures to compare. Two helium nuclei come from the left and from the right. In the first, the one from the left is turned up into the counter and the one from the right goes down. In the second, the one from the right is in the counter and the one from the left goes down. At the end both pictures show the same: one nucleus in the counter, and one that flies down." },
     "P = |f(θ) + f(180° − θ)|²",
     "At 90° that is |2f|² = 4 |f|². That is twice as many clicks as two different nuclei with the same push between them would give. It has been measured, first by James Chadwick in 1930, and it is so.",
     "(No nuclei are made out of nothing here. If more of them come out to the side, fewer come out elsewhere or fly straight on.)",
@@ -220,24 +382,36 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
     "Try it with electrons, all with spin up. Again nobody can tell which is which, so again the arrows must be combined. But for electrons nature uses a minus sign:",
     "P = |f(θ) − f(180° − θ)|²",
     "Minus an arrow means the same arrow turned half around. So one of the two arrows is turned by 180° before they are added. Which of the two? It makes no difference. Take the other one instead, and the sum is only turned half around. Its length stays the same.",
-    "At 90° this is zero, for the two arrows are equal and f − f is nothing. When two electrons with the same spin meet head-on, they never come out at right angles to the line on which they came. Two protons do the same, and so do two neutrons."),
+    { kind: "pair", names: ["Helium adds", "Electrons subtract"], left: atRightAngle(1), right: atRightAngle(-1), alt: "Two pictures to compare, both for the counter at 90 degrees. On the left the two equal arrows f of helium lie tip to tail in one direction, and the sum is 2f. On the right the second arrow of the electrons is turned half around. It leads back to the start, and the sum is 0." },
+    "At 90° this is zero, for the two arrows are equal and f − f is nothing, as on the right of the sketch. When two electrons with the same spin meet head-on, they never come out at right angles to the line on which they came. Two protons do the same, and so do two neutrons."),
   read("Why a minus sign?",
     "Why a minus sign for some and a plus sign for others? The sign goes with the particle's spin. Electrons, protons and neutrons all have the same amount of it, called one half, and all three subtract. A helium nucleus has none, and it adds.",
     "Wolfgang Pauli proved in 1940 that it must be so if quantum mechanics and relativity both hold, but the proof is hard, and nobody has found a short and simple reason. We take it from experiment for now. The next lesson shows what a difference it makes, and the lesson “Spin one half” shows how a swap is tied to a turn."),
-  work("Away from the right angle", ["Now move the counter to 60°. One way needs a turn of 60°, the other a turn of 120°. How long are the two arrows?", "For two charges that push each other, Ernest Rutherford worked out the chance in 1911. It goes as 1 divided by the fourth power of sin(θ/2), the sine of half the angle. The length of the arrow is the root of the chance, so it goes as 1/sin²(θ/2). (His proof is a long road of its own, and we take the result here.) Half of 60° is 30°, and sin² 30° is 0.25. Half of 120° is 60°, and sin² 60° is 0.75. So the arrow for 60° is three times as long. Call the lengths 3 and 1."], [
+  work("Away from the right angle", ["Now move the counter to 60°. One way needs a turn of 60°, the other a turn of 120°. How long are the two arrows?", "For two charges that push each other, Ernest Rutherford worked out the chance in 1911. It goes as 1 divided by the fourth power of sin(θ/2), the sine of half the angle. The length of the arrow is the root of the chance, so it goes as 1/sin²(θ/2). (His proof is a long road of its own, and we take the result here.) Half of 60° is 30°, and sin² 30° is 0.25. Half of 120° is 60°, and sin² 60° is 0.75. So the arrow for 60° is three times as long. Call the lengths 3 and 1. In the sketch the tip of the short one can be anywhere on the dotted circle.",
+    drawn({ shows: "A blue arrow 3 long, and around its tip a dotted circle with the radius 1, the length of the short arrow. The short arrow may point the same way and end 4 from the start, or the opposite way and end 2 from the start. If it stands square to the long one, it ends above or below, and both places are equally far from the start", points: { O: [0, 0], T: [3, 0], far: [4, 0], near: [2, 0], top: [3, 1], low: [3, -1] }, parts: [
+      { circle: "T", r: 1, dash: true, tone: "gold" }, { arrow: "T far", tone: "gold", label: "1", side: "above", name: "short" }, { arrow: [[2.98, -0.2], [2.02, -0.2]], tone: "gold", name: "same" }, { arrow: "O T", tone: "blue", weight: "thick", name: "long" }, { span: "O T", away: 13, tone: "blue", label: "3", side: "above", name: "long" }, { dot: "O", size: 1.4 },
+      { span: "O far", away: -82, label: "3 + 1", side: "below", tone: "orange", name: "same" }, { span: "O near", away: -36, label: "3 − 1", side: "below", tone: "purple", name: "same" },
+      { arrow: "T top", tone: "gold", name: "quarter" }, { arrow: "T low", tone: "gold", name: "quarter" }, { line: "O top", tone: "orange", name: "quarter" }, { line: "O low", tone: "orange", name: "quarter" },
+    ] })], [
     ["Different kinds: 3² + 1² = 10", "Square first, then add. The angle between the arrows does not matter."],
-    ["Arrows the same way: add (3 + 1)² = 16, subtract (3 − 1)² = 4", "Helium nuclei add, and electrons with the same spin subtract. The average of 16 and 4 is again 10."],
-    ["Arrows opposite: add 4, subtract 16", "Now it is the other way around. One arrow is already turned half around, and the minus sign turns it back.", "And if the two arrows happen to point opposite ways?"],
-    ["Arrows a quarter turn apart: 10 for both", "Two sides of a right triangle, with or without the minus sign. Pythagoras gives 3² + 1²."],
+    ["Arrows the same way: add (3 + 1)² = 16, subtract (3 − 1)² = 4", "Helium nuclei add, and electrons with the same spin subtract. The average of 16 and 4 is again 10.", point("long", "short", "+same")],
+    ["Arrows opposite: add 4, subtract 16", "Now it is the other way around. One arrow is already turned half around, and the minus sign turns it back.", "And if the two arrows happen to point opposite ways?", point("long", "short", "same")],
+    ["Arrows a quarter turn apart: 10 for both", "Two sides of a right triangle, with or without the minus sign. Pythagoras gives 3² + 1².", point("long", "+quarter")],
   ], "So away from 90° the count depends on the angle between the two arrows. The electric push turns each of them, and not by the same amount for a small turn and a sharp one. Why? Close to the other charge a particle is slowed down. Its wave is longer there, and the arrow turns less. A sharp turn means that it came close, a small turn that it passed far out. And the slower the particles, the more the push can do. At 90° the two arrows are one and the same, so there it is always 4 or 0."),
   graph("Strangers and twins", "Compare the three cases. Then raise the electric push, which means slower particles.", "twins", "At 90° strangers give 2, twins that add give 4, and twins that subtract give 0, whatever the push. Away from 90° the two arrows also turn against each other, so with a strong push the counts ripple up and down with the angle. No picture of little charged balls makes ripples."),
   read("An ordinary beam of electrons",
     "If one electron is up and the other down, and the spins do not change on the way, the spin tells them apart. The end “up in the counter” is not the end “down in the counter”. Then we are back at the plain sum, and at 90° we get 2 |f|².",
     "In an ordinary beam, spins point both ways at random. It is like tossing two coins for each pair. So four kinds of pairs meet, a quarter of each: up and up, down and down, up and down, down and up. What does the counter say to such a mixture?"),
-  work("Four kinds of pairs", ["Take the counter at 90° first, and go through the four kinds."], [
-    ["Up and up, or down and down: 0", "The same spin, so nothing tells them apart. The arrows subtract: f − f."],
-    ["Up and down, or down and up: 2 |f|²", "Here the spin tells them apart. Square first, then add."],
-    ["The average: ½ × 0 + ½ × 2 |f|² = |f|²", "The first two kinds give 0 at 90°, and the last two give 2 |f|² each. They are half of the pairs and the other half.", "Half the pairs give nothing. What is the average of all?"],
+  work("Four kinds of pairs", ["Take the counter at 90° first, and go through the four kinds. In the sketch each arrow is the spin of one electron.",
+    drawn({ shows: "The four kinds of pairs, each as two arrows for the two spins. On the left the pairs with equal spins, up and up, down and down. Each kind gives 0. On the right the pairs with opposite spins, up and down, down and up. Each kind gives 2 |f|²", parts: [
+      ...([[0, 1, 1], [1.7, -1, -1], [4.6, 1, -1], [6.3, -1, 1]] as const).flatMap(([x, ...spins], k): Part[] => { const name = k < 2 ? "equal" : "opposite"; return [
+        ...spins.map((up, i): Part => ({ arrow: [[x + 0.6 * i, -0.55 * up], [x + 0.6 * i, 0.55 * up]], tone: i ? "gold" : "blue", name })), { text: k < 2 ? "0" : "2 |f|²", at: [x + 0.3, -1.1], name: k < 2 ? "zero" : "two" },
+      ]; }),
+      { text: "equal spins", at: [1.15, 1], name: "equal" }, { text: "opposite spins", at: [5.75, 1], name: "opposite" },
+    ] })], [
+    ["Up and up, or down and down: 0", "The same spin, so nothing tells them apart. The arrows subtract: f − f.", point("equal", "+zero")],
+    ["Up and down, or down and up: 2 |f|²", "Here the spin tells them apart. Square first, then add.", point("opposite", "+two")],
+    ["The average: ½ × 0 + ½ × 2 |f|² = |f|²", "The first two kinds give 0 at 90°, and the last two give 2 |f|² each. They are half of the pairs and the other half.", "Half the pairs give nothing. What is the average of all?", point("equal", "zero", "opposite", "two")],
     ["P = ½ |f(θ) − f(180° − θ)|² + ½ (|f(θ)|² + |f(180° − θ)|²)", "At any other angle it goes the same way. Half the pairs subtract, half are strangers."],
   ], "These are chances we average, not amplitudes, because the four starts are different from each other. A pair that starts as up and up is never the same event as a pair that starts as up and down."),
   number("If all electrons were as different from each other as helium and neon, a counter at 90° would give 40 clicks a minute. How many does it give for real electrons in an ordinary beam, with spins both ways?", 20, "a minute", "Half of the pairs have the same spin. They never get to 90°.", "The pairs with opposite spin are half of all pairs, and they give half of 40, which is 20. The pairs with the same spin give 0. For helium nuclei it would be 80."),

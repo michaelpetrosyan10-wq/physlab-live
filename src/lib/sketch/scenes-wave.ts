@@ -333,7 +333,7 @@ export function lens(p: Of<"lens">): Scene {
     const at = hits[name];
     ray(name, tone, at, (yi - at[1]) / (xi - at[0]));
   }
-  pieces.push({ dot: [-f, 0], label: shown("focus") ? label("focus") : "", name: "focus", side: "below" }, ...(mirror ? [] : ([{ dot: [f, 0], label: shown("focus") ? label("focus") : "", name: "focus", side: "below" }] as Piece[])));
+  pieces.push({ dot: [-f, 0], label: shown("focus") ? label("focus") : "", name: "focus", side: "below" }, ...(mirror ? [] : ([{ dot: [f, 0], label: shown("focus") ? label("focus") : "", name: "focus", side: real ? "above" : "below" }] as Piece[])));
   pieces.push(...one("object", { arrow: [[-o, 0], T], tone: "ink", weight: "thick", side: "left" }), ...one("image", { arrow: [[xi, 0], I], tone: "blue", weight: "thick", dash: !real, side: xi > 0 ? "right" : "left" }));
   const low = (row: number) => -top * 1.02 - (row * 0.42) / ky;
   if (shown("far")) pieces.push({ span: [[-o, low(0.4)], [0, low(0.4)]], label: label("far"), name: "far", side: "below" });

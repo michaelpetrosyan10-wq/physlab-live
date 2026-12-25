@@ -24,10 +24,10 @@ const WIDTHS: Record<Style, string[]> = {
 const TABLE = Object.fromEntries(Object.entries(WIDTHS).map(([style, groups]) => [style, new Map(groups.flatMap((group) => [...group.slice(2)].map((c): [string, number] => [c, Number(group.slice(0, 2)) / 100])))])) as Record<Style, Map<string, number>>;
 
 const sizeOf = ({ s, v }: Run, size: number) => size * (s === "word" ? WORD_SIZE : 1) * (v ? SMALL_SIZE : 1);
-/** The leaning f hangs over its own width by 0.15 on each side, into the line beside "h f". A label is centered, so this room counts twice. */
-const isF = (run: Run | undefined, at: 0 | -1) => run?.s === "lean" && !run.v && run.t.at(at) === "f";
+/** The leaning f hangs over its own width by 0.15 on each side, into the line beside "h f", and the tail of a y by half as much to the left. A label is centered, so this room counts twice. */
+const has = (run: Run | undefined, at: 0 | -1, letter: string) => run?.s === "lean" && !run.v && run.t.at(at) === letter;
 export const widthOf = (runs: readonly Run[], size: number): number =>
-  runs.reduce((sum, run) => sum + [...run.t].reduce((w, c) => w + (TABLE[run.s].get(c) ?? 0.6), 0) * sizeOf(run, size), 0) + (isF(runs[0], 0) || isF(runs.at(-1), -1) ? 0.3 * size : 0);
+  runs.reduce((sum, run) => sum + [...run.t].reduce((w, c) => w + (TABLE[run.s].get(c) ?? 0.6), 0) * sizeOf(run, size), 0) + (has(runs[0], 0, "f") || has(runs.at(-1), -1, "f") ? 0.3 * size : has(runs[0], 0, "y") ? 0.15 * size : 0);
 
 const UNIT = "(?:[kcmnμMG]?(?:Hz|eV|Pa|m|s|g|N|J|W|V|A|T|K|C|F|H|Ω)|°C|h(?!\\/)|min|rad|u|c)[²³]?(?:\\/(?:s²?|m[²³]?|kg|h|C|K|A)|\u00a0?[ ·](?:m|s)(?![a-z]))?";
 /** A number with its unit, which is set like the words: "5 m/s". But in "2 m g" the m is a mass, and in "2 h/t" the h is a height. */

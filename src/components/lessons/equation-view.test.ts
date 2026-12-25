@@ -48,3 +48,7 @@ it("keeps a short product on one line", () => {
   expect(lines("C = sum from 0 to 1 of (1 + s) × [1 − x (1 − 2 s)]² × (bit of s), as we set it up")).toContain("×[1−x(1−2s)]2");
   expect(lines("slope of J₀ = −x/2 + x³/16 − x⁵/384 + x⁷/18432 − …").at(-1)).toBe("+x718432−…");
 });
+
+it("leaves a space between a word and a state", () => {
+  expect(draw("a = sum over i of ⟨χ | i⟩ ⟨i | φ⟩")).toMatch(/<span class="[^"]*mr-\[0\.36em\][^"]*">of<\/span><span class="">⟨/);
+});

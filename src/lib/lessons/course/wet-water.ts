@@ -1,14 +1,63 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part, Tone } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("wet-water", "Real water", "Why is flowing water still a mystery?", "Learn what viscosity is, why narrow pipes are so hard to push through, how one number decides what a flow looks like, where whirls and drag come from, and why turbulence is unsolved.", 151, [
+type Place = [number, number];
+const list = <T>(count: number, make: (i: number) => T): T[] => Array.from({ length: count }, (_, i) => make(i));
+const polar = (r: number, degrees: number, [x, y]: Place = [0, 0]): Place => [x + r * Math.cos((degrees * Math.PI) / 180), y + r * Math.sin((degrees * Math.PI) / 180)];
+const box = (left: number, low: number, right: number, high: number): Place[] => [[left, low], [right, low], [right, high], [left, high]];
+/** Arrows for the speed at some heights, all beginning at x. */
+const speeds = (x: number, at: number[], speed: (y: number) => number, tone: Tone = "blue"): Part[] => at.map((y) => ({ arrow: [[x, y], [x + speed(y), y]], tone, weight: "thin", name: "speed" }));
+/** How fast each shell turns between a cylinder of radius 1 that stands still and one of radius 2 that turns with 1. */
+const turnRate = (r: number) => (1 - 1 / r ** 2) / 0.75;
+/** The height of a stream line at the place x, where water creeps past a post of radius 1 and only sticking counts. At x = −4 the line is `start` high. */
+const creep = (start: number, x: number): number => {
+  const flow = (at: number, y: number) => { const far = Math.hypot(at, y); return y * (Math.log(far) - 0.5 + 0.5 / far ** 2); };
+  let [low, high] = [Math.sqrt(Math.max(0, 1 - x * x)), 9];
+  for (let i = 0; i < 40; i++) { const y = (low + high) / 2; if (flow(x, y) < flow(4, start)) low = y; else high = y; }
+  return low;
+};
+/** Slow water around a post of radius r, drawn as far as four radii to each side. */
+const slowFlow = (r: number, starts: number[], [x, y]: Place = [0, 0]): Part[] => [
+  ...starts.flatMap((start) => [1, -1].map((side): Part => ({ line: list(41, (i): Place => [x + r * (i / 5 - 4), y + side * r * creep(start, i / 5 - 4)]), tone: "blue", weight: "thin", name: "stream" }))), { circle: [x, y], r, fill: true, tone: "gold", weight: "thick", name: "post" },
+];
+/** A whirl: an arrow bent around. 1 turns against the clock, −1 with it. */
+const whirl = (at: Place, r: number, way: 1 | -1): Part => ({ arc: at, r, from: 90 - way * 60, to: 90 + way * 230, tip: true, tone: "purple", name: "whirls" });
+/** Where the pressure k x/r³ of a pair has one and the same value: a leaf in front (1) or behind (−1) of a ball of radius 1. */
+const leaf = (side: 1 | -1): Place[] => [...list(55, (i) => polar(side * 2.75 * Math.sqrt(Math.cos(((i * 3 - 81) * Math.PI) / 180)), i * 3 - 81)), ...list(28, (i) => polar(side, 81 - i * 6))];
+/** A bit of fluid, its neighbors above and below, and how they pull at it. The arrows of speed begin at the bits. */
+const neighbors = (yours: number, theirs: number): Part[] => [1.5, 0, -1.5].flatMap((y): Part[] => [
+  { line: box(-0.45, y - 0.45, 0.45, y + 0.45), closed: true, fill: true, tone: y ? "blue" : "gold", name: y ? "neighbors" : "you" }, { arrow: [[0.45, y], [0.45 + (y ? theirs : yours), y]], tone: y ? "blue" : "ink", name: y ? "neighbors" : "you" },
+  ...(y ? [{ arrow: theirs > yours ? [[-0.35, y / 2], [0.75, y / 2]] : [[0.35, y / 2], [-0.75, y / 2]], tone: "orange", weight: "thick", name: "pull" } as Part] : []),
+]);
+
+/** A ball of radius 1 with the flow at eight places on its skin. n is 1 at the front and −1 at the back. */
+const atSkin = (flow: (n: number, side: number) => Place, tone: Tone): Part[] => [
+  { circle: [0, 0], r: 1, fill: true, tone: "gold", name: "ball" }, ...list(8, (i): Part => { const at = polar(1, 45 * i), go = flow(...at); return { arrow: [at, [at[0] + go[0], at[1] + go[1]]], tone, name: "flow" }; }),
+];
+/** Half around an upright glass cylinder of radius 1, along its front from left to right. It climbs from one height to another. */
+const front = (from: number, to = from): [number, number, number][] => list(25, (i) => [...polar(1, 180 + 7.5 * i), from + ((to - from) * i) / 24]);
+const glass: Part[] = [{ line: [...front(0), ...front(4).reverse()], closed: true, fill: true, tone: "blue", name: "glass" }, { circle: [0, 0, 4], r: 1, around: [0, 0, 1], fill: true, tone: "blue", name: "glass" }];
+
+export const LESSON = lesson("wet-water", "Real water", "Why is flowing water still a mystery?", "Learn what viscosity is, why narrow pipes are so hard to push through, how one number decides what a flow looks like, where whirls and drag come from, and why turbulence is unsolved.", 154, [
   read("Sticking to the wall",
     "Wash a muddy car with a hose. The lumps fly off, but a thin gray film stays, and you can hold the hose on it as long as you like. Now draw one finger across the paint. There is a clean stripe. Why can't all that rushing water do what a finger does?",
-    "Because the water right next to a surface does not slide along it. It sticks. A little farther out it moves slowly, then faster. A lump of mud reaches out into the stream. The finest grains lie so close to the paint that the water around them hardly moves.",
+    "Because the water right next to a surface does not slide along it. It sticks. A little farther out it moves slowly, then faster. In the sketch, a longer arrow means faster water. A lump of mud reaches out into the stream. The finest grains lie so close to the paint that the water around them hardly moves.",
+    { kind: "free", shows: "Water that runs along the paint of a car. Right at the paint it stands still, and the arrows for its speed grow longer farther out. A lump of mud reaches up among the long arrows, and the fine grains lie where there is almost no motion", parts: [
+      { ground: [[0, 0], [9, 0]] }, { text: "paint", at: [1.2, -0.75], small: true }, ...speeds(0.6, [0.35, 0.95, 1.55, 2.15, 2.75], (y) => 2.9 * (1 - Math.exp(-0.75 * y))),
+      { circle: [5.1, 0.95], r: 0.95, fill: true, tone: "gold", weight: "thick", name: "lump" }, { text: "lump", at: [5.1, 0.95], small: true },
+      ...[7, 7.35, 7.7, 8.05].map((x): Part => ({ dot: [x, 0.12], size: 0.75, tone: "orange", name: "grains" })), { text: "fine grains", at: [7.5, 0.75], small: true, tone: "orange" },
+    ] },
     "Nobody would guess this sticking from the equations of dry water, the water without friction of the last lesson. It is a fact from experiment, and it holds for liquids and gases on every ordinary wall. (One finds a little slipping in very thin gases and in some channels far narrower than a hair.)",
     "In the last lesson we left friction out, and got a stream that puts no force on a post. Now we put it back. That is where all the trouble begins, and also everything that makes water look like water."),
   read("How sticky is it?",
     "Lay a plate on a film of oil and pull it along. The oil under the plate moves with the plate. The oil on the table stays with the table. In between each thin layer slides over the next. How hard must you pull?",
-    "Look at one of the thin layers. The layer above drags it forward, and the layer below holds it back. It moves steadily, so these two pulls are equally strong. The layer hands on just what it gets, and so one and the same pull goes down through the whole film. The same pull means the same sliding. So every layer slides over the next one equally fast, and the speed grows evenly from zero to v.",
+    { kind: "free", shows: "A film of oil of thickness d between a table and a plate. The speed grows evenly from zero at the table to v at the plate. One thin layer in the middle is pulled forward from above and just as hard backward from below", parts: [
+      { ground: [[0, 0], [9.4, 0]] }, { text: "table", at: [8.4, -0.62], small: true }, { line: box(0, 0, 9.4, 3), closed: true, fill: true, tone: "gold", weight: "none", name: "oil" },
+      { line: box(0, 3, 9.4, 3.8), closed: true, fill: true, tone: "blue", name: "plate" }, { text: "plate", at: [7.6, 4.3], small: true }, { arrow: [[9.4, 3.4], [11.2, 3.4]], tone: "purple", weight: "thick", label: "F", side: "above" },
+      { span: [[0.5, 0], [0.5, 3]], label: "d", side: "right" }, ...speeds(1.9, [0.75, 1.5, 2.25], (y) => (2.4 * y) / 3), { arrow: [[1.9, 3.4], [4.3, 3.4]], tone: "blue", name: "speed" }, { text: "v", at: [4.75, 3.4], tone: "blue", name: "speed" },
+      { line: box(5.4, 1.3, 9.4, 1.7), closed: true, fill: true, tone: "orange", weight: "thin", name: "layer" }, { arrow: [[6.7, 1.95], [8.1, 1.95]], tone: "orange", name: "forward" }, { arrow: [[8.1, 1.05], [6.7, 1.05]], tone: "orange", name: "back" },
+    ] },
+    "Look at one of the thin layers, the orange one. The layer above drags it forward, and the layer below holds it back. It moves steadily, so these two pulls are equally strong. The layer hands on just what it gets, and so one and the same pull goes down through the whole film. The same pull means the same sliding. So every layer slides over the next one equally fast, and the speed grows evenly from zero to v.",
     "Now measure the pull. Twice the area A, twice the force. Twice the speed v, twice the force. Half the thickness d, twice the force. So for the force F you find",
     "F/A = η v/d",
     "F/A is the sideways pull on each square meter. v/d is the slope of the speed: how much the speed changes for each meter that you go up. And η (eta) is a number that belongs to the liquid. In words: the sideways pull on each square meter is a number η times how fast the speed changes from layer to layer."),
@@ -19,39 +68,75 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   number("A plate of 0.5 m² slides at 0.2 m/s on a film of oil 1 mm thick. The oil has η = 0.1 Pa·s. How hard must you pull?", 10, "N", "F = η A v / d, and 1 mm is 0.001 m.", "0.1 × 0.5 × 0.2 ÷ 0.001 = 10 N, the weight of a liter of milk. That is why machines are oiled: layers of oil slide on each other instead of metal scraping on metal. And where does your work go? 10 N at 0.2 m/s is 2 watts, and all of it warms the oil."),
   read("Cold honey, hot air",
     "Stickiness changes with the temperature. Water that is about to freeze is almost twice as sticky as water in a warm room, and honey from the fridge hardly pours. In a liquid the molecules hold on to their neighbors, and hot ones let go more easily.",
-    "Air goes the other way. In a gas the molecules hardly hold on to each other. There the drag comes from molecules that wander from one layer into the next and bring their speed along. Think of two trains side by side, one a little faster than the other, with people jumping across all the time. Whoever comes from the slow train bumps into the people on the fast one and has to be brought up to speed. That holds the fast train back. In the same way the slow one is pushed on.",
+    "Air goes the other way. In a gas the molecules hardly hold on to each other. There the drag comes from molecules that wander from one layer into the next and bring their speed along. Think of two trains side by side, one a little faster than the other, with people jumping across all the time. Whoever comes from the slow train bumps into the people on the fast one and has to be brought up to speed. That holds the fast train back. In the same way the slow one is pushed on. In the sketch you see them from above.",
+    { kind: "free", shows: "Two long trains side by side, seen from above. One is fast, the other slow. Someone from the slow train lands on the fast one with a short arrow of speed, someone from the fast train lands on the slow one with a long arrow", parts: [
+      { line: box(0, 1.3, 7, 2.6), closed: true, fill: true, tone: "orange", name: "fast" }, { line: box(0, -0.3, 7, 1), closed: true, fill: true, tone: "blue", name: "slow" },
+      { arrow: [[7, 1.95], [9.8, 1.95]], tone: "orange", weight: "thick", label: "fast", side: "above" }, { arrow: [[7, 0.35], [8.2, 0.35]], tone: "blue", weight: "thick", label: "slow", side: "below" },
+      { arrow: [[1.2, 0.35], [1.2, 2]], dash: true, tone: "blue", weight: "thin", name: "jump" }, { dot: [1.2, 2], tone: "blue", size: 1.5 }, { arrow: [[1.2, 2], [2.4, 2]], tone: "blue", name: "keeps" },
+      { arrow: [[3.6, 1.95], [3.6, 0.3]], dash: true, tone: "orange", weight: "thin", name: "jump" }, { dot: [3.6, 0.3], tone: "orange", size: 1.5 }, { arrow: [[3.6, 0.3], [6.4, 0.3]], tone: "orange", name: "keeps" },
+    ] },
     "Hot molecules wander faster and bring more across, so hot air is stickier."),
   read("When the speed changes in any direction",
     "In the film of oil everything moved along x, and the speed changed only upward, along y. The pull was η times that one slope, ∂vx/∂y: how much the speed along x grows for each meter along y.",
-    "In a general flow the speed may change in any direction. Think of a tiny square of fluid, and look at its corner. There are two ways to press the corner out of shape. The upper edge can run ahead of the lower one, along x. That is ∂vx/∂y. Or the right edge can run upward past the left one. That is ∂vy/∂x. Both count. Then the sideways pull is",
+    "In a general flow the speed may change in any direction. Think of a tiny square of fluid, and look at its corner. There are two ways to press the corner out of shape. The upper edge can run ahead of the lower one, along x. That is ∂vx/∂y. Or the right edge can run upward past the left one. That is ∂vy/∂x. The sketch shows them, and in both the marked corner gets sharper.",
+    { kind: "pair", names: ["The top runs ahead", "The right goes up"],
+      left: { kind: "free", shows: "A square whose upper edge has moved to the right, so that it leans", points: { A: [2, 0], O: [0, 0], B: [0.6, 2] }, parts: [
+        { line: box(0, 0, 2, 2), closed: true, dash: true, tone: "quiet" }, { line: [[0, 0], [2, 0], [2.6, 2], [0.6, 2]], closed: true, fill: true, tone: "blue" }, { angle: "A O B", tone: "purple" }, { arrow: [[0, 2.35], [0.6, 2.35]], tone: "orange", label: "∂vx/∂y", side: "above" },
+      ] },
+      right: { kind: "free", shows: "The same square, but its right edge has moved up", points: { A: [2, 0.6], O: [0, 0], B: [0, 2] }, parts: [
+        { line: box(0, 0, 2, 2), closed: true, dash: true, tone: "quiet" }, { line: [[0, 0], [2, 0.6], [2, 2.6], [0, 2]], closed: true, fill: true, tone: "blue" }, { angle: "A O B", tone: "purple" }, { arrow: [[2.35, 0], [2.35, 0.6]], tone: "orange", label: "∂vy/∂x", side: "below" },
+      ] } },
+    "Both count. Then the sideways pull is",
     "S = η (∂vy/∂x + ∂vx/∂y)",
     "S is again the pull on each square meter, the sliding stress from the lesson on tensors. And the film of oil is still in there: only its first edge moves, so vy is zero, and one slope is left."),
-  work("A bucket that turns", ["Why a sum of two slopes? Because friction must not care if the fluid just turns as one block. In a bucket that turns steadily, nothing slides over anything, so S must be zero there. Let us test it. Look down on the water, x to the right and y up the page, with the middle at zero. It turns against the clock, and ω tells how fast, in radians a second."], [
-    ["At the distance r the speed is ω r", "In one second each point turns by the angle ω. Twice as far from the middle, that is twice as long a way."],
-    ["1 m to the right of the middle: vx = 0, vy = ω", "There r is 1. Turning against the clock, the right-hand side goes straight up the page."],
-    ["1 m above the middle: vx = −ω, vy = 0", "The top goes to the left, and left counts as minus.", "And a point 1 m above the middle? Which way does it go?"],
-    ["vx = −ω y and vy = ω x", "It is the same for every point. Take the arrow from the middle to the point, (x, y). A quarter turn to the left makes it (−y, x), and that is the way the water goes. Times ω, it is the speed."],
-    ["∂vy/∂x = ω and ∂vx/∂y = −ω", "The two slopes. One meter farther to the right, vy is larger by ω. One meter higher, vx is smaller by ω."],
+  work("A bucket that turns", ["Why a sum of two slopes? Because friction must not care if the fluid just turns as one block. In a bucket that turns steadily, nothing slides over anything, so S must be zero there. Let us test it. Look down on the water, x to the right and y up the page, with the middle at zero. It turns against the clock, and ω tells how fast, in radians a second.",
+    { kind: "free", shows: "A round bucket of water from above, turning against the clock around its middle, with x to the right and y up the page", points: { O: [0, 0], E: [1, 0], N: [0, 1] }, parts: [
+      { circle: "O", r: 1.55, fill: true, tone: "blue", weight: "thick", name: "bucket" }, { arrow: [[-1.5, 0], [2, 0]], tone: "quiet", weight: "thin", label: "x", side: "right", name: "axes" }, { arrow: [[0, -1.5], [0, 2]], tone: "quiet", weight: "thin", label: "y", side: "above", name: "axes" },
+      { arc: "O", r: 1.78, from: -62, to: -22, tip: true, tone: "purple", label: "ω", name: "turning" },
+      { dot: "E", tone: "orange", name: "right" }, { arrow: [[1, 0], [1, 0.72]], tone: "orange", label: "vy = ω", side: "left", name: "right" }, { text: "1 m", at: [1, -0.2], small: true, tone: "orange", name: "right" },
+      { dot: "N", tone: "gold", name: "above" }, { text: "1 m", at: [0.31, 1], small: true, tone: "gold", name: "above" }, { arrow: [[0, 1], [-0.72, 1]], tone: "gold", label: "vx = −ω", side: "below", name: "above" },
+      { arrow: [[0, 0], [-0.95, -0.62]], tone: "ink", weight: "thin", name: "place" }, { text: "(x, y)", at: [-1.08, -0.27], name: "place" }, { arrow: [[-0.95, -0.62], [-0.504, -1.304]], tone: "green", label: "v", side: "right", name: "speed" }, { angle: [[0, 0], [-0.95, -0.62], [-0.504, -1.304]], tone: "quiet", name: "speed" },
+    ] }], [
+    ["At the distance r the speed is ω r", "In one second each point turns by the angle ω. Twice as far from the middle, that is twice as long a way.", point("turning")],
+    ["1 m to the right of the middle: vx = 0, vy = ω", "There r is 1. Turning against the clock, the right-hand side goes straight up the page.", point("+right")],
+    ["1 m above the middle: vx = −ω, vy = 0", "The top goes to the left, and left counts as minus.", "And a point 1 m above the middle? Which way does it go?", point("+above")],
+    ["vx = −ω y and vy = ω x", "It is the same for every point. Take the arrow from the middle to the point, (x, y). A quarter turn to the left makes it (−y, x), and that is the way the water goes. Times ω, it is the speed.", point("+place", "+speed")],
+    ["∂vy/∂x = ω and ∂vx/∂y = −ω", "The two slopes. One meter farther to the right, vy is larger by ω. One meter higher, vx is smaller by ω.", point("right", "above")],
     ["S = η (ω − ω) = 0", "The sum is zero, as it must be. With only one of the slopes we would have found friction where nothing slides."],
   ], "Good. Friction acts only where the shape of the fluid is changing."),
   read("A cup inside a cup",
-    "How do you measure η? Hang a cylinder of radius a inside a larger one of radius b, and fill the gap with the liquid. Turn the outer one steadily, ω radians a second. The liquid tries to drag the inner one around, and you measure the twist needed to hold it still. (Twist, or torque, is force times the distance from the axle.)",
-    "We can work out the whole flow. Think of thin shells of liquid, one inside the other, each of length L. The faster shell outside drags each one on, the slower one inside holds it back. The motion is steady, so no shell speeds up. So each passes on exactly the twist that it receives: the twist T is the same at every distance r.",
+    "How do you measure η? Hang a cylinder of radius a inside a larger one of radius b, and fill the gap with the liquid. Turn the outer one steadily, ω radians a second. The liquid tries to drag the inner one around, and you measure the twist needed to hold it still. (Twist, or torque, is force times the distance from the axle.) The sketch looks down on the two from above.",
+    { kind: "free", shows: "Two cylinders from above, one inside the other. The inner one, with the radius a, stands still. The outer one, with the radius b, turns against the clock. The arrows for the speed of the liquid grow from the inner one, where it is still, to the outer one, and a dotted circle marks one shell", points: { O: [0, 0] }, parts: [
+      { circle: "O", r: 4, fill: true, tone: "blue", weight: "thick", name: "outer" }, { circle: "O", r: 3, dash: true, tone: "orange", name: "shell" }, { circle: "O", r: 2, fill: true, tone: "gold", weight: "thick", name: "inner" },
+      { line: ["O", polar(2, 150)], label: "a", side: "below", weight: "thin" }, { line: ["O", polar(4, -58)], weight: "thin", name: "b" }, { text: "b", at: polar(3.45, -49), name: "b" }, { dot: "O" },
+      ...[2.5, 3, 3.5].map((r): Part => ({ arrow: [[r, 0], [r, 0.5 * r * turnRate(r / 2)]], tone: r === 3 ? "orange" : "blue", weight: "thin", name: "speed" })),
+      { arc: "O", r: 4.45, from: 100, to: 135, tip: true, tone: "purple", weight: "normal", label: "ω", name: "turning" },
+    ] },
+    "We can work out the whole flow. Think of thin shells of liquid, one inside the other, each of length L. The dotted circle is one of them. The faster shell outside drags each one on, the slower one inside holds it back. The motion is steady, so no shell speeds up. So each passes on exactly the twist that it receives: the twist T is the same at every distance r.",
     "It is the film of oil again, bent around into a ring. So we go in two moves. First: what does the twist T say about one shell? Then we add up all the shells, from the inner cylinder to the outer one."),
-  work("What happens at one shell", ["Take a shell with the radius r. The twist on it is area times pull times distance from the axle."], [
-    ["Area: 2 π r L", "Cut the shell open and roll it flat. It is a sheet as long as the circle, 2 π r, and as high as the cylinder, L."],
+  work("What happens at one shell", ["Take a shell with the radius r. The twist on it is area times pull times distance from the axle.",
+    { kind: "free", shows: "A shell of liquid in the shape of a tube, with the radius r and the length L. Below it, the same shell cut open and rolled flat: a sheet as long as the circle and as high as the tube", view: { turn: 0, lift: 33 }, points: { O: [0, 0, 3.1] }, parts: [
+      { circle: [0, 0, 1.3], r: 1, around: [0, 0, 1], tone: "blue", weight: "thin", name: "shell" }, { line: [[-1, 0, 1.3], [-1, 0, 3.1]], tone: "blue", name: "shell" }, { line: [[1, 0, 1.3], [1, 0, 3.1]], tone: "blue", name: "shell" },
+      { circle: "O", r: 1, around: [0, 0, 1], tone: "blue", fill: true, name: "shell" }, { line: ["O", [1, 0, 3.1]], tone: "ink", label: "r", side: "above", weight: "thin", name: "r" }, { span: [[-1, 0, 3.1], [-1, 0, 1.3]], away: -14, label: "L", side: "left", name: "shell" },
+      { arc: [0, 0, 2.2], r: 1, from: 200, to: 340, around: [0, 0, 1], tip: true, tone: "orange", weight: "normal", name: "pull" },
+      { line: box(-3.14, -1.45, 3.14, 0.35), closed: true, fill: true, tone: "blue", name: "sheet" }, { span: [[-3.14, -1.45], [3.14, -1.45]], away: -12, label: "2 π r", side: "below", name: "sheet, length" }, { span: [[-3.14, 0.35], [-3.14, -1.45]], away: -12, label: "L", side: "left", name: "sheet, height" },
+      ...[-2.4, -0.4, 1.6].map((x): Part => ({ arrow: [[x, -0.55], [x + 1.1, -0.55]], tone: "orange", name: "sheet, pull" })),
+    ] }], [
+    ["Area: 2 π r L", "Cut the shell open and roll it flat. It is a sheet as long as the circle, 2 π r, and as high as the cylinder, L.", point("+sheet")],
     ["If all shells turned at the same rate, there would be no pull", "The outer ones would be faster, but nothing would slide. That is the bucket. So the pull does not come from the change of speed, but from the change of turning rate from shell to shell, dω/dr.", "The outer shells have a longer way around. If all shells turned at the same rate, would they slide over each other?"],
     ["Pull on each square meter: η r dω/dr", "The next shell, dr farther out, turns faster by a little dω. At the distance r it therefore gets ahead by r dω in each second. Divide by the gap dr, and you have how fast the two slide. Then times η."],
-    ["T = 2 π r L × η r (dω/dr) × r", "Area, times pull, times the distance r."],
+    ["T = 2 π r L × η r (dω/dr) × r", "Area, times pull, times the distance r.", point("sheet", "pull", "r")],
     ["dω/dr = T / (2 π η L r³)", "Three r's are multiplied, one from each piece. Divide by everything that stands beside dω/dr."],
   ]),
   read("From one shell to all of them",
     "So the turning rate changes most near the inner cylinder. There the shells are small and close to the axle, and they must slide hard to pass on the same twist.",
-    "That was the first move. Now the second. Each shell turns a little faster than the one inside it. If we add up all these little gains, from a, where the liquid is still, to b, where it turns with ω, they must make ω."),
-  work("Add up the shells", ["A step dr outward brings the gain T dr/(2 π η L r³). We want the sum of them all."], [
-    ["ω = T/(2 π η L) × (sum of dr/r³ from a to b)", "T, η and L are the same for every shell, so they stand in front."],
+    { kind: "curves", x: [0.6, 2.2], y: [0, 1.2], names: ["r", "turning rate"], curves: [{ of: "(1 - 1/x^2)/0.75", from: 1, to: 2 }], ticks: { x: [[1, "a"], [2, "b"]] }, levels: [{ y: 1, label: "ω" }], slope: { at: 1.13, run: 0.16, labels: ["dr", "dω"] } },
+    "That was the first move. Now the second. The sketch shows how the turning rate climbs from a to b, steeply at first. Each shell turns a little faster than the one inside it. If we add up all these little gains, from a, where the liquid is still, to b, where it turns with ω, they must make ω."),
+  work("Add up the shells", ["A step dr outward brings the gain T dr/(2 π η L r³). We want the sum of them all. In the sketch the orange strip is dr/r³ for one step.",
+    { kind: "curves", x: [0, 2.3], y: [0, 1.15], names: ["r", "1/r³"], curves: [{ of: "1/x^3", from: 0.965, to: 2.2 }], area: { from: 1, to: 2, strips: 8, strip: 2 }, ticks: { x: [[1, "a"], [2, "b"]] }, also: [{ text: "dr", at: [1.3125, -0.1], name: "strip" }] }], [
+    ["ω = T/(2 π η L) × (sum of dr/r³ from a to b)", "T, η and L are the same for every shell, so they stand in front.", point("strip", "area")],
     ["1/r³ is the slope of −1/(2 r²)", "The slope of 1/r² is −2/r³. So minus one half of it has just the slope that we need.", "If you add up slope times step along a curve, you get how far it climbs. So which curve has the slope 1/r³?"],
-    ["The sum of 1/r³ from a to b is ½ (1/a² − 1/b²)", "That is how far this curve climbs: its height at b, −1/(2 b²), minus its height at a, −1/(2 a²)."],
+    ["The sum of 1/r³ from a to b is ½ (1/a² − 1/b²)", "That is how far this curve climbs: its height at b, −1/(2 b²), minus its height at a, −1/(2 a²).", point("area", "tick a", "tick b")],
     ["½ (1/a² − 1/b²) = (b² − a²) / (2 a² b²)", "Put both fractions over the same bottom, a² b²."],
     ["ω = T (b² − a²) / (4 π η L a² b²)", "Put the sum in. The two 2's below the line make 4."],
     ["T = 4 π η L ω a² b² / (b² − a²)", "Solve for T: multiply by what is below the line, and divide by b² − a²."],
@@ -62,20 +147,34 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
     "Remember these two cylinders. They come back at the end, and then they do something nobody would guess."),
   read("Through a pipe",
     "Push a liquid slowly through a long round pipe of radius R. The pressure is greater by P at one end than at the other, a length L away. At the wall the liquid sticks. How fast does it go farther in, and how much comes out?",
-    "Look at the core of liquid within a distance r from the middle, a long round rod. The extra pressure P pushes on its end, a circle with the area π r². Along its side the slower liquid around it holds it back. That side is 2 π r around and L long. The rod does not speed up, so the push on its ends must equal the drag on its sides:",
+    { kind: "free", shows: "A long round pipe of radius R and length L, cut open along its length. In its middle a round rod of liquid with the radius r. The pressure pushes on the left end of the rod, and along its side the slower liquid holds it back", parts: [
+      { line: box(0, -2, 8, 2), closed: true, fill: true, tone: "blue", weight: "none", name: "pipe" }, { ground: [[0, -2], [8, -2]] }, { ground: [[8, 2], [0, 2]] },
+      { line: box(0, -1, 8, 1), closed: true, fill: true, tone: "gold", weight: "none", name: "rod" }, { line: [[0, 1], [8, 1]], tone: "gold", name: "rod" }, { line: [[0, -1], [8, -1]], tone: "gold", name: "rod" }, { circle: [8, 0], r: [0.3, 1], fill: true, tone: "gold", name: "rod" }, { circle: [0, 0], r: [0.3, 1], fill: true, tone: "gold", name: "rod" },
+      { arrow: [[-2, 0], [-0.1, 0]], tone: "orange", weight: "thick", label: "push", side: "above" }, ...[1.35, -1.35].flatMap((y) => [2.2, 5.2].map((x): Part => ({ arrow: [[x + 1.2, y], [x, y]], tone: "purple", name: "drag" }))), { text: "drag", at: [4.4, 1.42], tone: "purple", small: true },
+      { line: [[0, 0], [8, 0]], dash: true, tone: "quiet", weight: "thin" }, { span: [[6.4, 0], [6.4, 1]], label: "r", side: "left" }, { span: [[7.4, 0], [7.4, -2]], label: "R", side: "left" }, { span: [[0, -2.45], [8, -2.45]], label: "L", side: "below" },
+    ] },
+    "Look at the core of liquid within a distance r from the middle, a long round rod, golden in the sketch. The extra pressure P pushes on its end, a circle with the area π r². Along its side the slower liquid around it holds it back. That side is 2 π r around and L long. The rod does not speed up, so the push on its ends must equal the drag on its sides:",
     "P × π r² = η × steepness × 2 π r L",
     "The steepness is how fast the speed falls as you go outward. Times η, it is the drag on each square meter, as in the film of oil."),
-  work("From the steepness to the speed", ["The balance tells us the steepness at every distance r. From this we want the speed v itself."], [
-    ["steepness = P r / (2 η L)", "Divide both sides by η × 2 π r L. The π cancels, and one of the r's."],
-    ["Zero in the middle, and growing evenly toward the wall", "Twice as far out, twice as steep. A rod twice as thick has four times the end to push on, but only twice the side to hold it."],
+  work("From the steepness to the speed", ["The balance tells us the steepness at every distance r. From this we want the speed v itself. The sketch goes from the middle of the pipe, at the left, out to the wall at R.",
+    { kind: "curves", x: [0, 1.15], y: [0, 1.25], names: ["", "speed"], curves: [{ of: "1 - x^2", from: 0, to: 1, name: "curve" }], ticks: { x: [[0.75, "r"], [1, "R"]] }, slope: { at: 0.42, run: 0.14 }, points: { top: [0.75, 1], here: [0.75, 0.4375] }, also: [
+      { line: [[0, 1], [1.1, 1]], dash: true, tone: "purple", name: "loss, middle" }, { arrow: "top here", tone: "purple", name: "loss" }, { text: "lost on\nthe way", at: [0.95, 0.75], small: true, tone: "purple", name: "loss" },
+      { arrow: [[0, 0], [0, 1]], tone: "orange", name: "middle", weight: "thick" }, { text: "P R² / (4 η L)", at: [0.42, 1.12], tone: "orange", name: "middle" }, { arrow: [[0.75, 0], [0.75, 0.4375]], tone: "green", label: "v", side: "right", name: "speed" },
+    ] }], [
+    ["steepness = P r / (2 η L)", "Divide both sides by η × 2 π r L. The π cancels, and one of the r's.", point("slope", "run", "rise")],
+    ["Zero in the middle, and growing evenly toward the wall", "Twice as far out, twice as steep. A rod twice as thick has four times the end to push on, but only twice the side to hold it.", point("curve")],
     ["Such a curve is a parabola, like r²", "The slope of r² is 2 r. It is zero in the middle and grows evenly.", "Which curve is flat at r = 0 and gets steeper evenly?"],
-    ["From the middle out to r the speed falls by P r² / (4 η L)", "The slope of this must be P r/(2 η L). As r² brings a 2 r along, it must come with the factor P/(4 η L)."],
-    ["In the middle: v = P R² / (4 η L)", "There must be just as much as is lost on the way from the middle to the wall, where r is R.", "At the wall the speed must be zero. So how large is it in the middle?"],
-    ["v = P (R² − r²) / (4 η L)", "The speed in the middle, minus what is lost on the way out to r."],
+    ["From the middle out to r the speed falls by P r² / (4 η L)", "The slope of this must be P r/(2 η L). As r² brings a 2 r along, it must come with the factor P/(4 η L).", point("+loss")],
+    ["In the middle: v = P R² / (4 η L)", "There must be just as much as is lost on the way from the middle to the wall, where r is R.", "At the wall the speed must be zero. So how large is it in the middle?", point("+middle")],
+    ["v = P (R² − r²) / (4 η L)", "The speed in the middle, minus what is lost on the way out to r.", point("middle", "loss", "+speed")],
   ]),
   read("Half the top speed",
     "How much comes out in a second? For that we need the average speed over the whole opening. For such a curve it is just half the speed in the middle.",
-    "Why half? Write the speed as a share of the top speed: it is 1 − r²/R². Now, the area inside a circle grows as r². So one tenth of the opening has r²/R² between 0 and 0.1, another tenth has it between 0.1 and 0.2, and so on up to 1. Every value is equally common, and the average is ½. So on average the share that is lost is one half, and one half is left."),
+    "Why half? Write the speed as a share of the top speed: it is 1 − r²/R². Now, the area inside a circle grows as r². So one tenth of the opening has r²/R² between 0 and 0.1, another tenth has it between 0.1 and 0.2, and so on up to 1. The sketch shows these ten pieces. The orange disc in the middle and the thin orange ring at the wall have the same area. Every value is equally common, and the average is ½. So on average the share that is lost is one half, and one half is left.",
+    { kind: "free", shows: "The round opening of the pipe, cut into a disc and nine rings that all have the same area. The rings get thinner toward the wall", parts: [
+      { circle: [0, 0], r: 1, fill: true, tone: "orange", weight: "thin", name: "last" }, ...list(9, (i): Part => ({ circle: [0, 0], r: Math.sqrt((9 - i) / 10), fill: true, tone: i === 8 ? "orange" : "blue", weight: "thin", name: i === 8 ? "first" : "rings" })),
+      { text: "0 to 0.1", at: [0, 0], small: true }, { line: [polar(0.975, 28), [1.28, 0.62]], weight: "thin", tone: "quiet" }, { text: "0.9 to 1", at: [1.56, 0.68], small: true }, { line: [polar(0.866, -24), [1.28, -0.46]], weight: "thin", tone: "quiet" }, { text: "0.7 to 0.8", at: [1.62, -0.5], small: true },
+    ] }),
   read("The fourth power",
     "Now multiply the average speed, P R²/(8 η L), by the area of the opening, π R². The amount per second is",
     "Q = π P R⁴ / (8 η L)",
@@ -95,18 +194,27 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   ]),
   read("Friction inside the stream",
     "So far the liquid dragged on a plate or a wall. Now we go into the middle of a stream and take one small cube of fluid there. Friction pulls on it from above and below, from left and right. What do all these pulls add up to? We need to know, because we want to write Newton's law for real water."),
-  work("One small cube", ["Let the fluid move along x, faster the higher you go. The cube has edges of length h. What do the layers above and below it do?"], [
-    ["Pull on the top: η × (slope at the top) × h²", "η times the slope of the speed is the pull on each square meter, and the top has h² square meters. The fluid above is faster, so it pulls the cube forward."],
-    ["Pull on the bottom: η × (slope at the bottom) × h², backward", "The fluid below is slower, so it holds the cube back."],
+  work("One small cube", ["Let the fluid move along x, faster the higher you go. The cube has edges of length h. What do the layers above and below it do? The sketch shows it from the side.",
+    { kind: "free", shows: "Fluid that runs to the right, faster and faster with height, and a small cube in it with edges of length h. The faster layer above pulls the cube forward, the slower layer below holds it back, but not as strongly", parts: [
+      { arrow: [[0, 0], [0, 4.4]], tone: "quiet", weight: "thin", label: "y", side: "above", name: "axes" }, { arrow: [[0, 0], [8.6, 0]], tone: "quiet", weight: "thin", label: "x", side: "right", name: "axes" }, ...speeds(0, list(6, (i) => 1.3 + 0.55 * i), (y) => 0.21 * y * y),
+      { line: box(5, 1.6, 6.8, 3.4), closed: true, fill: true, tone: "gold", weight: "thick", name: "cube" }, { span: [[5, 1.6], [5, 3.4]], away: 12, label: "h", side: "left", name: "cube" },
+      { arrow: [[5.2, 3.75], [5.2 + 0.6 * 3.4, 3.75]], tone: "blue", label: "from above", side: "above", name: "top", weight: "thick" }, { arrow: [[6.6, 1.25], [6.6 - 0.6 * 1.6, 1.25]], tone: "purple", label: "from below", side: "below", name: "bottom", weight: "thick" },
+      { arrow: [[5.3, 2.5], [5.3 + 0.6 * 1.8, 2.5]], tone: "orange", weight: "thick", name: "rest" },
+    ] }], [
+    ["Pull on the top: η × (slope at the top) × h²", "η times the slope of the speed is the pull on each square meter, and the top has h² square meters. The fluid above is faster, so it pulls the cube forward.", point("+top")],
+    ["Pull on the bottom: η × (slope at the bottom) × h², backward", "The fluid below is slower, so it holds the cube back.", point("+bottom")],
     ["If the two slopes are equal, the pulls cancel", "So it is in the film of oil. Every layer there is dragged forward and held back equally.", "Suppose the slope is the same at the top and at the bottom. What is left over?"],
-    ["What is left is the difference: η × (slope at the top − slope at the bottom) × h²", "So friction pushes the cube on only if the slope itself changes."],
+    ["What is left is the difference: η × (slope at the top − slope at the bottom) × h²", "So friction pushes the cube on only if the slope itself changes. In the sketch it does: the orange arrow is what is left.", point("top", "bottom", "+rest")],
     ["= η × ∂²vx/∂y² × h × h²", "The slope of the slope is written ∂²vx/∂y². It says how much the slope changes for each meter. Over the height h it changes by this times h."],
-    ["On each cubic meter: η ∂²vx/∂y²", "h × h² is the volume of the cube. Divide by it, and it no longer matters how small the cube was."],
+    ["On each cubic meter: η ∂²vx/∂y²", "h × h² is the volume of the cube. Divide by it, and it no longer matters how small the cube was.", point("cube", "rest")],
   ], "So friction on a bit of fluid comes from the change of a change of speed."),
   read("Ahead of the neighbors, or behind",
     "The neighbors on the other sides pull in the same way. So we add up the slopes of the slopes in all three directions. You have met the sign for that before: ∇².",
     "friction on each cubic meter = η ∇²v",
-    "∇² compares a point with its neighborhood. If the fluid around you is on average faster than you are, it drags you along. If it is slower, it holds you back.",
+    "∇² compares a point with its neighborhood. If the fluid around you is on average faster than you are, it drags you along. If it is slower, it holds you back. In the sketch you are the golden bit, and orange is the pull of the neighbors.",
+    { kind: "pair", names: ["Neighbors faster", "Neighbors slower"],
+      left: { kind: "free", shows: "A bit of fluid with a short arrow of speed, between two neighbors with long ones. They pull it forward", parts: neighbors(1, 2.3) },
+      right: { kind: "free", shows: "A bit of fluid with a long arrow of speed, between two neighbors with short ones. They pull it back", parts: neighbors(2.3, 1) } },
     "(And the second slope in S? Its changes add up to a change of ∇ · v, and that is zero as long as the density stays the same. A “Going deeper” part comes soon, and shows what happens if it does not. In flowing water we may forget it.)"),
   read("The equation of real water",
     "Put this into Newton's law for a fluid. The last lesson had a place for the friction in it, and left it empty:",
@@ -121,10 +229,15 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
     "S_xx = 2 η ∂vx/∂x + η′ ∇ · v",
     "The first is the sideways pull that we know. The second is a pull straight out of a cut that looks along x, on top of the push of the pressure. Its first piece is the same rule again: put x for both letters, and the two slopes are one and the same, so it counts twice. Its second piece comes from the volume, for ∇ · v says how fast each cubic meter swells.",
     "The other directions follow the same pattern. The number η′ (say “eta prime”) is the second viscosity. It counts only when the volume changes."),
-  work("Going deeper: what is left over on a cubic meter", ["As with the small cube, only the change of a pull from one face to the opposite one is left over. For the force along x that is the change of S_xx along x, of S_xy along y and of S_xz along z. Take them one after the other."], [
-    ["S_xx along x: 2 η ∂²vx/∂x² + η′ ∂(∇ · v)/∂x", "The slope along x of both pieces."],
-    ["S_xy along y: η ∂²vx/∂y² + η ∂/∂x (∂vy/∂y)", "In the second piece we changed the order of the two slopes. That changes nothing."],
-    ["S_xz along z: η ∂²vx/∂z² + η ∂/∂x (∂vz/∂z)", "The same with z for y."],
+  work("Going deeper: what is left over on a cubic meter", ["As with the small cube, only the change of a pull from one face to the opposite one is left over. For the force along x that is the change of S_xx along x, of S_xy along y and of S_xz along z. Take them one after the other. In the sketch x points to the right, y up and z toward you, and you see the three pulls along x.",
+    { kind: "free", shows: "A small cube of fluid. On its right face the pull S_xx points straight out. On its top face S_xy and on its front face S_xz lie in the face. All three point to the right, along x", view: { turn: 28, lift: 22 }, parts: [
+      { line: [[-1, -1, -1], [1, -1, -1], [1, -1, 1], [-1, -1, 1]], closed: true, fill: true, tone: "blue", weight: "thin", name: "front" }, { line: [[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]], closed: true, fill: true, tone: "blue", weight: "thin", name: "right" }, { line: [[-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]], closed: true, fill: true, tone: "blue", weight: "thin", name: "top" },
+      { arrow: [[1, 0, 0], [2.4, 0, 0]], tone: "orange", weight: "thick", label: "S_xx", side: "right" }, { arrow: [[-0.6, -0.4, 1], [0.8, -0.4, 1]], tone: "gold", weight: "thick", label: "S_xy", side: "above" }, { arrow: [[-0.7, -1, -0.1], [0.7, -1, -0.1]], tone: "purple", weight: "thick", label: "S_xz", side: "below" },
+      { arrow: [[-2.6, -1, -1], [-1.8, -1, -1]], tone: "quiet", weight: "thin", label: "x", side: "right", name: "axes" }, { arrow: [[-2.6, -1, -1], [-2.6, -1, -0.2]], tone: "quiet", weight: "thin", label: "y", side: "above", name: "axes" }, { arrow: [[-2.6, -1, -1], [-2.6, -2, -1]], tone: "quiet", weight: "thin", label: "z", side: "below", name: "axes" },
+    ] }], [
+    ["S_xx along x: 2 η ∂²vx/∂x² + η′ ∂(∇ · v)/∂x", "The slope along x of both pieces.", point("S_xx")],
+    ["S_xy along y: η ∂²vx/∂y² + η ∂/∂x (∂vy/∂y)", "In the second piece we changed the order of the two slopes. That changes nothing.", point("S_xy")],
+    ["S_xz along z: η ∂²vx/∂z² + η ∂/∂x (∂vz/∂z)", "The same with z for y.", point("S_xz")],
     ["First heap: η ∇²vx", "It takes one curvature of vx from each line. From the first line one of the two, and the other stays.", "Now sort. In each line stands a curvature of vx. What do the three make together?"],
     ["Second heap: η ∂/∂x (∂vx/∂x + ∂vy/∂y + ∂vz/∂z) = η ∂(∇ · v)/∂x", "What is left with η in front. The bracket is ∇ · v."],
     ["friction on each cubic meter = η ∇²v + (η + η′) ∇(∇ · v)", "The piece with η′ has the same slope behind it, so η and η′ add. Then write the x, y and z parts as one arrow."],
@@ -147,7 +260,12 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   ], "The left side is old: whirls are carried along by the flow. The right side is new. And see what is gone: the pressure. Together with Ω = ∇ × v and ∇ · v = 0 this one equation holds the whole flow."),
   read("Whirls spread like heat",
     "Look at the new right side. Compare it with the equation for heat in a metal, ∂T/∂t = D ∇²T. It is the same thing! There a place warms up when its neighbors are warmer. Here a bit of fluid turns faster when its neighbors turn faster. Turning spreads through a fluid as heat spreads through copper, from where there is a lot to where there is little.",
-    "But who puts it in? The walls do. The fluid sticks to the wall and moves a little farther out, so right at the wall there is always a slope of speed. A paddle wheel there is pushed harder on its outer side than on the side of the wall, so it spins. That is vorticity.",
+    "But who puts it in? The walls do. The fluid sticks to the wall and moves a little farther out, so right at the wall there is always a slope of speed. A paddle wheel there, like the one in the sketch, is pushed harder on its outer side than on the side of the wall, so it spins. That is vorticity.",
+    { kind: "free", shows: "Fluid that runs to the right along a wall, faster and faster with the distance from it. A small paddle wheel close to the wall gets a strong push at its outer side and a weak one at the side of the wall, so it turns with the clock", parts: [
+      { ground: [[0, 0], [9, 0]] }, { text: "wall", at: [1, -0.72], small: true }, ...speeds(0.4, [0.5, 1.1, 1.7, 2.3, 2.9], (y) => y),
+      ...[0, 45, 90, 135].map((turn): Part => ({ line: [polar(0.95, turn, [6.2, 1.6]), polar(0.95, turn + 180, [6.2, 1.6])], tone: "gold", weight: "thick", name: "wheel" })), { dot: [6.2, 1.6], size: 1.5, name: "wheel" }, { arrow: [[5.1, 2.8], [7.3, 2.8]], tone: "orange", weight: "thick", name: "outer" }, { arrow: [[5.85, 0.32], [6.55, 0.32]], tone: "orange", weight: "thick", name: "inner" },
+      { arc: [6.2, 1.6], r: 1.45, from: 28, to: -28, tip: true, tone: "purple", weight: "normal", label: "spins", side: "right" },
+    ] },
     "A wall in a stream acts like a hot plate. It keeps feeding whirls into the fluid. They soak outward, and the stream carries them off."),
   read("How fast do they soak?",
     "With heat the number D says how fast it spreads. Here η/ρ stands in its place. For water that is 0.001 ÷ 1,000, a millionth of a square meter per second, or 1 mm² per second. For air it is 0.000018 ÷ 1.2, about 15 mm² per second, because a cubic meter of air has only 1.2 kg. So in this sense air is stickier than water.",
@@ -157,16 +275,24 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   read("One number",
     "Honey poured slowly and water pouring fast look different. Could they be the same flow in disguise? Suppose a post of width D stands in a stream of speed V. You can choose D, V, ρ and η. Must you do a new experiment for each choice of the four?",
     "In the equation two things pull against each other. The term ρ (v · ∇) v comes from mass: a moving fluid tends to go on as it was. Friction, η ∇²v, drags each bit of it toward the speed of its neighbors. So let us ask which of the two is larger near the post."),
-  work("Compare two terms of the equation", ["We only want their rough size. Near the post the speed changes by about V over a distance of about D."], [
-    ["One slope of the speed: about V/D", "A slope is the change, divided by the distance."],
-    ["ρ (v · ∇) v has a size of about ρ V²/D", "It is ρ times a speed times one slope of the speed: ρ × V × V/D."],
+  work("Compare two terms of the equation", ["We only want their rough size. Near the post the speed changes by about V over a distance of about D, as the orange arrows show.",
+    { kind: "free", shows: "A round post of width D in a stream of speed V, from above. Beside the post the speed grows from zero at its skin to about V, over a distance of about D", parts: [
+      { arrow: [[-5.2, 1.5], [-2.8, 1.5]], tone: "blue", weight: "thick", label: "V", side: "above" }, { arrow: [[-5.2, 0], [-2.8, 0]], tone: "blue", weight: "thick", name: "V" }, { arrow: [[-5.2, -1.5], [-2.8, -1.5]], tone: "blue", weight: "thick", name: "V" },
+      { circle: [0, -1], r: 1, fill: true, tone: "gold", weight: "thick", name: "post" }, { arrow: [[0, -2], [0, 0]], both: true, weight: "thin", label: "D", side: "right", name: "post" },
+      ...speeds(0, [0.5, 1, 1.5, 2], (y) => 1.2 * y, "orange"), { span: [[0, 0], [0, 2]], away: 12, label: "about D", side: "left", name: "distance" }, { text: "0 at the skin", at: [2.5, -0.15], small: true, tone: "orange", name: "speed" }, { text: "about V", at: [3.55, 2], small: true, tone: "orange", name: "speed" },
+    ] }], [
+    ["One slope of the speed: about V/D", "A slope is the change, divided by the distance.", point("speed", "distance")],
+    ["ρ (v · ∇) v has a size of about ρ V²/D", "It is ρ times a speed times one slope of the speed: ρ × V × V/D.", point("V", "speed", "distance")],
     ["Friction, η ∇²v, has a size of about η V/D²", "It has two slopes, one after the other. Each divides by D once.", "∇² is the slope of a slope. How often do we divide by D?"],
     ["ρ V²/D ÷ (η V/D²) = ρ V D / η", "Divide the first by the second. One V cancels. The D² goes to the top, and one of its D's cancels."],
     ["R = ρ V D / η", "This is the Reynolds number. (It has nothing to do with the radius R of our pipe. Many books write Re.)"],
   ], "It has no units: they all cancel. It says how strongly the fluid tends to go on as it was, compared with how strongly it sticks."),
   read("Two flows, one picture",
     "So R tells which of the two terms wins. It tells far more than that: it is the only number that counts. To see this, let us throw out the meters and seconds. They have nothing to do with the post.",
-    "Now measure all lengths in widths of the post, all speeds in units of V, time in units of D/V and pressure in units of ρ V². So a speed of 2 means twice the stream, and a time of 1 is what the stream needs to pass the post. (Let the pressure be only the part beyond what carries the weight of the water. Then gravity is taken care of too.) What does the equation look like?"),
+    { kind: "pair", names: ["Thin and fast", "Thick and slow"],
+      left: { kind: "free", shows: "A thin post in a fast stream. The stream lines part in front of it and close behind it", parts: [...slowFlow(0.55, [0.3, 0.9]), { arrow: [[-1.1, 2.1], [1.1, 2.1]], tone: "orange", weight: "thick", label: "V", side: "above" }] },
+      right: { kind: "free", shows: "A post twice as thick in a stream half as fast. The stream lines are the same, only twice as large", parts: [...slowFlow(1.1, [0.3, 0.9]), { arrow: [[-0.55, 3], [0.55, 3]], tone: "orange", weight: "thick", label: "V", side: "above" }] } },
+    "Now measure all lengths in widths of the post, all speeds in units of V, time in units of D/V and pressure in units of ρ V². So a speed of 2 means twice the stream, and a time of 1 is what the stream needs to pass the post. Then a thin post in a fast stream and a thick one in a slow stream can turn out to be the same picture. (Let the pressure be only the part beyond what carries the weight of the water. Then gravity is taken care of too.) What does the equation look like?"),
   work("The equation without meters", ["Each term is now a plain number, and in front of it stands what we took out."], [
     ["ρ ∂v/∂t: ρ V²/D in front", "A speed V, divided by a time D/V, is V²/D."],
     ["ρ (v · ∇) v: ρ V²/D as well", "We just found it: two speeds, and one slope that divides by D."],
@@ -191,20 +317,25 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
     "George Stokes found this in 1851. The 6 π takes a long calculation. It comes in the steps called “Going deeper”, in two halves. The rest could not be otherwise.",
     "Mass does not count here, so only η, a and v are left, and there is just one way to multiply them into a force: pascal seconds, times meters, times meters per second, makes newtons. For a pascal is a newton on each square meter. The seconds cancel, and the two times meters cancel the square meter. With a² or v² this would not come out.",
     "So twice the speed means twice the drag, and not four times. And twice as wide also means only twice the drag, although the ball then has four times the skin."),
-  work("How fast does fog fall?", ["A droplet of fog is 0.02 millimeters wide, so its radius a is 0.01 mm, or 10⁻⁵ m. For air take η = 1.8 × 10⁻⁵ Pa·s. The droplet gets faster until the drag balances its weight. From then on it falls steadily."], [
-    ["Volume: 4/3 π a³ = 4.2 × 10⁻¹⁵ m³", "The volume of a ball. a³ is 10⁻¹⁵."],
-    ["Weight: 4.2 × 10⁻¹⁵ × 1,000 × 10 = 4.2 × 10⁻¹¹ N", "Each cubic meter of water has 1,000 kg, and each kilogram is pulled with 10 newtons."],
-    ["Drag: 6 π × 1.8 × 10⁻⁵ × 10⁻⁵ × v = 3.4 × 10⁻⁹ × v", "Stokes's formula, and 6 π is about 18.85."],
-    ["v = 4.2 × 10⁻¹¹ / (3.4 × 10⁻⁹) = 0.012 m/s", "In steady fall the two are equal. So divide the weight by what stands in front of v.", "The droplet no longer gets faster. What does that tell you about weight and drag?"],
+  work("How fast does fog fall?", ["A droplet of fog is 0.02 millimeters wide, so its radius a is 0.01 mm, or 10⁻⁵ m. For air take η = 1.8 × 10⁻⁵ Pa·s. The droplet gets faster until the drag balances its weight. From then on it falls steadily, as in the sketch.",
+    { kind: "forces", on: "ball", place: "air", forces: [{ label: "weight", size: 1, angle: -90 }, { label: "6 π η a v", name: "drag", size: 1, angle: 90 }], balanced: true, moves: { label: "v", angle: -90 }, also: [{ line: "middle right", tone: "ink", label: "a", side: "above", name: "radius" }] }], [
+    ["Volume: 4/3 π a³ = 4.2 × 10⁻¹⁵ m³", "The volume of a ball. a³ is 10⁻¹⁵.", point("thing", "radius")],
+    ["Weight: 4.2 × 10⁻¹⁵ × 1,000 × 10 = 4.2 × 10⁻¹¹ N", "Each cubic meter of water has 1,000 kg, and each kilogram is pulled with 10 newtons.", point("weight")],
+    ["Drag: 6 π × 1.8 × 10⁻⁵ × 10⁻⁵ × v = 3.4 × 10⁻⁹ × v", "Stokes's formula, and 6 π is about 18.85.", point("drag")],
+    ["v = 4.2 × 10⁻¹¹ / (3.4 × 10⁻⁹) = 0.012 m/s", "In steady fall the two are equal. So divide the weight by what stands in front of v.", "The droplet no longer gets faster. What does that tell you about weight and drag?", point("weight", "drag", "moves")],
   ], "A droplet 0.02 millimeters wide weighs so little that this drag balances its weight at about one centimeter a second. That is why fog hangs in the air. (And R is about 0.02 here, so we were right to leave out the mass.)"),
   read("Going deeper: the flow around a slow ball",
     "A ball of radius a moves along x with the speed v₀. We want a flow that is at rest far away, moves with v₀ all over the skin of the ball, and obeys two laws: η ∇²v = ∇p and ∇ · v = 0. Let r be the distance from the middle of the ball.",
     "The plan: first we guess the pressure. Then we build a flow that fits to it and loses no water. That is the first half. In the second half, after the next question, we make the flow stick to the ball and find out how hard it holds the ball back."),
-  work("Going deeper: start with the pressure", ["What does the pressure alone have to obey?"], [
+  work("Going deeper: start with the pressure", ["What does the pressure alone have to obey? In the sketch the ball moves to the right.",
+    { kind: "free", shows: "A ball that moves to the right along x. In front of it a region of high pressure, behind it one of low pressure, each with the shape of a leaf. A place in the fluid at the distance r, seen under the angle θ from straight ahead, lies x farther along", points: { O: [0, 0], P: polar(2.9, 42), F: [2.9 * polar(1, 42)[0], 0], X: [3, 0] }, parts: [
+      { line: leaf(1), closed: true, fill: true, tone: "orange", weight: "thin", name: "high" }, { line: leaf(-1), closed: true, fill: true, tone: "blue", weight: "thin", name: "low" }, { text: "high", at: [1.75, -0.55], tone: "orange", small: true, name: "high" }, { text: "low", at: [-1.75, -0.55], tone: "blue", small: true, name: "low" },
+      { circle: "O", r: 1, fill: true, tone: "gold", weight: "thick", name: "ball" }, { line: "O P", weight: "thin", label: "r", side: "above" }, { line: "F P", dash: true, tone: "quiet", name: "x" }, { line: "O F", tone: "purple", weight: "thick", label: "x", side: "below" }, { angle: "X O P", label: "θ" }, { dot: "P", name: "r" }, { arrow: [[3.3, 0], [4.5, 0]], tone: "ink", label: "v₀", side: "above" },
+    ] }], [
     ["Outflow of both sides: η ∇²(∇ · v) = ∇²p", "Take the outflow of both sides of the first law. You may take slopes in any order, so on the left you find ∇² of ∇ · v. On the right, the outflow of a gradient is ∇²."],
     ["∇²p = 0", "∇ · v is zero, since no fluid gets lost. So this is the law of the voltage in empty space.", "What is ∇ · v in our fluid?"],
-    ["High in front, low behind: a dipole", "The ball pushes into the fluid in front and makes room behind. The simplest field that is plus on one side and minus on the other is that of a plus and a minus charge close together."],
-    ["p = k x/r³", "The voltage of a dipole goes as cos θ/r². Here θ is the angle away from straight ahead, so cos θ is x/r. The number k we find later. (We count p from the pressure far away.)"],
+    ["High in front, low behind: a dipole", "The ball pushes into the fluid in front and makes room behind. The simplest field that is plus on one side and minus on the other is that of a plus and a minus charge close together.", point("+high", "+low")],
+    ["p = k x/r³", "The voltage of a dipole goes as cos θ/r². Here θ is the angle away from straight ahead, so cos θ is x/r. The number k we find later. (We count p from the pressure far away.)", point("r", "θ", "x")],
   ]),
   work("Going deeper: a flow that fits", ["Now we need a flow to go with it. Here is a trick: try p times the place itself, with the parts x p, y p and z p. What is ∇² of x p? It adds up three curvatures."], [
     ["The curvature of f g is f × (curvature of g) + 2 × (slope of f) × (slope of g) + (curvature of f) × g", "The slope of a product is f × (slope of g) + (slope of f) × g. Take the slope of both pieces once more, and slope times slope comes twice. Test it with x times x². It gives x × 2 + 2 × 1 × 2 x + 0 = 6 x, and that is the curvature of x³."],
@@ -223,7 +354,11 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   ], "The two flows together obey both laws. In the second half we fit them to the ball."),
   read("Run it backward",
     "The small law ∇p = η ∇²v has one more surprise. Turn the push around, and every bit of fluid goes back the way it came. For if the flow v fits to the pressure p, then −v fits to −p: both sides only change their sign. And without mass nothing coasts on.",
-    "You can see it. Put syrup between two glass cylinders, with a drop of colored syrup in it. Turn the inner one slowly, four times around, and the drop is smeared out until you can hardly find it. Turn it back four times. The drop is there again.",
+    "You can see it, and the sketch shows it from above. Put syrup between two glass cylinders, with a drop of colored syrup in it. Turn the inner one slowly, four times around, and the drop is smeared out until you can hardly find it. Turn it back four times. The drop is there again.",
+    { kind: "free", shows: "Three pictures of two glass cylinders from above, one inside the other, with syrup between them. At the start a drop of colored syrup sits at one place. After four turns of the inner cylinder it is drawn out into a long thin thread that winds around. After four turns back it is a drop again", parts: [0, 4.9, 9.8].flatMap((x, i): Part[] => [
+      { circle: [x, 0], r: 2, fill: true, tone: "blue", name: "syrup" }, { circle: [x, 0], r: 1, fill: true, tone: "gold", name: "inner" }, ...(i === 1 ? [{ line: list(100, (k): Place => { const r = 1.3 + (0.4 * k) / 99; return polar(r, 90 - 1440 * (1 - turnRate(r)), [x, 0]); }), tone: "orange", weight: "normal", name: "drop" } as Part] : [{ circle: [x, 1.5], r: 0.2, fill: true, tone: "orange", weight: "thick", name: "drop" } as Part]),
+      ...(i ? [{ arc: [x, 0], r: 0.62, from: i === 1 ? 150 : 30, to: i === 1 ? -120 : 300, tip: true, tone: "purple", name: "turning" } as Part] : []), { text: ["at the start", "four turns", "and back"][i], at: [x, -2.55], small: true },
+    ]) },
     "With milk in a cup of tea this never works. There R is in the thousands. The tea coasts on when the spoon stops, its whirls break up into smaller whirls, and turning the spoon back only makes new ones."),
   ask("A tiny swimmer in water has one stiff tail with a hinge. It flaps the tail quickly to the left and then slowly back to the right. Does it get anywhere?", 1, [
     ["Yes, because the quick stroke pushes harder", "It does push harder, but for a shorter time. For us, coasting makes the difference. At this size nobody coasts."],
@@ -232,7 +367,10 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   ]),
   read("Going deeper: one more flow is free",
     "Here is the second half of the way to 6 π. So far we have a pressure, p = k x/r³, and two flows that together obey both laws: one with the parts x p, y p and z p, each divided by 2 η, and one along x with the speed k/(2 η r).",
-    "Is this the flow around a ball? Not yet. x p is large in front and zero at the side. But on the skin the flow must be the same everywhere. We need one more flow to make up for that.",
+    "Is this the flow around a ball? Not yet. x p is large in front and zero at the side. But on the skin the flow must be the same everywhere. We need one more flow to make up for that. The sketch shows what we have and what we need.",
+    { kind: "pair", names: ["What we have", "What we need"],
+      left: { kind: "free", shows: "A ball with arrows for the flow at eight places on its skin. They are twice as long at the front and the back as at the sides, and between them they slant", parts: atSkin((n, side) => [0.68 * (1 + n * n), 0.68 * n * side], "blue") },
+      right: { kind: "free", shows: "The same ball with eight equal arrows, all to the right", parts: atSkin(() => [0.9, 0], "orange") } },
     "The slopes of x/r³ also make a flow with no outflow, and it needs no pressure either. We used it to lead water around a ball in the lesson “The same equations again”. Why does it obey both laws? x/r³ is a voltage in empty space, so its ∇² is zero. And ∇² is just the outflow of its slopes. The slopes themselves have no ∇² either, since the order of slopes does not matter."),
   work("Going deeper: put the three together", ["First the slopes of x/r³. Then we add up."], [
     ["Slope along x: 1/r³ − 3 x²/r⁵", "x has the slope 1, so 1/r³ stays. And 1/r³ has the slope −3/r⁴ outward. Only the share x/r of it is along x, and it is still multiplied by x."],
@@ -252,13 +390,19 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
     "What does the fluid do far from the ball? Go straight ahead of it. There x is r, so the speed is A + B r². The pieces with k are two times k/(2 η r), and make k/(η r). The pieces with D are D/r³ − 3 D/r³, and make −2 D/r³. Now put in k = 3/2 η a v₀ and D = k a²/(6 η), which is a³ v₀/4:",
     "v = v₀ (3 a/(2 r) − a³/(2 r³))",
     "Test it at the skin, where r is a. 1.5 − 0.5 is 1, so the fluid goes with the ball, as it must.",
-    "Ten radii from the middle of the ball it is 3/20 less 1/2,000, or 0.15 − 0.0005. So the fluid there still moves with 15% of the ball's speed. In dry water, where only the free flow is left, it falls as a³/r³. There it would be a tenth of a percent."),
+    "Ten radii from the middle of the ball it is 3/20 less 1/2,000, or 0.15 − 0.0005. So the fluid there still moves with 15% of the ball's speed. In dry water, where only the free flow is left, it falls as a³/r³. There it would be a tenth of a percent. Compare the two curves in the sketch.",
+    { kind: "curves", x: [0, 10.8], y: [0, 1.15], names: ["r", "speed"], curves: [{ of: "1.5/x - 0.5/x^3", from: 1, label: "in syrup" }, { of: "1/x^3", from: 1, name: "in dry water", tone: "blue" }], ticks: { x: [[1, "a"]], y: [[1, "v₀"]] }, marks: [{ x: 10, name: "far", drop: ["10 a", "15%"] }], also: [{ text: "in dry water", at: [14.2, 0.07], tone: "blue", name: "in dry water" }] }),
   read("Going deeper: where the 6 π comes from",
     "How hard is each square meter of the skin held back? Two things do it, the pressure and the friction. We work out each of them along x, against the motion of the ball, and add them.",
     "The answer may be different from place to place on the skin. Let n be x/a on the skin. It is 1 at the front, 0 at the side and −1 at the back."),
-  work("Going deeper: the part of the pressure", ["We know p = k x/r³ and k = 3/2 η a v₀."], [
-    ["On the skin p = k x/a³ = k n/a²", "There r is a, and x is n a."],
-    ["Only the share n of the push is along x", "At the front the push is right against the motion, and at the side it is straight across. (At the back both p and n are minus. The low pressure there sucks, and that holds the ball back too.)", "The pressure pushes straight inward. At the side of the ball, how much of that is along x?"],
+  work("Going deeper: the part of the pressure", ["We know p = k x/r³ and k = 3/2 η a v₀. The ball moves to the right again.",
+    { kind: "free", shows: "A ball that moves to the right. At a place on its front half the pressure pushes straight inward. Only a part of this push points to the left, against the motion. At the front n is 1, at the side 0 and at the back −1", points: { O: [0, 0], S: polar(1, 40), Q: polar(2, 40), T: [polar(1, 40)[0], polar(2, 40)[1]] }, parts: [
+      { circle: "O", r: 1, fill: true, tone: "gold", weight: "thick", name: "ball" }, { line: "O S", dash: true, tone: "quiet", weight: "thin" }, { dot: "O", size: 0.7, tone: "quiet" }, { arrow: [[2.5, 0], [3.4, 0]], label: "v₀", side: "above", name: "motion" },
+      { text: "n = 1", at: [1.52, -0.05], name: "n" }, { text: "n = 0", at: [0, 1.25], name: "n" }, { text: "n = −1", at: [-1.65, 0], name: "n" },
+      { arrow: "Q S", tone: "blue", weight: "thick", label: "push", side: "right" }, { arrow: "Q T", tone: "orange", weight: "thick", label: "n × push", side: "above", name: "share" }, { line: "T S", dash: true, tone: "quiet", name: "share" }, { dot: "S", name: "push" },
+    ] }], [
+    ["On the skin p = k x/a³ = k n/a²", "There r is a, and x is n a.", point("push", "n")],
+    ["Only the share n of the push is along x", "At the front the push is right against the motion, and at the side it is straight across. (At the back both p and n are minus. The low pressure there sucks, and that holds the ball back too.)", "The pressure pushes straight inward. At the side of the ball, how much of that is along x?", point("push", "+share")],
     ["So each square meter is held back by k n²/a²", "Pressure times share."],
     ["pressure: 3 η v₀ n²/(2 a)", "Put in k. One a cancels."],
   ], "At the front and the back it is largest, and at the side it is zero. Now see what friction does there."),
@@ -270,17 +414,32 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
     ["friction: 3 η v₀ (1 − n²)/(2 a)", "The fluid farther out is slower, so it holds the skin back. Multiply by η and put in k."],
   ]),
   read("Going deeper: add the two",
-    "The pressure holds each square meter back by 3 η v₀/(2 a) times n², and friction by 3 η v₀/(2 a) times 1 − n². Now add the two. The n² cancels! Every square meter is held back by the same 3 η v₀/(2 a). At the front and the back the pressure does it all, and at the side the friction does it all.",
+    "The pressure holds each square meter back by 3 η v₀/(2 a) times n², and friction by 3 η v₀/(2 a) times 1 − n². Now add the two. The n² cancels! In the sketch the height is the drag on a square meter. Every square meter is held back by the same 3 η v₀/(2 a). At the front and the back the pressure does it all, and at the side the friction does it all.",
+    { kind: "curves", x: [-1, 1], y: [0, 1.2], names: ["", ""], curves: [{ of: "x^2", tone: "orange", name: "pressure" }], land: true, levels: [{ y: 1, label: "" }], ticks: { x: [[-1, "back"], [0, "side"], [1, "front"]] }, also: [{ text: "together", at: [0.5, 1.09], tone: "purple" }, { text: "friction", at: [0.28, 0.62], tone: "blue" }, { text: "pressure", at: [0.77, 0.14], tone: "orange", small: true }, { text: "pressure", at: [-0.77, 0.14], tone: "orange", small: true }] },
     "The skin of a ball has 4 π a² square meters, so",
     "F = 4 π a² × 3 η v₀/(2 a) = 6 π η a v₀",
     "There is the 6 π. How much of it is pressure? The squares of x, y and z add up to a², and no direction is special, so the average of n² is ⅓. A third of the drag is pressure, and two thirds are friction."),
   number("A fog droplet falls at 1.2 cm/s. How fast does a droplet three times as wide fall, by Stokes's formula?", 10.8, "cm/s", "Its drag is 6 π η a v. How many times heavier is it?", "It has 3 × 3 × 3 = 27 times the weight, but at the same speed only 3 times the drag. So it must fall 9 times as fast: 9 × 1.2 = 10.8 cm/s. That is why fine mist hangs in the air, and drizzle comes down."),
   read("Watch it change",
-    "Now turn R up. Send water past a round post, slowly at first and then faster. Below 1, friction rules. The water parts and closes smoothly behind. It looks a little like dry water, but it is nothing like it. The motion spreads far to the sides, and for so slow a stream the force is large.",
-    "At about 5, two whirls appear behind the post. The water that crept along its skin has lost its speed, and no longer gets around to the back. Behind it the stream sets the water turning, once on each side. The two whirls sit there, turning, and go nowhere. As R grows they get longer.",
+    "Now turn R up. Send water past a round post, slowly at first and then faster. Below 1, at the top of the sketch, friction rules. The water parts and closes smoothly behind. It looks a little like dry water, but it is nothing like it. The motion spreads far to the sides, and for so slow a stream the force is large.",
+    { kind: "free", shows: "Three streams past a round post, from above, one below the other. When R is below 1 the water parts and closes smoothly. At about 5 two whirls sit behind the post, the upper one turning with the clock and the lower one against it. At about 50 whirls swim away behind it, upper and lower ones by turns", parts: [
+      { text: "R below 1", at: [-1.8, 6.95], small: true, name: "slow" }, ...slowFlow(0.55, [0.3, 0.8], [0, 5.6]),
+      { text: "about 5", at: [-1.9, 4.05], small: true, name: "two" }, ...[1, -1].flatMap((side): Part[] => [
+        { line: [[-2.3, 0.22], [-1.1, 0.34], [-0.45, 0.7], [0.3, 0.92], [1.3, 0.95], [2.5, 0.5], [3.5, 0.27], [6.2, 0.22]].map(([x, y]): Place => [x, 2.82 + side * y]), smooth: true, tone: "blue", weight: "thin", name: "stream" },
+        { line: [[-2.3, 0.75], [-1, 0.86], [0.2, 1.22], [1.5, 1.2], [2.9, 0.88], [6.2, 0.72]].map(([x, y]): Place => [x, 2.82 + side * y]), smooth: true, tone: "blue", weight: "thin", name: "stream" }, whirl([1.15, 2.82 + side * 0.45], 0.34, side === 1 ? -1 : 1),
+      ]), { circle: [0, 2.82], r: 0.55, fill: true, tone: "gold", weight: "thick", name: "post" },
+      { text: "about 50", at: [-1.85, 1.2], small: true, name: "street" }, { circle: [0, 0], r: 0.55, fill: true, tone: "gold", weight: "thick", name: "post" }, ...[1, -1].map((side): Part => ({ line: [[-2.3, 0.3], [-1.1, 0.4], [-0.4, 0.78], [0.4, 0.98], [1.6, 1.22], [3, 1.2], [7.85, 1.25]].map(([x, y]): Place => [x, side * y]), smooth: true, tone: "blue", weight: "thin", name: "stream" })),
+      ...[1.5, 3.45, 5.4, 7.35].map((x, i) => whirl([x, i % 2 ? -0.6 : 0.6], 0.46, i % 2 ? 1 : -1)),
+    ] },
+    "At about 5, two whirls appear behind the post. The water that crept along its skin has lost its speed, and no longer gets around to the back. Behind it the stream keeps two whirls turning, and they go nowhere. As R grows they get longer.",
     "At about 50 they cannot hold on any longer. One comes off and swims away, then the other, left and right by turns. A long street of whirls trails behind the post. Theodore von Kármán worked out why they stand in this staggered order. The same streets appear in clouds behind mountain islands, hundreds of kilometers long."),
   read("A wire that sings",
-    "Each whirl that leaves gives the post a small tug to the side. For when a whirl goes off turning one way, the water around the post is left circling the other way. And a stream with circling pushes sideways. That was lift, in the last lesson. The next whirl turns the other way, so the next tug goes to the other side.",
+    "Each whirl that leaves gives the post a small tug to the side. For when a whirl goes off turning one way, the water around the post is left circling the other way. And a stream with circling pushes sideways. That was lift, in the last lesson. The next whirl turns the other way, so the next tug goes to the other side. In the sketch a whirl has just gone off at the top. The stream is faster below the wire, so the tug goes down.",
+    { kind: "free", shows: "A wire in a wind that blows to the right, seen from its end. A whirl that turns with the clock has just gone off at the top. The air around the wire circles the other way. Below the wire this adds to the wind, so the air is faster there, and the wire is tugged down", parts: [
+      { arrow: [[-5, 1.5], [-3, 1.5]], tone: "blue", label: "V", side: "above", weight: "thick" }, { arrow: [[-5, 0], [-3, 0]], tone: "blue", weight: "thick", name: "V" }, { arrow: [[-5, -1.5], [-3, -1.5]], tone: "blue", weight: "thick", name: "V" },
+      { arc: [0, 0], r: 1.15, from: 200, to: 505, tip: true, tone: "purple", name: "circling" }, { circle: [0, 0], r: 0.6, fill: true, tone: "gold", weight: "thick", name: "wire" }, whirl([3.5, 0.9], 0.75, -1), whirl([6.9, -0.9], 0.75, 1),
+      { arrow: [[-0.5, 1.6], [0.5, 1.6]], tone: "blue", label: "slower", side: "above" }, { arrow: [[0.45, -1.6], [3.05, -1.6]], tone: "blue", weight: "thick", label: "faster", side: "below" }, { arrow: [[0, 0], [0, -2.7]], tone: "orange", weight: "thick", label: "tug", side: "below" },
+    ] },
     "So a wire sings in the wind, with a note of about",
     "f = 0.2 V/D",
     "f is how many times a second the wire is tugged there and back. The 0.2 is measured. It says that a whirl leaves the same side again each time the stream has moved on by five widths of the wire. A faster wind or a thinner wire sings higher."),
@@ -297,32 +456,52 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   read("What drag is made of",
     "How hard does the stream push on the post? Write the force on a length L of it as",
     "F = ½ C ρ V² D L",
-    "½ ρ V² is the pressure that a stream can make when it is stopped. We had it in Bernoulli's rule. D L is the area that faces the stream. Pressure times area is a force. And C is just a number, the drag number. It says what share of that force the post really feels. (It may be more than 1, for the back is pulled too.) Dry water would give C = 0.",
+    { kind: "free", shows: "A round post of width D in a stream of speed V. A flat rectangle in front of a piece of it, as wide as the post and L high, is the area that faces the stream. The force F points along the stream", view: { turn: 32, lift: 14 }, parts: [
+      { line: [[...polar(0.6, 212), 0], [...polar(0.6, 212), 3], ...list(13, (i): [number, number, number] => [...polar(0.6, 212 + 15 * i), 3]), [...polar(0.6, 32), 0], ...list(13, (i): [number, number, number] => [...polar(0.6, 32 - 15 * i), 0])], closed: true, fill: true, tone: "gold", weight: "thin", name: "post" }, { circle: [0, 0, 3], r: 0.6, around: [0, 0, 1], fill: true, tone: "gold", weight: "thin", name: "post" },
+      { line: [[-1.5, -0.6, 0], [-1.5, 0.6, 0], [-1.5, 0.6, 3], [-1.5, -0.6, 3]], closed: true, fill: true, tone: "blue", name: "area" }, { line: [[-1.5, -0.6, 0], [-1.5, 0.6, 0]], label: "D", side: "below", name: "area" }, { line: [[-1.5, -0.6, 0], [-1.5, -0.6, 3]], label: "L", side: "left", name: "area" },
+      ...[0.7, 2.2].map((z): Part => ({ arrow: [[-4.6, 0, z], [-2.5, 0, z]], tone: "blue", weight: "thick", name: "V", ...(z > 1 && { label: "V", side: "above" }) })), { arrow: [[0.6, 0, 1.5], [2.7, 0, 1.5]], tone: "orange", weight: "thick", label: "F", side: "above" },
+    ] },
+    "½ ρ V² is the pressure that a stream can make when it is stopped. We had it in Bernoulli's rule. D L is the area that faces the stream, the blue rectangle. Pressure times area is a force. And C is just a number, the drag number. It says what share of that force the post really feels. (It may be more than 1, for the back is pulled too.) Dry water would give C = 0.",
     "If C were always the same, the push would go as speed squared. But C depends on R. For smooth bodies of one shape in a steady stream, well below the speed of sound, it depends on nothing else. The same R means the same flow, and so the same share."),
   read("Rubbing or wake",
     "At very low R all of the push comes from stickiness. Then it grows nearly in step with the speed, not with its square, as for Stokes's ball. But the formula has V² in it. So C must fall as speed goes up: at twice the speed it must be about half as large, to make the push only twice as strong.",
-    "At high R most of the push has another cause. The stream does not close behind the post. It leaves a wake of whirls with low pressure in it, and no strong push from behind to balance the push in front.",
+    "At high R most of the push has another cause. The stream does not close behind the post, as you see in the lower sketch. It leaves a wake of whirls with low pressure in it, and no strong push from behind to balance the push in front.",
+    { kind: "pair", stacked: true, names: ["Dry water: the pushes cancel", "Real water: the back push is missing"],
+      left: { kind: "around", also: [{ arrow: [[-2.5, 0], [-1.05, 0]], tone: "orange", weight: "thick", name: "front" }, { arrow: [[2.5, 0], [1.05, 0]], tone: "orange", weight: "thick", name: "back" }] },
+      right: { kind: "around", wake: true, also: [{ arrow: [[-2.5, 0], [-1.05, 0]], tone: "orange", weight: "thick", name: "front" }] } },
     "Where does your work go? The energy that you spend on dragging the post goes into making whirls. Big whirls break up into smaller ones, and in the smallest of all friction turns it into heat."),
   graph("The drag number", "The graph shows measurements for a long smooth post. Both scales count in powers of ten: 2 means 100, and −1 means 0.1. Go from left to right and see what the flow behind the post does.", "postdrag", "On the left C falls steeply, because there rubbing does the work. Then, over a huge range, it stays near 1. Here the push does go as speed squared. Between about 200,000 and 400,000 it suddenly drops to a quarter. On the steepest part C falls faster than speed squared grows. Go faster there, and the wind pushes less! Nobody would have guessed this from the equation."),
   number("Wind at 20 m/s hits a flagpole 0.1 m thick and 5 m tall. Take C = 1.2 and air of 1.2 kg/m³. How large is the push?", 144, "N", "F = ½ C ρ V² D L.", "½ × 1.2 × 1.2 × 400 × 0.1 × 5 = 144 N. For dry water it would have been zero."),
   read("Almost no friction",
     "Make the viscosity smaller and smaller. R goes to infinity, and friction gets the tiny factor 1/R in the equation. Surely we may drop it, and are back with dry water? That is what people thought for a long time, and it is wrong.",
     "The fluid must still stick to the wall. However small η is, the speed must climb from zero to V. If it climbs within a very thin layer, the change of the change of speed, ∇²v, is enormous there. A tiny number times an enormous one need not be small."),
-  work("A tiny number times an enormous one", ["Let R be a million, and count speeds in V and lengths in D again. Say the speed climbs from 0 to 1 within a layer of 1/1,000."], [
-    ["The slope of the speed: about 1,000", "The speed changes by 1 over a distance of 1/1,000. Divide."],
-    ["∇²v: about 1,000,000", "Outside the layer the speed stays the same, so there the slope is zero. So the slope itself changes by 1,000, again within 1/1,000. Divide once more.", "∇²v is the slope of the slope. How large is that?"],
+  work("A tiny number times an enormous one", ["Let R be a million, and count speeds in V and lengths in D again. Say the speed climbs from 0 to 1 within a layer of 1/1,000, as in the sketch.",
+    { kind: "curves", x: [0, 2.6], y: [0, 1.25], names: ["distance from the wall", "speed"], curves: [{ of: "tanh(2.6 x)", to: 1, name: "climb" }, { of: "tanh(2.6 x)", from: 1, name: "outside", tone: "blue" }], ticks: { y: [[1, "1"]] }, slope: { at: 0, run: 1, labels: ["1/1,000", "1"] } }], [
+    ["The slope of the speed: about 1,000", "The speed changes by 1 over a distance of 1/1,000. Divide.", point("slope", "run", "rise")],
+    ["∇²v: about 1,000,000", "Outside the layer the speed stays the same, so there the slope is zero. So the slope itself changes by 1,000, again within 1/1,000. Divide once more.", "∇²v is the slope of the slope. How large is that?", point("climb", "outside", "run")],
     ["Friction, (1/R) ∇²v: about 1", "A millionth times a million. That is as large as the other terms of the equation."],
   ], "So close to every wall there is a thin skin where friction counts as much as anything. It is called the boundary layer. Ludwig Prandtl saw this in 1904."),
-  work("How thick is the skin?", ["The turning soaks outward from the wall, as we saw, but only for as long as the fluid is beside the body. Take a wing, D = 3 m from front to back, at V = 60 m/s."], [
-    ["The fluid passes in the time D/V = 3/60 = 0.05 s", "Way divided by speed."],
+  work("How thick is the skin?", ["The turning soaks outward from the wall, as we saw, but only for as long as the fluid is beside the body. Take a wing, D = 3 m from front to back, at V = 60 m/s. The sketch shows its upper side, laid flat.",
+    { kind: "free", shows: "Air that runs to the right along a flat wing. The skin in which the air is slowed down begins at the front edge with no thickness and gets thicker toward the back, quickly at first and then more slowly", points: { A: [0, 0], B: [3, 0] }, parts: [
+      { ground: "A B" }, { line: [...list(31, (i): Place => [i / 10, 0.87 * Math.sqrt(i / 30)]), [3, 0]], closed: true, fill: true, tone: "orange", weight: "none", name: "skin" }, { curve: "0.87 sqrt(x / 3)", from: 0, to: 3, tone: "orange", name: "skin" },
+      ...[0.3, 0.75, 1.2].map((y): Part => ({ arrow: [[-1.1, y], [-0.25, y]], tone: "blue", weight: "thick", name: "V", ...(y > 1 && { label: "V = 60 m/s", side: "above" }) })), { span: "A B", away: -22, label: "D = 3 m", side: "below", name: "D" },
+      ...speeds(1.45, [0.15, 0.3, 0.45], (y) => (0.85 * y) / 0.605), { arrow: [[1.45, 0.92], [2.3, 0.92]], tone: "blue", weight: "thin", name: "speed" }, { span: [[3, 0], [3, 0.87]], away: -10, label: "depth", side: "right" },
+    ], rough: "The skin is drawn a thousand times too thick." }], [
+    ["The fluid passes in the time D/V = 3/60 = 0.05 s", "Way divided by speed.", point("V", "D")],
     ["Depth squared: about η/ρ × time = 15 × 0.05 = 0.75 mm²", "The square of the distance grows evenly with time, by η/ρ in each second.", "For air η/ρ is 15 mm² per second. How far does the turning soak in 0.05 s?"],
-    ["Depth: √0.75 = 0.87 mm", "The root turns the square back into a depth."],
+    ["Depth: √0.75 = 0.87 mm", "The root turns the square back into a depth.", point("+depth")],
     ["In letters: √(η D / (ρ V))", "The same with D/V for the time."],
     ["= D/√R", "η/(ρ V) is D/R, because R is ρ V D/η. And the root of D × D/R is D/√R. So the larger R, the thinner the skin. For R = 1,000,000 it is the layer of 1/1,000 that we just tried."],
   ], "That is about a millimeter, and a careful calculation makes it a few. In fact this skin soon becomes turbulent, and by the back edge it is a few centimeters thick."),
   read("The skin comes off",
     "Why does a skin so thin matter so much? Go to the rear side of a round body. In the last lesson we found the pressure around it: low at the sides, where the water runs fast, and high at the back. So on the rear side the skin has to run from low pressure to high. That is like running uphill.",
-    "The stream outside is fast enough to get up there. But the skin has lost speed by rubbing. It is slow, so it gets stuck, and comes off. Then all its whirls go out into the stream. So the limit of very little friction is not smooth dry water. It is a wild wake.",
+    { kind: "free", shows: "A stream that runs to the right past a round body. The pressure is low at both sides and high at the back. The thin skin follows the body from the front around the sides. On the rear side it comes off, and whirls fill the space behind", parts: [
+      ...[1, -1].flatMap((side): Part[] => [
+        { line: [[-3.6, 0.55], [-2.2, 0.72], [-1.25, 1.28], [0, 1.72], [1.3, 1.82], [4.6, 1.95]].map(([x, y]): Place => [x, side * y]), smooth: true, tone: "blue", name: "stream" },
+        { line: [...list(23, (i) => polar(1.07, side * (180 - 5 * i))), [1.35, side * 1.12], [2.4, side * 1.3]], smooth: true, tone: "orange", weight: "thick", name: "skin" }, whirl([1.8, side * 0.62], 0.36, side === 1 ? -1 : 1), whirl([3.1, side * 0.62], 0.46, side === 1 ? -1 : 1),
+      ]), { circle: [0, 0], r: 1, fill: true, tone: "gold", name: "body" }, { text: "low", at: [0.05, 1.4], small: true, name: "low" }, { text: "low", at: [0.05, -1.4], small: true, name: "low" }, { text: "high", at: [1.52, 0], small: true, name: "high" },
+    ] },
+    "The stream outside is fast enough to get up there. But the skin has lost speed by rubbing. It is slow, so it gets stuck, and comes off, as the orange line does in the sketch. Then all its whirls go out into the stream. So the limit of very little friction is not smooth dry water. It is a wild wake.",
     "Now you also know how a smoke ring starts: the skin inside the hole comes off at the edge and rolls up."),
   ask("Why does a golf ball have dimples?", 1, [
     ["They let the air slip past without friction", "Air sticks to the ball, dimples or not."],
@@ -336,17 +515,34 @@ export const LESSON = lesson("wet-water", "Real water", "Why is flowing water st
   ]),
   read("The two cylinders again",
     "Take the cup in the cup, and turn the inner cylinder. Slowly at first: the fluid goes around in quiet circles, just as we worked out.",
-    "Turn faster. At a certain speed the fluid suddenly divides into neat rings, stacked like doughnuts, and in each ring it also rolls inward and outward. Faster, and the rings begin to wave. Faster still, and there is chaos.",
+    "Turn faster. At a certain speed the fluid suddenly divides into neat rings, stacked like doughnuts, and in each ring it also rolls inward and outward. The sketch cuts them open. Faster, and the rings begin to wave. Faster still, and there is chaos.",
+    { kind: "free", shows: "The two cylinders cut open from top to bottom. On both sides of the turning inner cylinder lie rings, one above the other, and the fluid in each rolls around, neighbors in opposite ways", view: { turn: 0, lift: 14 }, parts: [
+      { line: box(-2.1, 0, 2.1, 5), closed: true, fill: true, tone: "blue", weight: "none", name: "fluid" }, { line: [[-2.1, 0], [-2.1, 5]], weight: "thick", name: "outer" }, { line: [[2.1, 0], [2.1, 5]], weight: "thick", name: "outer" }, { line: box(-1.1, 0, 1.1, 5), closed: true, fill: true, tone: "gold", name: "inner" },
+      ...list(5, (i) => i).flatMap((i) => [1, -1].map((side) => whirl([side * 1.6, i + 0.5], 0.34, (i % 2 ? 1 : -1) * side as 1 | -1))), ...list(4, (i): Part => ({ line: [[1.1, i + 1], [2.1, i + 1]], dash: true, tone: "quiet", name: "rings" })), ...list(4, (i): Part => ({ line: [[-2.1, i + 1], [-1.1, i + 1]], dash: true, tone: "quiet", name: "rings" })),
+      { arc: [0, 0, 2.6], r: 0.8, from: 200, to: 340, around: [0, 0, 1], tip: true, tone: "orange", weight: "thick", name: "turns" }, { text: "turns", at: [0, 3.1], small: true }, { line: [[2.2, 3.5], [2.9, 3.5]], tone: "quiet", weight: "thin" }, { text: "one ring", at: [3.75, 3.5], small: true },
+    ] },
     "G. I. Taylor worked out the first step in 1923 and saw it as he had calculated."),
-  work("Why the rings appear", ["Everything here goes in circles, so everything must be held in, or it would fly off straight ahead. The pressure does that. It is higher farther out, just enough for the speed that the fluid has at each place.", "Say the gap goes from 10 to 12 cm, and the inner cylinder turns with 1 m/s. Now let a bit of the fluid next to it slip outward by chance."], [
-    ["The bit keeps mass × speed × distance from the middle", "That is its turning momentum. The pressure pushes straight in or out, so it cannot change it."],
-    ["At 11 cm it still has 1 × 10/11 = 0.91 m/s", "It is a little farther out, so it is a little slower."],
-    ["The fluid that belongs there has only about 0.5 m/s", "Near the inner cylinder the fluid goes fastest, and at the outer wall it stands still. Halfway it has about half the speed.", "How fast is the fluid that was there before, halfway across the gap?"],
-    ["So the bit is too fast for its new place", "The pressure there is just enough for 0.5 m/s. It cannot hold in 0.91, and the bit is thrown out farther."],
+  work("Why the rings appear", ["Everything here goes in circles, so everything must be held in, or it would fly off straight ahead. The pressure does that. It is higher farther out, just enough for the speed that the fluid has at each place.", "Say the gap goes from 10 to 12 cm, and the inner cylinder turns with 1 m/s. Now let a bit of the fluid next to it slip outward by chance. In the sketch you look down on it.",
+    { kind: "free", shows: "A piece of the gap from above, between the inner cylinder at 10 cm and the outer one at 12 cm. At the inner one the fluid goes with 1 m/s. A bit of it slips out to 11 cm and still has 0.91 m/s, and the fluid that was there goes with only half a meter a second", parts: [
+      { line: [...list(23, (i) => polar(10, 112 - 2 * i)), ...list(23, (i) => polar(12, 68 + 2 * i))], closed: true, fill: true, tone: "blue", weight: "none", name: "fluid" }, { line: list(23, (i) => polar(12, 68 + 2 * i)), weight: "thick", name: "outer" },
+      { line: [...list(23, (i) => polar(10, 112 - 2 * i)), [polar(10, 68)[0], 8.5], [polar(10, 112)[0], 8.5]], closed: true, fill: true, tone: "gold", weight: "none", name: "inner" }, { line: list(23, (i) => polar(10, 112 - 2 * i)), tone: "gold", weight: "thick", name: "inner" }, { text: "inner cylinder", at: [0.4, 9.1], small: true },
+      { arrow: [polar(10, 109), polar(2.2, 19, polar(10, 109))], tone: "ink", label: "1 m/s", side: "below", name: "start" }, { dot: polar(10, 109), tone: "orange", size: 1.6, name: "start" },
+      { arrow: list(12, (i) => polar(10.05 + 0.9 * Math.sin((i / 11) * 1.4), 107.5 - (i / 11) * 16)), dash: true, tone: "orange", weight: "thin", name: "slips" }, { dot: polar(11, 90), tone: "orange", size: 1.6, name: "bit" }, { arrow: [polar(11, 90), [2, 11]], tone: "orange", weight: "thick", label: "0.91 m/s", side: "above", name: "bit" },
+      { arrow: [polar(11, 77.5), polar(1.1, -12.5, polar(11, 77.5))], tone: "blue", weight: "thick", name: "there" }, { text: "0.5 m/s", at: [2.95, 10.12], tone: "blue", name: "there" },
+    ] }], [
+    ["The bit keeps mass × speed × distance from the middle", "That is its turning momentum. The pressure pushes straight in or out, so it cannot change it.", point("start", "slips")],
+    ["At 11 cm it still has 1 × 10/11 = 0.91 m/s", "It is a little farther out, so it is a little slower.", point("+bit", "slips")],
+    ["The fluid that belongs there has only about 0.5 m/s", "Near the inner cylinder the fluid goes fastest, and at the outer wall it stands still. Halfway it has about half the speed.", "How fast is the fluid that was there before, halfway across the gap?", point("+there")],
+    ["So the bit is too fast for its new place", "The pressure there is just enough for 0.5 m/s. It cannot hold in 0.91, and the bit is thrown out farther.", point("bit", "there")],
   ], "What goes outward in one place must come back inward in the next. So the fluid rolls, and that makes the rings. Friction tries to stop this, and above a certain speed it fails."),
   read("Now turn the outer one",
     "Now turn the outer cylinder instead. This time the fluid is faster farther out. A bit that slips outward is now too slow for its new place, and it is pushed back. So the quiet flow should last, and it does, up to much higher speeds.",
-    "But then it may burst into turbulence with no neat steps in between. Sometimes only a part of the fluid does. Then a band of wild flow winds around the cylinder like the stripe on a barber's pole, and right next to it the fluid runs along quite smoothly. The whole pattern turns, and it does not go away.",
+    "But then it may burst into turbulence with no neat steps in between. Sometimes only a part of the fluid does. Then a band of wild flow winds around the cylinder like the stripe on a barber's pole, and right next to it the fluid runs along quite smoothly. The whole pattern turns, and it does not go away. In the sketch you see both cases from outside.",
+    { kind: "pair", names: ["Inner one turns", "Outer one turns"],
+      left: { kind: "free", shows: "A glass cylinder seen from outside. Level lines divide the fluid in it into five rings, stacked one above the other", view: { turn: 0, lift: 14 }, parts: [...glass, ...list(4, (i): Part => ({ line: front(0.8 * (i + 1)), tone: "purple", name: "rings" })), { text: "rings", at: [0, -1, 2], small: true, tone: "purple", name: "rings" }] },
+      right: { kind: "free", shows: "The same cylinder with one slanted stripe of wild flow that winds around it. Above and below the stripe the flow is smooth", view: { turn: 0, lift: 14 }, parts: [
+        ...glass, { line: [...front(0.6, 2.3), ...front(1.7, 3.4).reverse()], closed: true, fill: true, tone: "orange", name: "stripe" }, { text: "wild", at: [0, -1, 2], small: true, tone: "orange", name: "stripe" }, { text: "smooth", at: [0, -1, 0.7], small: true, tone: "blue", name: "smooth" }, { text: "smooth", at: [0, -1, 3.35], small: true, tone: "blue", name: "smooth" },
+      ] } },
     "The same equation, the same two cylinders. In one case it goes step by step, in the other all at once."),
   ask("Which cylinder should you turn if you want to measure viscosity and keep the flow quiet at a high speed?", 0, [
     ["The outer one", "Right. Then fluid that strays outward is too slow for its new place and is pushed back."],

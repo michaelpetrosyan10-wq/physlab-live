@@ -25,6 +25,8 @@ it("breaks a long formula only at its signs", () => {
   const open = (text: string) => draw(text).replace(/<[^>]+>/g, "").split(" ");
   expect(open("A = (F/m) ÷ √((ω₀² − ω²)² + γ² ω²)").slice(-3)).toEqual(["√((ω0²\u00a0−\u00a0ω²)²", "+", "γ²\u00a0ω²)"]);
   expect(open("√(2/3) |+1, down⟩ − √(1/3) |0, up⟩")).toHaveLength(3);
+  // Plain numbers in brackets stay whole too.
+  expect(open("same way: add (3 + 1)² = 16, subtract (3 − 1)² = 4")).toContain("(3\u00a0−\u00a01)²");
   // Browsers end a line behind a slash or a bar, unless a joiner forbids it.
   expect(open("vx ∂vx/∂x + vy ∂vx/∂y + vz ∂vx/∂z")[0]).toContain("/\u2060∂x");
   expect(open("P = |a φ₁ + b φ₂|² + |a φ₂ + b φ₁|²").at(-1)).toContain("|\u2060²");

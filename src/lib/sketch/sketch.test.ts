@@ -164,6 +164,8 @@ describe("labels", () => {
     expect(widthOf(typeset("m g sin θ"), 40)).toBeCloseTo(2 * widthOf(typeset("m g sin θ"), 20), 6);
     // The leaning f reaches over its own width, and "h f" stood in the line beside it.
     expect(widthOf(typeset("h f"), 20) - widthOf(typeset("h t"), 20)).toBeCloseTo(6, 6);
+    // The tail of a y cut a notch into an upright line on its left.
+    expect(widthOf(typeset("y"), 20) - widthOf(typeset("x"), 20)).toBeCloseTo(3, 6);
     // As a browser draws them in the type of the site. If the table is that of another type, numbers run into the arrows beside them.
     for (const [label, wide] of [["100 J", 48.4], ["70 J", 38]] as const) expect(Math.abs(widthOf(typeset(label), 21.5) - wide)).toBeLessThan(1);
   });
@@ -455,6 +457,12 @@ describe("rules find a picture that contradicts itself", () => {
     expect(sketchProblems(step(...both))[0]).toContain("empty before the first line");
     expect(sketchProblems(step(...both, { text: "start", at: [1, 1] }))).toEqual([]);
   });
+  it("no dotted line is left over while the parts of an arrow, or the second way around, are still to come", () => {
+    const dotted = (sketch: Sketch) => drawSketch(sketch).drawing.marks.filter(({ dash }) => dash).map(({ n }) => n);
+    expect(dotted({ kind: "arrows", arrows: [{ label: "F", to: [3, 2] }], split: { of: "F" } })).toEqual([["along"], ["across"]]);
+    expect(problems({ kind: "arrows", arrows: [{ label: "F", to: [3, 0] }], split: { of: "F" } })).toEqual([]);
+    expect(dotted({ kind: "arrows", arrows: [{ label: "a", to: [3, 1] }, { label: "b", to: [1, 2] }], chain: true, both: true }).filter((n) => !n)).toEqual([]);
+  });
 });
 
 describe("in a lesson", () => {
@@ -513,6 +521,11 @@ describe("in a lesson", () => {
       return Number(/^M\S+ (-?[\d.]+)/.exec(marks.find(({ n }) => n?.includes("floor"))!.d)![1]) - labels[0].y;
     };
     expect(room("the wide waves") - room("v")).toBeGreaterThan(6);
+  });
+  it("a curve without a label is called by its color, as in the text beside it", () => {
+    const words = (...tones: ("orange" | "quiet")[]) => drawSketch({ kind: "curves", x: [0, 4], y: [0, 4], curves: [{ of: "x", label: "a" }, ...tones.map((tone) => ({ of: "4 - x", tone }))] }).drawing.words;
+    expect(words("orange", "quiet")).toMatch(/The curve a rises.*The orange curve falls.*The gray curve falls/);
+    expect(words("orange", "orange")).toMatch(/The curve 2 falls.*The curve 3 falls/);
   });
   it("radians have the type of a unit", () => {
     expect(typeset("1 rad/s")).toEqual([{ t: "1 rad/s", s: "word" }]);

@@ -1,6 +1,39 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Of, Part } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynamics", "What is the best engine anyone could build?", "Learn the laws of thermodynamics from the ground up: Carnot's perfect engine, what temperature really means, and why entropy grows.", 110, [
+// For the sketches. A block of something, with its name on it.
+const slab = (x: number, y: number, wide: number, high: number, tone: Part["tone"], text = "", name = text): Part[] => [
+  { line: [[x, y], [x + wide, y], [x + wide, y + high], [x, y + high]], closed: true, fill: true, tone, weight: "none", name }, ...(text ? [{ text, at: [x + wide / 2, y + high / 2], name } as Part] : []),
+];
+// A machine between a hot place above it and a cold one below. The arrows of the two heats and of the work are as long as their numbers. `back` turns all three around.
+interface Machine { x?: number; hot: number; cold: number; work: number; labels: [hot: string, cold: string, work: string]; names?: [hot: string, cold: string, work: string, machine: string]; back?: boolean; side?: 1 | -1 }
+const R = 0.62;
+const machine = ({ x = 0, hot, cold, work: w, labels, names = ["in", "waste", "work", "engine"], back = false, side = 1 }: Machine): Part[] => {
+  const arrow = (from: [number, number], to: [number, number], tone: Part["tone"], i: number, at: Part["side"]): Part => ({ arrow: back ? [to, from] : [from, to], tone, weight: "thick", label: labels[i], side: at, name: names[i] });
+  return [
+    { circle: [x, 0], r: R, fill: true, tone: "gold", name: names[3] },
+    arrow([x, R + hot], [x, R], "orange", 0, side > 0 ? "left" : "right"), arrow([x, -R], [x, -R - cold], "blue", 1, side > 0 ? "left" : "right"),
+    { arrow: back ? [[x + side * (R + w), 0], [x + side * R, 0]] : [[x + side * R, 0], [x + side * (R + w), 0]], tone: "purple", weight: "thick", name: names[2] }, { text: labels[2], at: [x + side * (R + 0.5 * w + 0.35), 0.52], tone: "purple", name: names[2] },
+  ];
+};
+// A cylinder whose gas goes from one volume to another. The dotted line is where the piston was.
+const cylinder = (x: number, from: number, to: number, tone: Part["tone"], name: string, wide = 1.5, high = 3.8): Part[] => [
+  { line: [[x, 0], [x + wide, 0], [x + wide, to], [x, to]], closed: true, fill: true, tone, weight: "none", name }, { line: [[x, from], [x + wide, from]], dash: true, name },
+  { line: [[x, high], [x, 0], [x + wide, 0], [x + wide, high]], name }, { line: [[x, to], [x + wide, to]], weight: "thick", tone: "gold", name }, { arrow: [[x + wide / 2, from], [x + wide / 2, to]], tone: "ink", name },
+];
+// Two equal weights over a wheel, with a tiny one more on the left (-1) or on the right (1).
+const balance = (more: 1 | -1): Of<"free"> => ({ kind: "free", shows: `Two equal weights on a string over a wheel, and one tiny weight more on the ${more < 0 ? "left" : "right"}. That side goes down and the other one up`, parts: [
+  { circle: [0, 3], r: 0.85, fill: true, tone: "gold", name: "wheel" }, { dot: [0, 3], name: "wheel" }, ...[-0.85, 0.85].flatMap((x): Part[] => [{ line: [[x, 3], [x, 1.45]], weight: "thin", name: "string" }, { thing: "weight", at: [x, 0.65], size: 1.1, name: "weights" }]),
+  { line: [[more * 0.85, 0.65], [more * 0.85, 0.35]], weight: "thin", name: "more" }, { dot: [more * 0.85, 0.25], tone: "orange", size: 1.4, name: "more" },
+  { arrow: [[more * 1.75, 1.6], [more * 1.75, 0.5]], tone: "orange", name: "moves" }, { arrow: [[more * -1.75, 0.5], [more * -1.75, 1.6]], tone: "orange", name: "moves" },
+] });
+const around = (x: number, y: number, r: number, degrees: number): [number, number] => [x + r * Math.cos((degrees * Math.PI) / 180), y + r * Math.sin((degrees * Math.PI) / 180)];
+// A bent path from one place to another, as far off the straight line in its middle as `up` says.
+const bent = ([x, y]: [number, number], [toX, toY]: [number, number], up: number) => Array.from({ length: 25 }, (_, i): [number, number] => [x + ((toX - x) * i) / 24, y + ((toY - y) * i) / 24 + up * Math.sin((i * Math.PI) / 24)]);
+// Cooling in steps between two curves of entropy, 2 T/(1 + T) with much room and half of that when squeezed: down at one temperature, then to the left at one entropy.
+const STAIRS = [2, 0.5, 0.2, 1 / 11].map((t): [number, number][] => [[t, (2 * t) / (1 + t)], [t, t / (1 + t)], [t / (2 + t), t / (1 + t)]]);
+
+export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynamics", "What is the best engine anyone could build?", "Learn the laws of thermodynamics from the ground up: Carnot's perfect engine, what temperature really means, and why entropy grows.", 114, [
   read("A French engineer's question",
     "In 1824 Sadi Carnot wanted to know how good a steam engine could be, in principle. An engine takes in heat and gives work: it pumps water or turns a wheel. A good one gets much work out of the heat of each ton of coal. Is there a limit, or can clever people go on making it better for ever?",
     "He found an answer that did not depend on steam at all, nor on pistons, nor on anything about how the engine was built. It is rare to learn so much from an argument. He even believed that heat was a fluid that can never be made or destroyed, which is wrong. The heart of his argument survived it.",
@@ -10,19 +43,30 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "Most things swell when they are heated. Stretched rubber does the opposite: it pulls harder and gets shorter. You can test that. Hang a weight on a rubber band and warm the band with a hair dryer. The weight goes up.",
     "So what does the wheel do under the lamp?"),
   work("Why the wheel turns", [
-    "The rim is one stiff ring. It is held only by the stretched bands, and they all pull it toward the hub in the middle.",
+    "The rim is one stiff ring. It is held only by the stretched bands, and they all pull it toward the hub in the middle, the large dot on the board.",
+    { kind: "free", shows: "The wheel of rubber bands under the lamp", rough: "The shift is drawn much too large.", alt: "A wheel seen from its side, with rubber bands for spokes and a lamp on its right. The warm bands in the right half are orange and short. The cool ones on the left are blue and long. So the whole rim sits a little to the left of the hub. Arrows along the rim show how it turns: the left side goes down, the bottom to the right, the right side up and the top to the left.", parts: [
+      ...[105, 135, 165, 195, 225, 255].map((a): Part => ({ line: [[0, 0], around(-0.45, 0, 2, a)], tone: "blue", name: "cool" })), ...[-75, -45, -15, 15, 45, 75].map((a): Part => ({ line: [[0, 0], around(-0.45, 0, 2, a)], tone: "orange", name: "warm" })),
+      { circle: [-0.45, 0], r: 2, weight: "thick", name: "rim" }, { dot: [0, 0], size: 2.2, name: "hub" },
+      { thing: "lamp", at: [3.9, 0], size: 1.5, turn: 90, name: "lamp" }, ...[-0.8, 0, 0.8].map((y): Part => ({ arrow: [[3.1, y * 0.6], [1.95, y]], tone: "gold", weight: "thin", name: "lamp" })),
+      { arc: [-0.45, 0], r: 2.4, from: 152, to: 212, tip: true, tone: "purple", weight: "thick", name: "left" }, { arc: [-0.45, 0], r: 2.4, from: 245, to: 292, tip: true, tone: "purple", weight: "thick", name: "ends" }, { arc: [-0.45, 0], r: 2.4, from: 68, to: 115, tip: true, tone: "purple", weight: "thick", name: "ends" },
+    ] },
   ], [
-    ["The warm bands pull their part of the rim toward the hub, and the cool ones let theirs hang out", "The warm ones, on the right, pull harder. The rim is stiff, so the whole of it shifts a little to the left."],
-    ["The wheel is now heavier on the left and turns", "It is like a seesaw that is longer on one side. The left side sinks.", "More of the rim now lies to the left of the hub. What will the wheel do?"],
-    ["Fresh bands come under the lamp, the warm ones move away and cool", "When the left side sinks, the bottom moves to the right and the top to the left. So cool bands enter the light from below, and warm ones leave it at the top."],
-    ["The wheel keeps turning, slowly", "The right half is always the warm one, whichever bands are there."],
+    ["The warm bands pull their part of the rim toward the hub, and the cool ones let theirs hang out", "The warm ones, on the right, pull harder. The rim is stiff, so the whole of it shifts a little to the left. On the board the orange bands are the warm ones.", point("warm", "rim", "hub")],
+    ["The wheel is now heavier on the left and turns", "It is like a seesaw that is longer on one side. The left side sinks.", "More of the rim now lies to the left of the hub. What will the wheel do?", point("+left", "rim", "hub")],
+    ["Fresh bands come under the lamp, the warm ones move away and cool", "When the left side sinks, the bottom moves to the right and the top to the left. So cool bands enter the light from below, and warm ones leave it at the top.", point("+ends", "left")],
+    ["The wheel keeps turning, slowly", "The right half is always the warm one, whichever bands are there.", point("warm", "lamp")],
   ], "It is a miserable engine. But notice what it needs. It takes in heat at a hot place and gives some of it away at a cool place. Put the whole wheel in a hot oven and it stands still. Then all the bands are equally warm, and no side is heavier."),
   read("The first law",
     "Before we go after the best engine, we need the rules of the game. There are two, and here is the first.",
     "Every piece of matter has some energy inside it. We call that the internal energy, U. There are two ways to change it. You can let heat Q flow in, or you can do work W on it, for example by squeezing it. The first law says",
     "ΔU = Q + W",
     "The sign Δ (delta) means “the change in”. In words: the change in the energy inside is the heat put in plus the work done on it.",
-    "Try it. Let 100 J of heat flow into a gas and squeeze it with 50 J of work. The energy inside has grown by 150 J. If heat flows out, Q is below zero. If the thing does work on something else, W is below zero. (Some books count the work that the body does, and then write a minus sign. It is the same law.)"),
+    { kind: "free", shows: "A gas that takes in heat from a flame while a piston squeezes it", alt: "A cylinder with gas. From a flame on the left an arrow Q, 100 J of heat, leads into the gas. From above an arrow W, half as long, pushes the piston down with 50 J of work.", parts: [
+      { line: [[0, 0], [2.6, 0], [2.6, 1.9], [0, 1.9]], closed: true, fill: true, tone: "gold", weight: "none", name: "gas" }, { line: [[0, 2.7], [0, 0], [2.6, 0], [2.6, 2.7]], name: "gas" }, { line: [[0, 1.9], [2.6, 1.9]], weight: "thick", name: "piston" }, { text: "U grows\nby 150 J", at: [1.3, 0.95], name: "gas" },
+      { arrow: [[-2.1, 0.9], [-0.1, 0.9]], tone: "orange", weight: "thick", name: "Q" }, { text: "Q = 100 J", at: [-1.15, 1.4], tone: "orange", name: "Q" }, { thing: "flame", at: [-2.6, 0.35], size: 1.1, name: "Q" },
+      { arrow: [[1.3, 3], [1.3, 2]], tone: "blue", weight: "thick", name: "W" }, { text: "W = 50 J", at: [1.3, 3.35], tone: "blue", name: "W" },
+    ] },
+    "Try it, as on the board. Let 100 J of heat flow into a gas and squeeze it with 50 J of work. The energy inside has grown by 150 J. If heat flows out, Q is below zero. If the thing does work on something else, W is below zero. (Some books count the work that the body does, and then write a minus sign. It is the same law.)"),
   number("A gas takes in 500 J of heat and pushes a piston out, doing 200 J of work on it. By how much does its internal energy grow?", 300, "J", "The gas does the work, so that energy leaves it.", "500 J come in and 200 J go out, so 300 J stay. The work done on the gas is −200 J."),
   read("What a thing has, and how it came",
     "The first law is only conservation of energy, but it took a long time to see. People had to learn that heat is a form of energy. Joule showed it in the 1840s by stirring water with falling weights and measuring how much it warmed. No flame came near the water, and yet it became warmer, just as it does over a fire.",
@@ -40,20 +84,31 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "No, for something else has changed. The gas is spread out now, and it was not before. You can do this only once. To do it again you must squeeze the gas back to where it was, and that costs work. An engine has to come back to its start after each round. The second law speaks about what is possible then."),
   work("If heat ran uphill", [
     "Kelvin's words and Clausius's words sound very different. But these are the same law: if one statement fails, the other does too. Let us first suppose that Clausius is wrong, and heat could flow back by itself from the cold side to the hot side.",
+    { kind: "free", shows: "An engine between a hot and a cold side, and heat that creeps back", alt: "An engine, a gold circle, between a hot side above and a cold side below. An orange arrow of 100 J leads from the hot side into it. A purple arrow of 30 J, the work, leads out of it to the side, and a blue arrow of 70 J down to the cold side. These arrows are as long as their numbers. A dotted arrow takes the 70 J from the cold side straight back up to the hot side.", parts: [
+      ...slab(-3.6, R + 2.55, 5.8, 0.72, "orange", "hot side", "hot"), ...slab(-3.6, -R - 2.52, 5.8, 0.72, "blue", "cold side", "cold"), ...machine({ hot: 2.5, cold: 1.75, work: 0.75, labels: ["100 J", "70 J", "30 J"] }),
+      { arrow: [[-2.6, -R - 1.75], [-2.6, R + 2.5]], dash: true, name: "back" }, { text: "70 J\nback", at: [-3.35, 0.4], name: "back" },
+    ] },
   ], [
-    ["Run an ordinary engine: 100 J from the hot side, 30 J of work, 70 J of waste", "Any real engine will do. The waste heat goes into the cold side, and the first law holds: 100 = 30 + 70."],
-    ["Let its waste heat creep back, and nothing at the cold side has changed", "We have supposed that this is possible. So the 70 J go back to the hot side by themselves. The cold side got 70 J and gave 70 J."],
-    ["The hot side has lost 30 J, and we have 30 J of work", "It gave 100 J and got back 70 J.", "How much has the hot side lost, all in all?"],
-    ["The rest of the heat has become work, out of one temperature", "And nothing else has changed. That is just what Kelvin says cannot be done."],
+    ["Run an ordinary engine: 100 J from the hot side, 30 J of work, 70 J of waste", "Any real engine will do. On the board it is the gold circle. The waste heat goes into the cold side, and the first law holds: 100 = 30 + 70.", point("in", "work", "waste", "engine")],
+    ["Let its waste heat creep back, and nothing at the cold side has changed", "We have supposed that this is possible. So the 70 J go back to the hot side by themselves, along the dotted arrow. The cold side got 70 J and gave 70 J.", point("+back", "waste", "cold")],
+    ["The hot side has lost 30 J, and we have 30 J of work", "It gave 100 J and got back 70 J.", "How much has the hot side lost, all in all?", point("hot", "in", "back")],
+    ["The rest of the heat has become work, out of one temperature", "And nothing else has changed. That is just what Kelvin says cannot be done.", point("hot", "work")],
   ], "So if Clausius is wrong, Kelvin is wrong as well."),
   read("If one temperature were enough",
-    "Now the other way round. Suppose Kelvin is wrong, and a machine could turn heat from the cold side alone into work. Say it takes 50 J of heat from there and gives 50 J of work.",
-    "Then use the work to rub two sticks together on the hot side. Friction can always turn work into heat, at any temperature. So 50 J of heat arrive on the hot side. The work was made and used up again on the way. The only change is that 50 J of heat went from cold to hot, and Clausius says that this cannot be.",
+    "Now the other way round. Suppose Kelvin is wrong, and a machine could turn heat from the cold side alone into work. Say it takes 50 J of heat from there, the blue arrow on the board, and gives 50 J of work, the purple one.",
+    { kind: "free", shows: "A machine that needs only the cold side, and two sticks that rub on the hot side", alt: "A cold side below and a hot side above. A blue arrow of 50 J, heat, leads from the cold side up into a machine, a gold circle. A purple arrow of 50 J, work, leads from the machine up to two crossed sticks that rub on each other. An orange arrow of 50 J, heat, leads from the sticks up to the hot side. A long dotted arrow beside them leads from the cold side to the hot one.", parts: [
+      ...slab(-2.6, 4.42, 5.2, 0.72, "orange", "hot side", "hot"), ...slab(-2.6, -2.64, 5.2, 0.72, "blue", "cold side", "cold"),
+      { arrow: [[0.6, -1.92], [0.6, -R]], tone: "blue", weight: "thick", label: "50 J of heat", side: "right", name: "heat" }, { circle: [0.6, 0], r: R, fill: true, tone: "gold", name: "machine" }, { arrow: [[0.6, R], [0.6, R + 1.3]], tone: "purple", weight: "thick", label: "50 J of work", side: "right", name: "work" },
+      { line: [[0, 2.32], [1.2, 2.72]], weight: "thick", name: "sticks" }, { line: [[0, 2.72], [1.2, 2.32]], weight: "thick", name: "sticks" }, { text: "sticks", at: [2.2, 2.52], name: "sticks" }, { arrow: [[0.6, 3.1], [0.6, 4.4]], tone: "orange", weight: "thick", label: "50 J of heat", side: "right", name: "friction" },
+      { arrow: [[-1.7, -1.92], [-1.7, 4.36]], dash: true, name: "all in all" },
+    ] },
+    "Then use the work to rub two sticks together on the hot side. Friction can always turn work into heat, at any temperature. So 50 J of heat arrive on the hot side, the orange arrow. The work was made and used up again on the way. The only change is that 50 J of heat went from cold to hot, along the dotted arrow, and Clausius says that this cannot be.",
     "So if one statement fails, the other does too. From now on we may use whichever is handier."),
   ask("An inventor offers an engine that runs on the heat of the ocean, with nothing colder needed. What do you say?", 2, [["It breaks the first law", "It does not. The energy is there."], ["It might work if it is built very well", "The limit does not depend on how it is built."], ["It breaks the second law", "Right. You could check the drawings for mistakes, but you already know there must be one."]]),
   read("The perfect engine runs both ways",
     "What would the best engine be like? First, no friction. Think of two equal weights on a string that hangs over a wheel. If there is friction, you must add a good bit on one side before anything moves. That bit of push only makes heat.",
-    "A machine with no friction is so well balanced that the tiniest extra weight makes it go one way, and the tiniest weight on the other side makes it go back. We say that it is reversible.",
+    { kind: "pair", names: ["A hair more here", "A hair more there"], alt: "Two pictures of two equal weights on a string over a wheel. In the first a tiny weight more hangs on the left side. This side goes down, and the other one goes up. In the second the tiny weight hangs on the right side, and everything moves the other way.", left: balance(-1), right: balance(1) },
+    "A machine with no friction is so well balanced that the tiniest extra weight, the orange dot on the board, makes it go one way, and the tiniest weight on the other side makes it go back. We say that it is reversible.",
     "So this is the mark of a machine that wastes nothing: a tiny change can turn it around."),
   read("Heat that can be turned around",
     "Carnot's idea was to ask the same of heat. When heat flows from a hot thing to a cool one, you cannot turn it around with a tiny change. Warm the cool one by a hundredth of a degree, and the heat still flows the same way. That flow is wasted: it could have driven an engine, and it did not.",
@@ -64,12 +119,18 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "The engine must take heat from the hot place and bring some of it to the cold place. But no two things of different temperature may touch. So before the gas goes from the hot place to the cold one, it must first cool down. And it must do so without touching anything cold.",
     "How can a gas cool all by itself? Let it swell and push a piston. It does work and gets no heat for it, so by the first law its energy goes down. It pays for the work with its own warmth. (You can also see it from inside, as in the lesson on gases: atoms that bounce off a piston that is moving away come back slower.)"),
   work("Carnot's four strokes", [
-    "Here is one way to build it. We begin with squeezed gas at the temperature T₁.",
+    "Here is one way to build it. We begin with squeezed gas at the temperature T₁. The board shows the cylinder at the end of each stroke. The dotted line is where the piston was before. Orange gas is at T₁, and blue gas at T₂.",
+    { kind: "free", shows: "The four strokes of the engine, side by side", alt: "Four cylinders side by side, one for each stroke. One: it stands on the hot place, T₁. Heat Q₁ flows in, and the piston goes up. Two: it is wrapped up, and the piston goes up much farther. The gas is now at T₂. Three: it stands on the cold place, T₂. The piston is pushed down, and heat Q₂ flows out. Four: it is wrapped up again, and the piston is pushed down to where it was at the start of stroke one. The gas is at T₁ again.", parts: [
+      ...cylinder(0, 0.55, 1.1, "orange", "one"), ...slab(0, -0.85, 1.5, 0.75, "orange", "T₁", "one"), { arrow: [[0.3, -0.78], [0.3, 0.5]], tone: "orange", name: "one" }, { text: "Q₁ in", at: [0.75, -1.25], tone: "orange", name: "one" }, { text: "one", at: [0.75, 4.2], name: "one" },
+      ...cylinder(2.45, 1.1, 3.3, "blue", "two"), { line: [[2.25, 3.8], [2.25, -0.2], [4.15, -0.2], [4.15, 3.8]], tone: "purple", weight: "thick", name: "two" }, { text: "wrapped", at: [3.2, -0.65], tone: "purple", name: "two" }, { text: "two", at: [3.2, 4.2], name: "two" },
+      ...cylinder(4.9, 3.3, 1.65, "blue", "three"), ...slab(4.9, -0.85, 1.5, 0.75, "blue", "T₂", "three"), { arrow: [[5.2, 0.28], [5.2, -0.34]], tone: "blue", name: "three" }, { text: "Q₂ out", at: [5.65, -1.25], tone: "blue", name: "three" }, { text: "three", at: [5.65, 4.2], name: "three" },
+      ...cylinder(7.35, 1.65, 0.55, "orange", "four"), { line: [[7.15, 3.8], [7.15, -0.2], [9.05, -0.2], [9.05, 3.8]], tone: "purple", weight: "thick", name: "four" }, { text: "wrapped", at: [8.1, -0.65], tone: "purple", name: "four" }, { text: "four", at: [8.1, 4.2], name: "four" },
+    ] },
   ], [
-    ["One: put the cylinder on the hot place and let the gas swell slowly", "It would cool, but heat flows in and keeps it at T₁. As soon as it is a hair cooler than the hot place, heat comes to it. Call that heat Q₁."],
-    ["Two: take it off the hot place, wrap it up, and let it swell further", "Hot gas on a cold place would lose its heat in a rush, and that is the waste we want to avoid. Wrapped up, it gets no heat, so it cools by itself, until it has reached T₂.", "The gas is at T₁ now. Why must we not put it straight on the cold place?"],
-    ["Three: set it on the cold place and squeeze slowly", "Both are at T₂, so nothing flows through a difference of temperature. When we squeeze, the gas would warm up, but heat Q₂ flows out."],
-    ["Four: wrap it up again and squeeze", "No heat can get out now, so it warms up. We go on until it is back at T₁ and at its first volume. (For this we must stop stroke three at the right moment. Then both come out together.)"],
+    ["One: put the cylinder on the hot place and let the gas swell slowly", "It would cool, but heat flows in and keeps it at T₁. As soon as it is a hair cooler than the hot place, heat comes to it. Call that heat Q₁.", point("one")],
+    ["Two: take it off the hot place, wrap it up, and let it swell further", "Hot gas on a cold place would lose its heat in a rush, and that is the waste we want to avoid. Wrapped up, it gets no heat, so it cools by itself, until it has reached T₂.", "The gas is at T₁ now. Why must we not put it straight on the cold place?", point("+two")],
+    ["Three: set it on the cold place and squeeze slowly", "Both are at T₂, so nothing flows through a difference of temperature. When we squeeze, the gas would warm up, but heat Q₂ flows out.", point("+three")],
+    ["Four: wrap it up again and squeeze", "No heat can get out now, so it warms up. We go on until it is back at T₁ and at its first volume. (For this we must stop stroke three at the right moment. Then both come out together.)", point("+four")],
   ], "A stroke at a steady temperature is called isothermal. A stroke with no heat in or out is called adiabatic. So the round goes isothermal, adiabatic, isothermal, adiabatic."),
   read("What one round gives",
     "The gas is now just as it was at the start. Its internal energy belongs to the state, so that is what it was too: ΔU = 0.",
@@ -78,14 +139,21 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "(From here on, W is the work we get out.) Why is there anything left over? In two strokes the gas pushes the piston, and in the other two we push it back. We got the work because hot gas pushes harder on the way out than cool gas pushes back on the way in."),
   read("Work is an area",
     "There is a way to see the work. The gas pushes with the pressure P on a piston of area A, so with the force P × A. The piston moves a bit. Work is force times distance, and A times the distance is the change in volume. So the work done in a push is P ΔV, pressure times change of volume.",
-    "Now draw the pressure P upward and the volume V to the right. During a small step the point on the curve moves to the right by ΔV. Under that piece of the curve stands a thin strip, P high and ΔV wide. Its area is P ΔV, the work of this step. All the strips together are the whole area under the curve.",
+    { kind: "curves", x: [0, 6.4], y: [0, 5.6], names: ["V", "P"], rough: "The strips are drawn much too wide.", alt: "A graph of the pressure P against the volume V. The curve falls from left to right. The area under it is cut into thin upright strips. One of them stands out. It is P high and delta V wide.",
+      curves: [{ of: "5 / x", tone: "ink", name: "curve", from: 0.95 }], area: { from: 1, to: 5.5, strips: 9, strip: 3 },
+      also: [{ line: [[0, 1.818], [2.5, 1.818]], dash: true, tone: "orange", name: "strip" }, { text: "P", at: [-0.3, 1.818], tone: "orange", name: "strip" }, { span: [[2.5, 0], [3, 0]], away: -10, label: "ΔV", tone: "orange", name: "strip" }] },
+    "On the board the pressure P is drawn upward and the volume V to the right. During a small step the point on the curve moves to the right by ΔV. Under that piece of the curve stands a thin strip, the orange one, P high and ΔV wide. Its area is P ΔV, the work of this step. All the strips together are the whole area under the curve.",
     "On the way out we gain the area under the upper curve. On the way back we must pay the area under the lower one. What we keep is the area between the two."),
   graph("Around the loop", "The graph shows pressure against volume for one round. The work done in a push is pressure times change of volume, so the work of the whole round is the area inside the loop. Move the sliders and watch the last number.", "carnotcycle", "A bigger first stroke gives a fatter loop: more heat in and more work out. But the share of the heat that becomes work does not move at all. Only the temperature of the cold side changes it. The hot side here is at 600 K."),
   read("Now run it backward",
     "Every stroke was reversible, so we may play the film in reverse. The gas swells on the cold place, a hair cooler than it, and so heat flows in from there. Then we wrap it up and squeeze until it is hot. Then we squeeze it on the hot place, and heat flows out. Last we wrap it up and let it swell until it is cold again.",
     "This time the hot gas is squeezed and the cool gas swells. So we do not gain work but have to pay for it. We put in the work W, the engine picks up Q₂ at the cold place, and it delivers",
     "Q₁ = Q₂ + W",
-    "at the hot place. That is a refrigerator. In the kitchen, the cold place is the inside with the milk, and the hot place is the grille at the back. Heat goes from cold to hot here, but not by itself. We pay with work.",
+    "at the hot place. On the board all three arrows have turned around.",
+    { kind: "pair", names: ["Forward", "Backward"], alt: "Two pictures of the same machine between a hot and a cold place. Forward, heat Q₁ comes down from the hot place, the work W goes out to the side, and heat Q₂ goes down to the cold place. Backward, all three arrows are turned around: Q₂ comes up from the cold place, the work W is put in, and Q₁ goes up to the hot place. Q₁ is as long as Q₂ and W together.",
+      left: { kind: "free", shows: "The engine", parts: [...slab(-1.45, R + 2.05, 2.9, 0.72, "orange", "hot"), ...slab(-1.45, -R - 2.07, 2.9, 0.72, "blue", "cold"), ...machine({ hot: 2, cold: 1.3, work: 0.7, labels: ["Q₁", "Q₂", "W"] })] },
+      right: { kind: "free", shows: "The refrigerator", parts: [...slab(-1.45, R + 2.05, 2.9, 0.72, "orange", "hot"), ...slab(-1.45, -R - 2.07, 2.9, 0.72, "blue", "cold"), ...machine({ hot: 2, cold: 1.3, work: 0.7, labels: ["Q₁", "Q₂", "W"], back: true })] } },
+    "That is a refrigerator. In the kitchen, the cold place is the inside with the milk, and the hot place is the grille at the back. Heat goes from cold to hot here, but not by itself. We pay with work.",
     "It is also a heat pump. An electric heater turns 1 J of electricity into 1 J of heat. A heat pump uses that joule to carry several more in from the cold garden."),
   ask("Can you cool the kitchen by leaving the refrigerator door open?", 1, [["Yes, cold air comes out", "Feel the back of the refrigerator."], ["No, it warms the kitchen", "Right. It pumps heat from inside to outside, both in the same room, and its motor adds more."], ["It makes no difference", "The motor uses energy, and all of that ends up as heat."]]),
   read("Nobody can beat it",
@@ -94,12 +162,17 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "We cannot look inside their engine, and we do not have to. We only ask what would follow if it were true. Carnot's trick is this: use their engine to drive ours backward. Then look at what has changed in the world."),
   work("Let theirs drive ours", [
     "Take numbers. Both engines work with 100 J from the hot place. Ours turns 25 J into work, so it throws 75 J into the cold place. Theirs turns 30 J into work, so it throws away 70 J.",
+    { kind: "free", shows: "Two machines between the same hot and cold places", rough: "Not every arrow is as long as its number.", alt: "Two machines between the same hot and cold places. On the left theirs runs forward: 100 J come down from the hot place, 70 J go down to the cold one, and 30 J of work go out to the right. On the right ours runs backward: 75 J come up from the cold place, 25 J of work go in, and 100 J go up to the hot place. Between them 5 J of work are left over.", parts: [
+      ...slab(-1.9, R + 2.55, 7.7, 0.72, "orange", "hot place", "hot place"), ...slab(-1.9, -R - 2.65, 7.7, 0.72, "blue", "cold place", "cold place"),
+      ...machine({ hot: 2.5, cold: 1.75, work: 0.75, labels: ["100 J", "70 J", ""], names: ["theirs, hot", "theirs, cold", "theirs, work", "theirs"] }), { text: "30 J", at: [1.1, 0.52], tone: "purple", name: "theirs, work" }, ...machine({ x: 3.9, hot: 2.5, cold: 1.875, work: 0.625, labels: ["100 J", "75 J", ""], names: ["ours, hot", "ours, cold", "ours, work", "ours"], back: true, side: -1 }),
+      { text: "25 J", at: [2.85, -0.52], tone: "purple", name: "ours, work" }, { text: "theirs", at: [-1.45, 0], name: "theirs" }, { text: "ours", at: [5.15, 0], name: "ours" }, { arrow: [[2.05, 0], [2.05, 1.1]], tone: "green", name: "spare" }, { text: "5 J", at: [2.05, 1.45], tone: "green", name: "spare" },
+    ] },
   ], [
-    ["Ours, run backward, needs only 25 J. It takes 75 J from the cold place and puts 100 J into the hot place", "It is reversible. So these are the same numbers as before, with all the arrows turned around."],
-    ["Theirs gives 30 J, so 5 J of work are left over", "25 J of the 30 are used to drive ours."],
-    ["The hot place has lost nothing", "Their engine took 100 J from it, and ours put 100 J back."],
-    ["The cold place has lost 5 J", "It got 70 J from their engine and gave 75 J to ours. So this is where the 5 J of work came from.", "Where did the 5 J of work come from?"],
-    ["Heat from the cold place, taken at a single temperature, has become work, with no other change", "Both engines are back where they started, and the hot place is as before."],
+    ["Ours, run backward, needs only 25 J. It takes 75 J from the cold place and puts 100 J into the hot place", "It is reversible. So these are the same numbers as before, with all the arrows turned around.", point("ours")],
+    ["Theirs gives 30 J, so 5 J of work are left over", "25 J of the 30 are used to drive ours. The green arrow is what is left.", point("work", "+spare")],
+    ["The hot place has lost nothing", "Their engine took 100 J from it, and ours put 100 J back.", point("hot", "hot place")],
+    ["The cold place has lost 5 J", "It got 70 J from their engine and gave 75 J to ours. So this is where the 5 J of work came from.", "Where did the 5 J of work come from?", point("cold", "cold place")],
+    ["Heat from the cold place, taken at a single temperature, has become work, with no other change", "Both engines are back where they started, and the hot place is as before.", point("cold place", "spare")],
     ["The second law forbids that. So the cleverer engine cannot exist", "We used nothing about their engine, only that it gives more. So it holds for any engine at all."],
   ], "The numbers do not matter. Whatever theirs gives beyond W must be heat from the cold place."),
   read("All perfect engines are equal",
@@ -111,16 +184,30 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "How much work is it? All perfect engines give the same, so we need to work it out for only one of them. We take the easiest: a simple gas of N atoms, for which",
     "P V = N k T",
     "(P is the pressure, V the volume, k Boltzmann's constant.) Its energy is only the energy of its flying atoms, and that depends on the temperature alone.",
-    "Call the volumes at the four corners a, b, c and d. In stroke one the gas swells from a to b at the hot temperature T₁. In stroke two it swells on from b to c, wrapped up. In stroke three we squeeze it from c to d at the cold temperature T₂. In stroke four it goes from d back to a, wrapped up again.",
+    { kind: "curves", x: [0, 4.4], y: [0, 1.95], names: ["V", "P"], alt: "The round as a loop on a graph of the pressure P against the volume V. From a to b it runs along an orange curve at T₁, and from b on down to c along a purple one. From c it runs back to d along a blue curve at T₂, and from d up to a along another purple one. The volumes stand in the order a, b, d, c from left to right.",
+      curves: [{ of: "1.7 / x", tone: "orange", name: "one", from: 1, to: 1.7 }, { of: "2.4215 / x^(5/3)", tone: "purple", name: "two", from: 1.7, to: 3.7681 }, { of: "1 / x", tone: "blue", name: "three", from: 2.2165, to: 3.7681 }, { of: "1.7 / x^(5/3)", tone: "purple", name: "four", from: 1, to: 2.2165 }],
+      ticks: { x: [[1, "a"], [1.7, "b"], [2.2165, "d"], [3.7681, "c"]] }, marks: [{ x: 1, name: "a" }, { x: 1.7, name: "b" }, { x: 3.7681, on: 1, name: "c" }, { x: 2.2165, on: 2, name: "d" }],
+      also: [
+        ...([[1, 1.7], [1.7, 1], [2.2165, 0.4512], [3.7681, 0.2654]] as const).map(([x, y]): Part => ({ line: [[x, 0], [x, y]], dash: true, tone: "quiet", name: "corners" })),
+        { arrow: [[1.15, 1.478], [1.35, 1.259]], tone: "orange", name: "one" }, { arrow: [[2.2, 0.6506], [2.5, 0.5259]], tone: "purple", name: "two" }, { arrow: [[3.2, 0.3125], [2.85, 0.3509]], tone: "blue", name: "three" }, { arrow: [[1.62, 0.7608], [1.46, 0.9047]], tone: "purple", name: "four" },
+        { text: "one, T₁", at: [1.78, 1.42], tone: "orange", name: "one" }, { text: "two", at: [2.62, 0.71], tone: "purple", name: "two" }, { text: "three, T₂", at: [3.02, 0.15], tone: "blue", name: "three" }, { text: "four", at: [1.33, 0.62], tone: "purple", name: "four" },
+      ] },
+    "Call the volumes at the four corners a, b, c and d. On the board you can follow the round with your finger. In stroke one the gas swells from a to b at the hot temperature T₁. In stroke two it swells on from b to c, wrapped up. In stroke three we squeeze it from c to d at the cold temperature T₂. In stroke four it goes from d back to a, wrapped up again.",
     "We want the two heats, Q₁ from the first stroke and Q₂ from the third. The work is what is left between them."),
   work("The heat of the first stroke", [
-    "The gas swells at the steady temperature T₁ from volume a to volume b.",
+    "The gas swells at the steady temperature T₁ from volume a to volume b. The board shows how its pressure falls on the way.",
+    { kind: "curves", x: [0, 4.4], y: [0, 1.9], names: ["V", "P"], alt: "A graph of the pressure P against the volume V. The curve falls from left to right, from the volume a to the volume b. Two strips stand under it, and each is a fifth as wide as its volume. The orange one, where the volume is small, is tall and thin. The purple one, where the volume is three times as large, is a third as high and three times as wide. So both have the same area.",
+      curves: [{ of: "1 / x", tone: "ink", name: "curve", from: 0.55, to: 4 }], ticks: { x: [[0.55, "a"], [4, "b"]] },
+      also: [
+        { line: [[0.81, 0], [0.99, 0], [0.99, 1.111], [0.81, 1.111]], closed: true, fill: true, tone: "orange", weight: "thin", name: "early" }, { span: [[0.81, 0], [0.99, 0]], away: -10, tone: "orange", name: "early" }, { text: "ΔV", at: [0.95, -0.245], tone: "orange", name: "early" },
+        { line: [[2.43, 0], [2.97, 0], [2.97, 0.3704], [2.43, 0.3704]], closed: true, fill: true, tone: "purple", weight: "thin", name: "late" }, { span: [[2.43, 0], [2.97, 0]], away: -10, tone: "purple", name: "late" }, { text: "ΔV", at: [2.7, -0.245], tone: "purple", name: "late" },
+      ] },
   ], [
     ["Its energy stays the same, so all the heat becomes work", "The energy of a simple gas depends only on the temperature, and that does not change here. Nothing is kept inside. What flows in as heat goes straight out as work on the piston."],
-    ["The gas pushes with P = N k T₁/V", "This is the gas law, divided by V. The more it has swollen, the weaker it pushes."],
-    ["The work of a small step is P ΔV = N k T₁ × ΔV/V", "Pressure times change of volume, with P put in."],
-    ["When the volume grows by 1 percent of itself, the work is 1 percent of N k T₁", "ΔV/V is the growth as a share of the volume. It is 0.01 whatever the volume is. A large volume pushes more weakly, but 1 percent of it is a longer way. The two make up for each other.", "Let the volume grow by 1 percent of itself, so ΔV/V is 0.01. Does the work of this step depend on how large the volume already is?"],
-    ["Q₁ = N k T₁ × (the sum of all the shares ΔV/V)", "We only have to add up all the shares on the way from a to b."],
+    ["The gas pushes with P = N k T₁/V", "This is the gas law, divided by V. The more it has swollen, the weaker it pushes.", point("curve")],
+    ["The work of a small step is P ΔV = N k T₁ × ΔV/V", "Pressure times change of volume, with P put in. On the board this is the area of the orange strip. (It is drawn much too wide, as 20 percent of the volume.)", point("+early")],
+    ["When the volume grows by 1 percent of itself, the work is 1 percent of N k T₁", "ΔV/V is the growth as a share of the volume. It is 0.01 whatever the volume is. A large volume pushes more weakly, but 1 percent of it is a longer way. The two make up for each other. On the board the late strip, the purple one, is lower and wider than the early one, and it has the same area.", "Let the volume grow by 1 percent of itself, so ΔV/V is 0.01. Does the work of this step depend on how large the volume already is?", point("early", "+late")],
+    ["Q₁ = N k T₁ × (the sum of all the shares ΔV/V)", "We only have to add up all the shares on the way from a to b.", point("curve", "tick a", "tick b")],
   ], "So the question is now one of pure arithmetic: how large is this sum?"),
   work("Adding up the shares", [
     "Take an easy case first. The volume doubles, in steps of 1 percent. How many such steps does it take, and what do the shares add up to?",
@@ -137,13 +224,19 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "So far we have not used the wrapped strokes, b to c and d to a. No heat flows in them. But they decide where the corners c and d lie, for the gas must arrive at c just when it is at T₂, and it must come back to a just when it is at T₁."),
   work("The volumes drop out", [
     "We know from the lesson on gases what happens in a squeeze with no heat in or out: P V^γ stays the same. Here γ is a fixed number for each gas, 5/3 for single atoms.",
+    { kind: "free", shows: "The four volumes as bars, two hot ones above and two cold ones below", alt: "The four volumes as bars. Above, at T₁, are a and the bar b, twice as long. Below, at T₂, are d under a and c under b. An arrow leads from b down to c, with times 3. An arrow leads from d up to a, divided by 3. So c is also twice as long as d.", parts: [
+      ...slab(0, 2.6, 0.9, 0.85, "orange", "a"), ...slab(4.4, 2.6, 1.8, 0.85, "orange", "b"), ...slab(0, 0, 2.7, 0.85, "blue", "d"), ...slab(4.4, 0, 5.4, 0.85, "blue", "c"), { text: "T₁", at: [-0.65, 3.02], tone: "orange", name: "a" }, { text: "T₂", at: [-0.65, 0.42], tone: "blue", name: "d" },
+      { arrow: [[1.1, 3.02], [4.2, 3.02]], name: "one" }, { arrow: [[5.3, 2.45], [5.3, 1]], tone: "purple", name: "two" }, { arrow: [[4.2, 0.42], [2.9, 0.42]], name: "three" }, { arrow: [[0.45, 1], [0.45, 2.45]], tone: "purple", name: "four" },
+      { text: "× 3", at: [5.95, 1.72], tone: "purple", name: "threes" }, { text: "÷ 3", at: [1.1, 1.72], tone: "purple", name: "threes" }, { text: "× 2", at: [2.65, 3.45], name: "twos" }, { text: "÷ 2", at: [3.6, 0.95], name: "twos" },
+    ] },
+    "On the board each volume is a bar, and the purple arrows are the two wrapped strokes, from b to c and from d to a.",
   ], [
     ["P V^γ = P V × V^(γ−1)", "Powers of the same number add: 1 and γ − 1 make γ."],
     ["So T V^(γ−1) stays the same", "P V goes as T, by the gas law. For helium γ − 1 is 2/3. Let it swell to 8 times the volume, and 8 to the power 2/3 is 4. So T falls to a quarter."],
-    ["From b to c: (c/b)^(γ−1) = T₁/T₂", "T has fallen from T₁ to T₂. So V^(γ−1) must have grown by the factor T₁/T₂, to make up for it."],
-    ["From d to a: (d/a)^(γ−1) = T₁/T₂", "Here T climbs from T₂ to T₁, so V^(γ−1) must shrink by the same factor."],
-    ["c/b = d/a", "Both of these strokes go between the same two temperatures. So the first stretches the volume by the same factor as the second shrinks it.", "Compare the last two lines. What do they say about c/b and d/a?"],
-    ["b/a = c/d", "Swap two of them around: multiply both sides by b and divide by d. Try a = 10, b = 20, d = 30, c = 60. Both wrapped strokes change the volume by the factor 3, and both b/a and c/d are 2."],
+    ["From b to c: (c/b)^(γ−1) = T₁/T₂", "T has fallen from T₁ to T₂. So V^(γ−1) must have grown by the factor T₁/T₂, to make up for it.", point("two", "b", "c")],
+    ["From d to a: (d/a)^(γ−1) = T₁/T₂", "Here T climbs from T₂ to T₁, so V^(γ−1) must shrink by the same factor.", point("four", "a", "d")],
+    ["c/b = d/a", "Both of these strokes go between the same two temperatures. So the first stretches the volume by the same factor as the second shrinks it. For the bars on the board this factor is 3.", "Compare the last two lines. What do they say about c/b and d/a?", point("two", "four", "+threes")],
+    ["b/a = c/d", "Swap two of them around: multiply both sides by b and divide by d. Try a = 10, b = 20, d = 30, c = 60, like the bars. Both wrapped strokes change the volume by the factor 3, and both b/a and c/d are 2.", point("one", "three", "+twos", "a", "b", "c", "d")],
   ], "So the two logarithms in Q₁ and Q₂ are the same number. Whatever volumes we chose, they will not matter."),
   work("The rule of the perfect engine", [
     "Now put it together. We have Q₁ = N k T₁ ln(b/a) and Q₂ = N k T₂ ln(c/d), and the two logarithms are equal.",
@@ -157,16 +250,24 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
   graph("The best possible", "Change the temperatures of the hot and the cold side.", "carnot", "With 600 K and 300 K, no engine can turn more than half the heat into work. A hotter hot side helps, a colder cold side helps, and nothing else does. A coal power plant works between roughly 800 K and 300 K. The limit is 62.5 percent, and real ones get roughly 35 to 45. Gas turbines burn much hotter, and the best plants of that kind pass 60."),
   work("Work one through, both ways", [
     "A perfect engine takes in 1200 J at 400 K, and its cold side is at 300 K. How much work do we get? And what happens when we run it backward?",
+    { kind: "pair", names: ["Forward", "Backward"], alt: "Two pictures of the same machine between 400 K and 300 K. Forward, 1200 J come in at 400 K, 300 J go out as work and 900 J go out at 300 K. Backward, 300 J of work go in, 900 J come up from 300 K, and 1200 J go up to 400 K. The arrows are as long as their numbers.",
+      left: { kind: "free", shows: "The engine", parts: [...slab(-1.45, R + 2.45, 2.9, 0.72, "orange", "400 K", "hot"), ...slab(-1.45, -R - 2.57, 2.9, 0.72, "blue", "300 K", "cold"), ...machine({ hot: 2.4, cold: 1.8, work: 0.6, labels: ["1200 J", "900 J", "300 J"] })] },
+      right: { kind: "free", shows: "The heat pump", parts: [...slab(-1.45, R + 2.45, 2.9, 0.72, "orange", "400 K", "hot"), ...slab(-1.45, -R - 2.57, 2.9, 0.72, "blue", "300 K", "cold"), ...machine({ hot: 2.4, cold: 1.8, work: 0.6, labels: ["1200 J", "900 J", "300 J"], back: true })] } },
   ], [
-    ["1200 ÷ 400 = 3 J/K", "Begin on the hot side, since there we know both numbers. This is heat over temperature, in joules per kelvin."],
-    ["3 × 300 = 900 J are thrown out", "Heat over temperature must be the same on the cold side, so 3 J for each kelvin.", "Heat over temperature must be 3 on the cold side too. How much heat goes out there, at 300 K?"],
-    ["1200 − 900 = 300 J of work", "What is left is the work. That is 25 percent of the 1200 J, and the rule says the same: 1 − 300/400 = 0.25."],
-    ["Backward: 300 J of work, 900 J from the cold side, 1200 J to the hot side", "All the arrows are turned around. The machine picks up 900 J at 300 K and delivers 1200 J at 400 K."],
-    ["Each joule of work has brought 1200 ÷ 300 = 4 J of heat", "One of the four is the work itself, and three come from the cold side."],
+    ["1200 ÷ 400 = 3 J/K", "Begin on the hot side, since there we know both numbers. This is heat over temperature, in joules per kelvin.", point("left.hot", "left.in")],
+    ["3 × 300 = 900 J are thrown out", "Heat over temperature must be the same on the cold side, so 3 J for each kelvin.", "Heat over temperature must be 3 on the cold side too. How much heat goes out there, at 300 K?", point("left.cold", "+left.waste")],
+    ["1200 − 900 = 300 J of work", "What is left is the work. That is 25 percent of the 1200 J, and the rule says the same: 1 − 300/400 = 0.25.", point("+left.work")],
+    ["Backward: 300 J of work, 900 J from the cold side, 1200 J to the hot side", "All the arrows are turned around. The machine picks up 900 J at 300 K and delivers 1200 J at 400 K.", point("+right")],
+    ["Each joule of work has brought 1200 ÷ 300 = 4 J of heat", "One of the four is the work itself, and three come from the cold side.", point("right.work", "right.in")],
     ["Q₁/W = T₁ ÷ (T₁ − T₂) = 400 ÷ 100", "That is the efficiency turned upside down. The efficiency is 1 − T₂/T₁, which is the same as (T₁ − T₂)/T₁."],
   ], "The closer the two temperatures, the more heat each joule can carry. For a heat pump that is good news. For an engine it is bad."),
   read("The price of a cold side",
-    "See what the rule asks for: 3 J must be thrown out for each kelvin of the cold side. At 200 K that would be 600 J, and only at absolute zero nothing.",
+    "On the board, the 1200 J that came in are a block. It reaches from absolute zero up to 400 K, and each kelvin of its height is a slice of 3 J.",
+    { kind: "free", shows: "Heat as a block, as high as the temperature of the hot side", alt: "The heat of 1200 J as an upright block that reaches from 0 to 400 kelvins. Each kelvin is a slice of 3 J. It is cut at 300 kelvins, the temperature of the cold side. The part above, 300 J, is the work. The part below, 900 J, is thrown out. A dotted line shows a lower cut at 200 kelvins.", parts: [
+      ...slab(0, 0, 3.3, 3, "blue", "900 J", "lost"), ...slab(0, 3, 3.3, 1, "orange", "300 J", "work"), { line: [[0, 0], [0, 4], [3.3, 4], [3.3, 0]], name: "block" }, { line: [[-0.2, 0], [3.5, 0]], weight: "thick", name: "zero" }, { line: [[0, 3], [3.3, 3]], weight: "thick", name: "cut" }, { line: [[-0.2, 2], [3.5, 2]], dash: true, name: "lower cut" },
+      ...[0, 2, 3, 4].map((t): Part => ({ text: `${100 * t} K`, at: [-0.85, t], name: "scale" })), { text: "work", at: [4.3, 3.5], tone: "orange", name: "work" }, { text: "thrown out", at: [4.75, 1.2], tone: "blue", name: "lost" }, { text: "3 J for each kelvin", at: [1.65, -0.45], name: "width" },
+    ] },
+    "See what the rule asks for: 3 J must be thrown out for each kelvin of the cold side. That is the blue part. At 200 K that would be 600 J, up to the dotted line, and only at absolute zero nothing.",
     "So the loss is not bad building. It is the price of having a cold side that is not at zero."),
   number("An ideal engine works between 500 K and 300 K. What percent of the heat becomes work, at most?", 40, "%", "1 − cold/hot.", "1 − 300/500 = 0.4, or 40 percent."),
   number("A perfect heat pump brings heat from a garden at 270 K into a house at 300 K. How many joules of heat does the house get for each joule of electricity?", 10, "J", "It is the engine backward: Q₁/W = T₁ ÷ (T₁ − T₂).", "300 ÷ 30 = 10. One is the joule you paid for, and nine come from the cold garden. Real heat pumps manage about 2 to 4, which is still much better than a heater."),
@@ -175,13 +276,21 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "Now a mercury thermometer and an alcohol one do not agree exactly between their fixed marks, for the two liquids do not swell in quite the same way. Where one shows 50 degrees, the other shows a little more or less. Which one is right? Each speaks only about its own liquid.",
     "Kelvin saw that Carnot's engine settles it. All perfect engines agree, whatever they are filled with. So let us measure temperature with a perfect engine."),
   work("Two engines in a row", [
-    "Take three places, hot, middle and cold. One perfect engine runs from hot to middle. It drops its waste heat there, and a second one takes up exactly that heat and runs from middle to cold.",
+    "Take three places, hot, middle and cold. One perfect engine runs from hot to middle. It drops its waste heat there, and a second one takes up exactly that heat and runs from middle to cold. (The purple arrows are the work. Here we need only the heats.)",
+    { kind: "free", shows: "Two engines, one below the other", alt: "Three places, one below the other: hot, middle and cold. An engine between hot and middle takes in 600 J and drops 400 J. A second engine, between middle and cold, takes in these 400 J and drops 200 J. From each a purple arrow leads out to the side, the work. The arrows are as long as their numbers. Beside the three places stand the numbers 3, 2 and 1.", parts: [
+      ...slab(-2.2, 0, 4.4, 0.68, "orange", "hot"), ...slab(-2.2, -4.18, 4.4, 0.68, "gold", "middle"), ...slab(-2.2, -7.36, 4.4, 0.68, "blue", "cold"),
+      { circle: [0, -2], r: 0.5, fill: true, tone: "gold", name: "first" }, { circle: [0, -5.68], r: 0.5, fill: true, tone: "gold", name: "second" },
+      { arrow: [[0, 0], [0, -1.5]], tone: "orange", weight: "thick", name: "first, ends" }, { arrow: [[0, -2.5], [0, -3.5]], tone: "blue", weight: "thick", name: "first" }, { arrow: [[0, -4.18], [0, -5.18]], tone: "orange", weight: "thick", name: "second" }, { arrow: [[0, -6.18], [0, -6.68]], tone: "blue", weight: "thick", name: "second, ends" },
+      { text: "600 J", at: [-1.2, -0.75], tone: "orange", name: "first, ends" }, { text: "400 J", at: [-1.2, -3], tone: "blue", name: "first" }, { text: "400 J", at: [-1.2, -4.68], tone: "orange", name: "second" }, { text: "200 J", at: [-1.2, -6.28], tone: "blue", name: "second, ends" },
+      ...([[-2, "first"], [-5.68, "second"]] as const).flatMap(([y, name]): Part[] => [{ arrow: [[0.5, y], [1, y]], tone: "purple", weight: "thick", name }, { text: "work", at: [1.75, y], tone: "purple", name }]),
+      { text: "3", at: [-2.7, 0.34], name: "numbers" }, { text: "2", at: [-2.7, -3.84], name: "numbers" }, { text: "1", at: [-2.7, -7.02], name: "numbers" },
+    ] },
   ], [
-    ["The first: 600 J in, 400 J out. The ratio is 1.5", "These are made-up numbers. But any other perfect engine between these two places must have the same ratio."],
-    ["The second: 400 J in, 200 J out. The ratio is 2", "It takes up just what the first one has dropped."],
-    ["The two together: 600 J in, 200 J out. The ratio is 3", "The middle place got 400 J and gave 400 J, so nothing has changed there. The two together are again a perfect engine, from hot to cold."],
+    ["The first: 600 J in, 400 J out. The ratio is 1.5", "These are made-up numbers. But any other perfect engine between these two places must have the same ratio.", point("first")],
+    ["The second: 400 J in, 200 J out. The ratio is 2", "It takes up just what the first one has dropped.", point("second")],
+    ["The two together: 600 J in, 200 J out. The ratio is 3", "The middle place got 400 J and gave 400 J, so nothing has changed there. The two together are again a perfect engine, from hot to cold.", point("ends", "hot", "cold")],
     ["1.5 × 2 = 3", "Hot to middle, times middle to cold, is hot to cold. It must always come out like this, because the heat in the middle cancels: 600/400 × 400/200 = 600/200.", "How do you get the 3 from the 1.5 and the 2?"],
-    ["Give the cold place the number 1, the middle one 2, and the hot one 3", "For each place we take the ratio of its heat to the heat of the cold one: 400/200 and 600/200. Then hot to middle is 3/2 = 1.5. We need not measure it again. It is already in the two numbers."],
+    ["Give the cold place the number 1, the middle one 2, and the hot one 3", "For each place we take the ratio of its heat to the heat of the cold one: 400/200 and 600/200. Then hot to middle is 3/2 = 1.5. We need not measure it again. It is already in the two numbers.", point("+numbers", "hot", "middle", "cold")],
   ], "So the ratios of the heats fit together. That works only if each place has a number of its own, and the ratio of the heats is the ratio of two such numbers."),
   read("Call that number the temperature",
     "So let us call that number the temperature. Run a perfect engine between two places and measure the heats. Define the temperatures so that",
@@ -196,6 +305,11 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
   number("You have no thermometer, only a perfect engine. It takes 500 J of heat from a place at 300 K and leaves 400 J at an unknown cold place. What is the temperature there?", 240, "K", "The temperatures are to each other as the heats: T₁/T₂ = Q₁/Q₂.", "300 × 400/500 = 240 K, which is 33 degrees below freezing. No mercury and no gas came into it, only heat."),
   read("Entropy",
     "For a perfect engine, Q₁/T₁ goes in and Q₂/T₂ comes out, and the two are equal. In our example 1200 J went in at 400 K, and 900 J came out at 300 K. The heat became less. But 3 J/K went in and 3 J/K came out.",
+    { kind: "free", shows: "The two heats of the perfect engine as blocks", alt: "Two blocks. The heat that goes in, 1200 J, is 400 kelvins high and 3 joules per kelvin wide. The heat that comes out, 900 J, is only 300 kelvins high, but it is also 3 joules per kelvin wide.", parts: [
+      ...slab(0, 0, 3.4, 4, "orange", "1200 J", "in"), ...slab(6.2, 0, 3.4, 3, "blue", "900 J", "out"), { line: [[0, 0], [9.6, 0]], weight: "thick", name: "zero" }, { text: "goes in", at: [1.7, 4.5], tone: "orange", name: "in" }, { text: "comes out", at: [7.9, 3.45], tone: "blue", name: "out" },
+      { span: [[0, 0], [0, 4]], away: 13, label: "400 K", tone: "orange", name: "in" }, { span: [[6.2, 0], [6.2, 3]], away: 13, label: "300 K", tone: "blue", name: "out" }, { span: [[0, 0], [3.4, 0]], away: -15, label: "3 J/K", name: "entropy" }, { span: [[6.2, 0], [9.6, 0]], away: -15, label: "3 J/K", name: "entropy" },
+    ] },
+    "On the board each heat is a block, as high as its temperature. One block is lower than the other, but both are equally wide.",
     "So here is something that is not lost, though heat is. Call it entropy, S. When a body takes in a little heat ΔQ gently, at temperature T, its entropy grows by",
     "ΔS = ΔQ/T",
     "Joules per kelvin is the unit. In words: heat brings entropy along, and the colder the place where it goes in, the more it brings. When a body gives heat away, ΔQ is below zero, and its entropy shrinks."),
@@ -218,11 +332,17 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "Now a trick. The second law speaks of heat from a single temperature. So let one big store of heat, kept at 1 kelvin, supply all of it. Between the store and the body we put little perfect engines, running forward or backward as needed. Each one brings the bit ΔQ to the body at just the temperature T that the body has at this moment."),
   work("One loop, in numbers", [
     "Suppose a body could go around a loop in which it takes in 1200 J at 400 K, gives out only 600 J at 300 K, and turns the rest into work. (Our perfect engine had to give out 900 J.) Let the store at 1 kelvin deal with this heat. What has the store lost in the end?",
+    { kind: "free", shows: "A body, a store of heat, and two little engines between them", rough: "The arrows are not as long as their numbers.", alt: "A body above and a store at 1 K below, with two little engines between them. On the left 3 J come up out of the store into one engine, and 1200 J go up from it into the body, at 400 K. On the right 600 J come down out of the body, at 300 K, into the other engine, and 2 J go down from it into the store. Purple arrows show the work: it goes into the engine on the left, and it comes out of the engine on the right and out of the body.", parts: [
+      ...slab(0, 4.2, 6.4, 0.75, "gold", "body"), ...slab(0, -0.75, 6.4, 0.75, "blue", "store at 1 K", "store"),
+      { circle: [1.5, 1.75], r: 0.5, fill: true, tone: "gold", name: "pump" }, { arrow: [[1.5, 0], [1.5, 1.25]], tone: "orange", name: "pump, drawn", weight: "thick" }, { arrow: [[1.5, 2.25], [1.5, 4.2]], tone: "orange", name: "delivered, pump", weight: "thick" }, { text: "3 J", at: [0.9, 0.6], tone: "orange", name: "pump, drawn" }, { text: "1200 J\nat 400 K", at: [0.3, 3.2], tone: "orange", name: "delivered, pump" },
+      { circle: [4.9, 1.75], r: 0.5, fill: true, tone: "gold", name: "engine" }, { arrow: [[4.9, 4.2], [4.9, 2.25]], tone: "blue", name: "engine, given", weight: "thick" }, { arrow: [[4.9, 1.25], [4.9, 0]], tone: "blue", name: "engine, returned", weight: "thick" }, { text: "2 J", at: [5.5, 0.6], tone: "blue", name: "engine, returned" }, { text: "600 J\nat 300 K", at: [6.1, 3.2], tone: "blue", name: "engine, given" },
+      { arrow: [[2.95, 1.75], [2, 1.75]], tone: "purple", weight: "thick", name: "pump, work" }, { text: "work", at: [2.55, 1.25], tone: "purple", name: "pump, work" }, { arrow: [[4.4, 1.75], [3.45, 1.75]], tone: "purple", weight: "thick", name: "engine, work" }, { text: "work", at: [3.85, 1.25], tone: "purple", name: "engine, work" }, { arrow: [[3.2, 4.2], [3.2, 3.25]], tone: "purple", weight: "thick", name: "work" }, { text: "work", at: [3.2, 2.85], tone: "purple", name: "work" },
+    ] },
   ], [
-    ["1200 ÷ 400 = 3 J leave the store", "A little engine, run backward as a heat pump, delivers the 1200 J at 400 K. Heat over temperature is the same on both sides of it, and on the side of the store the temperature is 1. So it draws only 3 J there. The rest is put in as work."],
-    ["600 ÷ 300 = 2 J come back to the store", "Another little engine runs forward. It takes up the 600 J at 300 K and drops 2 J into the store, and the rest comes out as work.", "The body gives out 600 J at 300 K. How much of it reaches the store?"],
-    ["The store has lost 1 J, and nothing else has changed", "The body is back in its first state, and the engines have made whole rounds."],
-    ["So 1 J of heat has become work", "Energy is conserved, so it can be nowhere else. You can check it: the body gives 600 J of work and the second engine 598 J, and the first one needs 1,197 J. That leaves 1 J."],
+    ["1200 ÷ 400 = 3 J leave the store", "On the board this is the left side. A little engine, run backward as a heat pump, delivers the 1200 J at 400 K. Heat over temperature is the same on both sides of it, and on the side of the store the temperature is 1. So it draws only 3 J there. The rest is put in as work, the purple arrow.", point("pump", "+drawn")],
+    ["600 ÷ 300 = 2 J come back to the store", "Another little engine runs forward. It takes up the 600 J at 300 K and drops 2 J into the store, and the rest comes out as work.", "The body gives out 600 J at 300 K. How much of it reaches the store?", point("engine", "+returned")],
+    ["The store has lost 1 J, and nothing else has changed", "The body is back in its first state, and the engines have made whole rounds.", point("store", "drawn", "returned")],
+    ["So 1 J of heat has become work", "Energy is conserved, so it can be nowhere else. You can check it: the body gives 600 J of work and the second engine 598 J, and the first one needs 1,197 J. That leaves 1 J.", point("work")],
     ["The second law forbids it", "It is heat from a single temperature, turned into work with no other change. So there can be no such loop."],
   ], "It was enough to look at the 3 and the 2. They are the sizes of ΔQ/T for the two bits of heat, and their sum, 3 − 2, was not zero."),
   work("Around the loop, with one store", [
@@ -235,21 +355,34 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     ["So it is exactly zero", "It cannot be more and it cannot be less."],
   ], "In words: around any closed loop of gentle steps, as much ΔQ/T goes in as comes out. For Carnot's loop we knew that. Now we know it for every loop."),
   read("From the loop to the state",
-    "Now go from A to B by one gentle path and back by another. That is a loop, so the total is zero. What the first path adds, the way back takes away. And the way back is just the second path with all signs turned around. So both paths from A to B give the same sum.",
+    "Now go from A to B by one gentle path, the orange one on the board, and back by another, the blue one. That is a loop, so the total is zero. What the first path adds, the way back takes away. And the way back is just the second path with all signs turned around. So both paths from A to B give the same sum.",
+    { kind: "free", shows: "Two paths between the states A and B", alt: "A map of the states of a gas, with the volume to the right and the temperature upward. A and B are two places on it. An orange path leads from A up and over to B, and a blue path leads from B back to A by another way, farther down.", parts: [
+      { arrow: [[0, 0], [6.2, 0]], weight: "thin", name: "axes" }, { arrow: [[0, 0], [0, 3.9]], weight: "thin", name: "axes" }, { text: "volume", at: [5.3, -0.38], name: "axes" }, { text: "temperature", at: [1.35, 3.95], name: "axes" },
+      { arrow: bent([1, 0.9], [5, 2.9], 0.9), tone: "orange", weight: "thick", name: "first" }, { arrow: bent([5, 2.9], [1, 0.9], -0.9), tone: "blue", weight: "thick", name: "second" }, { dot: [1, 0.9], size: 1.7, label: "A", side: "left", name: "A" }, { dot: [5, 2.9], size: 1.7, label: "B", side: "right", name: "B" },
+    ] },
     "That is what allows us to say that a body has a certain entropy. We need not ask how it got there.",
     "You may think of S as the heat its state would have cost if every bit had been drawn from a store at 1 kelvin."),
   ask("You bring a gas from state A to state B by two different gentle paths. What must be the same for both?", 2, [["The heat that goes in", "Heat depends on the path. If the gas does more work on the way, it needs more heat to end up in the same state."], ["The work that the gas does", "Work is pressure times change of volume. A path at higher pressure gives more work between the same two states."], ["The change in internal energy and the sum of all the ΔQ/T", "Right. Energy and entropy belong to the state. Heat and work belong to the way you took."]]),
   read("It only goes up",
     "In a perfect engine the total entropy of everything stays the same. What the hot place loses, the cold place gets. What about a real process?",
     "Let heat ΔQ leak from a hot thing at T₁ to a cold one at T₂. The hot one loses ΔQ/T₁. The cold one gains ΔQ/T₂. That is more, because T₂ is smaller. So the total has grown. Take 1,000 J that leak from 500 K to 250 K. The hot thing loses 2 J/K and the cold one gains 4 J/K. So there are 2 J/K more in the world than before. Nobody brought them. They were made on the way.",
+    { kind: "free", shows: "The same heat as a block, where it leaves and where it arrives", alt: "The same 1,000 J of heat, drawn twice as a block. Where it leaves the hot thing it is 500 kelvins high and 2 joules per kelvin wide. Where it arrives in the cold thing it is 250 kelvins high and 4 joules per kelvin wide. Both blocks have the same area.", parts: [
+      ...slab(0, 0, 3, 5, "orange", "1,000 J", "hot"), ...slab(6.1, 0, 6, 2.5, "blue", "1,000 J", "cold"), { line: [[0, 0], [12.1, 0]], weight: "thick", name: "zero" }, { arrow: [[3.4, 4.1], [7.2, 4], [9.1, 2.8]], smooth: true, weight: "thick", name: "leak" },
+      { span: [[0, 0], [0, 5]], away: 13, label: "500 K", tone: "orange", name: "hot" }, { span: [[6.1, 0], [6.1, 2.5]], away: 13, label: "250 K", tone: "blue", name: "cold" }, { span: [[0, 0], [3, 0]], away: -15, label: "2 J/K", tone: "orange", name: "hot" }, { span: [[6.1, 0], [12.1, 0]], away: -15, label: "4 J/K", tone: "blue", name: "cold" },
+    ] },
+    "On the board this heat is a block, as high as the temperature and as wide as the entropy it brings. The area is the same both times, for it is the same heat. But where it arrives, the block is only half as high, so it must be twice as wide.",
     "Friction does the same: work goes in, heat appears, entropy grows. Work brings no entropy along, but the heat that it turns into does."),
   work("Could a clever process do the opposite?", [
     "We have two examples in which the entropy grows. That does not prove that it must always grow. So let a sealed-off body go from A to B in any rough way: stir it, shake it, let something in it burst. Can B have less entropy than A?",
+    { kind: "free", shows: "The rough way from A to B and the gentle way back", alt: "Two states, A on the left and B on the right. A wavy orange arrow, the rough way, leads from A to B. A smooth blue arrow, the gentle way, leads from B back to A.", parts: [
+      { dot: [0, 0], size: 1.8, label: "A", side: "left", name: "A" }, { dot: [6, 0], size: 1.8, label: "B", side: "right", name: "B" }, { wave: [[0.3, 0.25], [5.8, 0.25]], waves: 7, high: 0.32, tip: true, tone: "orange", name: "rough" }, { text: "rough", at: [3, 0.95], tone: "orange", name: "rough" },
+      { arrow: bent([5.75, -0.35], [0.25, -0.35], -0.95), tone: "blue", weight: "thick", name: "gentle" }, { text: "gentle", at: [3, -1.75], tone: "blue", name: "gentle" },
+    ] },
   ], [
-    ["Bring it gently back from B to A", "With our little engines and the store at 1 kelvin, as before."],
-    ["The store has given only the sum of the ΔQ/T on the way back", "The rough part drew nothing from it. The body was sealed off, so no heat came in or went out."],
+    ["Bring it gently back from B to A", "With our little engines and the store at 1 kelvin, as before.", point("+gentle")],
+    ["The store has given only the sum of the ΔQ/T on the way back", "The rough part drew nothing from it. The body was sealed off, so no heat came in or went out.", point("rough", "gentle")],
     ["This sum is zero or less", "The body is back at A. If the store had given up heat, then heat from one temperature would have become work, with no other change. Less than zero is allowed: then work has been turned into heat in the store, as in friction. And we cannot run this loop backward, because one part of it was rough.", "The body and the engines are as they were. What would it mean if the store had given up heat?"],
-    ["This sum is the entropy of A minus the entropy of B", "The way back was gentle. So there the sum of the ΔQ/T is the change in entropy."],
+    ["This sum is the entropy of A minus the entropy of B", "The way back was gentle. So there the sum of the ΔQ/T is the change in entropy.", point("gentle", "A", "B")],
     ["So B has at least as much entropy as A", "The difference is zero or less."],
   ], "It cannot have gone down. And the sealed-off body may be as large as you like. Put everything that takes part into it, and the law holds for the whole."),
   read("Both laws in one breath",
@@ -257,17 +390,24 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "Notice how different the two are. Energy cannot be made and cannot be destroyed. Entropy cannot be destroyed either, but it can be made. Every leak of heat and every bit of friction makes some, and nothing brings the total down again."),
   work("What waste costs", [
     "Growth of entropy is what we pay for being wasteful. How much do we pay? Compare a perfect engine with one that has some friction or a leak. Both take the heat Q₁ in at T₁, and T₂ is the coldest place we have.",
+    { kind: "free", shows: "The heat Q₁ as a block, and the extra strip of the wasteful engine", alt: "The heat Q₁ as a block, as high as T₁ and as wide as Q₁ divided by T₁. It is cut at the height T₂. The part above the cut is the work of the perfect engine, and the part below is the heat it throws out. The wasteful engine makes the extra entropy delta S. So one more strip stands beside the lower part. It is as high as T₂ and as wide as delta S.", parts: [
+      ...slab(0, 0, 3.6, 3, "blue", "thrown out", "out"), ...slab(0, 3, 3.6, 1.1, "gold", "work", "work"), { line: [[0, 0], [0, 4.1], [3.6, 4.1], [3.6, 0]], name: "block" }, { line: [[0, 3], [3.6, 3]], weight: "thick", name: "cut" },
+      { line: [[3.6, 0], [4.4, 0], [4.4, 3], [3.6, 3]], closed: true, fill: true, tone: "orange", name: "extra" }, { text: "T₂ ΔS", at: [5.05, 1.6], tone: "orange", name: "loss" }, { span: [[3.6, 0], [4.4, 0]], away: -13, label: "ΔS", tone: "orange", name: "extra" },
+      { line: [[-0.3, 0], [4.8, 0]], weight: "thick", name: "zero" }, { text: "T₁", at: [-0.5, 4.1], name: "scale" }, { text: "T₂", at: [-0.5, 3], name: "scale" }, { span: [[0, 0], [3.6, 0]], away: -13, label: "Q₁/T₁", name: "width" },
+    ] },
+    "On the board heat is a block again, as high as its temperature and as wide as its entropy. The perfect engine cuts it at T₂. What lies above the cut becomes work, and what lies below is thrown out.",
   ], [
-    ["Into both engines comes the entropy Q₁/T₁, and the wasteful one makes an extra ΔS", "That is what friction and leaks do."],
-    ["So it must throw out Q₁/T₁ + ΔS", "An engine comes back to its first state after each round, and entropy belongs to the state. So it can keep none.", "Can the engine keep the extra entropy to itself?"],
-    ["Heat thrown out: T₂ × (Q₁/T₁ + ΔS)", "Entropy leaves with heat, and heat is T₂ times the entropy."],
-    ["That is T₂ ΔS more than the perfect engine", "The perfect engine throws out only T₂ × Q₁/T₁."],
+    ["Into both engines comes the entropy Q₁/T₁, and the wasteful one makes an extra ΔS", "That is what friction and leaks do. So its block gets wider.", point("width", "+extra")],
+    ["So it must throw out Q₁/T₁ + ΔS", "An engine comes back to its first state after each round, and entropy belongs to the state. So it can keep none.", "Can the engine keep the extra entropy to itself?", point("width", "extra")],
+    ["Heat thrown out: T₂ × (Q₁/T₁ + ΔS)", "Entropy leaves with heat, and heat is T₂ times the entropy.", point("out", "extra")],
+    ["That is T₂ ΔS more than the perfect engine", "The perfect engine throws out only T₂ × Q₁/T₁. The orange strip is the difference.", point("extra", "+loss")],
     ["So it gives T₂ ΔS less work", "Both took in the same heat. What goes out as heat cannot be work."],
   ], "If a process makes an extra entropy ΔS, and your coldest place is at T₂, then T₂ ΔS is the work you could have had and did not get. The energy is still there. But it now lies in the cold place, where no engine can use it."),
   number("1200 J of heat leak from a block at 400 K to one at 300 K. (Both are so big that they stay at those temperatures.) By how much does the total entropy grow?", 1, "J/K", "The cold one gains 1200/300. The hot one loses 1200/400.", "4 − 3 = 1 J/K. Our perfect engine got 300 J of work out of the same 1200 J, and that is just T₂ times ΔS. Here that chance is gone."),
   graph("Why it stops in the middle", "Two copper blocks of 10 kg touch. Heat goes from the hot one to the cold one. The curve is the change in their total entropy.", "blockentropy", "The curve climbs, reaches a top and falls. Each joule takes 1/T from the entropy of the hot block and gives 1/T to the cold one. As long as the cold one is colder, it gains more than the other loses. But the hot block cools and the cold one warms, so the gain gets smaller and smaller. The heat flows as long as the entropy can grow, and stops at the top, where both blocks have the same temperature. To go on, the entropy would have to shrink. So equal temperature is nothing special that we have to add. It is just the top of the hill."),
   read("Growth with no heat at all",
     "Take a box with a wall in the middle, gas on the left, nothing on the right. Pull out the wall. The gas rushes over.",
+    { kind: "pair", names: ["With the wall", "Without it"], left: { kind: "gas", count: 18, apart: true }, right: { kind: "gas", count: 18 }, alt: "Two pictures of a box with 18 atoms. With the wall all of them are in the left half, and the right half is empty. Without it they are spread over the whole box." },
     "What has changed? It has pushed against nothing, so it has done no work. No heat came in. So by the first law its energy is the same. The energy of a thin gas depends only on its temperature, so the temperature is the same as before. Only the volume is larger.",
     "What about the entropy? Do not say that Q is zero, so ΔS is zero. The rule ΔS = ΔQ/T is only for gentle, reversible steps, and this was a stampede. You cannot turn it around with a tiny change."),
   read("Find a gentle path",
@@ -277,8 +417,11 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "So much has the entropy of the gas grown, in the stampede too."),
   read("The same end, but not the same world",
     "The gas ends up in the same state both ways. But look at the rest of the world.",
-    "In the gentle way the heat came from a warm place. That place lost just as much entropy as the gas gained. So the total did not grow. In the stampede nothing else lost any entropy. So all of N k ln 2 was newly made.",
-    "And we pay for it. The gentle way would have given us the work N k T ln 2. The stampede gave nothing."),
+    { kind: "pair", names: ["The gentle way", "The stampede"], alt: "Two boxes with the same gas. In both it has swollen from the left half, up to a dotted line, over the whole box. On the left the box stands on a warm place. An orange arrow, heat, leads from there into the gas, and a purple arrow, work, leads out from the piston. On the right there is only the box, with no heat and no work.",
+      left: { kind: "free", shows: "The gentle way", parts: [...slab(0, 0, 2.8, 1.5, "blue", "", "gas"), { line: [[0, 1.5], [0, 0], [2.8, 0]], name: "box" }, { line: [[0, 1.5], [2.8, 1.5]], name: "box" }, { line: [[1.4, 0], [1.4, 1.5]], dash: true, name: "start" }, { line: [[2.8, 0], [2.8, 1.5]], tone: "gold", weight: "thick", name: "piston" }, ...slab(0, -0.75, 2.8, 0.65, "orange", "warm place", "warm"), { arrow: [[0.45, -0.1], [0.45, 0.8]], tone: "orange", weight: "thick", name: "heat" }, { text: "heat", at: [0.75, 1.1], tone: "orange", name: "heat" }, { arrow: [[2.9, 0.75], [3.8, 0.75]], tone: "purple", weight: "thick", name: "work" }, { text: "work", at: [3.4, 1.15], tone: "purple", name: "work" }] },
+      right: { kind: "free", shows: "The stampede", parts: [...slab(0, 0, 2.8, 1.5, "blue", "", "gas"), { line: [[0, 0], [2.8, 0], [2.8, 1.5], [0, 1.5]], closed: true, name: "box" }, { line: [[1.4, 0], [1.4, 1.5]], dash: true, name: "start" }] } },
+    "In the gentle way the heat came from a warm place, the orange arrow. That place lost just as much entropy as the gas gained. So the total did not grow. In the stampede nothing else lost any entropy. So all of N k ln 2 was newly made.",
+    "And we pay for it. The gentle way would have given us the work N k T ln 2, the purple arrow. The stampede gave nothing."),
   number("One mole of gas has N k = 8.31 J/K, and ln 2 = 0.693. It rushes into an empty box and doubles its volume. By how much does its entropy grow?", 5.76, "J/K", "N k times ln 2.", "8.31 × 0.693 = 5.76 J/K. At 300 K this means 1,730 J of work that nobody caught."),
   ask("Water in a freezer turns to ice, and its entropy goes down. Does that break the second law?", 1, [["Yes, but only a little, because the ice is cold", "The law makes no allowance for small amounts. Look for what else has changed."], ["No, the freezer gives more entropy to the kitchen than the water lost", "Right. The law is about the total. The grille at the back throws out the water's heat and the motor's work as well."], ["No, the law does not hold for freezing", "It holds for everything. You only have to count everything."]]),
   read("The bottom of the scale",
@@ -291,6 +434,10 @@ export const LESSON = lesson("laws-of-thermodynamics", "The laws of thermodynami
     "And glass, which froze in a muddle, keeps some entropy however cold we make it. That is why the law speaks of an orderly state."),
   read("Never quite zero",
     "The third law has one more consequence: you can come as near to absolute zero as you like, but never quite reach it.",
-    "How do you cool something when there is nothing colder to touch it with? As Carnot's gas did. First squeeze it while it can still give off heat, and its entropy goes down. Then wrap it up and let it swell. Its entropy stays, and it cools. But near zero a squeeze hardly changes the entropy any more. So there is less and less to gain in the first step, and every round of cooling takes out less than the one before.",
+    "How do you cool something when there is nothing colder to touch it with? As Carnot's gas did. First squeeze it while it can still give off heat, and its entropy goes down. On the board that is a step straight down, from the curve for much room to the one for little room. Then wrap it up and let it swell. Its entropy stays, and it cools. That is a step to the left.",
+    { kind: "curves", x: [0, 2.3], y: [0, 1.5], names: ["temperature", "entropy"], alt: "A graph of the entropy against the temperature, with two curves. The upper one is for a gas with much room, the lower one for the same gas squeezed into little room. Both go down to nothing at absolute zero, so they come together there. A staircase leads down between them, one step down and one to the left in turn. Its steps get smaller and smaller and never reach zero.",
+      curves: [{ of: "2 x / (1 + x)", tone: "blue", name: "much room" }, { of: "x / (1 + x)", tone: "gold", name: "little room" }], ticks: { x: [[0, "0"]] },
+      also: [...STAIRS.flatMap(([a, b, c]): Part[] => [{ arrow: [a, b], tone: "orange", name: "squeeze" }, { arrow: [b, c], tone: "purple", name: "swell" }]), { text: "much room", at: [1.05, 1.32], tone: "blue", name: "much room" }, { text: "little room", at: [1.6, 0.46], tone: "gold", name: "little room" }] },
+    "But near zero a squeeze hardly changes the entropy any more: there the two curves come together. So there is less and less to gain in the first step, and every round of cooling takes out less than the one before.",
     "Clouds of atoms have been brought below a billionth of a degree above it. But never to zero."),
 ], ["First law: ΔU = Q + W. Heat and work are two ways of moving energy.", "Second law: heat at a single temperature cannot all become work, and never flows from cold to hot by itself.", "All reversible engines between two temperatures are equally good, and none is better.", "Q₁/T₁ = Q₂/T₂, so at most the share 1 − T₂/T₁ of the heat becomes work.", "That rule also defines temperature, without any special substance.", "Entropy changes by ΔQ/T in a gentle step and belongs to the state, whatever the path. Overall it never goes down.", "At absolute zero the entropy of an orderly body is zero, and no cooling ever quite gets there."]);

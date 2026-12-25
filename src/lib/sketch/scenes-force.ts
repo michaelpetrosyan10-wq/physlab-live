@@ -60,7 +60,7 @@ export function arrows(p: Of<"arrows">): Scene {
   specs.forEach((spec, i) => {
     const { from, to } = ends[i];
     points[names[i]] = to;
-    if (twoWays && p.chain) pieces.push({ line: [[0, 0], sub(to, from)], dash: true, tone: spec.tone ?? MIXED[i % 5], name: names[i] }, { line: [sub(to, from), total], ...CONSTRUCTION, ...(specs.length === 2 && { tone: specs[1 - i].tone ?? MIXED[1 - i] }) });
+    if (twoWays && p.chain) pieces.push({ line: [[0, 0], sub(to, from)], dash: true, tone: spec.tone ?? MIXED[i % 5], name: names[i] }, { line: [sub(to, from), total], ...CONSTRUCTION, ...(specs.length === 2 && { tone: specs[1 - i].tone ?? MIXED[1 - i], name: names[1] }) });
     pieces.push({ arrow: [from, to], label: spec.label, name: names[i], tone: spec.tone ?? (p.sum || p.split || specs.length > 1 ? MIXED[i % 5] : "orange") });
   });
   const words = specs.map((spec) => {
@@ -90,7 +90,8 @@ export function arrows(p: Of<"arrows">): Scene {
       const [a, b] = [dot(way, u), dot(way, v)];
       const [along, across] = p.split.labels ?? ["", ""];
       const [endA, endB] = [add(from, u, a), add(from, v, b)];
-      pieces.push({ line: [endA, to, endB], ...CONSTRUCTION });
+      // Each dotted line belongs to the part it ends on, so it comes and goes with it.
+      if (Math.abs(a) > 1e-6 && Math.abs(b) > 1e-6) pieces.push({ line: [endA, to], ...CONSTRUCTION, name: "along" }, { line: [to, endB], ...CONSTRUCTION, name: "across" });
       if (Math.abs(a) > 1e-6) pieces.push({ arrow: [from, endA], label: along, name: "along", tone: "blue" });
       if (Math.abs(b) > 1e-6) pieces.push({ arrow: [from, endB], label: across, name: "across", tone: "gold" });
       Object.assign(points, { along: endA, across: endB });

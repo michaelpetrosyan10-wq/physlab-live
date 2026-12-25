@@ -1,42 +1,131 @@
-import { ask, graph, lab, lesson, number, read, work } from "../write";
+import type { Of, Part, Sketch } from "../sketch";
+import { ask, graph, lab, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("lenses", "Lenses", "How do you make all the light meet at one point?", "Learn how lenses and curved mirrors focus light, using least time, ray diagrams, the lens formula and the limits of sharpness.", 137, [
-  read("Making every path equal", "The last lesson ended with a recipe. To focus light from one point onto another, every path between them must take the same time. The straight one through the middle is shortest, so we delay the light there by putting more glass in the way. Toward the edges, where the path is longer, the glass gets thinner.",
+type At = [number, number];
+/** A round face from the side. Its tip is at x, and at the height h it has fallen back by h²/(2r). With r below 0 it bulges to the right. */
+const face = (x: number, r: number, top: number): At[] => Array.from({ length: 25 }, (_, i) => top * (i / 12 - 1)).map((h) => [x + (h * h) / (2 * r), h]);
+/** The outline of a thin lens, so thick on each side of x, and pointed at the height `top`. */
+const glass = (x: number, thick: number, top: number): At[] => [...face(x - thick, (top * top) / (2 * thick), top), ...face(x + thick, -(top * top) / (2 * thick), top).reverse()];
+const lensAt = (x: number, thick: number, top: number, name = "lens"): Part => ({ line: glass(x, thick, top), closed: true, fill: true, tone: "blue", weight: "thin", name });
+
+/** The face that sends a level beam to a point exactly, for n = 1.5 and f = 10: 2.25 h² + 1.25 x² = 15 x. `deep` is x at the height h. */
+const deep = (h: number) => (15 - Math.sqrt(225 - 11.25 * h * h)) / 2.5;
+const EXACT = Array.from({ length: 25 }, (_, i) => ((i / 12 - 1) * 74 * Math.PI) / 180).map((a): At => [6 - 6 * Math.cos(a), Math.sqrt(20) * Math.sin(a)]);
+
+/** A pencil, 3 cm tall, 30 cm in front of a lens with f = 10 cm, on its axis. Heights are drawn four times as large as distances. */
+const PENCIL: Part[] = [{ line: [[-31.5, 0], [19, 0]], tone: "quiet", weight: "thin", name: "axis" }, lensAt(0, 1.7, 13.2)];
+const FOCI: Part[] = [{ dot: [-10, 0], label: "F", side: "below", name: "focus" }, { dot: [10, 0], name: "focus" }, { text: "F", at: [8.3, -2.6], name: "focus" }];
+const HEIGHTS = "The heights are drawn four times too large.";
+
+/** A lamp and two lenses, one behind the other, for the light that comes to the second. */
+const TWO_LENSES = (second: number): Part[] => [
+  { line: [[-15, 0], [35, 0]], tone: "quiet", weight: "thin", name: "axis" }, lensAt(0, 1.1, 8), lensAt(second, 1.1, 8), { line: [[0, 6], [-14, 0], [0, -6]], tone: "orange", name: "rays" }, { thing: "lamp", at: [-14, 0], size: 4.5 },
+];
+
+/** A ball of glass with radius 1 and n = 1.5, and a level ray that comes in at the height 0.4. */
+const BALL: Part[] = [
+  { circle: [0, 0], r: 1, fill: true, tone: "blue", name: "ball" }, { line: [[-1.6, 0], [2.1, 0]], tone: "quiet", weight: "thin", name: "axis" }, { dot: [0, 0], tone: "quiet", size: 0.9, name: "center" },
+  { line: [[-1.6, 0.4], [-0.9165, 0.4]], tone: "orange", name: "in" }, { line: [[-0.9165, 0.4], [0.9905, 0.1385]], tone: "orange", name: "inside" }, { line: [[-0.9165, 0.4], [-0.9165, 0]], tone: "ink", weight: "thin", label: "h", side: "right", name: "h" },
+];
+
+/** Two points a distance 2 apart, and their rays to the right (1) or left (−1) edge of a lens far above, 40 degrees off the upright. */
+const twoPoints = (way: 1 | -1): Of<"free"> => {
+  const [s, c] = [Math.sin((40 * Math.PI) / 180), Math.cos((40 * Math.PI) / 180)], from = way > 0 ? 0 : 2;
+  const ray = (x: number): Part => ({ arrow: [[x, 0], [x + 3 * s * way, 3 * c]], tone: "blue", weight: "thin", name: "rays" });
+  return { kind: "free", shows: `Two points side by side, each with a ray that leans over to the ${way > 0 ? "right" : "left"}. The ray of the ${way > 0 ? "first" : "second"} point has the longer way, by d sin a`, points: { from: [from, 0], other: [2 - from, 0], foot: [from + 2 * s * s * way, 2 * s * c], up: [2 - from, 2] }, parts: [
+    { line: [[-0.7, 0], [2.7, 0]], tone: "quiet", weight: "thin", name: "row" }, ray(0), ray(2), { line: "from foot", tone: "orange", weight: "thick", label: "d sin a", side: way > 0 ? "left" : "right", name: "extra" }, { line: "other foot", dash: true, tone: "ink", name: "square" }, { angle: "other foot from", name: "square" },
+    { line: "other up", dash: true, tone: "quiet", name: "angle" }, { angle: ["up", "other", [2 - from + s * way, c]], label: "a", name: "angle" }, { dot: [0, 0], tone: "ink", size: 1.4, name: "points" }, { dot: [2, 0], tone: "ink", size: 1.4, name: "points" }, { span: [[0, -0.35], [2, -0.35]], label: "d", side: "below", name: "d" },
+  ] };
+};
+
+/** One face of glass from close by. `way` is 1 when it bulges toward the light and −1 when it bulges away from it. */
+const bulging = (way: 1 | -1): Of<"free"> => ({ kind: "free", shows: way > 0 ? "A face of glass that bulges toward the lamp. At the height h it lies behind its tip" : "A face of glass that is hollow toward the lamp. At the height h it lies in front of its tip", points: { tip: [0, 0], foot: [2.2 * way, 0], P: [2.2 * way, 6] }, parts: [
+  { line: [...face(0, 8.18 * way, 7.6), [6.6, 7.6], [6.6, -7.6]], closed: true, fill: true, tone: "blue", weight: "none", name: "glass" }, { line: face(0, 8.18 * way, 7.6), tone: "blue", name: "glass" },
+  { arrow: [[-6.5, 0], [6.2, 0]], tone: "gold", weight: "thin", name: "middle" }, { arrow: [[-6.5, 6], "P"], tone: "orange", weight: "thin", name: "upper" }, { line: "P foot", tone: "ink", weight: "thin", label: "h", side: way > 0 ? "right" : "left", name: "h" },
+  { line: "tip foot", tone: "purple", weight: "thick", name: "bulge" }, { text: "h²/(2R)", at: [3.3 * way, -1.7], tone: "purple", name: "bulge" }, { text: way > 0 ? "R > 0" : "R < 0", at: [4.4, -4.6], name: "sign" },
+] });
+
+/** One round surface, a lamp in front of it, and two rays that meet in the glass: first with names, then with numbers, then with letters. */
+const oneSurface = (labels: { upper?: string; middle?: string; s: string; behind: string; h: string }, also: Part[] = []): Sketch => ({
+  kind: "free", shows: "A lamp on the left and a block of glass on the right, whose face bulges toward the lamp. One ray runs level through the tip of the bulge. The other goes up to the glass, bends there, and comes down again to the same point",
+  rough: "The heights and the bulge are drawn much too large.", points: { lamp: [-24, 0], tip: [0, 0], P: [5, 17], foot: [5, 0], meet: [36, 0] }, parts: [
+    { line: [...face(0, 28.9, 21), [44, 21], [44, -21]], closed: true, fill: true, tone: "blue", weight: "none", name: "glass" }, { line: face(0, 28.9, 21), tone: "blue", name: "glass" },
+    { line: "lamp meet", tone: "gold", name: "middle", label: labels.middle, side: "below" }, { line: "tip foot", tone: "purple", weight: "thick", name: "bulge" },
+    { line: "P foot", tone: "ink", weight: "thin", label: labels.h, side: "right", name: "line, h" },
+    { line: "lamp P", tone: "orange", name: "upper, before", label: labels.upper, side: "above" }, { line: "P meet", tone: "orange", name: "upper, behind" }, ...also,
+    { dot: "tip", tone: "ink", name: "tip" }, { dot: "meet", tone: "orange", size: 1.4, name: "meet" }, { thing: "lamp", at: "lamp", size: 7, name: "lamp" },
+    { span: [[-24, -24], [0, -24]], label: labels.s, side: "below", name: "s" }, { span: [[0, -24], [36, -24]], label: labels.behind, side: "below", name: "behind, sBehind" },
+  ],
+});
+
+export const LESSON = lesson("lenses", "Lenses", "How do you make all the light meet at one point?", "Learn how lenses and curved mirrors focus light, using least time, ray diagrams, the lens formula and the limits of sharpness.", 140, [
+  read("Making every path equal", "The last lesson ended with a recipe. To focus light from one point onto another, every path between them must take the same time. The straight one through the middle, gold in the sketch, is shortest, so we delay the light there by putting more glass in the way. Toward the edges, where the orange paths are longer, the glass gets thinner.",
+    { kind: "free", shows: "A lamp on the left, a lens in the middle and a point on the right where all the rays meet. The straight ray goes through the thickest glass. The rays above and below it go a longer way and cross less glass", points: { lamp: [-6, 0], meet: [6, 0] }, parts: [
+      lensAt(0, 0.85, 2.6), { line: "lamp meet", tone: "gold", name: "middle" },
+      ...[2.05, 1.1, -1.1, -2.05].flatMap((h): Part[] => [{ line: ["lamp", [-0.85 * (1 - (h / 2.6) ** 2), h], [0.85 * (1 - (h / 2.6) ** 2), h], "meet"], tone: "orange", name: "outer" }]),
+      { text: "longer, but less glass", at: [0, 3.05], tone: "orange", name: "outer" }, { text: "shorter, but more glass", at: [0, -3.05], tone: "gold", name: "middle" },
+      { dot: "meet", tone: "ink", size: 1.4, label: "all meet", side: "above" }, { thing: "lamp", at: "lamp", size: 1.1 },
+    ] },
     "Why the same time? Because light is a wave. If the waves on all the paths arrive at the same moment, crest upon crest, they add up to a bright spot. If some arrive later than others, their valleys meet the crests of the others, and they cancel.",
     "That is all a lens is: a piece of glass shaped to make all the times equal. In this lesson we turn that sentence into numbers."),
   read("Counting time in millimeters", "To compare the times we need no clock. Remember the index n from the last lesson: it tells how many times slower light is in a material. Ordinary glass has n = 1.5. So while light crosses 1 mm of this glass, it could have gone 1.5 mm in air.",
-    "That lets us count every way in millimeters of air. A millimeter of air counts once. A millimeter of glass counts n times. Say one way has 10 mm of air and 4 mm of glass. It counts 10 + 1.5 × 4 = 16 mm. If another way also counts 16 mm, both take the same time.",
+    "That lets us count every way in millimeters of air. A millimeter of air counts once. A millimeter of glass counts n times. Say one way has 10 mm of air and 4 mm of glass. It counts 10 + 1.5 × 4 = 16 mm. If another way also counts 16 mm, both take the same time. In the sketch the upper bar is the way itself, and the lower one is what it counts. The air stays as long as it is, and the glass gets longer.",
+    { kind: "free", shows: "Two bars, one below the other. The upper one is a way of 10 mm in air and 4 mm in glass. In the lower one the air still counts 10, and the glass has grown to 6, so that the bar is 16 mm long", parts: [
+      { line: [[0, 0], [10, 0], [10, 1.5], [0, 1.5]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "air" }, { line: [[10, 0], [14, 0], [14, 1.5], [10, 1.5]], closed: true, fill: true, tone: "blue", weight: "thin", name: "glass" },
+      { line: [[0, 0], [0, -2]], dash: true, tone: "quiet", name: "air" }, { line: [[10, 0], [10, -2]], dash: true, tone: "quiet", name: "air" }, { line: [[14, 0], [16, -2]], dash: true, tone: "blue", name: "glass" },
+      { line: [[0, -3.5], [10, -3.5], [10, -2], [0, -2]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "air" }, { line: [[10, -3.5], [16, -3.5], [16, -2], [10, -2]], closed: true, fill: true, tone: "blue", weight: "thin", name: "glass" },
+      { text: "10 mm of air", at: [5, 0.75], name: "air" }, { text: "4 mm of glass", at: [12.6, 2.3], tone: "blue", name: "glass" }, { text: "10", at: [5, -2.75], name: "air" }, { text: "1.5 × 4 = 6", at: [13, -2.75], tone: "blue", name: "glass" },
+      { span: [[0, -4.1], [16, -4.1]], label: "counts 16 mm", side: "below", name: "sum" },
+    ] },
     "Now put a piece of glass where there was air before. Each millimeter counted 1 and now counts 1.5. So it costs an extra 0.5, which is n − 1. This n − 1 will come back all through the lesson. It is the extra price of a millimeter of glass, compared with a millimeter of air."),
-  work("One fact about thin triangles", ["We need only one piece of geometry. Take a long thin triangle with a right angle. One side is d, the short side is h, and the slanted side is s. How much longer is s than d?", "This is what we want to know about a ray that goes a little out of its way: d is the straight way, and s is the slanted one."], [
-    ["d = 100 and h = 10 give s = 100.499", "First with numbers. Pythagoras says s² = d² + h², which is 10,000 + 100 = 10,100. The root of that is 100.499. So the slanted way is longer by only 0.499.", "Go 100 mm along and 10 mm up. Will the slanted way be longer by about 10, about 5, or less than 1?"],
+  work("One fact about thin triangles", ["We need only one piece of geometry. Take a long thin triangle with a right angle. One side is d, the short side is h, and the slanted side is s. How much longer is s than d?",
+    { kind: "free", shows: "A triangle with a level side d, an upright short side h at its right end, and the slanted side s. An arc swings the slanted side down onto the level one, where it reaches a little farther than d", rough: "The triangle is drawn much too steep, so that the orange piece can be seen.",
+      points: { A: [0, 0], B: [4, 0], C: [4, 1.5], D: [4.272, 0] }, parts: [
+        { line: "A B", tone: "gold", label: "d", side: "below", name: "d" }, { line: "B C", tone: "ink", label: "h", side: "left", name: "h" }, { line: "A C", tone: "blue", label: "s", side: "above", name: "s" }, { angle: "A B C", name: "h" },
+        { arc: "A", r: 4.272, from: 0, to: 20.56, dash: true, tone: "blue", name: "extra" }, { line: "B D", tone: "orange", weight: "thick", label: "s − d", side: "below", name: "extra" },
+      ] },
+    "Swing the slanted side down along the dotted arc, and it sticks out by the orange piece. This is what we want to know about a ray that goes a little out of its way: d is the straight way, and s is the slanted one."], [
+    ["d = 100 and h = 10 give s = 100.499", "First with numbers. Pythagoras says s² = d² + h², which is 10,000 + 100 = 10,100. The root of that is 100.499. So the slanted way is longer by only 0.499.", "Go 100 mm along and 10 mm up. Will the slanted way be longer by about 10, about 5, or less than 1?", point("d", "h", "s")],
     ["s² − d² = h²", "Now for any thin triangle. This is Pythagoras again, with d² taken away on both sides."],
     ["(s − d) × (s + d) = h²", "The left side can be written as a product. Multiply it out to check: s² + s d − d s − d². The two in the middle cancel, and s² − d² is left. We do this because s − d is just what we are looking for."],
-    ["s + d ≈ 2 d", "When the triangle is thin, s and d are nearly equal, so s + d is about 2d. In our example it is 200.499, and we take 200. That is wrong by a quarter of a percent."],
-    ["s − d = h²/(2d)", "Divide both sides by 2d. In the example that gives 100 ÷ 200 = 0.5. The true value was 0.499."],
+    ["s + d ≈ 2 d", "When the triangle is thin, s and d are nearly equal, so s + d is about 2d. In our example it is 200.499, and we take 200. That is wrong by a quarter of a percent.", point("d", "s")],
+    ["s − d = h²/(2d)", "Divide both sides by 2d. In the example that gives 100 ÷ 200 = 0.5. The true value was 0.499.", point("extra", "h", "d")],
   ], "In words: the extra length is the height squared, divided by twice the distance. Squared means that going twice as high costs four times as much."),
   number("Light goes 1 m (1,000 mm) to a lens. It could go straight to the middle, or slant to a point 20 mm above the middle. How many mm longer is the slanted way?", 0.2, "mm", "h²/(2d) = 20²/(2 × 1,000).", "400/2,000 = 0.2 mm. It seems like nothing, but it is more than 350 waves of green light. For a sharp focus even half a wave matters."),
   read("How far a ball falls back", "The same formula tells how much a round surface bulges. Picture a ball seen from the side, with the light coming from the left. Call the leftmost point of the ball its tip. Now go straight up from the tip, by the height h. You leave the ball, because its surface curves away to the right. How far has the surface fallen back up there?",
-    "Draw two lines from the center of the ball. One goes to the tip, and its length is the radius R. The other goes to the place on the surface at the height h. It is slanted, and its length is R as well, because every point of a ball is equally far from the center.",
-    "Together with the height h they make our thin triangle again. Now the slanted side is the radius R, and h is the short side. The straight side runs from the center along the first line, but only until it is right below the place on the surface. There it stops short of the tip, and the piece that is missing is how far the surface has fallen back.",
+    { kind: "free", shows: "The left part of a ball. From its center one line runs level to the tip on the left, and one goes up to a place on the surface. From this place a line drops to the level one and meets it a little to the right of the tip", rough: "The height h is drawn much too large, so that the orange piece can be seen.",
+      points: { C: [0, 0], tip: [-10, 0], P: [-8, 6], foot: [-8, 0], light: [-13.5, 0] }, parts: [
+        { line: [...Array.from({ length: 21 }, (_, i): At => [-10 * Math.cos((i * 5.2 - 36) * Math.PI / 180), 10 * Math.sin((i * 5.2 - 36) * Math.PI / 180)]), "C"], closed: true, fill: true, tone: "blue", weight: "none", name: "ball" },
+        { arc: "C", r: 10, from: 112, to: 216, tone: "blue", name: "ball" }, { arrow: [[-14, 0], [-10.4, 0]], tone: "gold", label: "light", side: "above" },
+        { line: "C foot", tone: "ink", name: "level" }, { span: [[-10, -3.4], [0, -3.4]], tone: "ink", label: "R", side: "below", name: "level" }, { line: "C P", tone: "ink", label: "R", side: "above", name: "slanted" }, { line: "P foot", tone: "ink", label: "h", side: "right", name: "h" }, { angle: "C foot P" },
+        { line: "tip foot", tone: "orange", weight: "thick", name: "piece" }, { text: "h²/(2R)", at: [-7.1, -1.4], tone: "orange", name: "piece" }, { dot: "tip", tone: "ink", label: "tip", side: "left" }, { dot: "C", tone: "ink", label: "center", side: "right" },
+      ] },
+    "Two lines start at the center of the ball. One goes to the tip, and one to the place on the surface at the height h. Both have the length R, the radius, because every point of a ball is equally far from the center.",
+    "Together with the height h they make our thin triangle again. Now the slanted side is the radius R, and h is the short side. The straight side ends right below the place on the surface, short of the tip. The orange piece that is missing is how far the surface has fallen back.",
     "How long is the missing piece? The slanted side is as long as the whole way to the tip. So the piece is what the slanted side has more than the straight one: h², divided by twice the straight side. And the straight side is itself nearly R. So for a sphere of radius R, the surface at height h has fallen back by h²/(2R).",
     "Try it. On a ball with R = 100 mm, 10 mm above the tip, the surface has fallen back by 100/200 = 0.5 mm. On a smaller ball with R = 50 mm it is 100/100 = 1 mm. A smaller ball is curved more strongly, so it falls back faster."),
   read("One round surface", "Before we build a whole lens, we take one half of it. Put a lamp at a distance s in front of a block of glass whose face bulges toward it, a part of a sphere with radius R. (In the triangle s was the slanted side. From now on it is this distance.) We want the light to come together at a distance s′ inside the glass (say “s prime”).",
-    "Draw a level line from the lamp through the tip of the bulge and on into the glass. It is called the axis. One ray runs straight along it. We call it the middle ray. Another ray leaves the lamp on a slant, meets the glass at a height h above the axis, bends there, and comes down to the axis again. That is the upper ray. For which s′ do the two need the same time?",
-    "To compare them fairly, drop a line straight down from the place where the upper ray meets the glass. This line cuts the trip into two parts, before it and behind it. Before it, both rays come from the lamp. Behind it, both go on through glass. And the bulge sticks out in front of the line, by h²/(2R)."),
-  work("Two rays, with numbers first", ["Let the lamp be 40 mm in front of the glass, so s = 40. The face has the radius R = 10 mm, and the glass has n = 1.5. The upper ray meets the glass at the height h = 2 mm. Where do the two rays meet?"], [
-    ["Upper ray, before the line: 0.05 mm more", "It goes 40 mm along and 2 mm up. Our formula says that it is longer by 2²/(2 × 40) = 4/80 = 0.05 mm."],
-    ["The bulge is 0.2 mm thick", "That is h²/(2R) = 4/20. Only the middle ray has to cross it."],
-    ["Middle ray, before the line: 0.1 mm more", "For the last 0.2 mm before the line the middle ray is in glass already. Glass costs n − 1 = 0.5 more than air for each millimeter, and 0.2 × 0.5 = 0.1 mm.", "How much more does it cost to cross 0.2 mm of glass, compared with 0.2 mm of air?"],
-    ["At the line, the upper ray is 0.05 mm ahead", "It has lost 0.05 and the middle ray has lost 0.1. To arrive together, the upper ray must lose another 0.05 mm behind the line."],
-    ["1.5 × 2²/(2s′) = 0.05", "Behind the line it goes s′ along and 2 mm down. So it is longer by 2²/(2s′). This stretch is in glass, so it counts 1.5 times."],
-    ["s′ = 60 mm", "1.5 × 4 ÷ 2 is 3, so the left side is 3/s′. That is 0.05 if s′ is 3 ÷ 0.05 = 60."],
-    ["At h = 1 mm everything is four times smaller", "Now take another ray, half as high. The three numbers become 0.0125, 0.025 and 0.0125 mm. Again the upper ray loses 0.0125 before the line and 0.0125 behind it, which makes 0.025. So this ray meets the others at 60 mm, too.", "Will a ray at half the height meet the axis at the same place?"],
+    oneSurface({ upper: "upper ray", middle: "middle ray", s: "s", behind: "s′", h: "h" }),
+    "The level line from the lamp through the tip of the bulge is called the axis. The middle ray runs straight along it. The upper ray leaves the lamp on a slant, meets the glass at a height h above the axis, bends there, and comes down to the axis again. For which s′ do the two need the same time?",
+    "To compare them fairly, drop a line straight down from the place where the upper ray meets the glass, the one marked h. This line cuts the trip into two parts, before it and behind it. Before it, both rays come from the lamp. Behind it, both go on through glass. And the bulge sticks out in front of the line, by h²/(2R). That is the short purple piece."),
+  work("Two rays, with numbers first", ["Let the lamp be 40 mm in front of the glass, so s = 40. The face has the radius R = 10 mm, and the glass has n = 1.5. The upper ray meets the glass at the height h = 2 mm. Where do the two rays meet?",
+    oneSurface({ s: "40 mm", behind: "s′", h: "2 mm" }, [
+      { text: "0.2 mm", at: [8, -4.4], tone: "purple", name: "thick" }, { line: ["lamp", [1.25, 8.5], "meet"], tone: "green", name: "lower" }, { text: "60 mm", at: [36, -4.4], tone: "orange", name: "found" },
+    ])], [
+    ["Upper ray, before the line: 0.05 mm more", "It goes 40 mm along and 2 mm up. Our formula says that it is longer by 2²/(2 × 40) = 4/80 = 0.05 mm.", point("before", "s", "h")],
+    ["The bulge is 0.2 mm thick", "That is h²/(2R) = 4/20. Only the middle ray has to cross it.", point("bulge", "+thick")],
+    ["Middle ray, before the line: 0.1 mm more", "For the last 0.2 mm before the line the middle ray is in glass already. Glass costs n − 1 = 0.5 more than air for each millimeter, and 0.2 × 0.5 = 0.1 mm.", "How much more does it cost to cross 0.2 mm of glass, compared with 0.2 mm of air?", point("bulge", "thick", "middle")],
+    ["At the line, the upper ray is 0.05 mm ahead", "It has lost 0.05 and the middle ray has lost 0.1. To arrive together, the upper ray must lose another 0.05 mm behind the line.", point("line", "upper", "middle")],
+    ["1.5 × 2²/(2s′) = 0.05", "Behind the line it goes s′ along and 2 mm down. So it is longer by 2²/(2s′). This stretch is in glass, so it counts 1.5 times.", point("behind", "h")],
+    ["s′ = 60 mm", "1.5 × 4 ÷ 2 is 3, so the left side is 3/s′. That is 0.05 if s′ is 3 ÷ 0.05 = 60.", point("meet", "+found", "sBehind")],
+    ["At h = 1 mm everything is four times smaller", "Now take another ray, half as high, the green one. The three numbers become 0.0125, 0.025 and 0.0125 mm. Again the upper ray loses 0.0125 before the line and 0.0125 behind it, which makes 0.025. So this ray meets the others at 60 mm, too.", "Will a ray at half the height meet the axis at the same place?", point("+lower", "meet", "found")],
   ], "By this count both rays come to 60 mm. Is that luck? Do the same sum with letters, and you see why not."),
-  work("The same sum with letters", ["The lamp is at a distance s, the light meets at s′ in the glass, and the face has the radius R. We go through the same three pieces as before."], [
-    ["Upper ray, in air: h²/(2s) more", "This is the thin triangle on the lamp's side."],
-    ["Upper ray, in glass: n h²/(2s′) more", "In the glass it is longer by h²/(2s′), and light is n times slower there, so that counts n times."],
-    ["Middle ray: (n − 1) h²/(2R) more", "Against this, the middle ray has to cross the bulge, h²/(2R) thick, in glass instead of air. In glass the bulge counts n times instead of once, so that costs an extra (n − 1) times the bulge."],
-    ["h²/(2s) + n h²/(2s′) = (n − 1) h²/(2R)", "Set the two equal: what the upper ray loses on its two slanted ways, and what the middle ray loses in the bulge."],
+  work("The same sum with letters", ["The lamp is at a distance s, the light meets at s′ in the glass, and the face has the radius R. We go through the same three pieces as before.",
+    oneSurface({ s: "s", behind: "s′", h: "h" }, [{ text: "h²/(2R)", at: [8, -4.6], tone: "purple", name: "bulge" }])], [
+    ["Upper ray, in air: h²/(2s) more", "This is the thin triangle on the lamp's side.", point("before", "h", "s")],
+    ["Upper ray, in glass: n h²/(2s′) more", "In the glass it is longer by h²/(2s′), and light is n times slower there, so that counts n times.", point("behind", "h")],
+    ["Middle ray: (n − 1) h²/(2R) more", "Against this, the middle ray has to cross the bulge, h²/(2R) thick, in glass instead of air. In glass the bulge counts n times instead of once, so that costs an extra (n − 1) times the bulge.", point("bulge", "middle")],
+    ["h²/(2s) + n h²/(2s′) = (n − 1) h²/(2R)", "Set the two equal: what the upper ray loses on its two slanted ways, and what the middle ray loses in the bulge.", point("upper", "bulge")],
     ["1/s + n/s′ = (n − 1)/R", "Now h²/2 stands in every term. Cancel it."],
     ["1/40 + 1.5/60 = 0.5/10", "Check it with our numbers. The left side is 0.025 + 0.025 = 0.05, and so is the right side."],
   ], "The height has disappeared! One distance works for all the rays, so they all meet. But remember that we used thin triangles. For rays far from the middle it will not be quite true."),
@@ -45,11 +134,24 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
     "And there is a practical reason. If you rub two pieces of glass together in every direction, what you get is a sphere. Any bump that sticks out is rubbed away, until the two pieces fit into each other wherever you slide them and however you turn them. Only a part of a ball does that. It is by far the easiest shape to make."),
   read("Going deeper: the shape that is exactly right",
     "(Steps called “Going deeper” work out in full what the others only use. You can pass them by.) Forget thin triangles and ask for the exact shape. Let the light come from a star, so that it arrives as a straight beam: all its rays run level, side by side. We want every ray to reach one point F, at a depth f inside the glass.",
-    "Start all rays at a wall that just touches the tip of the glass. Up to there they have all come equally far. The middle ray enters the glass at once and goes the whole depth f to the point F. A ray at the height h is still in air when it passes the wall, because the surface has fallen back there by some distance x. It goes x through air, meets the glass, and runs from there straight to F.",
+    { kind: "free", shows: "Five level rays come from the left, pass an upright wall that touches the tip of a rounded block of glass, and meet at the point F inside the glass", points: { F: [10, 0], tip: [0, 0] }, parts: [
+      { line: [...EXACT, [13, 4.3], [13, -4.3]], closed: true, fill: true, tone: "blue", weight: "none", name: "glass" }, { line: EXACT, tone: "blue", name: "glass" },
+      { line: [[0, -4.6], [0, 4.6]], dash: true, tone: "ink", label: "wall", side: "above" },
+      ...[3.5, 1.75, 0, -1.75, -3.5].map((h): Part => ({ line: [[-4.5, h], [deep(h), h], "F"], tone: h === 3.5 ? "orange" : "gold", name: h === 3.5 ? "upper" : "rays" })),
+      { line: [[0, 3.5], [deep(3.5), 3.5]], tone: "purple", weight: "thick", label: "x", side: "above" },
+      { dot: "F", tone: "ink", size: 1.4, label: "F", side: "right" }, { span: [[0, -4.9], [10, -4.9]], label: "f", side: "below", name: "f" },
+    ] },
+    "Start all rays at a wall that just touches the tip of the glass, the dotted line in the sketch. Up to there they have all come equally far. The middle ray enters the glass at once and goes the whole depth f to the point F. The orange ray, at the height h, is still in air when it passes the wall, because the surface has fallen back there by some distance x. It goes x through air, meets the glass, and runs from there straight to F.",
     "For each height h we want to know the right x. Then we have the shape. The rule is the one we know: both ways must count the same number of millimeters."),
-  work("Going deeper: equal times without a short cut", ["The depth of the point F is f. The ray at the height h meets the glass a distance x behind the wall."], [
-    ["Upper ray: x in air, then √((f − x)² + h²) in glass", "Where it meets the glass, it still has f − x to go forward and h to come down. By Pythagoras the slanted way is the root of the sum of the squares."],
-    ["x + n √((f − x)² + h²) = n f", "The way in air counts once, the way in glass n times. The middle ray goes the whole depth f in glass, which counts n f. Equal times mean that both sides are the same."],
+  work("Going deeper: equal times without a short cut", ["The depth of the point F is f. The ray at the height h meets the glass a distance x behind the wall.",
+    { kind: "free", shows: "The upper ray alone. It passes the wall at the height h, goes x through air to the glass, and slants down to F. With the axis and the height h the slanted way makes a triangle with a right angle", points: { P: [deep(3.5), 3.5], foot: [deep(3.5), 0], F: [10, 0], tip: [0, 0], W: [0, 3.5] }, parts: [
+      { line: [...EXACT.slice(8), [11.5, 4.3], [11.5, -1.87]], closed: true, fill: true, tone: "blue", weight: "none", name: "glass" }, { line: EXACT.slice(8), tone: "blue", name: "glass" }, { line: [[0, -2.2], [0, 4.6]], dash: true, tone: "ink", name: "wall" },
+      { line: "tip F", tone: "gold", name: "middle" }, { line: "foot F", tone: "gold", label: "f − x", side: "below", name: "middle, level" }, { line: "P foot", tone: "ink", label: "h", side: "left", name: "h" }, { angle: "P foot F", name: "h" },
+      { line: [[-2.5, 3.5], "W"], tone: "orange", name: "upper" }, { line: "P F", tone: "orange", name: "upper, slanted" }, { line: "W P", tone: "purple", weight: "thick", label: "x", side: "above", name: "x" },
+      { dot: "F", tone: "ink", size: 1.4, label: "F", side: "above", name: "F" }, { span: [[0, -2.35], [10, -2.35]], label: "f", side: "below", name: "f" },
+    ] }], [
+    ["Upper ray: x in air, then √((f − x)² + h²) in glass", "Where it meets the glass, it still has f − x to go forward and h to come down. By Pythagoras the slanted way is the root of the sum of the squares.", point("x", "slanted", "level", "h")],
+    ["x + n √((f − x)² + h²) = n f", "The way in air counts once, the way in glass n times. The middle ray goes the whole depth f in glass, which counts n f. Equal times mean that both sides are the same.", point("x", "slanted", "middle", "f")],
     ["n √((f − x)² + h²) = n f − x", "Bring x to the right side. Now the root stands alone, and squaring will remove it."],
     ["n² (f² − 2 f x + x² + h²) = n² f² − 2 n f x + x²", "Square both sides. On the left the root is gone, and (f − x)² is written out as f² − 2 f x + x². On the right, (n f − x)² is written out in the same way."],
     ["−2 n² f x + n² x² + n² h² = −2 n f x + x²", "Both sides have n² f². It cancels."],
@@ -58,7 +160,13 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
   ], "No approximation was made. This is the exact shape, and there is no root left in it."),
   read("Going deeper: it is an ellipse", "What shape is that? Compare it with a sphere of radius R. There Pythagoras gives (R − x)² + h² = R². Write the square out, cancel R², and it is h² + x² = 2 R x. In a sphere h² and x² count equally. Here h² has the larger number in front.",
     "Take n = 1.5 and f = 10 mm. Then our shape is 2.25 h² + 1.25 x² = 15 x. Divide everything by 1.25, and it is 1.8 h² + x² = 12 x. Now draw all heights larger by the root of 1.8, which is 1.34. The square of such a new height is just 1.8 h². So with the new heights the two squares count equally, and we have a circle. Its 2 R is 12, so it is 12 mm across.",
-    "Turn that around: our shape is a circle whose heights have all been made smaller by 1.34. It is still 12 mm long, but only 12 ÷ 1.34 = 8.94 mm wide. So this is a round shape stretched along the beam: an ellipse. For n = 1.5 it is about a third longer than it is wide.",
+    { kind: "free", shows: "A dotted circle, 12 mm across, and inside it an ellipse that is just as long but only 8.94 mm high. Light comes from the left. The point F lies inside, near the right end", points: { M: [6, 0], F: [10, 0] }, parts: [
+      { circle: "M", r: 6, dash: true, tone: "blue", name: "circle" }, { circle: "M", r: [6, 4.472], tone: "orange", weight: "thick", fill: true, name: "ellipse" },
+      { arrow: [[-4.5, 2], [-0.2, 2]], tone: "gold", name: "light" }, { arrow: [[-4.5, 0], [-0.4, 0]], tone: "gold", label: "light", side: "below" }, 
+      { line: [[0, 0], [12, 0]], tone: "ink", weight: "thin", label: "12 mm", side: "below", name: "long" }, { line: [[6, -4.472], [6, 4.472]], is: 8.94, tone: "ink", weight: "thin", name: "wide" }, { text: "8.94 mm", at: [8.1, 2.5], name: "wide" },
+      { dot: "F", tone: "ink", label: "F", side: "below" },
+    ] },
+    "Turn that around: our shape, orange in the sketch, is the dotted circle with all its heights made smaller by 1.34. It is still 12 mm long, but only 12 ÷ 1.34 = 8.94 mm wide. So this is a round shape stretched along the beam: an ellipse. For n = 1.5 it is about a third longer than it is wide.",
     "A real lens uses only the tip of it, on the lamp's side. And all this was for a star. For a lamp close by, the way through the air needs a root too. Square twice, and you get a curve of the fourth degree, with terms such as x⁴. We leave it at that."),
   work("Going deeper: does it fit our rule?", ["We found our rule for a round surface with thin triangles. The exact shape must agree with it close to the tip. Let us see."], [
     ["Near the tip, leave out x²", "There x is small and x² far smaller. If x is a hundredth of f, then f x is 0.01 f², but x² is 0.0001 f². That is a hundred times less."],
@@ -75,61 +183,110 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
     ["That light is ahead by 0.02 mm", "Glass counts 1.5 times and air once. So the way out there is too short by half of 0.04 mm.", "Does the light out there come too early or too late?"],
     ["0.02 mm is about 40 waves", "A wave of green light is 0.00055 mm long. This light comes 40 waves too early, where even half a wave matters."],
   ], "The difference of the two shapes looks like nothing. For the waves it is a lot."),
-  work("Work one through: the front of your eye", ["The clear front of your eye, the cornea, bulges with a radius of about 7.8 mm. Behind it is a watery liquid with n = 1.34. Where would this one surface bring the light of a star together?"], [
-    ["1/s is practically zero", "A star is so far away. Even for a lamp at 10 m, or 10,000 mm, 1/s would be only 0.0001, and the right side of our rule is 0.34/7.8 = 0.044. For a star nothing at all is left."],
+  work("Work one through: the front of your eye", ["The clear front of your eye, the cornea, bulges with a radius of about 7.8 mm. Behind it is a watery liquid with n = 1.34. Where would this one surface bring the light of a star together?",
+    { kind: "free", shows: "An eye cut through the middle, seen from the side, with the bulging cornea on the left. Two level rays from a star bend at the cornea and lean toward each other. They reach the back of the eye before they meet", points: { tip: [0, 0], back: [24, 0], meet: [30.7, 0] }, parts: [
+      { circle: [12.5, 0], r: 11.5, fill: true, tone: "blue", weight: "none", name: "eye" }, { line: face(0, 7.2, 5.6), closed: true, fill: true, tone: "blue", weight: "none", name: "eye" }, { arc: [12.5, 0], r: 11.5, from: -151.4, to: 151.4, tone: "ink", name: "eye" }, { arc: [7.8, 0], r: 7.8, from: 135.2, to: 224.8, tone: "blue", weight: "thick", name: "cornea" }, { text: "cornea", at: [-2.4, 8], tone: "blue", name: "cornea" },
+      ...[4, -4].flatMap((h): Part[] => [{ line: [[-6, h], [1.1, h]], tone: "gold", name: "star" }, { line: [[1.1, h], [23.6, h * 0.24]], tone: "gold", name: "star, inside" }, { line: [[23.6, h * 0.24], "meet"], tone: "gold", dash: true, name: "meet" }]),
+      { dot: "meet", tone: "orange", size: 1.4, name: "meet" }, { span: [[0, -13.2], [24, -13.2]], label: "24 mm", side: "below", name: "deep" }, { span: [[0, -17.4], [30.7, -17.4]], label: "31 mm", side: "below", name: "meet" },
+    ] }], [
+    ["1/s is practically zero", "A star is so far away that its rays arrive side by side. Even for a lamp at 10 m, or 10,000 mm, 1/s would be only 0.0001, and the right side of our rule is 0.34/7.8 = 0.044. For a star nothing at all is left."],
     ["n/s′ = (n − 1)/R", "That leaves two terms of our rule 1/s + n/s′ = (n − 1)/R."],
     ["s′/n = R/(n − 1)", "Turn both sides over. If two fractions are equal, they are still equal upside down. We do it to get s′ on top."],
     ["s′ = n R/(n − 1)", "Multiply both sides by n."],
-    ["s′ = 1.34 × 7.8 ÷ 0.34, about 31 mm", "Put the numbers in. 1.34 × 7.8 = 10.45, and 10.45 ÷ 0.34 = 30.7."],
-  ], "But your eye is only about 24 mm deep! So the front alone is not strong enough."),
+    ["s′ = 1.34 × 7.8 ÷ 0.34, about 31 mm", "Put the numbers in. 1.34 × 7.8 = 10.45, and 10.45 ÷ 0.34 = 30.7.", point("+meet", "+deep", "inside")],
+  ], "But your eye is only about 24 mm deep! In the sketch the two rays reach the back of it before they have met. So the front alone is not strong enough."),
   read("A lens inside, and a mask outside", "What does the rest? A lens inside the eye. It sits just behind the colored ring, and it can change its shape for near and far.",
     "Most of the work is still done by the front. This also tells you why everything is a blur when you open your eyes under water. A surface bends light only because the light changes its speed there. Coming from air, it gets 1.34 times slower. Under water, the light comes from water into something almost the same as water: from n = 1.33 to n = 1.34. Its speed changes by less than one percent. So the front of the eye hardly bends it at all.",
     "A diver's mask puts air back in front of the eye, and the front works again."),
-  work("Move the lamp closer", ["We go back to the block of glass with n = 1.5 and R = 10 mm. The right side of the rule is (n − 1)/R = 0.5/10 = 0.05, and it stays like that whatever we do with the lamp. The two terms on the left share it: 1/s + 1.5/s′ = 0.05."], [
-    ["s = 40 mm: 1/s takes 0.025", "That is where we began. The other half, 0.025, is left for 1.5/s′, and the light meets at 60 mm."],
-    ["s = 25 mm: 1/s takes 0.04", "Only 0.01 is left. Then s′ = 1.5 ÷ 0.01 = 150 mm. The lamp came closer, and the meeting point moved far away."],
-    ["s = 20 mm: 1/s takes all of it", "1/20 = 0.05, so nothing is left for 1.5/s′. It can be zero only if s′ is infinitely large. The light goes on in parallel lines and never meets.", "How much is left for 1.5/s′ when the lamp is 20 mm away?"],
+  work("Move the lamp closer", ["We go back to the block of glass with n = 1.5 and R = 10 mm. The right side of the rule is (n − 1)/R = 0.5/10 = 0.05, and it stays like that whatever we do with the lamp. The two terms on the left share it: 1/s + 1.5/s′ = 0.05. The sketch gets a new row for each place of the lamp.",
+    { kind: "free", shows: "Three rows, each with a lamp in front of a round face of glass. From 40 mm the rays meet 60 mm inside the glass. From 25 mm they meet at 150 mm. From 20 mm they run on side by side", rough: "The heights are drawn much too large.", parts: [
+      ...([[40, 60, "60 mm", "first"], [25, 150, "150 mm", "second"], [20, Infinity, "side by side", "third"]] as const).flatMap(([s, far, label, name], row): Part[] => {
+        const y = -52 * row, up = 17;
+        return [
+          { line: [...face(0, 30, 21).map(([x, h]): At => [x, y + h]), [162, y + 21], [162, y - 21]], closed: true, fill: true, tone: "blue", weight: "none", name }, { line: face(0, 30, 21).map(([x, h]): At => [x, y + h]), tone: "blue", name },
+          ...[up, 0, -up].map((h): Part => ({ line: [[-s, y], [(h * h) / 60, y + h], far < 200 ? [far, y] : [158, y + h]], tone: h ? "orange" : "gold", weight: "thin", name })),
+          { thing: "lamp", at: [-s, y], size: 17, name }, { text: `${s} mm`, at: [-s / 2 - 3, y - 25], name },
+          ...(far < 200 ? [{ dot: [far, y], tone: "orange", size: 1.3, name } as Part] : []), { text: label, at: [Math.min(far, 128), far < 200 ? y - 13 : y - 7.6], tone: "orange", name },
+        ];
+      }),
+    ] }], [
+    ["s = 40 mm: 1/s takes 0.025", "That is where we began. The other half, 0.025, is left for 1.5/s′, and the light meets at 60 mm.", point("first")],
+    ["s = 25 mm: 1/s takes 0.04", "Only 0.01 is left. Then s′ = 1.5 ÷ 0.01 = 150 mm. The lamp came closer, and the meeting point moved far away.", point("+second")],
+    ["s = 20 mm: 1/s takes all of it", "1/20 = 0.05, so nothing is left for 1.5/s′. It can be zero only if s′ is infinitely large. The light goes on in parallel lines and never meets.", "How much is left for 1.5/s′ when the lamp is 20 mm away?", point("+third")],
     ["s = 10 mm: 1/s takes 0.1", "That is more than there is. 1.5/s′ would have to be 0.05 − 0.1 = −0.05, and s′ = 1.5 ÷ (−0.05) = −30 mm."],
   ], "What could a distance of −30 mm mean?"),
   read("When the answer comes out negative", "Say it in letters. Move the lamp closer and 1/s grows. When 1/s has become as large as (n − 1)/R, nothing is left for n/s′. Closer still, and n/s′ would have to be negative. Is that nonsense? No.",
     "Light from a lamp spreads out. The surface bends the rays toward each other. If the lamp is far off, its rays hardly spread, and the surface can make them meet. If it is very close, they spread so strongly that the surface only makes them spread less.",
-    "It means the light in the glass is spreading out, as if it came from a point in front of the surface, on the lamp's side. In our example this point is 30 mm in front, although the lamp is only 10 mm in front. Your eye would see the lamp there, for it traces the rays straight back to where they seem to come from.",
+    { kind: "free", shows: "A lamp close in front of a round face of glass. Its rays spread less in the glass than before, but they still spread. Drawn backward as dotted lines they come together at one point, farther away than the lamp", points: { lamp: [-10, 0], image: [-30, 0] }, parts: [
+      { line: [...face(0, 10, 9.5), [27, 9.5], [27, -9.5]], closed: true, fill: true, tone: "blue", weight: "none", name: "glass" }, { line: face(0, 10, 9.5), tone: "blue", name: "glass" },
+      { line: ["image", [25, 0]], tone: "quiet", weight: "thin", name: "axis" },
+      ...[5, -5].flatMap((h): Part[] => [{ line: ["lamp", [1.25, h]], tone: "orange", name: "rays" }, { arrow: [[1.25, h], [25, (h * 55) / 31.25]], tone: "orange", weight: "thin", name: "rays" }, { line: ["image", [1.25, h]], tone: "purple", dash: true, name: "back" }]),
+      { thing: "lamp", at: "lamp", size: 3 }, { dot: "image", tone: "purple", size: 1.5, label: "seems to be here", side: "above", name: "image" },
+      { span: [[-10, -11], [0, -11]], label: "10 mm", side: "below" }, { span: [[-30, -16.6], [0, -16.6]], label: "30 mm", side: "below" },
+    ] },
+    "Look at the orange rays in the glass. They are still spreading out, as if they came from a point in front of the surface, on the lamp's side. The dotted lines lead back to it. In our example this point is 30 mm in front, although the lamp is only 10 mm in front. Your eye would see the lamp there, for it traces the rays straight back to where they seem to come from.",
     "Nothing is really at that spot, so we call it a virtual image. A real image, with a positive s′, is one you can catch on a screen."),
-  work("From any material into any other", ["What if the lamp is not in air? Say the light starts in a material with index n₁ and goes on in one with index n₂. Only the prices change. Go through the three pieces again."], [
-    ["Upper ray: n₁ h²/(2s) + n₂ h²/(2s′) more", "Count each stretch with its own index."],
-    ["Middle ray, in the bulge: (n₂ − n₁) h²/(2R) more", "The bulge is made of the second material, where the first one would have been. Each millimeter of it counts n₂ instead of n₁."],
+  work("From any material into any other", ["What if the lamp is not in air? Say the light starts in a material with index n₁ and goes on in one with index n₂. Only the prices change. Go through the three pieces again. The sketch is the old one, but now the two sides are any two materials.",
+    oneSurface({ s: "s", behind: "s′", h: "h" }, [{ text: "h²/(2R)", at: [8, -4.6], tone: "purple", name: "bulge" }, { text: "n₁", at: [-14, -13], name: "one" }, { text: "n₂", at: [22, -13], name: "two" }])], [
+    ["Upper ray: n₁ h²/(2s) + n₂ h²/(2s′) more", "Count each stretch with its own index.", point("before", "s", "one", "behind", "two", "h")],
+    ["Middle ray, in the bulge: (n₂ − n₁) h²/(2R) more", "The bulge is made of the second material, where the first one would have been. Each millimeter of it counts n₂ instead of n₁.", point("bulge", "middle", "one", "two")],
     ["n₁/s + n₂/s′ = (n₂ − n₁)/R", "Set them equal and cancel h²/2, as before. With n₁ = 1 for air it is our old rule."],
   ], "One rule for any two materials. If both have the same index, the right side is zero, and nothing is bent. That is the eye under water, almost."),
   read("A surface that bulges the other way", "So far the face bulged toward the lamp. What if it bulges away from the lamp, like the inside of a bowl?",
-    "Then everything about the bulge is turned around. Go up from the tip by the height h, and the surface has come forward, toward the lamp, by h²/(2R). So now the upper ray enters the second material early, and the middle ray stays longer in the first. The extra time in the bulge goes to the other ray, and its term changes sign.",
+    { kind: "pair", names: ["Toward the lamp", "Away from it"], rough: "The bulges are drawn much too large.", left: bulging(1), right: bulging(-1) },
+    "Then everything about the bulge is turned around. Go up from the tip by the height h, and the surface has come forward, toward the lamp, by h²/(2R), the purple piece. So now the upper ray enters the second material early, and the middle ray stays longer in the first. The extra time in the bulge goes to the other ray, and its term changes sign.",
     "We need no new rule for that. If the surface bulges away from the lamp, R counts as negative. Then the old rule does it by itself."),
-  work("Test the signs on a goldfish", ["A goldfish swims at the middle of a thin round bowl. You look at it from outside. The thin glass wall does not matter, so there is one surface, from water to air. Where do you see the fish?"], [
-    ["n₁ = 4/3 and n₂ = 1", "The light goes from water into air. The fish takes the place of the lamp."],
-    ["R = −s", "The surface bulges away from the fish, so R is negative, and s has the same size as R, for the fish is at the center of the ball."],
+  work("Test the signs on a goldfish", ["A goldfish swims at the middle of a thin round bowl. You look at it from outside. The thin glass wall does not matter, so there is one surface, from water to air. Where do you see the fish?",
+    { kind: "free", shows: "A round bowl of water with a fish at its center. Rays run from the fish straight out to the wall of the bowl. They meet it at right angles and go on in the same direction, to an eye outside", points: { fish: [0, 0], wall: [4, 0], out: [7.4, 0], up: [4, 1] }, parts: [
+      { circle: "fish", r: 4, fill: true, tone: "blue", name: "bowl" }, { text: "water", at: [-1.4, -2.5], tone: "blue", name: "bowl" }, { text: "air", at: [5.6, -2.9], name: "air" },
+      ...[14, 0, -14].flatMap((a): Part[] => { const [c, s] = [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)]; return [{ line: ["fish", [4 * c, 4 * s]], tone: "orange", name: "inside" }, { arrow: [[4 * c, 4 * s], [6.9 * c, 6.9 * s]], tone: "orange", name: "outside" }, { angle: [[4 * c - s, 4 * s + c], [4 * c, 4 * s], [5 * c, 5 * s]], name: "square" }]; }),
+      { span: [[0, 0], [-4, 0]], away: 0, tone: "ink", label: "s", side: "above", name: "s" }, 
+      { line: [[-1.05, 0.5], [-0.55, 0], [-1.05, -0.5]], closed: true, fill: true, tone: "gold", weight: "thin", name: "fish" }, { circle: "fish", r: [0.78, 0.46], fill: true, tone: "gold", weight: "thin", name: "fish" }, { dot: [0.42, 0.1], tone: "ink", size: 0.6, name: "fish" }, { thing: "eye", at: [8, 0], size: 1.3, name: "eye" },
+    ] }], [
+    ["n₁ = 4/3 and n₂ = 1", "The light goes from water into air. The fish takes the place of the lamp.", point("fish", "bowl", "air")],
+    ["R = −s", "The surface bulges away from the fish, so R is negative, and s has the same size as R, for the fish is at the center of the ball.", point("s", "fish")],
     ["4/(3s) + 1/s′ = (1 − 4/3) ÷ (−s)", "Put that into n₁/s + n₂/s′ = (n₂ − n₁)/R."],
     ["The right side is 1/(3s)", "1 − 4/3 is −1/3. Dividing it by −s makes it positive, since minus divided by minus is plus."],
     ["1/s′ = 1/(3s) − 4/(3s) = −1/s", "Take 4/(3s) away on both sides. One third minus four thirds is minus one."],
-    ["s′ = −s", "Turn both sides over. The minus sign says that the image is on the side of the fish. The distance is the one it really has."],
-  ], "The fish seems to be just where it is. It must be so: light from the middle meets the surface head on, and does not bend at all. So the signs work."),
-  work("Look into a pool", ["Now make the surface flat, and look straight down into a pool. The light comes from the bottom, at the true depth s, and goes from water into air: n₁ = n for the water and n₂ = 1 for the air."], [
-    ["The right side is zero", "A larger ball is flatter. A ball as large as the Earth looks flat already. For a really flat surface R is infinitely large, and dividing by it leaves nothing."],
+    ["s′ = −s", "Turn both sides over. The minus sign says that the image is on the side of the fish. The distance is the one it really has.", point("inside", "outside", "square", "fish")],
+  ], "The fish seems to be just where it is. It must be so: light from the middle meets the surface head on, as the small squares show, and does not bend at all. So the signs work."),
+  work("Look into a pool", ["Now make the surface flat, and look straight down into a pool. The light comes from the bottom, at the true depth s, and goes from water into air: n₁ = n for the water and n₂ = 1 for the air.",
+    { kind: "free", shows: "A pool of water. Two rays from one point of the bottom go up and lean outward. At the surface they lean outward still more. Drawn backward from there as dotted lines, they come together above the bottom", points: { B: [0, -4], I: [0, -3], L: [-0.85, 0], M: [0.85, 0] }, parts: [
+      { line: [[-3.4, 0], [3.4, 0], [3.4, -4], [-3.4, -4]], closed: true, fill: true, tone: "blue", weight: "none", name: "water" }, { ground: [[-3.4, -4], [3.4, -4]], name: "bottom" }, { line: [[-3.4, 0], [3.4, 0]], tone: "blue", name: "surface" },
+      { line: "B L", tone: "orange", name: "rays" }, { line: "B M", tone: "orange", name: "rays" }, { arrow: [[-0.85, 0], [-1.37, 1.8]], tone: "orange", name: "rays" }, { arrow: [[0.85, 0], [1.37, 1.8]], tone: "orange", name: "rays" },
+      { line: "I L", dash: true, tone: "purple", name: "image" }, { line: "I M", dash: true, tone: "purple", name: "image" }, { thing: "eye", at: [0, 2.2], size: 1.4, name: "eye" },
+      { dot: "B", tone: "orange", size: 1.4, name: "rays" }, { dot: "I", tone: "purple", size: 1.4, name: "image" }, { span: [[-2, -4], [-2, 0]], tone: "ink", label: "s", side: "left", name: "s" }, { span: [[1.9, -3], [1.9, 0]], tone: "purple", label: "s/n", side: "right", name: "image" },
+    ] }], [
+    ["The right side is zero", "A larger ball is flatter. A ball as large as the Earth looks flat already. For a really flat surface R is infinitely large, and dividing by it leaves nothing.", point("surface")],
     ["n/s + 1/s′ = 0", "That is what is left of the rule."],
     ["1/s′ = −n/s", "Take n/s away on both sides."],
-    ["s′ = −s/n", "Turn both sides over. The image is virtual again: it is in the water, on the side where the light comes from."],
+    ["s′ = −s/n", "Turn both sides over. The image is virtual again: it is in the water, on the side where the light comes from.", point("+image", "s")],
   ], "The bottom seems to be at the true depth divided by n. Try it with a glass block 6 cm thick on a page: with n = 1.5 the letters seem to be only 4 cm down. Every pool is deeper than it looks."),
   number("A pool is 2 m deep, and n for water is 4/3. How deep does it look from straight above, in m?", 1.5, "m", "Divide the true depth by n.", "2 ÷ 4/3 = 1.5 m. It looks a quarter shallower than it is, so be careful where you jump."),
-  work("Two surfaces make a lens", ["A real lens has two round faces, with radii R₁ and R₂, both bulging outward. The light is in air on both sides. So now s′ is measured behind the lens, in air.", "The lens is thin, so a ray leaves the back face at nearly the height h at which it met the front face. Do the same sum again, for the upper ray and the middle ray."], [
-    ["Upper ray: h²/(2s) + h²/(2s′) more", "One slanted way before the lens and one behind it. Both are in air, so each counts once."],
-    ["The two bulges are h²/(2R₁) and h²/(2R₂) thick", "The front face bulges toward the lamp and the back face away from it. Up at the height h the lens is thinner by both of them."],
-    ["Middle ray: (n − 1) × [h²/(2R₁) + h²/(2R₂)] more", "The middle ray crosses two bulges of glass, where the upper ray has air. Each millimeter costs n − 1 extra. The glass between the bulges is the same for both."],
-    ["h²/(2s) + h²/(2s′) = (n − 1) × [h²/(2R₁) + h²/(2R₂)]", "Set them equal, so that both rays arrive together."],
+  work("Two surfaces make a lens", ["A real lens has two round faces, with radii R₁ and R₂, both bulging outward. The light is in air on both sides. So now s′ is measured behind the lens, in air.", "The lens is thin, so a ray leaves the back face at nearly the height h at which it met the front face. Do the same sum again, for the upper ray and the middle ray.",
+    { kind: "free", shows: "A lamp, a lens and the point where the rays meet again. The upper ray crosses the lens at the height h. Two upright lines at this place cut off the bulge of the front face and the bulge of the back face", rough: "The heights and the lens are drawn much too large.", points: { lamp: [-24, 0], meet: [16, 0], P: [-1, 8], Q: [1, 8], p: [-1, 0], q: [1, 0], front: [-4.4, 0], back: [4.4, 0] }, parts: [
+      lensAt(0, 4.4, 9.1), { line: "lamp meet", tone: "gold", name: "middle" }, { line: "P p", dash: true, tone: "ink", name: "front, back" }, { line: "Q q", dash: true, tone: "ink", label: "h", side: "right", name: "front, back, h" }, 
+      { line: "front p", tone: "purple", weight: "thick", name: "front" }, { line: "q back", tone: "green", weight: "thick", name: "back" }, { text: "h²/(2R₁)", at: [-9.2, -2.3], tone: "purple", name: "front" }, { text: "h²/(2R₂)", at: [9.2, -2.3], tone: "green", name: "back" },
+      { line: "lamp P", tone: "orange", name: "upper" }, { line: "P Q", tone: "orange", name: "inside" }, { line: "Q meet", tone: "orange", name: "upper" }, { thing: "lamp", at: "lamp", size: 3.6, name: "lamp" }, { dot: "meet", tone: "orange", size: 1.4, name: "upper" },
+      { span: [[-24, -10.6], [0, -10.6]], label: "s", side: "below", name: "s" }, { span: [[0, -10.6], [16, -10.6]], label: "s′", side: "below", name: "s′" },
+    ] }], [
+    ["Upper ray: h²/(2s) + h²/(2s′) more", "One slanted way before the lens and one behind it. Both are in air, so each counts once.", point("upper", "s", "s′", "h")],
+    ["The two bulges are h²/(2R₁) and h²/(2R₂) thick", "The front face bulges toward the lamp and the back face away from it. Up at the height h the lens is thinner by both of them.", point("front", "back", "h")],
+    ["Middle ray: (n − 1) × [h²/(2R₁) + h²/(2R₂)] more", "The middle ray crosses two bulges of glass, where the upper ray has air. Each millimeter costs n − 1 extra. The glass between the two dotted lines is the same for both.", point("front", "back", "middle")],
+    ["h²/(2s) + h²/(2s′) = (n − 1) × [h²/(2R₁) + h²/(2R₂)]", "Set them equal, so that both rays arrive together.", point("upper", "front", "back")],
     ["1/s + 1/s′ = (n − 1)(1/R₁ + 1/R₂)", "Cancel h²/2, which stands in every term."],
   ], "The height is gone again, so the lens works for all rays that are not too far from the middle."),
   read("The focal length", "The left side is about the lamp and the image. The right side belongs to the lens alone: its glass and its two curves. So give it a name: 1/f.",
-    "Why 1/f, and not just f? Because then f is something you can see. If the lamp is very far away, 1/s is zero. What is left is 1/s′ = 1/f, and s′ = f. So f, the focal length, is where a lens brings sunlight to a point. In short:",
+    "Why 1/f, and not just f? Because then f is something you can see. If the lamp is very far away, 1/s is zero. What is left is 1/s′ = 1/f, and s′ = f. So f, the focal length, is where a lens brings sunlight to a point. That is the left half of the sketch. In short:",
+    { kind: "pair", names: ["Thick in the middle", "Thin in the middle"],
+      left: { kind: "free", shows: "Level rays meet a lens that is thick in the middle, and behind it they come together at one point, the focus", points: { F: [10, 0] }, parts: [
+        lensAt(0, 0.8, 5.2), ...[4, 2, 0, -2, -4].map((h): Part => ({ line: [[-6, h], [0, h], "F"], tone: "orange", weight: "thin", name: "rays" })), { dot: "F", tone: "ink", size: 1.3, name: "f" }, { span: [[0, -6.4], [10, -6.4]], label: "f", side: "below", name: "f" }] },
+      right: { kind: "free", shows: "Level rays meet a lens that is thin in the middle, and behind it they spread. Drawn backward as dotted lines they come from one point, 10 cm in front of the lens", points: { F: [-10, 0] }, parts: [
+        { line: [...face(-0.3, -14, 5.2), ...face(0.3, 14, 5.2).reverse()], closed: true, fill: true, tone: "blue", weight: "thin", name: "lens" }, 
+        ...[4, 2, 0, -2, -4].flatMap((h): Part[] => [...(h ? [{ line: ["F", [0, h]], dash: true, tone: "quiet", name: "back" } as Part] : []), { line: [[-11.5, h], [0, h], [4.5, h * 1.45]], tone: "orange", weight: "thin", name: "rays" }]), { dot: "F", tone: "ink", size: 1.3, name: "f" }, { span: [[-10, -6.4], [0, -6.4]], label: "10 cm", side: "below", name: "f" }] } },
     "1/s + 1/s′ = 1/f, with 1/f = (n − 1)(1/R₁ + 1/R₂)",
     "Read it in words. More curve or slower glass means a shorter focal length, a stronger lens. More curve is a small R, and 1/R is then large. Slower glass is a larger n − 1.",
-    "If a face is hollow, count its R as negative. A lens thinner in the middle than at the edge has a negative f. Say both faces are hollow, with radii of 10 cm, and n = 1.5. Then 1/f = 0.5 × (−1/10 − 1/10) = −1/10, and f = −10 cm. There is less glass in the middle than outside, so the middle ray is the early one. It spreads light instead of gathering it."),
+    "If a face is hollow, count its R as negative. A lens thinner in the middle than at the edge has a negative f. Say both faces are hollow, with radii of 10 cm, and n = 1.5. Then 1/f = 0.5 × (−1/10 − 1/10) = −1/10, and f = −10 cm. There is less glass in the middle than outside, so the middle ray is the early one. It spreads light instead of gathering it. In the right half of the sketch the rays run apart, as if they came from a point 10 cm in front of the lens. That is what the minus sign says."),
   work("An ordinary glass lens", ["Try it on an ordinary glass lens with n = 1.5 and both faces of radius 10 cm. What is its focal length? And where does it bring the light of a lamp together that stands 30 cm away?"], [
     ["1/10 + 1/10 = 0.2", "The two curves, 1/R₁ and 1/R₂. Both faces bulge outward, so both are positive."],
     ["1/f = 0.5 × 0.2 = 0.1", "The glass brings in n − 1 = 0.5."],
@@ -149,32 +306,58 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
     ["n₂/n₁ − 1 = 1.125 − 1 = 0.125", "1.5 divided by 4/3 is 1.125, or about 1.13."],
     ["f = 40 cm instead of 10 cm", "In air this factor was 0.5. Now it is 0.125, which is four times less. So 1/f is four times smaller, and f four times longer."],
   ]),
-  read("Finding the image with a pencil", "You can find an image without any formula, on a sheet of paper. Draw the axis, a level line through the middle of the lens. Mark the focus on it on both sides, at the distance f from the lens. Then put an object on the axis, for example a small upright pencil.",
-    "The tip of the pencil sends out countless rays, but you need only two to find where they all meet. A ray that comes in parallel to the axis goes through the focus on the far side. That is what the focus means: there the lens sends all light that comes in parallel to the axis.",
-    "A ray that passes through the near focus comes out parallel. That is the same journey, run backward. Light can always run back along its own path, as the last lesson showed.",
-    "Where these two rays cross, there is the image of the tip. There is a third easy one: a ray through the middle goes straight on, because the glass there is like a flat window: what the front bends, the back bends back. Use it as a check. The foot of the pencil is on the axis, and so its image is on the axis, too."),
-  work("A drawing with numbers", ["A pencil 3 cm tall stands 30 cm in front of a lens with f = 10 cm. We follow the two rays from its tip. All we need is that a straight line keeps its slope: if it comes down 3 cm on a stretch, it comes down half as much on half the stretch."], [
-    ["First ray: down 3 cm on the 10 cm behind the lens", "It comes in parallel, so it meets the lens 3 cm above the axis. Then it goes to the far focus, which is on the axis."],
-    ["Second ray: down 3 cm on the first 20 cm", "It starts at the tip and goes through the near focus, which is on the axis. The near focus lies 10 cm in front of the lens. So the pencil is 30 − 10 = 20 cm beyond it."],
-    ["Then down another 1.5 cm to the lens", "From the near focus to the lens it is 10 cm, half as far as before. So it comes down half as much, and meets the lens 1.5 cm below the axis.", "How far below the axis does it meet the lens?"],
-    ["Behind the lens it stays 1.5 cm below the axis", "It went through the near focus, so it comes out parallel. The image of the tip must lie somewhere on this level line."],
-    ["The first ray gets there 5 cm behind the far focus", "It must come down 1.5 cm more. That is half of 3 cm, so with the same slope it takes half of 10 cm. There the two rays cross."],
-    ["The image is 10 + 5 = 15 cm behind the lens", "That is what the formula said: 1/10 − 1/30 = 1/15. It is 1.5 cm tall, half as tall as the pencil, and it hangs upside down."],
+  read("Finding the image with a pencil", "You can find an image without any formula, on a sheet of paper. Draw the axis, a level line through the middle of the lens. Mark the focus on it on both sides, at the distance f from the lens. Then put an object on the axis, for example a small upright pencil. In the sketch it is the thick arrow on the left.",
+    { kind: "lens", f: 10, object: 30, high: 3, also: [{ text: "pencil", at: [-27.2, 3.8], name: "object" }, { text: "image", at: [16.2, 0.8], tone: "blue", name: "image" }] },
+    "The tip of the pencil sends out countless rays, but you need only two to find where they all meet. A ray that comes in parallel to the axis, the orange one, goes through the focus F on the far side. That is what the focus means: there the lens sends all light that comes in parallel to the axis.",
+    "A ray that passes through the near focus, the green one, comes out parallel. That is the same journey, run backward. Light can always run back along its own path, as the last lesson showed.",
+    "Where these two rays cross, there is the image of the tip. There is a third easy one, purple in the sketch: a ray through the middle goes straight on, because the glass there is like a flat window: what the front bends, the back bends back. Use it as a check. The foot of the pencil is on the axis, and so its image is on the axis, too. That gives the whole image, the blue arrow: upside down, and here smaller than the pencil."),
+  work("A drawing with numbers", ["A pencil 3 cm tall stands 30 cm in front of a lens with f = 10 cm. We follow the two rays from its tip. All we need is that a straight line keeps its slope: if it comes down 3 cm on a stretch, it comes down half as much on half the stretch.",
+    { kind: "free", shows: "A pencil, 3 cm tall, stands 30 cm in front of a lens. The first ray leaves its tip level and goes from the lens down through the far focus, 10 cm behind the lens. The second goes through the near focus, 20 cm from the pencil, meets the lens 1.5 cm below the axis and goes on level. They cross 5 cm behind the far focus. There hangs the image, 1.5 cm tall", rough: HEIGHTS, parts: [
+      ...PENCIL, { arrow: [[-30, 0], [-30, 12]], tone: "ink", weight: "thick", name: "object" }, { text: "3 cm", at: [-25.6, 3.4], name: "object" },
+      { line: [[-30, 12], [0, 12], [10, 0]], tone: "orange", name: "first" }, { span: [[0, -14.6], [10, -14.6]], label: "10 cm", side: "below", name: "ten" },
+      { line: [[-30, 12], [-10, 0]], tone: "green", name: "second" }, { span: [[-30, -14.6], [-10, -14.6]], label: "20 cm", side: "below", name: "second" },
+      { line: [[-10, 0], [0, -6]], tone: "green", name: "on" }, { span: [[-10, -14.6], [0, -14.6]], label: "10 cm", side: "below", name: "on" },
+      { line: [[0, -6], [19, -6]], tone: "green", name: "level" }, { line: [[10, 0], [18, -9.6]], tone: "orange", name: "cross" }, { span: [[10, -14.6], [15, -14.6]], label: "5 cm", side: "below", name: "cross" },
+      { arrow: [[15, 0], [15, -6]], tone: "blue", weight: "thick", name: "image" }, { text: "1.5 cm", at: [15, 2.6], tone: "blue", name: "image" }, ...FOCI,
+    ] }], [
+    ["First ray: down 3 cm on the 10 cm behind the lens", "It comes in parallel, so it meets the lens 3 cm above the axis. Then it goes to the far focus, which is on the axis.", point("object", "+first", "+ten")],
+    ["Second ray: down 3 cm on the first 20 cm", "It starts at the tip and goes through the near focus, which is on the axis. The near focus lies 10 cm in front of the lens. So the pencil is 30 − 10 = 20 cm beyond it.", point("object", "+second")],
+    ["Then down another 1.5 cm to the lens", "From the near focus to the lens it is 10 cm, half as far as before. So it comes down half as much, and meets the lens 1.5 cm below the axis.", "How far below the axis does it meet the lens?", point("second", "+on")],
+    ["Behind the lens it stays 1.5 cm below the axis", "It went through the near focus, so it comes out parallel. The image of the tip must lie somewhere on this level line.", point("+level")],
+    ["The first ray gets there 5 cm behind the far focus", "It must come down 1.5 cm more. That is half of 3 cm, so with the same slope it takes half of 10 cm. There the two rays cross.", point("first", "ten", "+cross", "level")],
+    ["The image is 10 + 5 = 15 cm behind the lens", "That is what the formula said: 1/10 − 1/30 = 1/15. It is 1.5 cm tall, half as tall as the pencil, and it hangs upside down.", point("+image", "object", "ten", "cross")],
   ]),
-  work("The same drawing for any distance", ["Now measure from the two focal points instead of from the lens. The object is x beyond the near focus, and the image is x′ beyond the far one. In our drawing x was 20 cm and x′ was 5 cm. Follow the two rays again, this time with letters."], [
-    ["First ray: image height ÷ object height = x′/f", "Follow the first ray after the lens. It starts at the height of the object, comes down to the axis over the distance f, and goes on at the same slope for x′, down to the image. The same slope means that the heights are in the same proportion as the stretches."],
-    ["Second ray: image height ÷ object height = f/x", "The second ray does the same on the near side: it comes down over the distance x and goes on for f."],
-    ["x′/f = f/x", "Both rays end at the same image, so they must agree."],
-    ["x x′ = f²", "Multiply both sides by f and by x. In our drawing 20 × 5 = 100, and that is 10²."],
+  work("The same drawing for any distance", ["Now measure from the two focal points instead of from the lens. The object is x beyond the near focus, and the image is x′ beyond the far one. In our drawing x was 20 cm and x′ was 5 cm. Follow the two rays again, this time with letters.",
+    { kind: "free", shows: "The two rays again, with four triangles colored. Behind the lens the first ray makes two triangles of the same shape, one as tall as the object and f long, the other as tall as the image and x′ long. In front of the lens the second ray makes two more, one as tall as the object and x long, the other as tall as the image and f long", rough: HEIGHTS, parts: [
+      { line: [[0, 0], [0, 12], [10, 0]], closed: true, fill: true, tone: "orange", weight: "thin", name: "first" }, { line: [[10, 0], [15, 0], [15, -6]], closed: true, fill: true, tone: "orange", weight: "thin", name: "first" }, { line: [[-30, 12], [0, 12], [10, 0], [15, -6]], tone: "orange", name: "first" },
+      { line: [[-30, 0], [-30, 12], [-10, 0]], closed: true, fill: true, tone: "green", weight: "thin", name: "second" }, { line: [[-10, 0], [0, 0], [0, -6]], closed: true, fill: true, tone: "green", weight: "thin", name: "second" }, { line: [[-30, 12], [-10, 0], [0, -6], [15, -6]], tone: "green", name: "second" },
+      { line: [[0, -14], [0, 14]], tone: "blue", name: "lens" }, { arrow: [[-30, 0], [-30, 12]], tone: "ink", weight: "thick", label: "object", side: "above", name: "object" }, { arrow: [[15, 0], [15, -6]], tone: "blue", weight: "thick", name: "image" }, { text: "image", at: [14.5, 2.6], tone: "blue", name: "image" }, ...FOCI,
+      { span: [[-30, -9.5], [-10, -9.5]], label: "x", side: "below", name: "second, x" }, { span: [[-10, -9.5], [0, -9.5]], label: "f", side: "below", name: "second" }, { span: [[0, -9.5], [10, -9.5]], label: "f", side: "below", name: "first" }, { span: [[10, -9.5], [15, -9.5]], label: "x′", side: "below", name: "first, x′" },
+    ] }], [
+    ["First ray: image height ÷ object height = x′/f", "Follow the first ray after the lens. It starts at the height of the object, comes down to the axis over the distance f, and goes on at the same slope for x′, down to the image. The same slope means that the heights are in the same proportion as the stretches. You see it in the two orange triangles.", point("first")],
+    ["Second ray: image height ÷ object height = f/x", "The second ray does the same on the near side: it comes down over the distance x and goes on for f. These are the green triangles.", point("second")],
+    ["x′/f = f/x", "Both rays end at the same image, so they must agree.", point("first", "second", "image")],
+    ["x x′ = f²", "Multiply both sides by f and by x. In our drawing 20 × 5 = 100, and that is 10².", point("x", "x′")],
   ], "It is the lens formula again, in a prettier form. The drawing and the equal times tell the same story."),
-  work("Going deeper: the pretty form is the lens formula", ["Is x x′ = f² really no new law? Go back to the distances s and s′, measured from the lens."], [
-    ["(s − f)(s′ − f) = f²", "The object is x beyond the near focus, and the focus is f from the lens. So s = f + x, and x = s − f. In the same way x′ = s′ − f."],
+  work("Going deeper: the pretty form is the lens formula", ["Is x x′ = f² really no new law? Go back to the distances s and s′, measured from the lens. In the sketch they stand above the axis, and the pieces x, f, f and x′ below it.",
+    { kind: "free", shows: "The axis with the object, the near focus, the lens, the far focus and the image. Above it, s reaches from the object to the lens, and s′ from the lens to the image. Below it, s is divided into x and f, and s′ into f and x′", parts: [
+      { line: [[-31, 0], [17, 0]], tone: "quiet", weight: "thin", name: "axis" }, { line: glass(0, 0.9, 4.6), closed: true, fill: true, tone: "blue", weight: "thin", name: "lens" }, { arrow: [[-30, 0], [-30, 4]], tone: "ink", weight: "thick", name: "object" }, { arrow: [[15, 0], [15, -2]], tone: "blue", weight: "thick", name: "image" },
+      { dot: [-10, 0], label: "F", side: "above", name: "focus" }, { dot: [10, 0], label: "F", side: "above", name: "focus" }, { span: [[-30, 6], [0, 6]], tone: "ink", label: "s", side: "above", name: "s" }, { span: [[0, 6], [15, 6]], tone: "ink", label: "s′", side: "above", name: "s′" },
+      { span: [[-30, -5.6], [-10, -5.6]], tone: "orange", label: "x", side: "below", name: "x" }, { span: [[-10, -5.6], [0, -5.6]], tone: "purple", label: "f", side: "below", name: "f" }, { span: [[0, -5.6], [10, -5.6]], tone: "purple", label: "f", side: "below", name: "f" }, { span: [[10, -5.6], [15, -5.6]], tone: "orange", label: "x′", side: "below", name: "x′" },
+    ] }], [
+    ["(s − f)(s′ − f) = f²", "The object is x beyond the near focus, and the focus is f from the lens. So s = f + x, and x = s − f. In the same way x′ = s′ − f. Put both into x x′ = f².", point("s", "x", "f", "s′", "x′")],
     ["s s′ − f s − f s′ + f² = f²", "Multiply the brackets out."],
     ["s s′ = f s + f s′", "f² cancels. Bring the two terms with a minus sign to the other side."],
     ["1/f = 1/s′ + 1/s", "Divide every term by f, by s and by s′. On the left only 1/f stays. From f s it is 1/s′ that stays, and from f s′ it is 1/s."],
   ], "That is the lens formula, letter for letter."),
   read("How many times larger", "How many times bigger is the image? That is the magnification: how tall the image is, divided by how tall the object is. The drawing has told us already: it is f/x.",
-    "It is just as well s′/s. The third ray shows it. It goes from the tip of the object straight through the middle of the lens. Before the lens it comes down by the height of the object, on the stretch s. Behind it, with the same slope, it comes down by the height of the image, on the stretch s′. So the heights are in the same proportion as s′ and s.",
+    "It is just as well s′/s. The third ray shows it. It goes from the tip of the object straight through the middle of the lens.",
+    { kind: "free", shows: "The ray from the tip of the object straight through the middle of the lens to the image. With the axis it makes a large triangle in front of the lens, as tall as the object and s long, and a small one of the same shape behind it, as tall as the image and s′ long", rough: HEIGHTS, parts: [
+      { line: [[-30, 0], [-30, 12], [0, 0]], closed: true, fill: true, tone: "purple", weight: "none", name: "large" }, { line: [[0, 0], [15, 0], [15, -6]], closed: true, fill: true, tone: "purple", weight: "none", name: "small" }, ...PENCIL,
+      { line: [[-30, 12], [19, -7.6]], tone: "purple", name: "ray" }, { arrow: [[-30, 0], [-30, 12]], tone: "ink", weight: "thick", label: "object", side: "above" }, { arrow: [[15, 0], [15, -6]], tone: "blue", weight: "thick", name: "image" }, { text: "image", at: [14.5, 2.6], tone: "blue", name: "image" },
+      { span: [[-30, -14.8], [0, -14.8]], label: "s", side: "below" }, { span: [[0, -14.8], [15, -14.8]], label: "s′", side: "below" },
+    ] },
+    "Compare the two purple triangles. Before the lens the ray comes down by the height of the object, on the stretch s. Behind it, with the same slope, it comes down by the height of the image, on the stretch s′. So the heights are in the same proportion as s′ and s.",
     "In our drawing f/x = 10/20 and s′/s = 15/30. Both say one half.",
     "Why is the picture upside down? Look at the same ray. It starts above the axis, crosses it in the middle of the lens, and ends below. A real image from one lens is always upside down, because the rays cross on the way."),
   number("A slide is 12 cm from a projector lens with f = 10 cm. How many times larger than the slide is the picture?", 5, "times", "x is the distance beyond the focus: 12 − 10. The magnification is f/x.", "10/2 = 5 times. The screen must be at s′ = 60 cm, because x′ = 100/2 = 50 cm, and 60/12 = 5 as well."),
@@ -189,49 +372,86 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
   ask("You look at a stamp through a magnifying glass and see it large, some way beyond the glass. You put a sheet of paper exactly where the large stamp seems to be. What appears on the paper?", 1, [["A large, sharp picture of the stamp", "That would happen with a real image, where the light truly comes together. Here the light only looks as if it came from there."], ["Nothing", "Right. The light was never there. It comes out of the glass toward you, still spreading, and your eye only traces it back to that place. The image is virtual. It takes another lens, such as the one in your eye, to bring the light together."], ["A small upside-down picture of the stamp", "That is what a lens makes of something far away, well beyond its focal length. A magnifying glass is held closer than its focal length."]]),
   ask("You cover the top half of a camera lens with tape. What happens to the picture?", 2, [["The top half disappears", "Every part of the lens receives light from every part of the scene."], ["The bottom half disappears", "The image is upside down, but that is not what the tape changes."], ["The whole picture is still there, but dimmer", "Right. Half the light is lost, evenly across the picture."]]),
   read("Several lenses", "A camera may have ten lenses. No new idea is needed. Take the image made by the first and treat it as the object for the second. Then go on.",
-    "Why is that allowed? The rays meet at the image, cross there, and spread out again behind it. For the second lens it is just as if a real thing stood at that place and sent out the light.",
-    "And if the second lens catches the light before it has met? Then no light spreads from an object. It is coming together already, toward a point behind the second lens. (Count that object distance as negative.) The sign says that the light arrives closing in, not spreading.",
+    "Why is that allowed? Look at the upper half of the sketch. The rays meet at the image, cross there, and spread out again behind it. For the second lens it is just as if a real thing stood at that place and sent out the light.",
+    { kind: "pair", stacked: true, names: ["The light has met", "It has not met yet"],
+      left: { kind: "free", shows: "The rays from a lamp go through a first lens and meet. Behind that point they spread again and reach the second lens, which brings them together once more", parts: [
+        ...TWO_LENSES(26), { line: [[0, 6], [16, 0], [26, -3.75], [34, 0], [26, 3.75], [16, 0], [0, -6]], tone: "orange", name: "rays" }, { dot: [16, 0], tone: "purple", size: 1.4, name: "image" }, { text: "first image", at: [16, 4.7], tone: "purple", name: "image" }, { dot: [34, 0], tone: "orange", size: 1.2 }] },
+      right: { kind: "free", shows: "The same first lens, but the second one stands so close that it catches the rays while they are still closing in. Dotted lines show the point behind it where they were heading", parts: [
+        ...TWO_LENSES(7), { line: [[0, 6], [7, 3.375], [9.98, 0], [7, -3.375], [0, -6]], tone: "orange", name: "rays" }, { line: [[7, 3.375], [16, 0]], dash: true, tone: "purple", name: "ahead" }, { line: [[7, -3.375], [16, 0]], dash: true, tone: "purple", name: "ahead" },
+        { dot: [16, 0], tone: "purple", size: 1.4, name: "ahead" }, { text: "heading here", at: [20.6, 2.9], tone: "purple", name: "ahead" }, { dot: [9.98, 0], tone: "orange", size: 1.2 }] } },
+    "And if the second lens catches the light before it has met, as in the lower half? Then no light spreads from an object. It is coming together already, toward a point behind the second lens, where the dotted lines lead. (Count that object distance as negative.) The sign says that the light arrives closing in, not spreading.",
     "We could have treated the two faces of one lens in this way, with the same result. (The next step, “Going deeper”, does it.)"),
-  work("Going deeper: one lens, face by face", ["Take the lens we know: n = 1.5, both faces with a radius of 10 cm, f = 10 cm. The lamp is 30 cm away, and we know that the image is at 15 cm. Now go through one face at a time, with the rule n₁/s + n₂/s′ = (n₂ − n₁)/R."], [
-    ["Front face: 1/30 + 1.5/s′ = 0.5/10", "The light goes from air into glass. We ask where it would meet if the glass went on forever."],
+  work("Going deeper: one lens, face by face", ["Take the lens we know: n = 1.5, both faces with a radius of 10 cm, f = 10 cm. The lamp is 30 cm away, and we know that the image is at 15 cm. Now go through one face at a time, with the rule n₁/s + n₂/s′ = (n₂ − n₁)/R.",
+    { kind: "free", shows: "A lamp 30 cm in front of a lens. The front face alone would send the rays to a point 90 cm behind, along the dotted lines. The back face bends them once more, and they meet 15 cm behind the lens", rough: "The heights and the lens are drawn much too large.", parts: [
+      { line: [[-32, 0], [93, 0]], tone: "quiet", weight: "thin", name: "axis" }, lensAt(0, 3.4, 20), { line: face(-3.4, 58.8, 20), tone: "purple", weight: "thick", name: "front" }, { line: face(3.4, -58.8, 20), tone: "green", weight: "thick", name: "back" },
+      { line: [[0, 15], [-30, 0], [0, -15]], tone: "orange", name: "lamp" }, { line: [[0, 15], [90, 0]], dash: true, tone: "purple", name: "far" }, { line: [[0, -15], [90, 0]], dash: true, tone: "purple", name: "far" }, { line: [[0, 15], [15, 0], [0, -15]], tone: "orange", name: "near" },
+      { dot: [90, 0], tone: "purple", size: 1.4, name: "far" }, { dot: [15, 0], tone: "orange", size: 1.4, name: "near" }, { thing: "lamp", at: [-30, 0], size: 12, name: "lamp" },
+      { span: [[-30, -26], [0, -26]], label: "30 cm", side: "below", name: "lamp" }, { span: [[0, -26], [15, -26]], label: "15 cm", side: "below", name: "near" }, { span: [[0, -42], [90, -42]], label: "90 cm", side: "below", name: "far" },
+    ] }], [
+    ["Front face: 1/30 + 1.5/s′ = 0.5/10", "The light goes from air into glass. We ask where it would meet if the glass went on forever.", point("lamp", "front")],
     ["1.5/s′ = 1.5/30 − 1/30 = 0.5/30", "0.5/10 is the same as 1.5/30, and then the fractions can be subtracted."],
-    ["s′ = 90 cm", "0.5/30 is 1/60. And 1.5 divided by 90 is 1/60, too. So the light is on its way to a point 90 cm behind the front."],
-    ["For the back face, s = −90 cm", "But the glass ends after a few millimeters. There the light is still closing in on that point 90 cm farther on. So the distance counts as negative."],
-    ["Back face: −1.5/90 + 1/s′ = (1 − 1.5)/(−10)", "Now it goes from glass into air. This face bulges away from the lamp, so its radius counts as −10."],
+    ["s′ = 90 cm", "0.5/30 is 1/60. And 1.5 divided by 90 is 1/60, too. So the light is on its way to a point 90 cm behind the front.", point("front", "+far")],
+    ["For the back face, s = −90 cm", "But the glass ends after a few millimeters. There the light is still closing in on that point 90 cm farther on. So the distance counts as negative.", point("back", "far")],
+    ["Back face: −1.5/90 + 1/s′ = (1 − 1.5)/(−10)", "Now it goes from glass into air. This face bulges away from the lamp, so its radius counts as −10.", point("back")],
     ["1/s′ = 0.5/10 + 1.5/90 = 3/60 + 1/60 = 4/60", "Minus divided by minus is plus on the right. Then bring 1.5/90, which is 1/60, to the other side."],
-    ["s′ = 15 cm", "60 divided by 4. It is the same place as before."],
+    ["s′ = 15 cm", "60 divided by 4. It is the same place as before.", point("back", "near")],
   ], "So the lens formula is two surfaces, one after the other."),
   read("Telescopes and microscopes", "In a telescope or microscope the first lens makes a real image, and the last one is a magnifying glass through which you look at it.",
+    { kind: "free", shows: "Rays from one point of the Moon come in side by side. The first lens brings them together in the tube, where the tip of a small picture hangs upside down. They spread again, go through the last lens and leave it side by side toward an eye", rough: "The slants are drawn much too large.", parts: [
+      { line: [[-9, 0], [31, 0]], tone: "quiet", weight: "thin", name: "axis" }, lensAt(0, 1.1, 8.4), lensAt(25, 0.9, 7),
+      ...[6, 0, -6].map((h): Part => ({ line: [[-9, h + 1.44], [0, h], [20, -3.2], [25, -4 - h / 4], [31, -0.16 - h / 4]], tone: "orange", weight: "thin", name: "rays" })), { arrow: [[20, 0], [20, -3.2]], tone: "blue", weight: "thick", name: "picture" },
+      { text: "first lens", at: [0, 9.8] }, { text: "last lens", at: [25, 8.4] }, { text: "small picture", at: [15, -7.4], tone: "blue", name: "picture" }, { text: "from the Moon", at: [-5, -10], tone: "orange", name: "rays" }, { thing: "eye", at: [34, 0], size: 4.4 },
+    ] },
     "What is the good of that? You cannot walk up to the Moon and hold a magnifying glass over it. But the first lens of a telescope makes a small picture of the Moon that hangs in the tube, right in front of you. To that picture you can go as close as you like."),
   number("An object is 30 cm in front of a lens with f = 10 cm. A second lens, also with f = 10 cm, stands 35 cm behind the first. How far behind the second lens is the final image, in cm?", 20, "cm", "The first lens makes an image at 15 cm. How far is that from the second lens?", "1/10 − 1/30 = 1/15, so the first image is 15 cm behind the first lens. That is 35 − 15 = 20 cm in front of the second, and then 1/10 − 1/20 = 1/20. It is upside down twice, so it is upright again."),
   read("Lenses that touch, and thick ones", "Lenses that stand apart are done one after the other. But if two thin lenses touch, there is a short cut.",
     "Think of the delay again. A single lens holds back the light through the middle, compared with the light at the height h. For how long? In the lens formula the two slanted ways cost h²/2 × (1/s + 1/s′), and that is h²/2 × 1/f. The delay in the glass makes up for just that. So a lens with the focal length f holds the middle back by h²/(2f). That one number is all a thin lens does."),
-  work("Strengths add up", ["Two thin lenses touch, with focal lengths f₁ and f₂. Together they act like one lens. What is its focal length f?"], [
-    ["First lens: h²/(2f₁). Second lens: h²/(2f₂)", "So much does each of them hold back the light in the middle. They touch, so a ray goes through both at the same height h."],
+  work("Strengths add up", ["Two thin lenses touch, with focal lengths f₁ and f₂. Together they act like one lens. What is its focal length f?",
+    { kind: "free", shows: "Two lenses that touch, and two level rays that go through both at the height h. Alone, the first lens would send them to a point 50 cm away, and the second to a point 25 cm away. Together they send them to a point 17 cm away", rough: "The heights and the lenses are drawn much too large.", parts: [
+      { line: [[-12, 0], [53, 0]], tone: "quiet", weight: "thin", name: "axis" }, lensAt(-1.05, 1.05, 11, "one"), lensAt(1.05, 1.05, 11, "two"), ...[8.5, -8.5].map((h): Part => ({ line: [[-12, h], [0, h]], tone: "orange", name: "rays, h" })), { line: [[0, 0], [0, 8.5]], tone: "ink", weight: "thin", name: "h" }, { text: "h", at: [4, 4.2], name: "h" },
+      ...[8.5, -8.5].flatMap((h): Part[] => [{ line: [[0, h], [50, 0]], dash: true, tone: "purple", name: "first" }, { line: [[0, h], [25, 0]], dash: true, tone: "green", name: "second" }, { line: [[0, h], [16.7, 0]], tone: "orange", name: "both" }]),
+      { dot: [50, 0], tone: "purple", size: 1.3, name: "first" }, { dot: [25, 0], tone: "green", size: 1.3, name: "second" }, { dot: [16.7, 0], tone: "orange", size: 1.4, name: "both" },
+      { span: [[0, -13], [16.7, -13]], tone: "orange", label: "17 cm", side: "below", name: "both" }, { span: [[0, -18.5], [25, -18.5]], tone: "green", label: "25 cm", side: "below", name: "second" }, { span: [[0, -24], [50, -24]], tone: "purple", label: "50 cm", side: "below", name: "first" },
+    ] }], [
+    ["First lens: h²/(2f₁). Second lens: h²/(2f₂)", "So much does each of them hold back the light in the middle. They touch, so a ray goes through both at the same height h.", point("one", "two", "rays", "h")],
     ["h²/(2f) = h²/(2f₁) + h²/(2f₂)", "If two thin lenses touch, their delays simply add. The light waits in the first and then again in the second."],
     ["1/f = 1/f₁ + 1/f₂", "Cancel h²/2 in every term. The numbers 1/f add, not the focal lengths."],
-    ["f = 0.5 m gives 1/f = 2 diopters", "This is why opticians use 1/f, with f in meters. The unit is called the diopter. A lens with f = 0.25 m has 4 diopters."],
-    ["2 + 4 = 6 diopters", "Strengths in diopters can be added. Together these two lenses have f = 1/6 m, about 17 cm. That is shorter than either one."],
+    ["f = 0.5 m gives 1/f = 2 diopters", "This is why opticians use 1/f, with f in meters. The unit is called the diopter. A lens with f = 0.25 m has 4 diopters.", point("+first", "+second")],
+    ["2 + 4 = 6 diopters", "Strengths in diopters can be added. Together these two lenses have f = 1/6 m, about 17 cm. That is shorter than either one.", point("+both", "rays", "one", "two")],
   ]),
   number("Two thin lenses with focal lengths 15 cm and 30 cm are put together, touching. What is the focal length of the pair, in cm?", 10, "cm", "1/f = 1/15 + 1/30 = 3/30.", "1/f = 1/10, so f = 10 cm. Together they are stronger than either one."),
   read("Where to measure from when a lens is thick", "If the lenses are thick or apart, a new trouble comes up. The image is 15 cm away: from where? From the front face, the back face, the middle? For a thin lens it made no difference.",
     "The simple formulas still work, provided you measure s and s′ from two special planes, one for each side. A plane is a flat sheet, here one that stands upright across the axis. These two are called principal planes.",
-    "How do you find them? Send in a ray parallel to the axis. However many times it bends inside, look only at the first and last parts of it. Extend them as straight lines, the first one forward and the last one backward. They cross on one of these planes, as if all the bending had been done there, in one place. It works from either side: a ray that is sent in from the other end gives the other plane.",
+    { kind: "free", shows: "A level ray enters a thick lens, bends at both faces and goes down to the focus. Dotted lines extend its first part forward and its last part backward. They cross inside the glass, and an upright line through this place is the principal plane", points: { E: [0.835, 4], X: [7.525, 3.046], F: [14.66, 0], cross: [5.29, 4] }, parts: [
+      { line: [...face(0, 10, 5.6), ...face(8, -10, 5.6).reverse()], closed: true, fill: true, tone: "blue", weight: "thin", name: "lens" }, { line: [[-6, 0], [17, 0]], tone: "quiet", weight: "thin", name: "axis" },
+      { line: [[5.29, -6.4], [5.29, 6.4]], tone: "purple", name: "plane" }, { text: "principal plane", at: [5.29, 7.3], tone: "purple", name: "plane" },
+      { line: [[-6, 4], "E"], tone: "orange", name: "ray" }, { line: "E X", tone: "gold", name: "inside" }, { line: "X F", tone: "orange", name: "ray" }, { line: "E cross X", dash: true, tone: "orange", name: "extended" },
+      { dot: "F", tone: "ink", size: 1.3, label: "F", side: "above", name: "focus" }, { span: [[5.29, -7], [14.66, -7]], label: "f", side: "below", name: "f" },
+    ] },
+    "How do you find them? Send in a ray parallel to the axis. However many times it bends inside, look only at the first and last parts of it, orange in the sketch. Extend them as straight lines, the first one forward and the last one backward. The dotted lines cross on one of these planes, as if all the bending had been done there, in one place. It works from either side: a ray that is sent in from the other end gives the other plane.",
     "(The steps marked “Going deeper” just below do it for a ball of glass.)"),
-  work("Going deeper: a ball of glass", ["Let us find the two planes of a very thick lens: a ball of glass with n = 1.5 and radius R. Send in a ray parallel to the axis, at a small height h. We follow it through the front and the back of the ball, with the rule n₁/s + n₂/s′ = (n₂ − n₁)/R."], [
-    ["Front: n/s′ = (n − 1)/R, so s′ = 3 R", "The ray comes in parallel, as if from very far away, so the term with s is zero. Then s′ = n R/(n − 1) = 1.5 R/0.5. The ray heads for a point 3 R behind the front."],
-    ["At the back its height is h/3", "But after 2 R it meets the back of the ball. Two thirds of the way down are done, so one third of the height is left."],
-    ["Back: s = −R", "At the back the light was on its way to a point R farther on, since 3 R − 2 R = R. It is closing in, so the distance is negative."],
+  work("Going deeper: a ball of glass", ["Let us find the two planes of a very thick lens: a ball of glass with n = 1.5 and radius R. Send in a ray parallel to the axis, at a small height h. We follow it through the front and the back of the ball, with the rule n₁/s + n₂/s′ = (n₂ − n₁)/R.",
+    { kind: "free", shows: "A ball of glass. A level ray enters at the height h, bends down, and heads for a point three radii behind the front, along a dotted line. At the back of the ball its height is h/3. There it bends once more and meets the axis half a radius behind the ball", rough: "The height h is drawn much too large.", parts: [
+      ...BALL, { line: [[0.9905, 0.1385], [2, 0]], dash: true, tone: "purple", name: "far" }, { dot: [2, 0], tone: "purple", size: 1.2, name: "far" }, { span: [[-1, -1.14], [2, -1.14]], tone: "purple", label: "3 R", side: "below", name: "far" }, { span: [[1, -0.62], [2, -0.62]], tone: "purple", label: "R", side: "below", name: "rest" },
+      { line: [[0.9905, 0.1385], [0.9905, 0]], tone: "ink", name: "third" }, { text: "h/3", at: [1.16, 0.34], name: "third" }, { line: [[0.9905, 0.1385], [1.5, 0]], tone: "orange", name: "near" }, { dot: [1.5, 0], tone: "orange", size: 1.2, name: "near" }, { span: [[1, -0.2], [1.5, -0.2]], tone: "ink", label: "R/2", side: "below", name: "near" },
+    ] }], [
+    ["Front: n/s′ = (n − 1)/R, so s′ = 3 R", "The ray comes in parallel, as if from very far away, so the term with s is zero. Then s′ = n R/(n − 1) = 1.5 R/0.5. The ray heads for a point 3 R behind the front.", point("in", "inside", "+far")],
+    ["At the back its height is h/3", "But after 2 R it meets the back of the ball. Two thirds of the way down are done, so one third of the height is left.", point("inside", "h", "+third")],
+    ["Back: s = −R", "At the back the light was on its way to a point R farther on, since 3 R − 2 R = R. It is closing in, so the distance is negative.", point("inside", "far", "+rest")],
     ["−1.5/R + 1/s′ = (1 − 1.5)/(−R)", "Now it goes from glass into air. This surface bulges away from the lamp, so its radius counts as −R as well."],
     ["1/s′ = 0.5/R + 1.5/R = 2/R", "The right side is −0.5 divided by −R, which is plus 0.5/R. Then bring 1.5/R to the other side."],
-    ["s′ = R/2", "Turn it over. The light meets R/2 behind the ball."],
+    ["s′ = R/2", "Turn it over. The light meets R/2 behind the ball.", point("+near")],
   ], "That is the focus of the ball. Now we need the plane from which to measure."),
-  work("Going deeper: the planes of the ball", ["Extend the last part of the ray backward, until it is as high as the ray was when it came in."], [
-    ["Behind the ball it comes down h/3 on a stretch of R/2", "It leaves the ball at the height h/3 and reaches the axis R/2 behind it."],
-    ["Going backward, it rises by h on a stretch of 1.5 R", "The same slope: three times the height needs three times the stretch, and 3 × R/2 = 1.5 R."],
-    ["That is the middle of the ball", "Count 1.5 R back from the focus. The first R/2 brings you to the back of the ball, and the other R to its center.", "Where in the ball do you end up?"],
-    ["The other plane lies there, too", "From the other side it looks the same. So both planes lie in the middle."],
-    ["f = 1.5 R", "The ball acts like a thin lens at its own center, and its focus is 1.5 R from there."],
+  work("Going deeper: the planes of the ball", ["Extend the last part of the ray backward, until it is as high as the ray was when it came in. That is the dotted line in the sketch.",
+    { kind: "free", shows: "The same ball. The last part of the ray is extended backward as a dotted line until it is as high as the incoming ray. That happens straight above the center of the ball, one and a half radii before the focus", rough: "The height h is drawn much too large.", parts: [
+      ...BALL, { line: [[0.9905, 0.1385], [1.5, 0]], tone: "orange", name: "near" }, { line: [[0.9905, 0.1385], [0.9905, 0]], tone: "ink", name: "third" }, { text: "h/3", at: [1.16, 0.34], name: "third" }, { dot: [1.5, 0], tone: "ink", size: 1.2, name: "near, focus" }, { span: [[1, -0.2], [1.5, -0.2]], tone: "ink", label: "R/2", side: "below", name: "near" },
+      { line: [[-0.9165, 0.4], [0.02, 0.4], [0.9905, 0.1385]], dash: true, tone: "purple", name: "extended" }, { line: [[0.02, -1.25], [0.02, 1.25]], tone: "purple", label: "plane", side: "above" }, { span: [[0.02, -1.14], [1.5, -1.14]], tone: "ink", label: "1.5 R", side: "below", name: "f" },
+    ] }], [
+    ["Behind the ball it comes down h/3 on a stretch of R/2", "It leaves the ball at the height h/3 and reaches the axis R/2 behind it.", point("near", "third")],
+    ["Going backward, it rises by h on a stretch of 1.5 R", "The same slope: three times the height needs three times the stretch, and 3 × R/2 = 1.5 R.", point("near", "extended", "+f")],
+    ["That is the middle of the ball", "Count 1.5 R back from the focus. The first R/2 brings you to the back of the ball, and the other R to its center.", "Where in the ball do you end up?", point("+plane", "f", "center")],
+    ["The other plane lies there, too", "From the other side it looks the same. So both planes lie in the middle.", point("plane")],
+    ["f = 1.5 R", "The ball acts like a thin lens at its own center, and its focus is 1.5 R from there.", point("plane", "f", "focus")],
     ["A thin lens would have f = R", "The formula for thin lenses would have said 1/f = 0.5 × (1/R + 1/R) = 1/R. All that glass between the faces has made it weaker."],
   ]),
   work("Going deeper: test it on a lamp", ["Put a lamp at 3 R from the center of the ball. We work out the image in two ways, first with the planes and then face by face."], [
@@ -242,46 +462,81 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
     ["Back: 1/s′ = (1 − 1.5)/(−R) = 0.5/R", "For the back face that is like light from far away, so its first term is zero."],
     ["s′ = 2 R behind the ball", "Add the R from the center to the back, and it is 3 R from the center. It agrees."],
   ]),
-  work("Going deeper: why the two planes work", ["In most lenses the two planes lie apart. Why does the formula still work? Call the plane on the lamp's side the first one. Follow two easy rays, and draw only their outer parts, as straight lines."], [
-    ["Ray A comes in parallel at the height h", "Its first part is a level line. So it crosses the first plane at the height h, and drawn on, it is still at the height h when it comes to the second plane."],
-    ["Ray A leaves the second plane at the height h", "That is how we found the second plane: there the extended last part of a parallel ray meets its first part."],
-    ["Ray B goes out parallel at the height h", "It is the same thing seen from the other side. Its slanted first part reaches the first plane at the height h, and its last part is level. So it leaves the second plane at the height h, too."],
-    ["A and B start at one point and meet again at one point", "They cross at the height h on the first plane, and they are together again at the height h on the second."],
-    ["So the second plane is an image of the first, in full size", "When two rays from one point meet again, that is where all its rays meet. And h may be any height."],
+  work("Going deeper: why the two planes work", ["In most lenses the two planes lie apart. Why does the formula still work? Call the plane on the lamp's side the first one. Follow two easy rays, and draw only their outer parts, as straight lines.",
+    { kind: "free", shows: "Two upright planes side by side. Ray A comes in level, crosses to the second plane at the same height and goes down to the far focus. Ray B comes up through the near focus to the same place on the first plane, crosses over, and leaves the second plane level", points: { one: [0, 1.7], two: [1.7, 1.7] }, parts: [
+      { line: [[-4.8, 0], [6.5, 0]], tone: "quiet", weight: "thin", name: "axis" }, { line: [[0, 0], [1.7, 0], [1.7, 1.7], [0, 1.7]], closed: true, fill: true, tone: "purple", weight: "none", name: "strip" },
+      { line: [[0, -1.5], [0, 2.9]], tone: "purple", name: "planes" }, { line: [[1.7, -1.5], [1.7, 2.9]], tone: "purple", name: "planes" }, { text: "first plane", at: [-1, 3.3], tone: "purple", name: "planes" }, { text: "second plane", at: [2.95, 3.3], tone: "purple", name: "planes" }, { line: "one two", dash: true, tone: "ink", name: "strip" },
+      { line: [[-4.8, 1.7], "one"], tone: "orange", label: "A", side: "above", name: "A, A in" }, { line: ["two", [4.7, 0], [6.5, -1.02]], tone: "orange", name: "A, A out" }, { line: [[-4.8, -1.02], "one"], tone: "green", label: "B", side: "below", name: "B, B in" }, { line: ["two", [6.5, 1.7]], tone: "green", name: "B, B out" },
+      { dot: [-3, 0], label: "F", side: "above" }, { dot: [4.7, 0], label: "F", side: "above" }, { dot: "one", tone: "ink", name: "places" }, { dot: "two", tone: "ink", name: "places" }, { line: [[0, 0], [0, 1.7]], tone: "ink", weight: "thin", label: "h", side: "left", name: "h" },
+    ] }], [
+    ["Ray A comes in parallel at the height h", "Its first part is a level line. So it crosses the first plane at the height h, and drawn on, it is still at the height h when it comes to the second plane.", point("A in", "strip", "h")],
+    ["Ray A leaves the second plane at the height h", "That is how we found the second plane: there the extended last part of a parallel ray meets its first part.", point("A", "strip")],
+    ["Ray B goes out parallel at the height h", "It is the same thing seen from the other side. Its slanted first part reaches the first plane at the height h, and its last part is level. So it leaves the second plane at the height h, too.", point("B", "strip", "h")],
+    ["A and B start at one point and meet again at one point", "They cross at the height h on the first plane, and they are together again at the height h on the second.", point("A", "B", "places")],
+    ["So the second plane is an image of the first, in full size", "When two rays from one point meet again, that is where all its rays meet. And h may be any height.", point("planes", "places")],
     ["Every ray leaves the second plane as high as it came to the first", "That is what an image in full size means."],
   ], "A thin lens does the same, only there the two planes are one. Cut out the strip between the planes, push the two sides together, and all the drawings for a thin lens are true again."),
   number("For those who went deeper: a round flask full of water stands in the sun. Its radius is 5 cm, water has n = 4/3, and the thin glass wall does not matter. How far behind the back of the flask does the sunlight come together, in cm?", 5, "cm", "At the front, s′ = n R/(n − 1). The back is 10 cm farther on, so take that away.", "At the front s′ = 4 × 5 = 20 cm. At the back 10 cm of that are left, so s = −10. From water into air, −(4/3)/10 + 1/s′ = (1/3)/5, so 1/s′ = 2/15 + 1/15 = 1/5. The light meets 5 cm behind the flask, and there it is hot. A round bowl of water in a sunny window can start a fire."),
-  work("A mirror can do it too", ["A hollow round mirror focuses too, by the same rule of equal times. Do the sum once more. The lamp stands at the distance s in front of the middle of the mirror, and the light comes back and meets at the distance s′, also in front of it. The mirror is a part of a ball with radius R, hollow toward the lamp.", "Again we compare a ray that goes to the height h with the ray along the middle."], [
-    ["Upper ray: h²/(2s) + h²/(2s′) more", "A ray at height h travels this extra on its two slanted ways, there and back. Everything is in air, so nothing counts n times."],
-    ["Upper ray: 2 × h²/(2R) less", "But out there the mirror comes forward to meet the ray, by h²/(2R). That shortens the way in and the way back."],
-    ["h²/(2s) + h²/(2s′) = 2 h²/(2R)", "Set them equal: what the upper ray loses by its slant, and what it gains because the mirror comes to meet it."],
+  work("A mirror can do it too", ["A hollow round mirror focuses too, by the same rule of equal times. Do the sum once more. The lamp stands at the distance s in front of the middle of the mirror, and the light comes back and meets at the distance s′, also in front of it. The mirror is a part of a ball with radius R, hollow toward the lamp.", "Again we compare a ray that goes to the height h with the ray along the middle.",
+    { kind: "free", shows: "A hollow round mirror on the right and a lamp on the left. The upper ray goes to the mirror at the height h and comes back down to the axis, halfway to the lamp. At this height the mirror stands in front of an upright line through its middle, by h²/(2R)", rough: "The height h is drawn much too large.", points: { lamp: [-15, 0], M: [0, 0], P: [-1.25, 5], meet: [-7.5, 0], foot: [-1.25, 0] }, parts: [
+      { line: [...face(0, -10, 6.6), [0.9, 6.6], [0.9, -6.6]], closed: true, fill: true, tone: "quiet", weight: "none", name: "mirror" }, { line: face(0, -10, 6.6), tone: "blue", weight: "thick", name: "mirror" }, { line: [[0, 0], [0, 7]], dash: true, tone: "ink", name: "early" },
+      { line: "lamp M", tone: "gold", name: "middle" }, { line: "lamp P", tone: "orange", name: "upper" }, { line: "P meet", tone: "orange", name: "upper" }, { line: "P foot", tone: "ink", weight: "thin", label: "h", side: "left", name: "h" },
+      { line: ["P", [0, 5]], tone: "purple", weight: "thick", name: "early" }, { text: "h²/(2R)", at: [-4.7, 6], tone: "purple", name: "early" }, { dot: "meet", tone: "orange", size: 1.4, name: "upper" }, { thing: "lamp", at: "lamp", size: 1.9, name: "lamp" },
+      { span: [[-7.5, -3.2], [0, -3.2]], label: "s′", side: "below", name: "s′" }, { span: [[-15, -5.6], [0, -5.6]], label: "s", side: "below", name: "s" },
+    ] }], [
+    ["Upper ray: h²/(2s) + h²/(2s′) more", "A ray at height h travels this extra on its two slanted ways, there and back. Everything is in air, so nothing counts n times.", point("upper", "h", "s", "s′")],
+    ["Upper ray: 2 × h²/(2R) less", "But out there the mirror comes forward to meet the ray, by h²/(2R). That shortens the way in and the way back.", point("early", "mirror", "h")],
+    ["h²/(2s) + h²/(2s′) = 2 h²/(2R)", "Set them equal: what the upper ray loses by its slant, and what it gains because the mirror comes to meet it.", point("upper", "early")],
     ["1/s + 1/s′ = 2/R", "Cancel h²/2."],
     ["f = R/2", "That is the lens formula again. The right side must be 1/f, and turning 2/R over gives R/2."],
   ], "Both distances are now measured in front of the mirror. The light of a star meets half way between the mirror and the center of the ball."),
-  work("A shaving mirror", ["Stand closer than f and you see yourself enlarged, as in a shaving mirror. Take one with R = 80 cm and hold your face 20 cm away."], [
-    ["f = 80/2 = 40 cm", "Half the radius."],
+  work("A shaving mirror", ["Stand closer than f and you see yourself enlarged, as in a shaving mirror. Take one with R = 80 cm and hold your face 20 cm away. In the sketch your face is the thick arrow.",
+    { kind: "lens", f: 40, object: 20, mirror: true, show: ["object", "image", "focus", "parallel", "straight", "far", "near"], labels: { far: "20 cm", near: "40 cm" } }], [
+    ["f = 80/2 = 40 cm", "Half the radius. That is the point F.", point("focus")],
     ["1/s′ = 1/40 − 1/20 = −1/40", "1/20 is 2/40. One minus two is minus one."],
-    ["s′ = −40 cm", "Negative means that nothing is really there. A real image would be in front of the mirror. So your face seems to be 40 cm behind the mirror."],
-    ["It looks 40/20 = 2 times as large", "The size is s′/s again. Take the ray from your chin to the middle of the mirror. It comes back at the same angle, so the two heights are in the same proportion as the two distances."],
+    ["s′ = −40 cm", "Negative means that nothing is really there. A real image would be in front of the mirror. So your face seems to be 40 cm behind the mirror, where the dotted lines lead.", point("+image", "+near", "parallel", "straight")],
+    ["It looks 40/20 = 2 times as large", "The size is s′/s again. Take the purple ray, from the tip of the arrow to the middle of the mirror. It comes back at the same angle, so the two heights are in the same proportion as the two distances.", point("straight", "object", "image", "far", "near")],
   ], "Farther away than f, the image is real and upside down. The hollow side of a spoon shows it: its f is only 1 or 2 cm, so your face is always beyond it."),
   graph("Where round shapes fail", "Parallel light falls on a hollow round mirror. The rule f = R/2 says every ray crosses the axis at 0.5 of the radius. Move the slider from rays near the axis to rays far out.", "mirrorfocus", "Close to the axis the rule is excellent. A ray at 0.1 of the radius misses the focus by only 0.5% of the focal length. At 0.5 it misses by 15%, because the thin triangles are no longer thin. A parabola brings all of them to one point, which is why the main mirrors of telescopes have that shape, or one very close to it."),
-  work("Going deeper: where the ray far out really goes", ["The 15% can be worked out without thin triangles. Take a mirror with radius 1, and a ray that comes in parallel at the height 0.5. Let C be the center of the ball, and P the place where the ray meets the mirror."], [
-    ["The line from C to P has the slope angle 30°", "Its length is the radius 1, and P is 0.5 above the axis. The sine of the angle is 0.5, and that belongs to 30°."],
-    ["The ray meets this line at 30° and leaves at 30°", "A line from the center stands straight up on the surface of a ball. So it is the line from which angles at the mirror are measured. The ray runs level, so it makes the same 30° with it as the axis does."],
-    ["The triangle from C to P to the crossing has two equal sides", "It has 30° at C and 30° at P. So the ray crosses the axis as far from C as from P, exactly over the middle of the side of length 1."],
-    ["The crossing is 0.5 ÷ cos 30° = 0.577 from C", "Half of the side is 0.5. This half is the share cos 30° = 0.866 of the slanted side we want, so divide by it."],
-    ["That is 0.423 from the mirror, not 0.5", "The middle of the mirror is 1 away from C, and 1 − 0.577 = 0.423."],
+  work("Going deeper: where the ray far out really goes", ["The 15% can be worked out without thin triangles. Take a mirror with radius 1, and a ray that comes in parallel at the height 0.5. Let C be the center of the ball, and P the place where the ray meets the mirror.",
+    { kind: "free", shows: "A level ray meets a round mirror at P, half a radius above the axis. The line from the center C to P makes 30 degrees with the axis. The ray meets this line at 30 degrees, leaves at 30 degrees on its other side, and crosses the axis between C and the mirror", points: { C: [0, 0], P: [0.866, 0.5], X: [0.5774, 0], M: [1, 0], half: [0.433, 0.25], from: [-0.12, 0.5] }, parts: [
+      { line: "C P X", closed: true, fill: true, tone: "gold", weight: "none", name: "triangle" }, { arc: "C", r: 1, from: -14, to: 42, tone: "blue", weight: "thick", name: "mirror" }, { line: [[-0.12, 0], "M"], tone: "quiet", weight: "thin", name: "axis" },
+      { line: "C P", tone: "gold", name: "radius, triangle" }, { text: "1", at: [0.29, 0.23], tone: "gold", name: "radius" }, { line: ["P", [0.866, 0]], dash: true, tone: "ink", name: "height" }, { span: [[1.07, 0.5], [1.07, 0]], tone: "ink", label: "0.5", side: "right", name: "height" },
+      { arrow: ["from", [0.4, 0.5]], tone: "orange", name: "ray" }, { line: "from P", tone: "orange", name: "ray" }, { line: ["P", "X", [0.5, -0.134]], tone: "orange", name: "back" }, { line: "P X", tone: "orange", name: "back, triangle" }, 
+      { angle: "P C X", label: "30°", name: "atC", out: 0.9 }, { angle: "from P C", label: "30°", name: "atP" }, { angle: "C P X", label: "30°", name: "atP, triangle", out: 1.15 },
+      { line: "half X", tone: "purple", name: "half" }, { angle: "C half X", tone: "purple", name: "half" }, { line: "C half", tone: "purple", weight: "thick", name: "half" },
+      { dot: "C", label: "C", side: "left", name: "C" }, { dot: "P", label: "P", side: "above", name: "P" }, { dot: "X", tone: "orange", size: 1.3, name: "back, crossing" },
+      { span: [[0, -0.2], [0.5774, -0.2]], is: 0.577, tone: "ink", label: "0.577", side: "below", name: "far" }, { span: [[0.5774, -0.2], [1, -0.2]], tone: "ink", label: "0.423", side: "below", name: "near" },
+    ] }], [
+    ["The line from C to P has the slope angle 30°", "Its length is the radius 1, and P is 0.5 above the axis. The sine of the angle is 0.5, and that belongs to 30°.", point("radius", "height", "atC")],
+    ["The ray meets this line at 30° and leaves at 30°", "A line from the center stands straight up on the surface of a ball. So it is the line from which angles at the mirror are measured. The ray runs level, so it makes the same 30° with it as the axis does.", point("ray", "back", "radius", "atP")],
+    ["The triangle from C to P to the crossing has two equal sides", "It has 30° at C and 30° at P. So the ray crosses the axis as far from C as from P, exactly over the middle of the side of length 1.", point("triangle", "crossing", "atC", "atP")],
+    ["The crossing is 0.5 ÷ cos 30° = 0.577 from C", "Half of the side is 0.5. This half is the share cos 30° = 0.866 of the side from C to the crossing, so divide by it.", point("+half", "+far", "atC")],
+    ["That is 0.423 from the mirror, not 0.5", "The middle of the mirror is 1 away from C, and 1 − 0.577 = 0.423.", point("+near", "far", "mirror")],
     ["It misses by 0.077, which is 15% of 0.5", "The focus should be at 0.5. For a ray near the axis the angle is small, its cosine is nearly 1, and the miss is nearly nothing."],
   ]),
-  work("Going deeper: the mirror that is exactly right", ["The round mirror fails far out. Which shape would be exactly right? For a lens that takes some algebra, but a mirror is easier. The light of a star falls into a hollow mirror, whose middle lies at x = 0. The mirror sends it back to a point F, at the distance f in front of the middle. All of this happens in air, so nothing counts n times. At the height h the mirror has come forward by x. Which x is right?"], [
-    ["The way in is shorter by x", "A ray far out meets the mirror sooner by x, because the mirror comes forward there to meet it."],
-    ["The way back must be f + x", "The middle ray goes back over the distance f. The ray far out has saved x on the way in, so its way back to F must be longer by x."],
-    ["√((f − x)² + h²) = f + x", "The way back starts x in front of the middle. So it goes f − x forward and h down, and Pythagoras gives its length."],
+  work("Going deeper: the mirror that is exactly right", ["The round mirror fails far out. Which shape would be exactly right? For a lens that takes some algebra, but a mirror is easier. The light of a star falls into a hollow mirror, whose middle lies at x = 0. The mirror sends it back to a point F, at the distance f in front of the middle. All of this happens in air, so nothing counts n times. At the height h the mirror has come forward by x. Which x is right?",
+    { kind: "free", shows: "A hollow mirror on the right. A level ray meets it at the height h, a distance x in front of the upright line through its middle, and goes back to the point F. The slanted way back, the height h and the piece f − x of the axis make a triangle with a right angle", points: { F: [-4, 0], M: [0, 0], P: [-1.5625, 5], foot: [-1.5625, 0], W: [0, 5] }, parts: [
+      { line: [...face(0, -8, 6).slice(7), [0.7, 6], [0.7, -2.5]], closed: true, fill: true, tone: "quiet", weight: "none", name: "mirror" }, { line: face(0, -8, 6).slice(7), tone: "blue", weight: "thick", name: "mirror" }, { line: [[0, -2.4], [0, 6.6]], dash: true, tone: "ink", name: "x" },
+      { line: "M F", tone: "gold", name: "middle" }, { line: "foot F", tone: "gold", label: "f − x", side: "below", name: "level" }, { line: "P foot", tone: "ink", weight: "thin", label: "h", side: "right", name: "h" }, { angle: "P foot F", name: "h" },
+      { line: [[-7, 5], "P"], tone: "orange", name: "in" }, { arrow: [[-7, 5], [-4.4, 5]], tone: "orange", name: "in" }, { line: "P F", tone: "orange", name: "back" }, { text: "f + x", at: [-4.1, 2.9], tone: "orange", name: "sum" }, { line: "P W", tone: "purple", weight: "thick", label: "x", side: "above", name: "x" },
+      { dot: "F", tone: "ink", size: 1.4, label: "F", side: "left", name: "F" }, { span: [[-4, -2.7], [0, -2.7]], label: "f", side: "below", name: "middle" },
+    ] }], [
+    ["The way in is shorter by x", "A ray far out meets the mirror sooner by x, because the mirror comes forward there to meet it.", point("in", "x", "mirror")],
+    ["The way back must be f + x", "The middle ray goes back over the distance f. The ray far out has saved x on the way in, so its way back to F must be longer by x.", point("back", "+sum", "middle", "x")],
+    ["√((f − x)² + h²) = f + x", "The way back starts x in front of the middle. So it goes f − x forward and h down, and Pythagoras gives its length.", point("back", "sum", "level", "h")],
     ["f² − 2 f x + x² + h² = f² + 2 f x + x²", "Square both sides."],
     ["h² = 4 f x", "Now f² and x² cancel, and we bring 2 f x to the right."],
   ], "That is a parabola, the shape of a telescope mirror. The height squared grows evenly with x."),
-  read("Nothing is perfect", "Defects of an image are called aberrations. You have just seen the first, spherical aberration: rays through the edge of a round surface meet at a different place from rays near the middle.",
-    "The second is color. Glass slows blue light more than red. In a common kind of glass n is 1.522 for blue and 1.514 for red. What counts is n − 1, so that is 0.522 and 0.514, a difference of about 1.5%. So a simple lens focuses blue a little closer, by 1.5 mm if f is 10 cm. The picture gets colored fringes. Mirrors do not have this trouble: the two angles are equal for every color."),
+  read("Nothing is perfect", "Defects of an image are called aberrations. You have just seen the first, spherical aberration: rays through the edge of a round surface meet at a different place from rays near the middle. In the upper half of the sketch, the orange rays go through the edge and meet too early.",
+    { kind: "pair", stacked: true, names: ["Round faces", "Two colors"], rough: "Both errors are drawn much too large.",
+      left: { kind: "free", shows: "Level rays go through a lens. Those near its edge meet closer to the lens than those near its middle", parts: [
+        { line: [[-5, 0], [14, 0]], tone: "quiet", weight: "thin", name: "axis" }, lensAt(0, 0.8, 3.6), ...[2.9, -2.9].map((h): Part => ({ line: [[-5, h], [0, h], [8.8, h * (1 - 8.8 / 7)]], tone: "orange", name: "edge" })), ...[1, -1].map((h): Part => ({ line: [[-5, h], [0, h], [14, h * -0.4]], tone: "gold", name: "middle" })),
+        { dot: [7, 0], tone: "orange", size: 1.2, name: "edge" }, { dot: [10, 0], tone: "gold", size: 1.2, name: "middle" }, { text: "edge", at: [7.1, 1.5], tone: "orange", name: "edge" }, { text: "middle", at: [11.2, 1.3], tone: "gold", name: "middle" }] },
+      right: { kind: "free", shows: "White light goes through a lens and splits. The blue part meets closer to the lens than the red part", parts: [
+        { line: [[-5, 0], [14, 0]], tone: "quiet", weight: "thin", name: "axis" }, lensAt(0, 0.8, 3.6), ...[2.9, -2.9].flatMap((h): Part[] => [{ line: [[-5, h], [0, h]], tone: "ink", name: "white" }, { line: [[0, h], [9.2, h * (1 - 9.2 / 7.6)]], tone: "blue", name: "blue" }, { line: [[0, h], [14, h * -0.4]], tone: "orange", name: "red" }]),
+        { dot: [7.6, 0], tone: "blue", size: 1.2, name: "blue" }, { dot: [10, 0], tone: "orange", size: 1.2, name: "red" }, { text: "blue", at: [7.9, 1.75], tone: "blue", name: "blue" }, { text: "red", at: [10.7, 1.45], tone: "orange", name: "red" }] } },
+    "The second is color. Glass slows blue light more than red. In a common kind of glass n is 1.522 for blue and 1.514 for red. What counts is n − 1, so that is 0.522 and 0.514, a difference of about 1.5%. So a simple lens focuses blue a little closer, as in the lower half, by 1.5 mm if f is 10 cm. The picture gets colored fringes. Mirrors do not have this trouble: the two angles are equal for every color."),
   work("Two glasses against the color", ["Good lenses combine several pieces of different glass, so that the error of one cancels the error of another. But if a second lens undoes the error of the first, does it not undo the whole lens? Take the color as an example, and count in diopters, for those add."], [
     ["A lens of 2 diopters has 0.03 more for blue", "Its glass is the common kind, and there blue is bent 1.5% more than red. 1.5% of 2 is 0.03."],
     ["A heavier glass has about 3% instead of 1.5%", "There are kinds of glass that split the colors twice as strongly for the same bending. That is what makes the trick possible."],
@@ -290,17 +545,28 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
     ["Strength: 2 − 1 = 1 diopter", "But the lens is not undone. Half of its strength is left."],
   ]),
   read("Points off to one side", "The third defect is for points off to one side. So far our lamp was on the axis. Even a lens that is perfect along its axis can smear points away from it into little comets, called coma: a bright head with a fan of light on one side.",
-    "There are more. The image may be sharp on a bowl instead of a flat screen, so that the middle of a photo is sharp and its corners are not. Straight lines may come out curved, like the edges of a barrel. And a point may stretch into a short line, first one way and then the other as you move the screen. Then the lens is stronger for rays above and below the middle than for rays to the left and right of it.",
+    { kind: "free", shows: "Three faults as they look on the screen. A point has become a little comet with a bright head and a fan. A square grid has sides that bulge like a barrel. A point has become a short level line, and at another place of the screen a short upright one", parts: [
+      ...[-27, -18, -9, 0, 9, 18, 27].map((a): Part => ({ line: [[0, 1.2], [2.4 * Math.sin((a * Math.PI) / 180), 1.2 - 2.4 * Math.cos((a * Math.PI) / 180)]], tone: "gold", name: "comet" })), { dot: [0, 1.2], tone: "orange", size: 1.7, name: "comet" }, { text: "comet", at: [0, -2], name: "comet" },
+      ...[-1, -0.36, 0.36, 1].flatMap((k): Part[] => { const bow = Array.from({ length: 13 }, (_, i) => i / 6 - 1).map((t): At => [k * (1.25 - 0.3 * t * t), t * (1.25 - 0.3 * k * k)]); return [{ line: bow.map(([x, y]): At => [4 + x, y]), tone: "blue", name: "barrel" }, { line: bow.map(([x, y]): At => [4 + y, x]), tone: "blue", name: "barrel" }]; }), { text: "barrel", at: [4, -2], name: "barrel" },
+      { circle: [7.4, 0], r: [0.85, 0.13], fill: true, tone: "purple", name: "line" }, { arrow: [[8.45, 0], [8.95, 0]], tone: "quiet", weight: "thin", name: "line" }, { circle: [9.4, 0], r: [0.13, 0.85], fill: true, tone: "purple", name: "line" }, { text: "short lines", at: [8.2, -2], name: "line" },
+    ] },
+    "There are more. The image may be sharp on a bowl instead of a flat screen, so that the middle of a photo is sharp and its corners are not. Straight lines may come out curved, like the edges of a barrel, as in the middle of the sketch. And a point may stretch into a short line, first one way and then the other as you move the screen. You see this on the right. Then the lens is stronger for rays above and below the middle than for rays to the left and right of it.",
     "Against all of these together there is no simple formula. You choose a design, follow many rays through it with Snell's rule, step by step, and see where they land. Then you change something and try again. Computers now do in seconds what once took months."),
 
   read("The limit set by the waves", "How equal must the times be? The crests need not meet exactly. If two waves are half a wave apart, they cancel. If they are a tenth of a wave apart, you hardly notice it in the sum.",
     "So the times must be equal to within a small part of one wave, say a quarter. Then all the waves add up, and more polishing gains almost nothing: the brightest point already has about four fifths of the light that a perfect lens would bring there.",
     "That is good news for lens makers. But this has another side. If small differences do not matter, then a lens cannot notice them either. Two points of the scene that are very close together give almost the same times, and the lens takes them for one."),
-  work("Two stars through one opening", ["Look at two stars close together. The telescope makes all paths from the first star equal at one point of the image. So there this star is bright. How is that point for light from the second star, coming in at a small angle θ?", "The light of a star comes in flat sheets, crest behind crest, like boards that fall straight down on the opening. The sheets of the second star are tilted by the angle θ. The opening has the width D."], [
-    ["One edge is reached later, by the extra path D sin θ", "A tilted sheet touches one edge of the opening first. Until it touches the other edge, it has to go on a little. That is the d sin θ of the last lesson. Behind the opening nothing is added, for from there to our point the telescope has made all ways equal."],
+  work("Two stars through one opening", ["Look at two stars close together. The telescope makes all paths from the first star equal at one point of the image. So there this star is bright. How is that point for light from the second star, coming in at a small angle θ?", "The light of a star comes in flat sheets, crest behind crest, like boards that fall straight down on the opening. The sheets of the second star are tilted by the angle θ. The opening has the width D.",
+    { kind: "free", shows: "An opening in a level wall, seen from the side. Above it lie the level sheets of the first star. A tilted sheet of the second star touches the left edge of the opening. From the right edge the shortest way back to this sheet is D sin θ", rough: "The angle θ is drawn much too large.", points: { L: [0, 0], R: [6, 0], S: [7.05, 2.566], foot: [5.298, 1.928], mid: [3, 0], midFoot: [2.649, 0.964] }, parts: [
+      { ground: [[-2, 0], [0, 0]], name: "opening" }, { ground: [[6, 0], [8, 0]], name: "opening" }, ...[2.7, 3.35, 4].map((y): Part => ({ line: [[-2, y + 1], [8, y + 1]], tone: "blue", weight: "thin", name: "one" })), { text: "first star", at: [-0.2, 5.65], tone: "blue", name: "one" }, { arrow: [[3, 5.9], [3, 3]], tone: "blue", weight: "thin", name: "one" },
+      { line: "L S", tone: "gold", name: "two" }, { text: "second star", at: [1.75, 1.75], tone: "gold", name: "two" }, { arrow: [[-1.3, 2.6], [-0.55, 0.54]], tone: "gold", weight: "thin", name: "two" },
+      { line: "R foot", tone: "orange", weight: "thick", label: "D sin θ", side: "right", name: "extra" }, { angle: "R foot L", name: "extra" }, { angle: "R L foot", label: "θ", name: "tilt" }, { span: [[0, -0.7], [6, -0.7]], label: "D", side: "below", name: "D" },
+      { line: "mid midFoot", tone: "purple", name: "strips" }, { dot: [0.1, 0], tone: "purple", size: 1.2, name: "strips" }, { dot: "mid", tone: "purple", size: 1.2, name: "strips" }, { text: "λ/2", at: [2.1, 0.32], tone: "purple", name: "strips" },
+    ] }], [
+    ["One edge is reached later, by the extra path D sin θ", "A tilted sheet touches one edge of the opening first. Until it touches the other edge, it has to go on a little. That is the d sin θ of the last lesson. Behind the opening nothing is added, for from there to our point the telescope has made all ways equal.", point("two", "extra", "D", "tilt")],
     ["D sin θ ≈ D θ", "For a small angle in radians, the sine is the angle itself. At 0.01 radians the sine is 0.0099998."],
     ["If D θ is much less than one wave, you see one star", "Then all the waves of the second star arrive almost in step at this point, too. The second star makes light at the same point, and you cannot tell the two apart."],
-    ["D θ = λ: the strips cancel in pairs", "Now let it reach a whole wave. We write λ (lambda) for the length of one wave. Cut the opening into 100 narrow strips. Between strip 1 and strip 51 lies half the opening, so their light arrives half a wave apart and cancels. So does strip 2 with strip 52, and so on. Each part of the opening has a partner half a wave later.", "The light from one edge comes a whole wave later than from the other. What is left of the sum?"],
+    ["D θ = λ: the strips cancel in pairs", "Now let it reach a whole wave. We write λ (lambda) for the length of one wave. Cut the opening into 100 narrow strips. Between strip 1 and strip 51, the two purple dots, lies half the opening, so their light arrives half a wave apart and cancels. So does strip 2 with strip 52, and so on. Each part of the opening has a partner half a wave later.", "The light from one edge comes a whole wave later than from the other. What is left of the sum?", point("+strips", "two", "extra")],
     ["The second star is dark just where the first is bright", "All pairs are gone, and nothing is left at this point. The image of the second star lies beside it. Now you can see that there are two."],
     ["θ = λ/D", "Divide D θ = λ by D."],
   ], "So to separate them, θ must be at least about λ/D, where λ is the wavelength and θ is in radians."),
@@ -310,12 +576,18 @@ export const LESSON = lesson("lenses", "Lenses", "How do you make all the light 
   graph("Split a double star", "Two equal stars lie 1.5 seconds of arc apart. One second of arc is a coin 2 cm wide seen from about 4 km. Make the telescope wider until you can see that there are two.", "twostars", "At 5 cm they melt into one blob. At 10 cm a dip appears in the middle, and by 15 cm there are clearly two. The width of each blur is set by wavelength ÷ width. Down here the shaking air also blurs stars, to about 1 second of arc, unless the telescope corrects for it."),
   read("The same limit in a microscope", "A microscope has the same kind of limit. Here the question is not an angle but a distance: how close together may two points be, side by side under the lens, so that you still see two? The smallest detail is about",
     "λ/(2 n sin a)",
+    { kind: "free", shows: "The front lens of a microscope above a point on a glass plate. The outermost rays that the lens catches make a wide cone, and the angle a lies between the middle of the cone and its edge. A drop of oil fills the gap", points: { O: [0, 0], up: [0, 2.6], left: [-3.1, 2.6], right: [3.1, 2.6] }, parts: [
+      { line: [[-2, 0], [2, 0], [3.3, 2.6], [-3.3, 2.6]], closed: true, fill: true, tone: "gold", weight: "none", name: "oil" }, { line: face(4.1, -4.08, 3.5).map(([x, h]): At => [h, x]), closed: true, fill: true, tone: "blue", weight: "thin", name: "lens" }, { ground: [[-4.4, 0], [4.4, 0]] },
+      { line: "O left", tone: "orange", name: "cone" }, { line: "O right", tone: "orange", name: "cone" }, { line: "O up", dash: true, tone: "ink" }, { angle: "up O right", label: "a", name: "angle" }, { dot: "O", tone: "orange", size: 1.4 }, 
+      { text: "oil", at: [-0.75, 1.75], tone: "gold", name: "oil" }, { text: "lens", at: [0, 3.05], tone: "blue", name: "lens" },
+    ] },
     "where a is half the angle of the cone of light entering the lens, and n is the index of whatever fills the gap in front of it: air, or often a drop of oil. A wide cone helps, just as a wide opening helps the telescope. Oil helps because light is slower in it. The crests follow each other more closely there, and shorter waves show finer detail.",
     "But a sine is never more than 1, and n for oil is about 1.5. So you cannot get far below a third of a wave. With the best lenses the limit is roughly 0.2 thousandths of a millimeter, less than half a wavelength of green light."),
-  work("Going deeper: where the smallest detail comes from", ["Two points lie side by side under a microscope, a small distance d apart. The lens stands close above them. The outermost rays that it catches lean over by the angle a, to the left and to the right. When can the lens tell the two points apart?"], [
-    ["To one edge of the lens the second point is nearer by d sin a", "The light to this edge leaves at the angle a to one side. Moving the point sideways by d changes the way by the part of d that lies along the ray. That is d sin a, just as in the last lesson."],
-    ["To the other edge it is farther by d sin a", "There the light leaves to the other side."],
-    ["Between the edges that makes 2 n d sin a", "One way got shorter and the other longer by the same amount, so 2 d sin a. And in the oil each millimeter counts n times."],
+  work("Going deeper: where the smallest detail comes from", ["Two points lie side by side under a microscope, a small distance d apart: the first on the left, the second on the right. The lens stands close above them. The outermost rays that it catches lean over by the angle a, to the left and to the right. When can the lens tell the two points apart?",
+    { kind: "pair", names: ["To the right edge", "To the left edge"], left: twoPoints(1), right: twoPoints(-1) }], [
+    ["To one edge of the lens the second point is nearer by d sin a", "The light to this edge leaves at the angle a to one side. Moving the point sideways by d changes the way by the part of d that lies along the ray. That is d sin a, just as in the last lesson.", point("left")],
+    ["To the other edge it is farther by d sin a", "There the light leaves to the other side.", point("right")],
+    ["Between the edges that makes 2 n d sin a", "One way got shorter and the other longer by the same amount, so 2 d sin a. And in the oil each millimeter counts n times.", point("left.extra", "right.extra")],
     ["2 n d sin a = λ", "As with the two stars, the second point is dark where the first is bright when the light from the two edges is a whole wave apart."],
     ["d = λ/(2 n sin a)", "Divide by 2 n sin a. That is the smallest detail."],
     ["0.00055 ÷ (2 × 1.5 × 0.93) = 0.0002 mm", "Green light, oil with n = 1.5, and a cone that is nearly as wide as possible: sin a = 0.93 belongs to 68 degrees."],

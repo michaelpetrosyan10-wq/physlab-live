@@ -1,14 +1,26 @@
 import type { Lesson } from "../types";
 
 export const LESSON: Lesson = {
-  slug: "center-of-mass", title: "Balance and rolling", question: "Which rolls fastest: a ball, a disc or a ring?", minutes: 118,
+  slug: "center-of-mass", title: "Balance and rolling", question: "Which rolls fastest: a ball, a disc or a ring?", minutes: 121,
   description: "Learn center of mass and moment of inertia by balancing a seesaw and racing a ball, a disc and a ring.",
   steps: [
     { kind: "read", title: "The balancing point", body: [
       "Rest a ruler on one finger. There is just one place where it does not tip, and it is the middle. For a hammer the place is close to the head. Every object has such a balancing point, the center of mass.",
-      "You have met it before, in the lesson on rotation. Throw a stick, and it tumbles wildly. Yet one point in it follows the same smooth curve as a thrown ball. That is this very point.",
+      "You have met it before, in the lesson on rotation. Throw a stick, and it tumbles wildly. The sketch shows one at equal steps of time. Its ends go every which way. Yet one point in it, the orange dot, follows the same smooth curve as a thrown ball. That is this very point.",
       "In this lesson we first learn to find it, for any shape. Then we ask how hard a shape is to turn around it. With both we can tell what wins a race down a ramp.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A thrown stick at equal steps of time", after: 2,
+      parts: [
+        { line: [[0, 0], [1, 1.356], [2, 2.325], [3, 2.906], [4, 3.1], [5, 2.906], [6, 2.325], [7, 1.356], [8, 0]], smooth: true, dash: true, tone: "quiet", name: "path" },
+        { line: [[0.502, 1.51], [0.138, -0.558]], weight: "thick", tone: "blue", name: "stick" }, { line: [[2.791, 2.48], [0.793, 1.831]], weight: "thick", tone: "blue", name: "stick" },
+        { line: [[4.019, 2.266], [2.509, 3.724]], weight: "thick", tone: "blue", name: "stick" }, { line: [[4.447, 1.986], [5.025, 4.004]], weight: "thick", tone: "blue", name: "stick" },
+        { line: [[5.181, 1.937], [7.235, 2.374]], weight: "thick", tone: "blue", name: "stick" }, { line: [[7.005, 1.281], [8.355, -0.328]], weight: "thick", tone: "blue", name: "stick" },
+        { dot: [0.32, 0.476], tone: "orange", size: 1.5, name: "center" }, { dot: [1.792, 2.155], tone: "orange", size: 1.5, name: "center" }, { dot: [3.264, 2.995], tone: "orange", size: 1.5, name: "center" },
+        { dot: [4.736, 2.995], tone: "orange", size: 1.5, name: "center" }, { dot: [6.208, 2.155], tone: "orange", size: 1.5, name: "center" }, { dot: [7.68, 0.476], tone: "orange", size: 1.5, name: "center" },
+        { text: "center of mass", at: [4, 0.95], tone: "orange", name: "center" },
+      ],
+      alt: "A stick that is thrown from left to right, drawn six times at equal steps of time. It turns over and over. Its center of mass, an orange dot in the middle of the stick, stays on one smooth curve that rises and falls.",
+    } },
     { kind: "read", title: "An average that counts by mass", body: [
       "The rule for finding the point is an average. You know the plain kind. To average 2, 4 and 9, add them up, which gives 15, and divide by how many there are, 3. The average is 5. Each number counts once.",
       "Here a heavy piece must count more than a light one. A piece of 3 kg counts three times, as if three pieces of 1 kg sat at the same place. So measure how far along each piece of the object lies, count each piece by its mass, add up, and divide by the total mass M:",
@@ -17,22 +29,35 @@ export const LESSON: Lesson = {
       "That settles one direction. But a thing is also high and deep. So do the same for the height and for the depth, each with a ruler of its own. The three numbers together tell where the point is.",
     ] },
     { kind: "work", title: "Find it for a rod", body: [
-      "Try it on the simplest thing there is, a light rod with 1 kg at the 0 mark and 3 kg at the 8 cm mark. The rod itself weighs so little that we leave it out. Where is the center of mass?",
-    ], lines: [
-      { do: "1 × 0 = 0", why: "The first piece, mass times place. It sits at the zero mark, so it adds nothing to the sum. Its mass will still count when we divide." },
-      { do: "3 × 8 = 24", why: "The second piece: 3 kg, at 8 cm. The unit is kilogram times centimeter." },
-      { do: "M = 1 + 3 = 4 kg", why: "The total mass. This is what we divide by, because the two pieces count four times in all." },
-      { do: "X = (1 × 0 + 3 × 8)/4 = 6 cm", why: "The rule, with everything put in: 24 divided by 4. The kilograms above and below cancel, and centimeters are left, as they must for a place.", ask: "Will the point lie closer to the 1 kg or to the 3 kg?" },
-      { do: "(0 + 8 + 8 + 8)/4 = 6", why: "The same thing as a plain average of four pieces of 1 kg, one at 0 and three at 8. That is what counting by mass means." },
-      { do: "(1 × 10 + 3 × 18)/4 = 16 cm", why: "Now slide the ruler, so that the rod begins at its 10 cm mark. Every place has grown by 10, and so has the average: 64 / 4 = 16. That is again 6 cm from the light end. So you may put the zero of your ruler wherever it makes the work short." },
+      "Try it on the simplest thing there is, a light rod with 1 kg at the 0 mark and 3 kg at the 8 cm mark. The rod itself weighs so little that we leave it out. In the sketch every ball is 1 kg, so there are three of them at the 8. Where is the center of mass?",
+    ], sketch: {
+      kind: "free", shows: "A rod with 1 kg at one end and 3 kg at the other, above a ruler",
+      parts: [
+        { line: [[0, 0], [8, 0]], weight: "thick", tone: "ink", name: "rod" }, { thing: "ball", at: [0, 0.42], size: 0.84, tone: "blue", name: "one", label: "1 kg", side: "above" },
+        { thing: "ball", at: [8, 0.42], size: 0.84, tone: "gold", name: "three" }, { thing: "ball", at: [8, 1.26], size: 0.84, tone: "gold", name: "three" },
+        { thing: "ball", at: [8, 2.1], size: 0.84, tone: "gold", name: "three", label: "3 kg", side: "left" },
+        { line: [[0, -1], [0, -1.22], [0, -1], [1, -1], [1, -1.22], [1, -1], [2, -1], [2, -1.22], [2, -1], [3, -1], [3, -1.22], [3, -1], [4, -1], [4, -1.22], [4, -1], [5, -1], [5, -1.22], [5, -1], [6, -1], [6, -1.22], [6, -1], [7, -1], [7, -1.22], [7, -1], [8, -1], [8, -1.22], [8, -1]], tone: "quiet", weight: "thin", name: "ruler" },
+        { text: "0", at: [0, -1.65], name: "ruler" }, { text: "8 cm", at: [8, -1.65], name: "ruler" }, { line: [[6, 0], [6, -1]], dash: true, tone: "orange", name: "center" },
+        { dot: [6, 0], size: 1.6, tone: "orange", name: "center" }, { text: "6 cm", at: [6, -1.65], tone: "orange", name: "center" }, { line: [[6, -2.1], [6, -2.7]], dash: true, tone: "orange", name: "slid" },
+        { line: [[0, -2.7], [0, -2.92], [0, -2.7], [1, -2.7], [1, -2.92], [1, -2.7], [2, -2.7], [2, -2.92], [2, -2.7], [3, -2.7], [3, -2.92], [3, -2.7], [4, -2.7], [4, -2.92], [4, -2.7], [5, -2.7], [5, -2.92], [5, -2.7], [6, -2.7], [6, -2.92], [6, -2.7], [7, -2.7], [7, -2.92], [7, -2.7], [8, -2.7], [8, -2.92], [8, -2.7]], tone: "quiet", weight: "thin", name: "slid" },
+        { text: "10", at: [0, -3.35], name: "slid" }, { text: "18", at: [8, -3.35], name: "slid" }, { text: "16 cm", at: [6, -3.35], tone: "orange", name: "slid" },
+      ],
+      alt: "A light rod above a ruler in centimeters. One ball of 1 kg sits at 0, and three such balls sit at 8. The center of mass is marked at 6 cm. A second ruler below it begins at 10 in place of 0. On it the same place reads 16 cm, and the right end 18.",
+    }, lines: [
+      { do: "1 × 0 = 0", why: "The first piece, mass times place. It sits at the zero mark, so it adds nothing to the sum. Its mass will still count when we divide.", point: ["one"] },
+      { do: "3 × 8 = 24", why: "The second piece: 3 kg, at 8 cm. The unit is kilogram times centimeter.", point: ["three"] },
+      { do: "M = 1 + 3 = 4 kg", why: "The total mass. This is what we divide by, because the two pieces count four times in all.", point: ["one", "three"] },
+      { do: "X = (1 × 0 + 3 × 8)/4 = 6 cm", why: "The rule, with everything put in: 24 divided by 4. The kilograms above and below cancel, and centimeters are left, as they must for a place.", ask: "Will the point lie closer to the 1 kg or to the 3 kg?", point: ["+center"] },
+      { do: "(0 + 8 + 8 + 8)/4 = 6", why: "The same thing as a plain average of the four balls, one at 0 and three at 8. That is what counting by mass means.", point: ["one", "three", "center"] },
+      { do: "(1 × 10 + 3 × 18)/4 = 16 cm", why: "Now slide the ruler, so that the rod begins at its 10 cm mark. That is the lower ruler. Every place has grown by 10, and so has the average: 64 / 4 = 16. That is again 6 cm from the light end. So you may put the zero of your ruler wherever it makes the work short.", point: ["center", "+slid"] },
     ], end: "The point lies nearer to the heavy piece, because that piece counts three times as much." },
     { kind: "read", title: "Why it balances just there", body: [
       "Balance is the same rule in other words. To see it, use what we just found: the zero of the ruler may sit anywhere. So put it right at the center of mass. Then X is zero. And X is the sum divided by M, so the sum must be zero too:",
       "m₁ x₁ + m₂ x₂ + … = 0",
       "How can masses times places add up to nothing? The places to the right of the zero mark count as plus, and those to the left as minus. So the two sides must cancel. Measure the distances from the balancing point itself, and mass times distance on one side must match mass times distance on the other. That is the rule of the seesaw.",
-      "Test it on our rod. The 1 kg is 6 cm away and the 3 kg is 2 cm away, and 1 × 6 = 3 × 2.",
+      "Test it on our rod. In the sketch it rests on its center of mass. The 1 kg is 6 cm away on the minus side, the 3 kg is 2 cm away on the plus side, and 1 × 6 = 3 × 2.",
       "Keep this sum in mind. More than once in this lesson a piece of a calculation will drop out because of it.",
-    ] },
+    ], sketch: { kind: "lever", after: 3, loads: [{ at: -6, weight: 1, label: "1 kg", arm: "6 cm" }, { at: 2, weight: 3, label: "3 kg", arm: "2 cm" }] } },
     { kind: "number", question: "A 30 kg child sits 2 m from the middle of a seesaw. How far out must a 40 kg child sit to balance?", answer: 1.5, unit: "m", hint: "Mass times distance must match on both sides: 30 × 2 = 40 × ?", why: "60 ÷ 40 = 1.5 m. The heavier child sits closer." },
     { kind: "read", title: "Why gravity seems to pull at one point", body: [
       "Gravity pulls on every atom of a hammer, not on one special spot. So why can one finger hold it?",
@@ -40,24 +65,60 @@ export const LESSON: Lesson = {
       "The pieces to the right of your finger try to tip the hammer to the right, and the pieces to the left try to tip it to the left. To keep the two apart, call the distance x of a piece plus on the right side and minus on the left. Then the sum of all the twists tells us whether the hammer tips.",
     ] },
     { kind: "work", title: "Add up all the twists", body: [
-      "Let g be the pull on each kilogram, about 9.8 N near the ground. How large is the twist of the whole hammer around your finger?",
-    ], lines: [
-      { do: "m g x", why: "One piece of mass m at distance x from your finger. It is pulled down with the force m g, and force times distance is its twist. On the left x is below zero, and so is the twist. It turns the other way." },
-      { do: "m₁ g x₁ + m₂ g x₂ + …", why: "Add up all the pieces of the hammer." },
+      "Let g be the pull on each kilogram, about 9.8 N near the ground. How large is the twist of the whole hammer around your finger? The sketch shows the hammer, your finger under it, and a few of its pieces with their pulls.",
+    ], sketch: {
+      kind: "free", shows: "A hammer that lies level on a finger", rough: "The arrows show which way the pulls go, not how large they are.",
+      parts: [
+        { line: [[-22, -0.9], [7, -0.9], [7, 0.9], [-22, 0.9]], closed: true, fill: true, tone: "gold", weight: "thin", name: "hammer" },
+        { line: [[6.6, -4], [9.4, -4], [9.4, 4.4], [6.6, 4.4]], closed: true, fill: true, tone: "blue", weight: "thin", name: "hammer" },
+        { line: [[0, -0.9], [-1.7, -4.6], [1.7, -4.6]], closed: true, fill: true, tone: "quiet", weight: "thin", label: "finger", side: "below", name: "finger" },
+        { arrow: [[-19.5, 0], [-19.5, -4]], tone: "blue", weight: "thin", name: "pieces" }, { arrow: [[-8, 0], [-8, -4]], tone: "blue", weight: "thin", name: "pieces" },
+        { arrow: [[-3.6, 0], [-3.6, -4]], tone: "blue", weight: "thin", name: "pieces" }, { arrow: [[8, 0], [8, -8]], tone: "blue", name: "pieces" },
+        { arrow: [[-14, 0], [-14, -4]], tone: "purple", label: "m g", side: "below", name: "piece" }, { dot: [-14, 0], tone: "purple", name: "piece" },
+        { line: [[0, 2.2], [-14, 2.2]], tone: "purple", weight: "thin", label: "x", side: "above", name: "x" },
+        { arrow: [[4, 0], [4, -11]], tone: "orange", weight: "thick", label: "M g", side: "below", name: "total" }, { dot: [4, 0], tone: "orange", size: 1.5, name: "total" },
+        { line: [[0, 3], [4, 3]], tone: "orange", label: "X", side: "above", name: "X" }, { line: [[0, 0.9], [0, 5.5]], dash: true, tone: "quiet", name: "finger" },
+      ],
+      alt: "A hammer that lies level on a finger, with its heavy head on the right. Arrows down show the pull of gravity on several of its pieces. One of them, marked m g, is at the distance x to the left of the finger. The thick arrow M g for the whole weight starts at the center of mass, at the distance X to the right of the finger, near the head. (The arrows show which way the pulls go, not how large they are.)",
+    }, lines: [
+      { do: "m g x", why: "One piece of mass m at distance x from your finger. It is pulled down with the force m g, and force times distance is its twist. On the left x is below zero, and so is the twist. It turns the other way.", point: ["piece", "x"] },
+      { do: "m₁ g x₁ + m₂ g x₂ + …", why: "Add up all the pieces of the hammer.", point: ["piece", "pieces"] },
       { do: "g × (m₁ x₁ + m₂ x₂ + …)", why: "Every term holds the same g, so we may write it once, in front. Remember this line. It is the only place where we use that gravity is the same for every piece." },
       { do: "m₁ x₁ + m₂ x₂ + … = M X", why: "The bracket is the sum in our rule for the center of mass, before we divide by M.", ask: "Where have you seen the sum in the bracket before?" },
-      { do: "total twist = M g X", why: "The total is g times the sum of m x, which is M g X. Here X is the distance of the center of mass from your finger." },
+      { do: "total twist = M g X", why: "The total is g times the sum of m x, which is M g X. Here X is the distance of the center of mass from your finger.", point: ["+total", "+X"] },
     ], end: "That is exactly the twist you would get if the whole weight hung at the center of mass. Put your finger there, and X is zero, so there is no twist. People often call this point the center of gravity. As long as gravity is the same for every piece, the two are one and the same." },
     { kind: "read", title: "Find it with a pin and a pencil", body: [
       "This gives a way to find the point without any adding. Hang a flat piece of cardboard from a pin through one corner. It swings until the center of mass is straight below the pin.",
       "Why there? The weight acts as if all of it hung at the center of mass, and it pulls straight down. If that point is off to one side, this pull twists the card back. Only when the point is straight below the pin is there no twist, and the card can hang still.",
-      "Draw that line down the card. The center of mass is somewhere on it. Hang the card from another corner and draw again. The center of mass is on this line too. So the lines cross at the center of mass.",
-    ] },
+      "Draw that line down the card, the blue one on the left. The center of mass is somewhere on it. Hang the card from another corner and draw again. The center of mass is on this orange line too. So the lines cross at the center of mass.",
+    ], sketch: {
+      kind: "pair", names: ["Hung from A", "Hung from B"], after: 2,
+      left: { kind: "free", shows: "A crooked piece of cardboard that hangs from a pin through its corner A. A line runs straight down from the pin across the card", parts: [
+        { line: [[0, 0], [1.931, -2.05], [0.865, -4.156], [-1.104, -3.805], [-1.828, -1.483]], closed: true, fill: true, tone: "gold", name: "card" },
+        { line: [[0, 0], [0, -4.002]], tone: "blue", weight: "thick", name: "first" }, { dot: [0, 0], tone: "ink", size: 1.4, label: "A", side: "above" }, { text: "B", at: [2.271, -1.95] },
+      ] },
+      right: { kind: "free", shows: "The same card, now hanging from its corner B. The first line has turned with the card. A second line runs straight down from the new pin and crosses the first", parts: [
+        { line: [[-2.213, -1.741], [0, 0], [2.003, -1.248], [1.479, -3.178], [-0.899, -3.694]], closed: true, fill: true, tone: "gold", name: "card" },
+        { line: [[-2.213, -1.741], [1.773, -2.096]], tone: "blue", name: "first" }, { line: [[0, 0], [0, -3.499]], tone: "orange", weight: "thick", name: "second" },
+        { dot: [0, -1.938], tone: "ink", size: 1.6, name: "center" }, { dot: [0, 0], tone: "ink", size: 1.4, label: "B", side: "above" }, { text: "A", at: [-2.513, -1.591] },
+      ] },
+    } },
     { kind: "read", title: "Going deeper: when the pull is not quite even", body: [
       "One honest warning. We took g to be the same for every piece. But gravity grows weaker with the distance from the center of the Earth, as 1/r². For a ladder that hardly matters: at its top each kilogram is pulled less than at its foot by about one part in a million. So for a ladder our rule is as good as perfect.",
       "But in a long satellite the end nearer the Earth is pulled a little harder for its mass, so the pull no longer acts exactly at the center of mass. The twist is tiny. But no ground holds the satellite, and there is hardly any air up there, so even a tiny twist can slowly turn it.",
-      "Which way? Let the satellite lean. The near end is pulled a bit too hard toward the Earth, and the far end a bit too weakly. Together they swing the near end down, until the satellite points at the Earth. So the small twist that is left can be useful: engineers have used it to keep one end of a satellite facing the ground.",
-    ] },
+      "Which way? Let the satellite lean, as in the sketch. The near end is pulled a bit too hard toward the Earth, and the far end a bit too weakly. Together they swing the near end down, until the satellite points at the Earth. So the small twist that is left can be useful: engineers have used it to keep one end of a satellite facing the ground.",
+    ], sketch: {
+      kind: "free", after: 2,
+      shows: "A long satellite that leans, above the Earth. The pull on the end near the Earth is larger than the pull on the far end, and so the near end swings down",
+      rough: "The difference between the two pulls is drawn much too large.",
+      parts: [
+        { arc: [0, -6.6], r: 3, from: 40, to: 140, tone: "blue", label: "Earth", side: "below", name: "Earth" }, { line: [[1.221, -1.455], [-1.221, 1.455]], weight: "thick", tone: "ink", name: "satellite" },
+        { dot: [1.221, -1.455], size: 2.2, tone: "gold", name: "satellite" }, { dot: [-1.221, 1.455], size: 2.2, tone: "gold", name: "satellite" }, { dot: [0, 0], size: 1.2, tone: "ink" },
+        { arrow: [[1.221, -1.455], [0.829, -3.11]], tone: "orange", name: "near" }, { text: "near end", at: [2.471, -1.355], tone: "orange", name: "near" },
+        { arrow: [[-1.221, 1.455], [-1.079, 0.516]], tone: "orange", name: "far" }, { text: "far end", at: [-2.271, 1.555], tone: "orange", name: "far" }, { line: [[0, 0], [0, -2.9]], dash: true, tone: "quiet" },
+        { arc: [0, 0], r: 1.35, from: -54, to: -87, tip: true, tone: "purple", name: "swing" },
+      ],
+    } },
     { kind: "ask", question: "A high jumper arches backward over the bar. Why does that help?", answer: 2, options: [
       { text: "It makes them lighter", why: "Nothing about bending changes their mass, or the pull of the Earth on it." },
       { text: "It gives an extra push in the air", why: "There is nothing to push on up there. The path of the center of mass is fixed at takeoff." },
@@ -70,37 +131,97 @@ export const LESSON: Lesson = {
     ] },
     { kind: "work", title: "Take it apart", body: [
       "The second shortcut is to take the object apart. Find the center of mass of each part. Then pretend that each part is a single point there, holding all of its mass, and average the points.",
-      "May we do that? Test it on three pieces in a row: 1 kg at 0, 1 kg at 4 cm and 2 kg at 8 cm.",
-    ], lines: [
-      { do: "(1 × 0 + 1 × 4 + 2 × 8)/4 = 5 cm", why: "First without the shortcut. All three pieces at once: 20 divided by the 4 kg." },
-      { do: "(1 × 0 + 1 × 4)/2 = 2 cm", why: "Now with it. Take the first two as a group and find their center alone. Together they have 2 kg." },
-      { do: "(2 × 2 + 2 × 8)/4 = 5 cm", why: "Put a single point of 2 kg at 2 cm in place of the group, and average it with the third piece. The same answer.", ask: "Should the point that stands for the group count as 1 kg or as 2 kg?" },
-      { do: "2 × 2 = 1 × 0 + 1 × 4", why: "Here is the reason. The mass of the group times the place of its center is the very sum that its pieces make, because the center was found by dividing that sum by that mass. So the big sum does not change." },
+      "May we do that? Test it on three pieces in a row: 1 kg at 0, 1 kg at 4 cm and 2 kg at 8 cm. In the upper row of the sketch we count all of them at once, in the lower row we use the shortcut.",
+    ], sketch: {
+      kind: "free", shows: "Four balls of 1 kg on a ruler, and the same balls once more in groups", after: 2,
+      parts: [
+        { line: [[0, 0], [0, -0.22], [0, 0], [1, 0], [1, -0.22], [1, 0], [2, 0], [2, -0.22], [2, 0], [3, 0], [3, -0.22], [3, 0], [4, 0], [4, -0.22], [4, 0], [5, 0], [5, -0.22], [5, 0], [6, 0], [6, -0.22], [6, 0], [7, 0], [7, -0.22], [7, 0], [8, 0], [8, -0.22], [8, 0]], tone: "quiet", weight: "thin", name: "ruler" },
+        { thing: "ball", at: [0, 0.42], size: 0.84, tone: "blue", name: "group" }, { thing: "ball", at: [4, 0.42], size: 0.84, tone: "blue", name: "group" },
+        { thing: "ball", at: [8, 0.42], size: 0.84, tone: "gold", name: "third" }, { thing: "ball", at: [8, 1.26], size: 0.84, tone: "gold", name: "third" }, { text: "0", at: [0, -0.65], tone: "blue", name: "group" },
+        { text: "4", at: [4, -0.65], tone: "blue", name: "group" }, { text: "8", at: [8, -0.65], tone: "gold", name: "third" }, { line: [[5, 1.5], [5, 0]], tone: "orange", name: "all" },
+        { dot: [5, 0], tone: "orange", size: 1.5, name: "all" }, { text: "5 cm", at: [5, 1.95], tone: "orange", name: "all" }, { line: [[0.2, -1.15], [1.7, -2.2]], dash: true, tone: "quiet", name: "stand" },
+        { line: [[3.8, -1.15], [2.3, -2.2]], dash: true, tone: "quiet", name: "stand" },
+        { line: [[0, -3.6], [0, -3.82], [0, -3.6], [1, -3.6], [1, -3.82], [1, -3.6], [2, -3.6], [2, -3.82], [2, -3.6], [3, -3.6], [3, -3.82], [3, -3.6], [4, -3.6], [4, -3.82], [4, -3.6], [5, -3.6], [5, -3.82], [5, -3.6], [6, -3.6], [6, -3.82], [6, -3.6], [7, -3.6], [7, -3.82], [7, -3.6], [8, -3.6], [8, -3.82], [8, -3.6]], tone: "quiet", weight: "thin", name: "stand" },
+        { thing: "ball", at: [2, -3.18], size: 0.84, tone: "blue", name: "stand" }, { thing: "ball", at: [2, -2.34], size: 0.84, tone: "blue", name: "stand" },
+        { thing: "ball", at: [8, -3.18], size: 0.84, tone: "gold", name: "stand" }, { thing: "ball", at: [8, -2.34], size: 0.84, tone: "gold", name: "stand" },
+        { text: "2 cm", at: [2, -4.25], tone: "blue", name: "stand" }, { text: "8", at: [8, -4.25], tone: "gold", name: "stand" }, { line: [[5, -2.1], [5, -3.6]], tone: "orange", name: "again" },
+        { dot: [5, -3.6], tone: "orange", size: 1.5, name: "again" }, { text: "5 cm", at: [5, -1.65], tone: "orange", name: "again" },
+      ],
+      alt: "Upper row: balls of 1 kg on a ruler, one at 0, one at 4 and two at 8. The center of mass is marked at 5 cm. Lower row: the first two balls are put together at 2 cm, halfway between their old places. The other two are still at 8, and the center of mass is again at 5 cm.",
+    }, lines: [
+      { do: "(1 × 0 + 1 × 4 + 2 × 8)/4 = 5 cm", why: "First without the shortcut. All three pieces at once: 20 divided by the 4 kg.", point: ["group", "third", "+all"] },
+      { do: "(1 × 0 + 1 × 4)/2 = 2 cm", why: "Now with it. Take the first two as a group and find their center alone. Together they have 2 kg.", point: ["group", "+stand"] },
+      { do: "(2 × 2 + 2 × 8)/4 = 5 cm", why: "Put a single point of 2 kg at 2 cm in place of the group, and average it with the third piece. The same answer.", ask: "Should the point that stands for the group count as 1 kg or as 2 kg?", point: ["stand", "+again"] },
+      { do: "2 × 2 = 1 × 0 + 1 × 4", why: "Here is the reason. The mass of the group times the place of its center is the very sum that its pieces make, because the center was found by dividing that sum by that mass. So the big sum does not change.", point: ["group", "stand"] },
     ], end: "This works for groups of any size, because an average of a big group can always be made by averaging smaller groups first, as long as each group counts by its size." },
     { kind: "number", question: "A hammer has a 0.9 kg steel head and a 0.3 kg handle. The middle of the handle is 16 cm from the middle of the head. How far from the middle of the head is the center of mass?", answer: 4, unit: "cm", hint: "Measure from the middle of the head. The head then counts 0.9 × 0 and the handle 0.3 × 16. Divide by the total mass.", why: "0.3 × 16 = 4.8, and 4.8 ÷ 1.2 = 4 cm. Check it the seesaw way: 0.9 × 4 = 3.6 on one side and 0.3 × 12 = 3.6 on the other." },
     { kind: "read", title: "When there are too many pieces", body: [
-      "A triangle of cardboard has no convenient parts. So cut it, in your mind, into thin strips lying parallel to one side. Each strip balances at its own middle.",
-      "Go from strip to strip, away from that side. The middle of each has moved over a little from the one before, always by the same amount. So the middles all lie on one line, from the middle of that side to the opposite corner. Every strip may be replaced by a point on this line. So the center of mass of the whole is somewhere on that line.",
-      "But you could have cut parallel to either of the other sides, and that gives two more lines. The point must lie on all three lines, and they do cross at one point.",
+      "A triangle of cardboard has no convenient parts. So cut it, in your mind, into thin strips lying parallel to one side. Each strip balances at its own middle, where the sketch has a dot.",
+      "Go from strip to strip, away from that side. The middle of each has moved over a little from the one before, always by the same amount. So the middles all lie on one line, the orange one, from the middle of that side to the opposite corner. Every strip may be replaced by a point on this line. So the center of mass of the whole is somewhere on that line.",
+      "But you could have cut parallel to either of the other sides, and that gives two more lines, the dotted ones. The point must lie on all three lines, and they do cross at one point.",
       "We do not know yet how high this point is above the side where we began. That takes a sum over many strips.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A triangle cut into strips", points: { A: [0, 0], B: [6, 0], C: [4.6, 3.9] },
+      parts: [
+        { line: "A B C", closed: true, fill: true, tone: "gold", name: "triangle" }, { line: [[0.511, 0.433], [5.844, 0.433]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[1.022, 0.867], [5.689, 0.867]], tone: "gold", weight: "thin", name: "strips" }, { line: [[1.533, 1.3], [5.533, 1.3]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[2.044, 1.733], [5.378, 1.733]], tone: "gold", weight: "thin", name: "strips" }, { line: [[2.556, 2.167], [5.222, 2.167]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[3.067, 2.6], [5.067, 2.6]], tone: "gold", weight: "thin", name: "strips" }, { line: [[3.578, 3.033], [4.911, 3.033]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[4.089, 3.467], [4.756, 3.467]], tone: "gold", weight: "thin", name: "strips" }, { line: "A B~C", dash: true, tone: "blue", name: "others" },
+        { line: "B A~C", dash: true, tone: "blue", name: "others" }, { line: "A~B C", tone: "orange", name: "middles" }, { dot: [3.089, 0.217], tone: "orange", size: 0.9, name: "middles" },
+        { dot: [3.267, 0.65], tone: "orange", size: 0.9, name: "middles" }, { dot: [3.444, 1.083], tone: "orange", size: 0.9, name: "middles" }, { dot: [3.622, 1.517], tone: "orange", size: 0.9, name: "middles" },
+        { dot: [3.8, 1.95], tone: "orange", size: 0.9, name: "middles" }, { dot: [3.978, 2.383], tone: "orange", size: 0.9, name: "middles" }, { dot: [4.156, 2.817], tone: "orange", size: 0.9, name: "middles" },
+        { dot: [4.333, 3.25], tone: "orange", size: 0.9, name: "middles" }, { dot: [4.511, 3.683], tone: "orange", size: 0.9, name: "middles" }, { dot: [3.533, 1.3], tone: "ink", size: 1.7, name: "center" },
+      ],
+      alt: "A triangle cut into thin level strips, each with a dot at its middle. The dots lie on an orange line from the middle of the bottom side to the top corner. Two dotted lines do the same for the other two sides. All three cross at one point, one third of the way up.",
+    } },
     { kind: "work", title: "Five strips by hand", body: [
       "How high is it? Say the height is h. To average the heights, add up height × count for all the strips, and divide by the sum of the counts. In even cardboard, with all strips equally thick, a strip counts by its length.",
-      "Do it once with numbers. Let the height be h = 1, and cut only five strips, each 0.2 thick.",
-    ], lines: [
-      { do: "count = 1 − y/h", why: "Let y be the height of a strip above the bottom side. A strip at height y has a length that shrinks evenly to zero at the tip, so it counts as 1 − y/h. Test it: at the bottom, y = 0, it counts 1. Halfway up it counts ½. At the tip, y = h, it counts 0." },
-      { do: "0.9, 0.7, 0.5, 0.3, 0.1", why: "The middles of our five strips lie at the heights 0.1, 0.3, 0.5, 0.7 and 0.9. With h = 1 the count is 1 minus the height." },
-      { do: "0.9 + 0.7 + 0.5 + 0.3 + 0.1 = 2.5", why: "The sum of the counts. It plays the part of the total mass." },
-      { do: "0.09 + 0.21 + 0.25 + 0.21 + 0.09 = 0.85", why: "Height × count for each strip, added up: 0.1 × 0.9, then 0.3 × 0.7, then 0.5 × 0.5, and so on." },
-      { do: "0.85 / 2.5 = 0.34", why: "Divide the one sum by the other. That is the average height.", ask: "Will the average come out above 0.5 or below it?" },
+      "Do it once with numbers. Let the height be h = 1, and cut only five strips, each 0.2 thick. The sketch shows them.",
+    ], sketch: {
+      kind: "free", shows: "A triangle cut into five strips", after: 2,
+      parts: [
+        { line: [[0, 0], [1.9, 0], [0.95, 1]], closed: true, fill: true, tone: "gold", name: "strips" }, { line: [[0.19, 0.2], [1.71, 0.2]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[0.38, 0.4], [1.52, 0.4]], tone: "gold", weight: "thin", name: "strips" }, { line: [[0.57, 0.6], [1.33, 0.6]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[0.76, 0.8], [1.14, 0.8]], tone: "gold", weight: "thin", name: "strips" }, { text: "0.9", at: [0.95, 0.1], name: "counts" }, { text: "0.7", at: [0.95, 0.3], name: "counts" },
+        { text: "0.5", at: [0.95, 0.5], name: "counts" }, { text: "0.3", at: [0.95, 0.7], name: "counts" }, { text: "0.1", at: [1.25, 0.9], name: "counts" }, { text: "count", at: [1.25, 1.14], name: "counts" },
+        { text: "0.1", at: [-0.5, 0.1], tone: "blue", name: "heights" }, { text: "0.3", at: [-0.5, 0.3], tone: "blue", name: "heights" }, { text: "0.5", at: [-0.5, 0.5], tone: "blue", name: "heights" },
+        { text: "0.7", at: [-0.5, 0.7], tone: "blue", name: "heights" }, { text: "0.9", at: [-0.5, 0.9], tone: "blue", name: "heights" }, { text: "height", at: [-0.5, 1.14], tone: "blue", name: "heights" },
+        { arrow: [[-0.27, 0], [-0.27, 1.02]], tone: "blue", weight: "thin", name: "heights" }, { line: [[-0.27, 0.34], [0.79, 0.34]], dash: true, tone: "orange", name: "average" },
+        { line: [[1.13, 0.34], [1.9, 0.34]], dash: true, tone: "orange", name: "average" }, { text: "0.34", at: [2.12, 0.34], tone: "orange", name: "average" },
+      ],
+      alt: "A triangle of the height 1, cut into five level strips of equal thickness. Their middles are at the heights 0.1, 0.3, 0.5, 0.7 and 0.9, and their counts are 0.9, 0.7, 0.5, 0.3 and 0.1. A dotted line marks the average height, 0.34.",
+    }, lines: [
+      { do: "count = 1 − y/h", why: "Let y be the height of a strip above the bottom side. A strip at height y has a length that shrinks evenly to zero at the tip, so it counts as 1 − y/h. Test it: at the bottom, y = 0, it counts 1. Halfway up it counts ½. At the tip, y = h, it counts 0.", point: ["strips"] },
+      { do: "0.9, 0.7, 0.5, 0.3, 0.1", why: "The middles of our five strips lie at the heights 0.1, 0.3, 0.5, 0.7 and 0.9. With h = 1 the count is 1 minus the height.", point: ["+heights", "+counts"] },
+      { do: "0.9 + 0.7 + 0.5 + 0.3 + 0.1 = 2.5", why: "The sum of the counts. It plays the part of the total mass.", point: ["counts"] },
+      { do: "0.09 + 0.21 + 0.25 + 0.21 + 0.09 = 0.85", why: "Height × count for each strip, added up: 0.1 × 0.9, then 0.3 × 0.7, then 0.5 × 0.5, and so on.", point: ["heights", "counts"] },
+      { do: "0.85 / 2.5 = 0.34", why: "Divide the one sum by the other. That is the average height.", ask: "Will the average come out above 0.5 or below it?", point: ["+average"] },
     ], end: "So the point is a bit more than a third of the way up. It is low because the long strips are at the bottom. Our answer is not quite exact, for a thick strip is itself wider below than above, and does not balance at its middle height. Ten strips give 0.335. The thinner the strips, the closer we come to one number, and that is the one we want." },
     { kind: "read", title: "Adding endlessly many slices", body: [
       "Adding endlessly many endlessly thin strips is integrating. You did it in the lesson on motion: the distance was the area under the graph of the speed, made of thin strips.",
       "Now stack up slices from the height 0 to the height h. A “slice of y” is a thin strip that lies at the height y and is also y long. Its area is y times its thickness. A slice of y² is y² long. What do all the areas add up to? For powers there is a simple rule. From 0 to h, slices of 1 add up to h, slices of y to h²/2, and slices of y² to h³/3.",
-      "You can see the first two. Strips of length 1 make a rectangle, 1 wide and h high, so its area is h. Strips of length y grow evenly from 0 to h. They make a triangle, half of a square with the side h, so h²/2.",
+      "You can see the first two in the sketch, where h is 1. Strips of length 1 make a rectangle, 1 wide and h high, so its area is h. Strips of length y grow evenly from 0 to h. They make a triangle, half of a square with the side h, so h²/2. Strips of length y² are shorter still, and their stack has a hollow side. It fills a third of the square.",
       "Behind it is the rule for derivatives run backward. A derivative says how fast a thing grows, and y³ grows at the rate 3 y²: bring the power down in front, and lower it by one. So y³/3 grows at the rate y². Now look at the stack. The slice that comes on top at the height y is y² long, so the area of the stack grows at the rate y², too. Both begin at zero and grow alike. So the area is y³/3. To run the rule backward, then, go one power up, and divide by that power.",
       "Numbers agree. Take h = 1 and ten slices of y², at 0.05, 0.15 and so on up to 0.95. The ten squares add up to 3.325. Each slice is 0.1 thick, so the area is 0.3325, close to 1/3.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "Three stacks of slices", after: 2,
+      parts: [
+        { line: [[1.32, 0], [2.32, 0], [2.32, 1], [1.32, 1]], closed: true, dash: true, tone: "quiet", weight: "thin", name: "square" },
+        { line: [[2.64, 0], [3.64, 0], [3.64, 1], [2.64, 1]], closed: true, dash: true, tone: "quiet", weight: "thin", name: "square" },
+        { line: [[0, 0], [1, 0], [1, 1], [0, 1]], closed: true, fill: true, tone: "gold", name: "one" }, { line: [[1.32, 0], [2.32, 1], [1.32, 1]], closed: true, fill: true, tone: "blue", name: "y" },
+        { line: [[2.64, 0], [2.65, 0.1], [2.68, 0.2], [2.73, 0.3], [2.8, 0.4], [2.89, 0.5], [3, 0.6], [3.13, 0.7], [3.28, 0.8], [3.45, 0.9], [3.64, 1], [2.64, 1]], closed: true, fill: true, tone: "orange", name: "square of y" },
+        { line: [[0, 0.2], [1, 0.2]], tone: "gold", weight: "thin", name: "one" }, { line: [[1.32, 0.2], [1.52, 0.2]], tone: "blue", weight: "thin", name: "y" },
+        { line: [[2.64, 0.2], [2.68, 0.2]], tone: "orange", weight: "thin", name: "square of y" }, { line: [[0, 0.4], [1, 0.4]], tone: "gold", weight: "thin", name: "one" },
+        { line: [[1.32, 0.4], [1.72, 0.4]], tone: "blue", weight: "thin", name: "y" }, { line: [[2.64, 0.4], [2.8, 0.4]], tone: "orange", weight: "thin", name: "square of y" },
+        { line: [[0, 0.6], [1, 0.6]], tone: "gold", weight: "thin", name: "one" }, { line: [[1.32, 0.6], [1.92, 0.6]], tone: "blue", weight: "thin", name: "y" },
+        { line: [[2.64, 0.6], [3, 0.6]], tone: "orange", weight: "thin", name: "square of y" }, { line: [[0, 0.8], [1, 0.8]], tone: "gold", weight: "thin", name: "one" },
+        { line: [[1.32, 0.8], [2.12, 0.8]], tone: "blue", weight: "thin", name: "y" }, { line: [[2.64, 0.8], [3.28, 0.8]], tone: "orange", weight: "thin", name: "square of y" },
+        { text: "1", at: [0.5, 1.19], tone: "gold", name: "one" }, { text: "y", at: [1.82, 1.19], tone: "blue", name: "y" }, { text: "y²", at: [3.14, 1.19], tone: "orange", name: "square of y" },
+        { text: "area h", at: [0.5, -0.17], tone: "gold", name: "one" }, { text: "h²/2", at: [1.82, -0.17], tone: "blue", name: "y" }, { text: "h³/3", at: [3.14, -0.17], tone: "orange", name: "square of y" },
+      ],
+      alt: "Three stacks of thin level slices, all as high as they are wide at most. In the first all slices have the length 1. They fill a square, and the area is h. In the second they have the length y and fill half of the square, h²/2. In the third they have the length y². They fill a third of the square, h³/3, and its slanted side is hollow.",
+    } },
     { kind: "work", title: "One third of the way up", body: [
       "Now the triangle once more, with endlessly thin strips. First we want the sum of the counts, then the sum of height × count, and then we divide.",
       "One thing is new. Our rule adds up areas, so each strip is taken times its thickness. For the five strips, 0.2 thick, that makes 2.5 × 0.2 = 0.5 and 0.85 × 0.2 = 0.17. The height comes out the same as before, because the thickness cancels when we divide.",
@@ -115,27 +236,68 @@ export const LESSON: Lesson = {
       "Here is a rule known since ancient times, named after Pappus of Alexandria. Take a flat shape and swing it around an axis that lies in its plane but does not cut through it. Think of a stiff paper flag that whirls once around its pole. It sweeps out a solid.",
       "The rule tells how large this solid is. The volume of the solid is the area of the shape times the distance its center of mass travels:",
       "volume = A × 2π X",
-      "Here A is the area of the shape, and X is the distance of its center of mass from the axis. In one full turn the center goes along a circle of radius X, so it travels 2π X.",
-    ] },
+      "Here A is the area of the shape, and X is the distance of its center of mass from the axis. In one full turn the center goes along a circle of radius X, the orange one in the sketch, so it travels 2π X.",
+      "Test it on the flag. Let it be w wide and h high, so A = w h. Its center is halfway out, X = w/2, and it travels 2π × w/2 = π w. The rule says w h × π w = π w² h. And that is right, for the flag sweeps out a can. The floor of the can is π w², and its height is h.",
+    ], sketch: {
+      kind: "free", after: 1, shows: "A flat rectangle with one side on an upright axis, like a stiff flag on a pole. As it swings once around, its middle goes along a level circle", view: { turn: 20, lift: 24 },
+      points: { M: [1.35, 0, 1.1] },
+      parts: [
+        { circle: [0, 0, 0.3], r: 2.7, around: [0, 0, 1], dash: true, tone: "quiet", name: "solid" }, { circle: [0, 0, 1.9], r: 2.7, around: [0, 0, 1], dash: true, tone: "quiet", name: "solid" },
+        { circle: [0, 0, 1.1], r: 1.35, around: [0, 0, 1], tone: "orange", name: "way" }, { text: "2π X", at: [-1.05, -1.6, 1.1], tone: "orange", name: "way" },
+        { line: [[0, 0, 0.3], [2.7, 0, 0.3], [2.7, 0, 1.9], [0, 0, 1.9]], closed: true, fill: true, tone: "blue", name: "shape" }, { text: "A", at: [2.3, 0, 1.55], tone: "blue", name: "shape" },
+        { line: [[0, 0, -0.3], [0, 0, 3]], weight: "thick", label: "axis", side: "above", name: "axis" }, { line: [[0, 0, 1.1], "M"], tone: "gold", weight: "thick", name: "X" },
+        { text: "X", at: [0.62, 0, 1.45], tone: "gold", name: "X" }, { dot: "M", tone: "orange", size: 1.5, name: "center" },
+        { arc: [0, 0, 1.1], r: 1.35, from: 290, to: 340, around: [0, 0, 1], tip: true, tone: "orange", name: "way" },
+      ],
+    } },
     { kind: "work", title: "Why the trick works", body: [
       "The reason is short. We cut the shape into small patches and see what each of them sweeps out.",
-    ], lines: [
-      { do: "a × 2π x", why: "A small patch of area a at distance x from the axis sweeps out a thin ring. Cut the ring open and bend it straight. It is a thin stick with the end face a, and its length is once around the circle, 2π x. So its volume is a × 2π x. (The inner side of the ring is a bit shorter and the outer side a bit longer. For a small patch that evens out.)" },
-      { do: "2π × (a₁ x₁ + a₂ x₂ + …)", why: "Add up all the patches. The 2π is in every term, so we write it once, in front." },
+    ], sketch: {
+      kind: "free", shows: "A thin ring, and the same ring bent straight", view: { turn: 0, lift: 30 },
+      parts: [
+        { line: [[0, 0, -1.05], [0, 0, -0.4]], tone: "ink", name: "axis" },
+        // What one sees of a ring with a square body: its edge from outside, and then the hole.
+        { line: [
+          [1.12, 0.15], [1.08, 0.29], [0.97, 0.43], [0.79, 0.54], [0.56, 0.63], [0.29, 0.69], [0, 0.71], [-0.29, 0.69], [-0.56, 0.63], [-0.79, 0.54], [-0.97, 0.43], [-1.08, 0.29], [-1.12, 0.15],
+          [-1.12, -0.06], [-1.08, -0.21], [-0.97, -0.34], [-0.79, -0.46], [-0.56, -0.55], [-0.29, -0.6], [0, -0.62], [0.29, -0.6], [0.56, -0.55], [0.79, -0.46], [0.97, -0.34], [1.08, -0.21], [1.12, -0.06],
+          [1.12, 0.15], [0.9, 0.04], [0.82, -0.06], [0.69, -0.15], [0.53, -0.23], [0.33, -0.28], [0.11, -0.31], [-0.11, -0.31], [-0.33, -0.28], [-0.53, -0.23], [-0.69, -0.15], [-0.82, -0.06], [-0.9, 0.04],
+          [-0.82, 0.15], [-0.69, 0.24], [-0.53, 0.32], [-0.33, 0.37], [-0.11, 0.4], [0.11, 0.4], [0.33, 0.37], [0.53, 0.32], [0.69, 0.24], [0.82, 0.15], [0.9, 0.04],
+        ], closed: true, fill: true, weight: "none", tone: "blue", name: "ring" },
+        { circle: [0, 0, 0.17], r: 1.12, around: [0, 0, 1], tone: "blue", weight: "thin", name: "ring" }, { circle: [0, 0, 0.17], r: 0.92, around: [0, 0, 1], tone: "blue", weight: "thin", name: "ring" },
+        { arc: [0, 0, -0.07], r: 1.12, from: 180, to: 360, around: [0, 0, 1], tone: "blue", weight: "thin", name: "ring" }, { arc: [0, 0, -0.07], r: 0.92, from: 13, to: 167, around: [0, 0, 1], tone: "blue", weight: "thin", name: "ring" },
+        { line: [[-1.12, 0, -0.07], [-1.12, 0, 0.17]], tone: "blue", weight: "thin", name: "ring" }, { line: [[0, 0, -0.32], [0, 0, 0.95]], tone: "ink", name: "axis" }, { line: [[0, 0, 0.05], [0.92, 0, 0.05]], tone: "gold", name: "x" },
+        { text: "x", at: [0.46, 0, 0.27], tone: "gold", name: "x" }, { line: [[0.92, 0, -0.07], [1.12, 0, -0.07], [1.12, 0, 0.17], [0.92, 0, 0.17]], closed: true, fill: true, tone: "orange", name: "patch" },
+        { text: "a", at: [1.4, 0.12], tone: "orange", name: "patch" }, { line: [[-3.142, -1.5], [3.142, -1.5], [3.142, -1.28], [-3.142, -1.28]], closed: true, fill: true, tone: "blue", name: "stick" },
+        { line: [[3.042, -1.5], [3.242, -1.5], [3.242, -1.28], [3.042, -1.28]], closed: true, fill: true, tone: "orange", name: "stick" },
+        { span: [[-3.142, -1.7], [3.142, -1.7]], label: "2π x", side: "below", tone: "blue", name: "stick" },
+      ],
+      alt: "A thin ring around an upright axis, swept out by a small patch a at the distance x from the axis. Below it the same ring is cut open and bent straight. It is now a stick with the end face a and the length 2π x.",
+    }, lines: [
+      { do: "a × 2π x", why: "A small patch of area a at distance x from the axis sweeps out a thin ring. Cut the ring open and bend it straight, as below it in the sketch. It is a thin stick with the end face a, and its length is once around the circle, 2π x. So its volume is a × 2π x. (The inner side of the ring is a bit shorter and the outer side a bit longer. For a small patch that evens out.)", point: ["patch", "x", "ring", "stick"] },
+      { do: "2π × (a₁ x₁ + a₂ x₂ + …)", why: "Add up all the patches. The 2π is in every term, so we write it once, in front.", point: ["x"] },
       { do: "a₁ x₁ + a₂ x₂ + … = A X", why: "The sum of a × x is, by the meaning of an average, the whole area A times X, where X is the distance of the center. In even cardboard a patch counts by its area, as a piece of the hammer did by its mass." },
       { do: "volume = A × 2π X", why: "Put this in for the bracket." },
     ], end: "The patches far from the axis sweep out more, those near it less. The sum is the same as if the whole shape went around at the distance of its center of mass. A bent wire works in the same way, with its length in place of the area and the surface swept out in place of the volume." },
     { kind: "number", question: "Slice through a doughnut and you see a circle of dough with area 12 cm². The middle of that circle is 5 cm from the middle of the hole. What is the volume of the doughnut?", answer: 377, unit: "cm³", hint: "Area times the distance the center of the circle travels, which is 2π × 5.", why: "2π × 5 = 31.4 cm, and 12 × 31.4 = 377 cm³. We never needed to do any adding of slices." },
     { kind: "work", title: "Backward: the center of a half disc", body: [
-      "Use it backward to find centers that are hard to get in other ways. A half disc of radius R swung around its straight edge makes a ball. We know the volume of the ball and the area of the half disc. So the rule must tell us how far the center lies from the straight edge.",
-    ], lines: [
-      { do: "volume = (4/3)π R³", why: "The volume of a ball, as you may know it from school." },
-      { do: "area = π R²/2", why: "A full disc has π R², and we have half of one." },
-      { do: "2π X = (4/3)π R³ / (π R²/2)", why: "Volume is area times the way of the center. So the way of the center, 2π X, is the volume divided by the area." },
+      "Use it backward to find centers that are hard to get in other ways. A half disc of radius R swung around its straight edge makes a ball. In the sketch the straight edge stands upright. We know the volume of the ball and the area of the half disc. So the rule must tell us how far the center lies from the straight edge.",
+    ], sketch: {
+      kind: "free", shows: "A half disc with its straight edge upright. Around it the dotted circle of the ball that it sweeps out when it swings around this edge", points: { O: [0, 0], M: [0.424, 0] },
+      parts: [
+        { arc: "O", r: 1, from: 90, to: 270, dash: true, tone: "quiet", name: "ball" },
+        { line: [[0, -1], [0.259, -0.966], [0.5, -0.866], [0.707, -0.707], [0.866, -0.5], [0.966, -0.259], [1, 0], [0.966, 0.259], [0.866, 0.5], [0.707, 0.707], [0.5, 0.866], [0.259, 0.966], [0, 1]], closed: true, smooth: false, weight: "none", fill: true, tone: "gold", name: "half" },
+        { arc: "O", r: 1, from: -90, to: 90, tone: "gold", name: "half, ball" }, { line: [[0, -1.22], [0, 1.22]], tone: "ink", name: "edge" },
+        { arrow: ["O", [0.669, 0.743]], weight: "thin", tone: "ink", label: "R", side: "above", name: "R" }, { line: "O M", tone: "orange", weight: "thick", name: "center" },
+        { text: "0.42 R", at: [0.4, -0.18], tone: "orange", name: "center" }, { dot: "M", tone: "orange", size: 1.7, name: "center" },
+      ],
+    }, lines: [
+      { do: "volume = (4/3)π R³", why: "The volume of a ball, as you may know it from school.", point: ["ball", "R"] },
+      { do: "area = π R²/2", why: "A full disc has π R², and we have half of one.", point: ["half", "R"] },
+      { do: "2π X = (4/3)π R³ / (π R²/2)", why: "Volume is area times the way of the center. So the way of the center, 2π X, is the volume divided by the area.", point: ["half", "ball"] },
       { do: "2π X = (8/3) R", why: "The π cancels. R³ divided by R² leaves R. And dividing by a half doubles 4/3 to 8/3." },
       { do: "X = 4R/(3π)", why: "Divide both sides by 2π. Half of 8/3 is 4/3, and the π goes below." },
-      { do: "X = 0.42 R", why: "3 × 3.14 is 9.42, and 4 / 9.42 is 0.42.", ask: "Should the center be nearer to the straight edge or to the round one?" },
-    ], end: "So the center is about 0.42 R from the straight edge, a little less than halfway out. That fits: the half disc is widest along its straight edge, so more of the cardboard lies there." },
+      { do: "X = 0.42 R", why: "3 × 3.14 is 9.42, and 4 / 9.42 is 0.42.", ask: "Should the center be nearer to the straight edge or to the round one?", point: ["+center"] },
+    ], end: "So the center is about 0.42 R from the straight edge, a little less than halfway out, where the sketch has the dot. That fits: the half disc is widest along its straight edge, so more of the cardboard lies there." },
     { kind: "work", title: "Going deeper: half a circle of wire", body: [
       "For a wire the rule says: surface = length × the way of the center. Use this backward too. Take half a circle of wire, and swing it around the line joining its ends. It sweeps out the skin of a ball.",
     ], lines: [
@@ -161,9 +323,24 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Why the extra force does no harm", body: [
       "Compare it with gravity. Gravity pulls each piece with m g, its mass times a number that is the same for all pieces, and it pulls all of them the same way. The extra force m A is made in just the same way. So such a force acts like an even gravity.",
       "And an even gravity, as we saw with the hammer on a finger, gives no twist around the center of mass. So the extra force does no harm there, and the simple law survives.",
-      "Choose another accelerating point, such as the end of the handle, and it does harm. It acts as if it pulled at the center of mass, and that is now off to one side. So there is a twist that is missing from the simple law.",
+      "Choose another accelerating point, such as the end of the handle, and it does harm. It acts as if it pulled at the center of mass, and that is now off to one side. So there is a twist that is missing from the simple law. The sketch shows both choices for a hammer that falls. It speeds up downward, so the extra force, the orange arrow, points up.",
       "The result for the center of mass is a strong one. Any motion of a stiff body splits in two. The center moves as the outside force says. The turning around the center goes as the torque around the center says, as if the center were nailed down.",
-    ] },
+    ], sketch: {
+      kind: "pair", names: ["Around the center", "Around the end"], after: 3, rough: "Gravity is left out here.",
+      left: { kind: "free", shows: "A hammer in the air. The extra force points up and starts at the center of mass, close to the head. That is the point we turn around, so there is no twist", parts: [
+        { line: [[-13, -0.9], [3, -0.9], [3, 0.9], [-13, 0.9]], closed: true, fill: true, tone: "gold", weight: "thin", name: "hammer" },
+        { line: [[2.6, -3], [5.4, -3], [5.4, 3], [2.6, 3]], closed: true, fill: true, tone: "blue", weight: "thin", name: "hammer" },
+        { arrow: [[0, 0], [0, 8]], tone: "orange", weight: "thick", label: "extra force", side: "above", name: "force" }, { dot: [0, 0], tone: "ink", size: 1.8, name: "point" },
+        { text: "no twist", at: [-4, -5.6], tone: "purple", name: "twist" },
+      ] },
+      right: { kind: "free", shows: "The same hammer with the same extra force at its center of mass. Now we turn around the end of the handle, and the force twists the hammer around it", parts: [
+        { line: [[-13, -0.9], [3, -0.9], [3, 0.9], [-13, 0.9]], closed: true, fill: true, tone: "gold", weight: "thin", name: "hammer" },
+        { line: [[2.6, -3], [5.4, -3], [5.4, 3], [2.6, 3]], closed: true, fill: true, tone: "blue", weight: "thin", name: "hammer" },
+        { arrow: [[0, 0], [0, 8]], tone: "orange", weight: "thick", label: "extra force", side: "above", name: "force" }, { dot: [0, 0], tone: "orange", size: 1.5, name: "force" }, { dot: [-12.2, 0], tone: "ink", size: 1.8, name: "point" },
+        { arc: [-12.2, 0], r: 8, from: 14, to: 62, tip: true, tone: "purple", name: "twist" }, { text: "twist", at: [-4, -5.6], tone: "purple", name: "twist" },
+      ] },
+      alt: "Two pictures of a falling hammer. The extra force on it points up and starts at its center of mass, close to the head. Around the center: our point is the center of mass itself, so the force gives no twist. Around the end: our point is the far end of the handle. The force pulls off to one side of it and twists the hammer around that point. (Gravity is left out here.)",
+    } },
     { kind: "ask", question: "You toss a ruler so that it spins end over end. Forget the air. What does gravity do to its rate of spinning?", answer: 0, options: [
       { text: "Nothing, it spins at the same rate all the way", why: "Right. Gravity gives no torque around the center of mass, so the angular momentum around the center cannot change. The center rises and falls while the turning goes on steadily." },
       { text: "It slows on the way up and speeds up on the way down", why: "That is what the center of mass does. The turning is a separate story, and gravity has no twist around the center." },
@@ -172,9 +349,20 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Mass that is hard to turn", body: [
       "How hard something is to spin depends on more than its mass. It matters where the mass is. Each bit counts as its mass times the square of its distance from the axis. Add them all up and you have the moment of inertia:",
       "I = m₁ r₁² + m₂ r₂² + …",
-      "Why the square? The distance r comes in twice. A bit twice as far out must move twice as fast to keep up with the same turning. And its momentum then counts with twice the distance in the angular momentum. Two times two is four.",
+      "Why the square? The distance r comes in twice. A bit twice as far out must move twice as fast to keep up with the same turning, as the arrows in the sketch show. And its momentum then counts with twice the distance in the angular momentum. Two times two is four.",
       "I does for turning what mass does for moving: torque = I × the turning acceleration, and angular momentum L = I ω, where ω is the turning speed in radians per second. (One radian is a turn by an arc as long as the radius. A full turn is 2π of them, about 6.28.)",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2,
+      shows: "A bar that turns about its left end, seen from above, with two equal bits on it. The outer one is twice as far from the axis, and in the same time it goes twice as far",
+      points: { O: [0, 0], a: [2, 0], b: [4, 0] },
+      parts: [
+        { arc: "O", r: 2, from: 0, to: 40, dash: true, tone: "quiet", name: "paths" }, { arc: "O", r: 4, from: 0, to: 40, dash: true, tone: "quiet", name: "paths" },
+        { line: "O b", tone: "ink", weight: "thick", name: "bar" }, { dot: "O", sign: "out", tone: "ink", label: "axis", side: "above", name: "axis" },
+        { arrow: ["a", [2, 1.2]], tone: "orange", label: "v", side: "right", name: "speeds" }, { arrow: ["b", [4, 2.4]], tone: "orange", label: "2 v", side: "right", name: "speeds" },
+        { dot: "a", tone: "blue", size: 2, name: "inner" }, { dot: "b", tone: "blue", size: 2, name: "outer" },
+        { span: "O a", away: -24, label: "r", side: "below", tone: "blue", name: "inner" }, { span: "O b", away: -62, label: "2 r", side: "below", tone: "blue", name: "outer" },
+      ],
+    } },
     { kind: "read", title: "Some real shapes", body: [
       "Now some real shapes, each with total mass M.",
       "A thin ring of radius R turning like a wheel: every bit is at distance R. So each bit counts its mass times the same R². Add up, and the masses make M, so I = M R².",
@@ -185,33 +373,59 @@ export const LESSON: Lesson = {
     { kind: "work", title: "A stick swung by its end", body: [
       "Take a thin stick of length D swinging about one end. Its bits lie at all distances r from 0 to D, evenly spread.",
       "Add up mass times r² for all of them, and you have the total mass M times the average of r². So that average is what we are after.",
-    ], lines: [
-      { do: "0.01, 0.09, 0.25, 0.49, 0.81", why: "Numbers first. Take D = 1 and cut the stick into five equal pieces. Their middles are at 0.1, 0.3, 0.5, 0.7 and 0.9. These are the squares." },
-      { do: "1.65 / 5 = 0.33", why: "Add up the five squares and divide by five, since all pieces have the same mass. It is more than ¼, the square of the middle distance ½, because squaring lifts the far pieces more than it lowers the near ones.", ask: "The average of r is ½. Is the average of r² then ¼?" },
+    ], sketch: { kind: "bars", after: 2, values: [0.01, 0.09, 0.25, 0.49, 0.81], names: ["0.1", "0.3", "0.5", "0.7", "0.9"], labels: true, axis: "distance r from the end", level: { at: 0.33, label: "0.33" } }, lines: [
+      { do: "0.01, 0.09, 0.25, 0.49, 0.81", why: "Numbers first. Take D = 1 and cut the stick into five equal pieces. Their middles are at 0.1, 0.3, 0.5, 0.7 and 0.9. These are the squares. The sketch has a bar for each piece, with its square on top.", point: ["bar0", "bar1", "bar2", "bar3", "bar4"] },
+      { do: "1.65 / 5 = 0.33", why: "Add up the five squares and divide by five, since all pieces have the same mass. It is more than ¼, the square of the middle distance ½, because squaring lifts the far pieces more than it lowers the near ones.", ask: "The average of r is ½. Is the average of r² then ¼?", point: ["+level", "bar2"] },
       { do: "D³/3", why: "Now for endlessly thin pieces. By our rule, slices of r² from 0 to D add up to D³/3: one power up, and divide by that power." },
       { do: "(D³/3) / D = D²/3", why: "Divide by the length, and the average of r² is D²/3. For an average we divide by how much there is of the stick, and that is its length D." },
       { do: "I = M D²/3", why: "Mass times the average of r². For D = 1 this average is 0.333, and our five pieces gave 0.33." },
     ] },
     { kind: "read", title: "The long pole on the tightrope", body: [
       "Mass far from the axis counts the most. Tightrope walkers carry long poles for this reason. The ends are far from the rope, so the pole adds a great deal of I.",
-      "How much? See a walker of 60 kg and 1.8 m as a stick that tips about its lower end. That has 60 × 1.8² / 3 = 65 kg·m². A pole of only 12 kg, but 10 m long and held in the middle, is two sticks of 6 kg and 5 m, each swinging by its end. That makes 2 × 6 × 5² / 3 = 100 kg·m².",
+      "How much? In the sketch the rope comes straight toward you. See a walker of 60 kg and 1.8 m as a stick that tips about its lower end. That has 60 × 1.8² / 3 = 65 kg·m². A pole of only 12 kg, but 10 m long and held in the middle, is two sticks of 6 kg and 5 m, each swinging by its end. That makes 2 × 6 × 5² / 3 = 100 kg·m².",
       "So with the pole the walker is more than twice as hard to turn. Torque is I times the turning acceleration, and the same torque therefore speeds up the tipping less than half as much. That makes the walker slow to tip, and leaves time to correct.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A person on a tightrope, seen from the front, with a pole that reaches five meters to each side",
+      parts: [
+        { thing: "person", at: [0, 0], size: 1, tone: "blue", name: "walker" }, { line: [[-5, 1], [5, 1]], weight: "thick", tone: "orange", name: "pole" },
+        { span: [[-5, 1], [0, 1]], away: 45, label: "5 m", side: "above", name: "pole" }, { span: [[0.02, 1], [5, 1]], away: 45, label: "5 m", side: "above", name: "pole" },
+        { dot: [0, -0.08], size: 1.4, tone: "ink", label: "rope", side: "below", name: "rope" },
+      ],
+    } },
     { kind: "work", title: "Where do ½ and 2/5 come from?", body: [
       "In each case we need the average of r² over the whole shape, where r is the distance from the axis. As with the stick, I is M times this average.",
-      "Take the disc. This time we need no slices, only a question: how much of the disc lies close to the middle?",
-    ], lines: [
-      { do: "π r² / (π R²) = r²/R²", why: "How much of its area lies within a distance r of the middle? A circle of radius r has the area π r², and the whole disc has π R². So the circle holds the share r²/R² of the disc." },
-      { do: "half of the disc has r² below ½ R²", why: "Say R is 10 cm, so that r² runs from 0 to 100. The bits with r² below 50 fill a circle with the area 50 π, and the whole disc has 100 π. So half of the disc has r² below half of R²." },
-      { do: "a quarter of the disc has r² below ¼ R²", why: "The same with 25 out of 100. So one quarter of the disc has its r² between 0 and 25, the next quarter between 25 and 50, and so on." },
-      { do: "r² is spread evenly from 0 to R²", why: "The values of r² are spread perfectly evenly from 0 to R². (The values of r are not. There is more disc far out than near the middle.)" },
-      { do: "average of r² = ½ R²", why: "The average of evenly spread values is the one in the middle, as the average of 1, 2, 3, 4 and 5 is 3." },
+      "Take the disc. This time we need no slices, only a question: how much of the disc lies close to the middle? The disc in the sketch has the radius R = 10 cm. The number at each circle is its r². At the rim that is 10² = 100.",
+    ], sketch: {
+      kind: "free", shows: "A disc divided into an inner circle and three rings", after: 2,
+      parts: [
+        { circle: [0, 0], r: 10, fill: true, tone: "gold", name: "disc" }, { circle: [0, 0], r: 8.66, fill: true, tone: "gold", weight: "thin", name: "rings" },
+        { circle: [0, 0], r: 7.071, fill: true, tone: "blue", name: "half" }, { circle: [0, 0], r: 5, fill: true, tone: "orange", name: "quarter" }, { text: "25", at: [0, 4.28], name: "quarter" },
+        { text: "50", at: [0, 6.351], name: "half" }, { text: "75", at: [0, 7.94], name: "rings" }, { text: "100", at: [0, 9.28], name: "disc" }, { dot: [0, 0], tone: "ink", name: "disc" },
+        { text: "r²", at: [0, 1.5], name: "quarter, half, rings, disc" },
+      ],
+      alt: "A disc, divided into an inner circle and three rings around it. All four parts have the same area. Numbers say how large r² is at each circle: 25, 50, 75 and 100. The circle at 50 holds half of the disc.",
+    }, lines: [
+      { do: "π r² / (π R²) = r²/R²", why: "How much of its area lies within a distance r of the middle? A circle of radius r has the area π r², and the whole disc has π R². So the circle holds the share r²/R² of the disc.", point: ["half", "disc"] },
+      { do: "half of the disc has r² below ½ R²", why: "Say R is 10 cm, so that r² runs from 0 to 100. The bits with r² below 50 fill a circle with the area 50 π, and the whole disc has 100 π. So half of the disc has r² below half of R².", point: ["half"] },
+      { do: "a quarter of the disc has r² below ¼ R²", why: "The same with 25 out of 100. So one quarter of the disc has its r² between 0 and 25, the next quarter between 25 and 50, and so on. These are the inner circle and the rings in the sketch, and all four are equally large. The outer ones are thinner, but longer.", point: ["quarter", "half"] },
+      { do: "r² is spread evenly from 0 to R²", why: "The values of r² are spread perfectly evenly from 0 to R². (The values of r are not. There is more disc far out than near the middle.)", point: ["quarter", "half", "rings", "disc"] },
+      { do: "average of r² = ½ R²", why: "The average of evenly spread values is the one in the middle, as the average of 1, 2, 3, 4 and 5 is 3.", point: ["half"] },
       { do: "I = ½ M R²", why: "Mass times the average of r². That is the ½ of the disc." },
     ] },
     { kind: "read", title: "A plan for the ball", body: [
-      "The ball is harder. We need r, the distance from the axis, and this is not the distance from the center. A bit at the very top of the ball is far from the center, and yet it sits right on the axis.",
+      "The ball is harder. We need r, the distance from the axis, and this is not the distance from the center. In the sketch r is the short level line, and the gold line from the center is longer. A bit at the very top of the ball is far from the center, and yet it sits right on the axis.",
       "So we go in two steps. First we take the distance from the center and call it s. That is easier, because a ball is made of thin shells, like an onion, and all of a shell is at one distance s. We find the average of s². Then we ask how much of s² has to do with the axis.",
-    ] },
+    ], sketch: {
+      kind: "free",
+      shows: "A ball with an upright axis through its center, and a bit of the ball up on the right. A level line leads from the axis to the bit, and a longer slanted line from the center",
+      points: { O: [0, 0], bit: [1.478, 1.891], foot: [0, 1.891] },
+      parts: [
+        { circle: "O", r: 3, fill: true, tone: "blue", name: "ball" }, { circle: "O", r: 2.4, dash: true, tone: "quiet", name: "shell" }, { line: [[0, -3.6], [0, 3.6]], tone: "ink", name: "axis" },
+        { text: "axis", at: [0.75, 3.45], name: "axis" }, { line: "foot bit", tone: "orange", weight: "thick", label: "r", side: "above", name: "r" },
+        { line: "O bit", tone: "gold", label: "s", side: "right", name: "s" }, { angle: "O foot bit" }, { dot: "bit", tone: "ink", size: 1.7, name: "bit" }, { dot: "O", tone: "ink", name: "center" },
+        { dot: [0, 3], tone: "purple", size: 1.7, name: "top" }, { text: "r = 0", at: [-0.95, 3.3], tone: "purple", name: "top" },
+      ],
+    } },
     { kind: "work", title: "The ball: how far from the center?", body: [
       "For the ball, start with the distance s from its center. Cut the ball into shells, all equally thin. We want the average of s².",
     ], lines: [
@@ -222,13 +436,22 @@ export const LESSON: Lesson = {
       { do: "(R⁵/5) / (R³/3) = (3/5) R²", why: "Divide, and the average is (3/5) R². R⁵ divided by R³ leaves R², and dividing by a third is the same as taking three times." },
     ], end: "That is more than half of R², since the outer shells hold the most." },
     { kind: "work", title: "The ball: how far from the axis?", body: [
-      "But we want the distance from an axis, not from the center. Let the axis stand upright, along z. The directions x and y lie level.",
-    ], lines: [
-      { do: "s² = x² + y² + z²", why: "Pythagoras in space. In the level floor the distance squared is x² + y². Going up by z, square to the floor, adds z² in the same way." },
-      { do: "average of x² = average of y² = average of z²", why: "A ball looks the same in all three directions, so none of them can have more than the others." },
+      "But we want the distance from an axis, not from the center. Let the axis stand upright, along z. The directions x and y lie level. In the sketch a bit of the ball is reached from the center O by going x to the right, y away from you and z up.",
+    ], sketch: {
+      kind: "free", shows: "A bit of the ball, reached from the center by three steps at right angles: x to the right, y away, and z up", view: { turn: 24, lift: 28 },
+      points: { O: [0, 0, 0], Q: [2, 0, 0], F: [2, 2.1, 0], B: [2, 2.1, 1.9], H: [0, 0, 1.9] },
+      parts: [
+        { arrow: [[0, 0, -0.5], [0, 0, 3]], tone: "ink", weight: "thin", label: "axis", side: "above", name: "axis" }, { line: "O Q", tone: "blue", label: "x", side: "below", name: "x" },
+        { line: "Q F", tone: "blue", label: "y", side: "right", name: "y" }, { line: "F B", tone: "purple", label: "z", side: "right", name: "z" }, { angle: "O Q F", tone: "quiet" }, { angle: "O F B", tone: "quiet" },
+        { line: "O F", tone: "orange", weight: "thick", label: "r", side: "above", name: "r" }, { line: "H B", tone: "orange", dash: true, name: "r" },
+        { line: "O B", tone: "gold", label: "s", side: "above", name: "s" }, { dot: "O", tone: "ink", label: "O", side: "left" }, { dot: "B", tone: "ink", size: 1.7, name: "bit" },
+      ],
+    }, lines: [
+      { do: "s² = x² + y² + z²", why: "Pythagoras in space. In the level floor the distance squared is x² + y². Going up by z, square to the floor, adds z² in the same way.", point: ["s", "x", "y", "z"] },
+      { do: "average of x² = average of y² = average of z²", why: "A ball looks the same in all three directions, so none of them can have more than the others.", point: ["x", "y", "z"] },
       { do: "each average = (3/5) R² / 3 = R²/5", why: "Together they make (3/5) R². So x², y² and z² each get a third of the average." },
-      { do: "r² = x² + y²", why: "The distance from the upright axis uses only x and y. How high up a bit sits makes no difference to its distance from an upright line.", ask: "Which of the three has nothing to do with the distance from an upright line?" },
-      { do: "average of r² = R²/5 + R²/5 = (2/5) R²", why: "Two of the three thirds. So its square averages (2/5) R²." },
+      { do: "r² = x² + y²", why: "The distance from the upright axis uses only x and y. How high up a bit sits makes no difference to its distance from an upright line.", ask: "Which of the three has nothing to do with the distance from an upright line?", point: ["+r", "x", "y"] },
+      { do: "average of r² = R²/5 + R²/5 = (2/5) R²", why: "Two of the three thirds. So its square averages (2/5) R².", point: ["r", "x", "y"] },
       { do: "I = (2/5) M R²", why: "Mass times the average of r². That is the 2/5 of the ball." },
     ] },
     { kind: "read", title: "One length for it all", body: [
@@ -248,47 +471,99 @@ export const LESSON: Lesson = {
       "Are these two really all there is? Let us count it out.",
     ] },
     { kind: "work", title: "Is nothing missing?", body: [
-      "Look down along the axis, so that you see it as a dot. Draw a line from this dot to the center of mass, d long, and on beyond it. Now take a bit of mass m. Let it lie x beyond the center, on the side away from the axis, and y off to the side of the line.",
-    ], lines: [
-      { do: "r² = (d + x)² + y²", why: "Along the line the bit is d + x from the axis, and it is y off to the side. Pythagoras gives the square of its distance from the axis." },
+      "Look down along the axis, so that you see it as a dot. Draw a line from this dot to the center of mass, d long, and on beyond it. Now take a bit of mass m. Let it lie x beyond the center, on the side away from the axis, and y off to the side of the line. The sketch has all of these.",
+    ], sketch: {
+      kind: "free",
+      shows: "A body seen along the axis, which stands outside of it as a dot. A level line leads from the axis to the center of mass and on. A bit of the body lies beyond the center and above this line",
+      points: { A: [0, 0], C: [4, 0], F: [5.4, 0], B: [5.4, 1.3] },
+      parts: [
+        { circle: "C", r: [2.7, 2], turn: 25, fill: true, tone: "blue", name: "body" }, { line: ["F", [7.1, 0]], dash: true, tone: "quiet" },
+        { line: "A B", tone: "orange", weight: "thick", label: "r", side: "above", name: "r" }, { line: "A C", tone: "gold", weight: "thick", label: "d", side: "below", name: "d" },
+        { line: "C F", tone: "blue", weight: "thick", label: "x", side: "below", name: "x" }, { line: "F B", tone: "purple", weight: "thick", label: "y", side: "right", name: "y" }, { angle: "C F B" },
+        { line: "C B", dash: true, tone: "quiet", name: "inner" }, { dot: "A", sign: "out", tone: "ink", label: "axis", side: "above", name: "axis" }, { dot: "C", tone: "ink", size: 1.6, name: "center" },
+        { dot: "B", tone: "ink", size: 1.6, label: "m", side: "above", name: "bit" },
+      ],
+    }, lines: [
+      { do: "r² = (d + x)² + y²", why: "Along the line the bit is d + x from the axis, and it is y off to the side. Pythagoras gives the square of its distance from the axis.", point: ["r", "d", "x", "y"] },
       { do: "(d + x)² = d² + 2 d x + x²", why: "Multiply out the bracket: d times d, x times x, and d times x twice." },
-      { do: "d² gives M d²", why: "Now multiply by the mass and add up all the bits, one part after the other. The first part has the same d² for every bit, and the masses add up to M." },
-      { do: "x² + y² gives I₀", why: "The last part, together with the y², is the square of the distance from the center of mass. Times the mass and added up, that is I₀, by its meaning." },
-      { do: "2 d × (m₁ x₁ + m₂ x₂ + …) = 0", why: "The middle one adds up to 2 d times the sum of m x. But x is measured from the center of mass, so that sum is zero. This is the same fact that makes things balance.", ask: "The middle part, 2 d x, is not in our rule. What can have become of it?" },
+      { do: "d² gives M d²", why: "Now multiply by the mass and add up all the bits, one part after the other. The first part has the same d² for every bit, and the masses add up to M.", point: ["d"] },
+      { do: "x² + y² gives I₀", why: "The last part, together with the y², is the square of the distance from the center of mass. Times the mass and added up, that is I₀, by its meaning.", point: ["x", "y", "inner"] },
+      { do: "2 d × (m₁ x₁ + m₂ x₂ + …) = 0", why: "The middle one adds up to 2 d times the sum of m x. But x is measured from the center of mass, so that sum is zero. This is the same fact that makes things balance.", ask: "The middle part, 2 d x, is not in our rule. What can have become of it?", point: ["d", "x", "center"] },
     ], end: "So I = I₀ + M d², and nothing is missing. M d² can only add something, never take away. It follows that no parallel axis is easier to turn about than the one through the center of mass." },
     { kind: "number", question: "A 6 kg stick, 1 m long, has a moment of inertia of 0.5 kg·m² about its middle. What is it about one end?", answer: 2, unit: "kg·m²", hint: "The end is 0.5 m from the middle. I = I₀ + M d².", why: "0.5 + 6 × 0.5² = 0.5 + 1.5 = 2. The formula for the end says the same: 6 × 1² ÷ 3 = 2. So a stick is four times harder to swing by its end than to twirl by its middle." },
     { kind: "work", title: "A stick measured without slices", body: [
       "Here is a neat use of the rule. Suppose we do not know the moment of inertia of a stick about its middle. Whatever it is, it must be some number c times M D².",
       "Why must it? I is a sum of masses times lengths squared. A thin stick has only one mass, M, and one length, D, so mass and length are all it can depend on. In a stick twice as long every bit is twice as far out, and every square is four times as large. So the number c is the same for long and short sticks.",
-      "Now glue two such sticks end to end, and find I about the middle of the long stick in two ways.",
-    ], lines: [
-      { do: "c × 2M × (2D)² = 8 c M D²", why: "The first way. The long stick is a stick too. It has mass 2M and length 2D, so about its middle it has c × 2M × (2D)². And (2D)² is 4 D², which makes 2 × 4 = 8." },
-      { do: "c M D² + M (D/2)²", why: "The second way. You can also see it as two sticks, each turning about one of its ends. The end is D/2 from the stick's own middle, so the parallel axis rule gives this for each.", ask: "How far is the end of a short stick from its own middle?" },
-      { do: "2 c M D² + ½ M D²", why: "Two of them. (D/2)² is ¼ D², and twice a quarter is a half." },
+      "Now glue two such sticks end to end, as in the sketch, and find I about the middle of the long stick in two ways.",
+    ], sketch: {
+      kind: "free", shows: "Two equal sticks glued end to end. The axis goes through the place where they meet, and each stick has its own middle half a stick away from it", after: 3, points: { O: [0, 0] },
+      parts: [
+        { line: [[-4, -0.25], [0, -0.25], [0, 0.25], [-4, 0.25]], closed: true, fill: true, tone: "blue", name: "long, left" },
+        { line: [[0, -0.25], [4, -0.25], [4, 0.25], [0, 0.25]], closed: true, fill: true, tone: "gold", name: "long, right" }, { arc: "O", r: 4.4, from: 2, to: 20, tip: true, tone: "quiet", name: "turning" },
+        { arc: "O", r: 4.4, from: 182, to: 200, tip: true, tone: "quiet", name: "turning" }, { span: [[-4, -0.25], [0, -0.25]], away: -16, label: "D", side: "below", tone: "blue", name: "long, left" },
+        { span: [[0, -0.25], [4, -0.25]], away: -16, label: "D", side: "below", tone: "gold", name: "long, right" }, { dot: "O", sign: "out", tone: "ink", name: "axis" }, { text: "axis", at: [-0.62, 0.75], name: "axis" },
+        { dot: [2, 0], tone: "orange", size: 1.4, name: "half" }, { dot: [-2, 0], tone: "orange", size: 1.4, name: "other half" },
+        { span: ["O", [2, 0]], away: 26, label: "D/2", side: "above", tone: "orange", name: "half" },
+      ],
+    }, lines: [
+      { do: "c × 2M × (2D)² = 8 c M D²", why: "The first way. The long stick is a stick too. It has mass 2M and length 2D, so about its middle it has c × 2M × (2D)². And (2D)² is 4 D², which makes 2 × 4 = 8.", point: ["long"] },
+      { do: "c M D² + M (D/2)²", why: "The second way. You can also see it as two sticks, each turning about one of its ends. The end is D/2 from the stick's own middle, so the parallel axis rule gives this for each.", ask: "How far is the end of a short stick from its own middle?", point: ["right", "+half"] },
+      { do: "2 c M D² + ½ M D²", why: "Two of them. (D/2)² is ¼ D², and twice a quarter is a half.", point: ["left", "right", "half", "+other half"] },
       { do: "8 c = 2 c + ½", why: "It is one and the same stick, so the two answers must agree. M D² stands in every term, and we divide by it." },
       { do: "c = 1/12", why: "Take 2 c away from both sides: 6 c = ½. Then divide by 6." },
       { do: "I = M D²/12", why: "That is the stick about its middle, and we never added up a single slice." },
       { do: "1/12 + 1/4 = 1/3", why: "And about its end? Moving the axis by D/2 adds M D²/4. One quarter is three twelfths, so together there are four twelfths, a third. That makes M D²/3, just what the slices gave us before." },
     ] },
     { kind: "read", title: "A shortcut for flat things", body: [
-      "Lay a flat plate on the table, and draw two lines on it that cross at right angles, x and y. The plate can turn in three ways. It can turn like a wheel lying flat, about the upright line through the crossing. Or it can flip about the line x, or about the line y.",
+      "Lay a flat plate on the table, and draw two lines on it that cross at right angles, x and y. The plate can turn in three ways. It can turn like a wheel lying flat, about the upright line through the crossing, the orange one. Or it can flip about the line x, or about the line y.",
       "For a flat thing the three moments of inertia belong together: the upright I is the sum of the two flat ones. So when you know two of them, or when the flat ones are alike, you get the rest for nothing.",
-    ] },
+    ], sketch: {
+      kind: "free",
+      shows: "A flat plate on a table with two lines on it that cross at right angles, x and y, and an upright line through the crossing. A bent arrow around each of the three lines shows how the plate can turn",
+      view: { turn: 28, lift: 30 },
+      parts: [
+        { line: [[-2.1, -1.3, 0], [2.1, -1.3, 0], [2.1, 1.3, 0], [-2.1, 1.3, 0]], closed: true, fill: true, tone: "quiet", name: "plate" }, { line: [[-2.8, 0, 0], [3.3, 0, 0]], tone: "blue", name: "x" },
+        { line: [[0, -2.2, 0], [0, 2.7, 0]], tone: "gold", name: "y" }, { line: [[0, 0, 0], [0, 0, 2.1]], tone: "orange", weight: "thick", name: "upright" },
+        { arc: [2.75, 0, 0], r: 0.45, from: 190, to: 500, around: [1, 0, 0], tip: true, tone: "blue", name: "x" },
+        { arc: [0, 2.15, 0], r: 0.45, from: 100, to: 410, around: [0, 1, 0], tip: true, tone: "gold", name: "y" },
+        { arc: [0, 0, 1.55], r: 0.5, from: 130, to: 440, around: [0, 0, 1], tip: true, tone: "orange", name: "upright" }, { text: "x", at: [3.6, 0, 0], tone: "blue", name: "x" },
+        { text: "y", at: [0, 3.25, 0], tone: "gold", name: "y" },
+      ],
+    } },
     { kind: "work", title: "Where the shortcut comes from", body: [
-      "Look at one bit of mass m on the plate, at the point (x, y). How much does it count about each of the three lines?",
-    ], lines: [
-      { do: "r² = x² + y²", why: "The distance r of the bit from the crossing, by Pythagoras. That is also its distance from the upright line." },
+      "Look straight down on the plate now, and at one bit of mass m on it, at the point (x, y). How much does it count about each of the three lines?",
+    ], sketch: {
+      kind: "free", shows: "The plate seen from above, with the line x across and the line y up the page. A bit of the plate lies to the right and above the crossing",
+      points: { O: [0, 0], B: [1.6, 0.95], X: [1.6, 0], Y: [0, 0.95] },
+      parts: [
+        { line: [[-2.1, -1.3], [2.1, -1.3], [2.1, 1.3], [-2.1, 1.3]], closed: true, fill: true, tone: "quiet", name: "plate" }, { line: [[-2.6, 0], [2.6, 0]], tone: "blue", name: "line x" },
+        { line: [[0, -1.7], [0, 1.7]], tone: "gold", name: "line y" }, { text: "line x", at: [-1.45, -0.24], tone: "blue", name: "line x" }, { text: "line y", at: [-0.5, 1.55], tone: "gold", name: "line y" },
+        { line: "O B", tone: "orange", label: "r", side: "below", name: "r" }, { line: "Y B", tone: "gold", weight: "thick", label: "x", side: "above", name: "x" },
+        { line: "X B", tone: "blue", weight: "thick", label: "y", side: "right", name: "y" }, { dot: "B", tone: "ink", size: 1.7, name: "bit" },
+      ],
+    }, lines: [
+      { do: "r² = x² + y²", why: "The distance r of the bit from the crossing, by Pythagoras. That is also its distance from the upright line.", point: ["r", "x", "y"] },
       { do: "m r² = m x² + m y²", why: "So its share of I about the upright axis through the crossing is m x² + m y². We only multiplied by m." },
-      { do: "m y² belongs to the line x", why: "To reach the bit from the line x, you go y to the side. So its distance from that line is y, and not x.", ask: "How far is the bit at (x, y) from the line x?" },
-      { do: "m x² belongs to the line y", why: "In the same way its distance from the line y is x. So those two parts are its shares about the two lines in the table." },
+      { do: "m y² belongs to the line x", why: "To reach the bit from the line x, you go y to the side. So its distance from that line is y, and not x.", ask: "How far is the bit at (x, y) from the line x?", point: ["y", "line x", "bit"] },
+      { do: "m x² belongs to the line y", why: "In the same way its distance from the line y is x. So those two parts are its shares about the two lines in the table.", point: ["x", "line y", "bit"] },
       { do: "the upright I is the sum of the two flat ones", why: "Add up all the bits. The shares m x² + m y² make the upright I. The shares m y² alone make the I about the line x, and the shares m x² alone the I about the line y." },
     ] },
     { kind: "read", title: "Coins and plates", body: [
       "Try it on a coin. Spun like a wheel it has ½ M R². Spun on its edge, about a line across the face, it must have half of that, ¼ M R². For all lines across the face are alike, and two of them make the whole.",
-      "Now a plate with sides a and b. Here we know the flat ones and want the upright one. Turned about a middle line parallel to the side b, the plate is only a wide stick of length a: cut it into narrow strips across that line, and each is a stick that turns about its middle. It makes no difference where along the line a strip sits. So it has M a²/12. About the other middle line it has M b²/12.",
+      "Now a plate with sides a and b. Here we know the flat ones and want the upright one. Turned about a middle line parallel to the side b, the plate is only a wide stick of length a. In the sketch this line is blue. Cut the plate into narrow strips across it, and each strip, like the orange one, is a stick that turns about its middle. It makes no difference where along the line a strip sits. So it has M a²/12. About the other middle line it has M b²/12.",
       "Add the two. Turning flat on the table about its middle, the plate has",
       "I = M (a² + b²)/12",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A plate with the sides a and b, cut into strips across its middle line", after: 2,
+      parts: [
+        { line: [[-2, -1.2], [2, -1.2], [2, 1.2], [-2, 1.2]], closed: true, fill: true, tone: "gold", name: "plate" }, { line: [[-2, -0.8], [2, -0.8]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[-2, -0.4], [2, -0.4]], tone: "gold", weight: "thin", name: "strips" }, { line: [[-2, 0], [2, 0]], tone: "gold", weight: "thin", name: "strips" },
+        { line: [[-2, 0.8], [2, 0.8]], tone: "gold", weight: "thin", name: "strips" }, { line: [[-2, 0.4], [2, 0.4], [2, 0.8], [-2, 0.8]], closed: true, fill: true, tone: "orange", name: "one strip" },
+        { line: [[0, -1.36], [0, 1.65]], tone: "blue", weight: "thick", name: "middle line" }, { text: "middle line", at: [1.05, 1.5], tone: "blue", name: "middle line" },
+        { span: [[-2, -1.2], [2, -1.2]], away: -26, label: "a", side: "below", tone: "ink", name: "a" }, { span: [[-2, -1.2], [-2, 1.2]], away: 16, label: "b", side: "left", tone: "ink", name: "b" },
+      ],
+      alt: "A plate seen from above, a wide and b high. A middle line runs up the page, parallel to the side b. The plate is cut into six level strips across this line. One of them is orange. It is a stick of the length a, and the line goes through its middle.",
+    } },
     { kind: "work", title: "Going deeper: a disc with a hole", body: [
       "Cut a round hole of radius a out of the middle of a disc, as in a washer. What is I now, first turning like a wheel, and then turning on its edge?",
     ], lines: [
@@ -304,14 +579,27 @@ export const LESSON: Lesson = {
     { kind: "number", question: "A thin hoop has a mass of 2 kg and a radius of 0.5 m. You spin it like a coin on a table, about a line straight across its middle. What is its moment of inertia?", answer: 0.25, unit: "kg·m²", hint: "First find M R², which is for turning like a wheel. The two lines across the hoop share it equally.", why: "2 × 0.5² = 0.5 for turning like a wheel, and half of that is 0.25. Much of the hoop is now close to the axis, so it is easier to spin this way." },
     { kind: "work", title: "Turning a whole stack end over end", body: [
       "Now let the rules work together on a harder case. Take a solid cylinder of mass M, radius R and length D. Turn it end over end, about a line straight across its middle. What is I?",
-      "See it as a stack of thin coins. Look at one of them, of mass m, at a distance z from the middle of the stack.",
-    ], lines: [
-      { do: "¼ m R²", why: "Turned about a line across its own face, a coin of mass m has ¼ m R². That is the coin on its edge." },
-      { do: "¼ m R² + m z²", why: "But a coin at a distance z from the middle of the stack does not turn about its own line. It turns about one a distance z away, parallel to it. So the parallel axis rule adds m z²." },
-      { do: "the first parts make ¼ M R²", why: "Add up all the coins. The ¼ R² is the same for each, and the masses add up to M." },
-      { do: "the second parts make M × (average of z²)", why: "Here z is another number for each coin. So we need the average of z² along the stack." },
-      { do: "average of z² = D²/12", why: "That is the same average as for a thin stick about its middle. The stick had I = M D²/12, and its I is M times the average.", ask: "For which shape have you just seen this very average?" },
-      { do: "I = M (R²/4 + D²/12)", why: "Put the two together, with M in front." },
+      "See it as a stack of thin coins. Look at one of them, of mass m, at a distance z from the middle of the stack: the orange one in the sketch.",
+    ], sketch: {
+      kind: "free", shows: "A cylinder as a stack of coins, with an axis across its middle", after: 2, view: { turn: 0, lift: 17 },
+      parts: [
+        { circle: [0, 0, -1.9], r: 1.25, around: [0, 0, 1], fill: true, tone: "blue", weight: "thin", name: "stack" },
+        { line: [[-1.25, 0, -1.9], [1.25, 0, -1.9], [1.25, 0, 1.9], [-1.25, 0, 1.9]], closed: true, weight: "none", fill: true, tone: "blue", name: "stack" },
+        { line: [[-1.25, 0, -1.9], [-1.25, 0, 1.9]], tone: "blue", name: "stack" }, { line: [[1.25, 0, -1.9], [1.25, 0, 1.9]], tone: "blue", name: "stack" },
+        { circle: [0, 0, 1.9], r: 1.25, around: [0, 0, 1], fill: true, tone: "blue", name: "stack" }, { line: [[-1.75, 0, 0], [2.3, 0, 0]], tone: "ink", weight: "thick", name: "axis" },
+        { text: "axis", at: [2.75, 0, 0], name: "axis" }, { circle: [0, 0, 1.05], r: 1.25, around: [0, 0, 1], fill: true, tone: "orange", weight: "thick", name: "coin" },
+        { line: [[-1.75, 0, 1.05], [1.75, 0, 1.05]], dash: true, tone: "orange", name: "own line" }, { line: [[0, 0, 0], [0, 0, 1.05]], tone: "purple", weight: "thick", name: "z" },
+        { text: "z", at: [0.25, 0, 0.42], tone: "purple", name: "z" }, { span: [[-1.25, 0, -1.9], [-1.25, 0, 1.9]], away: 62, label: "D", side: "left", name: "D" },
+        { line: [[0, 0, -1.9], [1.25, 0, -1.9]], tone: "gold", weight: "thick", name: "R" }, { text: "R", at: [0.62, 0, -1.65], tone: "gold", name: "R" },
+      ],
+      alt: "An upright cylinder of the radius R and the length D, seen as a stack of coins. A level axis goes straight across its middle. One coin sits higher up, at the distance z from the axis. It has a dotted line of its own across its face, parallel to the axis.",
+    }, lines: [
+      { do: "¼ m R²", why: "Turned about a line across its own face, a coin of mass m has ¼ m R². That is the coin on its edge.", point: ["coin", "own line"] },
+      { do: "¼ m R² + m z²", why: "But a coin at a distance z from the middle of the stack does not turn about its own line. It turns about one a distance z away, parallel to it. So the parallel axis rule adds m z².", point: ["coin", "own line", "z", "axis"] },
+      { do: "the first parts make ¼ M R²", why: "Add up all the coins. The ¼ R² is the same for each, and the masses add up to M.", point: ["stack", "R"] },
+      { do: "the second parts make M × (average of z²)", why: "Here z is another number for each coin. So we need the average of z² along the stack.", point: ["z", "stack"] },
+      { do: "average of z² = D²/12", why: "That is the same average as for a thin stick about its middle. The stick had I = M D²/12, and its I is M times the average.", ask: "For which shape have you just seen this very average?", point: ["D"] },
+      { do: "I = M (R²/4 + D²/12)", why: "Put the two together, with M in front.", point: ["R", "D"] },
     ], end: "Always test such a formula where you know the answer. Squash the cylinder flat, D = 0, and it is a coin on its edge, ¼ M R². Make it very thin, R = 0, and it is a stick, M D²/12. Both are right." },
     { kind: "number", question: "A solid log has a mass of 10 kg, a radius of 0.2 m and a length of 0.6 m. What is its moment of inertia when it turns end over end about its middle?", answer: 0.4, unit: "kg·m²", hint: "R²/4 = 0.01 and D²/12 = 0.03.", why: "10 × (0.01 + 0.03) = 0.4. Rolling about its long axis it has only ½ × 10 × 0.2² = 0.2, so it is twice as hard to turn end over end." },
     { kind: "work", title: "Energy of turning", body: [
@@ -324,20 +612,38 @@ export const LESSON: Lesson = {
     ], end: "It is ½ m v² again, with I for mass and ω for speed." },
     { kind: "work", title: "Moving and turning at once", body: [
       "A wheel that rolls has both kinds: ½ M v² for the motion of its center and ½ I ω² for the turning about the center. You may simply add them. That should surprise you. Energy goes with the square of the speed, and the square of a sum has a mixed term. Where does it go?",
-      "Take a bit at height y above the center of the wheel, or below it if y is minus. It moves with the center, at speed v. And the turning adds something to that.",
-    ], lines: [
-      { do: "speed along the road = v + y ω", why: "A turning wheel carries a bit at height y along at y ω, as we found on the grid in the lesson on rotation. At the top that is forward, and at the bottom, where y is minus, backward. (The turning also moves it up or down, at a speed we call w.)" },
-      { do: "½ m ((v + y ω)² + w²)", why: "Its energy of motion. Along and up are at right angles, so the squares add up, by Pythagoras." },
+      "Take a bit at height y above the center of the wheel, or below it if y is minus. It moves with the center, at speed v. And the turning adds something to that, the two arrows y ω and w in the sketch.",
+    ], sketch: {
+      kind: "free", after: 2, shows: "A wheel that rolls to the right, and a bit of it above its center", points: { B: [1.1, 1.4], V: [3.1, 1.4], Y: [4.5, 1.4], W: [4.5, 0.3] },
+      parts: [
+        { circle: [0, 0], r: 2, fill: true, tone: "blue", name: "wheel" }, { ground: [[-2.6, -2], [5, -2]] }, { arrow: [[0, 0], [2, 0]], tone: "blue", label: "v", side: "below", name: "v" },
+        { dot: [0, 0], tone: "ink", size: 1.4, name: "center" }, { line: [[0, 0], [0, 1.4]], tone: "gold", weight: "thick", label: "y", side: "left", name: "y" },
+        { line: [[0, 1.4], "B"], dash: true, tone: "quiet", name: "y" }, { arrow: "B V", tone: "blue", label: "v", side: "above", name: "v" },
+        { arrow: "V Y", tone: "purple", label: "y ω", side: "above", name: "turning" }, { arrow: "Y W", tone: "purple", label: "w", side: "right", name: "w" },
+        { arrow: "B W", tone: "orange", weight: "thick", name: "speed" }, { dot: "B", tone: "ink", size: 1.7, name: "bit" },
+      ],
+    }, lines: [
+      { do: "speed along the road = v + y ω", why: "A turning wheel carries a bit at height y along at y ω, as we found on the grid in the lesson on rotation. At the top that is forward, and at the bottom, where y is minus, backward. (The turning also moves it up or down, at a speed we call w.)", point: ["y", "v", "turning"] },
+      { do: "½ m ((v + y ω)² + w²)", why: "Its energy of motion. Along and up are at right angles, so the squares add up, by Pythagoras.", point: ["v", "turning", "w", "+speed"] },
       { do: "½ m v² + m v y ω + ½ m ((y ω)² + w²)", why: "Multiply out. There are three parts: a moving part, a mixed one and a turning one." },
-      { do: "first: ½ M v²", why: "Add up all the bits. In the first part v is the same for all, and the masses make M." },
-      { do: "last: ½ I ω²", why: "The last part holds only the speeds that the turning gives. That is the energy of turning about the center, which we just found." },
-      { do: "mixed: v ω × (m₁ y₁ + m₂ y₂ + …) = 0", why: "The speeds v and ω stand in front. In the bracket each mass is multiplied by its height above the center of mass. That is the balancing sum once more, and it is zero." },
+      { do: "first: ½ M v²", why: "Add up all the bits. In the first part v is the same for all, and the masses make M.", point: ["v"] },
+      { do: "last: ½ I ω²", why: "The last part holds only the speeds that the turning gives. That is the energy of turning about the center, which we just found.", point: ["turning", "w"] },
+      { do: "mixed: v ω × (m₁ y₁ + m₂ y₂ + …) = 0", why: "The speeds v and ω stand in front. In the bracket each mass is multiplied by its height above the center of mass. That is the balancing sum once more, and it is zero.", point: ["y", "center"] },
     ], end: "The mixed term drops out once more, as it did when we moved the axis, because it contains that same sum of mass times distance from the center of mass." },
     { kind: "read", title: "Rolling without slipping", body: [
-      "If the wheel does not slip, the two are tied together. Think of the rim as a tape that is rolled out on the road. In one turn the wheel moves forward by its own edge, which is 2π R long. In the same time it has turned through 2π radians. So for each radian that it turns, it moves forward by R:",
+      "If the wheel does not slip, the two are tied together. Think of the rim as a tape that is rolled out on the road, the orange line in the sketch. In one turn the wheel moves forward by its own edge, which is 2π R long. In the same time it has turned through 2π radians. So for each radian that it turns, it moves forward by R:",
       "v = R ω",
       "A wheel with a radius of 0.3 m that turns by 10 radians each second rolls along at 3 m/s.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A wheel before and after one turn, with its rim rolled out on the road", after: 1,
+      parts: [
+        { circle: [0, 1], r: 1, fill: true, tone: "blue", weight: "none", name: "wheel" }, { circle: [6.283, 1], r: 1, fill: true, tone: "blue", weight: "thin", name: "wheel" },
+        { ground: [[-1.3, 0], [7.6, 0]] }, { circle: [0, 1], r: 1, tone: "orange", weight: "thick", name: "tape" }, { line: [[0, 0], [6.283, 0]], tone: "orange", weight: "thick", name: "tape" },
+        { line: [[0, 1], [0.707, 1.707]], tone: "ink", label: "R", side: "above", name: "R" }, { dot: [0, 1], tone: "ink", name: "wheel" }, { dot: [6.283, 1], tone: "ink", name: "wheel" },
+        { arrow: [[1.35, 1], [4.95, 1]], dash: true, tone: "quiet", weight: "thin", label: "one turn", side: "above", name: "way" }, { span: [[0, 0], [6.283, 0]], away: -20, label: "2π R", side: "below", tone: "orange", name: "tape" },
+      ],
+      alt: "A wheel of the radius R on a road, before and after one turn. Before, an orange tape lies around its rim. After one turn the tape lies on the road, and it is 2π R long. The middle of the wheel has moved forward by just as much.",
+    } },
     { kind: "ask", question: "A solid ball, a solid disc and a hollow ring start together down a ramp. Make a guess: which wins?", answer: 0, options: [
       { text: "The ball", why: "Right. Now see whether you guessed for the right reason." },
       { text: "The ring", why: "Think about where the ring keeps its mass, and how much energy its turning swallows." },
@@ -368,10 +674,18 @@ export const LESSON: Lesson = {
     ] },
     { kind: "number", question: "What percent of a rolling solid disc's energy of motion is energy of turning?", answer: 33.3, unit: "%", hint: "The moving part counts 1 and the turning part counts c = ½. What share of 1½ is ½?", why: "½ ÷ 1½ = 1/3, about 33.3%. For the ring it is half, and for the ball 2/7, about 29%." },
     { kind: "work", title: "Pulling inward costs work", body: [
-      "Tie a ball to a string that runs down through a smooth tube. Swing the ball around, then pull the string so that the circle shrinks to half its radius. What happens to the turning, and to the energy?",
-    ], lines: [
-      { do: "L = m r² ω cannot change", why: "The string points at the center. So the line of its pull goes straight through the center, there is no lever arm, and it gives no torque. And without a torque the angular momentum stays." },
-      { do: "I = m r² is a quarter", why: "Half the radius means a quarter of the I, because half squared is a quarter." },
+      "Tie a ball to a string that runs down through a smooth tube. Swing the ball around, then pull the string so that the circle shrinks to half its radius. What happens to the turning, and to the energy? In the sketch the ball is blue before the pull and gold after it.",
+    ], sketch: {
+      kind: "free", shows: "A ball on a string that runs through an upright tube", view: { turn: 20, lift: 30 }, points: { O: [0, 0, 0], B: [2.6, 0, 0], S: [-1.126, -0.65, 0] },
+      parts: [
+        { circle: "O", r: 2.6, around: [0, 0, 1], dash: true, tone: "quiet", name: "before" }, { circle: "O", r: 1.3, around: [0, 0, 1], dash: true, tone: "gold", name: "after" },
+        { line: [[0, 0, -2], [0, 0, 0]], tone: "quiet", weight: "thick", label: "tube", side: "left", name: "tube" }, { line: "O B", tone: "blue", label: "r", side: "above", name: "string, before" }, { line: "O S", tone: "gold", label: "r/2", side: "above", name: "after" },
+        { arrow: [[0, 0, -2], [0, 0, -3.1]], tone: "orange", label: "pull", side: "right", name: "pull" }, { dot: "B", tone: "blue", size: 2.4, name: "before" }, { dot: "S", tone: "gold", size: 2.4, name: "after" },
+      ],
+      alt: "An upright tube with a string through it. At its upper end the string runs level to a ball that goes around on a circle of the radius r. The string is pulled down at the lower end of the tube, and then the ball goes around on a circle of half the radius.",
+    }, lines: [
+      { do: "L = m r² ω cannot change", why: "The string points at the center. So the line of its pull goes straight through the center, there is no lever arm, and it gives no torque. And without a torque the angular momentum stays.", point: ["string"] },
+      { do: "I = m r² is a quarter", why: "Half the radius means a quarter of the I, because half squared is a quarter.", point: ["before", "after"] },
       { do: "ω is four times as large", why: "L is I ω. If I is a quarter, ω must be four times what it was. So the ball turns four times as fast.", ask: "I has dropped to a quarter. What must ω do, so that I ω stays the same?" },
       { do: "½ I ω² = L²/(2I)", why: "What about the energy? Since L = I ω, ω is L/I. Then ½ I ω² is ½ I × L²/I², and one I cancels. So we can write ½ I ω² as L²/(2I)." },
       { do: "the energy is four times as large", why: "With L fixed and I down to a quarter, we divide by a quarter of what we divided by before. So the energy is four times what it was." },
@@ -401,10 +715,24 @@ export const LESSON: Lesson = {
     ], end: "The floor must push you sideways just to keep you on the line." },
     { kind: "read", title: "Two halves of the push", body: [
       "Where does the 2 come from? There are two reasons for the push, and they are equally large.",
-      "Half of it is easy to see. The floor at distance r moves at the speed r ω. Each second you get v farther out, where the floor is faster by v ω, so you must be brought up to that speed. That is an acceleration of v ω, to the side.",
-      "The other half is there because the direction in which you are walking is itself being turned. Draw your walking speed as an arrow of length v along the painted line. The line turns with the floor, and the arrow swings around with it. In a short time t it swings through the angle ω t, so its tip moves sideways by v × ω t. To swing an arrow of length v around at the rate ω therefore takes another v ω each second.",
+      "Half of it is easy to see, on the left in the sketch. The floor at distance r moves at the speed r ω. Each second you get v farther out, where the floor is faster by v ω, so you must be brought up to that speed. That is an acceleration of v ω, to the side.",
+      "The other half is there because the direction in which you are walking is itself being turned. On the right, your walking speed is drawn as an arrow of length v along the painted line. The line turns with the floor, and the arrow swings around with it. In a short time t it swings through the angle ω t, so its tip moves sideways by v × ω t. To swing an arrow of length v around at the rate ω therefore takes another v ω each second.",
       "Two times v ω, times your mass, is the 2 m ω v we found.",
-    ] },
+    ], sketch: {
+      kind: "pair", names: ["Faster floor", "Turned arrow"], after: 1,
+      left: { kind: "free", shows: "A painted line that runs from the axis to the right. The speed of the floor, square to the line, is larger farther out", parts: [
+        { line: [[0, 0], [3.5, 0]], tone: "gold", weight: "thick", name: "line" }, { dot: [0, 0], sign: "out", tone: "ink", name: "axis" }, { line: [[1.8, 1.5], [3, 1.5]], dash: true, tone: "quiet", name: "more" },
+        { arrow: [[1.8, 0], [1.8, 1.5]], tone: "blue", label: "r ω", side: "left", name: "floor" }, { arrow: [[3, 0], [3, 2.5]], tone: "blue", name: "floor" },
+        { line: [[3, 1.5], [3, 2.5]], tone: "orange", weight: "none", name: "more" }, { arrow: [[3, 1.5], [3, 2.5]], tone: "orange", label: "v ω", side: "left", name: "more" },
+        { span: [[0, 0], [1.8, 0]], away: -16, label: "r", side: "below", tone: "blue", name: "floor" }, { span: [[1.8, 0], [3, 0]], away: -16, label: "v", side: "below", tone: "ink", name: "way" },
+      ] },
+      right: { kind: "free", shows: "The painted line at two times. The arrow v along it has turned with it, and a small arrow leads from the old tip to the new one", parts: [
+        { line: [[0, 0], [3.5, 0]], dash: true, tone: "gold", name: "line" }, { line: [[0, 0], [2.968, 1.855]], tone: "gold", weight: "thick", name: "line" }, { dot: [0, 0], sign: "out", tone: "ink", name: "axis" },
+        { arrow: [[0, 0], [2.9, 0]], tone: "blue", label: "v", side: "below", name: "before" }, { arrow: [[0, 0], [2.459, 1.537]], tone: "blue", label: "v", side: "above", name: "after" },
+        { arrow: [[2.9, 0], [2.459, 1.537]], tone: "orange", label: "v × ω t", side: "right", name: "change" }, { angle: [[1, 0], [0, 0], [0.848, 0.53]], label: "ω t", name: "angle" },
+      ] },
+      alt: "Two pictures of a carousel from above, with a painted line that runs from the axis outward. Left, a faster floor: the speed of the floor, square to the line, is r ω at the distance r, and a step v farther out it is larger by v ω. Right, a turned arrow: the arrow v along the line has turned through the angle ω t together with the line, and a small arrow v × ω t leads sideways from its old tip to the new one.",
+    } },
     { kind: "read", title: "What you feel", body: [
       "The floor pushes you to one side. To you it feels as if something were throwing you the other way. That apparent sideways throw is called the Coriolis force.",
       "It is separate from the outward throw, the centrifugal force m r ω², which you feel even when standing still. (You go around at the speed r ω. That takes an inward push of m (r ω)²/r, which is m r ω², and you feel thrown the other way.)",
@@ -416,9 +744,24 @@ export const LESSON: Lesson = {
     ] },
     { kind: "number", question: "You have a mass of 50 kg and walk outward at 1.2 m/s on a carousel turning at 0.5 radians per second. How large is the sideways force from the floor?", answer: 60, unit: "N", hint: "Multiply 2 × m × ω × v.", why: "2 × 50 × 0.5 × 1.2 = 60 N, like the weight of 6 kg pushing you sideways. That is why it is so hard to walk straight on one." },
     { kind: "read", title: "What is really there?", body: [
-      "Does anything throw you? Watch from the ground while a puck slides outward over a carousel of perfectly slippery ice. Nothing holds the puck, so it goes straight, and the floor turns away under it. Only the riders, who turn with the floor, see it curve.",
+      "Does anything throw you? Watch from the ground while a puck slides outward over a carousel of perfectly slippery ice. Nothing holds the puck, so it goes straight, and the floor turns away under it. Only the riders, who turn with the floor, see it curve. The sketch has the same six places of the puck in both views.",
       "So the throw has no source you could point to. It is what straight motion looks like from something that turns. The real push is the floor's, and it is there because walking along the painted line is not straight motion. Seen from the ground, that path is a spiral.",
-    ] },
+    ], sketch: {
+      kind: "pair", names: ["From the ground", "For a rider"], after: 1,
+      left: { kind: "free", shows: "The carousel from above. The puck goes straight out while the floor turns against the clock", parts: [
+        { circle: [0, 0], r: 3, fill: true, tone: "gold", name: "floor" }, { arc: [0, 0], r: 2.55, from: 130, to: 215, tip: true, tone: "gold", name: "floor" },
+        { arrow: [[0.3, 0], [3.6, 0]], tone: "orange", name: "path" }, { dot: [0.3, 0], tone: "ink", size: 1.1, name: "puck" }, { dot: [0.78, 0], tone: "ink", size: 1.1, name: "puck" },
+        { dot: [1.26, 0], tone: "ink", size: 1.1, name: "puck" }, { dot: [1.74, 0], tone: "ink", size: 1.1, name: "puck" }, { dot: [2.22, 0], tone: "ink", size: 1.1, name: "puck" },
+        { dot: [2.7, 0], tone: "ink", size: 1.1, name: "puck" },
+      ] },
+      right: { kind: "free", shows: "The same carousel as a rider sees it, standing still. The puck runs out on a line that bends to its right", parts: [
+        { circle: [0, 0], r: 3, fill: true, tone: "gold", name: "floor" },
+        { arrow: [[0.3, 0], [0.5, -0.09], [0.67, -0.26], [0.79, -0.49], [0.85, -0.77], [0.82, -1.08], [0.7, -1.4], [0.49, -1.71], [0.19, -1.98], [-0.19, -2.19], [-0.65, -2.32], [-1.16, -2.35], [-1.69, -2.27], [-2.24, -2.07], [-2.76, -1.73], [-3.22, -1.28]], smooth: true, tone: "orange", name: "path" },
+        { dot: [0.3, 0], tone: "ink", size: 1.1, name: "puck" }, { dot: [0.713, -0.317], tone: "ink", size: 1.1, name: "puck" }, { dot: [0.843, -0.936], tone: "ink", size: 1.1, name: "puck" },
+        { dot: [0.538, -1.655], tone: "ink", size: 1.1, name: "puck" }, { dot: [-0.232, -2.208], tone: "ink", size: 1.1, name: "puck" }, { dot: [-1.35, -2.338], tone: "ink", size: 1.1, name: "puck" },
+      ] },
+      alt: "Two pictures of a puck that slides outward over a carousel, seen from above, with six places after equal times. From the ground: the puck goes straight to the right, while the floor turns against the clock. For a rider: the floor stands still, and the path of the puck bends more and more to its right.",
+    } },
     { kind: "read", title: "What speeds up the skater", body: [
       "The same push explains the skater. Nothing outside twists them, so what makes the body turn faster when the arms come in? The arms do.",
       "A hand far out moves faster than places nearer the axis. Pulled inward, it brings its high speed along. So it runs ahead of the body and drags it along by the shoulder. The body speeds up, and the hand is held back.",
@@ -431,9 +774,20 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Why storms whirl", body: [
       "Which way does the air drift? Look down on the North Pole from space. The Earth turns counterclockwise there, just like our carousel. So in the north the air drifts to its right.",
-      "Air rushing in toward a region of low pressure therefore misses the middle. From wherever it comes, it passes to the right of the middle, and so it has the middle on its left. The low pressure keeps pulling it in. So it goes around, always with the middle on its left, and that is counterclockwise as seen from above.",
+      "Air rushing in toward a region of low pressure therefore misses the middle. From wherever it comes, it passes to the right of the middle, and so it has the middle on its left. Follow one of the blue arrows in the sketch. The low pressure keeps pulling it in. So it goes around, always with the middle on its left, and that is counterclockwise as seen from above.",
       "South of the equator, looking down on the South Pole, the Earth turns clockwise. There the air drifts to its left, and storms turn the other way.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A storm north of the equator, seen from above", after: 2,
+      parts: [
+        { circle: [0, 0], r: 0.8, fill: true, tone: "orange", label: "low", name: "low" }, { line: [[4, 0], [1.1, 0]], dash: true, tone: "quiet", name: "straight" },
+        { line: [[0, 4], [0, 1.1]], dash: true, tone: "quiet", name: "straight" }, { line: [[-4, 0], [-1.1, 0]], dash: true, tone: "quiet", name: "straight" }, { line: [[0, -4], [0, -1.1]], dash: true, tone: "quiet", name: "straight" },
+        { arrow: [[4, 0], [3.79, 0.01], [3.58, 0.05], [3.36, 0.13], [3.15, 0.24], [2.92, 0.39], [2.67, 0.59], [2.37, 0.85], [2.01, 1.13], [1.54, 1.42], [0.93, 1.64], [0.19, 1.66], [-0.56, 1.35], [-1.07, 0.64]], smooth: true, tone: "blue", name: "air" },
+        { arrow: [[0, 4], [-0.01, 3.79], [-0.05, 3.58], [-0.13, 3.36], [-0.24, 3.15], [-0.39, 2.92], [-0.59, 2.67], [-0.85, 2.37], [-1.13, 2.01], [-1.42, 1.54], [-1.64, 0.93], [-1.66, 0.19], [-1.35, -0.56], [-0.64, -1.07]], smooth: true, tone: "blue", name: "air" },
+        { arrow: [[-4, 0], [-3.79, -0.01], [-3.58, -0.05], [-3.36, -0.13], [-3.15, -0.24], [-2.92, -0.39], [-2.67, -0.59], [-2.37, -0.85], [-2.01, -1.13], [-1.54, -1.42], [-0.93, -1.64], [-0.19, -1.66], [0.56, -1.35], [1.07, -0.64]], smooth: true, tone: "blue", name: "air" },
+        { arrow: [[0, -4], [0.01, -3.79], [0.05, -3.58], [0.13, -3.36], [0.24, -3.15], [0.39, -2.92], [0.59, -2.67], [0.85, -2.37], [1.13, -2.01], [1.42, -1.54], [1.64, -0.93], [1.66, -0.19], [1.35, 0.56], [0.64, 1.07]], smooth: true, tone: "blue", name: "air" },
+      ],
+      alt: "A storm north of the equator, seen from above. Air comes in from four sides. It does not run straight at the low pressure in the middle but turns aside to its right. So it passes the middle, has it on its left, and circles it against the clock.",
+    } },
     { kind: "work", title: "Walking around instead of outward", body: [
       "Suppose you stay at distance r from the center and walk around, with the turning, at speed v as measured on the floor. You go in a circle, so the floor must push you inward. How hard?",
     ], lines: [
@@ -444,9 +798,18 @@ export const LESSON: Lesson = {
     ], end: "The first part is what you would need on a floor that stood still. The last is what you need when you only stand there. The middle part comes from doing both at once, and it is 2 m ω v again." },
     { kind: "read", title: "It is the same in every direction", body: [
       "So the Coriolis force does not care which way you walk. We tried outward and around. Any other walk is a bit of both, as an arrow can be split into two parts at right angles. Each part brings its own push to the side, and the two add up to one that is square to your way.",
-      "Out, in or around, its size is 2 m ω v, and on a floor that turns counterclockwise you always feel it to your right. Check it on the walk around, with the turning. The center is on your left. The floor pushes you toward it, to the left, and you feel thrown outward, to the right.",
+      "Out, in or around, its size is 2 m ω v, and on a floor that turns counterclockwise you always feel it to your right. The sketch shows three walkers from above. The blue arrows are their ways, and the orange ones the throw that they feel. Check it on the walk around, with the turning. The center is on your left. The floor pushes you toward it, to the left, and you feel thrown outward, to the right.",
       "Only one kind of motion escapes it: motion along the axis itself. Climb straight up a pole on the carousel. Your distance from the axis stays the same, so the floor speed there is the same too. And the direction in which you climb, up, is not turned by the carousel. Both reasons for the push are gone.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A carousel from above that turns against the clock, with three walkers on it", after: 2,
+      parts: [
+        { circle: [0, 0], r: 3.4, fill: true, tone: "gold", name: "floor" }, { arc: [0, 0], r: 3.05, from: 22, to: 78, tip: true, tone: "gold", name: "floor" }, { dot: [0, 0], sign: "out", tone: "ink", name: "axis" },
+        { arrow: [[1, 0], [2.6, 0]], tone: "blue", label: "out", side: "above", name: "out" }, { arrow: [[1, 0], [1, -1.2]], tone: "orange", label: "throw", side: "right", name: "throw" }, { dot: [1, 0], tone: "ink", size: 1.7, name: "walker" },
+        { arrow: [[-1.25, 2.165], [-0.45, 0.779]], tone: "blue", label: "in", side: "right", name: "in" }, { arrow: [[-1.25, 2.165], [-2.289, 1.565]], tone: "orange", name: "throw" }, { dot: [-1.25, 2.165], tone: "ink", size: 1.7, name: "walker" },
+        { arrow: [[-1.05, -1.819], [0.336, -2.619]], tone: "blue", label: "around", side: "above", name: "around" }, { arrow: [[-1.05, -1.819], [-1.65, -2.858]], tone: "orange", name: "throw" }, { dot: [-1.05, -1.819], tone: "ink", size: 1.7, name: "walker" },
+      ],
+      alt: "A carousel from above that turns against the clock. Three people walk on it, one outward, one inward and one around with the turning. Each of them feels an equally large throw to the right of the way: the first against the turning, the second along with it, and the third outward.",
+    } },
     { kind: "ask", question: "You are 3 m from the center of a carousel, and the floor there moves at 1.5 m/s. You walk at 1.5 m/s around the circle, against the turning. How large is the inward push from the floor?", answer: 2, options: [
       { text: "Twice as large as when you stand still on it", why: "That would need more speed as seen from the ground. You are walking against the floor, so there you have less." },
       { text: "The same as when you stand still on it", why: "Standing still on it, you are carried around at 1.5 m/s. Now you are not." },

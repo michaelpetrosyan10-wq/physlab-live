@@ -88,7 +88,7 @@ function Row({ terms, room = "free", goesOn = false }: { terms: Term[]; room?: R
     const place = i === 0 ? (goesOn ? "goes on" : "leading") : isSign(terms[i - 1]) || mark(terms[i - 1]) === "..." ? "leading" : "between";
     const next = terms[i + 1];
     if (term.kind === "leaf" && isSign(term)) return <Sign key={i} text={term.text} place={place} room={room} />;
-    if (term.kind === "word") return <span key={i} className={`whitespace-normal ${wordClass(term.text)} ${place === "between" ? "ml-[0.36em]" : ""} ${next && !isSign(next) && mark(next) !== "⟩" ? "mr-[0.36em]" : ""}`}>{term.text}</span>;
+    if (term.kind === "word") return <span key={i} className={`whitespace-normal ${wordClass(term.text)} ${place === "between" ? "ml-[0.36em]" : ""} ${next && (mark(next) === "⟨" || (!isSign(next) && mark(next) !== "⟩")) ? "mr-[0.36em]" : ""}`}>{term.text}</span>;
     const space = mark(term) === "..." ? "mr-[0.26em]" : place !== "between" ? "" : isStep(term) ? "ml-[0.16em]" : term.kind === "function" ? "ml-[0.14em]" : "";
     const part = <Part term={term} room={room === "free" && inState(terms, i) ? "line" : room} />;
     return space ? <span key={i} className={space}>{part}</span> : <Fragment key={i}>{part}</Fragment>;

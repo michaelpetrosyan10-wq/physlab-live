@@ -69,7 +69,9 @@ const MARKED = /((?<!\p{L})\p{L}_[A-Za-zα-ω]+|(?<!\p{L})(?:[vaFEALPgh][xyz]|B[
 /** The space between a number and its unit, and the ones in "6 × 10⁸". A line never ends there. */
 const UNIT_SPACE = /(?<=[\d⁰-⁹]|^) (?=(?:°C|[kcmnμMG]?(?:m|s|g|N|J|W|V|A|T|K|C|F|Hz|eV|Pa|Ω))(?!\p{L}))/gu;
 const POWER_OF_TEN = /(?<=\d) × (?=10[⁰¹²³⁴-⁹⁻])/g;
-const keepTogether = (text: string) => text.replace(UNIT_SPACE, "\u00a0").replace(POWER_OF_TEN, "\u00a0×\u00a0");
+/** A short sum in brackets with a power, such as "(1 + 0.1)²". */
+const RAISED_SUM = /\([\d.]+(?: [+−×] [\d.]+)+\)(?=[²³])/g;
+const keepTogether = (text: string) => text.replace(UNIT_SPACE, "\u00a0").replace(POWER_OF_TEN, "\u00a0×\u00a0").replace(RAISED_SUM, (part) => part.replaceAll(" ", "\u00a0"));
 
 /** Words, in which only marked symbols are set in math type. Numbers stay in the type of the text. */
 const plain = (text: string): ReactNode =>
