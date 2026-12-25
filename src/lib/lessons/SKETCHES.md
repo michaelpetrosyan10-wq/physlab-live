@@ -34,7 +34,7 @@ work("Two waves, 60 degrees apart", ["One wave has the height 2 ...", { kind: "a
 6. **Never two in a row for the same thing.** About one screen in three or four is a good measure for a spatial lesson, one in eight for others.
 7. **Do not give answers away.** Hide results with `+`, or write "?" as the label. A sketch never stands on a question.
 
-Labels are short. On a phone a line has room for about 30 letters, and a label beside a small part for 10. They are typed like in the lessons: `m g sin θ`, `v₁`, `θ_out`, `vx`, `r²`, `B cos φ`, `5 m/s`. A break is `\n`.
+Labels are short. On a phone a line has room for about 30 letters, and a label beside a small part for 10. They are typed like in the lessons: `m g sin θ`, `e^(ikx)`, `v₁`, `θ_out`, `vx`, `r²`, `B cos φ`, `5 m/s`. A break is `\n`.
 
 ## What the test finds
 
@@ -44,6 +44,7 @@ Labels are short. On a phone a line has room for about 30 letters, and a label b
 - Two labels on each other, lines through a label, labels too long for the picture.
 - Numbers that cannot be: forces that should cancel and do not, a ray that would not get out, a wave that does not fit, a path faster than light, a bar with the wrong number on it.
 - `point("x")` when nothing is called x.
+- A board that is empty until the first line of a calculation is shown: every part has a `+`. Draw what the lines start from.
 
 When something has to be drawn out of scale, say so: `rough: "The small step is drawn much too large."` prints this sentence under the picture and turns the check of lengths off.
 
@@ -370,7 +371,7 @@ Curves on axes. A formula in x: `"1 / x^2"`, `"2 sin(3 x)"`, `"exp(-x^2 / 2)"`, 
 | --- | --- |
 | `x`, `y`, `names` | From and to, and what the axes count |
 | `curves` | `{ of, label, tone, from, to, dash }` |
-| `ticks` | `{ x: [[2, "2 s"]] }`: only the marks that the text speaks of |
+| `ticks` | `{ x: [[2, "2 s"]] }`: only the marks that the text speaks of. Point at one with `tick 2 s`, at 4,900 with `tick 4900` |
 | `slope` | `{ at, run, labels }`: a small step to the side and the rise. Names: `slope`, `run`, `rise` |
 | `area` | `{ from, to, label, strips, strip }`. Names: `area`, `strip` |
 | `marks` | Dots on a curve. `drop: ["x₀", "f(x₀)"]` draws lines to the axes |
@@ -389,7 +390,7 @@ Curves on axes. A formula in x: `"1 / x^2"`, `"2 sin(3 x)"`, `"exp(-x^2 / 2)"`, 
 
 ## bars
 
-Chances and counts. `labels: true` writes the values. Names: `bar0`, `bar1` ..., `level`.
+Chances and counts. `labels: true` writes the values. `tones: ["orange", "green", "blue"]` gives each bar a color of its own, for bars that stand for lamps or lights. Names: `bar0`, `bar1` ..., `level`.
 
 ```ts
 { kind: "bars", values: [1, 4, 6, 4, 1], names: ["0", "1", "2", "3", "4"], labels: true, axis: "heads in 4 throws" }
@@ -510,7 +511,7 @@ Sources in a row, their ways in one direction, and the small triangle with the e
 
 ## layers
 
-X-rays on the layers of a crystal. The two extra pieces are d sin θ each. Names: `rays`, `ray0`, `layers`, `gap`, `square`, `extra`, `angle`.
+X-rays on the layers of a crystal. The two extra pieces are d sin θ each. Names: `rays`, `ray0`, `layers`, `gap`, `square`, `extra`, `angle`, and `lean` for the second θ, at the square line. `square0` and `extra0` are on the way in, `square1` and `extra1` on the way out.
 
 ```ts
 { kind: "layers", angle: 30 }
@@ -570,7 +571,7 @@ What goes out of one point spreads over four times the area at twice the distanc
 
 ## patch
 
-A patch at a slant in a flow, its normal and its shadow. `cone: true` is the slanted cut through a narrow cone from an eye. Names: `flow`, `patch`, `normal`, `angle`, `shadow`.
+A patch at a slant in a flow, its normal and its shadow. `cone: true` is the slanted cut through a narrow cone from an eye. Names: `flow`, `patch`, `normal`, `angle`, `shadow`, and with a cone `eye` and `sight`, the dotted line from the eye.
 
 ```ts
 { kind: "patch", angle: 40, labels: { flow: "h", shadow: "A cos θ", patch: "A" } }
@@ -646,7 +647,7 @@ A charge that circles in a magnetic field. Which way follows from the sign and t
 A loop of wire on an axle in a field: its normal, the angle, the pushes on two sides. Names: `field`, `normal`, `angle`, `current`, `push`, `axle`, `loop`.
 
 ```ts
-{ kind: "frame", angle: 35 }
+{ kind: "frame", angle: 55 }
 ```
 
 ## circuit
@@ -848,8 +849,8 @@ The same parts go into `also` of every other kind, in the coordinates of that sc
 
 | Part | What it draws |
 | --- | --- |
-| `{ line: "A B C" }` | Straight lines. `closed`, `fill`, `dash`, `smooth`, `weight: "thin"`, `"thick"` or `"none"` |
-| `{ arrow: "A B" }` | An arrow. `both` puts a head on each end |
+| `{ line: "A B C" }` | Straight lines. `closed`, `fill` (`true`, or a shade of gray from 0, dark, to 1, light), `dash`, `smooth`, `weight: "thin"`, `"thick"` or `"none"` |
+| `{ arrow: "A B" }` | An arrow. `both` puts a head on each end, `smooth` bends it softly through more than two places |
 | `{ angle: "A B C" }` | The angle at B. A right angle gets its square |
 | `{ circle: "A", r: 2 }` | `r: [3, 1]` with `turn` is an ellipse, `around: [0, 0, 1]` a circle in space |
 | `{ arc: "A", r: 2, from: 0, to: 90 }` | Against the clock, counted from the right. `tip: true` gives it a head |
@@ -861,7 +862,7 @@ The same parts go into `also` of every other kind, in the coordinates of that sc
 | `{ ground: "A B" }` | Floor, wall, ceiling: solid on the right as you walk from A to B |
 | `{ thing: "car", at: "A", size: 1 }` | A thing, with `turn` and `flip`. Standing things stand on the place, round ones have it in their middle |
 
-Each has a `label`, a `side` (`"above" "below" "left" "right" "in"`), a `tone` (`"orange" "blue" "gold" "green" "pink" "purple" "ink" "quiet"`) and a `name`. Without a name the label is the name.
+Each has a `label`, `plain: true` for a letter that is no symbol (H for heads), a `side` (`"above" "below" "left" "right" "in"`), a `tone` (`"orange" "blue" "gold" "green" "pink" "purple" "ink" "quiet"`) and a `name`. Without a name the label is the name.
 `is: 5` on a line, arrow or angle is the length or the degrees that the text gives, for the test to compare.
 
 **Rules of the look:** orange for the one thing the sketch is about, blue and gold for the next two, `quiet` and `dash` for lines that only help. Thick for what matters, thin for the rest. No more than five labels.

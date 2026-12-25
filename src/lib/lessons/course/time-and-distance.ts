@@ -1,15 +1,15 @@
 import type { Lesson } from "../types";
 
 export const LESSON: Lesson = {
-  slug: "time-and-distance", title: "Measuring time and distance", question: "How do we measure what we cannot reach?", minutes: 94,
+  slug: "time-and-distance", title: "Measuring time and distance", question: "How do we measure what we cannot reach?", minutes: 95,
   description: "How physicists measure time and distance, from rolling balls and pendulums to atomic decay, the parallax of stars and the size of a nucleus.",
   steps: [
     { kind: "read", title: "A ball, a ramp and a pulse", body: [
       "Does a ball rolling down a slope speed up? Anyone can see that it does. But how, exactly? For two thousand years people argued about falling things and hardly anyone measured one. Around 1600 Galileo did. A straight fall was too quick for him to time, so he slowed it down by letting a ball roll along a gentle ramp.",
-      "Is that still falling? The same pull that makes things fall also makes the ball roll. But on a gentle ramp only a small part of that pull points along the way, so everything happens more slowly. A ramp is a fall in slow motion.",
+      "Is that still falling? The same pull that makes things fall also makes the ball roll. But on a gentle ramp only a small part of that pull points along the way, the short blue arrow in the sketch, so everything happens more slowly. A ramp is a fall in slow motion.",
       "He marked how far the ball had gone after equal beats. He had no stopwatch. He could use his pulse, or let water run from a tank into a cup and weigh the water. A steady stream brings the same amount in every second, so twice the water means twice the time. With tools as rough as that he found a rule that is still taught.",
       "The new thing was not the ramp. It was the idea that you settle a question about nature by measuring a distance, measuring a time, and looking for the pattern in the numbers.",
-    ] },
+    ], sketch: { after: 2, kind: "ramp", angle: 12, thing: "ball", show: ["weight", "down"], labels: { weight: "the pull", down: "" }, also: [{ text: "its part\nalong the ramp", at: [1.2, 1.3], tone: "blue" }], alt: "A ball on a slope of 12 degrees. A long arrow, the pull, points straight down. A short arrow, about a fifth as long, points down along the ramp: the part of the pull in this direction." } },
     { kind: "try", title: "Repeat Galileo's experiment", body: ["This cart starts from rest and speeds up steadily, like the ball on the ramp. Steadily means that it gains the same amount of speed in every second, and that amount is called its acceleration. A dot marks where it is every second. Run it and read the position at 1, 2, 3 and 4 seconds. Divide each by the first one. What pattern do you find?"],
       demo: { module: "motion", params: { velocity: 0, acceleration: 1, time: 4 }, sliders: ["acceleration", "time"] },
       saw: "The positions are 0.5, 2, 4.5 and 8 meters: 1, 4, 9 and 16 times the first. Distance grows as the time multiplied by itself, the time squared. A steeper ramp, which means more acceleration, changes the numbers but not the pattern 1, 4, 9, 16. Why it has to be the square comes out in the lesson on describing motion." },
@@ -26,9 +26,18 @@ export const LESSON: Lesson = {
     { kind: "read", title: "How do you know that a clock is even?", body: [
       "But how do you know that the repeats are evenly spaced? Two sticks you can lay side by side and compare. Two swings you cannot. When the second one comes, the first is gone.",
       "Take two things that have nothing to do with each other: the Sun, and a tap that drips from a tank always kept full. (Full, so that the water always presses on the tap in the same way.) You count 9,000 drips from one noon to the next. The next day it is 9,000 again, and the day after.",
-      "Now suppose that the third day was secretly a little longer. Then more drips should have fallen. But there were 9,000. So on that very day the tap must have dripped more slowly, by just the right amount to hide it. What could have told the tap to do that?",
+      "Now suppose that the third day was secretly a little longer. Then more drips should have fallen. But there were 9,000. So on that very day the tap must have dripped more slowly, by just the right amount to hide it. In the sketch, where each dot is 1,000 drips, those of the third day (orange) lie farther apart. What could have told the tap to do that?",
       "Then either both are even, or both are uneven in exactly the same way, which would be very odd. We never prove that one clock is perfect. We find that many different repeating things agree, and we trust the agreement.",
-    ] },
+    ], sketch: { after: 3, kind: "free", shows: "Four noons in a row, and below them the drips from the tap. The third day is a little longer than the others, and its nine dots lie farther apart", parts: [
+        { line: [[0, 1.5], [9.9, 1.5]], tone: "quiet", weight: "thin" }, { thing: "sun", at: [0, 1.5], size: 0.7, label: "noon" }, { thing: "sun", at: [3, 1.5], size: 0.7, label: "noon" }, { thing: "sun", at: [6, 1.5], size: 0.7, label: "noon" }, { thing: "sun", at: [9.9, 1.5], size: 0.7, label: "noon" },
+        { dot: [0.17, 0], tone: "blue" }, { dot: [0.5, 0], tone: "blue" }, { dot: [0.83, 0], tone: "blue" }, { dot: [1.17, 0], tone: "blue" }, { dot: [1.5, 0], tone: "blue" }, { dot: [1.83, 0], tone: "blue" }, { dot: [2.17, 0], tone: "blue" }, { dot: [2.5, 0], tone: "blue" }, { dot: [2.83, 0], tone: "blue" },
+        { dot: [3.17, 0], tone: "blue" }, { dot: [3.5, 0], tone: "blue" }, { dot: [3.83, 0], tone: "blue" }, { dot: [4.17, 0], tone: "blue" }, { dot: [4.5, 0], tone: "blue" }, { dot: [4.83, 0], tone: "blue" }, { dot: [5.17, 0], tone: "blue" }, { dot: [5.5, 0], tone: "blue" }, { dot: [5.83, 0], tone: "blue" },
+        { dot: [6.22, 0], tone: "orange" }, { dot: [6.65, 0], tone: "orange" }, { dot: [7.08, 0], tone: "orange" }, { dot: [7.52, 0], tone: "orange" }, { dot: [7.95, 0], tone: "orange" }, { dot: [8.38, 0], tone: "orange" }, { dot: [8.82, 0], tone: "orange" }, { dot: [9.25, 0], tone: "orange" }, { dot: [9.68, 0], tone: "orange" },
+        { text: "9,000", at: [1.5, -0.65] }, { text: "9,000", at: [4.5, -0.65] }, { text: "9,000", at: [7.95, -0.65] },
+        { line: [[0, 0.95], [0, 0.35]], tone: "quiet", weight: "thin" }, { line: [[3, 0.95], [3, 0.35]], tone: "quiet", weight: "thin" }, { line: [[6, 0.95], [6, 0.35]], tone: "quiet", weight: "thin" }, { line: [[9.9, 0.95], [9.9, 0.35]], tone: "quiet", weight: "thin" },
+      ],
+      rough: "The third day is drawn much too long.",
+    } },
     { kind: "try", title: "Build a one-second clock", body: ["Galileo noticed that a hanging weight takes almost the same time for each swing, even as the swings die down, as long as they are small. A wider swing has a longer way to go, but it also starts higher and gets faster, and the two almost even out. Adjust the length until the pendulum takes 2 seconds to go there and back, which is one second each way. The time for going there and back is called the period. Use the period shown below."],
       demo: { module: "pendulum", params: { length: 0.5, mass: 1, angle: 10 }, sliders: ["length", "mass"] },
       saw: "A length close to 1 meter gives 2 seconds, and changing the mass does nothing. A heavier weight is pulled harder, but it is also harder to get moving, and these two cancel. Real pendulum clocks used exactly this. A grandfather clock is as tall as it is because a pendulum of 1 meter has to swing inside." },
@@ -40,9 +49,16 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Shorter and shorter times", body: [
       "To time something short, cut the second into pieces. Use a faster repeater, and check it by counting how many of its beats fit into one beat of the slower one. If a small spring shakes 10 times while the pendulum swings once across, each shake lasts a tenth of a second. Now the spring is your clock, and with it you can check something faster still.",
       "A quartz watch has a sliver of crystal that shakes 32,768 times a second. (Why such an odd number? Halve it 15 times and you get exactly 1. So a tiny circuit that lets only every second beat through, 15 times in a row, is left with one beat a second.)",
-      "Electric currents can be made to swing back and forth billions of times a second. An instrument called an oscilloscope draws such a current as a curve on a screen, so you can lay a short pulse beside a known swing and compare them. Say the known current swings a million times a second. Then one full wave on the screen stands for a millionth of a second. A pulse half as wide as the wave lasted half of that.",
+      "Electric currents can be made to swing back and forth billions of times a second. An instrument called an oscilloscope draws such a current as a curve on a screen, so you can lay a short pulse beside a known swing and compare them. Say the known current swings a million times a second. Then one full wave on the screen stands for a millionth of a second. The orange pulse in the sketch is half as wide as the wave, so it lasted half of that.",
       "Each step down is checked against the step above.",
-    ] },
+    ], sketch: { after: 3, kind: "free", shows: "The screen of an oscilloscope, with a steady wave above and a short pulse below", parts: [
+        { line: [[0, -0.6], [9, -0.6], [9, 4.7], [0, 4.7]], closed: true, fill: true, tone: "quiet", weight: "thin" },
+        { curve: "2.4 + 0.9 cos(1.5708 (x - 1.5))", from: 0, to: 9, tone: "blue" },
+        { line: [[1.5, 0], [1.5, 3.75]], dash: true, tone: "quiet" }, { line: [[3.5, 0], [3.5, 3.75]], dash: true, tone: "quiet" }, { line: [[5.5, 0], [5.5, 3.75]], dash: true, tone: "quiet" },
+        { span: [[1.5, 3.75], [5.5, 3.75]], label: "a millionth of a second", side: "above" },
+        { line: [[0.3, 0], [1.5, 0], [1.62, 0.8], [3.38, 0.8], [3.5, 0], [8.7, 0]], tone: "orange", weight: "thick", label: "pulse", side: "right" },
+      ],
+    } },
     { kind: "work", title: "Powers of ten", body: ["It helps to write very large and very small numbers with powers of ten. You have met them before. We need them from here to the end of the lesson, so here are the rules once more, each with easy numbers."], lines: [
       { do: "10³ = 1,000 and 10⁻³ = 1 / 1,000", why: "10³ is a 1 with three zeros, 1,000. The small raised number is called the exponent. It counts the tens that are multiplied. 10⁻³ is one part in 10³, a thousandth. So the minus sign says “divided by”." },
       { do: "10² × 10³ = 10⁵", why: "100 × 1,000 = 100,000. Two tens and three tens stand in one long row, so the exponents add up.", ask: "What is a hundred times a thousand, written with one power of ten?" },
@@ -53,8 +69,17 @@ export const LESSON: Lesson = {
     { kind: "read", title: "When a ruler becomes the clock", body: [
       "What if nothing repeats fast enough? Then let distance be the clock. If something moves at a speed you know, the length of its track tells you how long it lasted. A car that goes 20 meters every second and leaves a trail of dripping oil 60 meters long was dripping for 3 seconds. You divide the distance by the speed.",
       "Now the same with something very fast. Some particles, made in collisions, fly at almost the speed of light, 3 × 10⁸ meters a second, and fall apart after a tiny track.",
-      "How can a particle leave a track that we see? If it has an electric charge, it knocks electrons out of the atoms it passes. The detector it flies through is full of gas or of thin layers of silicon, and it records each spot where that happens. The spots in a row are the track. A particle without charge leaves no spots. But the pieces it breaks into do, and their tracks begin where it ended.",
-    ] },
+      "How can a particle leave a track that we see? If it has an electric charge, it knocks electrons out of the atoms it passes. The detector it flies through is full of gas or of thin layers of silicon, and it records each spot where that happens. The spots in a row are the track, orange in the sketch. A particle without charge leaves no spots. But the pieces it breaks into do, and their tracks (blue) begin where it ended.",
+    ], sketch: { after: 3, kind: "pair", stacked: true, names: ["With charge", "Without charge"],
+      left: { kind: "free", shows: "A row of spots leads from the place where a particle was made to the place where it fell apart. Three rows of spots go on from there", points: { made: [0, 0], end: [2.8, 0] }, parts: [
+        { line: "made end", dash: true, weight: "thick", tone: "orange", label: "track", side: "above" }, { line: ["end", [4.6, 0.62]], dash: true, tone: "blue" }, { line: ["end", [4.8, 0.05]], dash: true, tone: "blue" }, { line: ["end", [4.6, -0.7]], dash: true, tone: "blue" },
+        { dot: "made", label: "made", side: "below", size: 1.3 },
+      ] },
+      right: { kind: "free", shows: "No spots lead away from the place where the particle was made. Farther on, two rows of spots begin at one place", points: { made: [0, 0], end: [2.8, 0] }, parts: [
+        { text: "no spots", at: [1.45, 0] }, { line: ["end", [4.7, 0.65]], dash: true, tone: "blue" }, { line: ["end", [4.7, -0.65]], dash: true, tone: "blue" },
+        { dot: "made", label: "made", side: "below", size: 1.3 },
+      ] },
+    } },
     { kind: "work", title: "Nine centimeters of track", body: ["A particle flies at almost the speed of light and leaves a track 9 cm long. How long did it live by our clocks?"], lines: [
       { do: "time = distance / speed", why: "It is the sum we did for the oil trail, 60 / 20 = 3." },
       { do: "time = 9 × 10⁻² / (3 × 10⁸)", why: "The speed is given in meters a second, so the track must be in meters as well. A centimeter is a hundredth of a meter, and 9 cm are 9 × 10⁻² m." },
@@ -65,13 +90,20 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Lives too short for any track", body: [
       "In this way we know that one such particle, the neutral pion, lives only about 10⁻¹⁶ seconds. (There is a correction to make. Something that flies that fast lives longer by our clocks than it would at rest, and the lesson on special relativity shows by how much.)",
       "But some particles live less than 10⁻²³ seconds, roughly the time light needs to cross a proton. (That is 2 × 10⁻¹⁵ meters, at 3 × 10⁸ meters a second.) They leave no track at all. Their lifetimes are worked out from their energy. What does an energy have to do with a time?",
-      "In quantum physics, a thing that lasts only a moment cannot have a perfectly sharp energy: the shorter the life, the wider the blur. The reason is that particles have waves, and the energy goes with the frequency of the wave, how many times it swings in a second. (For light you have met this as E = h f.) To tell a frequency you have to count swings. A musical note that sounds for a whole second gives your ear hundreds of them, and you hear exactly how high it is. If it lasts for only one or two swings, you hear a click, and nobody can say how high that was. In the same way a short life leaves the frequency vague, and with it the energy.",
-    ] },
+      "In quantum physics, a thing that lasts only a moment cannot have a perfectly sharp energy: the shorter the life, the wider the blur. The reason is that particles have waves, and the energy goes with the frequency of the wave, how many times it swings in a second. (For light you have met this as E = h f.) To tell a frequency you have to count swings. A musical note that sounds for a whole second gives your ear hundreds of them, and you hear exactly how high it is. If it lasts for only one or two swings, like the lower one in the sketch, you hear a click, and nobody can say how high that was. In the same way a short life leaves the frequency vague, and with it the energy.",
+    ], sketch: { after: 3, kind: "free", shows: "Two waves with the same time between their swings. The upper one goes on for many swings, the lower one ends after two", parts: [
+        { curve: "2.2 + 0.75 sin(6.2832 x) (1 - exp(-3 x)) (1 - exp(-3 (12 - x)))", from: 0, to: 12, tone: "blue" }, { text: "many swings", at: [6, 3.6] },
+        { line: [[0, 0], [12, 0]], tone: "quiet", dash: true }, { curve: "0.75 sin(6.2832 x) exp(-1.4 (x - 6)^2)", from: 4.2, to: 7.8, tone: "orange" }, { text: "only a click", at: [6, -1.35] },
+      ],
+    } },
     { kind: "read", title: "From the blur to the life", body: [
       "You can see this blur. Make the particle many times over, note its energy each time, and the numbers do not agree. (Its energy is what its pieces carry away, added up, since energy is never lost.) They spread out over a hump, and the width of the hump is the blur.",
-      "Half the life leaves only half as many swings to count, and makes twice the blur. So the two multiplied always give about the same number, 10⁻³⁴ joules times seconds. Roughly, the life in seconds is 10⁻³⁴ divided by the blur in joules. So you measure the blur and get the time.",
+      "Half the life leaves only half as many swings to count, and makes twice the blur, like the orange hump beside the blue one in the sketch. So the two multiplied always give about the same number, 10⁻³⁴ joules times seconds. Roughly, the life in seconds is 10⁻³⁴ divided by the blur in joules. So you measure the blur and get the time.",
       "A particle called the delta has a blur of about 2 × 10⁻¹¹ joules. Divide: 10⁻³⁴ / (2 × 10⁻¹¹) is 0.5 × 10⁻²³, because −34 − (−11) = −23. So it lives about 5 × 10⁻²⁴ seconds. In that time even light gets only about as far as a proton is wide.",
-    ] },
+    ], sketch: { after: 2, kind: "curves", x: [0, 10], y: [0, 1.1], names: ["energy", "how often"], curves: [{ of: "1 / (1 + 4 (x - 5)^2)", label: "long life", name: "long", tone: "blue" }, { of: "0.5 / (1 + (x - 5)^2)", label: "half the life", name: "short", tone: "orange" }],
+      also: [{ span: [[4.5, 0.5], [5.5, 0.5]], tone: "blue", name: "long" }, { span: [[4, 0.25], [6, 0.25]], tone: "orange", name: "short" }],
+      alt: "Two humps over the energy, with their tops at the same place. The one for the long life is high and narrow. The one for half the life is half as high, and at half of its height it is twice as wide.",
+    } },
     { kind: "read", title: "Going deeper: a track a few hundred atoms long", body: [
       "How was the life of the neutral pion measured? The pion has no charge, so you look for the place where it was made and the place where its pieces begin. How far apart are they? Speed times time is 3 × 10⁸ × 10⁻¹⁶ = 3 × 10⁻⁸ meters (the exponents add up: 8 − 16 = −8). That is only a few hundred atoms side by side, and no detector can show anything so short.",
       "Here the correction comes to our help. The 10⁻¹⁶ seconds are for a pion at rest. The closer it comes to the speed of light, the longer it lasts for us. Pions have been made so fast that they lasted more than a thousand times longer and flew a few hundredths of a millimeter. That can be measured. From it one works back to the pion at rest.",
@@ -91,12 +123,14 @@ export const LESSON: Lesson = {
       "Some atoms fall apart at a steady rate. Nobody can say when one particular atom will go, but in a large crowd the same share goes in every equal stretch of time. An atom does not grow old. One that has waited a million years is just as likely to go in the next hour as one made today.",
       "You can play this with dice. Throw 600 of them and take out every six. About one die in six goes, so 100 go and 500 are left. Throw those 500, and again one in six goes. But now that is only about 83. The third time it is about 69. No die gets tired, and each has the same chance in every throw. So the share stays the same, while the number gets smaller, because fewer are left to go.",
     ] },
-    { kind: "work", title: "Half, and half again", body: ["The half-life, T, is the time for half of the atoms to change. Say it is 10 years, and we start with 800 atoms."], lines: [
-      { do: "after 10 years: 400", why: "One half-life has passed, so half are left." },
-      { do: "after 20 years: 200", why: "In the second half-life only half of those that are still there will go, as with the dice. So a quarter is left.", ask: "And after 20 years? Are they all gone?" },
-      { do: "after 30 years: 100", why: "Half of the 200. After three half-lives an eighth is left: ½ × ½ × ½ = 1/8." },
+    { kind: "work", title: "Half, and half again", body: ["The half-life, T, is the time for half of the atoms to change. Say it is 10 years, and we start with 800 atoms, the first bar in the sketch."], sketch: { after: 1, kind: "bars", values: [800, 400, 200, 100], names: ["0", "10", "20", "30"], labels: true, axis: "years",
+      also: [{ line: [[2.5, 0], [2.5, 3.536]], weight: "thick", tone: "orange", name: "five" }, { text: "71%", at: [3.12, 3.62], tone: "orange", name: "five" }, { text: "5", at: [2.5, -0.44], tone: "orange", name: "five" }],
+    }, lines: [
+      { do: "after 10 years: 400", why: "One half-life has passed, so half are left.", point: ["bar0", "+bar1"] },
+      { do: "after 20 years: 200", why: "In the second half-life only half of those that are still there will go, as with the dice. So a quarter is left.", ask: "And after 20 years? Are they all gone?", point: ["bar1", "+bar2"] },
+      { do: "after 30 years: 100", why: "Half of the 200. After three half-lives an eighth is left: ½ × ½ × ½ = 1/8.", point: ["bar2", "+bar3"] },
       { do: "share left = (½)^(t/T)", why: "The rule for any time t. In words: take a half, and multiply it by itself as many times as there are half-lives in the time that has passed. That number is t/T. Here it was 30/10 = 3." },
-      { do: "half of a half-life: √½ ≈ 0.71", why: "It works between the whole steps too. The share left must be √½, about 71%, because two such steps in a row must leave ½, and 0.71 × 0.71 is about 0.5. It is not 75%: at the start there are more atoms, so more of them go.", ask: "What is left after only 5 years? Is it 75%, or more, or less?" },
+      { do: "half of a half-life: √½ ≈ 0.71", why: "It works between the whole steps too. The share left must be √½, about 71%, because two such steps in a row must leave ½, and 0.71 × 0.71 is about 0.5. It is not 75%: at the start there are more atoms, so more of them go.", ask: "What is left after only 5 years? Is it 75%, or more, or less?", point: ["bar0", "bar1", "+five"] },
     ], end: "The share that goes in each stretch is always the same. The number that goes gets smaller and smaller." },
     { kind: "read", title: "The carbon in old wood", body: [
       "Now a real clock of this kind. Every carbon atom has 6 protons in its nucleus. Nearly all have 6 neutrons as well, which makes 12 particles. A few have 8 neutrons, which makes 14. They are called carbon-14. In chemistry they act like any other carbon, but the nucleus falls apart by itself.",
@@ -111,10 +145,18 @@ export const LESSON: Lesson = {
       "Uranium turns into lead, through a chain of steps, with a half-life of 4.5 billion years. Suppose a crystal formed with uranium in it and no lead. That happens. While a crystal grows, each atom that joins must fit into its pattern, and in some crystals uranium fits and lead does not.",
       "Every atom of this lead found in it now was once uranium. It has been sitting in the crystal ever since. If there are as many lead atoms as uranium atoms, half has changed, so one half-life has passed.",
     ] },
-    { kind: "work", title: "Count two kinds of atoms", body: ["To use the half-life we must know what share of the uranium is left. But nobody was there to count it at the start. How can we know?"], lines: [
-      { do: "uranium at the start = uranium now + lead now", why: "Each of these lead atoms was once a uranium atom, and nothing has come in or gone out. So the crystal itself remembers how much there was." },
-      { do: "50 + 50 = 100, and 50 of 100 are left", why: "Say we find 50 uranium atoms for every 50 lead atoms. Half are left, so one half-life has passed: 4.5 billion years." },
-      { do: "71 + 29 = 100, and 71 of 100 are left", why: "71% is what is left after half of a half-life. So this crystal is about 2.25 billion years old, half of 4.5.", ask: "In another crystal there are 71 uranium atoms for every 29 lead atoms. How old is it?" },
+    { kind: "work", title: "Count two kinds of atoms", body: ["To use the half-life we must know what share of the uranium is left. But nobody was there to count it at the start. How can we know? The bar in the sketch stands for one crystal."], sketch: { after: 1, kind: "free", shows: "Two bars of equal length, one for each crystal. The upper one is half uranium and half lead. The lower one is mostly uranium", parts: [
+        { span: [[0, 3.6], [10, 3.6]], label: "uranium at the start", side: "above", name: "start" },
+        { line: [[0, 2], [5, 2], [5, 3.2], [0, 3.2]], closed: true, fill: true, tone: "blue", name: "first" }, { line: [[5, 2], [10, 2], [10, 3.2], [5, 3.2]], closed: true, fill: true, tone: "gold", name: "first" },
+        { text: "50 uranium", at: [2.5, 2.6], name: "first" }, { text: "50 lead", at: [7.5, 2.6], name: "first" },
+        { line: [[0, 0], [7.1, 0], [7.1, 1.2], [0, 1.2]], closed: true, fill: true, tone: "blue", name: "second" }, { line: [[7.1, 0], [10, 0], [10, 1.2], [7.1, 1.2]], closed: true, fill: true, tone: "gold", name: "second" },
+        { text: "71 uranium", at: [3.55, 0.6], name: "second" }, { text: "29 lead", at: [8.55, 0.6], name: "second" },
+      ],
+      alt: "Two bars of equal length, one for each crystal. The whole length is the uranium at the start. The upper bar is 50 uranium and 50 lead, the lower one 71 uranium and 29 lead.",
+    }, lines: [
+      { do: "uranium at the start = uranium now + lead now", why: "Each of these lead atoms was once a uranium atom, and nothing has come in or gone out. So the crystal itself remembers how much there was.", point: ["start", "first"] },
+      { do: "50 + 50 = 100, and 50 of 100 are left", why: "Say we find 50 uranium atoms for every 50 lead atoms. Half are left, so one half-life has passed: 4.5 billion years.", point: ["first"] },
+      { do: "71 + 29 = 100, and 71 of 100 are left", why: "71% is what is left after half of a half-life. So this crystal is about 2.25 billion years old, half of 4.5.", ask: "In another crystal there are 71 uranium atoms for every 29 lead atoms. How old is it?", point: ["+second"] },
     ], end: "Any other mixture gives an age in the same way: you look for the time after which just this share is left." },
     { kind: "ask", question: "A crystal already had some lead in it when it formed. A student does not know this and treats all the lead as former uranium. What happens to the age he finds?", answer: 2, options: [
       { text: "It comes out right, because the half-life is steady", why: "The clock does run steadily. But he has misread where its hand stood at the start." },
@@ -123,15 +165,26 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Two clocks in one crystal", body: [
       "Better still, there are two kinds of uranium. The other kind has a half-life of only 0.7 billion years and makes a different kind of lead. So one crystal holds two clocks. If both give the same age, we believe it.",
-      "In a crystal 1.4 billion years old, the fast clock has gone through two half-lives and has a quarter of its uranium left. The slow one still has 81%. The two hands stand in very different places and say the same. If heat had once driven some of the lead out, both would show too young an age, but not by the same amount, and we would notice.",
-    ] },
+      "In a crystal 1.4 billion years old, the fast clock has gone through two half-lives and has a quarter of its uranium left. The slow one still has 81%. The two hands, the dots in the sketch, stand in very different places and say the same. If heat had once driven some of the lead out, both would show too young an age, but not by the same amount, and we would notice.",
+    ], sketch: { after: 2, kind: "curves", x: [0, 5], y: [0, 1.05], names: ["billions of years", "share left"], curves: [{ of: "0.5^(x / 4.5)", label: "slow clock", name: "slow", tone: "blue" }, { of: "0.5^(x / 0.7)", label: "fast clock", name: "fast", tone: "orange" }],
+      ticks: { x: [[1.4, "1.4"]], y: [[1, "100%"]] }, marks: [{ x: 1.4, on: 0, label: "81%", name: "slow" }, { x: 1.4, on: 1, label: "25%", name: "fast" }],
+      also: [{ line: [[1.4, 0], [1.4, 0.806]], dash: true, tone: "quiet" }],
+    } },
     { kind: "read", title: "The age of the Earth, and of everything", body: [
       "The oldest bits of crystal found on Earth are about 4.4 billion years old. The Earth itself is older, but it was molten when it was young, and its first rocks are gone. Meteorites, left over from when the planets formed, give almost 4.6 billion, and that is about the age of the Earth.",
       "The universe is older still, about 13.8 billion years. That number comes from how fast the galaxies are moving apart, and from a faint glow of radio waves left over from the hot beginning. If the galaxies move apart now, they were closer together before. Run the film backward, and you can work out when everything was crowded together. (A car that is 300 km away and drives 100 km every hour left 3 hours ago. For galaxies the sum is longer, since their speeds have changed on the way.)",
     ] },
     { kind: "read", title: "Which clock is the standard?", body: [
-      "For centuries the Earth was the clock. A day was cut into 24 hours of 60 minutes of 60 seconds, so a second was one part in 86,400 of an average day. (24 × 60 × 60 = 86,400.) Average, because the time from noon to noon changes by up to half a minute through the year. While the Earth turns once, it also moves on along its way around the Sun. So it must turn a little extra before the Sun stands highest again, and that little extra is not always the same. (On such a day a very good tap would be about 3 drips off, out of 9,000.)",
-    ] },
+      "For centuries the Earth was the clock. A day was cut into 24 hours of 60 minutes of 60 seconds, so a second was one part in 86,400 of an average day. (24 × 60 × 60 = 86,400.)", "Average, because the time from noon to noon changes by up to half a minute through the year. While the Earth turns once, it also moves on along its way around the Sun. So it must turn a little extra before the Sun stands highest again, and that little extra is not always the same. In the sketch one full turn brings the orange arrow back to the upright dotted line, but the Sun is now farther to the left. (On such a day a very good tap would be about 3 drips off, out of 9,000.)",
+    ], sketch: { after: 2, kind: "free", shows: "The Sun, and the Earth below it at two noons in a row. On the way from one to the other the Earth has moved to the right", points: { sun: [0, 0], one: [0, -4.4], two: [2.52, -3.6], up: [2.52, -1.85], tip: [1.52, -2.17] },
+      parts: [
+        { arc: "sun", r: 4.4, from: -90, to: -38, tip: true, dash: true, tone: "quiet" }, { line: "one sun", tone: "quiet", weight: "thin" }, { line: "two sun", tone: "quiet", weight: "thin" },
+        { thing: "sun", at: "sun", size: 1.2 }, { thing: "planet", at: "one", size: 1.3, label: "noon", side: "left" }, { thing: "planet", at: "two", size: 1.3, label: "next noon", side: "right" },
+        { arrow: ["one", [0, -2.65]], tone: "orange" }, { line: "two up", dash: true, tone: "ink" }, { arrow: "two tip", tone: "orange" }, { angle: "up two tip", tone: "purple", label: "extra", out: 1.7 },
+      ],
+      alt: "The Sun, and the Earth below it at two noons in a row. At the first noon an arrow on the Earth points straight up to the Sun. Then the Earth has moved on to the right, and the Sun stands up to the left. So the arrow has turned once around and then a little extra to the left.",
+      rough: "The way of one day around the Sun is drawn much too long.",
+    } },
     { kind: "work", title: "The Earth is the one that wanders", body: ["Then clocks were built that agreed with each other better than with the Earth. Who was wrong, the clocks or the Earth?"], lines: [
       { do: "The Moon and planets run ahead, all in step", why: "They too seemed to be early, measured by the turning Earth. Think of a watch that runs slow. Every train seems to come early, and all of them by the same amount. You would not blame the trains. So the simplest reading is that the Earth is the one that wanders." },
       { do: "Through the year: 0.001 s", why: "We even know why it does. Winds and seasons change the length of the day by about a thousandth of a second." },
@@ -139,22 +192,43 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "A second made of swings", body: [
       "So the second is now defined by an atom. An atom of cesium can be made to flip by radio waves of just one frequency, and one second is 9,192,631,770 swings of that wave.",
-      "What flips? The nucleus of the atom and its outermost electron each act like a tiny magnet. They can point the same way or opposite ways, and to turn the one state into the other takes a certain small energy. A wave brings its energy in packets of h × f, where f is the frequency. So only one frequency brings the right packets.",
+      "What flips? The nucleus of the atom and its outermost electron each act like a tiny magnet. They can point the same way or opposite ways, as on the two sides of the sketch, and to turn the one state into the other takes a certain small energy. A wave brings its energy in packets of h × f, where f is the frequency. So only one frequency brings the right packets.",
       "To use it, you send radio waves at a cloud of cesium atoms and tune the frequency until the most of them flip. Now the wave is right, and you count its swings. The odd number was chosen so that the new second is as long as the old one.",
       "All cesium atoms are the same, anywhere, and they do not wear out. The best atomic clocks today would drift by less than a second in the whole age of the universe. (These use other atoms, and light in place of radio waves, because light swings even faster.)",
-    ] },
+    ], sketch: { after: 2, kind: "free", shows: "A cesium atom in its two states, with an arrow for the nucleus in the middle and one for the outermost electron", points: { one: [0, 0], two: [7.4, 0] },
+      parts: [
+        { circle: "one", r: 1.8, tone: "quiet", fill: true, weight: "none" }, { arrow: [[0, -0.65], [0, 0.65]], tone: "orange", weight: "thick" }, { text: "nucleus", at: [0, -2.35], tone: "orange" }, { arrow: [[1.15, -0.65], [1.15, 0.65]], tone: "blue", weight: "thick" }, { text: "electron", at: [1.15, 2.35], tone: "blue" },
+        { wave: [[2.6, 0], [4.9, 0]], tip: true, tone: "gold", label: "h f", side: "above" },
+        { circle: "two", r: 1.8, tone: "quiet", fill: true, weight: "none" }, { arrow: [[7.4, -0.65], [7.4, 0.65]], tone: "orange", weight: "thick" }, { arrow: [[8.55, 0.65], [8.55, -0.65]], tone: "blue", weight: "thick" },
+      ],
+      alt: "A cesium atom in its two states. On the left the arrow of the nucleus and the arrow of the outermost electron point the same way. A wave that brings the packet h f leads to the state on the right. There the arrow of the electron points the opposite way.",
+    } },
     { kind: "read", title: "Distances you cannot walk", body: [
       "Hold up a finger and look with one eye, then the other. The finger seems to jump against the background. The closer it is, the bigger the jump. This shift is called parallax. With the shift and the distance between your eyes, you can work out how far away the finger is.",
-      "All you need is a triangle. Its short side runs from one eye to the other, and its far tip is the finger. You know its short side, the distance between the two places you look from, and you measure the angle at the far tip.",
-      "How can you measure an angle at the finger when your eyes are not there? Draw the line from each eye to the finger, and on to the far background. The two lines cross at the finger, like the blades of open scissors. Behind the crossing they open by the same angle as in front of it. And the background is so much farther away than the finger that the angle looks the same from your eyes as from the finger. So the jump that you see against a far background, in degrees, is the angle at the tip.",
-    ] },
-    { kind: "work", title: "From the angle to the distance", body: ["We know the short side, and the angle at the tip is 1 degree. How far away is the tip?"], lines: [
-      { do: "the whole way around = 2π × distance", why: "Imagine a big circle around that tip, passing through the two places. From its middle to its edge it is just the distance that we want. Straight across is twice that, and around a circle it is π times as far as straight across, with π about 3.14." },
-      { do: "one degree of it = 2π / 360 × distance", why: "The whole way around makes 360 degrees, and every degree gets an equal piece of the circle." },
-      { do: "2π / 360 = 6.28 / 360 = 1 / 57", why: "Turn it over: 360 / 6.28 is about 57. So one degree of the circle is one part in 57 of the distance.", ask: "One part in how many is that?" },
-      { do: "short side ≈ this piece of the circle", why: "When the angle is small, the short side is as good as that bit of circle. The one is straight and the other a little bent, but at 1 degree their lengths differ by only 1 part in 80,000." },
-      { do: "at 1 degree: distance = 57 × short side", why: "That gives a handy rule: at 1 degree, the thing is 57 times as far away as the short side is long." },
-      { do: "distance = 57 × short side / angle", why: "At half a degree it is twice 57 times. The same short side now covers only half as much of the circle, so the circle must be twice as large. So divide by the angle in degrees.", ask: "And if the angle is only half a degree? Is the thing nearer or farther?" },
+      "All you need is a triangle. You know its short side (orange in the sketch), the distance between the two places you look from. And you measure the angle at the far tip, where the finger is.",
+      "How can you measure an angle at the finger when your eyes are not there? Follow the two blue lines, from each eye to the finger and on to the far background. They cross like the blades of open scissors, and behind the crossing they open by the same angle as in front of it (both are purple). And the background is so much farther away than the finger that the angle looks the same from your eyes as from the finger. So the jump that you see against a far background, in degrees, is the angle at the tip.",
+    ], sketch: { after: 3, kind: "free", shows: "Two eyes on the left, one above the other, a finger in the middle and the background on the right. The line from each eye to the finger goes on to the background, so the two lines cross at the finger", points: { eye1: [0, 1.3], eye2: [0, -1.3], finger: [3.6, 0], seen1: [7.4, -1.372], seen2: [7.4, 1.372] },
+      parts: [
+        { ground: [[7.4, -2.1], [7.4, 2.1]] }, { line: "eye1 seen1", tone: "blue" }, { line: "eye2 seen2", tone: "blue" }, { line: "eye1 eye2", tone: "orange", weight: "thick", label: "short side", side: "right" },
+        { thing: "eye", at: [-0.45, 1.3], size: 0.8 }, { thing: "eye", at: [-0.45, -1.3], size: 0.8 }, { angle: "eye1 finger eye2", tone: "purple", out: 1.2 }, { angle: "seen1 finger seen2", tone: "purple", out: 1.2 },
+        { dot: "finger", size: 1.6, label: "finger", side: "above" }, { span: "seen1 seen2", away: 14, tone: "ink", label: "jump", side: "left" },
+      ],
+      alt: "Two eyes on the left, one above the other, a finger in the middle and the background on the right. The short side of a triangle joins the eyes, and its tip is the finger. The line from each eye to the finger goes on to the background. The two lines cross at the finger, with the same angle in front of it and behind it, and where they meet the background they are the jump apart.",
+    } },
+    { kind: "work", title: "From the angle to the distance", body: ["We know the short side, and the angle at the tip is 1 degree. How far away is the tip?"], sketch: { after: 1, kind: "free", shows: "A circle around the far tip, through the two places we look from. The two places are joined by a straight line and by a piece of the circle", points: { tip: [0, 0], one: [2.82, 1.03], two: [2.82, -1.03] },
+      parts: [
+        { circle: "tip", r: 3, tone: "gold", name: "circle" }, { line: "tip one", tone: "blue", label: "distance", name: "distance" }, { line: "tip two", tone: "blue", name: "distance" }, { angle: "one tip two", label: "1°", name: "angle" },
+        { arc: "tip", r: 3, from: -20, to: 20, tone: "gold", weight: "thick", name: "piece" }, { line: "one two", tone: "orange", weight: "thick", name: "side" }, { text: "short\nside", at: [3.72, 0], tone: "orange", name: "side" }, { dot: "tip", label: "tip", side: "left" },
+      ],
+      alt: "A circle around the far tip. Two lines, each as long as the distance, run from the tip to the two places on the circle, 1 degree apart. The places are joined by the short side, which is straight, and by a piece of the circle, which is a little bent.",
+      rough: "The angle of 1 degree is drawn much too large.",
+    }, lines: [
+      { do: "the whole way around = 2π × distance", why: "Imagine a big circle around that tip, passing through the two places. From its middle to its edge it is just the distance that we want. Straight across is twice that, and around a circle it is π times as far as straight across, with π about 3.14.", point: ["circle", "tip", "distance"] },
+      { do: "one degree of it = 2π / 360 × distance", why: "The whole way around makes 360 degrees, and every degree gets an equal piece of the circle.", point: ["piece", "angle"] },
+      { do: "2π / 360 = 6.28 / 360 = 1 / 57", why: "Turn it over: 360 / 6.28 is about 57. So one degree of the circle is one part in 57 of the distance.", ask: "One part in how many is that?", point: ["piece", "distance"] },
+      { do: "short side ≈ this piece of the circle", why: "When the angle is small, the short side is as good as that bit of circle. The one is straight and the other a little bent, but at 1 degree their lengths differ by only 1 part in 80,000.", point: ["side", "piece"] },
+      { do: "at 1 degree: distance = 57 × short side", why: "That gives a handy rule: at 1 degree, the thing is 57 times as far away as the short side is long.", point: ["distance", "side"] },
+      { do: "distance = 57 × short side / angle", why: "At half a degree it is twice 57 times. The same short side now covers only half as much of the circle, so the circle must be twice as large. So divide by the angle in degrees.", ask: "And if the angle is only half a degree? Is the thing nearer or farther?", point: ["distance", "side", "angle"] },
     ], end: "Try it on the finger. Your eyes are about 6.3 cm apart. If the finger jumps by 6 degrees, it is 57 × 6.3 / 6 = 60 cm away, an arm's length." },
     { kind: "number", question: "Two observers 6,700 km apart look at the Moon at the same moment. They see it shifted by 1 degree against the stars. How far away is the Moon?", answer: 382000, unit: "km", hint: "One degree means the distance is about 57 times the short side of the triangle.", why: "57 × 6,700 is about 382,000 km. The Moon's average distance is 384,400 km." },
     { kind: "read", title: "Can we trust the triangle out there?", body: [
@@ -168,21 +242,39 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Going deeper: a map drawn from one angle", body: [
       "Venus circles the Sun inside our own path, so we never see it far from the Sun in the sky. The widest angle between them is about 46 degrees.",
-      "Now draw this on paper. Mark the Sun and the Earth, any distance apart. From the Earth draw a line that makes 46 degrees with the line to the Sun. The path of Venus is the circle around the Sun that just touches this line, for Venus is never seen farther out than that. Measure the circle, and its radius comes out 0.72 times the distance between Earth and Sun. The other planets take their places in similar ways.",
-    ] },
-    { kind: "work", title: "Going deeper: one echo from Venus", body: ["When Venus passed between us and the Sun, the echo came back after about 280 seconds. How far away is the Sun?"], lines: [
-      { do: "280 / 2 = 140 s", why: "The radio waves went there and came back. So one way took half of the time." },
-      { do: "300,000 × 140 = 42 million km", why: "Radio waves go at the speed of light, 300,000 km every second. Speed times time gives the distance to Venus." },
-      { do: "1 − 0.72 = 0.28", why: "Now the map. Call the distance from the Earth to the Sun 1. Venus stands on the line between them, 0.72 from the Sun. What is left is the distance from us to Venus.", ask: "On the map Venus is 0.72 from the Sun and we are 1 from the Sun. How far apart are we when Venus is right between?" },
-      { do: "42 million / 0.28 = 150 million km", why: "So 0.28 of the whole way is 42 million km. Dividing by 0.28 gives the whole way. Check: 0.28 × 150 = 42." },
+      "Now draw this on paper. Mark the Sun and the Earth, any distance apart. From the Earth draw a line that makes 46 degrees with the line to the Sun, the blue one in the sketch. The path of Venus is the circle around the Sun that just touches this line, for Venus is never seen farther out than that. Measure the circle, and its radius comes out 0.72 times the distance between Earth and Sun. The other planets take their places in similar ways.",
+    ], sketch: { after: 2, kind: "free", shows: "The Sun with the circle of Venus around it, and the Earth outside of the circle. A line from the Earth just touches the circle, and there stands Venus", points: { sun: [0, 0], earth: [1, 0], venus: [0.5179, 0.5002], beyond: [0.1564, 0.8753] },
+      parts: [
+        { circle: "sun", r: 0.72, tone: "gold" }, { line: "sun earth", label: "1", side: "below" }, { line: "earth beyond", tone: "blue" }, { line: "sun venus", tone: "orange", label: "0.72" }, { angle: "sun earth venus", label: "46°" },
+        { thing: "sun", at: "sun", size: 0.22, label: "Sun", side: "below" }, { thing: "planet", at: "earth", size: 0.13, label: "Earth", side: "below" }, { dot: "venus", size: 1.8, tone: "orange", label: "Venus", side: "above" },
+      ],
+    } },
+    { kind: "work", title: "Going deeper: one echo from Venus", body: ["When Venus passed between us and the Sun, the echo came back after about 280 seconds. How far away is the Sun?"], sketch: { after: 1, kind: "free", shows: "Sun, Venus and Earth in one line, with Venus between the other two", points: { sun: [0, 0], venus: [0.72, 0], earth: [1, 0] },
+      parts: [
+        { line: "sun earth", tone: "quiet", dash: true }, { thing: "sun", at: "sun", size: 0.13 }, { text: "Sun", at: [0, 0.145] }, { dot: "venus", size: 2.4, tone: "orange", label: "Venus", side: "above" }, { thing: "planet", at: "earth", size: 0.1, label: "Earth", side: "above" },
+        { arrow: [[0.97, -0.09], [0.75, -0.09]], tone: "blue", name: "echo" }, { arrow: [[0.75, -0.14], [0.97, -0.14]], tone: "blue", name: "echo" },
+        { span: [[0, -0.24], [0.72, -0.24]], tone: "ink", label: "0.72", side: "below", name: "map" }, { span: [[0.72, -0.24], [1, -0.24]], tone: "orange", label: "0.28", side: "below", name: "gap" }, { span: [[0, -0.42], [1, -0.42]], tone: "ink", label: "1", side: "below", name: "all" },
+      ],
+    }, lines: [
+      { do: "280 / 2 = 140 s", why: "The radio waves went there and came back. So one way took half of the time.", point: ["echo"] },
+      { do: "300,000 × 140 = 42 million km", why: "Radio waves go at the speed of light, 300,000 km every second. Speed times time gives the distance to Venus.", point: ["echo"] },
+      { do: "1 − 0.72 = 0.28", why: "Now the map. Call the distance from the Earth to the Sun 1. Venus stands on the line between them, 0.72 from the Sun. What is left is the distance from us to Venus.", ask: "On the map Venus is 0.72 from the Sun and we are 1 from the Sun. How far apart are we when Venus is right between?", point: ["all", "map", "+gap"] },
+      { do: "42 million / 0.28 = 150 million km", why: "So 0.28 of the whole way is 42 million km. Dividing by 0.28 gives the whole way. Check: 0.28 × 150 = 42.", point: ["gap", "all"] },
     ], end: "This also shows why the triangle was no help with the Sun. Swap angle and distance in our rule, and for the width of the Earth, 12,700 km, you get 57 × 12,700 / 150 million = 0.005 degrees." },
     { kind: "work", title: "The nearest star", body: [
       "Now the Earth's orbit itself can be the short side of the triangle. Astronomers look at a star, wait six months until we are on the other side of the Sun, and look again.",
       "Even the nearest star beyond the Sun shifts by only 0.00043 degrees, the width of a coin seen from 3 km away. How far away is it?",
-    ], lines: [
-      { do: "short side = 2 × 150 = 300 million km", why: "We look first from one side of the Sun and then from the other. So the two places are twice as far apart as the Earth is from the Sun." },
-      { do: "57 × 300 million / 0.00043 ≈ 4 × 10¹³ km", why: "Put that through the rule: 57 times the short side, divided by the angle in degrees. 57 × 300 million is about 17,000 million, which is 1.7 × 10¹⁰, and the angle is 4.3 × 10⁻⁴. Then 1.7 / 4.3 is about 0.4, and 10 − (−4) = 14. And 0.4 × 10¹⁴ is 4 × 10¹³." },
-      { do: "4 × 10¹³ / 300,000 = 1.33 × 10⁸ s", why: "Nobody can picture so many kilometers. So we ask how long light needs for them, at 300,000 or 3 × 10⁵ km every second. Then 4 / 3 = 1.33, and 13 − 5 = 8." },
+    ], sketch: { after: 1, kind: "free", shows: "The path of the Earth around the Sun, seen at a slant, with the Earth at two opposite places. From each of them a line leads to the same star, far to the right", points: { sun: [0, 0], one: [0, 1.5], two: [0, -1.5], star: [8, 0] },
+      parts: [
+        { circle: "sun", r: [0.6, 1.5], dash: true, tone: "quiet", name: "orbit" }, { line: "one star", tone: "blue", name: "way" }, { line: "two star", tone: "blue", name: "way" }, { line: "one two", tone: "orange", weight: "thick", name: "side" }, { angle: "one star two", tone: "purple", name: "angle", out: 1.3 },
+        { thing: "sun", at: "sun", size: 0.7 }, { thing: "planet", at: "one", size: 0.5, label: "today", side: "above" }, { thing: "planet", at: "two", size: 0.5, label: "in six months", side: "below" }, { dot: "star", tone: "gold", size: 1.8, label: "star", side: "above" }, { text: "300 million km", at: [2.5, 0], tone: "orange", name: "km" },
+      ],
+      alt: "The path of the Earth around the Sun, seen at a slant, with the Earth at two opposite places, today and in six months. The line between them is the short side of a triangle. Its tip is the star, far to the right.",
+      rough: "The star is drawn much too near.",
+    }, lines: [
+      { do: "short side = 2 × 150 = 300 million km", why: "We look first from one side of the Sun and then from the other. So the two places are twice as far apart as the Earth is from the Sun.", point: ["side", "+km"] },
+      { do: "57 × 300 million / 0.00043 ≈ 4 × 10¹³ km", why: "Put that through the rule: 57 times the short side, divided by the angle in degrees. 57 × 300 million is about 17,000 million, which is 1.7 × 10¹⁰, and the angle is 4.3 × 10⁻⁴. Then 1.7 / 4.3 is about 0.4, and 10 − (−4) = 14. And 0.4 × 10¹⁴ is 4 × 10¹³.", point: ["side", "km", "angle"] },
+      { do: "4 × 10¹³ / 300,000 = 1.33 × 10⁸ s", why: "Nobody can picture so many kilometers. So we ask how long light needs for them, at 300,000 or 3 × 10⁵ km every second. Then 4 / 3 = 1.33, and 13 − 5 = 8.", point: ["way"] },
       { do: "1.33 × 10⁸ / (3.15 × 10⁷) = 4.2 years", why: "A year has about 365 × 86,400 seconds, which is 3.15 × 10⁷. Now 1.33 / 3.15 = 0.42, and 10⁸ / 10⁷ = 10. Light needs 4.2 years for that, so we say the star is 4.2 light-years away." },
     ], end: "A light-year is a distance and not a time: the way that light goes in one year, about 9.5 trillion km." },
     { kind: "ask", question: "Star A shifts twice as much as star B over six months. Which is closer?", answer: 0, options: [
@@ -196,9 +288,9 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "When the triangle gets too thin", body: [
       "Stars in other galaxies are too far to show a shift you could use. Then we use brightness. Light spreads out as it travels. Cut a square hole in a card and hold it in front of a small lamp. On a wall 1 meter from the lamp the light makes a square, say 1 meter wide. Move the wall to 2 meters, and the square is twice as wide and also twice as high.",
-      "So at twice the distance the same light covers four times the area. Each bit of the wall gets only a quarter of it. The same happens with a star: at twice the distance the star looks a quarter as bright. At three times the distance the area is 3 × 3 = 9 times as large, and the star looks a ninth as bright.",
+      "So at twice the distance the same light covers four times the area, the four blue squares in the sketch. Each bit of the wall gets only a quarter of it. The same happens with a star: at twice the distance the star looks a quarter as bright. At three times the distance the area is 3 × 3 = 9 times as large, and the star looks a ninth as bright.",
       "If you know how bright a star really is, how bright it looks tells you how far away it is.",
-    ] },
+    ], sketch: { after: 2, kind: "spread", labels: { source: "lamp", near: "1 m", far: "2 m" } } },
     { kind: "work", title: "The fainter twin", body: ["Two stars really give out the same light. One is 10 light-years away. The other looks 25 times fainter. How far away is it?"], lines: [
       { do: "25 times fainter = 25 times the area", why: "If 25 times less light arrives at each spot, it must have been spread over an area 25 times as large." },
       { do: "5 × 5 = 25, so it is 5 times as far", why: "At 5 times the distance the light covers 5 times the width and 5 times the height.", ask: "How many times as far away must it be, so that the area is 25 times as large?" },
@@ -211,21 +303,43 @@ export const LESSON: Lesson = {
     ] },
     { kind: "number", question: "Two stars are of exactly the same type. The near one is 8 light-years away. The other looks 900 times fainter. How far away is it?", answer: 240, unit: "light-years", hint: "Brightness falls as the distance squared. Which number times itself is 900?", why: "30 × 30 = 900, so it is 30 times farther: 30 × 8 = 240 light-years. This assumes that no dust dims the light on the way, which has to be checked." },
     { kind: "read", title: "Our own address", body: [
-      "Brightness also told us our own address. Round swarms of stars surround our galaxy, some with hundreds of thousands of stars each, and pulsing stars among them give their distance. When you mark all the swarms on a map, they do not lie around us. They crowd around a point some 26,000 light-years from here.",
+      "Brightness also told us our own address. Round swarms of stars surround our galaxy, some with hundreds of thousands of stars each, and pulsing stars among them give their distance. Mark them all on a map, as in the sketch. It shows our galaxy from the side, a thin blue disc, and each gold dot is a swarm. The swarms do not lie around us. They crowd around a point some 26,000 light-years from here.",
       "What is at that point? The swarms are held by the pull of the whole galaxy, and they circle around its middle. So that point is the middle, and we live far out from it.",
-    ] },
-    { kind: "work", title: "Climbing a ladder", body: ["So we climb a ladder, each method checked against the one below. Let us climb it once from the ground."], lines: [
-      { do: "Triangles reach the near stars", why: "This is the lowest rung. It also tells us how bright each kind of star really is." },
-      { do: "Bright and pulsing stars reach the nearest galaxies", why: "We know their true brightness from the rung below. So how bright they look gives the distance." },
-      { do: "The size of a galaxy reaches farther", why: "For other galaxies there is a rougher trick too. Those of one kind are about equally large, so one that looks ten times smaller is about ten times farther away. That is the triangle again, this time with its short side out there." },
-      { do: "Stretched light reaches farthest", why: "Farther still, light arrives stretched to longer, redder waves, and the farther the galaxy, the more it is stretched. While the light is on its way, the space between that galaxy and us grows, and the wave grows with it. The nearest galaxies set the scale for this." },
-      { do: "An error low down shifts everything above it", why: "The pulsing stars are set by the near stars, and the galaxies by the pulsing stars. So all of them come out 5% too close as well. Astronomers still argue about the top rungs.", ask: "Suppose the triangles put all near stars 5% too close. What happens to the distances of the galaxies?" },
+    ], sketch: { after: 2, kind: "free", shows: "Our galaxy from the side, as a thin disc that is thicker in the middle, with its swarms of stars as dots. They crowd around the middle of the disc on all sides, and we are far to the left of it", points: { we: [-2.6, 0], middle: [0, 0] },
+      parts: [
+        { line: [[-5, 0], [-3.2, 0.15], [-1.4, 0.24], [-0.7, 0.55], [0, 0.68], [0.7, 0.55], [1.4, 0.24], [3.2, 0.15], [5, 0], [3.2, -0.15], [1.4, -0.24], [0.7, -0.55], [0, -0.68], [-0.7, -0.55], [-1.4, -0.24], [-3.2, -0.15], [-5, 0]], closed: true, smooth: true, fill: true, tone: "blue", weight: "thin" },
+        { dot: [0.51, 0.13], tone: "gold", size: 0.9 }, { dot: [0.67, -1.41], tone: "gold", size: 0.9 }, { dot: [-0.72, 0.12], tone: "gold", size: 0.9 }, { dot: [1.26, -1.1], tone: "gold", size: 0.9 }, { dot: [0.77, -0.3], tone: "gold", size: 0.9 }, { dot: [-1.24, 0.39], tone: "gold", size: 0.9 }, { dot: [-0.1, 1.03], tone: "gold", size: 0.9 }, { dot: [0.25, 0.93], tone: "gold", size: 0.9 }, { dot: [1.24, 0.81], tone: "gold", size: 0.9 }, { dot: [0.52, 1.73], tone: "gold", size: 0.9 }, { dot: [4.39, 0.78], tone: "gold", size: 0.9 }, { dot: [0.8, -1.05], tone: "gold", size: 0.9 }, { dot: [-1.5, 2.15], tone: "gold", size: 0.9 }, { dot: [-0.86, 1.53], tone: "gold", size: 0.9 }, { dot: [-1.41, -0.77], tone: "gold", size: 0.9 }, { dot: [-0.91, 0.82], tone: "gold", size: 0.9 }, { dot: [-0.23, -0.66], tone: "gold", size: 0.9 }, { dot: [-0.67, -0.9], tone: "gold", size: 0.9 }, { dot: [0.28, 0.5], tone: "gold", size: 0.9 }, { dot: [-1.19, -0.5], tone: "gold", size: 0.9 }, { dot: [-1.85, -0.71], tone: "gold", size: 0.9 }, { dot: [-1.55, 1.07], tone: "gold", size: 0.9 }, { dot: [-0.33, -1.53], tone: "gold", size: 0.9 }, { dot: [1.24, 1.25], tone: "gold", size: 0.9 }, { dot: [3.31, -0.06], tone: "gold", size: 0.9 }, { dot: [-1.18, -1.23], tone: "gold", size: 0.9 }, { dot: [-0.49, 0.43], tone: "gold", size: 0.9 }, { dot: [-0.12, 0.44], tone: "gold", size: 0.9 }, { dot: [0.3, -1], tone: "gold", size: 0.9 }, { dot: [-1.08, -2.22], tone: "gold", size: 0.9 }, { dot: [1.22, 0.2], tone: "gold", size: 0.9 }, { dot: [0.26, -0.37], tone: "gold", size: 0.9 }, { dot: [1.08, -1.84], tone: "gold", size: 0.9 }, { dot: [0.65, 2.35], tone: "gold", size: 0.9 }, { dot: [0.67, -0.73], tone: "gold", size: 0.9 }, { dot: [1.65, -1.25], tone: "gold", size: 0.9 }, { dot: [-0.7, 2.72], tone: "gold", size: 0.9 }, { dot: [-1.07, 0.01], tone: "gold", size: 0.9 }, { dot: [-0.47, -0.38], tone: "gold", size: 0.9 }, { dot: [-2.91, -1.84], tone: "gold", size: 0.9 },
+        { line: [[-2.6, 0], [-2.6, -3.3]], dash: true, tone: "purple" }, { line: [[0, 0], [0, -3.3]], dash: true, tone: "purple" }, { span: [[-2.6, -3.3], [0, -3.3]], label: "26,000 light-years", side: "below", tone: "purple" }, { dot: "middle", size: 1.5, tone: "ink" }, { dot: "we", size: 1.7, tone: "orange", name: "we" }, { text: "we are here", at: [-3.5, 0.62], tone: "orange", name: "we" },
+      ],
+    } },
+    { kind: "work", title: "Climbing a ladder", body: ["So we climb a ladder, each method checked against the one below. Let us climb it once from the ground."], sketch: { after: 1, kind: "free", shows: "A ladder with four rungs, one for each method", parts: [
+        { line: [[-0.15, 0.7], [2.15, 0.7]], weight: "thick", tone: "blue", label: "triangles", side: "right", name: "one" }, { line: [[-0.15, 2.5], [2.15, 2.5]], weight: "thick", tone: "blue", label: "brightness", side: "right", name: "two" }, { line: [[-0.15, 4.3], [2.15, 4.3]], weight: "thick", tone: "blue", label: "size of a galaxy", side: "right", name: "three" }, { line: [[-0.15, 6.1], [2.15, 6.1]], weight: "thick", tone: "blue", label: "stretched light", side: "right", name: "four" },
+        { line: [[0, -0.5], [0, 6.8]], weight: "thick", name: "ladder" }, { line: [[2, -0.5], [2, 6.8]], weight: "thick", name: "ladder" }, { ground: [[-1.9, -0.5], [2.9, -0.5]] },
+        { arrow: [[-0.8, 0.7], [-0.8, 6.1]], tone: "orange", label: "error", side: "left", name: "error" },
+      ],
+      alt: "A ladder with four rungs. From the bottom: triangles for the near stars, brightness for the nearest galaxies, the size of a galaxy for those farther out, and stretched light for the farthest. An arrow beside the ladder shows that an error on the lowest rung goes up to all the others.",
+    }, lines: [
+      { do: "Triangles reach the near stars", why: "This is the lowest rung. It also tells us how bright each kind of star really is.", point: ["+one"] },
+      { do: "Bright and pulsing stars reach the nearest galaxies", why: "We know their true brightness from the rung below. So how bright they look gives the distance.", point: ["one", "+two"] },
+      { do: "The size of a galaxy reaches farther", why: "For other galaxies there is a rougher trick too. Those of one kind are about equally large, so one that looks ten times smaller is about ten times farther away. That is the triangle again, this time with its short side out there.", point: ["+three"] },
+      { do: "Stretched light reaches farthest", why: "Farther still, light arrives stretched to longer, redder waves, and the farther the galaxy, the more it is stretched. While the light is on its way, the space between that galaxy and us grows, and the wave grows with it. The nearest galaxies set the scale for this.", point: ["two", "+four"] },
+      { do: "An error low down shifts everything above it", why: "The pulsing stars are set by the near stars, and the galaxies by the pulsing stars. So all of them come out 5% too close as well. Astronomers still argue about the top rungs.", ask: "Suppose the triangles put all near stars 5% too close. What happens to the distances of the galaxies?", point: ["one", "two", "three", "four", "+error"] },
     ], end: "And where does it lead? Our galaxy is about 100,000 light-years across, the next large one is 2.5 million light-years away, and the farthest things we can see are at something like 10²⁶ meters. A light-year is about 10¹⁶ meters, so that is some 10¹⁰ light-years, ten billion." },
     { kind: "read", title: "Down to the atom", body: [
       "Now go the other way. Divide a millimeter into a thousand parts and you need a microscope. Divide again and an ordinary microscope fails, however good its glass is.",
-      "Waves cannot show details much smaller than their own length, just as a long ocean swell rolls past a thin post without noticing it. Behind a large ship the water is calm, so the waves carry a sign that something is there. Behind the post they look as if there had been nothing at all. Whoever sees only the waves cannot know about the post.",
+      "Waves cannot show details much smaller than their own length, just as a long ocean swell rolls past a thin post without noticing it. Behind a large ship the water is calm, so the waves carry a sign that something is there. Behind the post they look as if there had been nothing at all. The sketch shows both from above. Whoever sees only the waves cannot know about the post.",
       "Seeing works like that. The light that comes from a thing into your eye must have been changed by it. Light waves are about half a thousandth of a millimeter long. An atom is thousands of times smaller, and light rolls over it like the swell over the post.",
-    ] },
+    ], sketch: { after: 2, kind: "pair", names: ["A large ship", "A thin post"],
+      left: { kind: "free", shows: "Crests come from the left, seen from above. A ship lies across their way, and behind it the crests are missing", parts: [
+        { line: [[-2.1, -2.3], [-2.1, 2.3]], tone: "blue" }, { line: [[-1.5, -2.3], [-1.5, 2.3]], tone: "blue" }, { line: [[-0.9, -2.3], [-0.9, 2.3]], tone: "blue" }, { line: [[-0.3, -2.3], [-0.3, 2.3]], tone: "blue" },
+        { line: [[0.9, 1.25], [0.9, 2.3]], tone: "blue" }, { line: [[0.9, -2.3], [0.9, -1.25]], tone: "blue" }, { line: [[1.5, 1.25], [1.5, 2.3]], tone: "blue" }, { line: [[1.5, -2.3], [1.5, -1.25]], tone: "blue" }, { line: [[2.1, 1.25], [2.1, 2.3]], tone: "blue" }, { line: [[2.1, -2.3], [2.1, -1.25]], tone: "blue" }, { line: [[2.7, 1.25], [2.7, 2.3]], tone: "blue" }, { line: [[2.7, -2.3], [2.7, -1.25]], tone: "blue" },
+        { line: [[0.3, -1.4], [0.02, -0.8], [0.02, 1.1], [0.58, 1.1], [0.58, -0.8]], closed: true, fill: true, tone: "orange" }, { text: "calm", at: [1.8, 0] }, { arrow: [[-2.1, -2.75], [-0.6, -2.75]], weight: "thin", label: "swell", side: "right" },
+      ] },
+      right: { kind: "free", shows: "The same crests come to a thin post. Behind it they go on as if nothing had been there", parts: [
+        { line: [[-2.1, -2.3], [-2.1, 2.3]], tone: "blue" }, { line: [[-1.5, -2.3], [-1.5, 2.3]], tone: "blue" }, { line: [[-0.9, -2.3], [-0.9, 2.3]], tone: "blue" }, { line: [[-0.3, -2.3], [-0.3, 2.3]], tone: "blue" }, { line: [[0.3, -2.3], [0.3, 2.3]], tone: "blue" }, { line: [[0.9, -2.3], [0.9, 2.3]], tone: "blue" }, { line: [[1.5, -2.3], [1.5, 2.3]], tone: "blue" }, { line: [[2.1, -2.3], [2.1, 2.3]], tone: "blue" }, { line: [[2.7, -2.3], [2.7, 2.3]], tone: "blue" },
+        { dot: [0.6, 0], size: 1.3, tone: "orange" }, { arrow: [[-2.1, -2.75], [-0.6, -2.75]], weight: "thin", label: "swell", side: "right" },
+      ] },
+    } },
     { kind: "read", title: "Finer waves", body: [
       "So use shorter waves. X-rays can be about as short as an atom is wide. Sent through a crystal, where atoms stand in even rows, they come out in a pattern of spots, and from the angles of the spots we work out the spacing of the rows.",
       "How can an angle tell a spacing? Every row sends a small part of the wave off to the side. Only in a few directions do all these parts arrive crest upon crest, and there you find a spot. The closer the rows are together, the wider apart are these directions. The lesson on diffraction works this out.",
@@ -235,8 +349,14 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Measuring by blind shooting", body: [
       "The nucleus in the middle of an atom is smaller again, by ten thousand times or more. No picture shows it. How can you size something like that?",
       "Think of coins stuck to a wall behind a thin curtain. You cannot see them, but you can throw darts at random. At random means that every spot on the wall is equally likely to be hit. When a dart meets metal, it clinks.",
-      "Suppose half of the wall were covered with coins. Then about half of the darts would clink. If a tenth is covered, a tenth of them will. So the share of darts that hit tells you what share of the wall is metal. You only have to count.",
-    ] },
+      "Suppose half of the wall were covered with coins. Then about half of the darts would clink. If a tenth is covered, a tenth of them will. In the sketch 40 darts were thrown at such a wall, and 4 of them (orange) hit a coin. So the share of darts that hit tells you what share of the wall is metal. You only have to count.",
+    ], sketch: { after: 3, kind: "free", shows: "A wall with 8 coins on it that cover a tenth of it, and the marks of 40 darts, spread at random. Four of them are on a coin", parts: [
+        { line: [[0, 0], [10, 0], [10, 6], [0, 6]], closed: true, fill: true, tone: "quiet" },
+        { circle: [1.3, 4.7], r: 0.489, fill: true, tone: "gold", weight: "thin" }, { circle: [3.1, 1.1], r: 0.489, fill: true, tone: "gold", weight: "thin" }, { circle: [4.3, 4.9], r: 0.489, fill: true, tone: "gold", weight: "thin" }, { circle: [5.3, 2.7], r: 0.489, fill: true, tone: "gold", weight: "thin" }, { circle: [7.1, 0.9], r: 0.489, fill: true, tone: "gold", weight: "thin" }, { circle: [7.5, 4.5], r: 0.489, fill: true, tone: "gold", weight: "thin" }, { circle: [9.1, 2.8], r: 0.489, fill: true, tone: "gold", weight: "thin" }, { circle: [1.5, 2.3], r: 0.489, fill: true, tone: "gold", weight: "thin" },
+        { dot: [1.82, 4.04], size: 0.75, tone: "blue" }, { dot: [6.28, 2.89], size: 0.75, tone: "blue" }, { dot: [2.3, 4.61], size: 0.75, tone: "blue" }, { dot: [7.92, 3.07], size: 0.75, tone: "blue" }, { dot: [5.05, 1.55], size: 0.75, tone: "blue" }, { dot: [0.28, 2.29], size: 0.75, tone: "blue" }, { dot: [5.81, 0.63], size: 0.75, tone: "blue" }, { dot: [7.79, 1.53], size: 0.75, tone: "blue" }, { dot: [2.46, 0.48], size: 0.75, tone: "blue" }, { dot: [9.73, 4.31], size: 0.75, tone: "blue" }, { dot: [8.56, 3.64], size: 0.75, tone: "blue" }, { dot: [4.98, 0.89], size: 0.75, tone: "blue" }, { dot: [1.44, 5.35], size: 0.75, tone: "blue" }, { dot: [4.55, 3.29], size: 0.75, tone: "blue" }, { dot: [3.51, 2.92], size: 0.75, tone: "blue" }, { dot: [8.48, 1.54], size: 0.75, tone: "blue" }, { dot: [9.45, 5.17], size: 0.75, tone: "blue" }, { dot: [5.77, 4.26], size: 0.75, tone: "blue" }, { dot: [4.14, 2.26], size: 0.75, tone: "blue" }, { dot: [9.7, 2.38], size: 0.75, tone: "blue" }, { dot: [0.5, 0.76], size: 0.75, tone: "blue" }, { dot: [7.07, 5.71], size: 0.75, tone: "blue" }, { dot: [2.36, 3.6], size: 0.75, tone: "blue" }, { dot: [5.54, 3.67], size: 0.75, tone: "blue" }, { dot: [1.97, 1.19], size: 0.75, tone: "blue" }, { dot: [3.56, 5.35], size: 0.75, tone: "blue" }, { dot: [3.54, 3.53], size: 0.75, tone: "blue" }, { dot: [7.63, 2.31], size: 0.75, tone: "blue" }, { dot: [6.74, 3.97], size: 0.75, tone: "blue" }, { dot: [8.79, 5.52], size: 0.75, tone: "blue" }, { dot: [4.12, 5.69], size: 0.75, tone: "blue" }, { dot: [9.38, 3.5], size: 0.75, tone: "blue" }, { dot: [3.82, 1.61], size: 0.75, tone: "blue" }, { dot: [8.2, 0.54], size: 0.75, tone: "blue" }, { dot: [2.7, 1.84], size: 0.75, tone: "blue" }, { dot: [4.24, 1.19], size: 0.75, tone: "blue" },
+        { dot: [3.25, 1.3], size: 1.1, tone: "orange" }, { dot: [7.3, 4.35], size: 1.1, tone: "orange" }, { dot: [5.15, 2.45], size: 1.1, tone: "orange" }, { dot: [1.2, 4.95], size: 1.1, tone: "orange" },
+      ],
+    } },
     { kind: "work", title: "The size of a hidden coin", body: ["Say the wall has 20,000 cm² and you know that there are 40 coins. You throw many darts, and 1 dart in 100 hits metal. How large is one coin?"], lines: [
       { do: "20,000 / 100 = 200 cm²", why: "If 1 dart in 100 hits metal, the coins cover 1 part in 100 of the wall, which is 200 cm². That is all of them together." },
       { do: "200 / 40 = 5 cm²", why: "The 40 coins share it evenly, so each has 5 cm². You have measured a coin that you never saw." },
@@ -261,10 +381,23 @@ export const LESSON: Lesson = {
       "And note what we have measured: the size as felt by the particle we throw. Another kind of particle may find a somewhat different size. A neutrino hardly feels a nucleus at all and nearly always goes through as if nothing were there. For it the target is almost zero. At this scale that is what “size” means.",
     ] },
     { kind: "read", title: "The whole range", body: [
-      "Put the lengths in a row, in meters. A nucleus is about 10⁻¹⁵, an atom 10⁻¹⁰, a living cell 10⁻⁵. You are about 1. The Earth is 10⁷ across, the Sun is 10¹¹ away, the nearest other star 4 × 10¹⁶. (We found 4 × 10¹³ km, and each kilometer is 10³ meters.) Our galaxy is about 10²¹ across, and we can see to something like 10²⁶.",
+      "Put the lengths in a row, in meters. On the ruler in the sketch, ten times larger is always the same small step up. A nucleus is about 10⁻¹⁵, an atom 10⁻¹⁰, a living cell 10⁻⁵. You are about 1. The Earth is 10⁷ across, the Sun is 10¹¹ away, the nearest other star 4 × 10¹⁶. (We found 4 × 10¹³ km, and each kilometer is 10³ meters.) Our galaxy is about 10²¹ across, and we can see to something like 10²⁶.",
       "Do the same for times, in seconds. Light crosses a nucleus in about 10⁻²³. One swing of a wave of light takes about 10⁻¹⁵, a heartbeat about 1. A day is 10⁵ and a year is 3 × 10⁷. The universe is 4 × 10¹⁷ seconds old: 13.8 billion years times the seconds in a year, 1.38 × 10¹⁰ × 3.15 × 10⁷. Was there any time before that? Nobody knows. We cannot even say if the word “before” has a meaning there.",
       "Notice how many different tools it took to cover this row. No single ruler and no single clock reaches from one end to the other. Neighboring tools must overlap, or nobody could check them.",
-    ] },
+    ], sketch: { after: 1, kind: "free", shows: "An upright ruler of lengths in meters. Each step of the same height makes a length ten times larger", parts: [
+        { line: [[0, -15], [-1.4, -15], [0, -15], [0, -14], [-1.4, -14], [0, -14], [0, -13], [-1.4, -13], [0, -13], [0, -12], [-1.4, -12], [0, -12], [0, -11], [-1.4, -11], [0, -11], [0, -10], [-1.4, -10], [0, -10], [0, -9], [-1.4, -9], [0, -9], [0, -8], [-1.4, -8], [0, -8], [0, -7], [-1.4, -7], [0, -7], [0, -6], [-1.4, -6], [0, -6], [0, -5], [-1.4, -5], [0, -5], [0, -4], [-1.4, -4], [0, -4], [0, -3], [-1.4, -3], [0, -3], [0, -2], [-1.4, -2], [0, -2], [0, -1], [-1.4, -1], [0, -1], [0, 0], [-1.4, 0], [0, 0], [0, 1], [-1.4, 1], [0, 1], [0, 2], [-1.4, 2], [0, 2], [0, 3], [-1.4, 3], [0, 3], [0, 4], [-1.4, 4], [0, 4], [0, 5], [-1.4, 5], [0, 5], [0, 6], [-1.4, 6], [0, 6], [0, 7], [-1.4, 7], [0, 7], [0, 8], [-1.4, 8], [0, 8], [0, 9], [-1.4, 9], [0, 9], [0, 10], [-1.4, 10], [0, 10], [0, 11], [-1.4, 11], [0, 11], [0, 12], [-1.4, 12], [0, 12], [0, 13], [-1.4, 13], [0, 13], [0, 14], [-1.4, 14], [0, 14], [0, 15], [-1.4, 15], [0, 15], [0, 16], [-1.4, 16], [0, 16], [0, 17], [-1.4, 17], [0, 17], [0, 18], [-1.4, 18], [0, 18], [0, 19], [-1.4, 19], [0, 19], [0, 20], [-1.4, 20], [0, 20], [0, 21], [-1.4, 21], [0, 21], [0, 22], [-1.4, 22], [0, 22], [0, 23], [-1.4, 23], [0, 23], [0, 24], [-1.4, 24], [0, 24], [0, 25], [-1.4, 25], [0, 25], [0, 26], [-1.4, 26], [0, 26]], tone: "quiet", weight: "thin", name: "ruler" }, { line: [[0, -16], [0, 27.5]], weight: "thick", name: "ruler" },
+        { line: [[-2.6, 26], [0, 26]], label: "10²⁶", side: "left", name: "as far as we see" }, { dot: [0, 26], tone: "blue", size: 1.3, label: "as far as we see", side: "right" },
+        { line: [[-2.6, 21], [0, 21]], label: "10²¹", side: "left", name: "our galaxy" }, { dot: [0, 21], tone: "blue", size: 1.3, label: "our galaxy", side: "right" },
+        { line: [[-2.6, 16.6], [0, 16.6]], label: "4 × 10¹⁶", side: "left", name: "to the nearest star" }, { dot: [0, 16.6], tone: "blue", size: 1.3, label: "to the nearest star", side: "right" },
+        { line: [[-2.6, 11], [0, 11]], label: "10¹¹", side: "left", name: "to the Sun" }, { dot: [0, 11], tone: "blue", size: 1.3, label: "to the Sun", side: "right" },
+        { line: [[-2.6, 7], [0, 7]], label: "10⁷", side: "left", name: "the Earth" }, { dot: [0, 7], tone: "blue", size: 1.3, label: "the Earth", side: "right" },
+        { line: [[-2.6, 0], [0, 0]], label: "1", side: "left", name: "you" }, { dot: [0, 0], tone: "orange", size: 1.3, label: "you", side: "right" },
+        { line: [[-2.6, -5], [0, -5]], label: "10⁻⁵", side: "left", name: "a living cell" }, { dot: [0, -5], tone: "blue", size: 1.3, label: "a living cell", side: "right" },
+        { line: [[-2.6, -10], [0, -10]], label: "10⁻¹⁰", side: "left", name: "an atom" }, { dot: [0, -10], tone: "blue", size: 1.3, label: "an atom", side: "right" },
+        { line: [[-2.6, -15], [0, -15]], label: "10⁻¹⁵", side: "left", name: "a nucleus" }, { dot: [0, -15], tone: "blue", size: 1.3, label: "a nucleus", side: "right" },
+      ],
+      alt: "An upright ruler of lengths in meters. The same step up always makes a length ten times larger. From the bottom: a nucleus 10⁻¹⁵, an atom 10⁻¹⁰, a living cell 10⁻⁵, you 1, the Earth 10⁷, to the Sun 10¹¹, to the nearest star 4 × 10¹⁶, our galaxy 10²¹, as far as we see 10²⁶.",
+    } },
     { kind: "read", title: "How far apart are two powers?", body: [
       "To compare two powers of ten, take one exponent from the other, because “how many times larger” is a division. 10⁷ is 10⁵ times larger than 10², because 7 − 2 = 5.",
       "What if one of them is negative? You are about 1 meter tall, and 1 is 10⁰. An atom is 10⁻¹⁰ meters wide. Think of a thermometer: from 10 below zero up to zero it is 10 steps. So 0 − (−10) = 10, and you are 10¹⁰ times as large as an atom. On the same side of zero you take the exponents apart. Across zero they add up.",

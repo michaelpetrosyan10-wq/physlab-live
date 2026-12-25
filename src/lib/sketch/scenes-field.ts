@@ -83,9 +83,11 @@ export function charges(p: Of<"charges">): Scene {
   if (p.forces) {
     const all = sources.map(({ q, at }, i) => mul(fieldAt(sources.filter((_, j) => j !== i), at), q));
     const most = Math.max(...all.map(len));
+    // Two charges that attract each other point at each other. Their arrows must not meet in the middle.
+    const long = sources.some(({ q }) => q > 0) && sources.some(({ q }) => q < 0) ? 0.98 : 1.25;
     all.forEach((f, i) => {
       const u = unit(f);
-      pieces.push({ arrow: [add(sources[i].at, u, 0.32), add(sources[i].at, u, 0.32 + (1.25 * len(f)) / most)], tone: "orange", name: "forces" });
+      pieces.push({ arrow: [add(sources[i].at, u, 0.32), add(sources[i].at, u, 0.32 + (long * len(f)) / most)], tone: "orange", name: "forces" });
       said.push(`${p.charges[i].label ? spoken(p.charges[i].label!) : `Charge ${i + 1}`} is pushed ${wayOf(f)}.`);
     });
   }
@@ -95,7 +97,7 @@ export function charges(p: Of<"charges">): Scene {
     const most = Math.max(...each.map(len), len(sum));
     pieces.unshift(...sources.map(({ at }): Piece => ({ line: [at, spot], ...CONSTRUCTION })));
     if (sources.length > 1) each.forEach((e, i) => pieces.push({ arrow: [spot, add(spot, e, 1.7 / most)], tone: sources[i].q > 0 ? "gold" : "purple", name: `field${i}`, label: p.field!.each?.[i] }));
-    if (sources.length === 2 && len(sum) > 0.02 * most) for (const e of each) pieces.push({ line: [add(spot, e, 1.7 / most), add(spot, sum, 1.7 / most)], ...CONSTRUCTION });
+    if (sources.length === 2 && len(sum) > 0.02 * most) for (const e of each) pieces.push({ line: [add(spot, e, 1.7 / most), add(spot, sum, 1.7 / most)], ...CONSTRUCTION, name: "field" });
     if (len(sum) > 0.02 * most) pieces.push({ arrow: [spot, add(spot, sum, 1.7 / most)], tone: "orange", weight: "thick", name: "field", label: p.field.label ?? "E" });
     pieces.push({ dot: spot, name: "field" });
     said.push(`At a marked place ${sources.length > 1 ? "each charge gives one arrow of the field. Their sum" : "the field"} ${len(sum) > 0.02 * most ? `points ${wayOf(sum)}` : "is nothing"}.`);
@@ -109,7 +111,9 @@ export function plates(p: Of<"plates">): Scene {
   const x = (i: number) => ((i + 0.5) * wide) / count;
   const fill: [number, number] = [1, 2.2];
   const pieces: Piece[] = [
-    ...one("plus", { line: [[0, d + 0.22], [wide, d + 0.22]], weight: "thick", paint: { line: "orange.fill", w: 13 }, side: "above" }), ...one("minus", { line: [[0, -0.22], [wide, -0.22]], weight: "thick", paint: { line: "blue.fill", w: 13 }, side: "below" }),
+    ...one("plus", { line: [[0, d + 0.22], [wide, d + 0.22]], weight: "thick", paint: { line: "orange.fill", w: 13 } }, { label: "" }), ...one("minus", { line: [[0, -0.22], [wide, -0.22]], weight: "thick", paint: { line: "blue.fill", w: 13 } }, { label: "" }),
+    // Their names stand over and under the middle, clear of the signs.
+    ...one("plus", { hang: [wide / 2, d + 0.22], side: "above", away: 13 }), ...one("minus", { hang: [wide / 2, -0.22], side: "below", away: 13 }),
     ...range(count).flatMap((i): Piece[] => [{ text: "+", at: [x(i), d + 0.22], z: 0.9, name: "plus", rim: "orange.fill" }, { text: "−", at: [x(i), -0.22], z: 0.9, name: "minus", rim: "blue.fill" }]),
   ];
   if (p.filling) {
@@ -134,7 +138,8 @@ export function plates(p: Of<"plates">): Scene {
     pieces.push({ line: [[-1.6, y0], [wide + 0.6, y0]], ...CONSTRUCTION, name: "path" }, ...one("path", { arrow: [[-1.6, y0], ...spread(0, wide + 1.4, 30).map((s): V => [s, y(s)])], tone: "orange" }, { side: undefined }), { dot: [-1.6, y0], sign: p.beam, size: 0.9, name: "path" });
   }
   return {
-    pieces, words: [
+    // The round ends of the thick plates reach over their lines.
+    pieces, room: [-0.13, 0, wide + 0.13, d], words: [
       `Two level plates, the upper one with plus charge and the lower one with minus charge.${shown("field") ? " The field between them points straight down and is equally strong everywhere." : ""}`,
       ...(p.filling === "metal" ? ["A block of metal lies between them. Minus charge has gathered on its upper side and plus charge below, and inside the metal there is no field."] : p.filling ? ["A block of insulator lies between them. A little minus charge shows on its upper side and plus charge below, so only a part of the field lines goes on inside."] : []),
       ...(p.beam ? [`A ${p.beam === "+" ? "plus" : "minus"} charge flies in level from the left and is bent ${sign > 0 ? "up" : "down"}, more and more, until it leaves the plates. From there it goes straight on.`] : []),
@@ -160,12 +165,14 @@ export function gauss(p: Of<"gauss">): Scene {
   if (p.around === "wire") {
     const r = 1.15, a = -2, b = 2;
     const out = (x: number, deg: number, from: number, to: number): Piece => ({ arrow: [[x, from * Math.cos(deg * RAD), from * Math.sin(deg * RAD)], [x, to * Math.cos(deg * RAD), to * Math.sin(deg * RAD)]], tone: "orange", name: "field" });
+    const stretch = (from: number, to: number): Piece => ({ line: [[from, 0, 0], [to, 0, 0]], weight: "thick", paint: { w: 8, line: "orange.fill" }, name: "charge" });
     return {
       view: { turn: 24, lift: 16 }, points: { left: [a, 0, 0], right: [b, 0, 0], center: [0, 0, 0] }, pieces: [
-        { circle: [a, 0, 0], r, around: [1, 0, 0], tone: "blue", paint: { fill: "blue.soft", w: 2.6 }, name: "surface" }, { line: [[a, 0, r], [b, 0, r]], tone: "blue", name: "surface" }, { line: [[a, 0, -r], [b, 0, -r]], tone: "blue", name: "surface" },
+        // From far to near: the wire goes in behind the far lid and comes out through the middle of the near one. A plus would lie on top of the far lid, so there is none at -2.25.
+        stretch(-3.6, a), { circle: [a, 0, 0], r, around: [1, 0, 0], tone: "blue", paint: { fill: "blue.soft", w: 2.6 }, name: "surface" }, { line: [[a, 0, r], [b, 0, r]], tone: "blue", name: "surface" }, { line: [[a, 0, -r], [b, 0, -r]], tone: "blue", name: "surface" },
         ...[-1.4, 0, 1.4].flatMap((x) => [out(x, 90, r, r + 1.05), out(x, -90, r, r + 1.05)]),
-        { line: [[-3.6, 0, 0], [3.6, 0, 0]], weight: "thick", paint: { w: 8, line: "orange.fill" }, name: "charge" }, ...one("charge", { hang: [3.6, 0, 0], side: "right", away: 4 }), ...range(7).map((i): Piece => ({ text: "+", at: [-3.2 + i * 1.07, 0, 0], z: 0.72, name: "charge", rim: "none" })),
-        { circle: [b, 0, 0], r, around: [1, 0, 0], tone: "blue", paint: { fill: "blue.soft", w: 2.6 }, name: "surface" }, ...one("radius", { line: [[b, 0, 0], [b, 0, r]], tone: "ink", side: "right" }), ...one("length", { span: [[a, 0, -r], [b, 0, -r]], away: -26, side: "below" }),
+        stretch(a, b), { circle: [b, 0, 0], r, around: [1, 0, 0], tone: "blue", paint: { fill: "blue.soft", w: 2.6 }, name: "surface" }, stretch(b, 3.6),
+        ...one("charge", { hang: [3.6, 0, 0], side: "right", away: 4 }), ...[-3.15, -1.35, -0.45, 0.45, 1.35, 2.25, 3.15].map((x): Piece => ({ text: "+", at: [x, 0, 0], z: 0.72, name: "charge", rim: "none" })), ...one("radius", { line: [[b, 0, 0], [b, 0, r]], tone: "ink", side: "right" }), ...one("length", { span: [[a, 0, -r], [b, 0, -r]], away: -26, side: "below" }),
         ...one("field", { hang: [0, 0, r + 1.05], side: "above", tone: "orange" }), ...one("surface", { hang: [a, 0, r], side: "left", tone: "blue" }), ...one("side", { hang: [b, 0, -r], side: "right", tone: "blue" }),
       ],
       words: ["A long charged wire with a round can around it that one only thinks of. The wire runs through the middle of both lids. The field points straight away from the wire: it goes out through the curved wall, and nothing goes through the two lids."],
@@ -179,8 +186,8 @@ export function gauss(p: Of<"gauss">): Scene {
       { line: [[-s, -s * 0.8, 0], [s, -s * 0.8, 0], [s, s * 0.8, 0], [-s, s * 0.8, 0]], closed: true, weight: "none", paint: { fill: "orange.fill" }, name: "charge" }, ...one("charge", { hang: [s, -s * 0.8, 0], side: "right", away: 4 }),
       ...range(5).flatMap((i) => range(3).map((j): Piece => ({ text: "+", at: [-2.1 + i * 1.05, -1.4 + j * 1.35, 0], z: 0.74, name: "charge" }))),
       { circle: [0, 0, 0], r, around: [0, 0, 1], tone: "blue", dash: true, name: "surface" }, { line: [[-r * 0.98, 0.05, 0], [-r * 0.98, 0.05, h]], tone: "blue", name: "surface" }, { line: [[r, 0, 0], [r, 0, h]], tone: "blue", name: "surface" }, { circle: [0, 0, h], r, around: [0, 0, 1], tone: "blue", paint: { fill: "blue.soft", w: 2.4 }, name: "surface" },
-      ...(shown("field") ? [[-1.7, 0.4], [1.7, -0.6], [0, 0]].map(([x, y]): Piece => ({ arrow: [[x, y, x === 0 ? h : 0.05], [x, y, h + 1.05]], tone: "orange", name: "field", ...(x === 1.7 && { label: one("field", { arrow: "" })[0].label, side: "right" as const }) })) : []),
-      ...one("top", { hang: [-r, 0, h], side: "left", tone: "blue" }),
+      ...(shown("field") ? [[-1.7, 0.4], [1.7, -0.6], [0, 0]].map(([x, y]): Piece => ({ arrow: [[x, y, x === 0 ? h : 0.05], [x, y, h + 1.05]], tone: "orange", name: "field" })) : []),
+      ...one("field", { hang: [1.7, -0.6, h + 0.75], side: "right", tone: "orange", away: 6 }), ...one("top", { hang: [-r, 0, h], side: "left", tone: "blue" }),
     ],
     words: ["A flat charged sheet with a short can standing through it that one only thinks of. The field leaves the sheet straight up above it and straight down below it, so it goes out through both lids of the can, and nothing goes through its wall."],
   };
@@ -222,7 +229,7 @@ export function patch(p: Of<"patch">): Scene {
     return {
       problems, points: { eye, top: A, bottom: B }, pieces: [
         { line: [eye, A, B], closed: true, weight: "none", paint: { fill: "gold.soft" }, name: "flow" }, ...one("flow", { line: [eye, add(eye, up, len(sub(A, eye)) * 1.12)], tone: "gold", paint: { w: 2.6 } }, { label: "" }), { line: [eye, add(eye, down, len(sub(B, eye)) * 1.12)], tone: "gold", paint: { w: 2.6 }, name: "flow" },
-        { line: [eye, [1.6, 0]], ...CONSTRUCTION }, ...one("shadow", { line: [C, D], tone: "purple", weight: "thick" }), ...one("patch", { line: [add(A, along, 0.6), add(B, along, -0.6)], tone: "quiet" }, { label: "" }), ...one("patch", { line: [A, B], tone: "blue", weight: "thick", paint: { w: 7 }, side: "right" }),
+        { line: [eye, [1.6, 0]], ...CONSTRUCTION, name: "sight" }, ...one("shadow", { line: [C, D], tone: "purple", weight: "thick" }), ...one("patch", { line: [add(A, along, 0.6), add(B, along, -0.6)], tone: "quiet" }, { label: "" }), ...one("patch", { line: [A, B], tone: "blue", weight: "thick", paint: { w: 7 }, side: "right" }),
         ...one("normal", { arrow: [[0, 0], mul(n, 1.7)], tone: "ink", weight: "thin" }), ...one("angle", { angle: [[1, 0], [0, 0], n], out: 1.1 }), { thing: "eye", at: add(eye, [-0.35, 0]), size: 0.9, name: "eye" },
       ],
       words: [`A narrow cone goes out from an eye. It is cut straight across, and also by a sheet that leans by ${num(a)} degrees. The slanted cut is ${num(1 / Math.cos(a * RAD), 2)} times as long as the straight one.`],
@@ -330,7 +337,7 @@ export function rings(p: Of<"rings">): Scene {
   return {
     view: { turn: 14, lift: 24 }, points: { top: T, middle: [0, 0, 0], rim: E },
     pieces: [
-      { circle: [0, 0, 0], r: big, around: [0, 0, 1], weight: "none", paint: { fill: "blue.soft" }, name: "sheet" }, { line: [...rim(rho + w / 2), ...rim(rho - w / 2).reverse()], closed: true, weight: "none", paint: { fill: "orange.fill" }, name: "ring" },
+      { circle: [0, 0, 0], r: Math.floor(big / 0.62) * 0.62, around: [0, 0, 1], weight: "none", paint: { fill: "blue.soft" }, name: "sheet" }, { line: [...rim(rho + w / 2), ...rim(rho - w / 2).reverse()], closed: true, weight: "none", paint: { fill: "orange.fill" }, name: "ring" },
       ...range(Math.floor(big / 0.62)).map((i) => (i + 1) * 0.62).filter((q) => Math.abs(q - rho) > 0.42).map((q): Piece => ({ circle: [0, 0, 0], r: q, around: [0, 0, 1], tone: "blue", paint: { w: 1.8 }, name: "sheet" })),
       ...one("radius", { line: [[0, 0, 0], E], tone: "purple", side: "below" }), ...one("height", { line: [[0, 0, 0], T], tone: "ink", side: "left" }), ...one("slanted", { line: [T, E], tone: "gold", side: "right" }), { angle: [T, [0, 0, 0], E] },
       ...one("angle", { angle: [[0, 0, 0], T, E] }), ...one("pull", { arrow: [T, [(rho / r) * 1.5, 0, h - (h / r) * 1.5]], tone: "orange" }), ...one("straight", { arrow: [T, [0, 0, h - (h / r) * 1.5]], tone: "green", side: "left" }),
@@ -440,16 +447,18 @@ export function frame(p: Of<"frame">): Scene {
   const a = p.angle * RAD, w = 1.35, l = 1.5;
   const n: V3 = [Math.cos(a), 0, Math.sin(a)], u: V3 = [-Math.sin(a), 0, Math.cos(a)];
   const at = (s: number, t: number): V3 => [u[0] * s * w, t * l, u[2] * s * w];
-  // The current runs around the normal as the fingers of the right hand do: y × u = n × ... , so along +y on the lower side.
+  // The current runs around the normal as the fingers of the right hand do, along n × (the way out): toward us on the upper side, down the near one. So B pushes the upper side up.
   const corners = [at(-1, 1), at(-1, -1), at(1, -1), at(1, 1)];
   const up: V3 = [0, 0, 1];
   const B = (y: number, z: number): Piece => ({ arrow: [[-3, y, z], [3.1, y, z]], tone: "quiet", weight: "thin", paint: { w: 2.2 }, name: "field" });
   const problems = p.angle < 0 || p.angle > 180 ? ["the angle must be between 0 and 180 degrees"] : [];
+  // Seen from here the axle leans by 29 degrees, and the normal by nearly its own angle.
+  if (p.angle > 25 && p.angle < 38) problems.push("the arrow square on the loop lies on the axle in the picture, as if it were flat in the loop. Take an angle below 25 or above 38 degrees");
   return {
     problems, view: { turn: 22, lift: 13 }, points: { center: [0, 0, 0], top: at(1, 0), low: at(-1, 0) }, pieces: [
       B(1.5, -1.7), B(1.5, 0), B(1.5, 1.7), ...one("field", { hang: [3.1, 1.5, 0], side: "right" }),
       { line: corners, closed: true, tone: "gold", paint: { fill: "gold.soft", w: 5 }, name: "loop" }, { line: [[0, -2.3, 0], [0, 2.3, 0]], ...CONSTRUCTION, name: "axle" }, ...one("axle", { hang: [0, -2.3, 0], side: "below" }), ...one("loop", { hang: at(1, 1), side: "above" }),
-      ...one("current", { arrow: [mix3(corners[1], corners[2], 0.2), mix3(corners[1], corners[2], 0.68)], tone: "ink", weight: "thin", side: "left" }),
+      ...one("current", { arrow: [mix3(corners[2], corners[1], 0.32), mix3(corners[2], corners[1], 0.8)], tone: "ink", weight: "thin", side: "left" }),
       ...one("push", { arrow: [at(1, 0), add3(at(1, 0), up, 1.25)], tone: "orange", side: "above" }), ...one("push", { arrow: [at(-1, 0), add3(at(-1, 0), up, -1.25)], tone: "orange", side: "below" }),
       ...one("normal", { arrow: [[0, 0, 0], [n[0] * 2, 0, n[2] * 2]], tone: "purple" }), { line: [[0, 0, 0], [1.9, 0, 0]], ...CONSTRUCTION }, ...one("angle", { angle: [[1, 0, 0], [0, 0, 0], n], out: 1.2 }),
     ],
@@ -508,7 +517,7 @@ export function circuit(p: Of<"circuit">): Scene {
       ...(p.windows ?? []).flatMap(({ at: v, label, name }): Piece[] => [{ arc: at(v), r: 0.62, from: 215, to: -80, tip: true, tone: "orange", name: name ?? label }, { text: label, at: at(v), name: name ?? label, tone: "orange" }]),
       ...(p.currents ?? []).map(({ at: v, angle, label, name }): Piece => ({ arrow: [add(at(v), polar(-0.42, angle)), add(at(v), polar(0.42, angle))], tone: "orange", label, name: name ?? label ?? "current" })),
     ],
-    words: [`A circuit with ${list(kinds.map(({ is, label }) => `${SAID[is!]}${label ? ` ${spoken(label)}` : ""}`))}.${p.windows?.length ? ` In each window a current runs around with the clock: ${list(p.windows.map(({ label }) => spoken(label)))}.` : ""}${p.currents?.length ? ` Arrows show currents${p.currents.some(({ label }) => label) ? `: ${list(p.currents.flatMap(({ label }) => (label ? [spoken(label)] : [])))}` : ""}.` : ""}`],
+    words: [`A circuit with ${list(kinds.map(({ is, label }) => `${SAID[is!]}${label && !SAID[is!].endsWith(` ${label}`) ? ` ${spoken(label)}` : ""}`))}.${p.windows?.length ? ` In each window a current runs around with the clock: ${list(p.windows.map(({ label }) => spoken(label)))}.` : ""}${p.currents?.length ? ` Arrows show currents${p.currents.some(({ label }) => label) ? `: ${list(p.currents.flatMap(({ label }) => (label ? [spoken(label)] : [])))}` : ""}.` : ""}`],
   };
 }
 

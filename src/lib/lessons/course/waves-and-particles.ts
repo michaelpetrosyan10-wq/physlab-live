@@ -1,9 +1,39 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Of, Part, Spot } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why can't you know everything at once?", "Learn how wavelength goes with momentum, what the uncertainty principle forbids, how crystals reveal their layers, and why atoms have a size and definite energies.", 91, [
+/** An electron that has this much room around the nucleus, and the spread of its momentum. */
+const place = (size: number): Of<"free"> => ({ kind: "free", shows: `A nucleus in the middle of a round area with the radius ${size}, and below it an arrow for the spread of the momentum, ${2 / size} times as long as in the largest one`, parts: [
+  { circle: [0, 0], r: size, fill: true, tone: "blue", weight: "none", name: "place" }, { dot: [0, 0], sign: "+", name: "nucleus" }, { arrow: [[-1 / size, -2.6], [1 / size, -2.6]], both: true, tone: "orange", name: "momentum" }, { text: "momentum", at: [0, -3.2], tone: "orange", name: "momentum" },
+] });
+/** At one size of the atom: down by the gain, up by the price, and a mark where one ends. */
+const balance = (x: number, size: string, gain: number, price: number, texts: [gain: string, price: string, sum: string]): Part[] => {
+  const [low, end] = [-1.2 * gain, 1.2 * (price - gain)];
+  return [
+    { text: size, at: [x + 0.35, 0.65], name: "size" }, { arrow: [[x, 0], [x, low]], tone: "blue", weight: "thick", name: "gain" }, { text: texts[0], at: [x - 0.5, low / 2], tone: "blue", name: "gain" },
+    { line: [[x, low], [x + 0.7, low]], dash: true, tone: "quiet", name: "steps" }, { arrow: [[x + 0.7, low], [x + 0.7, end]], tone: "orange", weight: "thick", name: "price" }, { text: texts[1], at: [x + 1.2, (low + end) / 2 - (price < 1 ? 0.25 : 0.15)], tone: "orange", name: "price" },
+    { line: [[x + 0.3, end], [x + 1.3, end]], tone: "purple", weight: "thick", name: "sum" }, { text: texts[2], at: [x + 1.8, end + (end ? 0 : 0.42)], tone: "purple", name: "sum" },
+  ];
+};
+/** Two wave trains of this length, one a fixed way behind the other. */
+const trains = (long: number): Of<"free"> => ({ kind: "free", shows: `Two trains of waves that run to the right, the second far behind the first. ${long > 3 ? "The end of the first is still there when the front of the second comes" : "The first has gone by before the second comes"}`, parts: [
+  { curve: `0.5 sin(12.5664 x) step(x - ${7.8 - long}) + 0.75`, from: 7.8 - long, to: 7.8, tone: "blue", weight: "thin", name: "first" }, { curve: `0.5 sin(12.5664 x) - 0.75`, from: 4.8 - long, to: 4.8, tone: "orange", weight: "thin", name: "last" },
+  { line: [[7.8, 1.5], [7.8, -1.75]], dash: true, tone: "quiet", name: "late" }, { line: [[4.8, 0], [4.8, -1.75]], dash: true, tone: "quiet", name: "late" }, { span: [[4.8, -1.75], [7.8, -1.75]], label: "m N λ", side: "below", name: "late" }, { arrow: [[8.1, 0], [9.1, 0]], weight: "thin", name: "way" }, { line: [[0.2, 0], [0.25, 0]], weight: "none" },
+] });
+/** Arrows on a level line, one for each quarter or eighth of a wave. Each stands on its place and shows the angle there. */
+const fan = (count: number, step: number, y: number, first: number, turn: number, tone: "orange" | "blue", name: (i: number) => string): Part[] => Array.from({ length: count }, (_, i): Part => {
+  const a = ((first + i * turn) * Math.PI) / 180;
+  return { arrow: [[i * step, y], [i * step + 0.85 * Math.cos(a), y + 0.85 * Math.sin(a)]], tone, name: name(i) };
+});
+
+export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why can't you know everything at once?", "Learn how wavelength goes with momentum, what the uncertainty principle forbids, how crystals reveal their layers, and why atoms have a size and definite energies.", 94, [
   read("A dictionary",
     "The last lesson said that the chance of finding a particle comes from an amplitude, and that amplitudes behave like waves. An amplitude is an arrow. There is one at every place, and each of them turns as time goes on.",
     "So such a wave has two numbers, like any other. The frequency f is how many full turns an arrow makes in a second. The wavelength λ is how far you must go until the arrows point the same way again.",
+    { kind: "free", shows: "A row of places with an arrow at each. From place to place the arrow is turned by an eighth of a turn, so that the ninth points the same way as the first", parts: [
+      { line: [[-0.4, 0], [9.6, 0]], tone: "quiet", weight: "thin", name: "places" }, ...Array.from({ length: 9 }, (_, i): Part => ({ dot: [i * 1.15, 0], tone: "ink", name: "places" })),
+      ...fan(9, 1.15, 0, 90, 45, "blue", (i) => (i % 8 ? "between" : "same")).map((part, i): Part => (i % 8 ? part : { ...part, tone: "orange" })), { span: [[0, -1.35], [9.2, -1.35]], label: "λ", side: "below" },
+    ] },
+    "In the sketch the two orange arrows point the same way, so they stand one wavelength apart.",
     "How long are these waves, and how fast do they wave? Two short lines translate between the two languages:",
     "E = h f and p = h/λ",
     "In words: the energy of the particle is Planck's constant h times the frequency f of the wave, and its momentum is h divided by the wavelength λ. On the left of each line stands a word from the language of particles, on the right one from the language of waves.",
@@ -12,14 +42,15 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
     "For light this was found by Planck and Einstein. In 1900 Planck could explain the glow of hot things only if they give off and take in light in lumps of h f. In 1905 Einstein saw that light itself comes in such lumps, the photons. Red light, for example, waves 4 × 10¹⁴ times a second, so one red photon brings 6.6 × 10⁻³⁴ × 4 × 10¹⁴ = 2.6 × 10⁻¹⁹ joules.",
     "In 1923 Louis de Broglie guessed that it holds for electrons too, and it does. It holds for everything. A guess must be tested, and we will come to the test. First we need to know what to look for.",
     "Look at p = h/λ once more. The more momentum, the shorter the wave. That is all we need for a first try."),
-  work("Work one through", ["Push an electron with 150 volts. How long is its wave? The dictionary asks for the momentum, so we find that first. What we know is the energy the push gives it."], [
-    ["Energy = 1.6 × 10⁻¹⁹ × 150 = 2.4 × 10⁻¹⁷ joules", "Its charge times the voltage. A volt means one joule for each unit of charge (a coulomb), and the electron carries 1.6 × 10⁻¹⁹ of such a unit."],
-    ["½ m v² = 2.4 × 10⁻¹⁷", "All of it is energy of motion, for the electron started from rest."],
-    ["p² = m² v²", "We want p = m v instead of v. Square it, because v is squared in the energy as well."],
-    ["p² = 2 m × ½ m v²", "That is ½ m v², times twice the mass. Check it: 2 × ½ is 1, and m × m is m². So p² is twice the mass times the energy.", "What must you multiply ½ m v² by to get m² v²?"],
-    ["p² = 2 × 9.1 × 10⁻³¹ × 2.4 × 10⁻¹⁷ = 4.4 × 10⁻⁴⁷", "The electron's mass m is 9.1 × 10⁻³¹ kg. Multiply the numbers in front, and add the powers of ten."],
-    ["p = √(44 × 10⁻⁴⁸) = 6.6 × 10⁻²⁴", "The root of that is p. Writing 44 × 10⁻⁴⁸ makes it easy, because half of 48 is a whole number. And √44 is 6.6."],
-    ["λ = h/p = 6.6 × 10⁻³⁴ ÷ 6.6 × 10⁻²⁴ = 10⁻¹⁰ meters", "Now use the dictionary. The 6.6 cancels, and −34 less −24 is −10."],
+  work("Work one through", ["Push an electron with 150 volts. How long is its wave? The dictionary asks for the momentum, so we find that first. What we know is the energy the push gives it. The sketch shows the way from the volts to the wave.",
+    { kind: "chain", steps: ["150 volts", "energy of motion ½ m v²", "momentum p", "wavelength λ"], because: ["times the charge", "with the mass m", "λ = h/p"] }], [
+    ["Energy = 1.6 × 10⁻¹⁹ × 150 = 2.4 × 10⁻¹⁷ joules", "Its charge times the voltage. A volt means one joule for each unit of charge (a coulomb), and the electron carries 1.6 × 10⁻¹⁹ of such a unit.", point("step0", "step1")],
+    ["½ m v² = 2.4 × 10⁻¹⁷", "All of it is energy of motion, for the electron started from rest.", point("step1")],
+    ["p² = m² v²", "We want p = m v instead of v. Square it, because v is squared in the energy as well.", point("step2")],
+    ["p² = 2 m × ½ m v²", "That is ½ m v², times twice the mass. Check it: 2 × ½ is 1, and m × m is m². So p² is twice the mass times the energy.", "What must you multiply ½ m v² by to get m² v²?", point("step1", "step2")],
+    ["p² = 2 × 9.1 × 10⁻³¹ × 2.4 × 10⁻¹⁷ = 4.4 × 10⁻⁴⁷", "The electron's mass m is 9.1 × 10⁻³¹ kg. Multiply the numbers in front, and add the powers of ten.", point("step2")],
+    ["p = √(44 × 10⁻⁴⁸) = 6.6 × 10⁻²⁴", "The root of that is p. Writing 44 × 10⁻⁴⁸ makes it easy, because half of 48 is a whole number. And √44 is 6.6.", point("step2")],
+    ["λ = h/p = 6.6 × 10⁻³⁴ ÷ 6.6 × 10⁻²⁴ = 10⁻¹⁰ meters", "Now use the dictionary. The 6.6 cancels, and −34 less −24 is −10.", point("step3")],
   ], "That is 0.1 nanometers. (A nanometer, nm, is a millionth of a millimeter.) One of these lines is worth keeping: p² is twice the mass times the energy. Read the other way, the energy of motion is p²/2m. We will need that later."),
   read("Is that big or small?",
     "Is 0.1 nm big or small? It is the size of an atom. So the layers of atoms in a crystal are just the right size to make such waves interfere, and that is how the guess was tested.",
@@ -39,32 +70,55 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
     "Now the wave itself. For a particle with one definite momentum the amplitude at place x and time t is",
     "φ = A e^(i(k x − ω t))",
     "Read it as an arrow of fixed length A. The part in the brackets is the angle it points at. (You know this e from the lesson “Numbers that turn”: e^(iθ) is an arrow of length 1 that points at the angle θ.)",
-    "Go along x and the arrows point in steadily turned directions, like the steps of a spiral staircase. Wait, and every arrow turns."),
-  work("Walk along the staircase", ["Try the formula on our electron, whose wave is 0.1 nm long. At first let the time stand still at t = 0. Then the angle is just k x, and k is a full turn for every 0.1 nm."], [
-    ["x = 0.025 nm: a quarter turn", "0.025 is a quarter of 0.1. So the arrow here has turned a quarter more than the one at x = 0."],
-    ["x = 0.1 nm: a full turn", "One wavelength on, the arrow points just as it did at the start. The staircase has gone around once.", "And after a whole wavelength?"],
-    ["Now wait: every angle shrinks by ω t", "Time stands behind a minus sign. So all the arrows turn at the same rate, each in its own place."],
-    ["The arrow that was at x = 0 is now at x = ω t/k", "That is, one that points the same way. There k x is as large as ω t, so the bracket is zero, as it was at x = 0 when we started."],
-    ["So the pattern moves forward", "The longer you wait, the larger is this x. That is what the minus sign is for. With a plus the wave would run backward."],
+    { kind: "free", shows: "Arrows that stick out from a long axis like the steps of a spiral staircase. Each is turned a little against the one before, and a dotted line winds through their tips", view: { turn: 27, lift: 14 }, parts: [
+      { arrow: [[-0.8, 0, 0], [16.2, 0, 0]], weight: "thin", label: "x", side: "right", name: "x" },
+      { line: Array.from({ length: 55 }, (_, i): Spot => [(i * 1.2) / 4.5, 2 * Math.sin((i * Math.PI) / 18), 2 * Math.cos((i * Math.PI) / 18)]), tone: "gold", dash: true, name: "tips" },
+      ...Array.from({ length: 13 }, (_, i): Part => ({ arrow: [[i * 1.2, 0, 0], [i * 1.2, 2 * Math.sin((i * Math.PI) / 4), 2 * Math.cos((i * Math.PI) / 4)]], tone: i % 8 ? "blue" : "orange", name: i % 8 ? "steps" : "same" })),
+    ] },
+    "Go along x and the arrows point in steadily turned directions, like the steps of a spiral staircase. The two orange ones point the same way, and from one to the other it is a wavelength. Wait, and every arrow turns."),
+  work("Walk along the staircase", ["Try the formula on our electron, whose wave is 0.1 nm long. At first let the time stand still at t = 0. Then the angle is just k x, and k is a full turn for every 0.1 nm. On the board we lay the staircase flat.",
+    { kind: "free", shows: "Two rows of arrows. In the upper row each arrow is turned an eighth further than the one to its left. In the lower row, a little later, every arrow is turned back by an eighth, so that the arrow that points to the right now stands one place farther on", parts: [
+      { line: [[-0.4, 0], [10.2, 0]], tone: "quiet", weight: "thin", name: "now" }, { line: [[-0.4, -3.1], [10.2, -3.1]], tone: "quiet", weight: "thin", name: "later" },
+      ...fan(9, 1.15, 0, 0, 45, "blue", (i) => ["now, start", "", "now, quarter", "", "", "", "", "", "now, full"][i] || "now"), ...fan(9, 1.15, -3.1, -45, 45, "blue", (i) => (i === 1 ? "later, moved" : "later")).map((part, i): Part => (i === 1 ? { ...part, tone: "orange" } : part)),
+      { text: "0", at: [0, -1.25], name: "now, start" }, { text: "0.025", at: [2.3, -1.25], name: "now, quarter" }, { text: "0.1 nm", at: [9.2, -1.25], name: "now, full" }, { text: "now", at: [-1.3, 0], name: "now" }, { text: "later", at: [-1.35, -3.1], name: "later" },
+      { arrow: [[0, -4.35], [1.15, -4.35]], tone: "orange", weight: "thin", label: "ω t/k", side: "right", name: "shift" },
+    ] }], [
+    ["x = 0.025 nm: a quarter turn", "0.025 is a quarter of 0.1. So the arrow here has turned a quarter more than the one at x = 0.", point("start", "quarter")],
+    ["x = 0.1 nm: a full turn", "One wavelength on, the arrow points just as it did at the start. The staircase has gone around once.", "And after a whole wavelength?", point("start", "full")],
+    ["Now wait: every angle shrinks by ω t", "Time stands behind a minus sign. So all the arrows turn at the same rate, each in its own place.", point("+later")],
+    ["The arrow that was at x = 0 is now at x = ω t/k", "That is, one that points the same way, the orange one. There k x is as large as ω t, so the bracket is zero, as it was at x = 0 when we started.", point("start", "moved", "+shift")],
+    ["So the pattern moves forward", "The longer you wait, the larger is this x. That is what the minus sign is for. With a plus the wave would run backward.", point("start", "moved", "shift")],
   ], "When there are two ways to reach a place, two arrows arrive, each turned by its own amount, and we add them tip to tail. That is all the interference of the last lesson."),
   read("A wave has to be somewhere",
-    "Picture a perfectly regular wave, with one exact wavelength and one exact frequency. The momentum is then exactly known.",
+    "Picture a perfectly regular wave, like the upper one in the sketch, with one exact wavelength and one exact frequency. The momentum is then exactly known. (From here on we draw waves as curves, the shadows of the turning arrows.)",
+    { kind: "waves", rows: [{ waves: 11, tone: "blue" }, { shape: "packet", waves: 11, tone: "orange" }] },
     "Now ask where the particle is. The chance goes as the square of the arrow's length, |φ|² = A², and that is the same everywhere, from one end of the universe to the other. The arrows point in different directions, but each is as long as the next. So you know nothing about where it is.",
-    "To say that the particle is roughly here, the wave must be large here and die away elsewhere. We need a short bunch of waves, a wave packet."),
-  work("How to make a short wave", ["You can make one by adding many long waves with slightly different wavelengths, so that they agree in one place and cancel far away. See how that works. Begin with only two waves, one 1 nm long and one 1.1 nm long. At x = 0 let them be in step."], [
-    ["At 0: they agree", "The two arrows point the same way and add up."],
-    ["At 5.5 nm: 5.5 waves against 5", "5.5 ÷ 1 = 5.5 and 5.5 ÷ 1.1 = 5. They are half a wave apart, so the arrows are opposite, and the sum is nothing.", "How many waves of each kind fit into 5.5 nm?"],
-    ["At 11 nm: 11 waves against 10", "They differ by one whole wave, and so they agree again. Two waves alone make lump after lump, without end."],
-    ["Now add all the waves in between", "Take many wavelengths from 1 nm to 1.1 nm. Near 0 all of them still agree."],
-    ["At 11 nm their arrows point every way", "One wave has made 10 turns there, another 11, and the others something in between, such as 10.2 or 10.7. All directions occur equally often. Tip to tail the arrows close into a ring, and the sum is nothing."],
+    "To say that the particle is roughly here, the wave must be large here and die away elsewhere, like the lower one. We need a short bunch of waves, a wave packet."),
+  work("How to make a short wave", ["You can make one by adding many long waves with slightly different wavelengths, so that they agree in one place and cancel far away. See how that works. Begin with only two waves, one 1 nm long and one 1.1 nm long. At x = 0 let them be in step.",
+    { kind: "free", shows: "A wave of 1 nm and a wave of 1.1 nm one below the other, from 0 to 12 nm. They are in step at 0, opposite at 5.5 and in step again at 11. Their sum is large at 0 and at 11 and nothing at 5.5. In the last row, the sum of all waves in between is large only near 0", parts: [
+      { line: [[0, 0.9], [0, -8.3]], dash: true, tone: "quiet", name: "near" }, { line: [[5.5, 0.9], [5.5, -8.3]], dash: true, tone: "quiet", name: "half" }, { line: [[11, 0.9], [11, -8.3]], dash: true, tone: "quiet", name: "far" },
+      { text: "0", at: [0, 1.4], name: "near" }, { text: "5.5 nm", at: [5.5, 1.4], name: "half" }, { text: "11 nm", at: [11, 1.4], name: "far" },
+      { curve: "0.6 cos(6.28319 x)", from: 0, to: 12, tone: "blue", weight: "thin", name: "two" }, { curve: "0.6 cos(5.71199 x) - 1.7", from: 0, to: 12, tone: "gold", weight: "thin", name: "two" }, { curve: "0.6 cos(6.28319 x) + 0.6 cos(5.71199 x) - 4.1", from: 0, to: 12, tone: "orange", weight: "thin", name: "sum" },
+      { curve: "1.2 (sin(6.28319 x) - sin(5.71199 x)) / (0.5712 x) - 7", from: 0.001, to: 12, tone: "purple", weight: "thin", name: "all" },
+      { text: "1 nm", at: [-1.3, 0], tone: "blue", name: "two" }, { text: "1.1 nm", at: [-1.5, -1.7], tone: "gold", name: "two" }, { text: "sum", at: [-1.3, -4.1], tone: "orange", name: "sum" }, { text: "all", at: [-1.3, -7], tone: "purple", name: "all" },
+    ] }], [
+    ["At 0: they agree", "The two arrows point the same way and add up.", point("near", "two", "+sum")],
+    ["At 5.5 nm: 5.5 waves against 5", "5.5 ÷ 1 = 5.5 and 5.5 ÷ 1.1 = 5. They are half a wave apart, so the arrows are opposite, and the sum is nothing.", "How many waves of each kind fit into 5.5 nm?", point("half", "two", "sum")],
+    ["At 11 nm: 11 waves against 10", "They differ by one whole wave, and so they agree again. Two waves alone make lump after lump, without end.", point("far", "two", "sum")],
+    ["Now add all the waves in between", "Take many wavelengths from 1 nm to 1.1 nm. Near 0 all of them still agree.", point("near", "+all")],
+    ["At 11 nm their arrows point every way", "One wave has made 10 turns there, another 11, and the others something in between, such as 10.2 or 10.7. All directions occur equally often. Tip to tail the arrows close into a ring, and the sum is nothing.", point("far", "all")],
   ], "The far lumps are gone, and apart from faint ripples only one is left, around 0. But then there is no longer one wavelength, and so no longer one momentum. That is the price of being somewhere."),
   read("The bunch moves like the particle",
     "What have we won? Where the waves agree, the arrows are long, and there the particle is likely to be found. Where they have died away it is not.",
     "One comfort: such a bunch of waves moves along at just the speed the particle should have. (The lesson “Beats”, later in this part, works out why. The single crests inside the bunch run at another speed, but what we can watch is the bunch.)",
     "And what have we lost? The momentum is no longer one number. We want to know how vague it has become."),
-  work("Count the crests", ["How bad is it? Take a train of waves of length L and count the crests. To have numbers, let it be 10 nm long, with waves of 0.1 nm."], [
-    ["Number of crests = L/λ", "How often the wavelength fits into the train. Here 10 ÷ 0.1 = 100."],
-    ["The count is unsure by about 1", "The wave dies away at both ends. Is the last faint ripple still a crest? So your count is unsure by about one crest.", "How surely can you count crests that fade away at the ends?"],
+  work("Count the crests", ["How bad is it? Take a train of waves of length L and count the crests. To have numbers, let it be 10 nm long, with waves of 0.1 nm. (The sketch has room for only about ten crests.)",
+    { kind: "free", shows: "A train of about ten waves that fades away at both ends. A question mark stands at the faint ripple at each end", parts: [
+      { line: [[-1.2, 0], [11.2, 0]], tone: "quiet", weight: "thin" }, { curve: "1.3 cos(6.28319 x) exp(-((x-5)/4.2)^4)", from: -1.2, to: 11.2, tone: "blue", name: "train" },
+      { span: [[4, 1.75], [5, 1.75]], label: "λ", side: "above" }, { span: [[0, -1.9], [10, -1.9]], label: "L", side: "below" }, { text: "?", at: [-0.05, 0.85], tone: "orange", name: "ends" }, { text: "?", at: [10.05, 0.85], tone: "orange", name: "ends" },
+    ] }], [
+    ["Number of crests = L/λ", "How often the wavelength fits into the train. Here 10 ÷ 0.1 = 100.", point("λ", "L", "train")],
+    ["The count is unsure by about 1", "The wave dies away at both ends. Is the last faint ripple still a crest? So your count is unsure by about one crest.", "How surely can you count crests that fade away at the ends?", point("train", "+ends")],
     ["L/λ = L p/h", "Since 1/λ = p/h. That is the dictionary, turned over."],
     ["L Δp/h is about 1", "The length L and the constant h are fixed. So an unsure number of crests means an unsure p. Write Δp for the spread of p. Then L Δp/h is the one crest that we are unsure of."],
     ["Δp is about h/L", "Multiply by h and divide by L."],
@@ -77,24 +131,35 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
   read("Trying to beat it with a slit",
     "Can we get around it? Send particles straight at a wall, from far away, so that their sideways momentum is as good as zero. (One that flew even a little to the side would have missed our spot after such a long way.)",
     "Cut a slit of width w in the wall. Any particle that comes through was in the slit, so now we know its sideways position to within w. Make w tiny. Then we know the place sideways and also the momentum sideways, and both are sharp. Have we won?",
-    "No, because waves spread behind a slit."),
-  work("What the slit costs", ["How much sideways momentum does the particle get from the spreading?"], [
-    ["Most go out within an angle of about λ/w", "In the lesson on diffraction we found the first darkness at λ divided by the width. There the wave from one edge comes a whole wavelength later than from the other. So every point in one half of the slit has a partner in the other half whose wave comes half a wavelength later, and they cancel in pairs."],
-    ["Sideways momentum: about p × λ/w", "The particle has momentum p, and going off at a small angle gives it a sideways momentum of p times that angle, in radians. With a slit 10 wavelengths wide the angle is 0.1. So up to a tenth of its momentum now points sideways."],
+    { kind: "free", shows: "Arrows come straight at a wall with a slit. Behind the slit the arrows spread like a fan", parts: [
+      { line: [[0, 2.4], [0, 0.45]], weight: "thick", name: "wall" }, { line: [[0, -0.45], [0, -2.4]], weight: "thick", name: "wall" }, ...[-1.5, -0.75, 0, 0.75, 1.5].map((y): Part => ({ arrow: [[-3.6, y], [-1.1, y]], tone: "blue", weight: "thin", name: "before" })),
+      ...[-28, -14, 0, 14, 28].map((a): Part => ({ arrow: [[0.25, 0.3 * Math.sin((a * Math.PI) / 60)], [0.25 + 3.4 * Math.cos((a * Math.PI) / 180), 0.3 * Math.sin((a * Math.PI) / 60) + 3.4 * Math.sin((a * Math.PI) / 180)]], tone: "orange", weight: "thin", name: "behind" })),
+      { span: [[-0.28, -0.45], [-0.28, 0.45]], label: "w", side: "left" },
+    ] },
+    "No, because waves spread behind a slit. The blue arrows all pointed straight on. The orange ones form a fan."),
+  work("What the slit costs", ["How much sideways momentum does the particle get from the spreading? Take one particle at the edge of the fan and split its momentum into a part straight on and a part to the side.",
+    { kind: "free", shows: "The arrow p leans a little to the side. It is made of a long part straight on and a short part sideways", points: { O: [0, 0], A: [5, 0], B: [5, 1.6] }, parts: [
+      { arrow: "O A", tone: "blue", label: "straight on", side: "below", name: "along" }, { arrow: "A B", tone: "purple", label: "p × λ/w", side: "right", name: "across" }, { arrow: "O B", tone: "orange", label: "p" }, { angle: "A O B", label: "λ/w", name: "angle", out: 1.4 },
+    ] }], [
+    ["Most go out within an angle of about λ/w", "In the lesson on diffraction we found the first darkness at λ divided by the width. There the wave from one edge comes a whole wavelength later than from the other. So every point in one half of the slit has a partner in the other half whose wave comes half a wavelength later, and they cancel in pairs.", point("angle", "p")],
+    ["Sideways momentum: about p × λ/w", "The particle has momentum p, and going off at a small angle gives it a sideways momentum of p times that angle, in radians. With a slit 10 wavelengths wide the angle is 0.1. So up to a tenth of its momentum now points sideways.", point("p", "angle", "across")],
     ["p λ is just h", "The dictionary again: multiply p = h/λ by λ."],
     ["Δp is about h/w", "So the sideways momentum has become uncertain by about h/w. We cannot say more, for nobody knows which way in this fan the particle went."],
     ["Δx Δp is about w × h/w = h", "Multiply the two spreads. The width of the slit has dropped out.", "Δx is w. What is Δx times Δp?"],
   ], "A narrower slit buys a better position and pays for it with exactly that much more sideways motion."),
   read("Twelve times too much?",
     "You may object that the limit was ħ/2, about twelve times less than h. (h is 2π ħ, so it is 4π times ħ/2, and 4π is 12.6.) But the limit says “at least”.",
-    "A slit cuts the wave off sharply, and that is a wasteful way to make a short one. To build a sharp edge out of long, smooth waves you need some very short ones too, and these bring large momenta with them. The thriftiest wave fades away gently at both ends. That is the one you squeezed in the graph, and it just reaches ħ/2."),
+    "A slit cuts the wave off sharply, as on the left, and that is a wasteful way to make a short one. To build a sharp edge out of long, smooth waves you need some very short ones too, and these bring large momenta with them.",
+    { kind: "pair", names: ["Cut off", "Fades gently"], left: { kind: "free", shows: "A wave that stops suddenly at both ends", parts: [{ line: [[-3, 0], [3, 0]], tone: "quiet", weight: "thin" }, { curve: "1.3 cos(7.854 x) step(1.6 - abs(x))", from: -3, to: 3, tone: "blue", name: "wave" }] }, right: { kind: "free", shows: "A wave that gets lower and lower toward both ends", parts: [{ line: [[-3, 0], [3, 0]], tone: "quiet", weight: "thin" }, { curve: "1.3 cos(7.854 x) exp(-x^2 / 1.8)", from: -3, to: 3, tone: "orange", name: "wave" }] } },
+    "The thriftiest wave fades away gently at both ends. That is the one you squeezed in the graph, and it just reaches ħ/2."),
   graph("Narrow the slit", "Make the opening narrower and watch how far the particles fan out behind it.", "opening", "At 20 wavelengths wide, nearly all go almost straight on. At 2 wavelengths they fan out up to 30 degrees to each side. At 1 wavelength they fill the whole half circle."),
   read("Measuring the wavelength well",
     "Then measure the momentum instead, by measuring the wavelength with a grating of N fine lines. In the direction where each line's wave runs m wavelengths behind that of its neighbor, all agree.",
     "The wavelength can be told to a share of about 1/(m N), as the lesson on diffraction showed. With 1,000 lines and m = 2 that is one part in 2,000. So you can tell 500 nm from 500.25 nm.",
     "But look at the first line and the last. Their waves reach you m N wavelengths apart. They can only work together if the train of waves is at least that long:",
     "L = m N λ",
-    "If the train is shorter, the wave from the first line has already gone by when the wave from the last one comes. And two waves that are not there at the same time can neither help nor cancel each other. So to know the wavelength to one part in m N, the particle must be spread over a length L."),
+    { kind: "pair", stacked: true, names: ["Long train: they overlap", "Short train: they miss"], left: trains(4.6), right: trains(2.2) },
+    "In the sketch the waves run to the right. The blue train comes from the first line and the orange one from the last. If the train is shorter, the wave from the first line has already gone by when the wave from the last one comes. And two waves that are not there at the same time can neither help nor cancel each other. So to know the wavelength to one part in m N, the particle must be spread over a length L."),
   work("The same wall from the other side", ["How vague is the momentum then, and how does that go with the length L?"], [
     ["Δp/p is about 1/(m N)", "Since p = h/λ, the momentum is vague by the same share as the wavelength. If a wave is 1 percent longer, its momentum is 1 percent smaller."],
     ["λ/L = 1/(m N)", "Divide λ by L = m N λ, and the λ cancels. So one part in m N is the share λ/L."],
@@ -111,11 +176,12 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
     "Now for the test of de Broglie's guess. We need something that measures wavelengths as short as an atom.",
     "In a crystal the atoms sit in flat layers, all the same distance d apart. Send in waves at an angle θ to the layers. (Here θ, theta, is measured from the layer itself. At θ = 0 the wave would skim along it, and at 90° it would come straight down.)",
     "Each layer reflects a little, at the same angle, like a weak mirror. (The lesson on diffraction showed why: only in that direction do all the atoms of one layer agree.) The rest goes on to the next layer. So from the crystal come very many weak waves in the same direction, one from each layer. Do they help or cancel each other? That depends on how much farther the one from the next layer has gone."),
-  work("How much farther?", ["Two rays run side by side toward the crystal. One bounces off the first layer at a point A, the other off the second layer at the point B straight below. You know the small triangle that comes now from the lesson on diffraction. Draw it along on paper."], [
-    ["From A, draw a line square across to the second ray", "Up to this line both rays have come equally far. What the second ray still has to go, from the line down to B, is the extra way."],
-    ["The extra way in: d sin θ", "It is one side of a small right-angled triangle. The long side runs from A down to B, and its length is d. The rays lean θ away from the layers, so the line square to them leans θ away from straight down. The extra way lies opposite to this angle. Check it with a ray that comes straight down: θ = 90°, the sine is 1, and the extra way is the whole of d."],
-    ["The extra way out: d sin θ again", "The way out is the mirror image of the way in."],
-    ["Together: 2 d sin θ", "The wave from the second layer has gone farther than the wave from the first: by d sin θ on the way in, and by the same again on the way out.", "How much farther is it altogether?"],
+  work("How much farther?", ["Two rays run side by side toward the crystal. One bounces off the first layer at a point A, the other off the second layer at the point B straight below. You know the small triangle that comes now from the lesson on diffraction. Draw it along on paper.",
+    { kind: "layers", angle: 30, rows: 2, also: [{ dot: "upper", tone: "ink", label: "A", side: "above" }, { dot: "lower", tone: "ink", label: "B", side: "below" }] }], [
+    ["From A, draw a line square across to the second ray", "Up to this line both rays have come equally far. What the second ray still has to go, from the line down to B, is the extra way.", point("+square", "rays", "A")],
+    ["The extra way in: d sin θ", "It is one side of a small right-angled triangle, the thick orange one on the left. The long side runs from A down to B, and its length is d. The rays lean θ away from the layers, so the line square to them leans θ away from straight down. The extra way lies opposite to this angle. Check it with a ray that comes straight down: θ = 90°, the sine is 1, and the extra way is the whole of d.", point("+extra0", "+lean", "square", "angle", "gap", "A", "B")],
+    ["The extra way out: d sin θ again", "The way out is the mirror image of the way in.", point("+extra1", "square", "A", "B")],
+    ["Together: 2 d sin θ", "The wave from the second layer has gone farther than the wave from the first: by d sin θ on the way in, and by the same again on the way out.", "How much farther is it altogether?", point("extra", "rays")],
     ["If that is a whole number of wavelengths, all the layers agree", "Crest meets crest for the first two layers, though one of the waves is one or more waves late. The wave from the third layer is late by twice as much, the one from the fourth by three times as much. Twice or three times a whole number is a whole number again."],
     ["2 d sin θ = n λ", "Out comes a strong beam. Here n is 1, 2, 3 and so on. (The lesson on diffraction called this number m.)"],
   ], "This is Bragg's law. At any other angle some deeper layer always sends a wave that is just opposite, and thousands of layers cancel each other out."),
@@ -132,18 +198,34 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
   read("Rings from a powder",
     "A powder is a heap of tiny crystals pointing every way. For each set of layers some of them are tilted just right.",
     "Those that are tilted right all turn the beam aside by the same angle. But one turns it up, another down, another to the left. So the beams form a cone, with its tip in the powder, and on a flat plate you see rings. X-rays do this.",
+    { kind: "free", shows: "A beam meets a little heap of powder. From there beams go out along two cones, a narrow and a wide one, and make two rings on a flat plate", view: { turn: 34, lift: 16 }, points: { P: [0, 0, 0], M: [4.4, 0, 0] }, parts: [
+      { line: [[4.4, -3, -2.8], [4.4, 3, -2.8], [4.4, 3, 2.8], [4.4, -3, 2.8]], closed: true, tone: "quiet", weight: "thin", label: "plate", side: "above", name: "plate" },
+      { circle: "M", r: 1.18, around: [1, 0, 0], tone: "blue", name: "narrow" }, { circle: "M", r: 2.24, around: [1, 0, 0], tone: "orange", name: "wide" },
+      { line: "P M", dash: true, tone: "quiet", name: "straight" },
+      // The two edges of each cone, as they are seen from here.
+      ...([[1.18, "blue", "narrow", [81, 241]], [2.24, "orange", "wide", [90, 232]]] as const).flatMap(([r, tone, name, edges]) => edges.map((a): Part => ({ line: [[0, 0, 0], [4.4, r * Math.cos((a * Math.PI) / 180), r * Math.sin((a * Math.PI) / 180)]], tone, name }))),
+      { arrow: [[-3.6, 0, 0], [-0.25, 0, 0]], tone: "ink", label: "beam", side: "above" }, { dot: "P", tone: "gold", size: 2, label: "powder", side: "below" },
+    ] },
+    "Each set of layers has its own angle, and so its own ring. The sketch shows two of them, one blue and one orange. The dotted line is the way straight on.",
     "So do electrons, as George Thomson saw in 1927 when he shot them through thin films. Such a film is made of tiny crystals too.",
     "In the same year Clinton Davisson and Lester Germer sent slow electrons at a single crystal of nickel, and a strong beam came off just where λ = h/p says it should. That settled that electrons make waves."),
-  work("Going deeper: check the nickel experiment", ["Here are the numbers of Davisson and Germer. They pushed the electrons with 54 volts and aimed them straight at the face of the crystal. The beam came back at 50° to the side of that line."], [
+  work("Going deeper: check the nickel experiment", ["Here are the numbers of Davisson and Germer. They pushed the electrons with 54 volts and aimed them straight at the face of the crystal. The beam came back at 50° to the side of that line.",
+    { kind: "free", shows: "A level row of atoms. Two rays come straight down onto two neighbors and go back up, both leaning 50 degrees to the right. A line from the right atom square to the left ray cuts off the extra way", points: { A: [0, 0], B: [2.15, 0], N: [0, 3.2], F: [1.2617, 1.0587] }, parts: [
+      ...[-2.15, 0, 2.15, 4.3].map((x): Part => ({ circle: [x, 0], r: 0.28, fill: true, tone: "blue", name: "atoms" })),
+      ...[0, 2.15].flatMap((x): Part[] => [{ arrow: [[x - 0.12, 3.4], [x - 0.12, 0.3]], tone: "gold", weight: "thin", name: "in" }, { arrow: [[x, 0], [x + 3.6 * 0.76604, 3.6 * 0.64279]], tone: "gold", weight: "thin", name: "out" }]),
+      { line: "A N", dash: true, tone: "quiet", name: "angle" }, { angle: "N A F", label: "50°", name: "angle", out: 0.9 }, { line: "A F", tone: "orange", weight: "thick", label: "λ", side: "below", name: "extra" }, { line: "B F", dash: true, tone: "purple", name: "extra" }, { angle: "A F B", tone: "purple", name: "extra" },
+      { span: [[-2.15, -0.6], [0, -0.6]], label: "0.215 nm", side: "below", name: "gap" },
+    ] }], [
     ["150 ÷ 54 = 2.78 times less energy", "Compare with our electron of 150 volts, whose wave is 0.1 nm long. The energy goes as the voltage."],
     ["√2.78 = 1.67 times less momentum", "The energy of motion goes as p², so take the root."],
     ["The dictionary says: λ = 0.1 × 1.67 = 0.167 nm", "Less momentum, longer wave, by the same factor.", "Is the wave longer or shorter than 0.1 nm?"],
-    ["The crystal says: λ = 0.215 × sin 50° = 0.165 nm", "The rows of atoms on this face are 0.215 nm apart, as X-rays had shown. They act like the lines of a grating, where the first beam comes at d sin θ = λ, with θ measured from the line straight out. And sin 50° is 0.766."],
+    ["The crystal says: λ = 0.215 × sin 50° = 0.165 nm", "The rows of atoms on this face are 0.215 nm apart, as X-rays had shown. They act like the lines of a grating, where the first beam comes at d sin θ = λ, with θ measured from the line straight out. And sin 50° is 0.766. In the sketch the thick orange piece is the extra way, one whole wavelength.", point("+extra", "gap", "angle", "atoms", "out")],
   ], "Two ways that have nothing to do with each other give the same length, to about 1 percent."),
   read("Why atoms have a size",
     "The uncertainty principle can also tell us how big an atom is. The electron is attracted by the nucleus. Why doesn't it fall in?",
     "Suppose it did. It would then be in a very small place, so its momentum would be very uncertain, and it would have to be moving very fast. (If the momentum were always close to zero, we would know it well, and that is not allowed.) That costs energy.",
-    "So there is a gain and a price. Closer to the nucleus the electric energy is lower, and that is the gain. In a smaller place the energy of motion is higher, and that is the price. We will write down both and see at which size the sum is lowest."),
+    { kind: "pair", names: ["Large place", "Small place"], left: place(2), right: place(1) },
+    "In the sketch the blue area is the place that the electron has, and the orange arrow is the spread of its momentum. Half the place, twice the spread. So there is a gain and a price. Closer to the nucleus the electric energy is lower, and that is the gain. In a smaller place the energy of motion is higher, and that is the price. We will write down both and see at which size the sum is lowest."),
   work("The price of a small place", ["Let us work it out for hydrogen, which has just one electron. Say the electron stays within a distance a. How much energy does it have?"], [
     ["Its momentum is spread by about ħ/a", "The place is known to about a, and the two spreads multiplied cannot go below a limit. The exact limit was ħ/2, and our rough one h. We take ħ, which lies between them, and divide it by a. At the end we will ask whether that was fair."],
     ["A typical momentum is about ħ/a", "Some of it is this way and some that way, so on average it is zero. The spread says how far from this average it typically lies. So it is also the size of a typical momentum."],
@@ -154,14 +236,23 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
   read("Which size wins?",
     "Left alone, an atom gives away energy as light until it can give no more, so we look for the size with the lowest E.",
     "A small a makes the second part very negative, but the first part grows even faster. Halve the size, and see: e²/a becomes twice as large, but ħ²/(2 m a²) becomes four times as large, because a is squared there. So below some size, shrinking costs more than it brings.",
-    "A large a makes both parts small, and the gain is given away. Somewhere in between, E is lowest. Where?"),
-  work("The bottom of the curve", ["There is a neat way to see it. Do not ask for the size a, but for one over the size."], [
+    "A large a makes both parts small, and the gain is given away.",
+    "Try it with easy numbers. Take a size where the gain is 2 and the price is 1, in some unit. In the sketch it stands in the middle, with half this size on its left and twice this size on its right.",
+    { kind: "free", shows: "Three sizes of an atom side by side: half the size, the size a, and twice the size. At each a blue arrow goes down from zero by the gain, an orange arrow goes up from there by the price, and a mark shows the energy E where it ends: 0, −1 and −¾", parts: [
+      { line: [[-0.6, 0], [8.6, 0]], dash: true, tone: "quiet", name: "zero" },
+      ...balance(0, "a/2", 4, 4, ["4", "4", "0"]), ...balance(3.3, "a", 2, 1, ["2", "1", "−1"]), ...balance(6.6, "2 a", 1, 0.25, ["1", "¼", "−¾"]),
+    ] },
+    "Down by the gain, the blue arrow, and up by the price, the orange one. The purple mark is what comes out, the energy E. At half the size gain and price are both 4, and nothing is left. At twice the size they are 1 and ¼, and E is only −¾. The middle one is the lowest of the three.",
+    "So somewhere in between, E is lowest. Where exactly?"),
+  work("The bottom of the curve", ["There is a neat way to see it. Do not ask for the size a, but for one over the size.",
+    { kind: "curves", x: [0, 2.45], y: [-0.62, 0.62], names: ["", "E"], curves: [{ of: "0.5 x^2 - x", tone: "orange", name: "curve" }], marks: [{ x: 0, name: "first" }, { x: 2, name: "second" }, { x: 1, name: "lowest" }],
+      also: [{ text: "s = 1/a", at: [2.24, -0.12], name: "axes" }, { line: [[1, 0], [1, -0.47]], dash: true, tone: "quiet", name: "lowest" }, { text: "2 e² m/ħ²", at: [1.72, 0.12], name: "second" }, { text: "e² m/ħ²", at: [1, 0.12], name: "lowest" }] }], [
     ["E = ħ² s²/(2 m) − e² s", "Write s for 1/a. Then 1/a² is s²."],
-    ["That is only a parabola that opens upward", "One piece with s² and one with s, as in the curve of a thrown ball, only upside down. So it has one lowest point."],
+    ["That is only a parabola that opens upward", "One piece with s² and one with s, as in the curve of a thrown ball, only upside down. So it has one lowest point.", point("curve")],
     ["E = s × (ħ² s/(2 m) − e²)", "To find the zeros, take s out of both parts. A product is zero when one of its factors is zero."],
-    ["Zero at s = 0 and again at s = 2 e² m/ħ²", "The bracket is zero when ħ² s/(2 m) = e². Multiply by 2 m and divide by ħ².", "The first factor is zero at s = 0. When is the bracket zero?"],
-    ["Lowest at s = e² m/ħ²", "A parabola is lowest halfway between its zeros, because its two sides are mirror images."],
-    ["a = ħ²/(m e²)", "Turn it over to get the size, since a is 1/s."],
+    ["Zero at s = 0 and again at s = 2 e² m/ħ²", "The bracket is zero when ħ² s/(2 m) = e². Multiply by 2 m and divide by ħ².", "The first factor is zero at s = 0. When is the bracket zero?", point("+first", "+second")],
+    ["Lowest at s = e² m/ħ²", "A parabola is lowest halfway between its zeros, because its two sides are mirror images.", point("first", "second", "curve", "+lowest")],
+    ["a = ħ²/(m e²)", "Turn it over to get the size, since a is 1/s.", point("lowest")],
   ], "This is the size of the atom, with nothing in it but ħ, the mass and the charge of the electron."),
   read("What the formula says",
     "Before the numbers, let us read it like a sentence:",
@@ -187,7 +278,14 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
   graph("Find the best size", "Change the size of the atom and look for the lowest total energy.", "atomsize", "The total is lowest near 0.053 nm, at −13.6 eV. So 13.6 eV is what you must pay to pull the electron away, and that is what is measured. Squeeze the atom smaller and the energy goes up. This is why you do not fall through the floor: crowded electrons must move faster, and they resist. (With many electrons one more rule is needed: no two may be in the same state, so they cannot all share one small place. Part 3 of the course explains it.)"),
   ask("What stops an electron from falling into the nucleus?", 0, [["Squeezing it into a small space would take too much energy", "Right. It is the uncertainty principle at work."], ["The nucleus repels it", "They attract each other: one is positive, the other negative."], ["It moves around like a planet", "A circling charge would radiate its energy and fall in within a tiny fraction of a second."]]),
   read("Only certain energies",
-    "Hold a guitar string at both ends and it will not vibrate in any way you like. The ends cannot move. So the wave must be zero at both of them. It can have one swelling between the ends, or two, or three, but never two and a half. Only certain shapes fit, and each has its own frequency: the more swellings, the shorter the wave and the higher the note.",
+    "Hold a guitar string at both ends and it will not vibrate in any way you like. The ends cannot move. So the wave must be zero at both of them. It can have one swelling between the ends, or two, or three, but never two and a half. Look at the lowest string in the sketch: at its right end the wave is not zero. Only certain shapes fit, and each has its own frequency: the more swellings, the shorter the wave and the higher the note.",
+    { kind: "free", shows: "Four strings between two pegs. The first three carry one, two and three swellings, and their waves are zero at both ends. The last carries two and a half and is not zero at the right peg", parts: [
+      ...([[1, 0], [2, -1.7], [3, -3.4], [2.5, -5.1]] as const).flatMap(([n, y]): Part[] => [
+        { line: [[0, y], [7, y]], dash: true, tone: "quiet" }, { curve: `0.6 sin(${n} pi x / 7) + ${y}`.replace("+ -", "- "), from: 0, to: 7, tone: n === 2.5 ? "orange" : "blue", name: `${n}` },
+        { line: [[0, y - 0.68], [0, y + 0.68]], weight: "thick", name: "ends" }, { line: [[7, y - 0.68], [7, y + 0.68]], weight: "thick", name: "ends" }, { text: n === 2.5 ? "2½" : `${n}`, at: [-0.75, y], tone: n === 2.5 ? "orange" : "blue", name: `${n}` },
+      ]),
+      { text: "fits", at: [8, 0], tone: "blue" }, { text: "fits", at: [8, -1.7], tone: "blue" }, { text: "fits", at: [8, -3.4], tone: "blue" }, { text: "does not", at: [8.45, -5.1], tone: "orange" },
+    ] },
     "An electron held in an atom is a trapped wave too. It cannot get away, so its wave must die out on all sides. Only certain waves fit, each has its own frequency, and since E = h f, each has its own energy. So an atom has a ladder of energies, the energy levels.",
     "An electron that has been torn free is not trapped, and it can have any energy."),
   read("Down the ladder",
@@ -197,25 +295,39 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
     "A few steps have only a few differences, and each difference is one f, one color. That is why a glowing gas gives sharp colored lines and not a rainbow."),
   read("An old puzzle",
     "This explains an old puzzle. People had long noticed that if an atom has two lines, it often has another whose frequency is the sum of the two. Nobody knew why. Call the two frequencies f and f′, and follow an atom that falls twice, first from step 3 to step 2, then from 2 to 1:",
+    { kind: "levels", levels: [{ energy: 0, label: "E₁" }, { energy: 2.2, label: "E₂" }, { energy: 3.4, label: "E₃" }], jumps: [{ from: 2, to: 1, label: "h f" }, { from: 1, to: 0, label: "h f′" }, { from: 2, to: 0, label: "h f + h f′" }] },
     "h f = E₃ − E₂ and h f′ = E₂ − E₁",
     "Add the two lines. E₂ is taken away once and added once, so it drops out:",
     "h f + h f′ = E₃ − E₁",
     "That is the energy of a fall straight from 3 to 1, which sends out a single photon. Divide by h, and its frequency is f + f′. On a ladder it could not be otherwise. Two short drops are as deep as one long drop."),
-  work("The steps of hydrogen", ["For hydrogen the steps are at −13.6/n² eV, with n = 1, 2, 3 and so on. Let us work out three of them, and one color."], [
-    ["n = 1: −13.6 eV", "13.6 divided by 1² = 1. The first is the lowest energy we have just found."],
-    ["n = 2: −13.6/4 = −3.4 eV", "2² = 4. This step lies much higher, close to zero already. Zero means free."],
-    ["n = 4: −13.6/16 = −0.85 eV", "4² = 16. The higher the steps, the closer they crowd together below zero."],
-    ["Fall from 4 to 2: −0.85 − (−3.4) = 2.55 eV", "Upper minus lower. To take away a minus is to add. A photon of 2.55 eV is blue-green, and this is one of the lines that you can see in the glow of hydrogen.", "How much energy does the photon carry off?"],
+  work("The steps of hydrogen", ["For hydrogen the steps are at −13.6/n² eV, with n = 1, 2, 3 and so on. Let us work out three of them, and one color. In the sketch the steps stand at their true heights.",
+    { kind: "free", shows: "The steps of hydrogen at their true heights. The first lies far below, and the others crowd together under a dotted line at zero, where the electron is free", parts: [
+      { line: [[0, 0], [5, 0]], dash: true, tone: "quiet", name: "free" }, { text: "0: free", at: [2.5, 0.42], name: "free" },
+      { line: [[0, -6.182], [5, -6.182]], weight: "thick", name: "one" }, { text: "−13.6 eV", at: [6.4, -6.1], name: "one" }, { text: "n = 1", at: [-0.9, -6.1], name: "one" },
+      { line: [[0, -1.545], [5, -1.545]], weight: "thick", name: "two" }, { text: "−3.4 eV", at: [6.25, -1.545], name: "two" }, { text: "n = 2", at: [-0.9, -1.545], name: "two" },
+      { line: [[0, -0.687], [5, -0.687]], tone: "quiet", name: "three" }, { line: [[0, -0.386], [5, -0.386]], weight: "thick", name: "four" }, { text: "−0.85 eV", at: [6.4, -0.386], name: "four" }, { text: "n = 4", at: [-0.9, -0.386], name: "four" },
+      { arrow: [[2.5, -0.386], [2.5, -1.545]], tone: "orange", weight: "thick", name: "fall" }, { wave: [[2.75, -2.2], [4.9, -3]], tip: true, tone: "gold", name: "fall" }, { text: "2.55 eV", at: [3.1, -3.3], tone: "gold", name: "fall" },
+    ] }], [
+    ["n = 1: −13.6 eV", "13.6 divided by 1² = 1. The first is the lowest energy we have just found.", point("one")],
+    ["n = 2: −13.6/4 = −3.4 eV", "2² = 4. This step lies much higher, close to zero already. Zero means free.", point("two", "free")],
+    ["n = 4: −13.6/16 = −0.85 eV", "4² = 16. The higher the steps, the closer they crowd together below zero. (The thin one just under it is n = 3.)", point("four", "three")],
+    ["Fall from 4 to 2: −0.85 − (−3.4) = 2.55 eV", "Upper minus lower. To take away a minus is to add. A photon of 2.55 eV is blue-green, and this is one of the lines that you can see in the glow of hydrogen.", "How much energy does the photon carry off?", point("four", "two", "+fall")],
   ], "The lowest step we found ourselves. For the others, take the rule from measurement for now. The waves that fit are round and spread out, not like a string, and it takes the lesson “Hydrogen and the table of elements”, in Part 3, to work them out."),
   number("A hydrogen atom on the third step falls to the second and sends out red light of 1.9 eV. Then it falls to the first and sends out 10.2 eV. Another atom falls from the third to the first in one go. What is the energy of its photon?", 12.1, "eV", "The total fall is the same, in one jump or in two.", "1.9 + 10.2 = 12.1 eV. Check it with the formula: 13.6 × (1 − 1/9) = 12.1."),
   ask("An atom gives out only certain colors. Why?", 1, [["Its electrons can circle at only one speed", "In the old picture a circling electron would lose energy, spiral inward and give out every color on the way. Think about what values its energy can take."], ["Its energy can have only certain values, and light carries off the differences", "Right. A trapped wave has only certain shapes that fit, like a guitar string."], ["Other colors are absorbed again", "Even a single atom alone in space gives out only its own colors."]]),
   read("How sharp is a step?",
-    "Try to tell the exact pitch of a drum hit that lasts a hundredth of a second. You cannot. There were too few swings to count. At 200 swings a second there would be two, and at 210 two and a tenth. Who could tell them apart?",
+    "Try to tell the exact pitch of a drum hit that lasts a hundredth of a second. You cannot. There were too few swings to count. At 200 swings a second there would be two, the blue ones in the sketch, and at 210 two and a tenth, the orange ones. Who could tell them apart?",
+    { kind: "waves", rows: [{ label: "200", waves: 2, tone: "blue" }, { label: "210", waves: 2.1, tone: "orange" }] },
     "What is true for a wave train in space is true for a wave train in time: a wave that lasts only a time Δt has a turning rate ω that is vague by about 1/Δt.",
     "And a step on the ladder is such a wave, if the atom does not stay on it forever. Its arrow turns for a while, and then it is over."),
-  work("When can you tell two waves apart?", ["Where does the 1/Δt come from? Take two waves that start in step. One turns at the rate ω, the other a little faster, by Δω. Both last only for the time Δt. How large must Δω be before you can tell which of the two you had?"], [
-    ["At the end they are Δω × Δt apart", "The rate ω says how many radians a wave turns each second. So in each second the faster one gains Δω radians, and in the time Δt it gains Δω × Δt."],
-    ["You can tell when this angle is about 1", "One radian is about a sixth of a turn. If the angle is much smaller, the two arrows still point nearly the same way when all is over, and nothing can say which wave it was.", "How far apart must two arrows point before you notice it?"],
+  work("When can you tell two waves apart?", ["Where does the 1/Δt come from? Take two waves that start in step. One turns at the rate ω, the other a little faster, by Δω. Both last only for the time Δt. How large must Δω be before you can tell which of the two you had?",
+    { kind: "pair", names: ["At the start", "After the time Δt"], left: { kind: "free", shows: "Two arrows side by side that point the same way", parts: [
+      { circle: [0, 0], r: 2, dash: true, tone: "quiet" }, { arrow: [[0, 0.07], [2, 0.07]], tone: "blue", name: "slow" }, { arrow: [[0, -0.07], [2, -0.07]], tone: "orange", name: "fast" },
+    ] }, right: { kind: "free", shows: "The same two arrows after many turns. The faster one is ahead by an angle of one radian", points: { O: [0, 0], S: [1.879, 0.684], F: [0.44, 1.951] }, parts: [
+      { circle: "O", r: 2, dash: true, tone: "quiet" }, { arrow: "O S", tone: "blue", name: "slow" }, { arrow: "O F", tone: "orange", name: "fast" }, { angle: "S O F", label: "Δω × Δt", name: "angle", out: 1.1 },
+    ] } }], [
+    ["At the end they are Δω × Δt apart", "The rate ω says how many radians a wave turns each second. So in each second the faster one gains Δω radians, and in the time Δt it gains Δω × Δt.", point("right")],
+    ["You can tell when this angle is about 1", "One radian is about a sixth of a turn, the angle in the sketch. If the angle is much smaller, the two arrows still point nearly the same way when all is over, and nothing can say which wave it was.", "How far apart must two arrows point before you notice it?", point("right")],
     ["Δω is about 1/Δt", "Set Δω × Δt equal to 1 and divide by Δt. With so short a wave, rates that lie closer together than this cannot be told apart."],
     ["Counting whole swings gives 2π/Δt", "Count whole swings, as we counted crests, and you ask for a whole turn, which is 2π radians. Both are only “about”. For a state that fades away little by little, the smaller one fits better."],
     ["ΔE is about ħ/Δt", "Now use E = ħ ω. A vague ω is a vague energy, ħ times as large."],
@@ -235,7 +347,15 @@ export const LESSON = lesson("waves-and-particles", "Waves and particles", "Why 
     "But do not turn this into the claim that nothing happens unless somebody looks. Lightning strikes empty deserts, and years later we find the tubes of melted sand it left. Things leave marks whether or not anyone is there. In the last lesson it was the same: a flipped magnet at the hole was record enough, though nobody read it."),
   read("Did the world run like a clock?",
     "And it is said that quantum mechanics brought chance into a world that ran like a clock. But could you ever have used the clock?",
-    "Take a molecule in the air. It bounces from one neighbor to the next, and molecules are round. If one arrives a hair to the side, it hits the other at a different spot on its curved surface and flies off in another direction. On the long way to the next bounce it drifts still farther from where it should be. So each bounce makes a small error larger.",
+    "Take a molecule in the air. It bounces from one neighbor to the next, and molecules are round. If one arrives a hair to the side, it hits the other at a different spot on its curved surface and flies off in another direction.",
+    { kind: "free", shows: "Two ways of a small ball toward a large round one, close beside each other. After the bounce the two ways lead apart", parts: [
+      { circle: [0, 0], r: 1.3, fill: true, tone: "gold", name: "other" }, { circle: [0, 0], r: 1.6, dash: true, tone: "quiet", weight: "none" },
+      ...([[0.5, "blue"], [0.7, "orange"]] as const).flatMap(([b, tone]): Part[] => {
+        const a = Math.asin(b / 1.6), [x, y] = [-1.6 * Math.cos(a), b];
+        return [{ arrow: [[-7, b], [x, y], [x - 4.6 * Math.cos(2 * a), y + 4.6 * Math.sin(2 * a)]], tone, name: tone }, { circle: [x, y], r: 0.3, fill: true, tone, weight: "thin", name: tone }];
+      }),
+    ] },
+    "On the long way to the next bounce it drifts still farther from where it should be: look how the blue and the orange way part. So each bounce makes a small error larger.",
     "Suppose each bounce of an air molecule makes a tiny error in its direction ten times larger. How long can you foresee its way?"),
   work("Twenty bounces", ["Measure the direction of the molecule as an angle in radians, and start with an error in the twentieth decimal place. No instrument was ever that good."], [
     ["At the start: 10⁻²⁰", "A 1 in the twentieth place behind the point."],

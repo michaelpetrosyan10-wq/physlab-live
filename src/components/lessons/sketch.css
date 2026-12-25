@@ -75,6 +75,10 @@
 .sketch [data-part="back"] {
   opacity: 0.24;
 }
+/* At night a bold color that steps back becomes dark, and dark letters on it would be gone. */
+.dark .sketch [data-part="back"] text[fill*="--sk-dark"] {
+  fill: var(--sk-ink);
+}
 /* It is drawn when its line comes. */
 .sketch [data-part="waiting"] {
   opacity: 0;

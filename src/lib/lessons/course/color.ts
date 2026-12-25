@@ -1,14 +1,68 @@
-import { ask, graph, lesson, number, play, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, play, point, read, work } from "../write";
 
-export const LESSON = lesson("color", "Color", "Is color in the light or in your head?", "Learn color vision: how the eye catches light, day and night eyes, mixing and matching lights, the map of colors, color blindness, and the molecule that starts it all.", 100, [
+/** The pure lights from 400 to 700 nanometers on the map of 1931, for the sketches: the same places as in the graph "colormap". */
+const HORSESHOE: [number, number][] = [
+  [0.1733, 0.0048], [0.1644, 0.0109], [0.144, 0.0297], [0.1241, 0.0578], [0.0913, 0.1327], [0.0687, 0.2007], [0.0454, 0.295], [0.0235, 0.4127], [0.0082, 0.5384], [0.0039, 0.6548], [0.0139, 0.7502], [0.0389, 0.812], [0.0743, 0.8338],
+  [0.1142, 0.8262], [0.1547, 0.8059], [0.2296, 0.7543], [0.3016, 0.6923], [0.3731, 0.6245], [0.4441, 0.5547], [0.5125, 0.4866], [0.5752, 0.4242], [0.627, 0.3725], [0.6658, 0.334], [0.6915, 0.3083], [0.719, 0.2809], [0.7347, 0.2653],
+];
+const WHITE: [number, number] = [1 / 3, 1 / 3];
+/** All colors of real lights: the horseshoe, closed by the purples. */
+const realLights = (weight: "thin" | "thick"): Part[] => [
+  { line: HORSESHOE, closed: true, fill: true, weight: "none", tone: "quiet", name: "real" },
+  { line: HORSESHOE, smooth: true, weight, name: "pure", ...(weight === "thin" && { tone: "quiet" }) },
+];
+/** The flat map: share of red to the right, share of green up. */
+const mapAxes = (): Part[] => [
+  { arrow: [[0, 0], [1.13, 0]], weight: "thin", tone: "quiet", name: "axes" }, { arrow: [[0, 0], [0, 1.13]], weight: "thin", tone: "quiet", name: "axes" },
+  { text: "share of red", at: [0.55, -0.09], name: "axes" }, { text: "share of green", at: [0.24, 1.17], name: "axes" },
+];
+/** A tree from its foot to its top. With the top below the foot it stands on its head. */
+const tree = (x: number, foot: number, top: number, name: string): Part[] => {
+  const h = top - foot, at = (right: number, up: number): [number, number] => [x + right * h, foot + up * h];
+  return [
+    { line: [at(0, 0), at(0, 0.5)], weight: "thick", tone: "gold", name },
+    { line: [at(0, 0.32), at(0.27, 0.45), at(0.25, 0.75), at(0, 1), at(-0.25, 0.75), at(-0.27, 0.45)], closed: true, fill: true, smooth: true, tone: "green", weight: "thin", name },
+  ];
+};
+/** The hollow in the protein where the bent molecule fits. */
+const POCKET: [number, number][] = [[-2.1, 1.4], [-1.9, 1.5], [0.85, 1.5], [1.05, 1.3], [1.05, -0.9], [0.85, -1.1], [0.15, -1.1], [-0.05, -0.9], [-0.05, 0.3], [-1.9, 0.3], [-2.1, 0.5]];
+/** A round spot of light, cut in two halves. Lamps shine on each half. */
+const twoHalves = (tone: "gold" | "blue"): Part[] => [90, 270].map((from) => ({
+  line: Array.from({ length: 31 }, (_, i): [number, number] => [1.3 * Math.cos(((from + 6 * i) * Math.PI) / 180), 1.3 * Math.sin(((from + 6 * i) * Math.PI) / 180)]), closed: true, fill: true, tone, weight: "thin", name: from === 90 ? "left half" : "right half",
+}));
+const lampAt = (label: string, tone: "quiet" | "orange" | "green" | "blue", side: "left" | "right", up: number): Part[] => {
+  const s = side === "left" ? -1 : 1;
+  return [{ arrow: [[s * 2.7, up], [s * 0.7, up * 0.5]], tone, name: label }, { thing: "lamp", at: [s * 3.1, up], size: 0.85, tone, label, side }];
+};
+
+export const LESSON = lesson("color", "Color", "Is color in the light or in your head?", "Learn color vision: how the eye catches light, day and night eyes, mixing and matching lights, the map of colors, color blindness, and the molecule that starts it all.", 102, [
   read("Not a property of light alone",
     "Send sunlight through a prism, and it spreads into a band of colors. Cut one thin slice out of that band, and you have a pure light: all its waves have the same length. We name it by this length, in nanometers, which are billionths of a meter. Violet lies near 400 and deep red near 700.",
-    "A pure light of 580 nanometers looks yellow. Mix red and green light, with no 580 in it at all, and it also looks yellow. The two are physically quite different, and your eye cannot tell them apart. A prism can. It leaves the first light in one piece, and it splits the second into red and green.",
+    "A pure light of 580 nanometers looks yellow. Mix red and green light, with no 580 in it at all, and it also looks yellow. The two are physically quite different, and your eye cannot tell them apart. A prism can, as you see in the sketch. It leaves the first light in one piece, and it splits the second into red and green.",
+    { kind: "pair", names: ["Pure yellow", "Red and green"], rough: "Real glass spreads the colors less than this.",
+      left: { kind: "free", shows: "A pure yellow light goes through a prism. It is bent, and it comes out in one piece", points: { in: [-1.83, -0.08], P: [-0.6, 0.34], Q: [0.6, 0.34], out: [2.02, -0.14] }, parts: [
+        { line: [[-1.2, -0.7], [1.2, -0.7], [0, 1.378]], closed: true, fill: true, tone: "blue", weight: "thin", name: "prism" },
+        { line: "in P Q", tone: "gold", weight: "thick", name: "light" }, { arrow: "Q out", tone: "gold", name: "light" }, { text: "580 nm", at: [1.45, 0.72], tone: "gold", name: "light" },
+      ] },
+      right: { kind: "free", shows: "Red and green light go into a prism together. They come out in two directions, and the green light is bent more than the red", parts: [
+        { line: [[-1.2, -0.7], [1.2, -0.7], [0, 1.378]], closed: true, fill: true, tone: "blue", weight: "thin", name: "prism" },
+        { line: [[-1.85, -0.04], [-0.57, 0.391], [0.549, 0.428]], tone: "orange", weight: "thick", name: "red" }, { line: [[-1.85, -0.15], [-0.649, 0.254], [0.671, 0.216]], tone: "green", weight: "thick", name: "green" },
+        { arrow: [[0.549, 0.428], [2.016, 0.116]], tone: "orange", label: "red", side: "above" }, { arrow: [[0.671, 0.216], [2.019, -0.442]], tone: "green", label: "green", side: "below" },
+      ] } },
     "So color is not simply in the light. If it were, two different lights could not have the same color. It is something your eye and brain make.",
     "So we cannot stay with light alone. To follow it all the way we need some biology, to see how an eye is built, and some chemistry, to see what happens in it when light is caught."),
   read("A camera with a brain at the back",
     "Light enters through the cornea, the clear curved front of the eye. Most of the bending happens there. Then it goes through the pupil, the hole in the colored iris, and through a lens that does the fine focusing. A small picture, upside down, falls on the retina, a thin sheet at the back.",
-    "Why upside down? You drew it with a pencil in the lesson on lenses. Light from the top of a tree and light from its foot cross on their way through the small opening. So the top lands at the bottom, and the foot at the top.",
+    { kind: "free", shows: "An eye from the side, and a tree in front of it. The light from the top of the tree and the light from its foot cross in the lens, and on the retina at the back the tree stands on its head", points: { N: [-0.5, 0], top: [-3, 0.85], foot: [-3, -0.85], low: [0.9825, -0.504], high: [0.9825, 0.504] }, rough: "A real tree is far away, and far larger than the eye.", parts: [
+      ...tree(-3, -0.85, 0.85, "tree"), ...tree(0.88, 0.504, -0.504, "picture"),
+      { arc: [0.05, 0], r: 1.15, from: -151.4, to: 151.4, weight: "normal", name: "eye" }, { arc: [0.05, 0], r: 1.07, from: -78, to: 78, tone: "purple", weight: "thick", name: "retina" }, { text: "retina", at: [1.66, 0], tone: "purple", name: "retina" },
+      { line: [[-0.96, 0.55], [-1.1, 0.36], [-1.187, 0], [-1.1, -0.36], [-0.96, -0.55]], smooth: true, tone: "blue", weight: "thick", name: "cornea" }, { text: "cornea", at: [-1.5, 0.85], tone: "blue", name: "cornea" },
+      { circle: [-0.52, 0], r: [0.17, 0.42], fill: true, tone: "blue", weight: "thin", name: "lens" }, { text: "lens", at: [-0.36, -0.62], tone: "blue", name: "lens" },
+      { line: [[-0.93, 0.52], [-0.8, 0.2]], weight: "thick", name: "iris" }, { line: [[-0.93, -0.52], [-0.8, -0.2]], weight: "thick", name: "iris" }, { text: "iris", at: [-1.28, -0.85], name: "iris" },
+      { arrow: "top low", tone: "orange", weight: "thin", name: "from the top" }, { arrow: "foot high", tone: "blue", weight: "thin", name: "from the foot" },
+    ] },
+    "Why upside down? Follow the two lines from the tree in the sketch, as you drew them in the lesson on lenses. The light from the top, orange, and the light from the foot, blue, cross on their way through the small opening. So the top lands at the bottom, and the foot at the top.",
     "And why do you not notice? Because nobody inside your head looks at this picture. All that the brain ever gets is signals from the cells that were hit."),
   read("Far more cells than wires",
     "On the retina the light is caught by about 100 million rods and about 5 million cones, named for their shapes. In the very center is a small pit, the fovea, packed with cones and nothing else. When you look straight at a word, you are placing it there.",
@@ -19,7 +73,9 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     "So color depends on how much light there is. In good light the cones work, and they tell colors apart. In dim light only the rods still answer, and they have no color. Why not? The rods are all of one kind, and we shall see that one kind of cell can never see color by itself.",
     "That explains the gray, but not yet the flowers. For them we need one more fact. The two kinds do not prefer the same light: rods work best in blue-green, the cones together best in yellow-green. Let us look at how much that matters."),
   read("What sensitive means",
-    "How well does an eye catch light of one color? Ask how much of it is needed, for example until a person just notices it. The less light it takes, the more sensitive the eye is to it. Do this for one pure light after another, and you get a curve.",
+    "How well does an eye catch light of one color? Ask how much of it is needed, for example until a person just notices it. The less light it takes, the more sensitive the eye is to it. Do this for one pure light after another, and you get a curve like the one in the sketch.",
+    { kind: "curves", x: [400, 700], y: [0, 1.2], names: ["wavelength", "sensitivity"], alt: "A curve shaped like a hill. At its top, at 100%, the eye needs the least light. Where the curve has come down to 50%, it needs 2 times as much light, and at 10% it needs 10 times as much.", curves: [{ of: "exp(-((x-555)/42.5)^2/2)", tone: "blue" }], marks: [{ x: 555, drop: ["", "100%"], name: "top" }, { x: 605, drop: ["", "50%"], name: "half" }, { x: 646, drop: ["", "10%"], name: "tenth" }],
+      also: [{ text: "least light", at: [626, 1.02], tone: "orange", name: "top" }, { text: "2 × as much", at: [681, 0.54], tone: "orange", name: "half" }, { text: "10 × as much", at: [717, 0.26], tone: "orange", name: "tenth" }] },
     "Where the curve is highest, the eye needs the least light. We call this place 100%. Where the curve stands at 50%, you need twice as much light to see equally well, and where it stands at 10%, ten times as much.",
     "It is done twice, once in good light for the cones and once in near darkness for the rods. The 100% of the two are not the same amount of light, since the rods get by with far less. So use each curve to compare one color with another, and not to compare rods with cones."),
   graph("Day eyes and night eyes", "Read off the sensitivity to red light, then to blue light near 450. Each curve is measured against its own best wavelength.", "daynight", "At 650, a red, the cones keep about 9% of their best sensitivity, but the rods only about a tenth of one percent. At 450, a blue, it is the other way: 41% for the rods and 3% for the cones. So when the rods take over at dusk, red goes dark and blue stays bright."),
@@ -35,7 +91,15 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
   ask("The night crew of a ship reads its charts by deep red light. Why red?", 1, [["Red light carries farther through fog", "The light is used inside, for reading. What matters is what it does to the eyes."], ["Cones can read by it, while the rods hardly notice it and stay ready for the dark", "Right. Bright white light would use up pigment in the rods, and it takes about half an hour to get it all back."], ["Red is the color the eye sees best", "It is near the end of what we can see. The eye is best in yellow-green."]]),
   read("A scale that goes in jumps of ten",
     "How far does sight improve in the dark? By so much that the numbers do not fit on an ordinary scale. A scale with room for a million would squeeze everything from 1 to 1,000 into one thin line.",
-    "So the next graph counts tens. On its scale 0 stands for 1, 1 stands for 10, 2 for 100 and 3 for 1,000. Each step up is ten times as much light. The number is the power of ten, for 10³ is 1,000.",
+    "So the next graph counts tens. On its scale 0 stands for 1, 1 stands for 10, 2 for 100 and 3 for 1,000, as you see below the lower line of the sketch. Each step up is ten times as much light. The number is the power of ten, for 10³ is 1,000.",
+    { kind: "pair", stacked: true, names: ["An ordinary scale", "A scale that counts tens"],
+      left: { kind: "free", shows: "A line from 0 to 1,000. On it 100 lies close to the left end, and 1 and 10 cannot be told apart", parts: [
+        { line: [[0, 0], [6, 0]] }, { dot: [0.006, 0], tone: "orange" }, { dot: [0.06, 0], tone: "orange", label: "1, 10", side: "above", size: 1.2 }, { dot: [0.6, 0], tone: "orange", label: "100", side: "below", size: 1.2 }, { dot: [6, 0], tone: "orange", label: "1,000", side: "above", size: 1.2 },
+      ] },
+      right: { kind: "free", shows: "A line with four marks, equally far apart: 1, 10, 100 and 1,000. Below them stand the numbers 0, 1, 2 and 3", parts: [
+        { line: [[0, 0], [6, 0]] }, ...["1", "10", "100", "1,000"].flatMap((label, i): Part[] => [{ dot: [2 * i, 0], tone: "orange", size: 1.2, label, side: "above" }, { text: `${i}`, at: [2 * i, -0.5] }]),
+        ...[0, 1, 2].map((i): Part => ({ text: "× 10", at: [2 * i + 1, 0.3], small: true, tone: "quiet" })),
+      ] } },
     "And what is the 1? The weakest light that the rods can see after a very long wait. So low is good on this scale: a cell that stands at 2 can do with ten times less light than a cell that stands at 3."),
   graph("Getting used to the dark", "You walk from bright sun into a cellar. The graph shows the weakest light that each kind of cell can notice as the minutes go by. The numbers are powers of ten, so 3 means a thousand times more light than 0. Slide through the time and see which cells you are using.", "adapt", "At first the cones are better, and within a few minutes they are as good as they will get. Then you seem stuck. But the rods are still improving, and after about eight minutes they take over. Half an hour later you can see light hundreds of times weaker than your cones ever could. The exact numbers differ between people and places in the eye. You can check the hundreds. The cones stop at 3, which is a thousand times the weakest light of all. After half an hour the rods stand near 0.3. That is about 2 times the weakest light: 2 × 2 × 2 = 8 is nearly 10, so three steps of 0.3 make nearly one whole step. And 1,000 / 2 = 500."),
   read("Where color is missing",
@@ -50,8 +114,9 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
   ask("How many kinds of color-sensing cells do most people have?", 1, [["One for each color", "There would have to be thousands. Look how few lights the mixer needed."], ["Three", "Right. That is why three lights are enough. Each color is just three numbers: how strongly each kind responds."], ["Seven, as in the rainbow", "Seven is only a custom. The rainbow has no steps in it."]]),
   read("Doing sums with colors",
     "Can we make a science of something that happens in your head? Yes, if we ask only one kind of question: do these two patches look the same or not? How yellow feels to you nobody can measure. But whether you see a difference, you can say for sure, and others can be asked the same.",
-    "Light one half of a disc with some unknown light X. Light the other half with red, green and blue lamps, R, G and B, and turn the knobs until the line down the middle disappears. Then nothing is left by which you could tell the two halves apart. If it takes a parts of red, b of green and c of blue, we write",
+    "Light one half of a disc with some unknown light X. Light the other half with red, green and blue lamps, R, G and B, and turn the knobs until the line down the middle of the sketch disappears. Then nothing is left by which you could tell the two halves apart. If it takes a parts of red, b of green and c of blue, we write",
     "X = a R + b G + c B",
+    { kind: "free", shows: "A spot of light with two halves", alt: "A round spot with two halves. A lamp X shines on the left half, and a red, a green and a blue lamp shine together on the right half. At the lamps stands X, and a R, b G and c B.", parts: [...twoHalves("gold"), ...lampAt("X", "quiet", "left", 0), ...lampAt("a R", "orange", "right", 1.5), ...lampAt("b G", "green", "right", 0), ...lampAt("c B", "blue", "right", -1.5)] },
     "Here = only means looks the same as, and + means shine both on the same spot. And one part is whatever the lamp gives when its knob stands at 1. It does not matter how bright that is, as long as we stick to it."),
   read("Matched lights stay matched",
     "Now experiments show something very useful. Suppose two lights X and Y look the same. Add the same extra light Z to both, and they still look the same: X + Z = Y + Z. Make both twice as bright, and they still look the same: 2 X = 2 Y.",
@@ -63,8 +128,9 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     "Why this condition? Take red, green and yellow lamps. The yellow looks like red and green together. So whatever the yellow lamp does, the other two could do for it. You have paid for three lamps and you have two. However you turn the knobs, you will never get a blue."),
   read("A negative amount of red",
     "There is one catch. Try to match a pure blue-green light. However you turn the knobs, your mixture looks too pale, as if a little white had been poured into it. You turn the red down, because there seems to be too much of it. Soon the red lamp is off, and the mixture is still too pale. What now?",
-    "Take the red lamp and shine it on the other side, onto the light X itself. This makes X paler too. Then it can be matched. Suppose you find",
+    "Take the red lamp and shine it on the other side, onto the light X itself. In the sketch it stands on the left now. This makes X paler too. Then it can be matched. Suppose you find",
     "X + 2 R = 5 G + 6 B",
+    { kind: "free", shows: "The spot with the red lamp on the other side", alt: "The same round spot. Now the lamp X and the red lamp shine together on the left half, and only the green and the blue lamp shine on the right half. Both halves look the same. At the lamps stands X and 2 R on the left, 5 G and 6 B on the right.", parts: [...twoHalves("blue"), ...lampAt("X", "quiet", "left", 1.1), ...lampAt("2 R", "orange", "left", -1.1), ...lampAt("5 G", "green", "right", 1.1), ...lampAt("6 B", "blue", "right", -1.1)] },
     "This is a fair match. On both sides there is real light, and the two halves look the same. But we wanted a recipe for X alone."),
   work("Move the red across", ["We have matched X with some red on top of it. Can we write down what X is without the red? And can we trust what we write?"], [
     ["X = −2 R + 5 G + 6 B", "If colors add like numbers, we may move the red across: we take 2 R away from both sides."],
@@ -77,7 +143,13 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     "Why only one? Suppose that two settings gave the same color, say 2 R + 3 G + 1 B and 1 R + 4 G + 1 B. Then these two look the same as each other. Take away from both what they share, 1 R, 3 G and 1 B. What is left says R = G. But red does not look like green.",
     "It is the same with any two settings. If both were right, you could make one of the lamps from the other two. And lamps like that we have ruled out."),
   read("Three numbers, like an arrow",
-    "So a color is three numbers. In that way it is like an arrow in space, which also needs three. Say so far to the east, so far to the north and so far up, and everyone knows which arrow you mean. Say so much red, so much green and so much blue, and everyone knows which color.",
+    "So a color is three numbers. In that way it is like an arrow in space, which also needs three. Say so far to the east, so far to the north and so far up, and everyone knows which arrow you mean. Say so much red, so much green and so much blue, and everyone knows which color. The sketch shows the color 2 R + 3 G + 1 B in this way.",
+    { kind: "free", shows: "An arrow in space. Its three parts are 2 to the right, 3 away from you and 1 up", view: { turn: 32, lift: 26 }, points: { O: [0, 0, 0], A: [2, 0, 0], B: [2, 3, 0], C: [2, 3, 1] }, parts: [
+      { arrow: [[0, 0, 0], [3, 0, 0]], weight: "thin", tone: "quiet", name: "axes" }, { arrow: [[0, 0, 0], [0, 3.6, 0]], weight: "thin", tone: "quiet", name: "axes" }, { arrow: [[0, 0, 0], [0, 0, 1.9]], weight: "thin", tone: "quiet", name: "axes" },
+      { text: "red", at: [3.42, 0, 0], tone: "orange", name: "axes" }, { text: "green", at: [0, 4.05, 0], tone: "green", name: "axes" }, { text: "blue", at: [0, 0, 2.1], tone: "blue", name: "axes" },
+      { line: "O A", tone: "orange", weight: "thick", label: "2 R", side: "below" }, { line: "A B", tone: "green", weight: "thick", label: "3 G", side: "below" }, { line: "B C", tone: "blue", weight: "thick", label: "1 B", side: "right" },
+      { arrow: "O C", tone: "purple", weight: "thick", label: "the color", side: "above" },
+    ] },
     "The likeness goes further. To add two arrows you add their parts, east to east and north to north. To mix two lights you add their parts, red to red and green to green.",
     "If you choose other lamps, the numbers change, just as the parts of an arrow change when you turn the axes. The color is still the same."),
   read("Change the lamps",
@@ -108,12 +180,14 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     "450 nm: 0.17 R − 0.20 G + 1.90 B",
     "550 nm: −0.13 R + 1.45 G − 0.17 B",
     "600 nm: 2.45 R + 0.17 G − 0.07 B",
-    "Each of them has a negative amount in it, so a screen can show none of the three."], [
-    ["Red: 0.17 − 0.13 + 2.45 = 2.49", "All the reds together."],
-    ["Green: −0.20 + 1.45 + 0.17 = 1.42", "All the greens."],
-    ["Blue: 1.90 − 0.17 − 0.07 = 1.66", "And all the blues."],
+    "Each of them has a negative amount in it, so a screen can show none of the three. For each sum we draw a bar.",
+    { kind: "bars", alt: "Three bars: red 2.49, green 1.42 and blue 1.66. A dotted line runs across them at 1.42. What lies below it is white.", values: [2.49, 1.42, 1.66], names: ["red", "green", "blue"], labels: true, tones: ["orange", "green", "blue"], also: [{ line: [[0, (5 * 1.42) / 2.49], [10, (5 * 1.42) / 2.49]], dash: true, tone: "ink", name: "level" }, { text: "white", at: [10.9, 2.85], name: "level" }] },
+  ], [
+    ["Red: 0.17 − 0.13 + 2.45 = 2.49", "All the reds together.", point("+bar0")],
+    ["Green: −0.20 + 1.45 + 0.17 = 1.42", "All the greens.", point("+bar1")],
+    ["Blue: 1.90 − 0.17 − 0.07 = 1.66", "And all the blues.", point("+bar2")],
     ["2.49 R + 1.42 G + 1.66 B", "Nothing is negative any more. The minuses were small, and the other lights have filled them up. So a screen can show this color, though it cannot show any one of the three lights in it.", "Each of the three lights was out of reach for a screen. Is the sum out of reach as well?"],
-    ["1.42 of white, 1.07 of red, 0.24 of blue", "What does it look like? One part of each lamp makes white, and 1.42 parts of each are there. Take them away: 2.49 − 1.42 = 1.07 of red and 1.66 − 1.42 = 0.24 of blue are left over. So we have a white with some red in it: a pale pink."],
+    ["1.42 of white, 1.07 of red, 0.24 of blue", "What does it look like? One part of each lamp makes white, and 1.42 parts of each are there. All that lies below the dotted line is white. Take it away: 2.49 − 1.42 = 1.07 of red and 1.66 − 1.42 = 0.24 of blue are left over. So we have a white with some red in it: a pale pink.", point("+level", "bar0", "bar2")],
   ], "Most things around us send out a broad mixture of wavelengths. That is why photographs look right on a screen that cannot show a single pure light."),
   read("Calculate a color without seeing it",
     "Now you can calculate a color without ever looking at it. Measure how much light there is at each wavelength. That list is called the spectrum of the light. Do the sum, and you have three numbers.",
@@ -122,24 +196,52 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
   read("A map of the colors",
     "Three numbers are awkward to draw. But making a light brighter only multiplies all three by the same number. Take the mixture you just made, 4 R + 5 G + 1 B. Twice as bright it is 8 R + 10 G + 2 B. The kind of color is still the same.",
     "If we care only about the kind of color, we can use shares: how much of the total is red, how much is green, how much is blue. In 4, 5 and 1 there are 10 parts, so the shares are 0.4, 0.5 and 0.1. In 8, 10 and 2 there are 20 parts, and the shares come out as before. The brightness has dropped out.",
-    "The shares add up to 1, so two of them tell you the third. Here 1 − 0.4 − 0.5 = 0.1. So go to the right by the share of red and up by the share of green, and every color is one dot on a flat map."),
-  work("Where the mixture lands", ["You added 3 R + 1 G and 1 R + 4 G + 1 B, and got 4 R + 5 G + 1 B. Put all three on the map: share of red to the right, share of green up. How does the third dot lie to the other two?"], [
-    ["First light: (0.75, 0.25)", "It has 3 + 1 = 4 parts. So 3/4 of it is red and 1/4 is green."],
-    ["Second light: (0.17, 0.67)", "It has 1 + 4 + 1 = 6 parts. So 1/6 is red and 4/6 is green."],
-    ["Mixture: (0.4, 0.5)", "4 and 5 parts out of 10."],
-    ["From second to first: 0.58 right, 0.42 down", "0.75 − 0.17 = 0.58, and 0.67 − 0.25 = 0.42. That is the whole way from one dot to the other."],
-    ["From second to mixture: 0.23 right, 0.17 down", "0.4 − 0.17 = 0.23, and 0.67 − 0.5 = 0.17."],
-    ["0.23 / 0.58 = 0.4 and 0.17 / 0.42 = 0.4", "To the right we have gone 0.4 of the way, and down also 0.4 of the way. So we are on the straight line between the two dots, and not beside it.", "Is the mixture on the line between the two, or beside it?"],
+    "The shares add up to 1, so two of them tell you the third. Here 1 − 0.4 − 0.5 = 0.1. So go to the right by the share of red and up by the share of green, and every color is one dot on a flat map. In the sketch the lamps themselves sit at the corners: R alone has the shares 1 and 0, G alone 0 and 1, and B alone 0 and 0.",
+    { kind: "free", shows: "A flat map. To the right counts the share of red, upward the share of green. The mixture is a dot 0.4 to the right and 0.5 up", points: { O: [0, 0], M: [0.4, 0.5], x: [0.4, 0], y: [0, 0.5] }, parts: [
+      ...mapAxes(), { line: "y M", dash: true, tone: "orange", label: "0.4", side: "above" }, { line: "x M", dash: true, tone: "green", label: "0.5", side: "right" },
+      { dot: "M", tone: "purple", size: 1.6, label: "4 R + 5 G + 1 B", side: "right" }, { dot: [1, 0], tone: "orange", size: 1.3, label: "R", side: "above" }, { dot: [0, 1], tone: "green", size: 1.3, label: "G", side: "right" }, { dot: "O", tone: "blue", size: 1.3, label: "B", side: "left" },
+    ] }),
+  work("Where the mixture lands", ["You added 3 R + 1 G and 1 R + 4 G + 1 B, and got 4 R + 5 G + 1 B. Put all three on the map: share of red to the right, share of green up. How does the third dot lie to the other two?",
+    { kind: "free", shows: "The flat map with three dots: the first light at the lower right, the second at the upper left, and the mixture between them on a straight line, a bit closer to the second", points: { A: [0.75, 0.25], B: [1 / 6, 2 / 3], M: [0.4, 0.5], over: [0.75, 2 / 3], part: [0.4, 2 / 3] }, parts: [
+      ...mapAxes(), { line: "B A", tone: "purple", name: "line" },
+      { line: "B over", tone: "blue", is: 0.58, name: "whole way" }, { text: "0.58", at: [0.58, 0.735], tone: "blue", name: "whole way" }, { line: "over A", tone: "blue", label: "0.42", side: "right", name: "whole way" },
+      { line: "B part", tone: "green", weight: "thick", is: 0.23, name: "part of it" }, { text: "0.23", at: [0.29, 0.735], tone: "green", name: "part of it" }, { line: "part M", tone: "green", weight: "thick", label: "0.17", side: "right", name: "part of it" },
+      { dot: "A", tone: "orange", size: 1.6, label: "first", side: "right" }, { dot: "B", tone: "gold", size: 1.6, name: "second" }, { text: "second", at: [0.17, 0.84], tone: "gold", name: "second" }, { dot: "M", tone: "purple", size: 1.6, name: "mixture" }, { text: "mixture", at: [0.29, 0.4], tone: "purple", name: "mixture" },
+    ] }], [
+    ["First light: (0.75, 0.25)", "It has 3 + 1 = 4 parts. So 3/4 of it is red and 1/4 is green.", point("+first")],
+    ["Second light: (0.17, 0.67)", "It has 1 + 4 + 1 = 6 parts. So 1/6 is red and 4/6 is green.", point("+second")],
+    ["Mixture: (0.4, 0.5)", "4 and 5 parts out of 10.", point("+mixture")],
+    ["From second to first: 0.58 right, 0.42 down", "0.75 − 0.17 = 0.58, and 0.67 − 0.25 = 0.42. That is the whole way from one dot to the other, the blue lines.", point("+whole way", "first", "second")],
+    ["From second to mixture: 0.23 right, 0.17 down", "0.4 − 0.17 = 0.23, and 0.67 − 0.5 = 0.17. These are the green lines.", point("+part of it", "second", "mixture")],
+    ["0.23 / 0.58 = 0.4 and 0.17 / 0.42 = 0.4", "To the right we have gone 0.4 of the way, and down also 0.4 of the way. So we are on the straight line between the two dots, and not beside it.", "Is the mixture on the line between the two, or beside it?", point("+line", "first", "second", "mixture")],
     ["0.4 = 4/10", "And why just 0.4? The first light brought 4 of the 10 parts. So much of the way the dot is pulled toward it."],
   ], "Because colors add, the map has a simple rule. Mix two lights in any amounts, and the new dot lies on the straight line between theirs, closer to the stronger one. It is found just like the balance point of two weights: hang 4 at one end of a rod and 6 at the other, and it balances here."),
   read("Where all real lights lie",
     "Put in all the pure lights from deep red to violet and they make a curve shaped like a horseshoe. White is inside, near the middle, because it has three equal shares.",
-    "Every real light is a mixture of pure ones, so nothing real lies outside. For mixing moves a dot along straight lines between dots that are there already. And the horseshoe bulges outward everywhere, so every line from one point of it to another runs through the inside.",
+    { kind: "free", shows: "The curve of the pure lights, shaped like a horseshoe that opens downward. A straight line closes it from violet to deep red. White lies inside, and so does a line that joins two pure lights", parts: [
+      ...realLights("thick"), { line: [[0.1733, 0.0048], [0.7347, 0.2653]], tone: "purple", weight: "thick", label: "purples", side: "below" },
+      { line: [[0.0454, 0.295], [0.4441, 0.5547]], tone: "orange", name: "a mixture" }, { dot: [0.0454, 0.295], tone: "orange", size: 1.3, name: "a mixture" }, { dot: [0.4441, 0.5547], tone: "orange", size: 1.3, name: "a mixture" },
+      { dot: WHITE, size: 1.3, label: "white", side: "below" }, { text: "violet", at: [0.03, 0.01] }, { text: "deep red", at: [0.87, 0.26] }, { text: "green", at: [0.25, 0.86] },
+    ] },
+    "Every real light is a mixture of pure ones, so nothing real lies outside. For mixing moves a dot along straight lines between dots that are there already. And the horseshoe bulges outward everywhere, so every line from one point of it to another runs through the inside, like the orange one.",
     "The straight line that joins the two ends, red and violet, holds the purples."),
   read("What three lamps can reach",
-    "Three lamps make a triangle on the map. Two of them give the line between their dots. Add the third, and you can reach every point inside. On an edge of the triangle one lamp is off, and beyond the edge its share falls below zero. The pure lights lie out there, on the bulging curve. That is why each of their recipes has a negative amount in it."),
+    "Three lamps make a triangle on the map. Two of them give the line between their dots. Add the third, and you can reach every point inside.",
+    { kind: "free", shows: "The horseshoe of the pure lights with a triangle inside. Its corners are the red, the green and the blue lamp of a screen. The edge from green to blue is marked: there the red lamp is off. Farther out, on the curve, lies the pure light of 500 nanometers", parts: [
+      ...realLights("thin"), { line: [[0.1733, 0.0048], [0.7347, 0.2653]], tone: "quiet", weight: "thin", name: "pure" },
+      { line: [[0.64, 0.33], [0.3, 0.6], [0.15, 0.06]], closed: true, fill: true, tone: "gold", name: "triangle" }, { line: [[0.3, 0.6], [0.15, 0.06]], tone: "purple", weight: "thick", name: "edge" }, { text: "no red", at: [0.345, 0.33], tone: "purple", name: "edge" },
+      { dot: [0.64, 0.33], tone: "orange", size: 1.4, label: "R", side: "right" }, { dot: [0.3, 0.6], tone: "green", size: 1.4, name: "G" }, { text: "G", at: [0.235, 0.63], tone: "green", name: "G" }, { dot: [0.15, 0.06], tone: "blue", size: 1.4, name: "B" }, { text: "B", at: [0.085, 0.04], tone: "blue", name: "B" },
+      { dot: [0.0082, 0.5384], size: 1.4, label: "500 nm", side: "left" },
+    ] },
+    "On an edge of the triangle one lamp is off, and beyond the edge its share falls below zero. On the purple edge it is the red lamp. The pure lights lie out there, on the bulging curve. That is why each of their recipes has a negative amount in it."),
   read("Lamps that nobody can build",
-    "To avoid negative shares, the triangle must hold the whole horseshoe. Then its corners have to lie outside the horseshoe, where there is no real light.",
+    "To avoid negative shares, the triangle must hold the whole horseshoe, like the orange one in the sketch. (The dotted one is that of the screen.) Then its corners have to lie outside the horseshoe, where there is no real light.",
+    { kind: "free", shows: "The horseshoe of the pure lights inside a large triangle with a right angle. The three corners lie outside of the horseshoe. The small dotted triangle inside is that of a screen. White lies one third to the right and one third up", points: { O: [0, 0], P: [1, 0], Q: [0, 1], W: WHITE, x: [1 / 3, 0], y: [0, 1 / 3] }, parts: [
+      ...realLights("thin"), { line: [[0.1733, 0.0048], [0.7347, 0.2653]], tone: "quiet", weight: "thin", name: "pure" },
+      { line: [[0.64, 0.33], [0.3, 0.6], [0.15, 0.06]], closed: true, dash: true, tone: "gold", name: "screen" },
+      { line: "O P Q", closed: true, tone: "orange", weight: "thick", name: "imaginary" }, ...["O", "P", "Q"].map((at): Part => ({ dot: at, tone: "orange", size: 1.6, name: "imaginary" })), { text: "imaginary\nlamp", at: [0.27, 0.97], tone: "orange", name: "imaginary" },
+      { line: "y W", dash: true, name: "white" }, { line: "x W", dash: true, name: "white" }, { text: "1/3", at: [1 / 3, -0.06], name: "white" }, { text: "1/3", at: [-0.085, 1 / 3], name: "white" }, { dot: "W", size: 1.4, name: "white" }, { text: "white", at: [0.375, 0.41], name: "white" },
+    ] },
     "So people agreed in 1931 to draw the map with three imaginary lamps, more colorful than any real ones. How can you use a lamp that nobody can build? Only in sums. You choose a recipe for it that no real light has, with a negative amount in it. Then you rewrite all the other recipes for it, just as you did for the orange lamp. The lamps are not real, but the recipes that come out are right, and for real lights they never go below zero.",
     "Their shares are called x, y and z. That is only a choice of axes. A white that holds the same amount of every wavelength has three equal shares here too, so it lies at x = 1/3 and y = 1/3. (The white of your screen lies a hair beside it.)"),
   graph("Look for white", "Here is that map. The outer curve holds the pure lights, and the triangle holds what a screen can show. Pick two pure lights, and find pairs whose line runs through white.", "colormap", "480 and 580, a blue and a yellow, make white together. So do 490 and 600. Such pairs are called complementary. So there are many different lights that all look white. And look at how much lies between the triangle and the outer curve. Those colors exist, but your screen can never show them."),
@@ -152,12 +254,14 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     "We call them blue, green and red cones, but those are poor names. They are most sensitive near 420, 530 and 560 nanometers. The “red” one is really at its best in yellowish green. It is called red because it is the last one still working in the red.",
     "And none of them picks out a single color. Each catches its favorite wavelength best, the neighbors a little less well, and so on down. The next graph has the three curves. Once more 100% stands for the best wavelength of each."),
   graph("Three curves", "Read off how the three pigments answer to a pure light of 580, and then to 480.", "cones", "At 580 the red cones answer with 91%, the green with 48% and the blue with nothing. The brain calls that pattern yellow. At 480 it gets 12% from the blue cones, 59% from the green and 31% from the red, and calls it blue. The green and red curves nearly lie on top of each other, so a small difference between them does most of the work of telling red from green. The lens and a yellow coating in the eye change what arrives, so real measured curves differ a little from these."),
-  work("One cone, then two", ["Let us see with numbers why one kind of cone is not enough. We count so that 100 units of light at a cone's best wavelength give the signal 100. We send first a yellow light of 580 nm and then a blue one of 480 nm."], [
-    ["100 units of 580: the red cones signal 91", "That is the 91% from the graph."],
-    ["100 units of 480: the red cones signal 31", "Of the blue they catch only about a third as much. So the red cones alone would call it dimmer."],
-    ["294 units of 480: the red cones signal 91", "Now turn the blue up until the signal is the same as for the yellow. That takes 91 / 0.31 = 294 units, about three times as much light. So a weak signal can mean blue, or it can mean less light. The red cones alone can never know which.", "The blue gives a smaller signal. Can the red cones tell by this that it is blue?"],
-    ["The green cones: 48 for the yellow, 173 for the blue", "Now ask the second kind about the same two lights. 100 × 0.48 = 48, and 294 × 0.59 = 173."],
-    ["Yellow: 91 and 48. Blue: 91 and 173", "The red cones say that the two are the same. The green cones say that they are not. Can you hide the difference by making the blue dimmer? No, for that would lower both of its numbers, and then the red cones no longer agree."],
+  work("One cone, then two", ["Let us see with numbers why one kind of cone is not enough. We count so that 100 units of light at a cone's best wavelength give the signal 100. We send first a yellow light of 580 nm and then a blue one of 480 nm. In the sketch each bar is a signal.",
+    { kind: "bars", alt: "Five bars. The signals of the red cones: 91 for the yellow, 31 for the blue, 91 for the strong blue. The signals of the green cones: 48 for the yellow, 173 for the strong blue.", values: [91, 31, 91, 48, 173], names: ["yellow", "blue", "strong\nblue", "yellow", "strong\nblue"], labels: true, tones: ["gold", "blue", "blue", "gold", "blue"], also: [{ text: "red cones", at: [3, -1.75], tone: "orange", name: "red cones" }, { text: "green cones", at: [8, -1.75], tone: "green", name: "green cones" }, { line: [[6, 0], [6, 5.4]], dash: true, tone: "quiet" }] },
+  ], [
+    ["100 units of 580: the red cones signal 91", "That is the 91% from the graph.", point("+bar0")],
+    ["100 units of 480: the red cones signal 31", "Of the blue they catch only about a third as much. So the red cones alone would call it dimmer.", point("+bar1", "bar0")],
+    ["294 units of 480: the red cones signal 91", "Now turn the blue up, to the strong blue of the sketch, until the signal is the same as for the yellow. That takes 91 / 0.31 = 294 units, about three times as much light. So a weak signal can mean blue, or it can mean less light. The red cones alone can never know which.", "The blue gives a smaller signal. Can the red cones tell by this that it is blue?", point("+bar2", "bar0")],
+    ["The green cones: 48 for the yellow, 173 for the blue", "Now ask the second kind about the same two lights. 100 × 0.48 = 48, and 294 × 0.59 = 173.", point("+bar3", "+bar4", "green cones")],
+    ["Yellow: 91 and 48. Blue: 91 and 173", "The red cones say that the two are the same. The green cones say that they are not. Can you hide the difference by making the blue dimmer? No, for that would lower both of its numbers, and then the red cones no longer agree.", point("bar0", "bar2", "bar3", "bar4")],
   ], "Color begins with this comparison. A single kind of cell only tells light from dark. It is the same for the rods, which are all of one kind, and that is why the garden at night is gray."),
   read("Only the ratio counts",
     "From green to red the blue cones are nearly silent. Two numbers are left, the signals of the green and the red cones. How does the brain get from them to a color, whatever the brightness?",
@@ -170,14 +274,20 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     ["112 / 211 = 0.53", "This is just the ratio of the pure light of 580. So the color is right.", "Which ratio do we need?"],
     ["211 / 91 = 2.3 and 112 / 48 = 2.3", "Now the brightness. The mixture gives both kinds of cone 2.3 times as much as one part of the pure yellow does. So make the yellow 2.3 times as strong, and both signals agree."],
   ], "And why so much red? One part of it gives the red cones only 17, against 92 from one part of the green. It takes many parts of red to pull the ratio down from 1.06 to 0.53."),
-  work("Work one through", ["Let us do such a match with numbers. One turn of the knob of lamp A gives your red cones 4 units of signal and your green cones 1. One turn of lamp B gives the red cones 2 and the green cones 3. A pure light gives the red cones 12 and the green cones 13. How many turns, a and b, make the mixture look the same?", "To look the same, two lights must give the same signal in each kind of cone. Two kinds of cone count here, so there are two equations."], [
+  work("Work one through", ["Let us do such a match with numbers. One turn of the knob of lamp A gives your red cones 4 units of signal and your green cones 1. One turn of lamp B gives the red cones 2 and the green cones 3. A pure light gives the red cones 12 and the green cones 13. How many turns, a and b, make the mixture look the same?", "To look the same, two lights must give the same signal in each kind of cone. Two kinds of cone count here, so there are two equations. In the sketch the signal of the red cones counts to the right, and that of the green cones upward. How many arrows A and B, tip to tail, lead to the dot?",
+    { kind: "free", shows: "Two short arrows from one place: A goes 4 to the right and 1 up, B goes 2 to the right and 3 up. A dot marks the pure light, 12 to the right and 13 up. One arrow A and then four arrows B lead to it", points: { O: [0, 0], P: [12, 13] }, parts: [
+      { arrow: [[0, 0], [14, 0]], weight: "thin", tone: "quiet", name: "axes" }, { arrow: [[0, 0], [0, 14.6]], weight: "thin", tone: "quiet", name: "axes" }, { text: "red cones", at: [9.4, -1], name: "axes" }, { text: "green cones", at: [3.2, 15.2], name: "axes" },
+      { dot: "P", tone: "gold", size: 1.7, label: "pure light", side: "right" }, { arrow: [[0, 0], [4, 1]], tone: "orange", name: "A" }, { text: "A", at: [5.1, 1.1], tone: "orange", name: "A" }, { arrow: [[0, 0], [2, 3]], tone: "blue", name: "B" }, { text: "B", at: [2.1, 4], tone: "blue", name: "B" },
+      ...[0, 1, 2, 3].map((i): Part => ({ arrow: [[4 + 2 * i, 1 + 3 * i], [6 + 2 * i, 4 + 3 * i]], tone: "blue", name: "way" })),
+    ] },
+  ], [
     ["4 a + 2 b = 12 and a + 3 b = 13", "The first is for the red cones: a turns give 4 each and b turns give 2 each, and it has to be 12. The second is for the green cones: 1 for each turn of A and 3 for each turn of B, and it has to be 13."],
     ["a = 13 − 3 b", "In the second one, a stands by itself, so it is easy to free. Take 3 b away from both sides."],
     ["4 × (13 − 3 b) + 2 b = 12", "Put that into the first, and only b is left. Where it said a, it now says 13 − 3 b."],
     ["52 − 12 b + 2 b = 12", "Multiply both things in the bracket by 4. 4 × 13 = 52, and 4 × 3 b is 12 b."],
     ["10 b = 40, so b = 4", "−12 b and 2 b make −10 b. Bring that to the right side and the 12 to the left. Then 52 − 12 = 40, so 10 b is 40."],
     ["a = 13 − 12 = 1", "Now that we know b, the second line gives a. 3 × 4 is 12."],
-    ["Red cones: 4 + 8 = 12. Green cones: 1 + 12 = 13", "Always check both. One turn of A and four of B: the red cones get 4 × 1 and 2 × 4, the green cones 1 and 3 × 4. It fits."],
+    ["Red cones: 4 + 8 = 12. Green cones: 1 + 12 = 13", "Always check both. One turn of A and four of B: the red cones get 4 × 1 and 2 × 4, the green cones 1 and 3 × 4. It fits.", point("+way", "A")],
   ], "One turn of A and four turns of B. If a number had come out negative, that would be a lamp to shine on the other side."),
   number("Now do a match yourself. One turn of a red lamp's knob gives your red cones 3 units of signal and your green cones 1. One turn of a green lamp's knob gives the red cones 2 and the green cones 4. A pure yellow light gives the red cones 12 and the green cones 14. How many turns of red do you need?", 2, "turns", "Call the turns r and g. Red cones: 3 r + 2 g = 12. Green cones: r + 4 g = 14.", "From the second, r = 14 − 4 g. Put it into the first: 42 − 12 g + 2 g = 12, so g = 3 and r = 2. Check: 6 + 6 = 12 and 2 + 12 = 14. Matching a color is solving equations, one for each kind of cone."),
   read("What the equations tell us",
@@ -186,13 +296,22 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     "And why do we need negative amounts? The curves of the green and the red cones overlap. No lamp can excite the green cones and leave the red ones alone. So a mixture that gives the green cones enough for a pure blue-green gives the red cones too much. What is too much you cannot take away. You can only add red on the other side."),
   ask("A phone shows a yellow banana. What light is coming from the yellow area?", 2, [["Yellow light, 580 nm", "Look closely with a magnifier. There are no yellow dots."], ["White light", "White would need blue as well."], ["Red and green light", "Right. No yellow light at all, and you would never know. The screen does not copy the light of a banana, only its effect on you. With 256 steps for each of its three lamps it has nearly 17 million settings, enough to fool you for most things."]]),
   ask("Mixing yellow and blue paint gives green. Mixing yellow and blue light gives nearly white. Why the difference?", 0, [["Paints take light away, lights add it", "Right. Blue paint removes red, yellow paint removes blue, and green is what both leave behind."], ["Paint is not pure enough", "Even perfect paints would do this."], ["Light mixes too fast", "Speed has nothing to do with it."]]),
-  work("Going deeper: White light through two paints", ["Let us check the paint with numbers. White light falls on it, 100 parts each of blue, green and red. The yellow paint sends back 10% of the blue, 90% of the green and 90% of the red. The blue paint sends back 90% of the blue, 60% of the green and 10% of the red."], [
-    ["Yellow paint alone: 10 blue, 90 green, 90 red", "Green and red light together look yellow. So this paint is yellow because it swallows the blue."],
-    ["Blue paint alone: 90 blue, 60 green, 10 red", "It swallows the red, and some green."],
-    ["Mixed: blue 100 × 0.1 × 0.9 = 9", "In mixed paint the light meets grains of both. Each takes its share of what the other has left, so the shares multiply.", "What is left of the blue after both paints?"],
-    ["Green 100 × 0.9 × 0.6 = 54", "Neither paint takes much of the green."],
-    ["Red 100 × 0.9 × 0.1 = 9", "The yellow paint lets the red pass, but the blue paint swallows it."],
-    ["9 blue, 54 green, 9 red: green", "Only the green gets past both. And it is darker than either paint alone, because 72 parts are left of 300."],
+  work("Going deeper: White light through two paints", ["Let us check the paint with numbers. White light falls on it, 100 parts each of blue, green and red. The yellow paint sends back 10% of the blue, 90% of the green and 90% of the red. The blue paint sends back 90% of the blue, 60% of the green and 10% of the red. In the sketch the light meets one paint after the other. The wider a beam is drawn, the more light there is in it.",
+    { kind: "free", shows: "Three beams of light on two paints", alt: "Three equally wide beams of light, blue, green and red, come from above. Behind the yellow paint the blue beam is thin and the other two are nearly as wide as before. Behind the blue paint the red beam is thin as well, and the green beam is the only wide one left. At the end 9 parts of the blue, 54 of the green and 9 of the red are left.", parts: [
+      ...[["blue", "blue", 0.1, 0.09], ["green", "green", 0.9, 0.54], ["red", "orange", 0.9, 0.09]].flatMap(([name, tone, middle, low], i): Part[] => {
+        const beam = (share: number, top: number, bottom: number, part: string): Part => ({ line: [[1.5 * i - share / 2, top], [1.5 * i + share / 2, top], [1.5 * i + share / 2, bottom], [1.5 * i - share / 2, bottom]], closed: true, fill: true, tone: tone as "blue", weight: "thin", name: part });
+        return [beam(1, 3.2, 2.25, "white light"), beam(middle as number, 1.65, 0.8, "after yellow"), beam(low as number, 0.2, -0.7, `${name} left`), { text: name as string, at: [1.5 * i, 3.45], tone: tone as "blue", name: "white light" }, { text: `${Math.round((low as number) * 100)}`, at: [1.5 * i, -0.95], tone: tone as "blue", name: `${name} left` }];
+      }),
+      { line: [[-0.7, 2.25], [3.7, 2.25], [3.7, 1.65], [-0.7, 1.65]], closed: true, fill: true, tone: "gold", name: "yellow paint" }, { text: "yellow paint", at: [1.5, 1.95], tone: "gold", name: "yellow paint" },
+      { line: [[-0.7, 0.8], [3.7, 0.8], [3.7, 0.2], [-0.7, 0.2]], closed: true, fill: true, tone: "blue", name: "blue paint" }, { text: "blue paint", at: [1.5, 0.5], tone: "blue", name: "blue paint" },
+    ] },
+  ], [
+    ["Yellow paint alone: 10 blue, 90 green, 90 red", "Green and red light together look yellow. So this paint is yellow because it swallows the blue.", point("yellow paint", "white light", "+after yellow")],
+    ["Blue paint alone: 90 blue, 60 green, 10 red", "It swallows the red, and some green.", point("blue paint")],
+    ["Mixed: blue 100 × 0.1 × 0.9 = 9", "In mixed paint the light meets grains of both. Each takes its share of what the other has left, so the shares multiply.", "What is left of the blue after both paints?", point("+blue left", "yellow paint", "blue paint")],
+    ["Green 100 × 0.9 × 0.6 = 54", "Neither paint takes much of the green.", point("+green left")],
+    ["Red 100 × 0.9 × 0.1 = 9", "The yellow paint lets the red pass, but the blue paint swallows it.", point("+red left", "blue paint")],
+    ["9 blue, 54 green, 9 red: green", "Only the green gets past both. And it is darker than either paint alone, because 72 parts are left of 300.", point("blue left", "green left", "red left")],
     ["Lights: blue + yellow = blue + green + red", "Now the lamps. The yellow lamp excites the red and the green cones, and the blue lamp adds what was missing. Nothing is taken away, and all three kinds of cone answer. That is white, or nearly."],
   ], "Two paints: multiply what each lets through. Two lights: add what each one brings."),
   read("Eyes that differ",
@@ -212,20 +331,31 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
     ["Red 1/50, green 1/16", "So count the two faults apart. About 1 X in 50 has a faulty red plan and 1 in 16 a faulty green one. Together that is the 1 in 12."],
     ["1/50 × 1/50 + 1/16 × 1/16 = 0.0043", "Both faulty in red, or both faulty in green. That is 0.0004 + 0.0039, about 1 in 230."],
   ], "So one simple rule, one good copy is enough, explains both numbers."),
-  work("Colors that fall together", ["What does the color map look like to a person without red cones? Imagine a light M that would excite only the red cones and neither of the other two. (No real light does that, because the curves overlap. But we are used to imaginary lamps by now.)"], [
-    ["Take any color C and add some M", "Most people see it change. Their red cones answer more than before."],
-    ["Without red cones: C + M looks like C", "The blue and the green cones get nothing from M, so their signals stay as they are. And there is nobody else to notice.", "What does a person without red cones notice?"],
-    ["C + 2 M and C + 3 M look like C as well", "However much M you add, it changes nothing for this person. So there is a whole family of colors that all look the same."],
-    ["On the map, the family is a straight line", "Mixtures of two lights lie on the straight line between them. Here the line runs from C toward M. On the color map, whole straight lines of colors then look alike."],
-    ["Start from another color D: another line, the same M", "D has a family of its own, on the line from D toward M. For a person without red cones all these lines meet in one point, and that point is M."],
+  work("Colors that fall together", ["What does the color map look like to a person without red cones? Imagine a light M that would excite only the red cones and neither of the other two. (No real light does that, because the curves overlap. But we are used to imaginary lamps by now.) On the map M lies just outside the horseshoe, beyond the deep red.",
+    { kind: "free", shows: "The horseshoe of the pure lights, and just outside its red corner the point M. From a greenish color C a row of dots leads along a straight line toward M. A second straight line leads from a bluish color D to the same point M", points: { C: [0.22, 0.52], D: [0.2, 0.2], M: [0.7465, 0.2535] }, parts: [
+      ...realLights("thin"), { line: [[0.1733, 0.0048], [0.7347, 0.2653]], tone: "quiet", weight: "thin", name: "pure" },
+      { line: "C M", tone: "green", name: "family" }, { line: "D M", tone: "blue", name: "D" }, ...[1 / 3, 3 / 5].map((t): Part => ({ dot: `D~M:${t.toFixed(3)}`, tone: "blue", name: "D" })),
+      { dot: "C", tone: "green", size: 1.6, label: "C", side: "left" }, { dot: "C~M:0.333", tone: "green", size: 1.3, name: "C + M" }, { text: "C + M", at: [0.305, 0.375], tone: "green", name: "C + M" }, { dot: "C~M:0.5", tone: "green", size: 1.3, name: "more M" }, { dot: "C~M:0.6", tone: "green", size: 1.3, name: "more M" },
+      { dot: "D", tone: "blue", size: 1.6, label: "D", side: "left" }, { dot: "M", tone: "orange", size: 1.7, label: "M", side: "right" },
+    ] },
+  ], [
+    ["Take any color C and add some M", "Most people see it change. Their red cones answer more than before.", point("C", "+C + M", "M")],
+    ["Without red cones: C + M looks like C", "The blue and the green cones get nothing from M, so their signals stay as they are. And there is nobody else to notice.", "What does a person without red cones notice?", point("C", "C + M")],
+    ["C + 2 M and C + 3 M look like C as well", "However much M you add, it changes nothing for this person. So there is a whole family of colors that all look the same.", point("C", "C + M", "+more M")],
+    ["On the map, the family is a straight line", "Mixtures of two lights lie on the straight line between them. Here the line runs from C toward M. On the color map, whole straight lines of colors then look alike.", point("+family", "C", "C + M", "more M", "M")],
+    ["Start from another color D: another line, the same M", "D has a family of its own, on the line from D toward M. For a person without red cones all these lines meet in one point, and that point is M.", point("+D", "family", "M")],
   ], "That is the color which would excite only the missing cone. Reds and greens that look plainly different to others can lie on the same line. The test cards at the eye doctor use this: the number and the dots around it lie on one line, so for some people the number is not there."),
   read("How we found the three curves",
     "Matching colors gives you three curves for your three lamps. Other lamps give other curves, and one set is as good as another. But we want to know the curves of the pigments themselves.",
     "Think of three special lamps. The first is our M, which excites only the red cones. The second excites only the green cones and the third only the blue ones. In a recipe for these lamps, the amount of M is the signal of the red cones, for they get it from nowhere else. So the recipes for the special lamps would be the true curves.",
     "The true curves of the three pigments must be some mixture of the measured ones, just as every recipe can be rewritten for new lamps. But which mixture? For that we have to know the recipes of M and of the other two special lamps. Matching alone cannot tell. People with a missing cone solved the puzzle."),
   read("What a missing cone tells us",
-    "Take two lights that look different to most people but the same to someone without red cones. Their signals in the other two cones must be equal, or this person would see a difference. So they differ only in the red one.",
-    "Now look at the difference between the two lights. Add it to one of them and you get the other, and only the red cones notice. But a light that only the red cones notice is our M. So such a pair gives us the recipe of M.",
+    "Take two lights that look different to most people but the same to someone without red cones. Their signals in the other two cones must be equal, or this person would see a difference. So they differ only in the red one. The sketch shows the signals of such a pair.",
+    { kind: "bars", alt: "Two groups of three bars, the signals of the red, the green and the blue cones. The green and the blue bar are equally high for both lights. The red bar is high for the first light and only half as high for the second. A dotted piece marked M is what is missing.", values: [8, 5, 2, 4, 5, 2], names: ["red", "green", "blue", "red", "green", "blue"], tones: ["orange", "green", "blue", "orange", "green", "blue"], also: [
+      { line: [[5.3, 2.5], [6.367, 2.5], [6.367, 5], [5.3, 5]], closed: true, dash: true, tone: "orange", name: "M" }, { text: "M", at: [5.833, 3.75], tone: "orange", name: "M" },
+      { text: "first light", at: [2.5, -1.3], name: "first light" }, { text: "second light", at: [7.5, -1.3], name: "second light" },
+    ] },
+    "Now look at the difference between the two lights, the dotted piece in the sketch. Add it to one of them and you get the other, and only the red cones notice. But a light that only the red cones notice is our M. So such a pair gives us the recipe of M.",
     "People without green cones give the second special lamp in the same way, and the very few without blue cones the third. The rest is the work of the orange lamp once more: go through all the pure lights and rewrite each recipe for the three special lamps. The amounts are the true curves.",
     "One pair would be enough in principle, but every match is a little uncertain. Collect enough such pairs and you can work out the true curves."),
   work("Going deeper: A pair that gives the lamp away", ["Let us find M with numbers. Say you have found such a pair: 6 R + 1 G + 1 B and 1 R + 2 G + 1 B. Most people see a difference, and someone without red cones sees none."], [
@@ -246,23 +376,50 @@ export const LESSON = lesson("color", "Color", "Is color in the light or in your
   read("A bent molecule snaps straight",
     "In the dark the small molecule is bent, like an arm at the elbow. It cannot straighten by itself, because the elbow is a double bond. Two atoms that hold each other with a double bond cannot turn against each other.",
     "When it catches a photon it snaps straight, in less than a trillionth of a second. The energy of the photon loosens one half of the double bond for a moment. Now the arm can turn, and it does.",
-    "The bent molecule sat in the protein like a key in a lock. The straight one does not fit any more. That pushes the protein into a new shape, and the signal starts.",
+    { kind: "pair", names: ["In the dark", "After a photon"],
+      left: { kind: "free", shows: "A small molecule with a bend lies in a hollow of the protein that has the same bend. It fits. A photon is on its way to the bend", parts: [
+        { line: POCKET, closed: true, smooth: false, fill: true, tone: "blue", name: "lock" }, { circle: [-1.5, 0.9], r: 0.34, tone: "orange", weight: "thick", name: "molecule" }, { line: [[-1.16, 0.9], [0.5, 0.9], [0.5, -0.7]], tone: "orange", weight: "thick", name: "molecule" },
+        { wave: [[1.7, 2.35], [0.62, 1.05]], tip: true, tone: "gold", label: "photon", side: "left", name: "photon" }, { text: "protein", at: [-1.2, -0.75], tone: "blue", name: "lock" },
+      ] },
+      right: { kind: "free", shows: "The same hollow. The molecule is straight now. It sticks out of the hollow on the right side and presses against the protein there", parts: [
+        { line: POCKET, closed: true, fill: true, tone: "blue", name: "lock" }, { circle: [-1.5, 0.9], r: 0.34, tone: "orange", weight: "thick", name: "molecule" }, { line: [[-1.16, 0.9], [2.1, 0.9]], tone: "orange", weight: "thick", name: "molecule" },
+        { arrow: [[0.12, 0.42], [0.98, 0.42]], tone: "purple", name: "push" }, { text: "pushes", at: [2.1, 0.36], tone: "purple", name: "push" },
+      ] } },
+    "The bent molecule sat in the protein like a key in a lock, as on the left. The straight one does not fit any more. That pushes the protein into a new shape, and the signal starts.",
     "All three kinds of cone use the same small molecule. Only the protein around it differs, and shifts its best wavelength."),
   read("Why it can catch light you see",
     "Most molecules in your body are clear. They catch only ultraviolet. Here is why. An electron in a molecule can have only certain energies, like the rungs of a ladder. To catch a photon, it must climb from one rung to a higher one, and the photon must bring just that much energy.",
     "In most molecules each electron is held tightly between two atoms, and the rungs are far apart. A step of 6 eV is common. A photon of 1 eV has a wavelength of 1,240 nanometers, and one with 6 times the energy has a wave 6 times shorter: 1,240 / 6 = 207 nanometers. That is far in the ultraviolet.",
-    "What is special about this one? It has a chain of carbon atoms joined by single and double bonds in turn. In a double bond two pairs of electrons hold the atoms together, and the second pair is held loosely. Along such a chain the loose pairs run together. So some electrons are not tied to one place. They are free to run back and forth."),
-  work("A longer run, a lower note", ["What does it change if an electron has more room? Think of a guitar string. The longer the string, the lower the note. Here too, a longer run means a lower frequency."], [
+    { kind: "free", shows: "A chain of ten carbon atoms", alt: "A zigzag chain of ten carbon atoms. The bonds between them are single and double in turn. Each double bond has a second stroke, drawn in orange. An arrow above the chain points both ways, marked: the loose electrons run.", parts: [
+      ...Array.from({ length: 9 }, (_, i): Part[] => {
+        const up = (k: number) => (k % 2 ? 0.36 : 0), [x0, y0, x1, y1] = [0.72 * i, up(i), 0.72 * (i + 1), up(i + 1)], s = 0.17;
+        return [{ line: [[x0, y0], [x1, y1]], name: i % 2 ? "single" : "double" }, ...(i % 2 ? [] : [{ line: [[x0 + 0.17 - s * 0.45, y0 + 0.085 + s * 0.9], [x1 - 0.17 - s * 0.45, y1 - 0.085 + s * 0.9]], tone: "orange", weight: "thick", name: "loose pairs" } as Part])];
+      }).flat(),
+      ...Array.from({ length: 10 }, (_, k): Part => ({ dot: [0.72 * k, k % 2 ? 0.36 : 0], size: 1.3, name: "atoms" })),
+      { arrow: [[0.3, 1.15], [6.2, 1.15]], both: true, tone: "orange", label: "the loose electrons run", side: "above", name: "run" },
+      { text: "double", at: [0.42, -0.42], name: "double" }, { text: "single", at: [2.5, -0.42], name: "single" },
+    ] },
+    "What is special about this one? It has a chain of carbon atoms joined by single and double bonds in turn. In a double bond two pairs of electrons hold the atoms together, and the second pair, the orange stroke in the sketch, is held loosely. Along such a chain the loose pairs run together. So some electrons are not tied to one place. They are free to run back and forth."),
+  work("A longer run, a lower note", ["What does it change if an electron has more room? Think of a guitar string. The longer the string, the lower the note. Here too, a longer run means a lower frequency. In the sketch each orange arrow is the step that a photon must pay for. If it ends between the two dotted lines, we can see the light that is caught.",
+    { kind: "free", shows: "Four pairs of rungs. An orange arrow leads from the lower to the upper one: a step of 6 electronvolts in most other molecules, 3.3 in retinal alone, 2.5 in retinal inside its protein, and 2.75 in the stuff of carrots. Two dotted lines show the photons that we can see, from red to violet. The step of 6 ends far above them, 3.3 just above, 2.5 and 2.75 between them", parts: [
+      { line: [[-0.2, 4.65], [14.6, 4.65]], dash: true, tone: "purple", label: "violet", side: "right", name: "violet" }, { line: [[-0.2, 2.66], [14.6, 2.66]], dash: true, tone: "orange", label: "red", side: "right", name: "red" },
+      ...([["most\nothers", 6, "others"], ["retinal\nalone", 3.3, "alone"], ["in its\nprotein", 2.5, "in protein"], ["in\ncarrots", 2.75, "carrots"]] as const).flatMap(([text, step, name], i): Part[] => [
+        { line: [[3.8 * i, 0], [3.8 * i + 2.8, 0]], weight: "thick", name }, { line: [[3.8 * i, 1.5 * step], [3.8 * i + 2.8, 1.5 * step]], weight: "thick", name },
+        { arrow: [[3.8 * i + 0.4, 0], [3.8 * i + 0.4, 1.5 * step]], tone: "orange", name }, { text: `${step} eV`, at: [3.8 * i + (i === 3 ? 2.35 : 1.95), 1.3], tone: "orange", name }, { text, at: [3.8 * i + 1.4, -1.6], name },
+      ]),
+    ] },
+  ], [
     ["More room: less energy", "You met this in the lesson on what physics is about. An electron squeezed into a small space must move fast, and that costs energy. Give it a longer run, and all its energies come down."],
     ["The rungs move closer together", "When all the heights shrink, the gaps between them shrink too. So a smaller step is enough to climb. (A longer chain also has more loose electrons, and they fill more of the rungs. That makes the next free step a bit larger, but the shrinking wins.)"],
     ["A smaller step: a lower frequency, a longer wave", "The energy of a photon goes with its frequency. So a long chain catches photons of lower frequency than a short one."],
-    ["Retinal alone: 3.3 eV, 1,240 / 3.3 = 376 nm", "The chain in retinal is long enough to bring it down to the edge of violet.", "Is a step of 3.3 eV enough to reach the light we can see?"],
-    ["Inside its protein: 2.5 eV, 1,240 / 2.5 = 496 nm", "The protein that holds it brings it down the rest of the way, to about 500 nm in the rods. It has electric charges that pull on the running electrons. In the cones the charges sit in other places, and so the best wavelength is another one."],
-    ["In carrots: 2.75 eV, 1,240 / 2.75 = 451 nm", "The orange stuff in carrots has a similar chain, twice as long, and catches blue light all by itself. What it leaves over looks orange. Your body cuts it in the middle to make vitamin A."],
+    ["Retinal alone: 3.3 eV, 1,240 / 3.3 = 376 nm", "The chain in retinal is long enough to bring it down to the edge of violet.", "Is a step of 3.3 eV enough to reach the light we can see?", point("+alone", "violet")],
+    ["Inside its protein: 2.5 eV, 1,240 / 2.5 = 496 nm", "The protein that holds it brings it down the rest of the way, to about 500 nm in the rods. It has electric charges that pull on the running electrons. In the cones the charges sit in other places, and so the best wavelength is another one.", point("+in protein", "violet", "red")],
+    ["In carrots: 2.75 eV, 1,240 / 2.75 = 451 nm", "The orange stuff in carrots has a similar chain, twice as long, and catches blue light all by itself. What it leaves over looks orange. Your body cuts it in the middle to make vitamin A.", point("+carrots", "violet", "red")],
   ], "So the color of a molecule of this kind depends on how far its electrons can run."),
   ask("A chemist makes a chain of the same kind, but much shorter than the one in retinal. What color will a glass of it probably have?", 0, [["None, it will be clear", "Right. A shorter run means a higher frequency, so it catches ultraviolet and lets all visible light pass."], ["Deep red", "To look red it would have to catch blue and green. For that the chain must be long, not short."], ["Black, because short chains pack closely", "Black means that every color is caught. Packing more molecules together does not move the frequency that each one answers to."]]),
   read("Back to the first question",
-    "So is color in the light or in your head? Follow it once from the beginning to the end.",
+    "So is color in the light or in your head? Follow it once from the beginning to the end, down the sketch.",
     "The light has a spectrum. That is a long list of numbers, one for each wavelength, and it is out there whether anyone looks or not. The pigments turn it into three numbers. In this step most of the list is lost, and that is why quite different lights can look the same.",
+    { kind: "chain", steps: ["The light: a long list of numbers", "The pigments: three numbers", "The brain: a color"], because: ["most of the list is lost", "the next lesson"] },
     "What the brain does with those three numbers is another story, and it comes in the next lesson."),
 ], ["Different lights can look the same.", "Rods see gray in dim light, cones see color in good light.", "Matched colors stay matched when you add the same light to both. So colors add like numbers.", "Three kinds of cone mean three numbers, sometimes negative ones for a given set of lamps.", "On the color map, mixtures of two lights lie on the straight line between them. No pure light is purple.", "Screens copy the effect, not the light.", "One photon straightens one molecule made from vitamin A, and seeing begins."]);

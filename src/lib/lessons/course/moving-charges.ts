@@ -1,25 +1,48 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("moving-charges", "The field of a moving charge", "What does an old charge tell you?", "Learn why fields arrive late, how delayed potentials solve Maxwell's equations, how an aerial makes its near and far fields, and what a fast charge looks like.", 159, [
+type Place = [number, number];
+const polar = (r: number, degrees: number): Place => [r * Math.cos((degrees * Math.PI) / 180), r * Math.sin((degrees * Math.PI) / 180)];
+const add = ([a, b]: Place, [c, d]: Place, k = 1): Place => [a + k * c, b + k * d];
+/** The aerial: its rod with the arrow of the dipole, and the line to you at 55 degrees from the rod. */
+const SIGHT = 35;
+const rod = (label: string): Part[] => [{ line: [[0, -0.8], [0, 1.9]], dash: true, tone: "quiet", name: "rod" }, { arrow: [[0, -0.4], [0, 0.4]], tone: "blue", weight: "thick", label, side: "left", name: "rod" }];
+/** People in a row, 2 meters apart, and the man who walks through them. */
+const crowd = (from: number, y: number, name: string): Part[] => Array.from({ length: 10 }, (_, i): Part => ({ thing: "person", at: [from + 1 + 2 * i, y], size: 3, tone: "gold", name }));
+
+export const LESSON = lesson("moving-charges", "The field of a moving charge", "What does an old charge tell you?", "Learn why fields arrive late, how delayed potentials solve Maxwell's equations, how an aerial makes its near and far fields, and what a fast charge looks like.", 162, [
   read("Yesterday's news", "When you look at a star, you see where it was. Fields are the same. What you feel now from a charge depends on where it was, and how it was moving, at the moment when the news set out. A faraway charge could have been stopped or turned around since then, and you would not know.", "In this lesson we take that one idea and work out the field of any charges, moving in any way. When we are done, all of Maxwell's electricity and magnetism is in our hands."),
   ask("The Sun is 8 light-minutes away. If it were suddenly pulled aside, when would its light and its pull change for us?", 0, [["Both after 8 minutes", "Right. What we have now left there 8 minutes ago. For gravity the same delay holds."], ["The light after 8 minutes, but the pull at once", "Newton's law of gravity is written that way, with no delay in it. But a pull is news too, and no news travels faster than light."], ["Both at once", "Look at the light alone. What left the Sun just before the change is still on its way, and it takes 8 minutes to get here."]]),
   number("A signal goes to the Moon, 384,000 km away, and back at 300,000 km/s. How many seconds?", 2.56, "s", "Twice the distance.", "768,000 ÷ 300,000 = 2.56 s. That is why the astronauts on the Moon seemed to think before every answer."),
   read("Three parts",
     "In the first part of the course you met the full law for the electric field of a single charge q moving in any way. We gave it without a reason:",
     "E = q/(4πε₀) × [ e/r² + (r/c) × (rate of change of e/r²) + (1/c²) × (second rate of change of e) ]",
-    "The number 1/(4πε₀) is about 9 × 10⁹ and says how strong electricity is. c is the speed of light. Here e is an arrow of length 1 that points from the charge to you, from the place where you now see it, and r is the distance to that place. (In the first part of the course we drew e the other way, from you to the charge. That is why the law had a minus sign there.)"),
+    { kind: "free", shows: "A charge that has moved on since the news set out", alt: "A charge, you, and the line between them. You see the charge at an old place. From there a line of length r leads to you, and the short arrow e lies on it and points to you. By now the charge has moved on along a dotted path to another place.", points: { old: [0, 0], you: [5.6, 0], now: [1.7, 1.7] }, parts: [
+      { line: ["old", [0.5, 0.95], "now"], smooth: true, dash: true, tone: "quiet", name: "path" }, { line: "old you", label: "r", tone: "ink", weight: "thin", side: "above", name: "r" }, { arrow: ["old", [1.7, 0]], tone: "orange", weight: "thick", label: "e", side: "below", name: "e" },
+      { dot: "old", sign: "+", label: "seen here", side: "left", name: "old place" }, { dot: "now", tone: "quiet", size: 1.6, label: "by now it is here", side: "right", name: "now" }, { thing: "eye", at: "you", size: 0.75, label: "you", side: "below", name: "you" },
+    ] },
+    "The number 1/(4πε₀) is about 9 × 10⁹ and says how strong electricity is. c is the speed of light. Here e is an arrow of length 1 that points from the charge to you, from the place where you now see it, and r is the distance to that place. Where the charge has got to by now does not count, for you cannot know it yet. (In the first part of the course we drew e the other way, from you to the charge. That is why the law had a minus sign there.)"),
   read("An arrow that changes",
-    "What is the rate of change of an arrow? Draw the arrow now and draw it again a moment later, from the same starting point. The small arrow from the old tip to the new one, divided by the time between, is the rate of change. The second rate of change says how fast this rate itself changes.",
-    "The arrow e is always 1 long, so all it can do is turn. And it turns only when the charge goes sideways, across your line of sight."),
-  work("What each part does", ["Take the three pieces in the bracket one at a time."], [
-    ["e/r²: Coulomb's old law, but late", "e and r belong to the place where the charge was when the news set out."],
+    "What is the rate of change of an arrow? Draw the arrow now and draw it again a moment later, from the same starting point. The small orange arrow from the old tip to the new one, divided by the time between, is the rate of change. The second rate of change says how fast this rate itself changes.",
+    { kind: "free", shows: "The arrow e, drawn twice from one starting point", alt: "The arrow e, drawn twice from one starting point: now, and a moment later, when it has turned a little. Both are equally long, so their tips lie on a dotted circle. A small arrow from the old tip to the new one is the change.", points: { start: [0, 0], first: polar(3.4, 14), second: polar(3.4, 42) }, parts: [
+      { arc: "start", r: 3.4, from: -6, to: 66, dash: true, tone: "quiet", name: "circle" }, { arrow: "start first", tone: "blue", label: "e now", side: "below", name: "e now" }, { arrow: "start second", tone: "purple", label: "e a moment later", side: "above", name: "e later" }, { arrow: "first second", tone: "orange", name: "change" }, { text: "change", at: polar(4.3, 27), tone: "orange", name: "change" },
+    ] },
+    "The arrow e is always 1 long. So its tip stays on the dotted circle, and all it can do is turn. And it turns only when the charge goes sideways, across your line of sight."),
+  work("What each part does", ["Take the three pieces in the bracket one at a time. In the sketch the arrow e starts at your place.",
+    { kind: "free", shows: "A charge steps sideways, and the arrow e at your place turns the other way", alt: "A line of length r leads from the charge, at the left, to you. The arrow e starts at your place and points straight on. The charge steps up by x, so the line to you leans by a small angle. The arrow e leans by the same angle, and its tip moves down by x/r.", points: { charge: [-3.4, 0], moved: [-3.4, 1], you: [0, 0], tip: [2, 0], turned: polar(2, -Math.atan(1 / 3.4) * (180 / Math.PI)) }, rough: "Steps to the side are drawn much too large.", parts: [
+      { line: "charge you", label: "r", tone: "ink", side: "below", name: "r" }, { line: "moved you", tone: "purple", dash: true, name: "x" }, { angle: "charge you moved", tone: "purple", name: "x" }, { angle: "tip you turned", tone: "purple", name: "turned" },
+      { arrow: "you tip", label: "e", side: "above", tone: "orange", name: "e" }, { arrow: "you turned", tone: "gold", weight: "thin", name: "turned" }, { arrow: "tip turned", label: "x/r", side: "right", tone: "purple", name: "turned" },
+      { arrow: "charge moved", label: "x", side: "left", tone: "purple", name: "x" }, { dot: "charge", sign: "+", name: "charge" }, { dot: "you", name: "you" }, { text: "you", at: [-0.3, -0.42], name: "you" },
+    ] }], [
+    ["e/r²: Coulomb's old law, but late", "e and r belong to the place where the charge was when the news set out.", point("charge", "r", "e")],
     ["(r/c) × (rate of change of e/r²): a correction, as if nature tried to guess where the charge has got to by now", "The news is r/c old. So take how fast the first piece is changing, multiply by the age of the news, and add it. That is how you would guess the height of a young tree from an old letter: the height then, plus the growth in a year times the years since.", "The news is r/c old. How could one guess what the first piece is by now?"],
-    ["(1/c²) × (second rate of change of e): the light", "It follows the turning of the arrow. Let the charge move sideways by a small distance x. The line from it to you is r long, so it turns by the angle x/r, the arc divided by the radius. The tip of e, which is 1 long, moves by just x/r, to the other side. So its second rate of change is the sideways acceleration, divided by r. The third piece holds the only part that depends on acceleration, and that piece fades slowly, as 1/r."],
+    ["(1/c²) × (second rate of change of e): the light", "It follows the turning of the arrow. Let the charge move sideways by a small distance x. The line from it to you is r long, so it turns by the angle x/r, the arc divided by the radius. The tip of e, which is 1 long, moves by just x/r, to the other side: down, when x goes up. So its second rate of change is the sideways acceleration, divided by r. The third piece holds the only part that depends on acceleration, and that piece fades slowly, as 1/r.", point("r", "+x", "e", "+turned")],
   ], "This is light. When you see something, it is all you ever see. (Oliver Heaviside printed a law of this kind in the early 1900s. Richard Feynman found it again on his own around 1950.)"),
   read("The magnetic field comes along",
     "So much for the electric field. The magnetic field comes along at no extra cost. It is",
     "c B = e × E",
-    "The sign × between two arrows is the cross product. So B is at a right angle to E and to the line from the old place to you, and its size is E/c times the sine of the angle between them.",
+    { kind: "cross", size: [2.2, 2.2], angle: 50, labels: { a: "e", b: "E", c: "B" } },
+    "The sign × between two arrows is the cross product. So B is at a right angle to E and to the line from the old place to you, which is the line of e. In the sketch these two lie flat, and B stands straight up from them. Its size is E/c times the sine of the angle between them.",
     "Try it on two cases. A charge at rest has its E straight along the line. The angle is zero, its sine is zero, and there is no magnetic field. In light all of E lies across the line. The sine is 1, and B = E/c, as in the last lesson.",
     "Where does such a law come from? From Maxwell's equations, and we can now follow how. First we find out how news spreads from one tiny spot of charge. Then we add up many spots, and try the result on a small aerial and on a single fast charge."),
   read("Ask for the potentials",
@@ -41,7 +64,12 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
   ], "The second equation says the same for current and A: current makes A, and it spreads as waves."),
   read("One small source",
     "Let all the charge sit in a tiny spot, and let its amount change with time. (Charge never appears from nothing. It flows in from the next spot, and that flow is a current, which makes its own A.) What is φ around it?",
-    "Outside the spot there is empty space, and a round wave that runs outward there must have the form f(t − r/c)/r. It is any shape f at all, getting weaker as 1/r and later by r/c. (In the last lesson we wrote it as f(r − c t)/r. It is the same wave, but by the clock of the source: t − r/c is the moment when the news set out.) The waves that run inward we leave out, as in the last lesson: they would have to set out from far away before the charge has done anything.",
+    "Outside the spot there is empty space, and a round wave that runs outward there must have the form f(t − r/c)/r. It is any shape f at all, getting weaker as 1/r and later by r/c. The sketch shows one such wave at two moments. The shape is the same, but its height follows the dotted line, which falls as 1/r. (In the last lesson we wrote it as f(r − c t)/r. It is the same wave, but by the clock of the source: t − r/c is the moment when the news set out.) The waves that run inward we leave out, as in the last lesson: they would have to set out from far away before the charge has done anything.",
+    { kind: "curves", alt: "A graph of φ against r. A wave with two humps is drawn at one moment, and again later, when it is farther out. The shape is the same, but it is lower. A dotted curve that falls as 1/r touches the higher hump both times.", x: [0, 6.4], y: [0, 0.95], names: ["r", "φ"], curves: [
+      { of: "1/x", dash: true, tone: "quiet", name: "1/r", label: "1/r", from: 1.05, to: 6.2 },
+      { of: "(exp(-((x-2.1)/0.24)^2) + 0.6 exp(-((x-1.45)/0.2)^2)) / x", from: 0.75, to: 3, tone: "blue", label: "first" },
+      { of: "(exp(-((x-5.3)/0.24)^2) + 0.6 exp(-((x-4.65)/0.2)^2)) / x", from: 3.95, to: 6.2, tone: "orange", label: "later" },
+    ] },
     "So only one question is left: which shape is f? The empty space cannot tell us. We must go to the spot itself."),
   read("Close to the spot",
     "Go very close to the spot. There r/c is almost nothing, so there is no delay to speak of. At a distance of 1 mm the news is 3 millionths of a millionth of a second old.",
@@ -66,7 +94,13 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
     "φ = sum of ρ V/(4πε₀ r), with each ρ taken at the earlier time t − r/c",
     "A = sum of j V/(4πε₀ c² r), with each j taken at the earlier time t − r/c",
     "The second line comes from the first. The equation for A is the same, only with j/c² in the place of ρ. So its solution is the same, with j/c² in the place of ρ.",
-    "Here r is the distance of the spot from you. Every spot has its own distance, so each has its own delay. These are called retarded, or delayed, potentials. (Do they obey Lorenz's choice, as they must? Yes, as long as no charge is ever lost.)"),
+    { kind: "free", shows: "A cloud of charge with two of its small spots, and you", alt: "A cloud of charge, and you at some distance to the right. Two small spots of the cloud are marked. A line of length r₁ leads from the far one to you, and a shorter line, r₂, from the near one.", points: { you: [6, 0], far: [-0.8, 0.75], near: [1.2, -0.65] }, parts: [
+      { line: [[-1.9, 0.2], [-1, 1.5], [0.6, 1.25], [1.7, 0.4], [2, -0.9], [0.9, -1.45], [-0.9, -1.1]], smooth: true, closed: true, fill: true, weight: "thin", tone: "gold", name: "cloud" },
+      { line: "far you", tone: "blue", label: "r₁", side: "above", name: "r₁" }, { line: "near you", tone: "purple", label: "r₂", side: "below", name: "r₂" },
+      ...([["far", -0.8, 0.75], ["near", 1.2, -0.65]] as const).map(([name, x, y]): Part => ({ line: [[x - 0.2, y - 0.2], [x + 0.2, y - 0.2], [x + 0.2, y + 0.2], [x - 0.2, y + 0.2]], closed: true, fill: true, tone: "orange", name })),
+      { text: "ρ V", at: [-0.75, 0.2], tone: "orange", name: "far" }, { thing: "eye", at: "you", size: 0.75, label: "you", side: "below", name: "you" },
+    ] },
+    "Here r is the distance of the spot from you. Every spot has its own distance, so each has its own delay. What reaches you now from the far spot, at r₁, set out earlier than what reaches you from the near one, at r₂. These are called retarded, or delayed, potentials. (Do they obey Lorenz's choice, as they must? Yes, as long as no charge is ever lost.)"),
   work("Going deeper: do they keep to Lorenz's choice?", ["We found the two sums from equations that hold only if ∇·A = −(1/c²) × (rate of change of φ). Do our sums obey this? We look for the equation that each side of it obeys."], [
     ["The left side, ∇·A, obeys the same equation, with −(∇·j)/(ε₀ c²) on the right", "Take the outflow of every piece in the equation for A. The order of slopes and rates of change makes no difference. So A becomes ∇·A, and j becomes ∇·j."],
     ["∇·j = −(rate of change of ρ)", "This says that no charge is lost. What flows out of a small box is missing inside it."],
@@ -80,7 +114,11 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
   ask("A friend wants to save work: “Forget the potentials. Take Coulomb's law for the field E, put in every charge as it was when its news left, and add up.” What goes wrong?", 1, [["Nothing. It is the same idea with fewer steps", "It sounds the same. But look back at the law with the three parts. A late Coulomb field is only the first of them."], ["The other two parts of the law would be missing, and with them all light", "Right. The delay belongs in φ and A, and the slopes are taken afterwards. A step outward makes the delay longer, so the delay adds to the slopes. We shall soon see that light comes from just that."], ["The field would come too early", "The friend did use the old moment for every charge, so the timing is right. What is wrong is the strength, most of all far away, where a Coulomb field is nearly gone and light is not."]]),
   ask("With the delayed potentials, what happens if none of the charges and currents ever changes?", 2, [["The delays make the voltage weaker", "The delay changes which moment you look at. If nothing changes, every moment is the same."], ["The formulas no longer hold", "They hold always. Steady charges are the easy case."], ["You get back the old laws for steady charges and currents", "Right. Old news is as good as fresh news when there is nothing new. So all we learned before is still true, as a special case."]]),
   read("The smallest aerial",
-    "Let us use it on the simplest source of waves. A charge q goes up and down over a small distance, with an equal and opposite charge left in the middle. Together they are a dipole, a small arrow p equal to the charge times the separation.",
+    "Let us use it on the simplest source of waves. A charge q goes up and down over a small distance, with an equal and opposite charge left in the middle. Together they are a dipole, a small arrow p equal to the charge times the separation. In the sketch it is the blue one.",
+    { kind: "free", shows: "A plus charge at the height z above a minus charge that stays in the middle of a rod", alt: "An upright rod. In its middle sits a minus charge that stays there. A plus charge q is at the height z above it and moves up with the speed v. The arrow p of the dipole points up, from the minus to the plus charge.", points: { middle: [0, 0], charge: [0, 1.5] }, parts: [
+      { line: [[0, -0.8], [0, 2.9]], dash: true, tone: "quiet", name: "rod" }, { arrow: ["charge", [0, 2.6]], tone: "orange", label: "v", side: "right", name: "v" }, { dot: "middle", sign: "−", label: "stays", side: "left", name: "middle" }, { dot: "charge", sign: "+", label: "q", side: "left", name: "charge" },
+      { arrow: [[0.65, 0], [0.65, 1.5]], tone: "blue", weight: "thick", label: "p", side: "right", name: "p" }, { span: [[-1.4, 0], [-1.4, 1.5]], label: "z", side: "left", name: "z" },
+    ] },
     "As the charge moves, the arrow changes. When the charge is at the height z above the middle, p is q z. In each second z grows by the speed v, so p grows by q v. Let us write p′ for this rate, and p″ for the rate of change of that, which is q times the acceleration:",
     "p = q z, p′ = q v, p″ = q × acceleration",
     "We begin with A, for it needs only the moving charge. The one in the middle stays at rest and makes no current."),
@@ -93,31 +131,47 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
   ], "It is a round wave, equally strong in every direction, and the arrow A points along the rod everywhere."),
   read("Its magnetic field",
     "To get B we need how A changes from place to place, for B is ∇ × A, how much A circles. To find that, walk around a small loop, add up A along your steps, and divide by the area of the loop.",
-    "Call θ (theta) the angle between the rod and the line to you: 0 straight above the rod, and 90° level with it. At your place A is an arrow parallel to the rod. Split it into two parts. A cos θ lies along your line of sight, and A sin θ lies across it.",
+    "Call θ (theta) the angle between the rod and the line to you: 0 straight above the rod, and 90° level with it. At your place A is an arrow parallel to the rod. Split it into two parts. A cos θ, the gold one, lies along your line of sight, and A sin θ, the orange one, lies across it.",
+    { kind: "free", shows: "The rod, the line to you, and the arrow A at your place, split into two parts", alt: "An upright rod with the arrow p′ pointing up, and the line from it to you, with the angle θ between the two. At your place the arrow A points straight up, parallel to the rod. It is split into A cos θ along your line of sight and A sin θ square to it.", points: { rod: [0, 0], up: [0, 2.3], you: polar(4, SIGHT), tip: add(polar(4, SIGHT), [0, 2]), along: add(polar(4, SIGHT), polar(2 * Math.sin((SIGHT * Math.PI) / 180), SIGHT)), across: add(polar(4, SIGHT), polar(2 * Math.cos((SIGHT * Math.PI) / 180), SIGHT + 90)) }, parts: [
+      ...rod("p′"), { line: "rod you", tone: "ink", weight: "thin", name: "line" }, { angle: "up rod you", label: "θ", name: "θ" }, { line: "along tip across", dash: true, tone: "quiet" },
+      { arrow: "you tip", tone: "purple", label: "A", side: "above", name: "A" }, { arrow: "you along", tone: "gold", label: "A cos θ", side: "right", name: "A cos θ" }, { arrow: "you across", tone: "orange", label: "A sin θ", side: "left", name: "A sin θ" }, { dot: "you", label: "you", side: "below", name: "you" },
+    ] },
     "All these arrows point the same way, and their length depends only on the distance r. That makes the walk short."),
-  work("A small loop at your place", ["Take a tiny rectangle in the plane of the rod and the line to you. Two of its sides run along the line of sight, from the distance r to r + d. The other two lie across it and are w long, one nearer to the rod and one farther out."], [
-    ["The two sides along the line cancel", "You walk one of them outward and the other one back, at the same distances from the rod. So A is the same on both. (That is why the part of A along the line of sight does not count.)", "What do you collect on the two sides that run along the line of sight?"],
-    ["The sides across give A sin θ × w, once with a plus and once with a minus", "Only the part along your steps counts, and around the loop you come back in the opposite direction."],
-    ["Circulation = sin θ × w × (drop of A from the near side to the far side)", "The one less the other. That is where the sine comes from."],
-    ["B = sin θ × (drop of A for each meter outward)", "Divide by the area, w times d. The w cancels."],
+  work("A small loop at your place", ["Take a tiny rectangle in the plane of the rod and the line to you. The gold sides run along the line of sight, from the distance r to r + d. The orange ones lie across it and are w long, one nearer to the rod and one farther out.",
+    { kind: "free", shows: "A rectangle at your place, with the arrow A at its near and at its far side", alt: "The rod with the arrow p′ pointing up, and a slanted line of sight. On this line lies a rectangle. One walks around it with the clock: up along the near side, which is w long and square to the line of sight, outward along a side of length d, back down along the far side, and inward along the last side. The arrow A points straight up at both, and it is shorter at the far side.", rough: "The rectangle is drawn much too large.", points: { rod: [0, 0], near: polar(2.4, SIGHT), far: polar(4, SIGHT), a: add(polar(2.4, SIGHT), polar(0.95, SIGHT - 90)), b: add(polar(2.4, SIGHT), polar(0.95, SIGHT + 90)), c: add(polar(4, SIGHT), polar(0.95, SIGHT + 90)), d: add(polar(4, SIGHT), polar(0.95, SIGHT - 90)) }, parts: [
+      ...rod("p′"), { line: ["rod", polar(4.9, SIGHT)], dash: true, tone: "quiet", name: "line" }, { arrow: "b c", tone: "gold", label: "d", side: "above", name: "sides" }, { arrow: "d a", tone: "gold", name: "sides" }, { arrow: "a b", tone: "orange", label: "w", side: "left", name: "near" }, { arrow: "c d", tone: "orange", name: "far" },
+      { arrow: ["near", add(polar(2.4, SIGHT), [0, 1.05])], tone: "purple", label: "A", side: "right", name: "A" }, { arrow: ["far", add(polar(4, SIGHT), [0, (1.05 * 2.4) / 4])], tone: "purple", label: "A", side: "left", name: "A" },
+    ] }], [
+    ["The two sides along the line cancel", "You walk one of them outward and the other one back, at the same distances from the rod. So A is the same on both. (That is why the part of A along the line of sight does not count.)", "What do you collect on the two sides that run along the line of sight?", point("sides")],
+    ["The sides across give A sin θ × w, once with a plus and once with a minus", "Only the part along your steps counts, and around the loop you come back in the opposite direction: up on the near side, down on the far one.", point("near", "far", "A")],
+    ["Circulation = sin θ × w × (drop of A from the near side to the far side)", "The one less the other. That is where the sine comes from.", point("near", "far", "A")],
+    ["B = sin θ × (drop of A for each meter outward)", "Divide by the area, w times d. The w cancels.", point("near", "far", "sides")],
   ]),
   read("Why should A fall at all?",
     "So B depends on one thing only: how fast A falls as you step outward. It runs in rings around the rod. Point the thumb of your right hand along p′, and the fingers show which way.",
+    { kind: "wire", alt: "The upright rod with the arrow p′ pointing up. B goes around it in level rings, against the clock when seen from above. A right hand beside it has its thumb up, along p′, and its fingers curl the way B goes.", hand: true, labels: { current: "p′", field: "B" } },
     "A is p′/r, times the fixed number 1/(4πε₀ c²), and p′ is taken at the earlier time t − r/c. So r stands in it twice: once below the line, and once in the time. Now take a step outward."),
-  work("Why A falls, for two reasons", ["Two things happen when you step outward."], [
-    ["First, you are farther away, so 1/r is smaller", "At r = 1 go to r = 1.01. Then 1/r falls from 1 to 0.990, nearly 0.01 for a step of 0.01. For any r the slope of 1/r is −1/r², so the drop is 1/r² for each meter."],
-    ["That gives p′/r²", "The drop of 1/r, times the p′ that stands in front."],
-    ["Second, your news is older by (step)/c, so p′ is a little different", "p″ says how much p′ grows in each second. So an older p′ is smaller by p″ × (step)/c.", "What else changes when you are farther from the source?"],
-    ["That gives p″/(c r)", "Divide by the step, and put back the 1/r that stands with p′."],
-    ["B = sin θ/(4πε₀ c²) × [ p′/r² + p″/(c r) ], both at t − r/c", "Add the two drops, and put the fixed number and the sine in front."],
+  work("Why A falls, for two reasons", ["Two things happen when you step outward. The sketch shows A at your place, and how much is left of it after one step.",
+    { kind: "curves", alt: "A graph of A against the distance. A dot marks A at your distance r. One step farther out A is lower, for two reasons. The first piece of the drop is there because you are farther away, and the second, below it, because the news is older.", x: [0, 2.7], y: [0, 1.15], names: ["distance", "A"], rough: "The step is drawn much too large.", curves: [{ of: "1/x", from: 1, to: 1.6, tone: "blue", name: "farther" }, { of: "(1 - 0.6 (x-1))/x", from: 1, to: 1.6, tone: "orange", name: "older" }], levels: [{ y: 1, from: 0, to: 1.6, tone: "quiet", name: "before" }], ticks: { x: [[1, "r"], [1.6, "one step on"]] }, also: [
+      { arrow: [[1.6, 1], [1.6, 0.625]], tone: "blue", label: "farther away", side: "right", name: "farther" }, { arrow: [[1.6, 0.625], [1.6, 0.4]], tone: "orange", label: "older news", side: "right", name: "older" }, { dot: [1, 1], size: 1.3, name: "before" },
+    ] }], [
+    ["First, you are farther away, so 1/r is smaller", "At r = 1 go to r = 1.01. Then 1/r falls from 1 to 0.990, nearly 0.01 for a step of 0.01. For any r the slope of 1/r is −1/r², so the drop is 1/r² for each meter.", point("before", "+farther")],
+    ["That gives p′/r²", "The drop of 1/r, times the p′ that stands in front.", point("farther")],
+    ["Second, your news is older by (step)/c, so p′ is a little different", "p″ says how much p′ grows in each second. So an older p′ is smaller by p″ × (step)/c.", "What else changes when you are farther from the source?", point("+older")],
+    ["That gives p″/(c r)", "Divide by the step, and put back the 1/r that stands with p′.", point("older")],
+    ["B = sin θ/(4πε₀ c²) × [ p′/r² + p″/(c r) ], both at t − r/c", "Add the two drops, and put the fixed number and the sine in front.", point("farther", "older")],
   ], "The first piece is the old law for the magnetic field of a current, the law of Biot and Savart. The second was not there before. It comes from the delay alone, and it falls only as 1/r. So light is made by the lateness of the news!"),
   ask("Suppose news took no time at all to travel. What would be left of the magnetic field B of the little aerial?", 1, [["Both pieces, only without the delay", "It is easy to think that a delay only moves everything to a later moment. But the delay is longer farther out, so A differs from place to place even where 1/r hardly changes. That difference is the second piece."], ["Only the piece that falls as 1/r²", "Right. That one comes from 1/r getting smaller as you step away, delay or not. The wave piece comes from the news getting older with each step. No delay, no light, no radio."], ["Only the piece that falls as 1/r", "That is just the one that needs the delay. It was made by the step from fresher to older news."]]),
   read("And its electric field",
     "The electric field needs φ as well, because E = −∇φ − (rate of change of A). We could add up the φ of the two charges, but their delays differ a little, and here that little matters. For the two voltages, one plus and one minus, nearly cancel, and all we have in the end is a small difference.",
     "It is safer to get φ from Lorenz's choice: the outflow of A tells how fast φ changes. And A we have already. So we go first from A to φ, then take the slope of φ, and last we take away the rate of change of A. The news is always from the time t − r/c."),
-  work("First the voltage", ["We know A = p′/(4πε₀ c² r), and Lorenz's choice, ∇·A = −(1/c²) × (rate of change of φ). We want φ."], [
-    ["The outflow of A is just how it changes when you step along the rod", "∇·A adds three slopes, one for each part of A. But A points along the rod, so it has only one part."],
-    ["Such a step makes you farther away by cos θ times the step", "Straight above the rod all of the step leads away from it, and cos θ is 1. Level with the rod a small step up leaves the distance as it is, and cos θ is 0."],
+  work("First the voltage", ["We know A = p′/(4πε₀ c² r), and Lorenz's choice, ∇·A = −(1/c²) × (rate of change of φ). We want φ.",
+    { kind: "free", shows: "A small step parallel to the rod, and how much farther away it makes you", alt: "The rod with the arrow p′ pointing up, and a line of length r to you, with the angle θ between the two. From your place a small step goes straight up, parallel to the rod. Its part along the line of sight is the step times cos θ.", rough: "The step is drawn much too large.", points: { rod: [0, 0], up: [0, 2.3], you: polar(3.9, SIGHT), step: add(polar(3.9, SIGHT), [0, 1.8]), foot: polar(3.9 + 1.8 * Math.sin((SIGHT * Math.PI) / 180), SIGHT) }, parts: [
+      ...rod("p′"), { line: "rod you", label: "r", side: "below", tone: "ink", weight: "thin", name: "r" }, { angle: "up rod you", label: "θ", name: "θ" }, { line: "step foot", dash: true, tone: "quiet", name: "farther" }, { angle: "step foot you", tone: "quiet", name: "farther" },
+      { line: "you foot", weight: "thick", tone: "blue", label: "step × cos θ", side: "right", name: "farther" }, { arrow: "you step", tone: "orange", label: "step", side: "left", name: "step" }, { angle: "step you foot", label: "θ", name: "farther" }, { dot: "you", label: "you", side: "left", name: "you" },
+    ] }], [
+    ["The outflow of A is just how it changes when you step along the rod", "∇·A adds three slopes, one for each part of A. But A points along the rod, so it has only one part.", point("rod", "step")],
+    ["Such a step makes you farther away by cos θ times the step", "Split the step like the arrow A before: its blue part leads away from the rod. Straight above the rod all of the step leads away from it, and cos θ is 1. Level with the rod a small step up leaves the distance as it is, and cos θ is 0.", point("step", "+farther", "θ")],
     ["∇·A = −cos θ/(4πε₀ c²) × [ p′/r² + p″/(c r) ]", "The same two things happen as for B, with a cosine in place of the sine. The minus sign says that A falls as you go away.", "You know already how much A falls for each meter away. What do you get for a step along the rod?"],
     ["rate of change of φ = cos θ/(4πε₀) × [ p′/r² + p″/(c r) ]", "Lorenz's choice. Multiply both sides by −c²."],
     ["φ = cos θ/(4πε₀) × [ p/r² + p′/(c r) ], at t − r/c", "Undo one rate of change on each p. For p′ is the rate of change of p, and p″ that of p′. (A steady extra voltage would have no charge to make it.)"],
@@ -125,11 +179,15 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
   read("Now the slope",
     "We have φ. Now we want the part of E across your line of sight, for that is where light will be.",
     "So step sideways, staying at the same distance r, in the direction in which θ grows. We measure θ from the upper end of the rod, so beside the rod this step goes down."),
-  work("Then a step sideways", ["E in this direction is the drop of φ for each meter, minus the rate of change of the part of A that points this way."], [
-    ["Only cos θ changes, by −sin θ times (step)/r", "A step along a circle with radius r turns your line by the angle (step)/r, and the slope of cos θ is −sin θ. The distance and the delay stay the same.", "What in φ changes when only θ grows?"],
-    ["Downhill slope of φ: sin θ/(4πε₀) × [ p/r³ + p′/(c r²) ]", "Divide by the step. The 1/r that came with the angle makes one more r below in each piece."],
-    ["The part of A in this direction is −A sin θ", "A points up along the rod, and beside the rod our step goes down. That is the minus sign."],
-    ["Minus its rate of change: + sin θ/(4πε₀) × p″/(c² r)", "The rate of change of p′ is p″. The two minus signs make a plus."],
+  work("Then a step sideways", ["E in this direction is the drop of φ for each meter, minus the rate of change of the part of A that points this way.",
+    { kind: "free", shows: "A step sideways, along a circle around the rod, and the part of A in this direction", alt: "The rod with the arrow p pointing up, and a line of length r to you, with the angle θ between the two. A step along the circle with radius r goes down and to the right, and turns the line by a small angle. At your place the arrow A points straight up. Its part along the direction of the step points backward, up and to the left.", rough: "The step is drawn much too large.", points: { rod: [0, 0], up: [0, 2.3], you: polar(4.1, SIGHT), after: polar(4.1, SIGHT - 18), tip: add(polar(4.1, SIGHT), [0, 1.9]), part: add(polar(4.1, SIGHT), polar(1.9 * Math.cos((SIGHT * Math.PI) / 180), SIGHT + 90)) }, parts: [
+      ...rod("p"), { line: "rod you", label: "r", side: "above", tone: "ink", weight: "thin", name: "r" }, { line: "rod after", dash: true, tone: "blue", name: "turn" }, { angle: "you rod after", tone: "blue", label: "step/r", name: "turn" }, { angle: "up rod you", label: "θ", name: "θ" },
+      { arc: "rod", r: 4.1, from: SIGHT, to: SIGHT - 18, tip: true, tone: "orange", weight: "normal", label: "step", side: "right", name: "step" }, { line: "tip part", dash: true, tone: "quiet", name: "A sin θ" }, { arrow: "you tip", tone: "purple", label: "A", side: "right", name: "A" }, { arrow: "you part", tone: "gold", label: "A sin θ", side: "left", name: "A sin θ" }, { dot: "you", name: "you" },
+    ] }], [
+    ["Only cos θ changes, by −sin θ times (step)/r", "A step along a circle with radius r turns your line by the angle (step)/r, and the slope of cos θ is −sin θ. The distance and the delay stay the same.", "What in φ changes when only θ grows?", point("step", "turn", "θ", "r")],
+    ["Downhill slope of φ: sin θ/(4πε₀) × [ p/r³ + p′/(c r²) ]", "Divide by the step. The 1/r that came with the angle makes one more r below in each piece.", point("step")],
+    ["The part of A in this direction is −A sin θ", "A points up along the rod, and beside the rod our step goes down. So the gold part of A points against the step. That is the minus sign.", point("step", "+A", "+A sin θ")],
+    ["Minus its rate of change: + sin θ/(4πε₀) × p″/(c² r)", "The rate of change of p′ is p″. The two minus signs make a plus.", point("A sin θ")],
     ["E = sin θ/(4πε₀) × [ p/r³ + p′/(c r²) + p″/(c² r) ], all at t − r/c", "Together, across the line of sight."],
   ], "It is counted in the direction in which θ grows. Beside the rod that is downward. And so it should be: when p points up, the field beside a dipole points down."),
   read("Three pieces to read",
@@ -148,15 +206,22 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
     "The first two pieces belong together. Take the 1/r³ out of both:",
     "p/r³ + p′/(c r²) = [ p + (r/c) × p′ ]/r³",
     "Take the old value p and add (r/c) × p′, which is the rate times the delay. That is your best guess for what p is now, like the guess about the young tree. So near the aerial you find the plain field of a dipole, nearly up to date, as if nature had corrected for the delay."),
-  work("Far away: light", ["The third piece of E is the wave, sin θ/(4πε₀) × p″/(c² r). Is it really light?"], [
-    ["It is exactly c times the second piece of B", "That was sin θ/(4πε₀ c²) × p″/(c r). Multiply it by c. And E = c B is just as it must be for light.", "Compare it with the second piece of B. What is the factor?"],
-    ["It is at a right angle to B", "B runs in rings around the rod, and E lies in the plane of the rod and you."],
-    ["E = q × (sideways acceleration)/(4πε₀ c² r)", "Put in p″ = q × acceleration. The sine takes the part of it that lies across your line of sight."],
-    ["It points against that acceleration, and it comes late by r/c", "We counted E downward beside the rod, and p″ upward."],
+  work("Far away: light", ["The third piece of E is the wave, sin θ/(4πε₀) × p″/(c² r). Is it really light? In the sketch you stand level with the rod, where sin θ is 1.",
+    { kind: "free", shows: "The wave that comes from the rod, at your place", alt: "An upright rod with the arrow p″ pointing up, and you at some distance to the right, level with it. A dotted ring around the rod goes through your place. There B points along the ring, away from the one who looks at the picture, E points straight down, against p″, and a wavy arrow shows that the wave runs on outward.", view: { turn: 18, lift: 24 }, points: { rod: [0, 0, 0], you: [3.2, 0, 0] }, parts: [
+      { arc: "rod", r: 3.2, from: -62, to: 62, around: [0, 0, 1], dash: true, tone: "quiet", name: "ring" }, { line: "rod you", tone: "ink", weight: "thin", name: "line" }, { arrow: [[0, 0, -0.9], [0, 0, 1.1]], tone: "blue", weight: "thick", label: "p″", side: "left", name: "p″" },
+      { wave: ["you", [5, 0, 0]], tip: true, tone: "gold", label: "light", side: "above", name: "light" }, { arrow: ["you", [3.2, 1.9, 0]], tone: "purple", label: "B", side: "above", name: "B" }, { arrow: ["you", [3.2, 0, -1.6]], tone: "orange", label: "E", side: "right", name: "E" }, { dot: "you", name: "you" }, { text: "you", at: [2.72, 0, 0.36], name: "you" },
+    ] }], [
+    ["It is exactly c times the second piece of B", "That was sin θ/(4πε₀ c²) × p″/(c r). Multiply it by c. And E = c B is just as it must be for light.", "Compare it with the second piece of B. What is the factor?", point("E", "B")],
+    ["It is at a right angle to B", "B runs in rings around the rod, along the dotted one at your place, and E lies in the plane of the rod and you.", point("E", "B", "ring")],
+    ["E = q × (sideways acceleration)/(4πε₀ c² r)", "Put in p″ = q × acceleration. The sine takes the part of it that lies across your line of sight.", point("E", "p″")],
+    ["It points against that acceleration, and it comes late by r/c", "We counted E downward beside the rod, and p″ upward.", point("E", "p″", "line")],
   ], "So you have the simple rule for light from the first part of the course."),
   read("In step, or a quarter of a cycle apart",
     "Close to the rod r is small, so the piece with the most r below the line is by far the largest. That makes E follow p while B follows p′, and these are a quarter of a cycle apart. Think of a swing: at the far end it stands still for a moment, and in the middle it is fastest. Far out both follow p″, exactly in step.",
-    "Why does this matter? The energy that the fields move goes as E times B. (The lesson on energy in fields shows why.) In step, both are plus or both are minus, and the product is always plus. A quarter of a cycle apart, it is plus for a quarter of the cycle, then minus for a quarter, and on average zero. As with voltage and current, only what is in step carries energy away.",
+    { kind: "pair", stacked: true, names: ["Close in", "Far out"], alt: "Two graphs over the same time, each with E, B and the area under their product E times B. Close in, B is a quarter of a cycle ahead of E, and the product is as much below zero as above. Far out, E and B swing in step, and the product is never below zero.",
+      left: { kind: "curves", x: [0, 4.7], y: [-1, 1], curves: [{ of: "sin(pi x)", to: 4, label: "E", tone: "orange" }, { of: "cos(pi x)", to: 4, label: "B", tone: "blue" }, { of: "sin(pi x) cos(pi x)", to: 4, tone: "gold", name: "product" }], area: { from: 0, to: 4, on: 2 }, also: [{ text: "time", at: [4.5, -0.22] }] },
+      right: { kind: "curves", x: [0, 4.7], y: [-1, 1], curves: [{ of: "sin(pi x)", to: 4, label: "E", tone: "orange" }, { of: "0.88 sin(pi x)", to: 4, label: "B", tone: "blue" }, { of: "0.88 sin(pi x)^2", to: 4, tone: "gold", name: "product" }], area: { from: 0, to: 4, on: 2 }, also: [{ text: "time", at: [4.5, -0.22] }] } },
+    "Why does this matter? The energy that the fields move goes as E times B. (The lesson on energy in fields shows why.) In step, both are plus or both are minus, and the product is always plus. A quarter of a cycle apart, it is plus for a quarter of the cycle, then minus for a quarter, and on average zero. (The gold curves show E times B.) As with voltage and current, only what is in step carries energy away.",
     "So close in, most of the energy goes out and comes back. In the wave it leaves for good."),
   graph("Three zones", "The rod shakes steadily, at a frequency you choose. The graph compares the size of each piece with the wave, at every distance. Find where they are equal.", "zones", "All three are equal at one distance, the wavelength divided by 2π. Closer in, the ordinary dipole field is far larger. Farther out only the wave is left. At 30 MHz, with a wavelength of 10 m, the change comes at 1.6 m. A lower frequency moves it out."),
   work("Going deeper: why just there?", ["All three pieces meet at the wavelength divided by 2π. Where does that come from? The rod shakes steadily with the rhythm ω, which is 2π times the frequency."], [
@@ -181,20 +246,28 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
   read("A trap",
     "Next, one single charge q that moves fast. It seems easy. Shouldn't φ be just q/(4πε₀ r), with the old distance r? That is wrong, and it is worth seeing why.",
     "Think of a man who walks through a crowd in a long corridor, from its back to its front, to find out how many people there are. If they stand still, he gets the right number. If they walk, it depends on how he counts."),
-  work("Count a crowd that walks", ["The crowd is 20 m long, with 2 people in each meter. The man walks at 2 m/s. At each meter he notes how closely they stand there, and at the end he adds that up over all the meters he walked."], [
-    ["The crowd stands still: 20 × 2 = 40 people", "He walks 20 m and notes a 2 at each of them. That is right."],
-    ["Now everyone walks slowly the same way as he does, at 1 m/s", "By the time he gets to where the front of the crowd was, the front has moved on. So he must walk farther to come out of it."],
-    ["He needs 20 s, and in that time he walks 40 m", "At the start the front is 20 m ahead, and he gains only 1 m each second.", "How long does he need to come out at the front?"],
-    ["He finds 40 × 2 = 80 people", "The crowd is as dense as before, but he walks through a longer stretch of it."],
+  work("Count a crowd that walks", ["The crowd is 20 m long, with 2 people in each meter. The man walks at 2 m/s. At each meter he notes how closely they stand there, and at the end he adds that up over all the meters he walked. (The sketch shows only every fourth person.)",
+    { kind: "free", shows: "The man and the crowd, at the start and 20 seconds later", alt: "Two rows, one below the other. At the start the man stands at the back of a crowd that is 20 meters long, and the crowd walks slowly the same way as he does. In the lower row, 20 seconds later, the crowd has moved on by 20 meters. The man comes out at its front, 40 meters from where he set out.", parts: [
+      { line: [[0, 9], [41.5, 9]], tone: "quiet", weight: "thin", name: "start" }, ...crowd(0, 9, "crowd, start"), { thing: "person", at: [0, 9], size: 4.6, tone: "orange", name: "man, start" }, { arrow: [[21, 10.6], [26, 10.6]], tone: "gold", name: "walks" }, { span: [[0, 9], [20, 9]], away: -13, label: "20 m", name: "start" },
+      { line: [[0, 0], [41.5, 0]], tone: "quiet", weight: "thin", name: "later" }, ...crowd(20, 0, "later"), { thing: "person", at: [40, 0], size: 4.6, tone: "orange", name: "later" }, { text: "20 s later", at: [7, 2.2], name: "later" }, { span: [[0, 0], [40, 0]], away: -13, label: "40 m", name: "later" },
+    ] }], [
+    ["The crowd stands still: 20 × 2 = 40 people", "He walks 20 m and notes a 2 at each of them. That is right.", point("start")],
+    ["Now everyone walks slowly the same way as he does, at 1 m/s", "By the time he gets to where the front of the crowd was, the front has moved on. So he must walk farther to come out of it.", point("crowd", "+walks")],
+    ["He needs 20 s, and in that time he walks 40 m", "At the start the front is 20 m ahead, and he gains only 1 m each second.", "How long does he need to come out at the front?", point("+later")],
+    ["He finds 40 × 2 = 80 people", "The crowd is as dense as before, but he walks through a longer stretch of it.", point("later")],
   ], "His total is too large. If he ticks off people one by one, no harm is done. The mistake comes from adding up density times length while the crowd moves along."),
   read("The wave that gathers the news",
     "The news that reaches you at one moment is like that man. Think of a wave that runs toward you at speed c and arrives right now. At the time t − r/c it was at the distance r. So it passes each place just at the moment that counts for this place in our sum. On its way it gathers up charge: it notes the density ρ, meter by meter.",
     "So the wave is the man, and the moving charge is the crowd."),
-  work("How long does the block seem?", ["Take a small block of charge of length L coming toward you at speed v. The gathering wave runs the same way at speed c. It passes the back of the block first. How far does it run until it comes out at the front?"], [
-    ["It needs a time L/(c − v)", "While it runs to the front, the front moves on. So it gains only c − v in each second, and the front is L ahead. (Nothing here is faster than light. c − v is only how fast the gap shrinks.)"],
-    ["In that time it covers L c/(c − v)", "Speed times time.", "How far does the wave run in this time?"],
-    ["seen length = L/(1 − v/c)", "Divide above and below by c."],
-    ["At half the speed of light: 2 L", "1 − 0.5 is a half. With the crowd it was the same: the man was twice as fast as the people, and he found twice as many."],
+  work("How long does the block seem?", ["Take a small block of charge of length L coming toward you at speed v. The gathering wave runs the same way at speed c. It passes the back of the block first. How far does it run until it comes out at the front? It is the picture of the crowd again. Now the orange line is the wave.",
+    { kind: "free", shows: "The gathering wave and the block, at the back and at the front", alt: "Two rows, one below the other. Above, the wave is at the back of a block of length L. The wave runs to the right at speed c and the block at speed v, half as fast. Below, the wave comes out at the front of the block. It has run through the length L c/(c − v), twice L here.", parts: [
+      { line: [[0, 3.4], [2.6, 3.4], [2.6, 4.3], [0, 4.3]], closed: true, fill: true, tone: "gold", weight: "thin", label: "L", side: "in", name: "block, start" }, { line: [[0, 3], [0, 4.7]], tone: "orange", weight: "thick", name: "wave, start" }, { arrow: [[0, 4.7], [1.5, 4.7]], tone: "orange", label: "c", side: "right", name: "wave, start" }, { arrow: [[2.7, 3.85], [3.45, 3.85]], tone: "gold", label: "v", side: "right", name: "block, start" },
+      { line: [[2.6, 0.4], [5.2, 0.4], [5.2, 1.3], [2.6, 1.3]], closed: true, fill: true, tone: "gold", weight: "thin", label: "L", side: "in", name: "later" }, { line: [[5.2, 0], [5.2, 1.7]], tone: "orange", weight: "thick", name: "later" }, { line: [[0, 0], [0, 2.9]], dash: true, tone: "quiet", name: "later" }, { span: [[0, 0], [5.2, 0]], away: -10, label: "L c/(c − v)", side: "below", name: "later" }, { thing: "eye", at: [6.6, 2.4], size: 0.7, label: "you", side: "below", name: "you" },
+    ] }], [
+    ["It needs a time L/(c − v)", "While it runs to the front, the front moves on. So it gains only c − v in each second, and the front is L ahead. (Nothing here is faster than light. c − v is only how fast the gap shrinks.)", point("start")],
+    ["In that time it covers L c/(c − v)", "Speed times time.", "How far does the wave run in this time?", point("+later")],
+    ["seen length = L/(1 − v/c)", "Divide above and below by c.", point("later")],
+    ["At half the speed of light: 2 L", "1 − 0.5 is a half. That is the case in the sketch. With the crowd it was the same: the man was twice as fast as the people, and he found twice as many."],
   ], "So the block counts as if it were longer, and the sum over ρ is larger by the same factor. And L has dropped out of the factor! However tiny the charge is, even a point, the factor remains."),
   read("The potentials of any moving charge",
     "So the right answer is",
@@ -204,12 +277,17 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
     "Alfred-Marie Liénard found this in 1898 and Emil Wiechert in 1900, before anyone spoke of relativity."),
   read("What is missing in them",
     "The two formulas hold for a charge moving in any way. Look what is missing: the acceleration does not appear in φ and A at all. (The wave runs through a tiny charge in almost no time, too short for the speed to change.) It comes in only when you take their slopes and rates of change to find E and B. Do that, and you arrive at the law with the three parts from the beginning of the lesson. A few steps from here we work it out line by line."),
-  work("Work one through", ["A small charge of 10⁻⁹ coulomb moves at half the speed of light. The news you feel now left it when it was 3 m away. What voltage do you find? That depends on which way it was going, so let us try four ways."], [
-    ["At rest: 9 × 10⁹ × 10⁻⁹ ÷ 3 = 3 volts", "First take a charge at rest, because we compare everything with that. This is q/(4πε₀ r)."],
-    ["Straight at you: 3 ÷ 0.5 = 6 V", "All of the speed points your way, so u/c = 0.5. Divide by 1 − 0.5."],
-    ["Straight away from you: 3 ÷ 1.5 = 2 V", "u/c = −0.5, and 1 − (−0.5) is 1.5.", "Now u/c is −0.5. What stands below the line?"],
-    ["Straight across your line of sight: 3 V", "No part of the speed points at you, so u = 0. It is as if the charge stood still."],
-    ["At a slant of 60° to the line toward you: 3 ÷ 0.75 = 4 V", "The part that points at you is v cos 60°, and cos 60° is a half. So u/c = 0.25."],
+  work("Work one through", ["A small charge of 10⁻⁹ coulomb moves at half the speed of light. The news you feel now left it when it was 3 m away. What voltage do you find? That depends on which way it was going, so let us try four ways.",
+    { kind: "free", shows: "Four ways the charge may have been going", alt: "A charge, and you 3 meters to the right of it. Four equally long arrows of velocity start at the charge: straight at you, straight away from you, straight across, and at a slant of 60 degrees to the line toward you. The part of the slanted one that points at you is half as long as the arrow.", points: { charge: [0, 0], you: [4.1, 0], toward: [1.7, 0], away: [-1.7, 0], across: [0, 1.7], slant: polar(1.7, -60), part: [0.85, 0] }, parts: [
+      { line: "charge you", weight: "thin", tone: "ink", name: "r" }, { text: "3 m", at: [3, -0.36], name: "r" }, { arrow: "charge toward", tone: "orange", name: "toward" }, { arrow: "charge away", tone: "blue", name: "away" }, { arrow: "charge across", tone: "purple", name: "across" }, { arrow: "charge slant", tone: "gold", name: "slant" },
+      { line: "slant part", dash: true, tone: "gold", name: "slant" }, { angle: "you charge slant", label: "60°", tone: "gold", name: "slant" }, { dot: "charge", sign: "+", name: "charge" }, { thing: "eye", at: "you", size: 0.6, label: "you", side: "below", name: "you" },
+      { text: "6 V", at: [1.35, 0.42], tone: "orange", name: "6 V" }, { text: "2 V", at: [-1.35, 0.42], tone: "blue", name: "2 V" }, { text: "3 V", at: [0.5, 1.55], tone: "purple", name: "3 V" }, { text: "4 V", at: [1.45, -1.4], tone: "gold", name: "4 V" },
+    ] }], [
+    ["At rest: 9 × 10⁹ × 10⁻⁹ ÷ 3 = 3 volts", "First take a charge at rest, because we compare everything with that. This is q/(4πε₀ r).", point("charge", "r")],
+    ["Straight at you: 3 ÷ 0.5 = 6 V", "All of the speed points your way, so u/c = 0.5. Divide by 1 − 0.5.", point("toward", "+6 V")],
+    ["Straight away from you: 3 ÷ 1.5 = 2 V", "u/c = −0.5, and 1 − (−0.5) is 1.5.", "Now u/c is −0.5. What stands below the line?", point("away", "+2 V")],
+    ["Straight across your line of sight: 3 V", "No part of the speed points at you, so u = 0. It is as if the charge stood still.", point("across", "+3 V")],
+    ["At a slant of 60° to the line toward you: 3 ÷ 0.75 = 4 V", "The part that points at you is v cos 60°, and cos 60° is a half. So u/c = 0.25. In the sketch the dotted line marks how far this part reaches.", point("slant", "+4 V")],
   ], "Why does only that part count? The gathering wave runs along the line to you. Only motion along the same line changes how long the wave stays inside the charge."),
   number("A proton flies straight at you at 0.8 of light speed. How many times larger is its voltage at your place than q/(4πε₀ r), with r the distance it had when the news left?", 5, "times", "1/(1 − u/c) with u/c = 0.8.", "1 ÷ 0.2 = 5. Meanwhile the proton has come much closer, to a fifth of that distance. So the voltage is just what a charge at rest at its present place would give!"),
   ask("Does the factor 1/(1 − u/c) mean that a moving charge really becomes larger?", 0, [["No, its charge is the same, but the news you add up at one moment was gathered over a longer stretch", "Right. The total charge of a moving electron is still that of one electron. Otherwise a hot piece of metal, whose electrons move faster, would become charged."], ["Yes, charge grows with speed like mass", "Charge does not depend on speed. Atoms are neutral although their electrons move much faster than their nuclei."], ["No, the factor is a trick that cancels in the end", "It does not cancel. Leave it out and the voltage comes out wrong. You can measure the difference."]]),
@@ -217,10 +295,14 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
     "How do the three parts come out of φ and A? People call it a long calculation. One good idea makes it short: say everything in terms of what you see.",
     "At your time t you see the charge as it was at the earlier time T = t − r/c. As your clock goes on you see it move, and so r changes. Write r′ for the rate at which r changes, counted by your clock.",
     "Think of what you see as a film of the charge's life. T is the time in the film, and t is the time on your clock. How fast does the film run? If the charge comes toward you, each piece of news has a shorter way than the one before. So the news comes in faster than it was made, and the film runs too fast. We work out how much, in two ways."),
-  work("Going deeper: how fast does the film run?", ["Take the proton that comes straight at you with u/c = 0.8. Say that at the time T = 0 it is 10 light-seconds away, so its light needs 10 s to reach you."], [
-    ["The news of T = 0 reaches you at 10 s", "It has 10 light-seconds to go."],
-    ["The news of T = 1 reaches you at 10.2 s", "In that second the proton came 0.8 light-seconds closer, so it is 9.2 away. The news sets out at 1 s and needs 9.2 s.", "One second later the proton is closer. When does that news arrive?"],
-    ["The film runs 1/0.2 = 5 times too fast", "One second of the proton's life reaches you within 0.2 s."],
+  work("Going deeper: how fast does the film run?", ["Take the proton that comes straight at you with u/c = 0.8. Say that at the time T = 0 it is 10 light-seconds away, so its light needs 10 s to reach you. The sketch shows the moment T = 1, with lengths in light-seconds.",
+    { kind: "free", shows: "The proton and its first piece of news, one second after the start", alt: "A line that leads to you, at the right. At the left end is the place where the proton was at the time T = 0. One second later the first news has come 1 light-second along the line, and the proton 0.8. So the news that leaves now is only 0.2 behind the first.", points: { start: [0, 0], proton: [0.8, 0], first: [1, 0], end: [1.62, 0] }, parts: [
+      { arrow: "start end", tone: "quiet", weight: "thin", name: "line" }, { text: "to you", at: [1.5, 0.11], name: "line" }, { dot: "start", tone: "quiet", size: 1.5, label: "T = 0", side: "left", name: "start" }, { line: [[1, -0.13], [1, 0.13]], tone: "orange", weight: "thick", name: "first news" }, { text: "first news", at: [1.05, 0.25], tone: "orange", name: "first news" },
+      { span: "start first", away: -34, label: "1", tone: "orange", name: "first news" }, { span: "start proton", away: 26, label: "0.8", tone: "blue", name: "proton" }, { line: "proton first", tone: "purple", weight: "thick", is: 0.2, name: "gap" }, { dot: "proton", sign: "+", name: "proton" }, { text: "0.2", at: [0.9, -0.11], tone: "purple", name: "gap" },
+    ] }], [
+    ["The news of T = 0 reaches you at 10 s", "It has 10 light-seconds to go. After one second it has come the first of them.", point("start", "first news", "line")],
+    ["The news of T = 1 reaches you at 10.2 s", "In that second the proton came 0.8 light-seconds closer, so it is 9.2 away. The news sets out at 1 s and needs 9.2 s.", "One second later the proton is closer. When does that news arrive?", point("+proton")],
+    ["The film runs 1/0.2 = 5 times too fast", "The two pieces of news are only 0.2 light-seconds apart. So one second of the proton's life reaches you within 0.2 s.", point("+gap")],
     ["For any u: while your clock gains 1 second, T gains 1/(1 − u/c)", "While T gains 1 second, the charge comes closer by u, so its news has that much less to travel. This second of film reaches you within 1 − u/c seconds. With u/c = 0.8 that is our 0.2."],
     ["Second way: T gains 1 − r′/c", "T = t − r/c. While your clock gains 1 second, t grows by 1 and r by r′."],
     ["1/(1 − u/c) = 1 − r′/c", "Both ways count the same thing. So the strange factor is the speed of the film."],
@@ -228,10 +310,14 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
   ], "You see the distance shrink at four times the speed of light! Nothing moves that fast. It is old news, arriving in a hurry."),
   read("Going deeper: only what you can see",
     "Now we write φ and A with r, e and their changes, and nothing else. Write k for q/(4πε₀). A small mark means a rate of change by your clock: r′ says how fast the seen distance changes, and e′ how fast the arrow e turns."),
-  work("Going deeper: the potentials in what you see", ["First φ, then A. In A stands the velocity v, and we want to say it with what you see."], [
+  work("Going deeper: the potentials in what you see", ["First φ, then A. In A stands the velocity v, and we want to say it with what you see. The sketch shows the arrow r e. It leads from the place where you see the charge to you.",
+    { kind: "free", shows: "The arrow r e, and the same arrow one second of film later", alt: "The arrow r e leads from the place where you see the charge to you. In one second of film the charge moves on by v, up and toward you. From its new place the arrow to you is shorter and leans the other way. The end at your place has not moved.", points: { seen: [0, 0], next: [1.4, 1.5], you: [5.4, 0.4] }, parts: [
+      { arrow: "seen you", tone: "blue", weight: "thick", label: "r e", side: "below", name: "r e" }, { arrow: "next you", tone: "purple", label: "one second later", side: "above", name: "later" }, { arrow: "seen next", tone: "orange", label: "v", side: "left", name: "v" },
+      { dot: "next", tone: "quiet", size: 1.6, name: "later" }, { dot: "seen", sign: "+", label: "seen here", side: "below", name: "seen" }, { text: "you", at: [5.75, 0.05], name: "you" }, { dot: "you", name: "you" },
+    ] }], [
     ["φ = (k/r) × 1/(1 − u/c) = (k/r) × (1 − r′/c)", "This is the φ of a moving charge, with the speed of the film in the place of the strange factor."],
     ["φ = k/r − k r′/(c r)", "Multiply out."],
-    ["In one second of T the arrow r e changes by −v", "r e is the arrow from the place you see to you, its length times its direction. You stand still, and its other end moves along with the charge by v. If the charge comes 1 m closer, the arrow gets 1 m shorter. That is the minus sign."],
+    ["In one second of T the arrow r e changes by −v", "r e is the arrow from the place you see to you, its length times its direction. You stand still, and its other end moves along with the charge by v. If the charge comes 1 m closer, the arrow gets 1 m shorter. That is the minus sign.", point("r e", "seen", "+v", "+later", "you")],
     ["In one second of yours it changes by −v (1 − r′/c)", "In that time 1 − r′/c seconds of film go by.", "And in one second by your own clock?"],
     ["The same change is r′ e + r e′", "By the rule for a product: first the length changes and the direction stays, then the other way around."],
     ["v (1 − r′/c) = −(r′ e + r e′)", "Set the two equal and turn the sign around."],
@@ -241,21 +327,30 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
     "Let the charge move in a straight line at a steady speed. Then we know where it was, so we can find φ in terms of where it is now.",
     "The proton that came straight at you was one case. If it is now at distance D, it was at r when the news left, and in the time r/c it came closer by v r/c. So D = r (1 − v/c), which is just what stands below the line in φ. The voltage is q/(4πε₀ D), as if the charge stood still at its present place.",
     "What about any other direction? First we find the old place, and then we get rid of it."),
-  work("Where was it when the news left?", ["The charge moves in a straight line at the steady speed v. Say you are x ahead of where it is now, and s off to the side. The news took the time r/c to reach you, where r is the old distance."], [
-    ["From the old place you were x + v r/c ahead and still s to the side", "When the news left, the charge was farther back by v r/c, speed times time."],
-    ["r² = (x + v r/c)² + s²", "Pythagoras: ahead and to the side stand at a right angle, and r is the slanted side."],
-    ["u = v × (x + v r/c)/r", "The line to you is r long and goes x + v r/c ahead. The one divided by the other is the share of v that lies along it.", "How much of v points along the line to you?"],
-    ["D = r − (v/c) × (x + v r/c)", "Below the line in φ stands r (1 − u/c). Call it D again: the distance at which a charge at rest would give the same voltage. In r × u/c the r cancels."],
-    ["At 0.6 of light speed, x = 1 m and s = 3 m: D = 5 − 0.6 × 4 = 2.6 m", "The old distance is r = 5 m. For then v r/c is 3 m, so you were 4 m ahead and 3 m to the side, and 4² + 3² = 5²."],
+  work("Where was it when the news left?", ["The charge moves in a straight line at the steady speed v. Say you are x ahead of where it is now, and s off to the side. The news took the time r/c to reach you, where r is the old distance.",
+    { kind: "free", shows: "The old place of the charge, its place now, and you", alt: "A triangle with a right angle. Along its base the charge has moved from the old place by v r/c to where it is now, and from there it is x to the foot below you. You are s to the side of the base. The slanted side r leads from the old place to you. A dotted line from the present place meets r at a right angle, and the rest of r beyond it is D.", points: { old: [0, 0], now: [3, 0], foot: [4, 0], you: [4, 3], cut: [1.92, 1.44] }, parts: [
+      { line: "old you", tone: "blue", name: "r" }, { span: "old you", away: 22, label: "r", tone: "blue", side: "above", name: "r" }, { line: "foot you", label: "s", tone: "purple", side: "right", name: "s" }, { line: "now foot", label: "x", tone: "ink", side: "below", name: "x" }, { angle: "now foot you", tone: "quiet" }, { arrow: "old now", label: "v r/c", tone: "gold", side: "below", name: "v r/c" },
+      { line: "now cut", dash: true, tone: "quiet", name: "D" }, { angle: "now cut you", tone: "quiet", name: "D" }, { line: "cut you", tone: "orange", weight: "thick", name: "D" }, { text: "D", at: [3.12, 1.95], tone: "orange", name: "D" },
+      { dot: "old", tone: "quiet", size: 1.6, label: "old place", side: "below", name: "old" }, { dot: "now", sign: "+", label: "now", side: "above", name: "now" }, { dot: "you", label: "you", side: "above", name: "you" },
+    ] }], [
+    ["From the old place you were x + v r/c ahead and still s to the side", "When the news left, the charge was farther back by v r/c, speed times time.", point("v r/c", "x", "s", "old", "now")],
+    ["r² = (x + v r/c)² + s²", "Pythagoras, with r as the slanted side.", point("r", "v r/c", "x", "s")],
+    ["u = v × (x + v r/c)/r", "The line to you is r long and goes x + v r/c ahead. The one divided by the other is the share of v that lies along it.", "How much of v points along the line to you?", point("r", "v r/c", "x")],
+    ["D = r − (v/c) × (x + v r/c)", "Below the line in φ stands r (1 − u/c). Call it D again: the distance at which a charge at rest would give the same voltage. In r × u/c the r cancels. (In the sketch the dotted line is square to r. Beyond it lies D.)", point("r", "+D")],
+    ["At 0.6 of light speed, x = 1 m and s = 3 m: D = 5 − 0.6 × 4 = 2.6 m", "The old distance is r = 5 m. For then v r/c is 3 m, so you were 4 m ahead and 3 m to the side, and 4² + 3² = 5².", point("r", "v r/c", "x", "s", "D")],
   ]),
   read("Too much old news in it",
     "So φ = q/(4πε₀ D). But D still needs the old distance r, and who knows that? We would like D from x, s and v alone, from the place where the charge is now.",
     "To keep the lines short, write b for v/c, and X for the distance ahead of the old place, x + b r. So D = r − b X, and x = X − b r."),
-  work("Get rid of the old distance", ["Square both lines and compare."], [
-    ["D² = r² − 2 b r X + b² X² and x² = X² − 2 b r X + b² r²", "The middle terms are equal. That is our chance."],
+  work("Get rid of the old distance", ["Square both lines and compare.",
+    { kind: "free", shows: "The same triangle, with the short letters", alt: "The triangle with a right angle from before. Its base has the length X and is made of two pieces, b r from the old place of the charge to its place now, and x from there to the foot below you. The upright side is s, and the slanted side is r.", points: { old: [0, 0], now: [3, 0], foot: [4, 0], you: [4, 3] }, parts: [
+      { line: "old foot you", closed: true, fill: true, tone: "blue", weight: "none", name: "triangle" }, { line: "old you", label: "r", tone: "blue", side: "left", name: "r" }, { line: "foot you", label: "s", tone: "purple", side: "right", name: "s" }, { angle: "old foot you", tone: "quiet" }, { arrow: "old now", tone: "gold", label: "b r", side: "above", name: "b r" }, { line: "now foot", tone: "ink", label: "x", side: "above", name: "x" },
+      { span: "old foot", away: -24, label: "X", tone: "ink", side: "below", name: "X" }, { dot: "old", tone: "quiet", size: 1.6, name: "old" }, { dot: "now", sign: "+", name: "now" }, { dot: "you", label: "you", side: "above", name: "you" },
+    ] }], [
+    ["D² = r² − 2 b r X + b² X² and x² = X² − 2 b r X + b² r²", "The middle terms are equal. That is our chance.", point("X", "x", "b r", "r")],
     ["D² − x² = (1 − b²) × (r² − X²)", "Subtract the second from the first, and the middle terms drop out. What is left is r² − X², and −b² times the same."],
-    ["r² − X² is just s²", "Pythagoras again: r² = X² + s².", "Do you know r² − X² from the triangle?"],
-    ["D² = x² + (1 − v²/c²) s²", "Bring x² to the right, and write v/c for b again. The old distance is gone."],
+    ["r² − X² is just s²", "Pythagoras again: r² = X² + s².", "Do you know r² − X² from the triangle?", point("r", "X", "s")],
+    ["D² = x² + (1 − v²/c²) s²", "Bring x² to the right, and write v/c for b again. The old distance is gone.", point("x", "s")],
     ["φ = q/(4πε₀ √(x² + (1 − v²/c²) s²))", "φ is q/(4πε₀ D)."],
     ["Check: √(1 + 0.64 × 9) = √6.76 = 2.6", "x = 1, s = 3 and v/c = 0.6 gave the same D from the old place."],
   ]),
@@ -312,22 +407,31 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
     "φ = q/(4πε₀ √(x² + (1 − v²/c²) s²))",
     "In words: the landscape of voltage around a charge at rest, but squeezed along the direction of motion, and higher to the sides.",
     "All the delays have hidden themselves. The formula knows only where the charge is now. The electric field that follows from it points straight away from that same place. We work that out in a later lesson, with the help of relativity."),
-  work("How much is it squeezed?", ["Around a charge at rest the places of equal voltage lie on a ball. Around a moving one, equal voltage means equal D, with D² = x² + (1 − v²/c²) s². Take 0.6 of light speed. Then 1 − v²/c² is 0.64."], [
-    ["1 m to the side: D = 0.8 m", "Beside the charge x is zero, and the root of 0.64 × 1² is 0.8."],
+  work("How much is it squeezed?", ["Around a charge at rest the places of equal voltage lie on a ball. Around a moving one, equal voltage means equal D, with D² = x² + (1 − v²/c²) s². Take 0.6 of light speed. Then 1 − v²/c² is 0.64.",
+    { kind: "free", shows: "A place of equal voltage around a moving charge", alt: "A charge that moves to the right. The line of equal voltage around it is an oval. It reaches 1 meter to the side and only 0.8 meters straight ahead. A dotted circle with a radius of 1 meter shows how round it would be without the squeezing.", points: { charge: [0, 0], side: [0, 1], ahead: [0.8, 0] }, parts: [
+      { circle: "charge", r: 1, dash: true, tone: "quiet", name: "ball" }, { circle: "charge", r: [0.8, 1], tone: "orange", weight: "thick", name: "squeezed" }, { line: "charge side", tone: "blue", label: "1 m", side: "left", name: "side" }, { line: "charge ahead", tone: "purple", label: "0.8 m", side: "below", name: "ahead" },
+      { arrow: [[1.2, 0], [1.8, 0]], tone: "gold", label: "v", side: "above", name: "v" }, { dot: "charge", sign: "+", name: "charge" },
+    ] }], [
+    ["1 m to the side: D = 0.8 m", "Beside the charge x is zero, and the root of 0.64 × 1² is 0.8.", point("side")],
     ["The voltage there is 1/0.8 = 1.25 times that of a charge at rest", "So it is higher to the sides."],
-    ["Straight ahead you find the same voltage at 0.8 m", "There s is zero, and D is x.", "Now go straight ahead. How far is it to the same voltage?"],
-    ["So the ball is pressed to 0.8 of its length along the motion", "And 0.8 is the root of 0.64. At any speed it is √(1 − v²/c²)."],
+    ["Straight ahead you find the same voltage at 0.8 m", "There s is zero, and D is x.", "Now go straight ahead. How far is it to the same voltage?", point("+ahead", "v")],
+    ["So the ball is pressed to 0.8 of its length along the motion", "The dotted circle is the round one, for comparison. And 0.8 is the root of 0.64. At any speed it is √(1 − v²/c²).", point("+squeezed", "ball")],
   ]),
   read("Going deeper: the magnetic field as well",
     "B is ∇ × A, and A = −(k/c²) × [ r′ e/r + e′ ]. In it stand only r′ e/r and e′. So we ask how much each of them circles. Begin with e itself, for the others are made from it.",
     "We lay the axes so that it gets easy. Let e point along x, straight away from the place you see. Then y and z lie across your line of sight.",
     "One reminder. The part of a curl along z is the slope of the y part along x, minus the slope of the x part along y."),
-  work("Going deeper: how the arrow e circles", ["To find the curl of e we take a small step in each direction and see how e changes."], [
-    ["A step across your line of sight: nothing that circles", "You still see the same moment, so only your own step counts. The arrow e tilts along with it, like the spokes of a wheel when you walk along the rim. Spokes do not circle."],
-    ["A step d outward: you see what you saw a time d/c earlier", "The line from the old place to you does not turn. But the news that reaches you out there passed your first place a time d/c ago. So your news is older by that much on your clock.", "The light that arrives one step farther out, when did it pass your first place?"],
-    ["So e changes by −e′ d/c", "e′ is how much e changes in one second of yours. Going back in time gives the minus."],
-    ["e′ lies across. Say it points along y", "An arrow of length 1 can only turn. So its tip moves at a right angle to it."],
-    ["The curl along z is −e′/c", "It is the slope of the y part along x: the change −e′ d/c, divided by the step d."],
+  work("Going deeper: how the arrow e circles", ["To find the curl of e we take a small step in each direction and see how e changes. In the sketch x points to the right and y up.",
+    { kind: "free", shows: "The arrow e at your place, one step across from it, and one step farther out", alt: "At the left the old place of the charge, and to the right of it your place, where the arrow e points straight away from the old place, along x. One step across, along y, the arrow e is tilted like the next spoke of a wheel. One step d outward along x you see older news, and there e is turned a little against the direction of e′, which is up along y.", rough: "The steps are drawn much too large.", points: { old: [-3.4, 0], you: [0, 0], tip: [1.5, 0], out: [2.7, 0], level: [4.2, 0], older: add([2.7, 0], polar(1.5, -28)), up: [0, 1.5], spoke: add([0, 1.5], polar(1.5, 23.8)) }, parts: [
+      { line: "old out", tone: "quiet", weight: "thin", name: "line" }, { line: "old up", tone: "quiet", dash: true, name: "across" }, { arrow: "up spoke", tone: "gold", label: "tilted e", side: "right", name: "across" }, { line: "you up", dash: true, tone: "quiet", name: "across" }, { line: "out level", dash: true, tone: "blue", name: "older" },
+      { arrow: "you tip", tone: "blue", label: "e", side: "below", name: "e" }, { arrow: ["tip", [1.5, 0.8]], tone: "purple", label: "e′", side: "right", name: "e′" }, { arrow: "out older", tone: "orange", name: "older" }, { text: "older e", at: [4.05, -1.08], tone: "orange", name: "older" }, { span: "you out", away: -44, label: "d", name: "d" },
+      { dot: "old", tone: "quiet", size: 1.6, label: "old place", side: "below", name: "old" }, { dot: "you", label: "you", side: "below", name: "you" }, { dot: "out", name: "older" },
+    ] }], [
+    ["A step across your line of sight: nothing that circles", "You still see the same moment, so only your own step counts. The arrow e tilts along with it, like the spokes of a wheel when you walk along the rim. Spokes do not circle.", point("e", "across")],
+    ["A step d outward: you see what you saw a time d/c earlier", "The line from the old place to you does not turn. But the news that reaches you out there passed your first place a time d/c ago. So your news is older by that much on your clock.", "The light that arrives one step farther out, when did it pass your first place?", point("+older", "+d", "e")],
+    ["So e changes by −e′ d/c", "e′ is how much e changes in one second of yours. Going back in time gives the minus.", point("older", "+e′", "e")],
+    ["e′ lies across. Say it points along y", "An arrow of length 1 can only turn. So its tip moves at a right angle to it.", point("e", "e′")],
+    ["The curl along z is −e′/c", "It is the slope of the y part along x: the change −e′ d/c, divided by the step d.", point("e", "older", "d")],
     ["∇ × e = −(e × e′)/c", "e points along x and e′ along y. So e × e′ points along z and has the size of e′. Written like this, it holds for any direction."],
   ]),
   read("Going deeper: and its rate of change",
@@ -337,7 +441,13 @@ export const LESSON = lesson("moving-charges", "The field of a moving charge", "
   read("Going deeper: the other piece",
     "e′ is one of the two pieces in A. The other is r′ e/r, which is the number r′/r times the arrow e. Two things can make it circle.",
     "The arrow does, as before. That gives −r′ (e × e′)/(c r).",
-    "And the number changes from place to place. By the rule for a product that adds a second piece, its slope × e, a cross product. You can see such a thing in a river that flows along y and gets faster along x. It turns a paddle wheel, though all its arrows point the same way. The slope of its speed points along x and the river along y, and x × y points along z, the axis of the wheel."),
+    "And the number changes from place to place. By the rule for a product that adds a second piece, its slope × e, a cross product. You can see such a thing in a river that flows along y and gets faster along x. It turns a paddle wheel, though all its arrows point the same way.",
+    { kind: "free", shows: "A paddle wheel in a river that is faster on the right", alt: "A river seen from above. All its arrows point up the picture, along y, and they get longer from left to right, along x. A paddle wheel in the middle turns against the clock. Its axis z points toward the one who looks at the picture.", parts: [
+      ...[-2.4, -1.2, 1.2, 2.4].map((x): Part => ({ arrow: [[x, -1.3], [x, -1.3 + 1.3 + 0.42 * x]], tone: "blue", name: "river", ...(x === 2.4 && { label: "river", side: "right" }) })),
+      { circle: [0, 0.1], r: 0.55, tone: "gold", fill: true, name: "wheel" }, ...[0, 45, 90, 135].map((a): Part => ({ line: [add([0, 0.1], polar(0.72, a)), add([0, 0.1], polar(-0.72, a))], tone: "gold", name: "wheel" })), { arc: [0, 0.1], r: 0.95, from: 20, to: 160, tip: true, tone: "orange", label: "turns", side: "above", name: "turning" }, { dot: [0, 0.1], sign: "out", tone: "ink", size: 0.8, name: "z" },
+      { arrow: [[-2.4, -1.75], [2.4, -1.75]], tone: "ink", weight: "thin", label: "x, faster", side: "below", name: "x" }, { arrow: [[-3, -1.3], [-3, 0.9]], tone: "ink", weight: "thin", label: "y", side: "left", name: "y" },
+    ] },
+    "The slope of its speed points along x and the river along y, and x × y points along z, the axis of the wheel. In the sketch that is straight out toward you."),
   work("Going deeper: the last curl", ["How large is this second piece?"], [
     ["The slope of r′/r is the rate of change of (1 − r′/c) e/r", "We know it from the slope of φ, where r′/r was the rate of change of ln r."],
     ["Only (1 − r′/c) e′/r counts", "The rate of change has two pieces: one where the number in front of e changes, and one where e turns. Whatever points along e gives nothing in a cross product with e.", "Which part of this slope is lost when you take the cross product with e?"],

@@ -1,17 +1,80 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part, Tone } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("seeing", "How eyes see", "How do you turn light into seeing?", "Learn how eyes work: focus, the blind spot, single photons, crossed nerves, insect eyes, how surroundings change color, and how nerve cells find edges and shapes.", 84, [
+type At = [number, number];
+/** A row of light cells, seen from the side. */
+const cells = (at: number[], tone: Tone = "blue", name = "light cells", high = 1): Part[] => at.map((x) => ({ line: [[x - 0.2, 0], [x + 0.2, 0], [x + 0.2, -high], [x - 0.2, -high]], closed: true, fill: true, tone, weight: "thin", name }));
+/** A ball whose front has been pushed in: along the outer wall and back along the inner one. */
+const cup = (outer: number, inner: number): At[] => [...[outer, inner].flatMap((r, i) => Array.from({ length: 33 }, (_, k): At => {
+  const a = ((i ? 390 - 7.5 * k : 150 + 7.5 * k) * Math.PI) / 180;
+  return [2.6 + r * Math.cos(a), 0.15 + r * Math.sin(a)];
+}))];
+/** An eye that looks to the left, one cell at its back, and the two places in the brain. Upside down, the cell sits below. */
+const frogEye = (up: 1 | -1): Part[] => [
+  { circle: [0, 0], r: 1.05, name: "eye" }, { arc: [0, 0], r: 0.94, from: -75, to: 75, tone: "blue", weight: "thick", name: "retina" }, { line: [[-1.12, 0.3], [-1.12, -0.3]], weight: "thick", tone: "blue", name: "pupil" },
+  { line: [[2.9, -1.1], [4.9, -1.1], [4.9, 1.1], [2.9, 1.1]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "brain" }, { text: "above", at: [3.9, 0.55], name: "above" }, { line: [[2.9, 0], [4.9, 0]], tone: "quiet", weight: "thin", name: "brain" }, { text: "below", at: [3.9, -0.55], name: "below" },
+  { dot: [0.67, 0.67 * up], tone: "orange", size: 2, name: "cell" },
+];
+const onBall = (r: number, off: number): At => [r * Math.sin((off * Math.PI) / 180), r * Math.cos((off * Math.PI) / 180)];
+/** The head from above, the nose at the top. Both eyes, and the two sides of the brain. */
+const head = (labels: "beside" | "below"): Part[] => [
+  ...[-1, 1].map((s): Part => ({ line: [[s * 0.06, 0.05], [s * 1.2, -0.05], [s * 1.85, -0.8], [s * 1.2, -1.7], [s * 0.06, -1.95]], closed: true, fill: true, tone: "quiet", weight: "thin", name: s < 0 ? "left side" : "right side" })),
+  ...[-0.9, 0.9].map((x): Part => ({ circle: [x, 1.6], r: 0.62, name: "eyes" })),
+  ...["left", "right"].map((side, i): Part => ({ text: `${side} side\nof the brain`, at: labels === "beside" ? [i ? 3.4 : -3.4, -0.9] : [i ? 1.35 : -1.35, -2.45], name: `${side} side` })),
+];
+/** A message that adds, and one that takes away: it ends in a bar and not in a tip. */
+const adds = (from: At, to: At, name: string): Part => ({ arrow: [from, to], tone: "gold", weight: "thin", name });
+const takesAway = (from: At, to: At, name: string): Part[] => {
+  const [dx, dy] = [to[0] - from[0], to[1] - from[1]], k = 0.24 / Math.hypot(dx, dy);
+  return [{ line: [from, to], tone: "purple", name }, { line: [[to[0] - dy * k, to[1] + dx * k], [to[0] + dy * k, to[1] - dx * k]], tone: "purple", weight: "thick", name }];
+};
+/** Level rays through a lens. Those near the edge cross the middle line at `meet`, the others on the retina. */
+const lensRays = (meet: number, layers: boolean): Part[] => [
+  ...[-0.3, 0.3].map((y): Part => ({ line: [[-1.5, y], [0, y], [2.3, 0]], tone: "gold", name: "middle rays" })), ...[-0.85, 0.85].map((y): Part => ({ line: [[-1.5, y], [0, y], [2.3, y - (y * 2.3) / meet]], tone: "orange", name: "edge rays" })),
+  ...(layers ? [1, 0.7, 0.4] : [1]).map((k): Part => ({ circle: [0, 0], r: [0.5 * k, 1.12 * k], fill: true, tone: "blue", weight: layers ? "thin" : "normal", name: "lens" })), { line: [[2.3, -1.1], [2.3, 1.1]], tone: "purple", weight: "thick", name: "retina" },
+];
+/** The fibers from one half of both retinas to the brain. Those of the left halves are orange and end on the left side. */
+const fibers = (half: "left" | "right"): Record<"stays" | "crosses", Part[]> => {
+  const s = half === "left" ? -1 : 1, tone = half === "left" ? "orange" : "blue";
+  const way = (line: At[], eye: number, name: string): Part[] => [
+    { arc: [eye, 1.6], r: 0.55, from: s < 0 ? 186 : 273, to: s < 0 ? 267 : 354, tone, weight: "thick", name }, { line: line.map(([x, y]): At => [s * x, y]), smooth: true, tone, weight: "thick", name }, { arrow: [[s * 1.02, -0.65], [s * 0.6, -1.6]], tone, name },
+  ];
+  return { stays: way([[1.12, 1.02], [0.98, 0.6], [0.62, 0.2], [0.68, -0.2], [1.02, -0.65]], s * 0.9, `${half} stays`), crosses: way([[-0.68, 1.02], [-0.45, 0.62], [0, 0.25], [0.45, -0.12], [1.02, -0.65]], -s * 0.9, `${half} crosses`) };
+};
+
+export const LESSON = lesson("seeing", "How eyes see", "How do you turn light into seeing?", "Learn how eyes work: focus, the blind spot, single photons, crossed nerves, insect eyes, how surroundings change color, and how nerve cells find edges and shapes.", 86, [
   read("A strange design",
     "Light passes through the lens to a thin layer at the back, the retina. Oddly, the light-sensitive cells face backward, and the wiring lies in front of them. The wiring is so fine and clear that it does little harm to the picture.",
-    "But all that wiring has to get out somewhere, so there is a hole in your view where the cable leaves. You have a blind spot, and you have probably never noticed it.",
+    { kind: "free", shows: "A cut through the retina", alt: "A cut through the retina. Light comes from above. It first meets the wires, which lie on top, and then the light cells below them. All wires run to a gap between the cells and leave through it as a cable. In the gap there are no cells.", parts: [
+      ...cells([-4, -3.4, -2.8, -2.2, -1.6, -1, 1, 1.6, 2.2, 2.8, 3.4, 4]), { text: "light cells", at: [-2.7, -1.42], tone: "blue", name: "light cells" },
+      ...[-1, 1].flatMap((s) => ([[4, 1.05, 0.08], [2.8, 0.75, 0.24], [1.6, 0.45, 0.4]] as const).map(([x, up, out]): Part => ({ line: [[s * x, 0], [s * x, up], [s * out, up], [s * out, -1.9]], tone: "orange", name: "wires" }))),
+      { text: "wires", at: [3.3, 1.42], tone: "orange", name: "wires" }, { arrow: [[-3.4, 2.5], [-3.4, 0.12]], tone: "gold", name: "light" }, { text: "light", at: [-2.4, 2.2], tone: "gold", name: "light" }, { arrow: [[-1, 2.5], [-1, 0.12]], tone: "gold", name: "light" },
+      { arrow: [[0, 2], [0, 1.2]], tone: "purple", weight: "thin", name: "blind spot" }, { text: "blind spot", at: [0.75, 2.35], tone: "purple", name: "blind spot" }, { arrow: [[0, -1.8], [0, -2.6]], tone: "orange", name: "cable" }, { text: "to the brain", at: [1.75, -2.3], tone: "orange", name: "cable" },
+    ] },
+    "But all that wiring has to get out somewhere. In the gap in the sketch the cable leaves, and there are no light cells. So there is a hole in your view. You have a blind spot, and you have probably never noticed it.",
     "Find it. Draw a cross on the left of a page and a dot about 8 cm to the right. Cover your left eye, look at the cross, and slowly bring the page closer. At some distance, near 30 cm, the dot is gone."),
   read("Why just there",
     "Why does the dot vanish at one distance and not at another? The hole always sits at the same place in the eye. It covers a patch of your view that lies about 15° to the outer side of the point you look at.",
-    "Now point one finger at the cross and another at the dot. The closer the page comes, the wider the angle between the two fingers. Near 30 cm it is just 15°, and the dot falls into the hole. Bring the page closer still, and the dot comes out again on the other side.",
+    { kind: "free", shows: "Your right eye from above, below the page. Straight ahead is the cross, 30 centimeters away, and 8 centimeters to the right of it the dot. The two lines of sight make an angle of 15 degrees. The line from the dot ends at the back of the eye in the gap where the cable leaves. For a page that is closer, a dotted line from the dot ends beside the gap", rough: "The eye is drawn four times too large.", points: { N: [0, 0], cross: [0, 30], dot: [8, 30], near: [8, 20], hole: [-1.73, -6.48], middle: [0, -6.8], beside: [-2.42, -6.05] }, parts: [
+      { line: [[-3.5, 30], [11.5, 30]], weight: "thick", name: "page" }, { line: [[-3.5, 20], [11.5, 20]], dash: true, tone: "quiet", name: "closer" }, { text: "closer", at: [15, 20], tone: "quiet", name: "closer" }, { line: "near N beside", dash: true, tone: "quiet", name: "closer" }, { dot: "near", tone: "quiet", name: "closer" },
+      { circle: [0, -2], r: 4.8, name: "eye" }, { arc: [0, -2], r: 4.3, from: 200, to: 243, tone: "blue", weight: "thick", name: "retina" }, { arc: [0, -2], r: 4.3, from: 255, to: 340, tone: "blue", weight: "thick", name: "retina" },
+      { line: "cross middle", name: "straight" }, { line: "dot hole", tone: "gold", name: "to the dot" }, { line: "hole~N:-0.55 hole", tone: "orange", weight: "thick", name: "hole" }, { text: "hole", at: [-7, -7.6], tone: "orange", name: "hole" },
+      { text: "+", at: "cross", name: "cross" }, { text: "cross", at: [-5.4, 32.8], name: "cross" }, { dot: "dot", size: 1.7, tone: "gold", name: "dot" }, { text: "dot", at: [14.8, 30], tone: "gold", name: "dot" },
+      { angle: ["cross", "N", "dot"], label: "15°", out: 1.15, tone: "purple" }, { span: "N cross", away: 26, label: "30 cm" }, { span: "cross dot", away: 14, label: "8 cm" },
+    ] },
+    "Now point one finger at the cross and another at the dot. The closer the page comes, the wider the angle between the two fingers. Near 30 cm it is just 15°, and the dot falls into the hole. Bring the page closer still, as with the dotted lines in the sketch, and the dot comes out again on the other side.",
     "The hole is about 5.5° wide. At 30 cm it swallows a patch nearly 3 cm across. A coin would fit into it."),
   ask("Why don't you usually notice your blind spot?", 1, [["It is too small", "It is about ten times as wide as the full Moon."], ["The brain fills it in, and the other eye covers it", "Right. You are not shown the hole. You are shown a good guess."], ["Only some people have one", "Everyone has one in each eye."]]),
   read("Three layers of cells",
-    "What is all that wiring for? Follow a signal. A rod or cone catches light. It passes its message to a cell in a middle layer. That one passes it to a cell in the top layer, and the long thread of this last cell runs to the brain. (The top layer is the one nearest to the lens. So the light comes in through the layers, and the message goes back out through them.) Other cells reach sideways and link neighbors.",
+    "What is all that wiring for? Follow a signal up the sketch. A rod or cone catches light. It passes its message to a cell in a middle layer. That one passes it to a cell in the top layer, and the long thread of this last cell runs to the brain. (The top layer is nearest to the lens. So the light comes in through the layers, and the message goes back out.) Other cells reach sideways, as the dotted line does, and link neighbors.",
+    { kind: "free", shows: "Three layers of cells", alt: "Three layers of cells. Light comes from above and goes through to the lowest layer, the rods and cones. From there arrows lead up to two cells in the middle layer and on to one cell in the top layer. Its long thread runs off to the brain. A cell between the layers links its neighbors sideways.", parts: [
+      ...cells([-1.5, -0.5, 0.5, 1.5]), { text: "rods and cones", at: [3.75, -0.5], tone: "blue", name: "light cells" },
+      ...[-1, 1].flatMap((s) => ([[[1.5, 0.05], [1.05, 0.84]], [[0.5, 0.05], [0.79, 0.82]], [[0.72, 1.34], [0.2, 2.03]]] as At[][]).map((way): Part => ({ arrow: way.map(([x, y]): At => [s * x, y]), tone: "orange", weight: "thin", name: "message" }))),
+      { line: [[-1.55, 0.38], [1.55, 0.38]], dash: true, tone: "purple", name: "sideways" }, { text: "sideways", at: [3.0, 0.33], tone: "purple", name: "sideways" },
+      { dot: [-0.9, 1.1], tone: "gold", size: 2.2, name: "middle layer" }, { dot: [0.9, 1.1], tone: "gold", size: 2.2, name: "middle layer" }, { text: "middle layer", at: [3.4, 1.1], tone: "gold", name: "middle layer" },
+      { arrow: [[0, 2.3], [2.3, 2.3]], tone: "orange", weight: "thick", name: "thread" }, { text: "to the brain", at: [3.95, 2.3], tone: "orange", name: "thread" }, { dot: [0, 2.3], tone: "orange", size: 2.4, name: "top layer" }, { text: "top layer", at: [0, 2.85], tone: "orange", name: "top layer" },
+      { arrow: [[-2, 2.9], [-2, -0.9]], tone: "gold", name: "light" }, { text: "light", at: [-2.75, 2.5], tone: "gold", name: "light" },
+    ] },
     "So the message from one rod does not simply travel up a wire. It is compared and combined with others on the way. It has to be, for in the last lesson you counted a hundred million cells and only one million threads.",
     "In an unborn baby the retina starts as a pouch that grows out of the brain itself. A piece of brain sits in your eye, looking out. Remember this. It will turn up again when we listen to the nerves."),
   read("Opening and focusing",
@@ -20,23 +83,49 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
     "Cover one of a friend's eyes for a moment. When you uncover it, the pupil of the other eye gets smaller as well. The order comes from deep in the brain, and it goes to both."),
   read("The muscle that focuses",
     "The second muscle focuses. The cornea in front does most of the bending, but it cannot change. The lens can. For something near, the muscle squeezes and the lens becomes rounder, while both eyes turn inward a little.",
-    "How can squeezing make a lens rounder? The lens is springy, and left alone it would be round. It hangs inside the ring of muscle on fine threads, like the cloth of a trampoline on its springs. While the ring is wide, the threads pull at the lens all around and hold it flat. When the muscle squeezes, the ring gets smaller, the threads go slack, and the lens springs back into its round shape.",
+    "How can squeezing make a lens rounder? The lens is springy, and left alone it would be round. It hangs inside the ring of muscle on fine threads, like the cloth of a trampoline on its springs. While the ring is wide, as on the left, the threads pull at the lens all around and hold it flat. When the muscle squeezes, as on the right, the ring gets smaller, the threads go slack, and the lens springs back into its round shape.",
+    { kind: "pair", names: ["Looking far away", "Looking up close"], rough: "A cut through the ring, from the side. The changes are drawn too large.",
+      left: { kind: "free", shows: "The ring of muscle is wide. Tight threads pull the lens above and below, and it is tall and flat", parts: [
+        { circle: [0, 1.95], r: 0.3, fill: true, tone: "orange", label: "muscle", side: "right", name: "muscle" }, { circle: [0, -1.95], r: 0.3, fill: true, tone: "orange", name: "muscle" }, { line: [[0, 1.65], [0, 1.25]], tone: "purple", label: "tight", side: "right", name: "threads" }, { line: [[0, -1.65], [0, -1.25]], tone: "purple", name: "threads" },
+        { circle: [0, 0], r: [0.38, 1.25], fill: true, tone: "blue", name: "lens" }, { text: "flat", at: [0.85, 0], tone: "blue", name: "lens" },
+      ] },
+      right: { kind: "free", shows: "The muscle has squeezed, and the ring is smaller. The threads hang loose, and the lens is shorter and round", parts: [
+        { circle: [0, 1.6], r: 0.42, fill: true, tone: "orange", label: "muscle", side: "right", name: "muscle" }, { circle: [0, -1.6], r: 0.42, fill: true, tone: "orange", name: "muscle" }, { line: [[-0.1, 1.2], [-0.28, 1.08], [0.18, 1.0], [0, 0.9]], smooth: true, tone: "purple", name: "threads" }, { text: "slack", at: [-1, 1.06], tone: "purple", name: "threads" }, { line: [[-0.1, -1.2], [-0.28, -1.08], [0.18, -1.0], [0, -0.9]], smooth: true, tone: "purple", name: "threads" },
+        { circle: [0, 0], r: [0.72, 0.9], fill: true, tone: "blue", name: "lens" }, { text: "round", at: [1.35, 0], tone: "blue", name: "lens" },
+      ] } },
     "With age the lens gets stiff. The threads may go slack, but it stays flat. That is why older people hold the menu at arm's length."),
   read("Layers like an onion",
     "The lens is built in layers, like an onion, and the middle layers bend light more than the outer ones. That makes it stronger than its shape alone would, and sharper at the edges.",
     "Stronger, because light is bent not only where it enters and where it leaves. It is bent a little more at each new layer on its way through.",
-    "Sharper, because of the fault that you know from the lesson on lenses. A round lens bends the rays at its edge too strongly, and they miss the point where the others meet. Here those rays run only through the outer layers, which bend light less. So the fault is partly put right."),
+    "Sharper, because of the fault that you know from the lesson on lenses. A round lens bends the rays at its edge too strongly, and they miss the point where the others meet. On the left of the sketch these are the orange rays, and the picture on the retina gets blurred. In your eye those rays run only through the outer layers, which bend light less. So the fault is partly put right.",
+    { kind: "pair", names: ["Same all through", "Built in layers"], rough: "The fault is drawn too large.",
+      left: { kind: "free", shows: "A lens that is the same all through. The two rays near the middle meet on the retina. The two rays near the edge are bent more, cross too early, and hit the retina at two other places", parts: [
+        ...lensRays(1.45, false), { text: "blurred", at: [1.55, -1.55], tone: "purple", name: "retina" },
+      ] },
+      right: { kind: "free", shows: "A lens built in layers. The rays near the edge are bent less now, and all four rays meet on the retina", parts: [
+        ...lensRays(2.3, true), { text: "sharper", at: [1.6, -1.55], tone: "purple", name: "retina" },
+      ] } }),
   read("As clear as glass",
     "How can living parts be as clear as glass? The cornea has no blood vessels, and gets its oxygen from the air and from tears.",
     "But it is made of fibers, and a heap of fibers, such as a sheet of paper, is white and not clear. The difference is the order. The fibers of the cornea are so thin and evenly spaced that light passes straight through. You know the reason from the lesson on scattering. Each fiber sends a little light sideways. If they stand in even rows, closer than a wave is long, then for each of them there is another whose wave cancels it. Only straight ahead do the waves add up.",
     "Let the cornea swell with water, and the rows are pushed apart unevenly. The waves no longer cancel, light goes off to all sides, and it turns cloudy."),
   work("Work one through", ["You look from a far mountain to a friend 1 meter away. How much stronger must your eye become?", "Use the rule from the lesson on lenses, with all distances in meters:", "1/object + 1/image = 1/focal length",
-    "Here object is how far away the thing is, and image is how far behind the lens its picture lands. The focal length is where light from very far away comes together."], [
+    "Here object is how far away the thing is, and image is how far behind the lens its picture lands. The focal length is where light from very far away comes together.",
+    { kind: "pair", stacked: true, names: ["The mountain", "Your friend"], rough: "The distances are not to scale.",
+      left: { kind: "free", shows: "Three level rays come from far away through a thin lens. They meet on the retina", parts: [
+        ...[0.85, 0, -0.85].map((y): Part => ({ line: [[-4.2, y], [0, y], [2.4, 0]], tone: "gold", name: "rays" })), { circle: [0, 0], r: [0.17, 1.05], fill: true, tone: "blue", name: "lens" }, { arc: [1.1, 0], r: 1.3, from: -55, to: 55, tone: "purple", weight: "thick", name: "retina" }, { text: "retina", at: [3.35, 0], tone: "purple", name: "retina" },
+        { span: [[0, -1.05], [2.4, -1.05]], label: "image", side: "below", away: -4, name: "image" }, { text: "10 km away", at: [-2.6, 1.25], tone: "gold", name: "rays" },
+      ] },
+      right: { kind: "free", shows: "Three rays spread from one point close by and go through a thicker lens. They meet at the same place, on the retina", parts: [
+        ...[0.85, 0, -0.85].map((y): Part => ({ line: [[-4, 0], [0, y], [2.4, 0]], tone: "orange", name: "rays" })), { dot: [-4, 0], tone: "orange", size: 1.6, name: "rays" }, { circle: [0, 0], r: [0.36, 1.05], fill: true, tone: "blue", name: "lens" }, { arc: [1.1, 0], r: 1.3, from: -55, to: 55, tone: "purple", weight: "thick", name: "retina" }, { text: "retina", at: [3.35, 0], tone: "purple", name: "retina" },
+        { span: [[-4, -1.05], [0, -1.05]], label: "object: 1 m", side: "below", away: -4, name: "object" }, { span: [[0, -1.05], [2.4, -1.05]], label: "image", side: "below", away: -4, name: "image" },
+      ] } },
+  ], [
     ["1/focal length = the power", "The right side is called the power of the lens. A strong lens has a short focal length, so its 1/f is large. The unit is “per meter”, and eye doctors call it a diopter."],
-    ["1/image stays the same", "The image must always fall on the retina, and the retina does not move.", "Which of the three parts of the rule cannot change in your eye?"],
-    ["The mountain: 1/object = 1/10,000 = 0.0001", "Say it is 10 km away, or 10,000 meters. For the mountain 1/object is as good as zero."],
-    ["Your friend: 1/object = 1/1 = 1", "For your friend it is 1/1."],
-    ["The change: 1 − 0 = 1 per meter", "One part of the left side has not changed, and so the whole change comes from 1/object. The right side must grow by just as much."],
+    ["1/image stays the same", "The image must always fall on the retina, and the retina does not move.", "Which of the three parts of the rule cannot change in your eye?", point("left.image", "left.retina", "right.image", "right.retina")],
+    ["The mountain: 1/object = 1/10,000 = 0.0001", "Say it is 10 km away, or 10,000 meters. For the mountain 1/object is as good as zero. Its rays come in side by side.", point("left.rays")],
+    ["Your friend: 1/object = 1/1 = 1", "For your friend it is 1/1. These rays still spread, so they must be bent more.", point("right.rays", "right.object", "right.lens")],
+    ["The change: 1 − 0 = 1 per meter", "One part of the left side has not changed, and so the whole change comes from 1/object. The right side must grow by just as much.", point("left.lens", "right.lens")],
   ], "So the power must grow by 1 per meter. Is that a lot? The whole eye has a power of about 60 per meter, most of it from the cornea. So the lens has to add only one part in 60."),
   number("Now you look from the far mountain to a book 25 cm away. By how much must the power of your eye grow?", 4, "per meter", "Only 1/object changes. For the mountain it is zero. For the book it is 1 ÷ 0.25, in meters.", "1/0.25 = 4 per meter. Eye doctors call this 4 diopters. A child's eye can add more than 10. At the age of 60 it can add about 1, and reading glasses do the rest."),
   read("Eyes that never rest",
@@ -44,13 +133,22 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
     "When the text moves, your brain must first see that it has moved and then send the eyes after it. That takes about a tenth of a second or more, and by then the text is somewhere else. When your head moves, nothing has to be seen. The balance organ in your ear feels your head turn and swings the eyes the other way, within about a hundredth of a second.",
     "And your eyes are never quite still. They tremble a little all the time. If a picture is fixed so that it moves along with the eye, it fades away in a few seconds. The eye is made to report change. There is such a picture in your own eye: the shadows of its blood vessels, which lie in front of the light cells. They move along with the eye wherever it goes, and so you never see them."),
   read("Shared lines",
-    "In the last lesson you met cones for daylight and rods for the dark. Their wiring differs too. At the center each cone has almost a private line to the brain, so you see fine detail. Farther out a hundred or more rods share one line.",
+    "In the last lesson you met cones for daylight and rods for the dark. Their wiring differs too. At the center each cone has almost a private line to the brain, so you see fine detail. Farther out a hundred or more rods share one line. (There is room for only five in the sketch.)",
+    { kind: "pair", names: ["At the center", "Farther out"], alt: "Two pictures to compare. At the center there are five cones side by side, and a line of its own leads up from each. Farther out there are five rods side by side, and their lines run together into a single one.",
+      left: { kind: "free", shows: "Five cones side by side. A line of its own leads up from each", parts: [...cells([-1.2, -0.6, 0, 0.6, 1.2], "orange", "cones"), ...[-1.2, -0.6, 0, 0.6, 1.2].map((x): Part => ({ arrow: [[x, 0], [x, 1.9]], tone: "orange", weight: "thin", name: "lines" })), { text: "cones", at: [0, -1.35], tone: "orange", name: "cones" }] },
+      right: { kind: "free", shows: "Five rods side by side. Their lines run together into a single one that leads up", parts: [...cells([-1.2, -0.6, 0, 0.6, 1.2], "blue", "rods"), ...[-1.2, -0.6, 0, 0.6, 1.2].map((x): Part => ({ line: [[x, 0], [0, 0.95]], tone: "blue", weight: "thin", name: "lines" })), { arrow: [[0, 0.95], [0, 1.9]], tone: "blue", weight: "thick", name: "lines" }, { text: "rods", at: [0, -1.35], tone: "blue", name: "rods" }] } },
     "What does sharing do? Think of a light so faint that a rod catches one photon in every hundred seconds. One rod alone could tell you hardly anything. But a hundred rods on one line bring in one photon every second. Together they notice very faint light, but the brain cannot tell which of them saw it. For all it knows, the light came from anywhere in that patch.",
     "You trade sharpness for sensitivity. In daylight you want to read, and at night you want to notice that something is there at all.",
     "There are no rods at the very center. To see a faint star, look slightly to one side of it. Astronomers have known this trick for a long time. The rods are packed most closely about 20° away from the center. Hold out your arm: two fists side by side are about that wide."),
   ask("You look straight at a faint star and it vanishes. Why?", 0, [["The center of your eye has no rods", "Right. Look a little to the side and the star comes back."], ["Your eye is tired", "It comes back at once when you look away, so it is not fatigue."], ["Stars flicker on and off", "They twinkle, but that is caused by the air."]]),
   read("A trap for photons",
-    "A rod is packed with a stack of about a thousand thin discs, like coins in a roll. The discs hold about 100 million molecules of pigment, lying flat across the path of the light, where they can catch it best. Flat is best because of the way light shakes. Its field points sideways to the beam, and so it can drive electrons only sideways. The running electrons in the pigment must have their run in that direction.",
+    "A rod is packed with a stack of about a thousand thin discs, like coins in a roll. The discs hold about 100 million molecules of pigment, lying flat across the path of the light, where they can catch it best. Flat is best because of the way light shakes. Its field points sideways to the beam, up and down in the sketch, and so it can drive electrons only sideways. The running electrons in the pigment must have their run in that direction.",
+    { kind: "free", shows: "A rod with its discs, and a photon", alt: "A long rod, lying on its side, with a stack of thin discs in it. A photon comes in from the left, along the rod. Its field shakes up and down, square to its way, just as the discs stand. In one of the discs it is caught.", parts: [
+      { line: [[0, 0.85], [6, 0.85], [6.4, 0.45], [6.4, -0.45], [6, -0.85], [0, -0.85], [-0.4, -0.45], [-0.4, 0.45]], closed: true, fill: true, tone: "blue", name: "rod" },
+      ...Array.from({ length: 14 }, (_, i): Part => ({ line: [[0.1 + 0.45 * i, -0.62], [0.1 + 0.45 * i, 0.62]], tone: "purple", weight: "thick", name: "discs" })), { text: "discs", at: [5.2, -1.25], tone: "purple", name: "discs" },
+      { wave: [[-3, 0], [3.7, 0]], tip: true, tone: "gold", name: "photon" }, { text: "photon", at: [-2.3, -0.55], tone: "gold", name: "photon" },
+      { arrow: [[-1.05, -1.1], [-1.05, 1.1]], both: true, tone: "orange", weight: "thin", name: "shakes" }, { text: "shakes", at: [-1.05, 1.5], tone: "orange", name: "shakes" }, { dot: [3.7, 0], tone: "orange", size: 1.7, name: "caught" }, { arrow: [[3.7, 1.55], [3.7, 0.95]], tone: "orange", weight: "thin", name: "caught" }, { text: "caught here", at: [3.7, 1.9], tone: "orange", name: "caught" },
+    ] },
     "A photon, a single packet of light, that misses in one disc has many more chances behind it. (Plants use the same trick. In a leaf the green stuff that catches light sits in stacks of thin sheets too.)",
     "When one molecule is hit, it changes shape and sets off others, and those set off more. One photon carries far too little energy to run a nerve. But it does not have to. It only has to push the first stone, and the energy for the rest was stored in the cell beforehand. One hit molecule sets off dozens of the next kind, and so this chain grows until the whole cell sends a signal.",
     "So a single photon might be enough. How could you find out, without opening an eye?"),
@@ -58,46 +156,90 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
     "In the 1940s Selig Hecht and his coworkers sat people in the dark and gave them very weak flashes. How many photons are in a flash? You can measure the energy of a light, and you know the energy of one photon. Divide the one by the other.",
     "A flash was seen when about 100 photons reached the eye. Only about 10 of those, by their best estimate, were caught by rods. The rest were reflected, or absorbed elsewhere, or went between.",
     "Those 10 fell on a patch of about 500 rods. Now comes the clever part. Could each rod have needed two photons? Then two of the ten would have to land in the same rod. Work out how often that happens. If it is rare, and people still see the flash, then one photon must be enough."),
-  work("How often do two hit the same rod?", ["Try it first with small numbers, where you can still see everything. 4 photons land at random on 100 rods. How often do two of them meet in one rod?"], [
-    ["4 × 3 = 12", "First we count the pairs. Each of the 4 photons can be put together with each of the 3 others."],
-    ["12 / 2 = 6 pairs", "But now we have counted every pair twice, once from each side. Call them A, B, C and D. The pairs are A with B, A with C, A with D, B with C, B with D, and C with D. That is 6.", "Is A with B another pair than B with A?"],
-    ["One pair: 1 chance in 100", "The first photon lands on some rod, no matter which. The second can land on any of the 100, and only one of them is the same rod."],
+  work("How often do two hit the same rod?", ["Try it first with small numbers, where you can still see everything. 4 photons land at random on 100 rods. How often do two of them meet in one rod?",
+    { kind: "pair", names: ["4 photons", "100 rods"], alt: "Two pictures. On the left four dots A, B, C and D, every two of them joined by a line. On the right a square of 10 by 10 rods, one of them marked.",
+      left: { kind: "free", shows: "Four dots A, B, C and D. Every two of them are joined by a line, and there are 6 lines", points: { A: [0, 2], B: [2, 2], C: [2, 0], D: [0, 0] }, parts: [
+        ...["A B", "A C", "A D"].map((line): Part => ({ line, tone: "orange", name: "from A" })), ...["B C", "B D", "C D"].map((line): Part => ({ line, tone: "blue", name: "others" })),
+        { dot: "A", size: 1.5, label: "A", side: "above" }, { dot: "B", size: 1.5, label: "B", side: "above" }, { dot: "C", size: 1.5, label: "C", side: "below" }, { dot: "D", size: 1.5, label: "D", side: "below" },
+      ] },
+      right: { kind: "free", shows: "A square of 10 by 10 rods. One of them is marked", parts: [
+        ...Array.from({ length: 11 }, (_, i): Part[] => [{ line: [[0, 0.24 * i], [2.4, 0.24 * i]], weight: "thin", tone: "quiet", name: "rods" }, { line: [[0.24 * i, 0], [0.24 * i, 2.4]], weight: "thin", tone: "quiet", name: "rods" }]).flat(),
+        { line: [[1.44, 1.2], [1.68, 1.2], [1.68, 1.44], [1.44, 1.44]], closed: true, fill: true, tone: "orange", name: "same rod" }, { dot: [1.56, 1.32], tone: "orange", size: 0.9, name: "same rod" },
+      ] } },
+  ], [
+    ["4 × 3 = 12", "First we count the pairs. Each of the 4 photons can be put together with each of the 3 others. In the sketch you see the 3 lines of A.", point("+left.from A", "left.A")],
+    ["12 / 2 = 6 pairs", "But now we have counted every pair twice, once from each side. Call them A, B, C and D. The pairs are A with B, A with C, A with D, B with C, B with D, and C with D. That is 6, one for each line in the sketch.", "Is A with B another pair than B with A?", point("+left.others", "left.from A", "left.A", "left.B", "left.C", "left.D")],
+    ["One pair: 1 chance in 100", "The first photon lands on some rod, no matter which. The second can land on any of the 100, and only one of them is the same rod.", point("+right.same rod", "right.rods")],
     ["All pairs: 6 × 1/100 = 6%", "Any of the 6 pairs will do, so we add their chances. (That is a hair too much, because it counts twice the rare case that two pairs meet at once. The exact value is 5.9%.)"],
   ], "So 94 times out of 100 the photons land in 4 different rods. For the experiment, do the same with 500 rods and 10 photons, which make 10 × 9 / 2 = 45 pairs."),
   number("10 photons land at random on 500 rods. There are 45 ways to pick a pair out of 10, and each pair has 1 chance in 500 to land in the same rod. About what percent of flashes put two photons into one rod?", 9, "%", "45 ÷ 500, as a percent.", "45 ÷ 500 = 0.09, or 9%. But people saw such flashes more than half the time. So each rod must answer to a single photon. You could hardly ask for better. The brain usually waits for several rods to agree before you notice a flash, because now and then a rod fires by itself from heat. Around 1980 people recorded from single rods and saw it directly: one photon, one small jump in the electric current.", 0.05),
   read("The wires cross",
-    "Follow the two cables from the eyes. In the middle of the head they meet, and half the fibers cross over. They are sorted in a clever way. The fibers from the left half of both retinas go to the left side of the brain.",
+    "Follow the two cables from the eyes. In the middle of the head they meet, and half the fibers cross over. They are sorted in a clever way. The fibers from the left half of both retinas, the orange ones in the sketch, go to the left side of the brain.",
+    { kind: "free", shows: "The way from the eyes to the brain", alt: "The head from above, with both eyes at the top. Fibers from the left half of both retinas, in orange, end on the left side of the brain. Fibers from the right half of both retinas, in blue, end on the right side. So one bundle from each eye crosses the middle, and the other stays on its side. On the way each bundle passes a relay station.", parts: [
+      ...head("below"), ...(["left", "right"] as const).flatMap((half) => Object.values(fibers(half)).flat()), ...[-1, 1].map((s): Part => ({ dot: [s * 1.02, -0.65], size: 1.7, name: "relay" })), { text: "relay", at: [2.15, 0.28], name: "relay" }, { arrow: [[1.75, 0.12], [1.14, -0.5]], weight: "thin", name: "relay" },
+      { line: [[-2.4, 2.85], [-0.06, 2.85]], tone: "blue", weight: "thick", name: "view" }, { line: [[0.06, 2.85], [2.4, 2.85]], tone: "orange", weight: "thick", name: "view" }, { text: "seen on the left", at: [-1.75, 3.2], tone: "blue", name: "view" }, { text: "seen on the right", at: [1.75, 3.2], tone: "orange", name: "view" },
+    ] },
     "But the picture in the eye is turned around, so what they carry is the right half of what you see. Each side of your brain gets one half of the world, from both eyes.",
     "The fibers end at a relay station deep in the brain, called the geniculate body. From there new fibers run to the very back of the head, and that is where most of the work of seeing is done."),
-  work("Follow one light", ["Look straight ahead. A lamp stands on your right. Where in your brain does it arrive?"], [
-    ["It lands on the left half of each retina", "Light runs straight through the pupil. What comes in from the right goes on to the left.", "On which side of the retina does the light land?"],
-    ["In the right eye, the left half is near the nose", "The nose is on the left side of the right eye. These fibers cross over to the left side of the brain."],
-    ["In the left eye, the left half is near the temple", "It is the outer half of this eye. These fibers stay on their side, and that is the left side already."],
-    ["Both messages reach the left side of the brain", "One cable had to cross and the other did not. That is why half of the fibers cross, and not all of them."],
+  work("Follow one light", ["Look straight ahead. A lamp stands on your right. Where in your brain does it arrive? In the sketch you see your head from above again, and we follow only this one light.",
+    { kind: "free", shows: "The way of one light", alt: "The head from above. Light from a lamp in front, to the right, enters both eyes and lands on the left half of each retina. From the right eye the fibers cross over, from the left eye they stay on their side, and both end on the left side of the brain.", parts: [
+      { line: [[0, 2.2], [0, 5]], dash: true, tone: "quiet", name: "ahead" }, { text: "straight\nahead", at: [-1.15, 4.6], tone: "quiet", name: "ahead" }, ...head("beside"),
+      { line: [[1.5, 5.35], [-1.443, 1.512]], tone: "gold", name: "light" }, { line: [[1.5, 5.35], [0.684, 1.094]], tone: "gold", name: "light" }, { thing: "lamp", at: [1.5, 5.3], size: 1.1, name: "lamp" }, { text: "lamp", at: [2.6, 5.3], tone: "gold", name: "lamp" },
+      ...fibers("left").crosses, ...fibers("left").stays,
+    ] },
+  ], [
+    ["It lands on the left half of each retina", "Light runs straight through the pupil. What comes in from the right goes on to the left.", "On which side of the retina does the light land?", point("lamp", "+light")],
+    ["In the right eye, the left half is near the nose", "The nose is on the left side of the right eye. These fibers cross over to the left side of the brain.", point("+left crosses", "light", "lamp")],
+    ["In the left eye, the left half is near the temple", "It is the outer half of this eye. These fibers stay on their side, and that is the left side already.", point("+left stays", "light", "lamp")],
+    ["Both messages reach the left side of the brain", "One cable had to cross and the other did not. That is why half of the fibers cross, and not all of them.", point("left crosses", "left stays", "left side")],
   ], "So the left side of the brain hears about the lamp twice, once from each eye. And a lamp on your left arrives twice on the right side."),
   read("Two views of one thing",
     "So the two views of one thing come together in one place, and that is useful. Your eyes are about 6 cm apart and see slightly different pictures. The brain compares them and gives you depth.",
     "How can it? Hold up your thumb and look at the wall behind it, first with one eye and then with the other. The thumb jumps to the side. Bring it closer, and it jumps farther. So the size of the jump tells how near a thing is.",
-    "The jump is an angle. In radians it is the distance across divided by the distance away: here the gap between your eyes, divided by the distance of the thumb. At 30 cm that is 6/30 = 0.2 radians. One radian is 57.3°, so it is 11°. At 40 cm it is 6/40 = 0.15 radians, or 9°. Your brain sees far smaller differences than that.",
+    { kind: "free", shows: "Two eyes from above, 6 centimeters apart, and a thumb in front of them, 30 centimeters away. The lines of sight cross at the thumb and reach the wall behind it at two different places. The angle between the two lines at the thumb is the jump", rough: "The eyes are drawn too far apart, so that you can see the angle.", points: { L: [-1.6, 0], R: [1.6, 0], T: [0, 3.2], a: [0.95, 5.1], b: [-0.95, 5.1] }, parts: [
+      { ground: [[3, 5.1], [-3, 5.1]] }, { text: "wall", at: [3.7, 5.2], name: "wall" }, { line: "L a", tone: "blue", name: "left eye" }, { line: "R b", tone: "orange", name: "right eye" },
+      { circle: "L", r: 0.36, fill: true, tone: "blue", name: "left eye" }, { circle: "R", r: 0.36, fill: true, tone: "orange", name: "right eye" }, { text: "left eye", at: [-2.95, 0], tone: "blue", name: "left eye" }, { text: "right eye", at: [3.05, 0], tone: "orange", name: "right eye" },
+      { dot: "a", tone: "blue", size: 1.5, name: "left eye" }, { dot: "b", tone: "orange", size: 1.5, name: "right eye" }, { angle: ["b", "T", "a"], tone: "purple", out: 0.8 }, { text: "the jump", at: [1.75, 4.1], tone: "purple", name: "jump" },
+      { dot: "T", size: 2.6, tone: "gold", name: "thumb" }, { text: "thumb", at: [-1.05, 3.2], tone: "gold", name: "thumb" }, { span: "L R", away: -22, label: "6 cm" }, { line: [[0, 0], [0, 2.9]], dash: true, tone: "quiet" }, { text: "30 cm", at: [0, 0.75] },
+    ] },
+    "The jump is an angle, the one at the thumb in the sketch. In radians it is the distance across divided by the distance away: here the gap between your eyes, divided by the distance of the thumb. At 30 cm that is 6/30 = 0.2 radians. One radian is 57.3°, so it is 11°. At 40 cm it is 6/40 = 0.15 radians, or 9°. Your brain sees far smaller differences than that.",
     "Now do without it. Close one eye and try to touch the tips of two pencils together."),
   ask("After an injury to the back of the brain on the left side, what does a person lose?", 2, [["All sight in the left eye", "Each eye sends fibers to both sides of the brain, so neither eye is lost."], ["All sight in the right eye", "Only half the fibers cross. The right eye still reaches the healthy side."], ["The right half of the view, in both eyes", "Right. The left side of the brain gets the right half of the world from both eyes."]]),
   read("Finding the right place",
     "How do a million fibers find their right places in the brain? A fiber from the top of the retina must end where the brain expects news from the top, and one from the left where it expects news from the left. Do they learn it?",
     "Roger Sperry tried it with newts and frogs, in which a cut eye nerve grows back. He cut the nerve and turned the eye upside down. Then he waited until the fibers had grown back.",
     "If the places are learned, the brain should in time get used to the turned eye. If each fiber has a place of its own, the animal should see the world upside down."),
-  work("Where does the frog jump?", ["The eye has been turned upside down. A fly sits above the frog."], [
-    ["Before the turn: this cell looks down", "Take one cell in the retina. In the healthy eye it catches light from below. Its fiber ends at the place in the brain that means “something is below”."],
-    ["After the turn: the same cell looks up", "The eye is upside down, and so the cell now catches the light of the fly above."],
-    ["Its fiber grows back to its old place", "This is the point to be tested. If it is so, the brain still hears “something is below”.", "If the fiber goes back to its old place, what will the brain hear?"],
-    ["The frog jumps down", "And that is what was seen. The fibers grew back, and the animals saw again, but upside down for good. When the fly was above, they jumped down. They never learned better."],
+  work("Where does the frog jump?", ["The eye has been turned upside down. A fly sits above the frog.",
+    { kind: "pair", stacked: true, names: ["The healthy eye", "The eye upside down"],
+      left: { kind: "free", shows: "An eye that looks to the left. A cell at the upper back of it catches the light that comes from below. Its fiber runs to the place in the brain that means below", parts: [
+        ...frogEye(1), { arrow: [[-2.9, -0.9], [0.62, 0.62]], tone: "gold", name: "light" }, { text: "light from below", at: [-2.4, -1.35], tone: "gold", name: "light" }, { line: [[0.75, 0.75], [1.6, 0.85], [2.2, -0.35], [2.9, -0.55]], smooth: true, tone: "orange", name: "fiber" },
+      ] },
+      right: { kind: "free", shows: "The same eye turned upside down. The cell is at the lower back now and catches the light of the fly above. Its fiber still runs to the place in the brain that means below", parts: [
+        ...frogEye(-1), { arrow: [[-2.9, 0.9], [0.62, -0.62]], tone: "gold", name: "light" }, { dot: [-3.05, 0.97], size: 1.6, name: "fly" }, { text: "fly", at: [-3.75, 0.97], name: "fly" }, { line: [[0.75, -0.75], [1.5, -0.9], [2.2, -0.65], [2.9, -0.55]], smooth: true, tone: "orange", name: "fiber" },
+        { arrow: [[5.35, 0.9], [5.35, -1]], tone: "purple", name: "jump" }, { text: "jump", at: [6.35, 0], tone: "purple", name: "jump" },
+      ] } },
+  ], [
+    ["Before the turn: this cell looks down", "Take one cell in the retina, the orange dot in the sketch. In the healthy eye it catches light from below. Its fiber ends at the place in the brain that means “something is below”.", point("+left.cell", "+left.light", "+left.fiber", "left.below")],
+    ["After the turn: the same cell looks up", "The eye is upside down, and so the cell now catches the light of the fly above.", point("+right.cell", "+right.light", "right.fly")],
+    ["Its fiber grows back to its old place", "This is the point to be tested. If it is so, the brain still hears “something is below”.", "If the fiber goes back to its old place, what will the brain hear?", point("+right.fiber", "right.cell", "right.below")],
+    ["The frog jumps down", "And that is what was seen. The fibers grew back, and the animals saw again, but upside down for good. When the fly was above, they jumped down. They never learned better.", point("+right.jump", "right.fly", "right.below")],
   ], "So each fiber went to its old place, although that was now the wrong one. The places are not learned, then."),
   read("Marks that guide the fibers",
     "What guides the fibers, if they do not learn? Chemical marks guide the fibers, and several of them are now known. Think of a substance that is strong at one end of the retina and gets weaker toward the other, and of another like it across the target in the brain. A fiber that feels how much there is of each can tell where it comes from and where it should stop.",
     "In animals like us, use then sharpens the rough map. Many of the details are still being worked out."),
   read("An eye made of tubes",
     "Now think of a bee. Its eye is a ball covered with thousands of tiny tubes, each looking in its own direction and each seeing one dot of the picture. How wide should the tubes be?",
-    "Let the eye have radius r and each tube width d. The tubes stand side by side on the ball. Go from one to the next and you have moved by d along the surface. Seen from the middle of the ball that is the angle d/r, in radians. So neighboring tubes point in directions that differ by the angle d/r. Things closer together than that fall into one dot. So narrow tubes seem best.",
-    "But light is a wave. In the lesson on diffraction you saw that a wave with wavelength λ that goes through an opening of width d spreads by an angle of about λ/d. And as light spreads on its way out of an opening, so an opening gathers light from the same spread of directions. Make the tubes too narrow, and each one collects light from its neighbor's direction.",
+    "Let the eye have radius r and each tube width d. The tubes stand side by side on the ball. Go from one to the next and you have moved by d along the surface. Seen from the middle of the ball that is the angle d/r, in radians. So neighboring tubes point in directions that differ by the angle d/r. Things closer together than that fall into one dot. So narrow tubes seem best. You see this error on the left of the sketch.",
+    { kind: "pair", names: ["Tubes side by side", "Light spreads"],
+      left: { kind: "free", shows: "A piece of a ball of tubes with the radius r. Each tube has the width d. Two neighboring tubes point in directions that differ by the small angle d/r, measured at the middle of the ball", points: { O: [0, 0], a: [0, 5.1], b: [1.293, 4.933] }, parts: [
+        ...[-36.65, -21.99, -7.33, 7.33, 21.99, 36.65].map((a): Part => ({ line: [onBall(2.9, a), onBall(4, a)], tone: "blue", name: "tubes" })), { arc: "O", r: 4, from: 53.35, to: 126.65, tone: "blue", name: "tubes" }, { arc: "O", r: 2.9, from: 53.35, to: 126.65, tone: "blue", weight: "thin", name: "tubes" },
+        { arrow: "O a", weight: "thin", tone: "orange", name: "directions" }, { arrow: "O b", weight: "thin", tone: "orange", name: "directions" }, { angle: ["a", "O", "b"], label: "d/r", out: 1.3, tone: "orange" }, { span: [onBall(4, -21.99), onBall(4, -7.33)], away: 9, tone: "blue", label: "d", side: "above", name: "d" }, { line: ["O", onBall(4, -36.65)], label: "r", side: "left", name: "r" }, { dot: "O", name: "r" },
+      ] },
+      right: { kind: "free", shows: "One tube with the opening d at its top. The directions from which it gathers light fill a fan, and the angle of this fan is about λ/d", points: { O: [0, 3], a: [-0.65, 5.1], b: [0.65, 5.1] }, parts: [
+        { line: [[-0.5, 0.4], [-0.5, 3]], tone: "blue", weight: "thick", name: "tube" }, { line: [[0.5, 0.4], [0.5, 3]], tone: "blue", weight: "thick", name: "tube" }, { span: [[-0.5, 0.4], [0.5, 0.4]], away: -14, label: "d", side: "below" },
+        { line: "a O", tone: "gold", name: "fan" }, { line: "b O", tone: "gold", name: "fan" }, { arrow: [[0, 3], [0, 1.6]], tone: "gold", name: "fan" }, { angle: ["a", "O", "b"], out: 1.6, tone: "gold", name: "fan" }, { text: "λ/d", at: [1.15, 4.3], tone: "gold", name: "fan" },
+      ] } },
+    "But light is a wave. In the lesson on diffraction you saw that a wave with wavelength λ that goes through an opening of width d spreads by an angle of about λ/d. And as light spreads on its way out of an opening, so an opening gathers light from the same spread of directions. Make the tubes too narrow, and the fan on the right gets so wide that each one collects light from its neighbor's direction.",
     "So there are two errors, d/r and λ/d. One error grows with d and the other shrinks. Both blur the picture, so we add them. Where is the sum smallest?"),
   work("Try three widths", ["Take an eye with a radius of 2 mm, which is 2,000 millionths of a meter, and light with a wavelength of 0.5 millionths. We write all lengths in millionths of a meter, and all angles in radians."], [
     ["d = 20: 0.01 + 0.025 = 0.035", "The angle between the tubes is 20/2,000 = 0.01. The spreading is 0.5/20 = 0.025. The waves do most of the harm."],
@@ -105,11 +247,17 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
     ["d = 32: 0.016 + 0.016 = 0.032", "Something in between: 32/2,000 = 0.016 and 0.5/32 = 0.016. The sum is smaller, and the two errors are equal.", "Will a width between the two be better or worse?"],
     ["The products: 0.01 × 0.025, 0.025 × 0.01, 0.016 × 0.016", "Multiply the two errors each time. It is 0.00025 in the first two cases, and in the third as well, up to rounding. That is worth a closer look."],
   ], "It seems that the best tube makes the two errors equal, and that their product is always the same. Let us see whether that must be so, for any eye and any light."),
-  work("The best width for any eye", ["Call the two errors a = d/r and b = λ/d. We look for the width d that makes a + b as small as possible."], [
+  work("The best width for any eye", ["Call the two errors a = d/r and b = λ/d. We look for the width d that makes a + b as small as possible. In the sketch a and b are drawn as two lengths. Around the large square lie four equal pieces, each a long and b wide.",
+    { kind: "free", shows: "A square with the side a + b. Four rectangles, each a long and b wide, lie around its edge, one after the other. In the middle they leave a small square free, and its side is a − b", parts: [
+      ...([[[0, 0], [5, 0], [5, 3], [0, 3]], [[5, 0], [8, 0], [8, 5], [5, 5]], [[3, 5], [8, 5], [8, 8], [3, 8]], [[0, 3], [3, 3], [3, 8], [0, 8]]] as At[][]).map((line): Part => ({ line, closed: true, fill: true, tone: "blue", label: "a b", name: "pieces" })),
+      { line: [[3, 3], [5, 3], [5, 5], [3, 5]], closed: true, fill: true, tone: "orange", name: "middle" }, { text: "(a − b)²", at: [10, 4], tone: "orange", name: "middle" }, { arrow: [[8.6, 4], [4.2, 4]], tone: "orange", weight: "thin", name: "middle" },
+      { span: [[0, 0], [5, 0]], away: -12, label: "a", side: "below" }, { span: [[5, 0], [8, 0]], away: -12, label: "b", side: "below" }, { span: [[0, 0], [0, 3]], away: 12, label: "b", side: "left" }, { span: [[0, 3], [0, 8]], away: 12, label: "a", side: "left" },
+    ] },
+  ], [
     ["a × b = d/r × λ/d = λ/r", "Multiply the two, and d drops out, for it stands once on top and once below. The product is always λ/r, whatever width we choose."],
-    ["(a + b)² = (a − b)² + 4 a b", "This holds for any two numbers a and b. Multiply out: the left side is a² + 2 a b + b², and (a − b)² is a² − 2 a b + b². They differ by 4 a b. Test it with 5 and 3: 64 = 4 + 60."],
-    ["4 a b = 4 λ/r is fixed", "With the product fixed, the last part cannot change. Only (a − b)² is left to play with."],
-    ["Smallest when a = b", "A square is never below zero. So the best you can do is to make a and b equal, and then (a − b)² is zero.", "How small can (a − b)² become?"],
+    ["(a + b)² = (a − b)² + 4 a b", "This holds for any two numbers a and b. Multiply out: the left side is a² + 2 a b + b², and (a − b)² is a² − 2 a b + b². They differ by 4 a b. You can also see it: the large square has the side a + b, and it is made of the small one in the middle and the four pieces. Test it with 5 and 3: 64 = 4 + 60.", point("middle", "pieces")],
+    ["4 a b = 4 λ/r is fixed", "With the product fixed, the last part cannot change. Only (a − b)² is left to play with.", point("pieces")],
+    ["Smallest when a = b", "A square is never below zero. So the best you can do is to make a and b equal, and then (a − b)² is zero. The square in the middle is gone.", "How small can (a − b)² become?", point("middle")],
     ["d/r = λ/d", "That is a = b, written with d again."],
     ["d² = λ r", "Multiply by d and by r and you get this."],
     ["d = √(λ r)", "In our example λ r = 0.5 × 2,000 = 1,000, and √1,000 = 32. That is the width we had found by trying."],
@@ -136,16 +284,33 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
     "Our eye grows out of the brain and the octopus eye grows in from the skin, which is why they are layered in opposite order. Evolution does not plan ahead. It builds on what is there."),
   read("Going deeper: Why ours is the wrong way round",
     "How can the place where an eye starts decide which way its cells look? Let us picture it.",
-    "Skin has an outside, and that is the side which can feel light. In the octopus the skin sinks in and makes a cup. Its outside becomes the inside of the cup. So the light cells look straight at the light.",
+    "Skin has an outside, and that is the side which can feel light. In the octopus the skin sinks in and makes a cup. Its outside, orange in the sketch, becomes the inside of the cup. So the light cells look straight at the light.",
+    { kind: "pair", stacked: true, names: ["The octopus", "You"],
+      left: { kind: "free", shows: "On the left flat skin, with the side that feels light on top, toward the light. On the right the skin has sunk in and made a cup. The side that feels light lines the inside of the cup and looks at the light", parts: [
+        { line: [[-5.6, 0], [-2.4, 0]], tone: "orange", weight: "thick", name: "feels light" }, { line: [[-5.6, -0.22], [-2.4, -0.22]], tone: "blue", weight: "thick", name: "other side" }, { arrow: [[-2.9, 1.35], [-2.9, 0.2]], tone: "gold", name: "light" }, { text: "light", at: [-2.1, 1.1], tone: "gold", name: "light" }, { text: "feels light", at: [-4.75, 0.55], tone: "orange", name: "feels light" },
+        { arrow: [[-1.7, 0], [-0.4, 0]], tone: "quiet", name: "then" },
+        { line: [[0.4, 0.6], [1.3, 0.55], [1.55, -0.3], [2.6, -0.85], [3.65, -0.3], [3.9, 0.55], [4.8, 0.6]], smooth: true, tone: "orange", weight: "thick", name: "feels light" }, { line: [[0.4, 0.38], [1.12, 0.33], [1.33, -0.42], [2.6, -1.08], [3.87, -0.42], [4.08, 0.33], [4.8, 0.38]], smooth: true, tone: "blue", weight: "thick", name: "other side" }, { arrow: [[2.6, 1.35], [2.6, -0.65]], tone: "gold", name: "light" },
+      ] },
+      right: { kind: "free", shows: "On the left a hollow ball. The side that feels light is on its inside. On the right the front of the ball has been pushed in, so that it is a cup with two walls. In the wall that was pushed in, the side that feels light still looks at the hollow between the two walls, away from the light", parts: [
+        { circle: [-4, 0], r: 1.42, tone: "blue", weight: "thick", name: "other side" }, { circle: [-4, 0], r: 1.2, tone: "orange", weight: "thick", name: "feels light" }, { arrow: [[-4, 2.4], [-4, 1.6]], tone: "gold", name: "light" }, { text: "hollow", at: [-4, 0], name: "hollow" },
+        { arrow: [[-1.7, 0], [-0.4, 0]], tone: "quiet", name: "then" },
+        { line: cup(1.42, 0.42), closed: true, tone: "blue", weight: "thick", name: "other side" }, { line: cup(1.2, 0.64), closed: true, tone: "orange", weight: "thick", name: "feels light" }, { arrow: [[2.6, 2], [2.6, 0.1]], tone: "gold", name: "light" },
+        { text: "retina", at: [5.15, 0.9], tone: "orange", name: "retina" }, { arrow: [[4.45, 0.75], [3.2, 0.12]], tone: "orange", weight: "thin", name: "retina" },
+      ] } },
     "Our brain is skin too, at the very beginning. A strip of it rolls up into a tube, and what was the outside is now the inner wall of the tube. A pouch grows from it toward the lens, like a soft ball, and the side that can feel light is the one that faces the hollow.",
-    "Now push a fist into the front of the ball. The front wall is pressed in and lies against the back wall, and we have a cup. The pressed-in wall becomes the retina. Its light cells still face what is left of the hollow, and that is now behind them. So they look away from the light, and the wiring lies in front."),
+    "Now push a fist into the front of the ball. The front wall is pressed in and lies against the back wall, and we have a cup. The pressed-in wall becomes the retina. Its light cells still face what is left of the hollow, the gap between the two orange lines, and that is now behind them. So they look away from the light, and the wiring lies in front."),
   read("Color depends on the neighbors",
     "A white shirt looks white in the shade and in the orange light of a lamp, though the light reaching your eye is very different.",
     "How different it can be, you see from brightness. Sunlight is about 200 times stronger than the light in a room. Coal sends back 4% of the light that falls on it, and white paper 80%. So for 100 parts of light on the paper in the room there are 20,000 on the coal in the sun. The paper sends you 80 parts, and the coal 800. The coal in the sun is ten times brighter than the paper in the room, and it still looks black.",
     "The brain guesses the lighting and allows for it. It compares each thing with what lies around it. Usually it guesses well. Now and then a photograph fools it, and people argue about the color of a dress."),
   read("Two lamps, many colors",
     "Edwin Land made a striking test. He took two black and white photographs of one scene, one through a red filter and one through a green. So a red apple came out bright in the first and dark in the second.",
-    "He projected the first with red light and the second with plain white light, on top of each other. By adding lights you should get only pinks. On the color map red is one dot and white is another, and every mixture of them lies on the straight line between: white, pink, red. There is no green on that line, and no blue.",
+    "He projected the first with red light and the second with plain white light, on top of each other. By adding lights you should get only pinks. On the color map red is one dot and white is another, and every mixture of them lies on the straight line between, the thick one in the sketch: white, pink, red. There is no green on that line, and no blue.",
+    { kind: "free", shows: "The color map: a horseshoe. White lies near its middle and red near its right end. The straight line between them, with pink on it, stays far from the green at the top and the blue at the bottom left", points: { W: [1 / 3, 1 / 3], R: [0.66, 0.325] }, parts: [
+      { line: [[0.173, 0.005], [0.144, 0.03], [0.091, 0.133], [0.045, 0.295], [0.008, 0.538], [0.014, 0.75], [0.074, 0.834], [0.155, 0.806], [0.302, 0.692], [0.444, 0.555], [0.575, 0.424], [0.691, 0.308], [0.735, 0.265]], smooth: true, tone: "quiet", weight: "normal", name: "map" }, { line: [[0.735, 0.265], [0.173, 0.005]], tone: "quiet", weight: "normal", name: "map" },
+      { line: "W R", tone: "orange", weight: "thick", name: "mixtures" }, { dot: "W", size: 1.6, label: "white", side: "left" }, { dot: "R", tone: "orange", size: 1.6, name: "red" }, { text: "red", at: [0.8, 0.335], tone: "orange", name: "red" }, { text: "pink", at: [0.5, 0.265], tone: "pink", name: "mixtures" },
+      { text: "green", at: [0.15, 0.62], tone: "green", name: "green" }, { text: "blue", at: [0.185, 0.115], tone: "blue", name: "blue" }, { text: "yellow", at: [0.6, 0.55], tone: "gold", name: "yellow" },
+    ] },
     "But people saw greens, yellows and browns too. The color of a spot depends on everything around it. So three numbers tell you whether two lights match, but not what a color will look like in a scene."),
   read("Opposite colors",
     "Can you imagine a reddish green, or a bluish yellow? A reddish yellow is easy: it is orange. Ewald Hering noticed this long ago, and guessed that the eye sorts colors in pairs of opposites.",
@@ -157,7 +322,13 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
     "first = red − green",
     "A second kind adds the red and the green signal and takes away twice the blue one. Above zero means yellowish, below zero means bluish. Why twice? Two signals are added, and only one is taken away. It must count double, so that the balance comes out even when all three are equal.",
     "second = red + green − 2 × blue",
-    "A third kind adds everything up and reports only light or dark.",
+    { kind: "free", shows: "Three cones and two cells below them", alt: "On top the red, the green and the blue cones, below them two cells. The first cell adds the signal of the red cones and takes away that of the green ones. The second cell adds the signals of the red and the green cones and takes away twice that of the blue ones.", parts: [
+      ...([[0, "red", "orange"], [2.8, "green", "green"], [5.6, "blue", "blue"]] as const).flatMap(([x, name, tone]): Part[] => [{ line: [[x - 0.75, 3], [x + 0.75, 3], [x + 0.75, 3.8], [x - 0.75, 3.8]], closed: true, fill: true, tone, name }, { text: name, at: [x, 3.4], tone, name }]),
+      adds([-0.15, 2.9], [0.45, 0.72], "first"), ...takesAway([2.45, 2.9], [1.1, 0.78], "first"), adds([0.5, 2.9], [3.4, 0.7], "second"), adds([3.05, 2.9], [4.1, 0.72], "second"), ...takesAway([5.5, 2.9], [4.95, 0.78], "second"),
+      { text: "+", at: [-0.2, 1.4], tone: "gold", name: "first" }, { text: "−", at: [1.95, 1.15], tone: "purple", name: "first" }, { text: "+", at: [2.72, 0.72], tone: "gold", name: "second" }, { text: "+", at: [4.2, 1.6], tone: "gold", name: "second" }, { text: "− 2 ×", at: [5.85, 1.35], tone: "purple", name: "second" },
+      ...([[0.7, "first"], [4.4, "second"]] as const).flatMap(([x, name]): Part[] => [{ line: [[x - 0.9, -0.2], [x + 0.9, -0.2], [x + 0.9, 0.6], [x - 0.9, 0.6]], closed: true, fill: true, tone: "quiet", name }, { text: name, at: [x, 0.2], name }]),
+    ] },
+    "The gold arrows in the sketch add, and the purple lines take away. A third kind adds everything up and reports only light or dark.",
     "third = red + green + blue"),
   work("Two lights, three reports", ["Let white paper give each kind of cone the signal 10. Then let another light give 10 to the red cones, 4 to the green ones and 1 to the blue ones. What do the three cells report?"], [
     ["White, first cell: 10 − 10 = 0", "Neither reddish nor greenish."],
@@ -168,15 +339,26 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
     ["Other light, third cell: 10 + 4 + 1 = 15", "Half as bright as the white paper."],
   ], "Both color cells speak at once, and you see a reddish yellow: orange."),
   read("Why there is no reddish green",
-    "In the model a color is again three numbers, but other ones: reddish or greenish, yellowish or bluish, light or dark. It is the same color with other axes.",
-    "But one cell cannot be above zero and below zero at the same time. So a reddish green cannot exist, and neither can a bluish yellow. (The cells found in real eyes come close to this, though they do not weigh the cones quite so simply.)",
+    "In the model a color is again three numbers, but other ones: reddish or greenish, yellowish or bluish, light or dark. It is the same color with other axes. The sketch shows the first two: the first cell to the right or left, the second up or down. The orange light from the last step lies 6 to the right and 12 up.",
+    { kind: "free", shows: "Two axes that cross at white. To the right lies reddish, to the left greenish, upward yellowish and downward bluish. The orange light is a dot 6 to the right and 12 up", points: { O: [0, 0], P: [6, 12] }, parts: [
+      { arrow: [[-13, 0], [13, 0]], both: true, weight: "thin", tone: "quiet", name: "axes" }, { arrow: [[0, -13], [0, 17]], both: true, weight: "thin", tone: "quiet", name: "axes" },
+      { text: "reddish", at: [17.4, 0], tone: "orange", name: "first" }, { text: "greenish", at: [-17.8, 0], tone: "green", name: "first" }, { text: "yellowish", at: [0, 18.6], tone: "gold", name: "second" }, { text: "bluish", at: [0, -14.6], tone: "blue", name: "second" },
+      { line: [[0, 12], [6, 12]], dash: true, tone: "orange", name: "6" }, { text: "6", at: [3, 14], tone: "orange", name: "6" }, { line: [[6, 0], [6, 12]], dash: true, tone: "gold", label: "12", side: "right" }, { dot: "P", tone: "orange", size: 1.8, label: "orange", side: "right" }, { dot: "O", size: 1.6, name: "white" }, { text: "white", at: [-4, -2.1], name: "white" },
+    ] },
+    "But one cell cannot be above zero and below zero at the same time: no dot lies to the right and to the left at once. So a reddish green cannot exist, and neither can a bluish yellow. (The cells found in real eyes come close to this, though they do not weigh the cones quite so simply.)",
     "You can even see color where there is none. Spin a disc with the right pattern of black and white arcs, called Benham's top, and faint colored rings appear. There are good guesses about why, but no complete answer."),
   ask("Stare at a bright red patch for half a minute, then look at a white wall. You see a patch of bluish green. Why?", 1, [["Red light stays in the eye and turns green", "Light is gone in an instant, and it does not change color by waiting."], ["The red signal has grown weak in that place, so white gives more green and blue than red there", "Right. The brain compares signals. White light is still white, but one side of the comparison is tired. Say the red cones now answer 6 where they should answer 10. Then our first cell reports 6 − 10 = −4, greenish, and the second 6 + 10 − 20 = −4, bluish. Try it with one eye covered. Afterward the patch shows up mostly in the eye that stared, so most of the tiredness sits early, before the signals of the two eyes meet."], ["The wall reflects the red patch", "Move your eyes and the patch moves along. It is in you and not on the wall."]]),
   number("Now stare at a blue patch, until your blue cones answer white paper with only 7, while the red and the green cones still answer 10. What does the second kind of cell (red + green − 2 × blue) report when you look at white paper?", 6, "", "10 + 10 − 2 × 7.", "20 − 14 = 6. That is above zero, so the white paper looks yellowish there. The patch left behind by a color is always tinted toward its opposite."),
   read("Listening to one fiber",
     "How can we find out what an eye tells the brain? The horseshoe crab has eyes made of about a thousand coarse tubes, with nerve fibers thick enough to work on. Keffer Hartline teased out one fiber and listened to it. He laid it over a wire, made the tiny voltage stronger with an amplifier, and sent it to a loudspeaker. Each pulse was a click.",
     "It sends short electric pulses, all of the same size. You met such pulses in the lesson on the other sciences: gates open, ions rush in, and the next piece of wall follows. A pulse runs or it does not run. There is no half pulse.",
-    "So how can it say that a light is strong? A stronger light does not make bigger pulses. It makes more of them each second. This is how nerves speak everywhere in your body too."),
+    "So how can it say that a light is strong? A stronger light does not make bigger pulses. It makes more of them each second. Compare the two rows in the sketch. This is how nerves speak everywhere in your body too.",
+    { kind: "free", shows: "Pulses for a weak and a strong light", alt: "Two rows of pulses in one second. For a weak light there are 8 pulses, for a strong light 20. All pulses are equally high.", parts: [
+      ...([[2.1, 8, "weak light"], [0, 20, "strong light"]] as const).flatMap(([y, count, name]): Part[] => [
+        { line: [[0, y], ...Array.from({ length: count }, (_, i): At[] => { const x = ((i + 0.5) * 8) / count; return [[x - 0.07, y], [x, y + 0.9], [x + 0.07, y]]; }).flat(), [8, y]], tone: "orange", name }, { text: name, at: [count < 10 ? 1.04 : 1.15, y + 1.3], name },
+      ]),
+      { span: [[0, 0], [8, 0]], away: -14, label: "1 second", side: "below" },
+    ] }),
   graph("A nerve reports a light", "A light comes on at time 0 and stays on. The curve shows typical pulses in one fiber. Each step of the slider makes the light ten times stronger.", "fiber", "Two things stand out. The fiber shouts when the light comes on, then settles, though the light has not changed. It reports change best. And ten times more light does not give ten times more pulses. It only adds the same few each time. So with a few dozen pulses a second, one fiber can cover a range of ten thousand."),
   work("Going deeper: Ten thousand times the light", ["Read from the graph what the fiber sends after it has settled, and make the light ten times stronger again and again."], [
     ["Light 1: 8 pulses a second", "The weakest light in the graph."],
@@ -187,25 +369,48 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
   ], "Multiplying the light only adds to the report. That lets one thin fiber cover a huge range of light. The price is that it tells small differences only roughly."),
   read("Quiet, please",
     "Then Hartline found a surprise. Shine light on the cells next door, and this fiber slows down. Each cell holds its neighbors back. This is called lateral inhibition: holding back from the side.",
-    "Why would nature do that? Try a simple model. Let each cell report its own light, minus a small share s of the light on each of the two cells beside it:",
+    "Why would nature do that? Try a simple model. Let each cell report its own light, minus a small share s of the light on each of the two cells beside it, the purple lines in the sketch:",
     "report = own light − s × (light on the left + light on the right)",
+    { kind: "free", shows: "Three neighboring cells", alt: "Three cells side by side, and light falls on each. The cell in the middle sends its report down. A line from each of its two neighbors leads to it and takes away the share s.", parts: [
+      ...[-2, 0, 2].map((x): Part => ({ arrow: [[x, 2.6], [x, 1.35]], tone: "gold", name: "light" })), { text: "own light", at: [0, 3], tone: "gold", name: "light" },
+      ...[-2, 0, 2].map((x): Part => ({ line: [[x - 0.45, 0.35], [x + 0.45, 0.35], [x + 0.45, 1.25], [x - 0.45, 1.25]], closed: true, fill: true, tone: "blue", name: x ? "neighbors" : "own cell" })),
+      { text: "left", at: [-3.2, 0.8], tone: "blue", name: "neighbors" }, { text: "right", at: [3.3, 0.8], tone: "blue", name: "neighbors" }, { arrow: [[0, 0.3], [0, -1.6]], tone: "orange", weight: "thick", name: "report" }, { text: "report", at: [0, -1.95], tone: "orange", name: "report" },
+      ...[-1, 1].flatMap((s): Part[] => [{ line: [[s * 2, 0.3], [s * 2, -0.5], [s * 0.3, -0.5]], tone: "purple", name: "holds back" }, { line: [[s * 0.3, -0.25], [s * 0.3, -0.75]], tone: "purple", weight: "thick", name: "holds back" }, { text: "− s", at: [s * 1.2, -0.85], tone: "purple", name: "holds back" }]),
+    ] },
     "With s = 0 every cell minds its own business. The larger s is, the more it is held back by what its neighbors see."),
   read("An even wall says nothing new",
     "Think of an even gray wall that puts light 10 on every cell, and let the share be 0.1. Each cell has two neighbors with light 10. Together that is 20, and 0.1 of it is 2. Then every cell reports 10 − 0.1 × (10 + 10) = 8.",
     "All are held back by the same amount, and nothing interesting happens. But what about the cells beside an edge? There the two neighbors do not get the same light."),
   graph("What neighbors do at an edge", "The left half of the eye gets light 10, the right half less. Raise the share that is taken off for each neighbor and watch the two cells at the edge.", "edges", "Far from the edge the signal is just lower everywhere. But the last bright cell has one dim neighbor, so less is taken off and it stands out as extra bright. The first dim cell has a bright neighbor and is pushed extra low. The edge is drawn with a stronger pen. You have this too. Look at a wall where a shadow ends, and you may see a thin bright line and a thin dark line that no light meter can find. They are called Mach bands."),
-  work("Walk across the edge", ["Let us work out four cells of that graph by hand. The bright side gets light 10, the dim side 5, and the share is 0.1."], [
-    ["Bright side, far from the edge: 10 − 0.1 × (10 + 10) = 8", "Both neighbors are bright. This is the gray wall once more."],
-    ["The last bright cell: 10 − 0.1 × (10 + 5) = 8.5", "One neighbor is dim and holds back less. So this cell reports more than the others on its side, though its light is the same.", "One neighbor is dim now. Will the report be higher or lower than 8?"],
-    ["The first dim cell: 5 − 0.1 × (10 + 5) = 3.5", "It has a bright neighbor, and that one holds back strongly."],
-    ["Dim side, far from the edge: 5 − 0.1 × (5 + 5) = 4", "Two dim neighbors, and we are back to normal."],
-    ["8, 8, 8.5, then 3.5, 4, 4", "Far from the edge the step from bright to dim is 8 − 4 = 4. Right at the edge it is 8.5 − 3.5 = 5."],
+  work("Walk across the edge", ["Let us work out four cells of that graph by hand. The bright side gets light 10, the dim side 5, and the share is 0.1. In the sketch the light stands above, in the cells, and what they report below. The purple lines hold back.",
+    { kind: "free", shows: "Six cells beside an edge", alt: "Six cells in a row. The first three get the light 10, the last three the light 5. Below stand their reports: 8, 8, 8.5, 3.5, 4 and 4. A line leads from each cell to its own report, and thin lines from its two neighbors.", parts: [
+      ...[0, 1, 2, 3, 4, 5].flatMap((i): Part[] => {
+        const x = 1.3 * i, tone: Tone = i < 3 ? "gold" : "quiet", report = [8, 8, 8.5, 3.5, 4, 4][i], name = i === 0 || i === 5 ? `report${i}` : `cell${i}`;
+        return [
+          ...(i > 0 && i < 5 ? [-1, 1].map((s): Part => ({ line: [[x + s * 1.3, 1.95], [x + s * 0.12, 0.55]], tone: "purple", weight: "thin", name })) : []), ...(i > 0 && i < 5 ? [{ arrow: [[x, 1.95], [x, 0.45]], tone: "orange", name } as Part] : []),
+          { line: [[x - 0.45, 2], [x + 0.45, 2], [x + 0.45, 2.9], [x - 0.45, 2.9]], closed: true, fill: true, tone, name: `light${i}` }, { text: i < 3 ? "10" : "5", at: [x, 2.45], name: `light${i}` }, { text: `${report}`, at: [x, 0.05], tone: "orange", name },
+        ];
+      }),
+      { text: "bright", at: [1.3, 3.3], tone: "gold", name: "bright" }, { text: "dim", at: [5.2, 3.3], tone: "quiet", name: "dim" }, { line: [[3.25, 3.5], [3.25, -0.3]], dash: true, tone: "ink", name: "edge" },
+    ] },
+  ], [
+    ["Bright side, far from the edge: 10 − 0.1 × (10 + 10) = 8", "Both neighbors are bright. This is the gray wall once more.", point("+cell1", "+report0", "light0", "light1", "light2")],
+    ["The last bright cell: 10 − 0.1 × (10 + 5) = 8.5", "One neighbor is dim and holds back less. So this cell reports more than the others on its side, though its light is the same.", "One neighbor is dim now. Will the report be higher or lower than 8?", point("+cell2", "light1", "light2", "light3")],
+    ["The first dim cell: 5 − 0.1 × (10 + 5) = 3.5", "It has a bright neighbor, and that one holds back strongly.", point("+cell3", "light2", "light3", "light4")],
+    ["Dim side, far from the edge: 5 − 0.1 × (5 + 5) = 4", "Two dim neighbors, and we are back to normal.", point("+cell4", "+report5", "light3", "light4", "light5")],
+    ["8, 8, 8.5, then 3.5, 4, 4", "Far from the edge the step from bright to dim is 8 − 4 = 4. Right at the edge it is 8.5 − 3.5 = 5.", point("edge", "report0", "cell1", "cell2", "cell3", "cell4", "report5")],
   ], "So the edge is reported larger than the even places around it would tell. On both sides of it the brain hears something special, and that is where things begin and end."),
   number("The bright side gets light 20 and the dark side 10. Each cell reports its own light minus 0.2 times the light on each of its two neighbors. What does the last cell on the bright side report?", 14, "", "Its neighbors get 20 and 10. So take 0.2 × (20 + 10) from 20.", "20 − 6 = 14. A cell far inside the bright side reports 20 − 0.2 × (20 + 20) = 12. So the edge stands out."),
   read("Bug detectors",
     "A frog's eye sorts even more. People recorded from single fibers of its nerve in the 1950s and found four main kinds. One reports edges. One reports a small, dark, rounded thing that moves. One reports any change in contrast, so whenever a line between light and dark appears or moves. One reports that the light is going down, as when a big shadow comes.",
     "The second kind is a good fly detector, and the fourth a good warning of a hungry bird. There is also a rare fifth kind, which seems only to report how dark it is.",
-    "In the frog's brain the four kinds end in four thin sheets, one above the other. Each sheet is a map of the view, and the maps lie in line, like four maps of one town in a pile: one of the streets, one of the pipes, and so on. Push a pin through the pile, and it goes through the same corner on each. So at each place in the brain there are four answers about one place in the world.",
+    "In the frog's brain the four kinds end in four thin sheets, one above the other. Each sheet is a map of the view, and the maps lie in line, like four maps of one town in a pile: one of the streets, one of the pipes, and so on. Push a pin through the pile, the orange line in the sketch, and it goes through the same corner on each. So at each place in the brain there are four answers about one place in the world.",
+    { kind: "free", shows: "Four sheets with a pin through them", alt: "Four thin sheets, one above the other, seen at a slant. A pin goes straight through all four, at the same corner of each. From the top they are marked: edges, small and dark, any change, shadow comes.", view: { turn: 24, lift: 24 }, parts: [
+      ...(["shadow comes", "any change", "small and dark", "edges"].flatMap((text, i): Part[] => [
+        { line: [[0, 0, 1.25 * i], [3.4, 0, 1.25 * i], [3.4, 2.4, 1.25 * i], [0, 2.4, 1.25 * i]], closed: true, fill: true, tone: (["purple", "green", "gold", "blue"] as const)[i], name: text }, { text, at: [5.6, 2.4, 1.25 * i + 0.28], tone: (["purple", "green", "gold", "blue"] as const)[i], name: text },
+        { dot: [0.8, 1.5, 1.25 * i], tone: "orange", size: 1.4, name: "pin" }, { line: [[0.8, 1.5, 1.25 * i], [0.8, 1.5, 1.25 * i + (i === 3 ? 1.1 : 0.72)]], tone: "orange", name: "pin" },
+      ])),
+    ] },
     "The frog's eye does not send a picture. It sends answers to a few questions that matter to a frog."),
   ask("A hungry frog sits among fresh flies that are dead and lie perfectly still. What will most likely happen?", 0, [["It starves, because nothing tells its brain that there is food", "Right. Its eye reports small dark things that move. Dangle one on a thread and it snaps."], ["It eats them, since the picture of a fly reaches its brain", "Its eye hardly sends a picture. It sends answers to a few questions, and one of them is about small moving things."], ["It waits because it knows they are dead", "It knows much less than that. It does not notice them at all."]]),
   read("From dots to lines",
@@ -215,6 +420,15 @@ export const LESSON = lesson("seeing", "How eyes see", "How do you turn light in
   read("How could a cell know about a line?",
     "Suppose it listens to a row of cells that each report a dot, and it answers only when most of them speak at once. Then only a line that covers the whole row will do.",
     "Try it with numbers. Let five dot reporters lie in a row that slants up to the right, and let our cell answer when at least four of them speak. Put a line on the row, and all five speak: it answers. Turn the line until it slants the other way. Now it crosses the row at one place, and only one of the five speaks. The cell stays quiet.",
+    { kind: "pair", names: ["Line on the row", "Line turned"],
+      left: { kind: "free", shows: "Five dots in a row that slants up to the right. A bar of light lies on all of them, and all five are orange: they speak. The cell below answers", parts: [
+        { line: [[-1.45, -1.75], [1.75, 1.45], [1.45, 1.75], [-1.75, -1.45]], closed: true, fill: true, tone: "gold", weight: "thin", name: "bar" },
+        ...[-1.2, -0.6, 0, 0.6, 1.2].map((x): Part => ({ dot: [x, x], tone: "orange", size: 1.8, name: "dots" })), { text: "5 speak:\nit answers", at: [0, -2.45], tone: "orange", name: "cell" },
+      ] },
+      right: { kind: "free", shows: "The same five dots. The bar of light slants the other way and lies only on the dot in the middle. Only this one is orange. The cell below stays quiet", parts: [
+        { line: [[1.45, -1.75], [1.75, -1.45], [-1.45, 1.75], [-1.75, 1.45]], closed: true, fill: true, tone: "gold", weight: "thin", name: "bar" },
+        ...[-1.2, -0.6, 0, 0.6, 1.2].map((x): Part => ({ dot: [x, x], tone: x ? "quiet" : "orange", size: 1.8, name: "dots" })), { text: "1 speaks:\nit stays quiet", at: [0, -2.45], name: "cell" },
+      ] } },
     "None of the five knows what a slant is. The slant lies only in the choice of the five that our cell listens to. Another cell listens to another row, and it stands for another tilt."),
   read("Lines, faces and then?",
     "Other cells answer to such a line anywhere nearby, perhaps by listening to many line cells. If any one of these speaks, that is enough for them. So they know the tilt and care less about the place. And some answer only if the line moves one way.",

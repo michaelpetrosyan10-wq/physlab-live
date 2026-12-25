@@ -9,7 +9,7 @@ import type { Finger } from "./sketch";
 type StepOf<K extends Step["kind"]> = Extract<Step, { kind: K }>;
 
 export const Heading = ({ children }: { children: ReactNode }) => (
-  <h2 className="text-[26px] font-extrabold min-[740px]:text-[29px]">{children}</h2>
+  <h2 className="text-[26px] font-extrabold min-[740px]:text-[29px]">{/* A title with a small letter in it, such as s_w. */ typeof children === "string" && children.includes("_") ? <MathText>{children}</MathText> : children}</h2>
 );
 /** `sketch` stands behind the paragraph with the number `after`. */
 export const Text = ({ body, sketch, after = 1 }: { body: string[]; sketch?: ReactNode; after?: number }) =>
@@ -31,6 +31,8 @@ export function Work({ step, seen, next, sketch, after, onPoint }: { step: StepO
   /** The line under the mouse, or the one that was touched last. */
   const [touched, setTouched] = useState<number | null>(null);
   const total = step.lines.length;
+  /** On a phone the sketch then stays at the top, and every line has to stop below it, also those that point nowhere. */
+  const stays = step.lines.some(({ point }) => point);
   const shown = seen ? total : count;
   const coming = step.lines.at(shown === total ? total : shown);
   useEffect(() => {
@@ -53,7 +55,7 @@ export function Work({ step, seen, next, sketch, after, onPoint }: { step: StepO
       <ol className="mt-4" onPointerLeave={(e) => e.pointerType === "mouse" && setTouched(null)}>
         {step.lines.slice(0, shown).map((line, i) => (
           <li
-            key={i} ref={i === first ? newest : undefined} tabIndex={-1} className={`flex gap-3.5 border-t-2 border-line py-3.5 outline-none last:border-b-2 ${line.point ? "max-[739px]:[@media(min-height:600px)]:scroll-mt-[calc(54px+36svh)]" : ""}`}
+            key={i} ref={i === first ? newest : undefined} tabIndex={-1} className={`flex gap-3.5 border-t-2 border-line py-3.5 outline-none last:border-b-2 ${stays ? "max-[739px]:[@media(min-height:600px)]:scroll-mt-[calc(54px+36svh)]" : ""}`}
             // A line that points nowhere leaves the finger where it is.
             onPointerEnter={(e) => e.pointerType === "mouse" && line.point && setTouched(i)} onClick={() => line.point && setTouched(i)}
           >

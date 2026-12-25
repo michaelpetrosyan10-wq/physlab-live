@@ -1,15 +1,50 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part, Tone } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes a good magnet for a job?", "Learn what the tiny magnets in iron really are, why a magnet warms, hums and remembers, and how people make materials that magnetize easily, or stubbornly, or in secret.", 141, [
+/** For the sketches. */
+type Place = [number, number];
+type Space = [number, number, number];
+const RAD = Math.PI / 180;
+/** A grain as a cube in space, with a wall between a half that points up and one that points down. */
+const grain = (r: number): Part[] => [
+  { line: [[-r, r, r], [-r, r, -r], [r, r, -r]], dash: true, tone: "quiet", name: "grain" }, { line: [[-r, r, -r], [-r, -r, -r]], dash: true, tone: "quiet", name: "grain" },
+  { line: [[0, -r, -r], [0, r, -r], [0, r, r], [0, -r, r]], closed: true, fill: true, tone: "purple", name: "wall" },
+  { line: [[-r, -r, -r], [r, -r, -r], [r, -r, r], [-r, -r, r]], closed: true, weight: "normal", name: "grain" }, { line: [[-r, -r, r], [-r, r, r], [r, r, r], [r, -r, r]], weight: "normal", name: "grain" }, { line: [[r, r, r], [r, r, -r], [r, -r, -r]], weight: "normal", name: "grain" },
+  { arrow: [[-r / 2, -r, -r / 2], [-r / 2, -r, r / 2]], tone: "orange", name: "grain" }, { arrow: [[r / 2, -r, r / 2], [r / 2, -r, -r / 2]], tone: "blue", name: "grain" },
+];
+const box = (x0: number, y0: number, x1: number, y1: number, tone: Tone, name?: string): Part => ({ line: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], closed: true, fill: true, tone, weight: "thin", ...(name && { name }) });
+/** A spin in the middle of a place, up or down. */
+const spin = ([x, y]: Place, up: number, tone: Tone, long = 0.8, name?: string): Part => ({ arrow: [[x, y - (up * long) / 2], [x, y + (up * long) / 2]], tone, ...(name && { name }) });
+
+export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes a good magnet for a job?", "Learn what the tiny magnets in iron really are, why a magnet warms, hums and remembers, and how people make materials that magnetize easily, or stubbornly, or in secret.", 142, [
   read("Two kinds of tiny magnets",
     "Iron is full of tiny magnets, and they line up. But what are they? Each could be an electron running around its atom, since a circling charge is a magnet. Or it could be the electron itself, which acts as if it spins and is a magnet all alone. How could you find out? You cannot look.",
-    "We need something in which the two differ. Anything that circles or spins has turning momentum, which physicists call angular momentum. For an electron on a circle it is mass times speed times distance from the center. And in “Magnetism in matter” we saw that spin counts double: an electron that spins needs only half as much turning momentum to be the same magnet.",
+    "We need something in which the two differ. Anything that circles or spins has turning momentum, which physicists call angular momentum. For an electron on a circle it is mass times speed times distance from the center. And in “Magnetism in matter” we saw that spin counts double: an electron that spins needs only half as much turning momentum to be the same magnet. In the sketch both magnets, the orange arrows, are equally strong, and the blue arrow of the turning momentum is half as long on the right. (An electron is negative, so the two arrows point opposite ways.)",
+    { kind: "pair", names: ["It circles", "It spins"],
+      left: { kind: "free", shows: "An electron runs around the middle of its atom, against the clock as seen from above. Its turning momentum points up and is 2 long. It is a magnet that points down and is 1 long", view: { turn: 15, lift: 26 }, parts: [
+        { circle: [0, 0, 0], r: 1.15, around: [0, 0, 1], tone: "quiet", dash: true }, { arc: [0, 0, 0], r: 1.15, from: 262, to: 330, around: [0, 0, 1], tip: true, tone: "ink" },
+        { arrow: [[0, 0, 0], [0, 0, 2]], tone: "blue", label: "turning", side: "right" }, { arrow: [[0, 0, 0], [0, 0, -1]], tone: "orange", label: "magnet", side: "below" }, { dot: [0, 0, 0], size: 1.6, tone: "gold" }, { dot: [-0.3, -1.11, 0], sign: "−", size: 0.9 },
+      ] },
+      right: { kind: "free", shows: "An electron that acts as if it turns about its own axis. Its turning momentum points up and is only 1 long. It is a magnet that points down and is also 1 long", view: { turn: 15, lift: 26 }, parts: [
+        { arrow: [[0, 0, 0], [0, 0, 1]], tone: "blue", label: "turning", side: "right" }, { arrow: [[0, 0, 0], [0, 0, -1]], tone: "orange", label: "magnet", side: "below" }, { dot: [0, 0, 0], sign: "−", size: 1.3 }, { arc: [0, 0, 0], r: 0.55, from: 200, to: 335, around: [0, 0, 1], tip: true, tone: "ink" },
+      ] },
+    },
     "So we should measure the turning momentum of the tiny magnets in iron. But how do you get hold of it?"),
   read("Turn the magnets, turn the rod",
     "Here is a beautiful trick. Hang an iron rod upright on a very thin thread, inside a coil of wire. Send a current through the coil, and all the tiny magnets line up along the rod.",
     "Now reverse the current. They all turn over. In each of them the magnet and the turning belong to the same electron and lie along the same line. So their turning momentum turns over with them.",
     "But nobody has twisted the rod, so the total must stay as it was. The rod as a whole has to start turning, to make up for it. It is like the person on a swivel chair who turns over a spinning wheel: at once the chair begins to turn.",
-    "Count it with easy numbers. Say the electrons have 5 units of turning momentum, and the rod hangs still. After turning over they have −5. The total must still be 5, so the rod now has 10. Watch how fast it turns, and you know how much turning momentum was in its electrons."),
+    { kind: "pair", names: ["Before", "After"],
+      left: { kind: "free", shows: "An iron rod hangs on a thread and is at rest. The turning momentum of its electrons is an arrow up, 5 long", view: { turn: 0, lift: 20 }, parts: [
+        { ground: [[0.8, 3.4], [-0.8, 3.4]] }, { line: [[0, 3.4], [0, 2.4]], weight: "thin" }, box(-0.35, -0.6, 0.35, 2.4, "gold"),
+        { arrow: [[1.15, 0.3], [1.15, 1.55]], tone: "blue", is: 5, label: "5", side: "right" },
+      ] },
+      right: { kind: "free", shows: "The electrons have turned over: their arrow points down, 5 long. The rod now turns, and its arrow points up, 10 long. Together that is still 5 up", view: { turn: 0, lift: 20 }, parts: [
+        { ground: [[0.8, 3.4], [-0.8, 3.4]] }, { line: [[0, 3.4], [0, 2.4]], weight: "thin" }, box(-0.35, -0.6, 0.35, 2.4, "gold"), { arc: [0, 0, 0], r: 0.72, from: 185, to: 355, around: [0, 0, 1], tip: true, tone: "ink", weight: "normal" },
+        { arrow: [[-1.15, 1.55], [-1.15, 0.3]], tone: "blue", is: 5, label: "−5", side: "left" }, { arrow: [[1.15, 0.3], [1.15, 2.8]], tone: "orange", is: 10, label: "10", side: "right" },
+      ] },
+    },
+    "Count it with easy numbers. Say the electrons have 5 units of turning momentum, the blue arrow, and the rod hangs still. After turning over they have −5. The total must still be 5, so the rod now has 10, the orange arrow. Watch how fast it turns, and you know how much turning momentum was in its electrons."),
   read("It does turn",
     "It does. Einstein and de Haas did this in 1915. The turning is slow. A rod 2 mm thick, with all its magnets turned over, would need about twenty minutes for one full turn.",
     "So they reversed the current again and again in step with the natural twisting of the thread, and the small pushes added up. It is like a child on a swing: small pushes at the right moment make a large swing. This one was large enough to measure.",
@@ -37,7 +72,16 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
   ], "All the electrons turn over together, and they barely move a thin rod. If the magnets were circling electrons, the turn would take only half that time."),
   read("Why circling hardly counts",
     "Electrons do circle in atoms. But in iron the circling of the electrons hardly counts, because the neighboring atoms in the crystal get in its way. How can they?",
-    "Think of the electron as a wave that runs around its nucleus. In an atom all alone nothing stops it. In a crystal charged neighbors stand at fixed places all around, and they throw the wave back. So it runs around to the left as much as to the right. The two together make a wave that stands in place, and as magnets they cancel.",
+    "Think of the electron as a wave that runs around its nucleus. In an atom all alone nothing stops it. In a crystal charged neighbors stand at fixed places all around, and they throw the wave back. So it runs around to the left as much as to the right, the orange and the blue arrows. The two together make a wave that stands in place, and as magnets they cancel.",
+    { kind: "pair", names: ["Alone", "In a crystal"],
+      left: { kind: "free", shows: "The nucleus of an atom that is all alone. The wave of an electron runs around it in one direction", parts: [
+        { circle: [0, 0], r: 1.05, tone: "quiet", dash: true }, { arc: [0, 0], r: 1.05, from: 20, to: 150, tip: true, tone: "orange" }, { arc: [0, 0], r: 1.05, from: 200, to: 330, tip: true, tone: "orange" }, { dot: [0, 0], sign: "+", size: 1.3 },
+      ] },
+      right: { kind: "free", shows: "The same atom between four charged neighbors at fixed places. The wave runs around in both directions, and the two arrows cancel", parts: [
+        ...([[1.5, 1.5], [-1.5, 1.5], [-1.5, -1.5], [1.5, -1.5]] as Place[]).map((at): Part => ({ dot: at, sign: "+", size: 1.3 })),
+        { arc: [0, 0], r: 1.2, from: 20, to: 150, tip: true, tone: "orange" }, { arc: [0, 0], r: 1.2, from: 200, to: 330, tip: true, tone: "orange" }, { arc: [0, 0], r: 0.8, from: 150, to: 20, tip: true, tone: "blue" }, { arc: [0, 0], r: 0.8, from: 330, to: 200, tip: true, tone: "blue" }, { dot: [0, 0], sign: "+", size: 1.3 },
+      ] },
+    },
     "The spin does not run around anything, so it hardly notices the neighbors. It is what is left."),
   work("How many spins in each atom?", ["How many spins make iron magnetic? Most electrons in an atom sit in pairs, one up and one down, and cancel. To count the rest, take the greatest magnetization you can get and share it out among the atoms."], [
     ["1.74 × 10⁶ A·m² in each cubic meter", "This was measured on iron that was very cold, in a strong field. Then everything that can line up is in line. (A·m² tells how strong a magnet is: the current of a loop times its area.)"],
@@ -49,18 +93,43 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
   number("At its strongest, a cubic meter of nickel is a magnet of strength 5.1 × 10⁵ A·m². It holds 9.1 × 10²⁸ atoms. One electron is a magnet of strength 9.3 × 10⁻²⁴ A·m². How many lined-up electrons are there for every 100 atoms?", 60, "electrons", "Divide the whole strength by the number of atoms, then by the strength of one electron. Then take 100 atoms.", "5.1 × 10⁵ ÷ 9.1 × 10²⁸ = 5.6 × 10⁻²⁴ for each atom. Divide by 9.3 × 10⁻²⁴ and you get 0.6. So 60 for every 100 atoms, much fewer than in iron. Cobalt lies between them, with about 1.7 for each atom."),
   read("How does one atom tell the next?",
     "In the last lesson we saw that magnetism is a thousand times too weak to line up the spins. The cause is electric. Quantum physics keeps two electrons with the same spin apart. They repel each other, so the farther apart they stay, the less electric energy they have. So having the same spin saves electric energy. This is the exchange effect. Inside one atom it explains nicely why spins line up.",
-    "Between two atoms it is not so clear. A pair of electrons shared by two atoms often wants opposite spins, as in most chemical bonds. Then both may sit in the same low state, right between the two nuclei, where both nuclei pull on them. That can save more than keeping apart does.",
+    "Between two atoms it is not so clear. A pair of electrons shared by two atoms often wants opposite spins, as in most chemical bonds. Then both may sit in the same low state, right between the two nuclei, where both nuclei pull on them, as in the lower sketch. That can save more than keeping apart does.",
+    { kind: "pair", stacked: true, names: ["Same spin", "Opposite spins"],
+      left: { kind: "free", shows: "Two nuclei beside each other, and two electrons whose spins both point up. The electrons keep apart, one on each outer side", parts: [
+        { dot: [-1.6, 0], sign: "+", size: 1.5 }, { dot: [1.6, 0], sign: "+", size: 1.5 }, ...[-2.8, 2.8].flatMap((x): Part[] => [{ circle: [x, 0], r: 0.36, fill: true, tone: "blue", weight: "thin" }, spin([x, 0], 1, "blue", 1.2)]),
+      ] },
+      right: { kind: "free", shows: "The same two nuclei. Now one spin points up and one down, and both electrons sit in the middle, between the nuclei", parts: [
+        { dot: [-1.6, 0], sign: "+", size: 1.5 }, { dot: [1.6, 0], sign: "+", size: 1.5 }, ...[-0.45, 0.45].flatMap((x): Part[] => [{ circle: [x, 0], r: 0.36, fill: true, tone: "blue", weight: "thin" }, spin([x, 0], x < 0 ? 1 : -1, "blue", 1.2)]),
+      ] },
+    },
     "And there is a second trouble. The spins that make iron magnetic sit rather deep inside their atoms, where they hardly touch the next one. How do they get their message across?"),
-  work("A messenger that wanders", ["One idea, from Clarence Zener, uses the electrons that wander freely through the metal. The spins deep in one atom make a passing wanderer prefer one direction. It carries this to the next atom. Suppose that wanderers always line up against the atoms."], [
-    ["First atom: up", "Its deep spins happen to point up. It could be any direction."],
-    ["Wanderer: down", "It passes through the first atom and lines up against it."],
-    ["It arrives at the next atom, still down", "Nothing on the way turned it over."],
-    ["Second atom: up", "Its spins answer in the same way: they and the wanderer want to be opposite. The wanderer is down, so they turn up.", "Which way will the spins of the second atom turn?"],
+  work("A messenger that wanders", ["One idea, from Clarence Zener, uses the electrons that wander freely through the metal. The spins deep in one atom make a passing wanderer prefer one direction. It carries this to the next atom. Suppose that wanderers always line up against the atoms.", {
+    kind: "free", shows: "A messenger between two atoms", alt: "Two atoms beside each other. The deep spins of the first point up. A wandering electron leaves it with its spin down and arrives at the second atom still down. There the deep spins turn up.", parts: [
+      { circle: [0, 0], r: 1.3, fill: true, tone: "gold", weight: "thin", name: "atoms" }, { circle: [5.4, 0], r: 1.3, fill: true, tone: "gold", weight: "thin", name: "atoms" }, { text: "first atom", at: [0, -1.75] }, { text: "second atom", at: [5.2, -1.75] },
+      spin([-0.45, 0.1], 1, "blue", 1.5, "first"), { line: [[0.95, -0.25], [4.4, -0.25]], dash: true, tone: "quiet", name: "arrives" },
+      { circle: [0.55, -0.25], r: 0.36, fill: true, tone: "orange", weight: "thin", name: "wanderer" }, spin([0.55, -0.25], -1, "orange", 1.1, "wanderer"), { circle: [4.8, -0.25], r: 0.36, fill: true, tone: "orange", weight: "thin", name: "arrives" }, spin([4.8, -0.25], -1, "orange", 1.1, "arrives"),
+      spin([5.85, 0.1], 1, "blue", 1.5, "second"),
+    ],
+  }], [
+    ["First atom: up", "Its deep spins happen to point up. It could be any direction.", point("first")],
+    ["Wanderer: down", "It passes through the first atom and lines up against it.", point("+wanderer", "first")],
+    ["It arrives at the next atom, still down", "Nothing on the way turned it over.", point("+arrives")],
+    ["Second atom: up", "Its spins answer in the same way: they and the wanderer want to be opposite. The wanderer is down, so they turn up.", "Which way will the spins of the second atom turn?", point("+second", "arrives")],
   ], "The second atom is against the wanderer, and the wanderer is against the first. Against, twice, means the same way. So the two atoms agree, though they never touch."),
   read("Is that the whole story of iron?",
     "No. In iron the magnetic electrons do some wandering themselves. Computers can now work out the 2.2 quite well from the basic laws. And there is a rule, from Edmund Stoner, that says when a metal turns magnetic.",
     "Remember how the electrons live in a metal. Each has a state of motion, one of many possible ways to move, with a certain energy. They fill these states from the bottom up, like water in a glass, two in each with opposite spins. To give one of a pair the spin of the others, you must lift it into an empty state higher up. That costs energy, and the exchange effect has to pay for it.",
-    "Stoner's rule: a metal turns magnetic when many electron states crowd together at the top energy, because then it costs little to turn spins over. The top energy is the surface of the water in the glass. If many states lie close together there, many electrons find an empty place just a little higher up. (The sum behind it comes after the next question.)",
+    { kind: "pair", names: ["Few at the top", "Crowded"],
+      left: { kind: "free", shows: "States of motion as rungs, filled from the bottom with two electrons in each. At the top the rungs lie far apart, so an electron must be lifted a long way to the next empty one", parts: [
+        ...[0, 1, 2, 3, 4].map((y): Part => ({ line: [[0, y], [1.9, y]], tone: y > 2 ? "quiet" : "ink", weight: "normal" })), ...[0, 1, 2].flatMap((y): Part[] => [0.6, 1.2].map((x) => ({ dot: [x, y], tone: "blue", size: 1.3 }))),
+        { arrow: [[2.15, 2], [2.15, 3]], tone: "orange", label: "lift", side: "right" }, { text: "empty", at: [0.8, 3.45] },
+      ] },
+      right: { kind: "free", shows: "The same, but near the top many rungs lie close together. The next empty one is only a little higher, so the lift is a quarter as long", parts: [
+        ...[0, 1, 1.5, 1.75, 2, 2.25, 2.5, 3, 4].map((y): Part => ({ line: [[0, y], [1.9, y]], tone: y > 2 ? "quiet" : "ink", weight: "normal" })), ...[0, 1, 1.5, 1.75, 2].flatMap((y): Part[] => [0.6, 1.2].map((x) => ({ dot: [x, y], tone: "blue", size: 1.3 }))),
+        { arrow: [[2.15, 2], [2.15, 2.25]], tone: "orange", label: "lift", side: "right" }, { text: "empty", at: [0.8, 3.45] },
+      ] },
+    },
+    "Stoner's rule: a metal turns magnetic when many electron states crowd together at the top energy, because then it costs little to turn spins over. The top energy is the surface of the water in the glass. If many states lie close together there, as on the right, many electrons find an empty place just a little higher up. (The sum behind it comes after the next question.)",
     "Iron, cobalt and nickel pass this test. But to know how crowded the states are you must do the long calculation. Nobody can tell you in one sentence why it is these three."),
   read("A magnet made of three that are none",
     "Here is a warning against easy answers. Copper, manganese and aluminum are not magnets. Melt them together in the right parts, and you get one! Friedrich Heusler found this in 1903.",
@@ -73,15 +142,27 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
   read("Going deeper: does it pay to turn a spin over?",
     "Let us do the sum behind Stoner's rule. The shared electrons of a metal fill the states of motion from the bottom up. Each state has room for two, one with spin up and one with spin down. So think of two piles, one of up electrons and one of down electrons. Height stands for energy. At first there are as many up as down, and the piles are equally high.",
     "How much higher does a pile get when you add electrons? Let D be the number of states for each atom and each electron volt of energy, for one kind of spin. (An electron volt, eV, is the energy an electron gets from 1 volt.) If D is 2, a layer 1 electron volt high has room for 2 electrons from each atom, and 0.2 electrons need a layer 0.1 high. So n electrons fill a layer of energy n/D high."),
-  work("Going deeper: what it costs", ["Now take n electrons for each atom from the top of the down pile, and put them on the top of the up pile. What does it cost? We do it with letters, and next to them with D = 2 and n = 0.2."], [
-    ["The up pile rises by n/D, the down pile sinks by n/D", "One layer is added here and the same layer is missing there. In numbers: 0.2/2 = 0.1 electron volts."],
-    ["They come from n/(2 D) below the old top, on average", "The layer we took is n/D thick, and its electrons are spread evenly over it. So on average they sat halfway down: 0.05."],
-    ["Each one was lifted by n/D", "For the same reason they end n/(2 D) above the old top, on average. Below and above together: 0.05 + 0.05 = 0.1.", "How far was each one lifted, on average?"],
+  work("Going deeper: what it costs", ["Now take n electrons for each atom from the top of the down pile, and put them on the top of the up pile. What does it cost? We do it with letters, and next to them with D = 2 and n = 0.2.", {
+    kind: "free", shows: "Two piles of electrons", alt: "Two piles, one of up electrons and one of down electrons. Both reached the dotted old top. A layer from the top of the down pile now lies on the up pile, and each of its electrons was lifted by the thickness of the layer.", rough: "The layers are drawn much too thick.", parts: [
+      box(3, 0, 4.7, 2.1, "blue", "piles"), box(0, 0, 1.7, 3, "blue", "piles"), box(0, 3, 1.7, 3.9, "orange", "layers"), { line: [[3, 2.1], [4.7, 2.1], [4.7, 3], [3, 3]], closed: true, dash: true, tone: "orange", name: "taken" },
+      { line: [[-0.5, 3], [5.2, 3]], dash: true, tone: "ink", label: "old top", side: "right", name: "old top" }, { text: "up", at: [0.85, 0.4] }, { text: "down", at: [3.85, 0.4] },
+      { span: [[0, 3], [0, 3.9]], away: 12, label: "n/D", side: "left", name: "layers" }, { span: [[4.7, 3], [4.7, 2.1]], away: 12, label: "n/D", side: "right", name: "layers" },
+      { dot: [3.85, 2.55], tone: "purple", size: 1.4, name: "from" }, { dot: [0.85, 3.45], tone: "purple", size: 1.4, name: "lift" }, { line: [[3.85, 2.55], [2.35, 2.55]], dash: true, tone: "purple", name: "lift" }, { arrow: [[2.35, 2.55], [2.35, 3.45]], tone: "purple", name: "lift" }, { line: [[2.35, 3.45], [0.85, 3.45]], dash: true, tone: "purple", name: "lift" },
+    ],
+  }], [
+    ["The up pile rises by n/D, the down pile sinks by n/D", "One layer is added here and the same layer is missing there. In numbers: 0.2/2 = 0.1 electron volts.", point("+layers", "taken", "old top")],
+    ["They come from n/(2 D) below the old top, on average", "The layer we took is n/D thick, and its electrons are spread evenly over it. So on average they sat halfway down, at the purple dot: 0.05.", point("+from", "old top")],
+    ["Each one was lifted by n/D", "For the same reason they end n/(2 D) above the old top, on average. Below and above together: 0.05 + 0.05 = 0.1.", "How far was each one lifted, on average?", point("+lift", "from", "old top")],
     ["cost = n²/D", "There are n of them, and each was lifted by n/D. In numbers: 0.2 × 0.1 = 0.02 electron volts for each atom."],
   ], "The n comes in twice: more electrons, and each is lifted higher. Turn over twice as many, and it costs four times as much."),
-  work("Going deeper: what you gain", ["That was the cost. And what do you gain? Electrons with the same spin keep out of each other's way. So it is mostly the pairs with opposite spins that push on each other. Let us count such pairs. Let each atom have N of these electrons, say 6."], [
-    ["At first: N/2 × N/2 pairs", "Half of them are up and half are down. Each one that is up makes a pair with each one that is down. In numbers: 3 × 3 = 9."],
-    ["Turn n over: (N/2 + n) (N/2 − n) pairs", "The one side gets n more, the other has n fewer. With n = 1 that is 4 × 2 = 8, one pair fewer. With n = 2 it is 5 × 1 = 5, four pairs fewer."],
+  work("Going deeper: what you gain", ["That was the cost. And what do you gain? Electrons with the same spin keep out of each other's way. So it is mostly the pairs with opposite spins that push on each other. Let us count such pairs. Let each atom have N of these electrons, say 6.", {
+    kind: "free", shows: "Three blocks of small squares, one square for each pair of an up and a down electron. Three up and three down make a block of 3 by 3. Four up and two down make 4 by 2. Five up and one down make 5 by 1", rough: "Each square is one pair: one up, one down.", parts: ([[0, 3, 3, "first"], [4.2, 4, 2, "second"], [9.4, 5, 1, "third"]] as const).flatMap(([left, wide, high, name], i): Part[] => [
+      ...Array.from({ length: wide * high }, (_, k): Part => { const x = left + (k % wide), y = Math.floor(k / wide); return box(x, y, x + 1, y + 1, i ? "blue" : "orange", name); }),
+      { text: `${wide} × ${high}`, at: [left + wide / 2, -0.6], name },
+    ]),
+  }], [
+    ["At first: N/2 × N/2 pairs", "Half of them are up and half are down. Each one that is up makes a pair with each one that is down. In numbers: 3 × 3 = 9.", point("first")],
+    ["Turn n over: (N/2 + n) (N/2 − n) pairs", "The one side gets n more, the other has n fewer. With n = 1 that is 4 × 2 = 8, one pair fewer. With n = 2 it is 5 × 1 = 5, four pairs fewer.", point("+second", "+third")],
     ["(N/2 + n) (N/2 − n) = N²/4 − n²", "Multiply out the brackets. N/2 times n comes once with plus and once with minus, and cancels. So that is n² pairs fewer, just as we counted.", "What rule is behind the 1 and the 4?"],
     ["gain = I n²", "Say that each pair less saves the energy I. (Here I is not a current.)"],
   ], "So the gain also goes as n². Now we can compare the two."),
@@ -103,14 +184,20 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
     "Each spin is held by a push that grows with the magnetization M, since the more neighbors agree, the stronger the push. That is one M. And the number of spins being held grows with M too. That is a second M. So the energy goes as M times M:",
     "U = −(a fixed number) × M²",
     "Why the minus? We count from the state without any order. There M is zero, and U is zero. Lined-up spins have less energy than that, so they lie below zero. Read it like this: full order is the lowest point, and no order is zero.",
-    "Try it with numbers. Say that U is −100 at full order. With half of the magnetization left it is −25, because ½ × ½ is ¼. So when half of the magnetization is gone, you have already paid 75 of the 100."),
+    "Try it with numbers. Say that U is −100 at full order. With half of the magnetization left it is −25, because ½ × ½ is ¼. So when half of the magnetization is gone, you have already paid 75 of the 100.",
+    { kind: "curves", alt: "A graph of the energy U against the order M. It starts at zero without any order and falls ever more steeply: to −25 at half of the full order, and to −100 at full order.", x: [0, 1.1], y: [-110, 14], names: ["", "U"], curves: [{ of: "-100 x^2", to: 1, tone: "orange" }], marks: [{ x: 0.5, label: "half: −25" }, { x: 1, label: "full: −100" }], also: [{ text: "order M", at: [0.9, 9] }] }),
   read("Where the heat goes",
     "Now warm the iron slowly. M falls, so some of the heat goes into breaking the order and does not make the iron hotter. The faster M² falls, the more extra heat you need for the next degree.",
     "You know how M falls from the curve in the last lesson. In the cold it is nearly flat. Close to the Curie temperature, where the order vanishes, M falls steeply. So there the iron should swallow a lot of extra heat, and just above it none, for then no order is left to break."),
-  work("The whole bill", ["We can even say how much it costs in all. In the last lesson, the push on one spin at full order was worth the energy k T_c, with T_c the Curie temperature and k the fixed number that links temperature to energy. Is that what each spin costs? Look at a small case first: three spins A, B and C, where each pair saves 1 unit."], [
-    ["Each spin is held with 2 units", "A is held by B and by C. For B and for C it is the same."],
-    ["Added up: 3 × 2 = 6 units", "Three spins, and 2 for each."],
-    ["But there are only 3 pairs, so 3 units", "They are AB, AC and BC. In the 6 the pair AB came in twice, once with A and once with B. Spins hold each other in pairs. If you give each spin the full amount, you count every pair twice.", "How many units are there really to be paid?"],
+  work("The whole bill", ["We can even say how much it costs in all. In the last lesson, the push on one spin at full order was worth the energy k T_c, with T_c the Curie temperature and k the fixed number that links temperature to energy. Is that what each spin costs? Look at a small case first: three spins A, B and C, where each pair saves 1 unit.", {
+    kind: "free", shows: "Three spins A, B and C at the corners of a triangle, all pointing up. A line joins each two of them: three lines", points: { A: [0, 0], B: [3.4, 0], C: [1.7, 2.944] }, parts: [
+      ...(["A B", "A C", "B C"] as const).map((pair): Part => ({ line: `${pair.replace(" ", "~")}:0.153 ${pair.replace(" ", "~")}:0.847`, tone: "orange", weight: "thick", label: "1", name: pair.replace(" ", "") })),
+      ...([["A", "left", 0, 0], ["B", "right", 3.4, 0], ["C", "right", 1.7, 2.944]] as const).flatMap(([name, side, x, y]): Part[] => [{ circle: [x, y], r: 0.52, fill: true, tone: "gold", weight: "thin", name, label: name, side }, spin([x, y], 1, "blue", 0.8, name)]),
+    ],
+  }], [
+    ["Each spin is held with 2 units", "A is held by B and by C. For B and for C it is the same.", point("A", "+AB", "+AC")],
+    ["Added up: 3 × 2 = 6 units", "Three spins, and 2 for each.", point("A", "B", "C", "AB", "AC", "+BC")],
+    ["But there are only 3 pairs, so 3 units", "They are AB, AC and BC. In the 6 the pair AB came in twice, once with A and once with B. Spins hold each other in pairs. If you give each spin the full amount, you count every pair twice.", "How many units are there really to be paid?", point("AB", "AC", "BC")],
     ["So breaking all the order costs ½ k T_c for each spin", "Half of the push that it feels at full order."],
     ["For iron: ½ × 1.38 × 10⁻²³ × 1,043 = 7.2 × 10⁻²¹ J", "Iron has T_c = 1,043 K. This is 0.045 electron volts, about a hundredth of what it costs to break a chemical bond."],
     ["Energy of one spin = −½ k T_c (M/M_s)²", "M_s is the full magnetization, as in the last lesson, so M/M_s is the share of the order that is left. The energy goes as its square. At full order the share is 1, and we have the full amount."],
@@ -122,8 +209,9 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
   graph("Follow the extra heat", "The first curve shows how much of the magnetization is left. The second shows the extra heat needed for one more degree. It is counted for each spin, in units of k, the fixed number that links temperature to energy (1.38 × 10⁻²³ joules for each degree). Slide the Curie temperature: 1,043 K is iron, 627 K nickel, 1,388 K cobalt, 293 K gadolinium.", "spinheat", "The extra heat grows slowly, comes to a sharp peak, and drops to nothing where the order ends. This is the simplest theory. A real measurement on iron shows a peak at the same place, but sharper, and with a tail above it. The theory gives each spin the average push of all the others. Real spins feel their own neighbors, and small patches go on agreeing for a while even when the metal as a whole does not."),
   read("How high is the peak?",
     "The simple theory can even tell us that. The extra heat depends on how fast the order goes away. So first we ask how much order is left just below T_c.",
-    "Go back to the two curves of the last lesson. There x was the aligning energy of a spin divided by the heat energy. Heat allowed M/M_s = tanh x, the curve that starts out like x and then bends over toward 1. And the neighbors gave the straight line M/M_s = (T/T_c) x. Iron settles where both are true, where the curve and the line cross.",
-    "Close to T_c there is little order left, so x is small. For small x we used to say that tanh x is just x. Here that is too rough: it would make the curve a straight line too, and two straight lines from zero never meet again. What counts now is how the curve begins to bend.",
+    "Go back to the two curves of the last lesson. There x was the aligning energy of a spin divided by the heat energy. Heat allowed M/M_s = tanh x, the curve that starts out like x and then bends over toward 1. And the neighbors gave the straight line M/M_s = (T/T_c) x. Iron settles where both are true, where the curve and the line cross: at the dot.",
+    { kind: "curves", alt: "A graph of M/M_s against x. The curve tanh x starts together with the dotted line x and then bends over below it. The straight line (T/T_c) x is less steep from the start. The curve crosses it at a dot, near x = 0.9.", x: [0, 1.5], y: [0, 1.12], names: ["x", "M/M_s"], curves: [{ of: "tanh(x)", label: "tanh x", tone: "orange" }, { of: "0.8 x", tone: "blue", name: "line" }, { of: "x", to: 1.1, label: "x", tone: "purple", dash: true }], marks: [{ x: 0.8884, on: 0, name: "crossing" }], also: [{ text: "(T/T_c) x", at: [0.98, 0.57], tone: "blue", name: "line" }] },
+    "Close to T_c there is little order left, so x is small. For small x we used to say that tanh x is just x. Here that is too rough: it would make the curve a straight line too, the dotted one, and two straight lines from zero never meet again. What counts now is how the curve begins to bend.",
     "It falls behind x by a third of its cube, so tanh x is about x − x³/3. Try it with x = 0.3: that gives 0.3 − 0.009 = 0.291, and a calculator says tanh 0.3 = 0.2913."),
   work("Going deeper: how tanh x begins to bend", ["Where does x³/3 come from? Remember what tanh stands for: tanh x = (e^x − e^(−x))/(e^x + e^(−x)). We know that e^x is about 1 + x for small x. Now we want it more exactly."], [
     ["e^x = 1 + x + x²/2 + x³/6 + …", "The curve e^x is its own slope. So is this list: the slope of x is 1, the slope of x²/2 is x, the slope of x³/6 is x²/2, and so on. The slope of each piece is the piece before it."],
@@ -157,13 +245,39 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
   ]),
   read("Why break up into regions?",
     "If neighbors want to agree, why is a nail not simply one big magnet? Again, count energy.",
-    "If the whole nail points one way, its field fills the space outside, and a field costs energy. Cut it into two halves, one up and one down, and the field loops back at once from one half to the other. It reaches less far out. Cut it into many thin stripes, and there is hardly any field outside.",
+    "If the whole nail points one way, as on the left, its field fills the space outside, and a field costs energy. Cut it into two halves, one up and one down, and the field, the purple lines, loops back at once from one half to the other. It reaches less far out. Cut it into many thin stripes, as on the right, and there is hardly any field outside.",
+    { kind: "free", shows: "Three pieces of iron", alt: "Three pieces of iron of the same size. In the first all spins point up, and wide loops of field run around it from top to bottom. The second is cut into two halves, up and down, and short loops lead from one to the other. The third has four stripes, up and down in turn, and tiny loops.", parts: [
+      box(0, 0, 1.6, 3, "gold"), ...[0.4, 1.2].map((x) => spin([x, 1.5], 1, "orange", 1.6)), { arc: [1.5, 1.5], r: 1.552, from: 105, to: -103, tip: true, tone: "purple" }, { arc: [0.1, 1.5], r: 1.552, from: 75, to: 283, tip: true, tone: "purple" },
+      box(4, 0, 4.8, 3, "gold"), box(4.8, 0, 5.6, 3, "blue"), spin([4.4, 1.5], 1, "orange", 1.6), spin([5.2, 1.5], -1, "blue", 1.6), { arc: [4.8, 3.03], r: 0.42, from: 180, to: 0, tip: true, tone: "purple" }, { arc: [4.8, -0.03], r: 0.42, from: 0, to: -180, tip: true, tone: "purple" },
+      ...[0, 1, 2, 3].flatMap((i): Part[] => [box(6.6 + 0.4 * i, 0, 7 + 0.4 * i, 3, i % 2 ? "blue" : "gold"), { ...spin([6.8 + 0.4 * i, 1.5], i % 2 ? -1 : 1, i % 2 ? "blue" : "orange", 1.6), weight: "thin" } as Part]),
+      ...[0, 1, 2].flatMap((i): Part[] => [{ arc: [7 + 0.4 * i, 3.03], r: 0.17, from: 180, to: 0, tone: "purple", weight: "thin" }, { arc: [7 + 0.4 * i, -0.03], r: 0.17, from: 0, to: -180, tone: "purple", weight: "thin" }]),
+    ] },
     "These regions are the domains. (The cut is only in our thoughts. All the atoms stay where they are. From one stripe to the next only the direction of the spins changes.)"),
   read("A border costs something too",
     "Then why not cut on and on? Because each border costs something. There, neighbors do not agree.",
-    "The spins do not flip from one atom to the next. They turn bit by bit over some 150 atoms, and that thin layer is called a wall. Each spin leans only a little from the one before. Many small steps like that cost much less than one sudden turn. A square meter of wall in iron costs only a few thousandths of a joule, but the bill grows with every stripe.",
+    "The spins do not flip from one atom to the next. They turn bit by bit over some 150 atoms, and that thin layer is called a wall, the upper sketch. Each spin leans only a little from the one before. (Halfway they point at you and look short.) Many small steps like that cost much less than one sudden turn. A square meter of wall in iron costs only a few thousandths of a joule, but the bill grows with every stripe.",
     "So few wide stripes leave much field outside, and many narrow ones need many walls. Somewhere between there is a best width.",
-    "Iron crystals often have one more trick. They make small wedges at the ends of the stripes, magnetized sideways, which close the loop entirely inside the metal. The magnetism runs up through one stripe, across through the wedge, and down through the next."),
+    { kind: "pair", stacked: true, names: ["In a wall", "Wedges at the ends"], alt: "Two sketches. The upper one shows a row of spins through a wall. On the left they point up. From one to the next they turn a little, over toward you, and on the right they point down. The lower one shows a slab with upright stripes, magnetized up and down in turn. At its upper and lower surface a small wedge sits over the end of each wall. The wedges are magnetized sideways, at the top from an up stripe to a down stripe, and at the bottom back again.", rough: "Only some of the 150 spins are drawn.",
+      left: { kind: "free", shows: "Spins through a wall", view: { turn: 24, lift: 20 }, parts: [
+        { line: [[-0.5, 0, 0], [8, 0, 0]], tone: "quiet", weight: "thin" },
+        ...Array.from({ length: 14 }, (_, i): Part => {
+          const angle = Math.min(180, Math.max(0, (i - 1.5) * 18 - 9)) * RAD, far = 0.85, x = 0.58 * i;
+          return { arrow: [[x, far * Math.sin(angle), -far * Math.cos(angle)], [x, -far * Math.sin(angle), far * Math.cos(angle)] as Space], tone: angle === 0 ? "orange" : angle > 3.14 ? "blue" : "purple" };
+        }),
+      ] },
+      right: { kind: "free", shows: "Stripes with wedges", parts: [
+        ...[0, 1, 2, 3, 4].flatMap((i): Part[] => [box(Math.max(0, 1.6 * i - 0.8), 0, Math.min(6.4, 1.6 * i + 0.8), 2.6, i % 2 ? "blue" : "gold")]),
+        ...[0, 1, 2, 3].flatMap((i): Part[] => {
+          const x = 0.8 + 1.6 * i, way = i % 2 ? -1 : 1;
+          return [
+            { line: [[x - 0.8, 2.6], [x + 0.8, 2.6], [x, 1.8]], closed: true, fill: true, tone: "purple", weight: "thin" }, { line: [[x - 0.8, 0], [x + 0.8, 0], [x, 0.8]], closed: true, fill: true, tone: "purple", weight: "thin" },
+            { arrow: [[x - 0.42 * way, 2.36], [x + 0.42 * way, 2.36]], tone: "purple" }, { arrow: [[x + 0.42 * way, 0.24], [x - 0.42 * way, 0.24]], tone: "purple" },
+          ];
+        }),
+        ...[1, 2, 3].map((i) => spin([1.6 * i, 1.3], i % 2 ? -1 : 1, i % 2 ? "blue" : "orange", 1.3)), spin([0.3, 1.3], 1, "orange", 1.1), spin([6.1, 1.3], 1, "orange", 1.1),
+      ] },
+    },
+    "Iron crystals often have one more trick. They make small wedges at the ends of the stripes, magnetized sideways, which close the loop entirely inside the metal: the lower sketch. The magnetism runs up through one stripe, across through the wedge, and down through the next."),
   work("Going deeper: why a wall is thick", ["How much cheaper are many small steps? Two neighbors have the least energy when they point the same way. With an angle θ between them they lose a part of what they had saved, and this loss goes as 1 − cos θ. Let us get from up to down, through 180°, in two ways."], [
     ["All at once: 1 − cos 180° = 2", "Two neighbors stand exactly against each other. The cosine is −1. This is the largest loss there is."],
     ["In 150 steps: 180°/150 = 1.2° for each", "Now each spin leans only a little from the one before."],
@@ -185,30 +299,48 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
   ], "So the best width goes as the square root of the thickness."),
   number("In a slab 1 cm thick the best stripes are 8 micrometers wide. The width goes as the square root of the thickness. How wide are they in a slab 4 cm thick, in micrometers?", 16, "µm", "Four times as thick. What is the square root of 4?", "8 × 2 = 16 micrometers. Now go the other way, to tiny grains. The stripes shrink too, but more slowly than the grain. In the end the best stripe is wider than the grain itself, and then the grain has no walls at all. Remember that. It is one way to make a strong permanent magnet."),
   read("Easy lines, hard lines, and a hum",
-    "Now to the directions that a crystal likes. In iron the atoms are arranged in small cubes. A single crystal of iron is easiest to magnetize along the edges of its cubes, and hardest from corner to corner, straight through the middle of the cube. In nickel it is the other way around. In cobalt there is one easy line only.",
+    "Now to the directions that a crystal likes. In iron the atoms are arranged in small cubes. A single crystal of iron is easiest to magnetize along the edges of its cubes, the orange arrow, and hardest from corner to corner, straight through the middle of the cube, the blue one. In nickel it is the other way around. In cobalt there is one easy line only.",
+    { kind: "cell", type: "simple", also: [{ arrow: "O X", tone: "orange", label: "easiest", side: "below" }, { arrow: "O XYZ", tone: "blue", label: "hardest", side: "above" }] },
     "How can a spin know where the crystal's edges are? It does not feel them itself. But it is slightly linked to the circling motion of the electrons, since whatever circles makes a magnetic field, and the spin sits in it. And that circling does bump into the neighbors. We saw that they stop nearly all of it. The small rest runs more easily in some directions than in others, and through it the spin feels the crystal."),
   read("Why a transformer hums",
     "The same link has another effect. When iron is magnetized it changes its shape, by some ten parts in a million. This is called magnetostriction. As the spins turn, they pull the electron clouds with them a little, and the clouds shift the atoms.",
     "Now you know why a transformer hums. The iron stretches when it is magnetized one way, and it stretches just the same when it is magnetized the other way. (For a crystal, up and down are the same line.) So it stretches twice in each cycle of the current. If the supply goes back and forth 50 times a second, you hear a hum of 100, and in countries with 60 you hear 120."),
-  work("Pushing the walls", ["Both effects matter for the walls. When a wall moves, the spins that it passes must turn through hard directions, and the metal must stretch a little. In a perfect crystal this costs the same at every place, and the wall slides freely. A strain or a flaw in the crystal can make that harder in one place than in another. There the wall gets stuck.", "Now put a piece of iron in a coil. H is what the coil supplies, in amperes per meter, and B is the field in the iron, in teslas. Raise H from zero, and follow what the walls do."], [
-    ["A small H: the walls bend", "Each wall hangs on its flaws, and between them it bulges like a sail in the wind. So the domains with the right direction grow a little. Take H away and the walls spring back."],
-    ["More H: the walls jump", "A wall breaks loose from the flaw that held it and jumps to the next one. That jump you cannot undo by letting go. Without H nothing pulls the wall back over the flaw.", "What happens when the push gets stronger than the flaw can hold?"],
-    ["Still more: no walls are left", "But the domains still point along the nearest easy line, and that is seldom the direction of H."],
-    ["Very much H: the spins turn", "To turn them fully along H takes a strong field, for they must leave their easy lines. Then the iron is saturated, at about 2 teslas."],
+  work("Pushing the walls", ["Both effects matter for the walls. When a wall moves, the spins that it passes must turn through hard directions, and the metal must stretch a little. In a perfect crystal this costs the same at every place, and the wall slides freely. A strain or a flaw in the crystal can make that harder in one place than in another. There the wall gets stuck.", "Now put a piece of iron in a coil. H is what the coil supplies, in amperes per meter, and B is the field in the iron, in teslas. Raise H from zero, and follow what the walls do. In the sketch each square is the same bit of iron, with an easy line up and down.", {
+    kind: "free", shows: "Five bits of iron", alt: "The same bit of iron five times, while H grows. H points up and to the right. At the start one wall stands between an up half and a down half. Then the wall bulges toward the down half, then it stands farther over, then all spins point up, and at last they point along H.", parts: [
+      ...[1, 2, 3, 4].map((i): Part => ({ line: [[1.6 * i, 0], [1.6 * i + 1.25, 0], [1.6 * i + 1.25, 1.25], [1.6 * i, 1.25]], closed: true, dash: true, tone: "quiet", weight: "thin", name: "places" })),
+      ...[0, 1, 2, 3, 4].map((i): Part => box(1.6 * i, 0, 1.6 * i + 1.25, 1.25, i > 2 ? "gold" : "blue", ["start", "bend", "jump", "gone", "turn"][i])),
+      { line: [[0, 0], [0.62, 0], [0.62, 1.25], [0, 1.25]], closed: true, fill: true, tone: "gold", weight: "thin", name: "start" }, spin([0.31, 0.62], 1, "orange", 0.8, "start"), spin([0.94, 0.62], -1, "blue", 0.8, "start"),
+      { line: [[1.6, 0], ...Array.from({ length: 13 }, (_, k): Place => [2.22 + 0.2 * Math.sin((k / 12) * 180 * RAD), (1.25 * k) / 12]), [1.6, 1.25]], closed: true, fill: true, tone: "gold", weight: "thin", name: "bend" }, spin([1.94, 0.62], 1, "orange", 0.8, "bend"), spin([2.65, 0.62], -1, "blue", 0.6, "bend"),
+      { dot: [2.22, 0], name: "bend" }, { dot: [2.22, 1.25], name: "bend" },
+      { line: [[3.2, 0], [4.15, 0], [4.15, 1.25], [3.2, 1.25]], closed: true, fill: true, tone: "gold", weight: "thin", name: "jump" }, spin([3.67, 0.62], 1, "orange", 0.8, "jump"), spin([4.3, 0.62], -1, "blue", 0.5, "jump"), { dot: [3.82, 0], name: "jump" }, { dot: [3.82, 1.25], name: "jump" }, { dot: [4.15, 0], name: "jump" }, { dot: [4.15, 1.25], name: "jump" },
+      spin([5.42, 0.62], 1, "orange", 0.9, "gone"), { arrow: [[6.72, 0.28], [7.33, 0.97]], tone: "orange", name: "turn" },
+      { arrow: [[3.2, 1.65], [4.09, 2.65]], tone: "purple", label: "H", side: "right", weight: "thick" },
+      ...["start", "bend", "jump", "gone", "turn"].map((text, i): Part => ({ text, at: [1.6 * i + 0.62, -0.35], small: true, name: text })),
+    ],
+  }], [
+    ["A small H: the walls bend", "Each wall hangs on its flaws, the dots, and between them it bulges like a sail in the wind. So the domains with the right direction grow a little. Take H away and the walls spring back.", point("+bend", "start", "+H")],
+    ["More H: the walls jump", "A wall breaks loose from the flaw that held it and jumps to the next one. That jump you cannot undo by letting go. Without H nothing pulls the wall back over the flaw.", "What happens when the push gets stronger than the flaw can hold?", point("+jump", "H")],
+    ["Still more: no walls are left", "But the domains still point along the nearest easy line, and that is seldom the direction of H.", point("+gone", "H")],
+    ["Very much H: the spins turn", "To turn them fully along H takes a strong field, for they must leave their easy lines. Then the iron is saturated, at about 2 teslas.", point("+turn", "H")],
   ], "Draw B against H, and you have the way up from the last lesson: a gentle start, a steep rise where the walls jump, and a slow end where the spins turn."),
   read("Listen to the jumps",
     "In a nail there are thousands of small crystals, each with its own easy lines, and each with walls that move on their own. So thousands of small jumps run together, and the measured curve looks smooth.",
     "But you can hear the jumps. In 1919 Heinrich Barkhausen wound a coil around a piece of iron and connected it through an amplifier to a telephone earpiece. When he moved a magnet slowly closer, there was a rushing noise. It is made of thousands of small clicks, each from walls that jumped. With each jump the flux through the coil changes all of a sudden, and that makes a short voltage."),
   number("Take a single crystal of iron and put H along the diagonal of a cube face. That is a harder direction. A weak field moves all the walls out, and every spin then lies along one of the two nearest cube edges, 45° to either side of H. What percent of the full magnetization do you measure along H?", 70.7, "%", "Of each spin, only the part along H counts. That is the cosine of 45°.", "cos 45° = 0.707, so about 71%. The part across H cancels, since half of the spins lean left and half lean right. The curve shoots up to 71% in a weak field and then bends sharply. The last 29% you get only by turning spins away from their easy lines, and that takes a field hundreds of times stronger. With H along a cube edge, a weak field brings you nearly to 100%. From corner to corner, the hardest direction, the nearest edges lean 55° away, and the quick part ends at 58%."),
-  work("Going deeper: from corner to corner", ["Where do the 58% for the hardest direction come from? Take a cube with edges 1 long. The cosine of an angle is the near side divided by the long side."], [
-    ["Across a face: √(1² + 1²) = √2", "First the direction we had. By Pythagoras the diagonal of a face is √2 long."],
-    ["Edge to diagonal: 1/√2 = 0.707", "This is the cosine of 45°, our 71%."],
-    ["Through the cube: √(1² + 1² + 1²) = √3", "From corner to corner you go one step along each of the three edges. By Pythagoras in space the line is √3 long."],
-    ["Edge to this line: 1/√3 = 0.577", "This is the cosine of 55°, and it gives the 58%.", "And what is the cosine for the long line through the cube?"],
+  work("Going deeper: from corner to corner", ["Where do the 58% for the hardest direction come from? Take a cube with edges 1 long. The cosine of an angle is the near side divided by the long side.", {
+    kind: "cell", type: "simple", show: [], also: [
+      { line: "O X", tone: "orange", weight: "thick", label: "1", side: "below", name: "edge" }, { line: "O XY", tone: "blue", weight: "thick", label: "√2", side: "above", name: "face" }, { line: "O XYZ", tone: "purple", weight: "thick", label: "√3", side: "above", name: "through" },
+    ],
+  }], [
+    ["Across a face: √(1² + 1²) = √2", "First the direction we had, the blue line. By Pythagoras the diagonal of a face is √2 long.", point("edge", "+face")],
+    ["Edge to diagonal: 1/√2 = 0.707", "This is the cosine of 45°, our 71%.", point("edge", "face")],
+    ["Through the cube: √(1² + 1² + 1²) = √3", "From corner to corner, along the purple line, you go one step along each of the three edges. By Pythagoras in space the line is √3 long.", point("+through")],
+    ["Edge to this line: 1/√3 = 0.577", "This is the cosine of 55°, and it gives the 58%.", "And what is the cosine for the long line through the cube?", point("edge", "through")],
   ], "Here three edges are equally near, and the spins share them. Their parts across H cancel again."),
   read("It remembers",
     "Magnetize a piece of steel, then take the field away. Much of the magnetism stays, because the walls are stuck where they jumped to. To get rid of it you have to push the other way, hard enough to tear them loose again. So what the steel does depends not only on the field now but on what happened before. It has a memory. That is the hysteresis of the last lesson, seen from inside.",
-    "Two points on the loop have names. The B that stays at H = 0 is the remanence: what remains when the coil is off. The backward H that brings B to zero is the coercive field. It tells you how stubborn the material is."),
+    { kind: "curves", alt: "The loop of a piece of steel: B upward, H to the right. Two curves have the shape of an S. The one for falling H still has a large B at H = 0, the remanence, and comes down to B = 0 only at some backward H, the coercive field. The one for rising H lies just as far to the right.", x: [-650, 650], y: [-2, 2], names: ["", "B"], curves: [{ of: "1.7 tanh((x + 170) / 150)", tone: "blue", name: "H falls" }, { of: "1.7 tanh((x - 170) / 150)", tone: "orange", name: "H rises" }], marks: [{ x: 0, on: 0, label: "remanence" }, { x: -170, on: 0, name: "coercive field" }], also: [{ text: "coercive\nfield", at: [-395, 0.52], name: "coercive field" }, { text: "H", at: [610, 0.25] }, { arrow: [[-340, -1.383], [-420, -1.583]], tone: "blue", name: "H falls" }, { arrow: [[340, 1.383], [420, 1.583]], tone: "orange", name: "H rises" }] },
+    "Follow the arrows: down the blue curve while H falls, up the orange one while it rises. Two points on the way, the dots, have names. The B that stays at H = 0 is the remanence: what remains when the coil is off. The backward H that brings B to zero is the coercive field. It tells you how stubborn the material is."),
   read("Where the heat comes from",
     "The area of the loop is the heat made in each cubic meter in one trip around. In the last lesson we got it by counting what the coil has to pay. Now we see where it goes: it is the energy of all those jumps, turned into shaking of the atoms.",
     "How does a jump make heat? The field near the wall changes all at once. That drives small whirls of current in the metal, as any changing field does, and they warm it. And since the metal stretches a little as the wall goes by, some of the energy runs off as sound and dies away in the crystal."),
@@ -219,21 +351,42 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
     "Use pure metal, since every foreign atom or speck of dirt can hold a wall. Use large grains. (A grain is one of the small crystals that make up a piece of metal.) At the border between two grains the easy lines point different ways, and a wall gets stuck there. And heat it so that strains and tangles in the crystal heal."),
   read("What iron wants, nickel does not",
     "Can you do better? Remember what else holds the walls: hard directions and stretching. Even a perfect crystal has those.",
-    "But iron and nickel prefer opposite directions in the crystal, and iron gets longer where nickel gets shorter. So mix them! Go from pure iron to pure nickel, and each of the two effects turns from plus to minus. Somewhere on the way each must pass through zero. By good luck they do so at almost the same mixture. At about 80 parts nickel to 20 parts iron both effects nearly vanish.",
+    "But iron and nickel prefer opposite directions in the crystal, and iron gets longer where nickel gets shorter. So mix them! Go from pure iron to pure nickel, and each of the two effects turns from plus to minus, orange for the direction and blue for the length. Somewhere on the way each must pass through zero. By good luck they do so at almost the same mixture. At about 80 parts nickel to 20 parts iron both effects nearly vanish.",
+    { kind: "curves", alt: "A graph that runs from pure iron on the left to pure nickel on the right. Two falling curves, the preferred direction and the change of length, start above zero at iron and end below zero at nickel. Both cross zero at nearly the same place, at about 80 parts of nickel.", rough: "Only the idea. These are not measured curves.", x: [0, 108], y: [-0.75, 1.2], names: ["", ""], curves: [{ of: "1 - (x/79.5)^2", to: 100, tone: "orange", name: "direction" }, { of: "0.55 - 0.55 (x/81.5)^3", to: 100, tone: "blue", name: "length" }], also: [
+      { dot: [80.5, 0], name: "both zero" },
+      { text: "direction", at: [62, 0.75], tone: "orange", name: "direction" }, { text: "length", at: [17, 0.36], tone: "blue", name: "length" }, { text: "iron", at: [9, -0.17] }, { text: "nickel", at: [99, 0.17] }, { text: "80 : 20", at: [69, -0.2], name: "both zero" },
+    ] },
     "This is permalloy. In a weak field it can be magnetized ten times or more as easily as ordinary soft iron. With a little molybdenum and very careful heating it gets better still.",
     "There is a price. Permalloy is full at about 1 tesla, half as much as iron. And bend it or drop it, and the strain spoils it until you heat it again."),
   read("Making it hard",
     "For a permanent magnet you want the opposite. It must keep its direction, even in a field that pushes backward. Hold the walls, you might say, with as many flaws as possible. That is how the old steel magnets worked, and they were not very good. Hit one, and it gets weaker.",
     "Better: have no walls. A wall that is not there cannot move. Make grains so small that a wall would cost more than it saves. Then each grain is one domain. But why should a wall cost too much in a small grain, when it pays in a large one?"),
-  work("Why a small grain has no wall", ["A wall through the middle of a grain costs the energy of the wall. It saves a large part of the energy of the field outside. Take a grain in which the wall saves 10 units and costs 1, so that it pays well. Now make the grain 10 times smaller in every direction."], [
-    ["The field: 10 × 10 × 10 = 1,000 times less energy", "The field outside a small grain is just as strong as outside a large one of the same shape. But it fills a space that is 10 times smaller in each of three directions."],
-    ["The wall: 10 × 10 = 100 times less", "A wall is flat. It counts by its area, and that has only two directions."],
+  work("Why a small grain has no wall", ["A wall through the middle of a grain costs the energy of the wall. It saves a large part of the energy of the field outside. Take a grain in which the wall saves 10 units and costs 1, so that it pays well. Now make the grain 10 times smaller in every direction.", {
+    kind: "pair", names: ["A grain", "Half that size"], alt: "Two cubes in space. Each is cut in the middle by a flat wall. On its left the spins point up, on its right they point down. The second cube is half as long, half as wide and half as high as the first.",
+    left: { kind: "free", shows: "A grain with a wall", view: { turn: 28, lift: 20 }, parts: grain(1) },
+    right: { kind: "free", shows: "A grain half as large", view: { turn: 28, lift: 20 }, parts: grain(0.5) },
+  }], [
+    ["The field: 10 × 10 × 10 = 1,000 times less energy", "The field outside a small grain is just as strong as outside a large one of the same shape. But it fills a space that is 10 times smaller in each of three directions.", point("left.grain")],
+    ["The wall: 10 × 10 = 100 times less", "A wall is flat. It counts by its area, and that has only two directions.", point("left.wall")],
     ["Saves 10/1,000 = 0.01 and costs 1/100 = 0.01", "Now the wall costs just as much as it saves."],
-    ["Half that size: saves 0.01/8, costs 0.01/4", "The field drops to an eighth, the wall only to a quarter. So the wall costs twice what it saves.", "Halve the size once more. Does the wall still pay?"],
+    ["Half that size: saves 0.01/8, costs 0.01/4", "The field drops to an eighth, the wall only to a quarter. So the wall costs twice what it saves.", "Halve the size once more. Does the wall still pay?", point("left", "+right")],
   ], "The smaller the grain, the worse the bargain. In iron the wall no longer pays when a grain is about a hundred atoms across. That is thinner than a wall itself."),
   read("All at once or not at all",
     "In a grain without walls nothing can creep. To reverse it, all its spins must turn together, through the hard direction. Two things make that harder.",
-    "The grain can be long and thin, since a needle likes to be magnetized along its length. Its poles are then small and far apart, and little field goes outside. Magnetized across, it would have a pole along the whole of each side, and much field outside. To turn around, it must pass through just that.",
+    "The grain can be long and thin, since a needle likes to be magnetized along its length. Its poles, the orange and the blue edge, are then small and far apart, and little field goes outside. Magnetized across, it would have a pole along the whole of each side, and much field outside. To turn around, it must pass through just that.",
+    { kind: "pair", names: ["Along", "Across"],
+      left: { kind: "free", shows: "A needle magnetized along its length. It has a small north pole at the top and a small south pole at the bottom, and few lines of field run outside", parts: [
+        box(-0.35, 0, 0.35, 3, "gold"), { arrow: [[0, 0.5], [0, 2.5]], tone: "ink" }, { line: [[-0.35, 3], [0.35, 3]], tone: "orange", weight: "thick", label: "N", side: "above" }, { line: [[-0.35, 0], [0.35, 0]], tone: "blue", weight: "thick", label: "S", side: "below" },
+        { arc: [1.0, 1.5], r: 1.669, from: 116, to: -115, tip: true, tone: "purple" }, { arc: [-1.0, 1.5], r: 1.669, from: 64, to: 295, tip: true, tone: "purple" },
+      ] },
+      right: { kind: "free", shows: "The same needle magnetized across. The whole right side is a north pole and the whole left side a south pole, and many lines of field run around its ends from one to the other", parts: [
+        box(-0.35, 0, 0.35, 3, "gold"), ...[0.5, 1.5, 2.5].map((y): Part => ({ arrow: [[-0.27, y], [0.27, y]], tone: "ink" })), { line: [[0.35, 0], [0.35, 3]], tone: "orange", weight: "thick", label: "N", side: "right" }, { line: [[-0.35, 0], [-0.35, 3]], tone: "blue", weight: "thick", label: "S", side: "left" },
+        ...[0, 1, 2].flatMap((i): Part[] => {
+          const r = 0.5 + 0.38 * i, y = 2.9 - 0.4 * i, lean = Math.acos(0.35 / r) / RAD;
+          return [{ arc: [0, y + r * Math.sin(lean * RAD)], r, from: -lean, to: 180 + lean, tip: true, tone: "purple" }, { arc: [0, 3 - y - r * Math.sin(lean * RAD)], r, from: lean, to: -180 - lean, tip: true, tone: "purple" }];
+        }),
+      ] },
+    },
     "Or the crystal itself can have one very easy line, as cobalt does, only much more so. Then the link between the spins and the crystal holds them to this line."),
   read("Needles, and a crystal with one easy line",
     "The alloy Alnico, made of iron with aluminum, nickel and cobalt, uses the first way. While it cools, fine needles rich in iron and cobalt form inside a weakly magnetic background. Cool it in a strong field, and the needles grow along that field.",
@@ -249,37 +402,69 @@ export const LESSON = lesson("magnetic-materials", "Using magnets", "What makes 
   ]),
   read("Order in secret",
     "In iron, neighbors want to agree. In other materials the exchange effect works the other way, and neighbors want to be opposite.",
-    "Often the message goes by way of an oxygen atom that sits between them. Two of its electrons share one state, so their spins are opposite. One leans over to the magnetic atom on the left, the other to the one on the right. So the two atoms get opposite messages.",
-    "Then the spins stand up, down, up, down, like the colors on a chessboard. Next to each magnet stands one that points the other way. Everything cancels, and outside you notice almost nothing. This is an antiferromagnet. Manganese oxide is one below about −155 °C, and the metal chromium is one at room temperature."),
+    "Often the message goes by way of an oxygen atom that sits between them. Two of its electrons, the small purple arrows, share one state, so their spins are opposite. One leans over to the magnetic atom on the left, the other to the one on the right. So the two atoms get opposite messages.",
+    { kind: "free", shows: "Atoms that point up, down, up", alt: "Three magnetic atoms in a row with an oxygen atom between each two. The magnetic atoms point up, down, up. Each oxygen shows two electrons with opposite spins, and each electron stands opposite to the magnetic atom beside it.", parts: [
+      ...[0, 1, 2].flatMap((i): Part[] => [{ circle: [2.9 * i, 0], r: 0.62, fill: true, tone: "gold", weight: "thin" }, spin([2.9 * i, 0], i % 2 ? -1 : 1, i % 2 ? "blue" : "orange", 1.7)]),
+      ...[0, 1].flatMap((i): Part[] => [{ circle: [1.45 + 2.9 * i, 0], r: 0.8, fill: true, tone: "quiet", weight: "thin" }, spin([1.08 + 2.9 * i, 0], i ? 1 : -1, "purple", 0.75), spin([1.82 + 2.9 * i, 0], i ? -1 : 1, "purple", 0.75), { text: "oxygen", at: [1.45 + 2.9 * i, -1.15], small: true }]),
+    ] },
+    "Then the spins stand up, down, up, down, like the colors on a chessboard: the large arrows. Next to each magnet stands one that points the other way. Everything cancels, and outside you notice almost nothing. This is an antiferromagnet. Manganese oxide is one below about −155 °C, and the metal chromium is one at room temperature."),
   read("Neutrons can tell",
     "How can anyone know, if it does not show? With neutrons. A neutron has no charge, but it is a tiny magnet, and it is also a wave. A beam of neutrons bounces off the layers of a crystal as X-rays do.",
     "It bounces off the nuclei of the atoms, and they are all alike, whichever way the spins stand. But since the neutron is a magnet, it also bounces off the magnets of the atoms. So for a neutron, an up atom and a down atom are different."),
-  work("Layers of up, layers of down", ["Let all atoms in one layer of a crystal be up, in the next one down, and so on. The layers are the distance d apart. In “Crystals” we found the way that a wave bouncing off the next layer has to go farther: 2 d sin θ, with θ the angle between the beam and the layers, and λ (lambda) the length of the wave."], [
-    ["2 d sin θ = λ: an ordinary spot", "The wave from the next layer is one whole wave behind. So crest meets crest, and all the layers together make a bright spot."],
+  work("Layers of up, layers of down", ["Let all atoms in one layer of a crystal be up, in the next one down, and so on. The layers are the distance d apart. In “Crystals” we found the way that a wave bouncing off the next layer has to go farther: 2 d sin θ, with θ the angle between the beam and the layers, and λ (lambda) the length of the wave. In the sketch these are the two orange pieces.", {
+    kind: "layers", angle: 25, also: [
+      ...[-3.8, 3.8].flatMap((x): Part[] => [0, 1, 2].map((row): Part => spin([x, -2.2 * row], row % 2 ? -1 : 1, row % 2 ? "blue" : "orange", 1.3, "spins"))),
+      { span: [[5.5, 0], [5.5, -4.4]], label: "2 d", side: "right", name: "twice" },
+    ],
+  }], [
+    ["2 d sin θ = λ: an ordinary spot", "The wave from the next layer is one whole wave behind. So crest meets crest, and all the layers together make a bright spot.", point("rays", "extra")],
     ["2 d sin θ = λ/2: half a wave behind", "Now look at half that sine, at a smaller angle. The wave from each layer is half a wave behind the one before, so crest falls on trough."],
     ["Without order: nothing", "All layers are alike, so each cancels its neighbor. At this angle there is no spot."],
-    ["With order: a new spot", "The part that bounces off the magnets has the opposite sign for a down layer: crest where trough would be. That is another half a wave. Half and half make a whole, and these parts add up.", "What changes if every second layer is a magnet the other way around?"],
-    ["2 (2 d) sin θ = λ", "The same rule, read in another way: it is the ordinary rule for layers that are 2 d apart. The pattern repeats only after twice the distance, from one up layer to the next up layer."],
+    ["With order: a new spot", "The part that bounces off the magnets has the opposite sign for a down layer: crest where trough would be. That is another half a wave. Half and half make a whole, and these parts add up.", "What changes if every second layer is a magnet the other way around?", point("+spins")],
+    ["2 (2 d) sin θ = λ", "The same rule, read in another way: it is the ordinary rule for layers that are 2 d apart. The pattern repeats only after twice the distance, from one up layer to the next up layer.", point("+twice", "spins")],
   ], "So that gives extra spots at new angles. In 1949 Clifford Shull and Samuel Smart saw them in cold manganese oxide. At room temperature they were gone."),
   read("Where secret order ends",
     "The temperature where such order ends is named after Louis Néel, who worked out the idea in the 1930s. There had been a hint even then. Cool such a crystal in a weak field, and its small response grows at first, as in any material with loose spins. The less heat shakes them, the better the field can line them up. At the Néel temperature it stops growing, because now the spins hold each other, and a weak field can hardly pull one away from its neighbors.",
-    "Up, down, up, down is not the only secret pattern. In holmium, a rare metal, cold enough, all spins in one layer agree, but each layer is turned by some degrees from the one below, like the steps of a spiral staircase. Go up far enough, and every direction has come around as often as every other. So here, too, all cancels. New kinds of order are still being found today."),
+    "Up, down, up, down is not the only secret pattern. In holmium, a rare metal, cold enough, all spins in one layer agree, but each layer is turned by some degrees from the one below, like the steps of a spiral staircase. Follow the arrow from layer to layer. Go up far enough, and every direction has come around as often as every other. So here, too, all cancels. New kinds of order are still being found today.",
+    { kind: "free", shows: "Layers of a holmium crystal", alt: "Seven level layers of a holmium crystal, one above the other. An arrow in each shows the spins there. In the lowest layer it points to the right. In each layer above it is turned by 30 degrees more, toward you, and in the highest one it points to the left, like the steps of a spiral staircase.", view: { turn: 0, lift: 20 }, parts: [
+      ...[0, 1, 2, 3, 4, 5, 6].flatMap((i): Part[] => [{ circle: [0, 0, 0.95 * i], r: 1.5, around: [0, 0, 1], fill: true, tone: "quiet", weight: "thin" }, { arrow: [[0, 0, 0.95 * i], [1.45 * Math.cos(-30 * i * RAD), 1.45 * Math.sin(-30 * i * RAD), 0.95 * i] as Space], tone: "orange" }]),
+    ] }),
   read("Magnets that do not conduct",
     "Now suppose neighbors are opposite but not equal. Five up, four down, and something is left over. Magnetite, the lodestone of the old sailors, is like this.",
-    "In each unit of it, Fe₃O₄, there are three iron atoms. Two have 5 lined-up spins each, and they stand against each other and cancel. The third has 4, and that is what you feel.",
+    "In each unit of it, Fe₃O₄, there are three iron atoms. Two have 5 lined-up spins each, and they stand against each other and cancel. The third has 4, and that is what you feel: the orange arrow.",
+    { kind: "free", shows: "Three arrows for the three iron atoms in one unit of magnetite: 5 up, 5 down and 4 up. Beside them is what is left over, 4 up", parts: [
+      { line: [[-0.6, 0], [7.6, 0]], tone: "quiet", weight: "thin" }, { arrow: [[0, 0], [0, 2.5]], tone: "blue", label: "5", is: 5, side: "right" }, { arrow: [[1.6, 0], [1.6, -2.5]], tone: "blue", label: "5", is: 5, side: "right" }, { arrow: [[3.2, 0], [3.2, 2]], tone: "blue", label: "4", is: 4, side: "right" },
+      { arrow: [[6, 0], [6, 2]], tone: "orange", weight: "thick", label: "4", is: 4, side: "right" }, { text: "left over", at: [6, -0.5] },
+    ] },
     "Why 5 and 4? The inner layer that makes iron magnetic has room for 5 electrons with one spin and 5 with the other. Two of the atoms have given so many away to the oxygen that 5 are left in it, and all of them line up. The third has 6. The sixth has to take the opposite spin and cancels one, so 4 are left."),
   read("Small gaps and larger gaps",
-    "How do the atoms know which side to take? The oxygen atoms are large and lie packed like balls. They leave two kinds of gaps between them. In the small gaps an iron atom has 4 oxygen neighbors, in the larger ones 6.",
+    "How do the atoms know which side to take? The oxygen atoms are large and lie packed like balls. They leave two kinds of gaps between them. In the small gaps an iron atom, orange in the sketch, has 4 oxygen neighbors, in the larger ones 6.",
+    { kind: "pair", names: ["Small gap: 4", "Larger gap: 6"], rough: "The large oxygen atoms are drawn small.",
+      left: { kind: "free", shows: "An iron atom in the middle of 4 oxygen atoms, which stand at the corners of a pyramid of triangles", view: { turn: 28, lift: 18 }, parts: [
+        ...([[0.9, 0.9, 0.9], [-0.9, 0.9, -0.9], [0.9, -0.9, -0.9], [-0.9, -0.9, 0.9]] as Space[]).flatMap((at): Part[] => [{ line: [[0, 0, 0], at], tone: "quiet", weight: "thin" }, { dot: at, tone: "blue", size: 2.3 }]), { dot: [0, 0, 0], tone: "orange", size: 1.7 },
+      ] },
+      right: { kind: "free", shows: "An iron atom in the middle of 6 oxygen atoms: above and below, left and right, in front and behind. They are farther away from it than in the small gap", view: { turn: 28, lift: 18 }, parts: [
+        ...([[0, 1.8, 0], [-1.8, 0, 0], [0, 0, -1.8], [0, 0, 1.8], [1.8, 0, 0], [0, -1.8, 0]] as Space[]).flatMap((at): Part[] => [{ line: [[0, 0, 0], at], tone: "quiet", weight: "thin" }, { dot: at, tone: "blue", size: 2.3 }]), { dot: [0, 0, 0], tone: "orange", size: 1.7 },
+      ] },
+    },
     "Atoms in unlike gaps want to be opposite. The message goes through the oxygen between them, as in manganese oxide. One of the fives sits in the small gaps, and the other five and the four sit in the large ones."),
   read("Swap one atom for another",
     "You can swap the third iron atom, the one with the 4, for others: manganese, nickel, cobalt. So chemists can cook up what they need. These materials are called ferrites.",
     "Zinc is a funny case. It has no lined-up spins at all, and yet a little zinc makes the magnet stronger. It takes a small gap away from an iron atom that was pulling the wrong way, and that atom moves over to the other side."),
-  work("Going deeper: how zinc makes a magnet stronger", ["How can an atom without spins help? Count the spins in 10 units of magnetite, and then swap 2 of the fours for zinc."], [
-    ["Small gaps: 10 × 5 = 50, down", "In each unit one of the fives sits in a small gap."],
-    ["Large gaps: 10 × 5 + 10 × 4 = 90, up", "The other five and the four of each unit. So 90 − 50 = 40 are left over, 4 for each unit."],
-    ["With zinc, small gaps: 8 × 5 = 40, down", "The 2 zinc atoms took two of the small gaps. They have no spins to give, and only 8 fives are left there."],
-    ["Large gaps: 12 × 5 + 8 × 4 = 92, up", "The two fives that had to leave have moved here, where two of the fours are gone."],
-    ["92 − 40 = 52", "More than 40! We lost 2 fours, but two fives have changed sides, and that counts double.", "And what is left over now?"],
+  work("Going deeper: how zinc makes a magnet stronger", ["How can an atom without spins help? Count the spins in 10 units of magnetite, and then swap 2 of the fours for zinc.", {
+    kind: "pair", names: ["Without zinc", "With zinc"],
+    left: { kind: "free", shows: "The spins in 10 units of magnetite as arrows: 50 down in the small gaps, 90 up in the large ones, and 40 up left over", parts: [
+      { line: [[-0.8, 0], [4.2, 0]], tone: "quiet", weight: "thin", name: "zero" }, { text: "small\ngaps", at: [-0.3, 0.8], small: true, name: "small gaps" }, { text: "large\ngaps", at: [1.5, -0.75], small: true, name: "large gaps" }, { arrow: [[-0.3, 0], [-0.3, -2.5]], tone: "blue", label: "50", is: 50, side: "right", name: "small" }, { arrow: [[1.5, 0], [1.5, 4.5]], tone: "blue", label: "90", is: 90, side: "right", name: "large" }, { arrow: [[3, 0], [3, 2]], tone: "orange", weight: "thick", label: "40", is: 40, side: "right", name: "over" },
+    ] },
+    right: { kind: "free", shows: "The same with 2 zinc atoms: 40 down, 92 up, and 52 up left over", parts: [
+      { line: [[-0.8, 0], [4.2, 0]], tone: "quiet", weight: "thin", name: "zero" }, { text: "small\ngaps", at: [-0.3, 0.8], small: true, name: "small gaps" }, { text: "large\ngaps", at: [1.5, -0.75], small: true, name: "large gaps" }, { arrow: [[-0.3, 0], [-0.3, -2]], tone: "blue", label: "40", is: 40, side: "right", name: "small" }, { arrow: [[1.5, 0], [1.5, 4.6]], tone: "blue", label: "92", is: 92, side: "right", name: "large" }, { arrow: [[3, 0], [3, 2.6]], tone: "orange", weight: "thick", label: "52", is: 52, side: "right", name: "over" },
+    ] },
+  }], [
+    ["Small gaps: 10 × 5 = 50, down", "In each unit one of the fives sits in a small gap.", point("+left.small", "left.small gaps")],
+    ["Large gaps: 10 × 5 + 10 × 4 = 90, up", "The other five and the four of each unit. So 90 − 50 = 40 are left over, the orange arrow, 4 for each unit.", point("+left.large", "left.large gaps", "left.small", "+left.over")],
+    ["With zinc, small gaps: 8 × 5 = 40, down", "The 2 zinc atoms took two of the small gaps. They have no spins to give, and only 8 fives are left there.", point("+right.small", "right.small gaps")],
+    ["Large gaps: 12 × 5 + 8 × 4 = 92, up", "The two fives that had to leave have moved here, where two of the fours are gone.", point("+right.large", "right.large gaps")],
+    ["92 − 40 = 52", "More than 40! We lost 2 fours, but two fives have changed sides, and that counts double.", "And what is left over now?", point("+right.over", "right.large", "right.small")],
   ], "But do not overdo it. With much zinc too few irons are left in the small gaps to hold the others in line."),
   number("In magnetite, each unit of three iron atoms has 5, 5 and 4 lined-up electrons. If all of them pointed the same way, how many electron magnets would you measure for each unit?", 14, "electron magnets", "Add them all up.", "5 + 5 + 4 = 14. But the measured value is about 4.1. That was strong evidence for Néel's idea that the two fives cancel. The last 0.1 is a small leftover of the electrons' circling."),
   read("A weaker magnet, but a stone",

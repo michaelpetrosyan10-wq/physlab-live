@@ -1,27 +1,52 @@
+import type { Part, Spot } from "../sketch";
 import type { Lesson } from "../types";
 
+/** Uranus at the lowest place of its orbit, moving to the right, and Neptune a bit ahead (1) or behind (-1). In distances ten times ours. */
+const tugOnUranus = (side: 1 | -1): Part[] => {
+  const uranus: Spot = [0, -1.92], neptune: Spot = [side * 1.03, -2.83];
+  return [
+    { arc: [0, 0], r: 1.92, from: 218, to: 322, tone: "quiet", name: "orbits" }, { arc: [0, 0], r: 3.01, from: 236, to: 304, tone: "quiet", name: "orbits" }, { thing: "sun", at: [0, 0], size: 0.55, label: "Sun", side: "right" },
+    { arrow: [[-0.35, -1.55], [0.75, -1.55]], dash: true, weight: "thin", tone: "blue", name: "motion" }, { arrow: [uranus, [side * 0.72, -2.557]], tone: "orange", name: "pull" },
+    { dot: uranus, tone: "blue", size: 2.2, label: "Uranus", side: side > 0 ? "left" : "right" }, { dot: neptune, tone: "purple", size: 2.2, name: "unseen planet" },
+  ];
+};
+
+/** Straight north over a ball of radius 2, from a place on the equator so many degrees to the side. One step is 5 degrees. */
+const northFrom = (side: number, steps: number): Spot[] => Array.from({ length: steps + 1 }, (_, i) => {
+  const [a, b] = [(side * Math.PI) / 180, (i * Math.PI) / 36];
+  return [2 * Math.cos(b) * Math.sin(a), -2 * Math.cos(b) * Math.cos(a), 2 * Math.sin(b)];
+});
+
 export const LESSON: Lesson = {
-  slug: "gravity", title: "Gravity", question: "What holds the solar system together?", minutes: 109,
+  slug: "gravity", title: "Gravity", question: "What holds the solar system together?", minutes: 112,
   description: "From Kepler's patterns to Newton's law of gravity, with orbits to launch, the tides, weighing the Earth, and what is still not known.",
   steps: [
     { kind: "read", title: "Dots that wander", body: [
       "Watch the sky for some months and a few of the bright dots do not stay in place among the stars. They drift, slow down, turn back for a while and go on. The Greeks called them wanderers, planets. What path are they really following?",
-      "In 1543 Copernicus argued that the planets, with the Earth among them, all go around the Sun. The strange turning back is then easy to explain. For the outer planets it happens when our own faster planet overtakes a slower one, as a car you pass seems to slide backwards against the hills. The other car never turned around, and neither did the planet. Only your own place changed.",
+      "In 1543 Copernicus argued that the planets, with the Earth among them, all go around the Sun. The strange turning back is then easy to explain. For the outer planets it happens when our own faster planet overtakes a slower one, as a car you pass seems to slide backwards against the hills. The other car never turned around, and neither did the planet. Only your own place changed. In the sketch we follow the blue line and a slower planet the orange one, both to the right. The dotted lines are our view at three moments, and the gold dots are the places among the far stars where we see the planet. There it slides to the left.",
       "But the old picture, with the Earth in the middle, also matched the rough tables of the day. Nobody could tell which was right. If two pictures put a planet a tenth of a degree apart, and your measurement may be wrong by a whole degree, then it fits both, and you can argue for ever.",
       "What was missing was good numbers. From 1576, on a small Danish island, Tycho Brahe and his helpers recorded the places of the planets for some twenty years. The telescope had not been invented. They sighted along instruments taller than a person, and were usually right to about a thirtieth of a degree, the width of a small coin seen from 30 meters. No earlier table came close to that.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2, shows: "Seen from above, we move from left to right and a slower planet moves the same way, half as far. Three lines of sight run from us through the planet to the stars far behind. There the places 1, 2 and 3 come in the opposite order",
+      parts: [
+        ...[-2, 0, 2].map((x): Part => ({ line: [[x, 0], [-x, 4.8]], dash: true, tone: "quiet" })),
+        { arrow: [[-2.9, 0], [3, 0]], tone: "blue", label: "we", side: "right" }, { arrow: [[-1.7, 1.2], [1.9, 1.2]], tone: "orange", label: "slower planet", side: "right" },
+        ...[-2, 0, 2].flatMap((x, i): Part[] => [{ dot: [x, 0], tone: "blue", label: `${i + 1}`, side: "below", size: 1.3 }, { dot: [x / 2, 1.2], tone: "orange", size: 1.3 }, { dot: [-x, 4.8], tone: "gold", label: `${i + 1}`, side: "above", size: 1.3 }]),
+        { arrow: [[1.6, 4.35], [-1.6, 4.35]], dash: true, weight: "thin", tone: "gold", label: "what we see", side: "below" },
+      ],
+    } },
     { kind: "read", title: "Three patterns in the numbers", body: [
       "Johannes Kepler inherited Tycho's numbers and worked on them for years. He found three patterns: one for the shape of the path, one for the speed along it, and one for the time of a whole trip.",
-      "First, a planet's path is an ellipse, with the Sun at one focus. To draw an ellipse, push two pins into a board, lay a loose loop of thread around them, pull it tight with a pencil and go around. Each pin marks a focus. The planet's path is the pencil line, and the Sun is at one of the pins, not in the middle. At the other pin there is nothing.",
-      "The thread keeps one thing the same, its length. So the way from the pencil to one pin and the way to the other always add up to the same number. If the pencil comes nearer to one pin, it goes farther from the other by just as much.",
+      "First, a planet's path is an ellipse, with the Sun at one focus. To draw an ellipse, push two pins into a board, lay a loose loop of thread around them, pull it tight with a pencil and go around. Each pin marks a focus. The Sun is at one of them, not in the middle, and at the other there is nothing.",
+      "The thread keeps one thing the same, its length. The piece that runs between the pins, the dotted line in the sketch, does not change either. So the way from the pencil to one pin and the way to the other, the orange and the purple piece, always add up to the same number. If the pencil comes nearer to one pin, it goes farther from the other by just as much.",
       "Put both pins in one place and you get a circle. Pull them apart, and the oval gets longer and thinner. For most planets the pins would stand so close together that the path looks like a circle whose Sun is a little off center. That is why it took numbers as good as Tycho's to see the ellipse at all.",
-    ] },
+    ], sketch: { kind: "orbit", after: 2, e: 0.55, string: 70, show: ["sun", "path"], labels: { sun: "Sun", empty: "empty pin" }, also: [{ line: "sun~empty:0.2 empty", dash: true, tone: "quiet", name: "string" }, { dot: "planet", label: "pencil", side: "above" }] } },
     { kind: "read", title: "Equal areas in equal times", body: [
       "Second, a planet moves faster when it is nearer the Sun. The exact rule: draw a line from the Sun to the planet, and in equal times that line sweeps over equal areas.",
-      "What does it mean that a line sweeps? Think of a wiper that passes over a car window. Here one end of the wiper is fixed at the Sun and the other end follows the planet, so on the way it gets longer and shorter. In one day it passes over a long thin piece, nearly a triangle. The rule says that today's piece is as large as yesterday's, and as that of any other day.",
+      "What does it mean that a line sweeps? Think of a wiper that passes over a car window. Here one end of the wiper is fixed at the Sun and the other end follows the planet, so on the way it gets longer and shorter. In one day it passes over a long thin piece, nearly a triangle. The rule says that today's piece is as large as yesterday's, and as that of any other day. The sketch shows two such pieces, swept in the same time. The gold one is short and wide, the blue one long and thin, and they are equally large.",
       "Near the Sun the line is short, so the planet must hurry to cover the same area. By how much? The area of a triangle is ½ × base × height. Take as the base the short piece of path covered in one day. Then the height is the distance to the Sun. At half the distance the height is half as large, so the base must be twice as long. The planet goes twice as far in a day.",
       "So distance times speed gives the same number. This is exact at the nearest and at the farthest point, where the planet moves square across the line to the Sun. In between it also moves along the line, and that part of the motion sweeps over nothing.",
-    ] },
+    ], sketch: { kind: "orbit", after: 2, e: 1 / 3, areas: [[-0.05, 0.05], [0.45, 0.55]], show: ["sun", "path", "areas"], labels: { sun: "Sun" } } },
     { kind: "try", title: "Watch it hurry", body: ["This planet starts on the right, too slow for a circle. Run it and watch the speed. Pause at the closest point and multiply distance by speed. Do the same at the start."],
       demo: { module: "orbit", params: { speed: 24, distance: 1 }, sliders: ["speed", "distance"] },
       saw: "The star sits off to one side of the oval. The planet starts at 1 AU (one Earth distance) at 24 km/s, and passes closest at about 0.48 AU at 50 km/s. Both products are 24. At these two points the motion is square across the line to the star, so equal products mean equal areas swept each second." },
@@ -53,8 +78,16 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Look at the change", body: [
       "Newton turned this into a rule. To change the speed of a thing, or the direction it moves in, takes a force. The change goes the way the force points, and twice the force makes twice the change in the same time. Tap a rolling ball on its left side, and it swerves to the right. Tap it harder, and it swerves more.",
-      "So look at the change. At this moment the planet is heading somewhere. With no force on it, it would be found an hour from now straight ahead on that line. It is not there. It is a little to one side, the side where the Sun is. The path of a planet bends toward the Sun. Then the force must pull toward the Sun.",
-    ] },
+      "So look at the change. With no force on it, the planet would be found an hour from now straight ahead, at the end of the dotted line. It is not there. It is a little to one side, the side where the Sun is. The purple arrow is this change. The path of a planet bends toward the Sun. Then the force must pull toward the Sun.",
+    ], sketch: {
+      kind: "free", after: 2, shows: "A planet above the Sun moves to the right. A dotted line shows where it would go with no force. Its path bends down, toward the Sun, and a short arrow leads from the end of the dotted line to the place where it really is",
+      points: { sun: [0, 0], now: [0, 3], ahead: [2.2, 3], real: [2.007, 2.229] }, rough: "An hour is drawn much too long. In a real hour the path bends far less.",
+      parts: [
+        { arc: "sun", r: 3, from: 24, to: 122, tone: "blue", name: "path" }, { thing: "sun", at: "sun", size: 0.8, label: "Sun", side: "right" },
+        { arrow: ["now", "ahead"], dash: true, weight: "thin", tone: "ink", label: "with no force", side: "above" }, { arrow: ["ahead", "ahead~real:0.88"], tone: "purple", label: "change", side: "right" },
+        { dot: "now", tone: "blue", size: 1.6, label: "now", side: "above" }, { dot: "real", tone: "blue", size: 1.3, label: "an hour later", side: "left" },
+      ],
+    } },
     { kind: "ask", question: "A planet goes around the Sun in a circle at a steady speed. Which way is the force on it?", answer: 1, options: [
       { text: "Forward, along its path, to keep it moving", why: "Moving needs no push. With a forward force the planet would speed up." },
       { text: "Sideways, straight toward the Sun", why: "Right. The speed stays the same and only the direction bends, so the force points to the side the path bends to." },
@@ -62,30 +95,69 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Why equal areas mean a pull toward the Sun", body: [
       "A path that bends to the Sun's side tells us roughly where the force points. We can do better than a guess. Kepler's equal areas say that it points exactly at the Sun, and the proof, which is Newton's, uses nothing but triangles.",
-      "It needs one fact about them. The area is ½ × base × height, and any of the three sides may be called the base. The height is how far the third corner is from the line on which the base lies, measured square to that line. Now slide the third corner along, parallel to the base. The triangle leans over more and more, but the height stays the same, and so does the area.",
+      "It needs one fact about them. The area is ½ × base × height, and any of the three sides may be called the base. The height is how far the third corner is from the line on which the base lies, measured square to that line. Now slide the third corner along, parallel to the base, on the dotted line in the sketch. The triangle leans over more and more, but the height stays the same, and so does the area.",
       "We go in three steps: a planet with no force on it, then one that gets a single short tug, and then one that is pulled all the time.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2, shows: "Three triangles on the same base. Their third corners lie side by side on a line parallel to the base, so all three are equally high",
+      points: { A: [0, 0], B: [3, 0], P: [1, 2.4], Q: [3.8, 2.4], R: [6.6, 2.4] },
+      parts: [
+        { line: "A B P", closed: true, fill: true, tone: "gold" }, { line: "A B Q", closed: true, tone: "blue" }, { line: "A B R", closed: true, tone: "purple" },
+        { line: [[0.2, 2.4], [7.4, 2.4]], dash: true, tone: "quiet" }, { arrow: [[1.5, 2.75], [6, 2.75]], weight: "thin", tone: "ink", label: "slide", side: "above" },
+        { line: "A B", weight: "thick", tone: "orange", label: "base", side: "below" }, { span: [[0, 0], [0, 2.4]], away: 14, label: "height" },
+        { dot: "P", tone: "gold" }, { dot: "Q", tone: "blue" }, { dot: "R", tone: "purple" },
+      ],
+    } },
     { kind: "read", title: "First, a planet left alone", body: [
-      "Imagine first a planet with no force on it. It coasts along a straight line and covers the same distance in every tick of the clock, let us say 2 steps. The line passes the Sun at a distance of 3 steps. Draw lines from the Sun to its position at each tick and you get a row of thin triangles. How large are they?",
-      "The bases are the pieces of path. All of them are 2 long, and they lie on one line. The third corner of every triangle is the Sun, and the Sun is at one distance from that line. So every height is 3. The later triangles look longer and thinner, but the area is always ½ × 2 × 3 = 3. Same base, same height, same area.",
+      "Imagine first a planet with no force on it. It coasts along a straight line and covers the same distance in every tick of the clock, let us say 2 steps. The line passes the Sun at a distance of 3 steps. Draw lines from the Sun to its position at each tick and you get a row of triangles, as in the sketch. How large are they?",
+      "The bases are the pieces of path, all 2 long and on one line. The third corner is always the Sun, 3 steps from that line. So every height is 3. The later triangles look longer and thinner, but the area is always ½ × 2 × 3 = 3. Same base, same height, same area.",
       "So even a coasting planet sweeps equal areas. No pull is needed for that. The question is what a pull does to them.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 1, shows: "A planet goes along a straight line above the Sun, 2 steps in each tick. The line is 3 steps away from the Sun. Lines from the Sun to four places make three triangles, each with a base of 2 and the height 3",
+      points: { S: [0, 0], a: [1, 3], b: [3, 3], c: [5, 3], d: [7, 3], foot: [0, 3] },
+      parts: [
+        { line: "S a b", closed: true, fill: true, tone: "gold", weight: "thin" }, { line: "S b c", closed: true, fill: true, tone: "blue", weight: "thin" }, { line: "S c d", closed: true, fill: true, tone: "green", weight: "thin" },
+        { line: "S foot", dash: true, tone: "quiet", is: 3, label: "3", side: "left" }, { line: "foot a", dash: true, tone: "quiet" }, { angle: ["S", "foot", "a"], tone: "quiet" }, { arrow: [[1, 3], [8.2, 3]], tone: "orange" },
+        ...["a b", "b c", "c d"].map((line): Part => ({ line, weight: "none", is: 2, label: "2", side: "above" })),
+        ...["a", "b", "c", "d"].map((dot): Part => ({ dot, tone: "orange", size: 1.2 })), { thing: "sun", at: "S", size: 0.7, label: "Sun", side: "right" },
+      ],
+    } },
     { kind: "work", title: "Then, one tug at the Sun", body: [
       "Now give the planet a short tug at one of the ticks, aimed straight at the Sun. Is the next triangle still as large as the one before?",
-      "We need names for the points. S is the Sun. A is where the planet was one tick earlier, and B is where it gets the tug. C is where it would be one tick later without the tug, and D is where it really is.",
-    ], lines: [
-      { do: "Without the tug, S B C is as large as S A B", why: "This is the coasting planet again. Same base, same height, same area." },
-      { do: "The tug moves the corner from C to D", why: "The old motion alone would bring the planet to C. The tug adds a small motion of its own, in the direction of the tug." },
-      { do: "The shift from C to D is parallel to the line S B", why: "The tug was aimed from B straight at S, and the shift has the direction of the tug.", ask: "Which way does the shift go, compared with the line from B to the Sun?" },
-      { do: "Take S B as the base of S B C and of S B D", why: "Both triangles have this side, the line from the Sun to the place of the tug." },
-      { do: "C and D are equally far from the base", why: "The far corner has slid along a direction parallel to that base, so it is as far from the base as before.", ask: "What has happened to the height, now that C has slid to D?" },
-      { do: "S B D is as large as S B C, and so as large as S A B", why: "Same base, same height. The area has not changed." },
+      "We need names for the points. S is the Sun. A is where the planet was one tick earlier, and B is where it gets the tug. C is where it would be one tick later without the tug. And D, which we draw in a moment, is where it really is.",
+    ], sketch: {
+      kind: "free", shows: "The Sun S below, and a planet that goes from A to B in one tick. Without a tug it would go on to C, just as far. A tug at B, aimed at S, brings it to D instead",
+      points: { S: [0, 0], A: [1, 3], B: [3, 3], C: [5, 3], D: [4.1, 2.1] },
+      parts: [
+        { line: "S A B", closed: true, fill: true, tone: "blue", weight: "thin", name: "SAB" }, { line: "S B C", closed: true, tone: "gold", weight: "thin", dash: true, name: "SBC" }, { line: "S B D", closed: true, fill: true, tone: "gold", weight: "thin", name: "SBD" },
+        { line: [[3.6, 1.6], [5.6, 3.6]], dash: true, tone: "quiet", name: "parallel" }, { line: "S B", weight: "thick", tone: "ink", name: "base" },
+        { arrow: "A B", tone: "blue", name: "path" }, { arrow: "B C", tone: "ink", dash: true, weight: "thin", name: "path, SBC" }, { arrow: "B D", tone: "blue", name: "D" },
+        { arrow: ["B", [2.1, 2.1]], tone: "orange", label: "tug", side: "left", name: "tug" }, { arrow: "C D", tone: "purple", label: "shift", side: "right", name: "shift" },
+        { dot: "A", label: "A", side: "above", name: "A" }, { dot: "B", label: "B", side: "above", name: "B" }, { dot: "C", label: "C", side: "above", name: "C, SBC" }, { dot: "D", label: "D", side: "below", name: "D" },
+        { thing: "sun", at: "S", size: 0.7, label: "S", side: "right", name: "S" },
+      ],
+    }, lines: [
+      { do: "Without the tug, S B C is as large as S A B", why: "This is the coasting planet again. Same base, same height, same area.", point: ["SAB", "SBC"] },
+      { do: "The tug moves the corner from C to D", why: "The old motion alone would bring the planet to C. The tug adds a small motion of its own, in the direction of the tug.", point: ["tug", "+shift", "+D"] },
+      { do: "The shift from C to D is parallel to the line S B", why: "The tug was aimed from B straight at S, and the shift has the direction of the tug.", ask: "Which way does the shift go, compared with the line from B to the Sun?", point: ["shift", "tug", "+base"] },
+      { do: "Take S B as the base of S B C and of S B D", why: "Both triangles have this side, the line from the Sun to the place of the tug.", point: ["base", "SBC", "+SBD"] },
+      { do: "C and D are equally far from the base", why: "The far corner has slid along a direction parallel to that base, the dotted line, so it is as far from the base as before.", ask: "What has happened to the height, now that C has slid to D?", point: ["base", "+parallel", "C", "D"] },
+      { do: "S B D is as large as S B C, and so as large as S A B", why: "Same base, same height. The area has not changed.", point: ["SAB", "SBD"] },
     ], end: "We never asked how hard the tug was. A gentle one and a hard one leave the area alone, as long as they aim at the Sun." },
     { kind: "read", title: "Other tugs, and a pull that never stops", body: [
       "That was a tug at the Sun. Tug the planet in any direction off the line S B, and the area does change. The far corner now moves toward the line or away from it, so the height is different. A tug that is turned forward, along the motion, makes the triangle larger. A tug that is turned backward makes it smaller.",
-      "But the Sun does not tug now and then. It pulls all the time. So cut the time into short ticks, with a small tug at each of them. Every tug at the Sun leaves the next triangle as large as the last one, so all of them are equal. Make the ticks shorter and the tugs smaller, as far as you like. The path with corners turns into a smooth curve, and the areas stay equal all the way.",
+      "But the Sun does not tug now and then. It pulls all the time. So cut the time into short ticks, with a small tug at each of them, the orange arrows in the sketch. Every tug at the Sun leaves the next triangle as large as the last one, so all of them are equal. Make the ticks shorter and the tugs smaller, as far as you like. The path with corners turns into a smooth curve, and the areas stay equal all the way.",
       "One case is left: a push straight away from the Sun. It lies on the same line, so it would keep the areas equal too. But it would bend the path outward, and the planets bend inward. So Kepler's second pattern tells us one clear thing: the force points at the Sun. It says nothing yet about how strong it is.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2, shows: "The path of a planet with corners. At each corner an arrow points at the Sun. Lines from the Sun to the corners make eight triangles: long and thin where the planet is far away, short and wide where it is near, and all equally large",
+      points: { S: [0, 0], a: [3.4, -0.42], b: [3.4, 0.42], c: [3.096, 1.222], d: [2.489, 1.905], e: [1.591, 2.366], f: [0.446, 2.459], g: [-0.801, 1.984], h: [-1.755, 0.78], i: [-1.816, -0.82] },
+      parts: [
+        ...["S a b", "S c d", "S e f", "S g h"].map((line): Part => ({ line, closed: true, fill: true, tone: "gold", weight: "thin" })), ...["S b c", "S d e", "S f g", "S h i"].map((line): Part => ({ line, closed: true, fill: true, tone: "blue", weight: "thin" })),
+        { arrow: "a b c d e f g h i", tone: "ink", name: "path" },
+        // Each tug is as long as the shift it makes in one tick, 3.6 / r².
+        ...([["b", [3.096, 0.382]], ["c", [2.793, 1.103]], ["d", [2.198, 1.683]], ["e", [1.344, 1.998]], ["f", [0.343, 1.891]], ["g", [-0.507, 1.255]], ["h", [-0.863, 0.384]]] satisfies Spot[][]).map((arrow): Part => ({ arrow, tone: "orange", name: "tugs" })),
+        { thing: "sun", at: "S", size: 0.7, label: "Sun", side: "below" },
+      ],
+    } },
     { kind: "try", title: "Tug it yourself", body: ["The Sun is in the lower left corner. The planet goes from left to right. Lines from the Sun meet it at three ticks of the clock and make two triangles. It is tugged at the second tick. First pull straight at the Sun, gently and then hard, and compare the two triangles. Then turn the tug away from the Sun."],
       demo: { plot: "suntug" },
       saw: "A tug straight at the Sun, however hard, leaves the second triangle as large as the first. Turn the tug forward, above zero, and the triangle grows. Turn it back, below zero, and it shrinks. So equal areas are the mark of a pull that points at the Sun." },
@@ -94,14 +166,14 @@ export const LESSON: Lesson = {
       "Take circles, to keep it simple. The real ellipses get their turn at the end. A thing on a circle never comes closer to the center, so does it fall at all? Compare it with where it would be if nothing pulled. Then it would go straight ahead, and that leads away from the circle. In every moment the pull brings it from the straight line back to the circle. That is the fall we mean.",
       "How fast does it fall? Say it moves at speed v on a circle of radius r. In a short time t it would go a distance v t straight ahead. Meanwhile the circle has curved away below that straight line by some small distance d. How big is d?",
     ] },
-    { kind: "work", title: "How far it falls in a short time", body: ["We know the radius r of the circle and the distance v t straight ahead. We want the small distance d between the end of the straight line and the circle."], lines: [
-      { do: "Join the center, the starting point and the end of the straight line", why: "That is a right-angled triangle, because a line that only touches a circle stands square on the radius at that point." },
-      { do: "Short sides: r and v t. Long side: r + d", why: "Walk along the long side, out from the center. After r you cross the circle. Then the gap d is still to go." },
-      { do: "(r + d)² = r² + (v t)²", why: "Pythagoras: the square of the long side is the sum of the squares of the two short sides.", ask: "Which rule connects the three sides of a right-angled triangle?" },
+    { kind: "work", title: "How far it falls in a short time", body: ["We know the radius r of the circle and the distance v t straight ahead. We want the small distance d between the end of the straight line and the circle."], sketch: { kind: "turn", angle: 36, show: ["radius", "ahead", "gap", "long"], rough: "The step ahead is drawn much too long, so that you can see d." }, lines: [
+      { do: "Join the center, the starting point and the end of the straight line", why: "That is a right-angled triangle, because a line that only touches a circle stands square on the radius at that point.", point: ["radius", "ahead", "long"] },
+      { do: "Short sides: r and v t. Long side: r + d", why: "Walk along the long side, out from the center. After r you cross the circle. Then the gap d is still to go.", point: ["radius", "ahead", "gap", "long"] },
+      { do: "(r + d)² = r² + (v t)²", why: "Pythagoras: the square of the long side is the sum of the squares of the two short sides.", ask: "Which rule connects the three sides of a right-angled triangle?", point: ["long", "ahead", "radius"] },
       { do: "r² + 2 r d + d² = r² + (v t)²", why: "Multiply out the left side: r times r, then r times d two times, and d times d." },
       { do: "d² + 2 r d = (v t)²", why: "r² stands on both sides, so r² cancels." },
       { do: "2 r d ≈ (v t)²", why: "For a very short time d is tiny, and d² is far tinier still, so drop it. Try it with r = 100 and v t = 1. Then d is 0.005, so 2 r d is 1, and d² is only 0.000025.", ask: "One of the two pieces on the left hardly counts. Which one?" },
-      { do: "d = (v t)² / 2r", why: "Divide both sides by 2r, and d stands alone." },
+      { do: "d = (v t)² / 2r", why: "Divide both sides by 2r, and d stands alone.", point: ["gap"] },
     ], end: "In words: go twice as far ahead in that moment, and you fall four times as far. On a circle twice as large, which bends more gently, you fall half as far." },
     { kind: "read", title: "From the fall to the acceleration", body: [
       "How far a thing falls depends on how long we watch. What belongs to the pull itself is how quickly it makes the thing gain speed. Call the speed gained each second a. This is an acceleration, and it has nothing to do with the distance a in Kepler's rule.",
@@ -135,18 +207,35 @@ export const LESSON: Lesson = {
       { text: "A quarter as strong", why: "Right. Twice the distance, squared, is 4, so the pull is divided by 4." },
       { text: "The same", why: "Gravity does weaken with distance, though it never quite reaches zero." },
     ] },
-    { kind: "work", title: "Do real orbits say the same?", body: ["Real orbits are ellipses, not circles. Test the rule at the two ends of an ellipse, where the planet is nearest and farthest. Suppose the far end is twice as far from the Sun as the near end."], lines: [
-      { do: "One circle, of radius R, fits both ends", why: "An ellipse looks the same when you turn it half around, and that swaps the two ends. So both are bent equally sharply, and a circle of one and the same radius R fits snugly into either." },
-      { do: "The pull at each end is v² / R", why: "At both ends the motion is square across the line to the Sun. So the pull does nothing but bend the path, and for a short moment the planet runs along that circle." },
-      { do: "At the far end the speed is half as large", why: "Equal areas say that distance times speed is the same at both.", ask: "What do equal areas say about the speed, when the distance is twice as large?" },
-      { do: "At the far end the pull is ½ × ½ = ¼", why: "The speed is squared in v² / R, and R is the same at both ends. A quarter of the pull at twice the distance: that is 1/r² again." },
+    { kind: "work", title: "Do real orbits say the same?", body: ["Real orbits are ellipses, not circles. Test the rule at the two ends of an ellipse, where the planet is nearest and farthest. Suppose the far end is twice as far from the Sun as the near end, as in the sketch."], sketch: {
+      kind: "orbit", e: 1 / 3, show: ["sun", "path"], also: [
+        // For an ellipse 8 long with e = 1/3, the bend at both ends has the radius 8/9 of its half length.
+        { circle: [0.889, 0], r: 3.556, dash: true, tone: "gold", name: "circle" }, { circle: [1.778, 0], r: 3.556, dash: true, tone: "gold", name: "circle" },
+        { line: [[0.889, 0], [-1.397, 2.724]], tone: "gold", weight: "thin", label: "R", side: "below", name: "circle" }, { line: [[1.778, 0], [4.064, 2.724]], tone: "gold", weight: "thin", label: "R", side: "below", name: "circle" },
+        { dot: [-2.667, 0], tone: "blue", size: 1.1, label: "near", side: "left", name: "ends" }, { dot: [5.333, 0], tone: "blue", size: 1.1, label: "far", side: "right", name: "ends" },
+        { arrow: [[-2.667, 0], [-2.667, -2.4]], tone: "blue", label: "v", side: "left", name: "near speed" }, { arrow: [[5.333, 0], [5.333, 1.2]], tone: "blue", label: "½ v", side: "right", name: "far speed" },
+        { arrow: [[-2.667, 0], [-0.667, 0]], tone: "orange", label: "1", side: "below", name: "near pull" }, { arrow: [[5.333, 0], [4.833, 0]], tone: "orange", name: "far pull" }, { text: "¼", at: [4.75, -0.5], tone: "orange", name: "far pull" },
+      ],
+    }, lines: [
+      { do: "One circle, of radius R, fits both ends", why: "An ellipse looks the same when you turn it half around, and that swaps the two ends. So both are bent equally sharply, and a circle of one and the same radius R fits snugly into either.", point: ["+circle", "path"] },
+      { do: "The pull at each end is v² / R", why: "At both ends the motion is square across the line to the Sun. So the pull does nothing but bend the path, and for a short moment the planet runs along that circle. Let us call the pull at the near end 1.", point: ["+near pull", "circle", "ends"] },
+      { do: "At the far end the speed is half as large", why: "Equal areas say that distance times speed is the same at both.", ask: "What do equal areas say about the speed, when the distance is twice as large?", point: ["+near speed", "+far speed", "ends"] },
+      { do: "At the far end the pull is ½ × ½ = ¼", why: "The speed is squared in v² / R, and R is the same at both ends. A quarter of the pull at twice the distance: that is 1/r² again.", point: ["near pull", "+far pull", "ends"] },
       { do: "(50 / 24)² = 4.3 and (1 / 0.48)² = 4.3", why: "The planet in the first experiment agrees. It went at 24 km/s at 1 AU and at 50 km/s at 0.48 AU. The first number says how much harder the pull was at the near end, and the second is what 1/r² asks for." },
     ], end: "What about all the places in between? That takes a little more mathematics than we have yet. The lesson “Newton's laws of motion” works it out, from the ellipse to 1/r² and back again." },
     { kind: "read", title: "Is it the same thing that pulls an apple?", body: [
       "The Earth pulls down apples. It also has something going around it, the Moon. You know now that the Moon falls too, from the straight line back to its circle. Could one pull do both? This was Newton's great step, and the best part is that it can be tested with a little arithmetic.",
-      "First the two distances. An apple is one Earth radius from the center of the Earth, about 6,400 km. The Moon is 384,000 km from it, and 384,000 / 6,400 is 60. So the Moon is about 60 radii away.",
+      "First the two distances. An apple is one Earth radius from the center of the Earth, about 6,400 km. The Moon is 384,000 km from it, and 384,000 / 6,400 is 60. So the Moon is about 60 radii away. At the bottom of the sketch all sizes are true. The circle above is the Earth under a magnifying glass.",
       "Can we count from the center, when some of the Earth is right under our feet? For a round ball, yes: it pulls as if all its matter were at the center. Newton proved it, and we will too, in the lesson “Work and stored energy”.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2, shows: "The Earth and the Moon at their true sizes, 60 Earth radii apart: a dot, a speck, and much empty space. Above, the Earth is drawn again, enlarged, with an apple at its surface, one radius from the center",
+      parts: [
+        { line: [[-0.78, 0.63], [17, 22.65]], dash: true, tone: "quiet" }, { line: [[0.33, -0.94], [27, 8.5]], dash: true, tone: "quiet" },
+        { circle: [24, 17], r: 9, fill: true, tone: "blue", name: "Earth" }, { dot: [24, 17], tone: "blue" }, { line: [[24, 17], [24, 26]], tone: "orange", name: "1 radius" }, { span: [[24, 17], [24, 26]], away: -64, tone: "orange", label: "1 radius" },
+        { dot: [24, 26.9], tone: "orange", size: 1.3, label: "apple", side: "above" },
+        { dot: [0, 0], tone: "blue", size: 1.15, label: "Earth", side: "below" }, { dot: [60, 0], tone: "ink", size: 0.31, label: "Moon", side: "above" }, { line: [[1.5, 0], [59.5, 0]], dash: true, tone: "orange", label: "60 radii", side: "above" },
+      ],
+    } },
     { kind: "read", title: "What the Moon ought to do", body: [
       "If the pull falls off as the distance squared, it should be 60 × 60 = 3,600 times weaker out there.",
       "How could we see that? By how far a thing falls in its first second. From rest that is ½ a t², so with a pull 3,600 times weaker the fall is 3,600 times shorter.",
@@ -162,10 +251,17 @@ export const LESSON: Lesson = {
     { kind: "read", title: "The law", body: [
       "Then Newton made it bolder. Not only the Sun and the Earth. Every piece of matter in the universe pulls on every other piece:",
       "F = G m₁ m₂ / r²",
-      "F is the force on each of the two, in newtons. m₁ and m₂ are their masses, in kilograms, and r is the distance between them, counted from center to center if they are round. G is one fixed number, the same everywhere. In words: the pull grows with both masses and falls as the square of the distance.",
+      "F is the force on each of the two, in newtons: two arrows of the same length in the sketch. m₁ and m₂ are their masses, in kilograms, and r is the distance between them, counted from center to center if they are round. G is one fixed number, the same everywhere. In words: the pull grows with both masses and falls as the square of the distance.",
       "Try it. Make both bodies twice as heavy, and the force is 2 × 2 = 4 times as large. Now move them twice as far apart. That makes it 4 times smaller, and we are back at the force we began with.",
       "Why do we need G? The masses and the distance only tell how the force changes. G tells how much force there is in the first place. Nobody can work it out by thinking. It has to be measured, and we will come to that.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 3, shows: "A large ball and a small ball. Each is pulled toward the other, and the two arrows are equally long. The distance r runs from the middle of one ball to the middle of the other",
+      parts: [
+        { circle: [0, 0], r: 1.1, fill: true, tone: "blue", label: "m₁", side: "above" }, { circle: [6, 0], r: 0.65, fill: true, tone: "gold", label: "m₂", side: "above" },
+        { line: [[0, 0], [0, -1.7]], dash: true, tone: "quiet" }, { line: [[6, 0], [6, -1.7]], dash: true, tone: "quiet" }, { span: [[0, -1.7], [6, -1.7]], label: "r" },
+        { arrow: [[0, 0], [2.3, 0]], tone: "orange", label: "F", side: "above" }, { arrow: [[6, 0], [3.7, 0]], tone: "orange", label: "F", side: "above" }, { dot: [0, 0] }, { dot: [6, 0] },
+      ],
+    } },
     { kind: "read", title: "Why both masses?", body: [
       "The part with 1/r² came out of Kepler's numbers. But why do the masses stand in the law, and why are they multiplied?",
       "Without air all things fall equally fast, and a thing with twice the mass needs twice the force for that. So the pull on a thing must grow with its own mass, m₁. But the pull goes both ways, equally hard: the Earth pulls the apple, and the apple pulls the Earth with the same force. (The lesson on momentum shows why. We do not see the Earth move, because that force does very little to so large a mass.) So nothing marks one of the two as the puller. Swap the names of the Earth and the apple, and the force is the same. It must grow with m₂ in just the same way.",
@@ -173,13 +269,24 @@ export const LESSON: Lesson = {
       "Put that together with the rule that a force changes motion, and the planets' paths follow by calculation. All three of Kepler's patterns come out, as the lesson “Newton's laws of motion” will show. So does something Kepler did not have: a thing moving fast enough does not come back at all, because the pull fades before it has used up all the speed.",
     ] },
     { kind: "work", title: "How fast must you throw a stone?", body: [
-      "Throw a stone sideways and it curves down to the ground. Throw it harder and it lands farther off. But the Earth is round, so the ground curves away too. What if the ground curved away just as fast as the stone falls? Let us find the speed for that, on an Earth with no air.",
-    ], lines: [
-      { do: "In one second a stone falls 4.9 m", why: "The same as the apple. Moving sideways does not change that, because the pull is the same." },
-      { do: "In one second the ground must also drop by 4.9 m", why: "Then the stone is as high above the ground as it was, and the next second begins just like the first." },
-      { do: "(v t)² = 2 r d", why: "We know how far a circle curves away below a straight line: d = (v t)² / 2r. Multiply both sides by 2r, because now we know d and want to know v t." },
+      "Throw a stone sideways and it curves down to the ground. Throw it harder and it lands farther off. The gold lines in the sketch are two such throws. But the Earth is round, so the ground curves away too. What if the ground curved away just as fast as the stone falls? Let us find the speed for that, on an Earth with no air.",
+    ], sketch: {
+      kind: "free", shows: "The round Earth with a high mountain. Two stones thrown sideways from its top curve down to the ground, the faster one farther off. A third path runs once around the Earth and stays at the same height",
+      points: { C: [0, 0], top: [0, 1.16], ahead: [0.906, 1.16], there: [0.714, 0.914] }, rough: "Everything but the Earth is drawn much too large.",
+      parts: [
+        { circle: "C", r: 1, fill: true, tone: "blue", name: "ground", label: "Earth" }, { line: [[-0.14, 0.99], "top", [0.14, 0.99]], closed: true, fill: true, tone: "green", weight: "thin", name: "mountain" },
+        // Paths with half and 0.72 of the speed that is needed for the circle.
+        { line: ["top", [0.043, 1.157], [0.086, 1.147], [0.128, 1.131], [0.17, 1.108], [0.21, 1.079], [0.25, 1.042], [0.287, 0.998], [0.322, 0.947]], smooth: true, tone: "gold", name: "throws" },
+        { line: ["top", [0.078, 1.155], [0.156, 1.14], [0.232, 1.114], [0.305, 1.078], [0.376, 1.032], [0.443, 0.975], [0.505, 0.907], [0.561, 0.828]], smooth: true, tone: "gold", name: "throws" },
+        { circle: "C", r: 1.16, tone: "orange", name: "orbit" }, { arc: "C", r: 1.16, from: 200, to: 140, tip: true, weight: "normal", tone: "orange", name: "orbit" },
+        { arrow: ["top", "ahead"], dash: true, weight: "thin", tone: "ink", label: "v t", side: "above", name: "ahead" }, { arrow: ["ahead", "there"], tone: "purple", label: "4.9 m", side: "right", name: "fall" },
+      ],
+    }, lines: [
+      { do: "In one second a stone falls 4.9 m", why: "The same as the apple. Moving sideways does not change that, because the pull is the same. So after a second it is 4.9 m below the straight line on which it set out.", point: ["+ahead", "+fall"] },
+      { do: "In one second the ground must also drop by 4.9 m", why: "Then the stone is as high above the ground as it was, and the next second begins just like the first. Second after second it goes on around the orange circle.", point: ["+orbit", "ground", "fall"] },
+      { do: "(v t)² = 2 r d", why: "We know how far a circle curves away below a straight line: d = (v t)² / 2r. Multiply both sides by 2r, because now we know d and want to know v t.", point: ["ahead", "fall"] },
       { do: "(v t)² = 2 × 6,370 × 0.0049 = 62.4", why: "r is the radius of the Earth, 6,370 km. And 4.9 m is 0.0049 km. Both must be in the same unit." },
-      { do: "v t = √62.4 = 7.9 km", why: "This is how far the stone must go in one second." },
+      { do: "v t = √62.4 = 7.9 km", why: "This is how far the stone must go in one second.", point: ["ahead", "orbit"] },
     ], end: "In one second a stone falls 4.9 m, and the ground drops by 4.9 m over about 7.9 km. So at 7.9 km/s, with no air, the stone falls forever and never gets lower. That is what an orbit is." },
     { kind: "try", title: "Falling without landing", body: ["The stone has its own right speed near the Earth, and a planet near a star has one too. Now launch this planet at different speeds. Find one that dives, one that circles and one that never returns."],
       demo: { module: "orbit", params: { speed: 24, distance: 1 }, sliders: ["speed", "starMass"] },
@@ -200,15 +307,34 @@ export const LESSON: Lesson = {
       "So the whole Earth is falling toward the Moon all the time, as the Moon falls toward it.",
     ] },
     { kind: "read", title: "Pulled apart by falling", body: [
-      "Compare three things that all fall toward the Moon: the water on the side that faces it, the middle of the Earth, and the water on the far side.",
+      "Compare three things that all fall toward the Moon: the water on the side that faces it, the middle of the Earth, and the water on the far side. The three arrows in the sketch are the Moon's pull on each of them.",
       "The water facing the Moon is nearer to it, so it is pulled harder than the Earth as a whole. It runs ahead a little. The water on the far side is farther away and is pulled less, so it is left behind a little. Think of three runners in a row, the fastest in front and the slowest at the back. Seen from the one in the middle, the others move away on both sides, though all three run the same way.",
-      "Either way the water is stretched away from the Earth's center. That gives two bulges, and as the Earth turns, a coast passes through both. That would make 12 hours from one to the next. It is a little more, because in the meantime the Moon has moved on along its own circle, and the coast must catch up with it.",
-    ] },
+      "Either way the water is stretched away from the Earth's center. That gives two bulges, the blue water in the sketch, and as the Earth turns, a coast passes through both. That would make 12 hours from one to the next. It is a little more, because in the meantime the Moon has moved on along its own circle, and the coast must catch up with it.",
+    ], sketch: {
+      kind: "free", after: 1, shows: "The Earth with the Moon to its right. Three arrows point at the Moon. The one from the near side is the longest, the one from the middle is shorter, and the one from the far side is the shortest. The water around the Earth bulges out toward the Moon and away from it",
+      rough: "The Moon belongs fifteen times as far away, and the water is drawn much too high.",
+      parts: [
+        // With the Moon 4 radii from the middle the pulls are as 1/3², 1/4² and 1/5².
+        { circle: [0, 0], r: [1.45, 1.09], fill: true, tone: "blue", name: "water" }, { circle: [0, 0], r: 1, fill: true, tone: "green", name: "Earth" }, { thing: "moon", at: [4, 0], size: 0.54, label: "Moon", side: "above" },
+        { arrow: [[1, 0], [2.33, 0]], tone: "orange", name: "near" }, { arrow: [[0, 0], [0.75, 0]], tone: "orange", name: "middle" }, { arrow: [[-1, 0], [-0.52, 0]], tone: "orange", name: "far" },
+        { text: "most", at: [1.95, 0.25], tone: "orange", name: "near" }, { text: "least", at: [-0.53, 0.27], tone: "orange", name: "far" },
+        { dot: [1, 0] }, { dot: [0, 0] }, { dot: [-1, 0] },
+      ],
+    } },
     { kind: "read", title: "A weak pull that moves a sea", body: [
-      "What moves the water is only a difference: the Moon's pull on the water, less its pull on the Earth as a whole. Do not picture the Moon lifting the sea. The leftover pull is about ten million times weaker than the Earth's own. In the middle of a bulge it points straight up, against the full weight of the water, and does next to nothing.",
-      "But farther out on the round Earth it slants, so it also has a part along the surface. Against that part the Earth's own pull does nothing, because it points straight down. It is as if the sea lay on a floor tilted by a hair. And that slowly drags water from all over an ocean toward the two bulges.",
+      "What moves the water is only a difference: the Moon's pull on the water, less its pull on the Earth as a whole. Do not picture the Moon lifting the sea. The leftover pull is about ten million times weaker than the Earth's own. The orange arrows in the sketch show it. In the middle of a bulge it points straight up, against the full weight of the water, and does next to nothing.",
+      "But farther out on the round Earth it slants. So besides the part that points up, the gold arrow, it also has a part along the surface, the purple one. Against that part the Earth's own pull does nothing, because it points straight down. It is as if the sea lay on a floor tilted by a hair. And that slowly drags water from all over an ocean toward the two bulges.",
       "Real tides also slosh in their basins, so their timing and height depend on the shape of the coast.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 1, shows: "The Earth, with the Moon far off to the right. The leftover pull is drawn at places all around. At the near side and the far side it points straight outward. In between it slants toward the bulges. At one place it is split into a part that points up and a part along the surface",
+      parts: [
+        { circle: [0, 0], r: [1.26, 1.07], fill: true, tone: "blue", weight: "thin", name: "water" }, { circle: [0, 0], r: 1, fill: true, tone: "green", name: "Earth" },
+        // The leftover at an angle a off the line to the Moon is 2 cos a along that line and sin a back toward it.
+        ...[0, 145, 180, 215, 325].map((a) => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)]).map(([x, y]): Part => ({ arrow: [[x, y], [1.9 * x, 0.55 * y]], tone: "orange", weight: "thin", name: "leftover" })),
+        { line: [[1.193, 0.835], [1.556, 0.315], [1.183, 0.054]], dash: true, tone: "quiet" }, { arrow: [[0.819, 0.574], [1.193, 0.835]], tone: "gold", name: "up" }, { text: "up", at: [1.02, 1.03], tone: "gold", name: "up" }, { arrow: [[0.819, 0.574], [1.183, 0.054]], tone: "purple", label: "along", side: "left" },
+        { arrow: [[0.819, 0.574], [1.556, 0.315]], tone: "orange" }, { arrow: [[2.15, 0], [2.8, 0]], dash: true, weight: "thin", tone: "ink", label: "to the\nMoon", side: "above" },
+      ],
+    } },
     { kind: "try", title: "Only the difference counts", body: ["The graph runs along a line through the Earth that points at the Moon. It shows how much the Moon's pull differs from its pull at the Earth's center. Above zero is toward the Moon, below zero is away from it. Bring the Moon closer."],
       demo: { plot: "tidalpull" },
       saw: "The near side has extra pull and the far side has too little, by nearly the same amount, about one millionth of 1 m/s². The effect grows fast as the Moon comes closer. Compare 520 with 260: at half the distance it is about 8 times as strong, not 4. That is why the Sun, whose pull on us is about 180 times the Moon's, raises tides less than half as high." },
@@ -232,13 +358,26 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Jupiter's moons obey too", body: [
       "Jupiter's moons follow the law too. Ganymede is 2.54 times as far from Jupiter as Io, or 2.538 if we take one more digit. Years and Earth distances will not do here, because Jupiter pulls more weakly than the Sun, and the fixed number in front of a³ is another one. But count in Io's distance and Io's time, as we counted in those of the Earth before, and T² = a³ holds again. 2.538 × 2.538 × 2.538 is 16.35, and the square root of that is 4.04. So it should take 4.04 times as long to go around, and it does: 7.15 days against 1.77.",
       "Again and again Io slips into Jupiter's shadow, as regularly as a clock strikes. But these moons once seemed to run early when Jupiter was near us and late when it was far. Why should a moon care where the Earth is?",
-      "In 1676 Ole Rømer trusted the regular clock and blamed the messenger. We only see what happens there when its light arrives. Light needs time to reach us, up to 17 minutes more when Jupiter is on the far side of the Sun, because then it has to cross the whole orbit of the Earth as well. (That is 300 million km, and light covers 300,000 km in each second.) That was the first sign that light has a speed.",
-    ] },
+      "In 1676 Ole Rømer trusted the regular clock and blamed the messenger. We only see what happens there when its light arrives. Light needs time to reach us, up to 17 minutes more when Jupiter is on the far side of the Sun, because then it has to cross the whole orbit of the Earth as well, the blue circle in the sketch. (That is 300 million km, and light covers 300,000 km in each second.) That was the first sign that light has a speed.",
+    ], sketch: {
+      kind: "free", after: 3, shows: "The Sun in the middle of the round orbit of the Earth, and Jupiter far to the right, 5.2 times as far from the Sun as we are. Light runs from Jupiter to the near side of the orbit, and on across it to the far side",
+      points: { sun: [0, 0], jupiter: [5.2, 0], near: [0.985, 0.174], far: [-0.94, 0.342] },
+      parts: [
+        { circle: "sun", r: 1, tone: "blue", name: "orbit" }, { thing: "sun", at: "sun", size: 0.32, label: "Sun", side: "below" },
+        { arrow: ["jupiter", "near"], tone: "gold", name: "light", label: "light", side: "above" }, { arrow: [[0.75, 0.196], [-0.82, 0.332]], tone: "gold", dash: true, weight: "thin", name: "light" },
+        { dot: "near", tone: "blue", size: 1.6, label: "near", side: "above" }, { dot: "far", tone: "blue", size: 1.6, label: "far", side: "above" }, { dot: "jupiter", tone: "orange", size: 2.4, label: "Jupiter", side: "below" },
+        { span: [[-1, -1.35], [1, -1.35]], label: "300 million km", side: "below" },
+      ],
+    } },
     { kind: "read", title: "A planet nobody had seen", body: [
       "If everything pulls on everything, the planets must also tug on each other, and their ellipses cannot be perfect. They are not, by just the amounts the law gives. But by the 1840s Uranus had drifted off the calculated path. Was the law wrong?",
-      "John Couch Adams and Urbain Le Verrier each supposed instead that an unseen planet was tugging on it, and worked out where it had to be. How can one do that? A planet ahead of Uranus pulls it forward, so Uranus gets ahead of its timetable. Once Uranus has overtaken it, the same planet pulls it back, and Uranus falls behind. So the small errors, year by year, tell where the unseen planet was, and when.",
+      "John Couch Adams and Urbain Le Verrier each supposed instead that an unseen planet was tugging on it, and worked out where it had to be. How can one do that? A planet ahead of Uranus pulls it forward, so Uranus gets ahead of its timetable. Once Uranus has overtaken it, the same planet pulls it back, and Uranus falls behind. In the sketch the unseen planet is purple, and the orange arrow is its pull. So the small errors, year by year, tell where the unseen planet was, and when.",
       "In 1846 astronomers in Berlin pointed a telescope there, and within an hour found Neptune, less than one degree from Le Verrier's spot.",
-    ] },
+    ], sketch: {
+      kind: "pair", after: 2, names: ["Pulled forward", "Pulled back"],
+      left: { kind: "free", shows: "Uranus runs to the right on the inner of two orbits around the Sun. On the outer one an unseen planet is ahead of it, so its pull points forward", parts: tugOnUranus(1) },
+      right: { kind: "free", shows: "Now Uranus has overtaken the unseen planet, which is behind it, so the pull points back", parts: tugOnUranus(-1) },
+    } },
     { kind: "work", title: "The number that was missing", body: [
       "One number was still missing: how big is G? Can we not get it from an apple? We know its weight, and the law says where that weight comes from.",
       "Let m be the mass of the apple, M the mass of the Earth and R its radius. The trick is to write down the weight of the apple in two ways.",
@@ -251,11 +390,19 @@ export const LESSON: Lesson = {
     ], end: "So the apple only tells us G times the mass of the Earth. A strong G with a light Earth would drop it just as fast as a weak G with a heavy Earth. To get G alone, we need the pull between two masses that we already know." },
     { kind: "read", title: "Weighing the Earth in a shed", body: [
       "That pull is tiny. Two people standing a meter apart attract each other with about the weight of one grain of sand.",
-      "In 1798 Henry Cavendish measured it. He hung a rod by a long thin wire, with a small lead ball at each end. A thin wire twists under a very slight force. He brought two large lead balls close to the small ones and watched, from outside the room with a telescope, how far the rod turned. (Inside, the warmth of his body would have stirred the air, and that pushes harder than the lead.)",
+      "In 1798 Henry Cavendish measured it. He hung a rod by a long thin wire, with a small lead ball at each end. A thin wire twists under a very slight force. He brought two large lead balls close to the small ones, on opposite sides as in the sketch, so that both pulls turn the rod the same way. And he watched, from outside the room with a telescope, how far the rod turned. (Inside, the warmth of his body would have stirred the air, and that pushes harder than the lead.)",
       "Knowing how hard it is to twist the wire, he knew the force. He found that out by letting the rod swing to and fro: a stiff wire turns it back quickly, a soft one slowly. In modern numbers:",
       "G = 6.67 × 10⁻¹¹ N m² / kg²",
       "This means that two masses of 1 kg, 1 meter apart, pull on each other with 0.0000000000667 newtons. A newton is about the weight of an apple. (The units only do a job: multiply by kg × kg and divide by m², as the law says, and newtons are left.) The pull is so slight that even today G is known to only about four or five figures, fewer than almost any other basic constant.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2, shows: "A level rod hangs from the ceiling by a long wire. At each end is a small ball. A large ball lies beside each of them, behind it on the right and in front of it on the left, and pulls it with a small arrow. A dotted circle around the wire shows where the small balls can move",
+      view: { turn: 18, lift: 28 }, points: { top: [0, 0, 2.9], middle: [0, 0, 0], left: [-2.2, 0, 0], right: [2.2, 0, 0], L: [-2.2, -1.5, 0], R: [2.2, 1.5, 0] },
+      parts: [
+        { line: [[-0.7, -0.6, 2.9], [0.7, -0.6, 2.9], [0.7, 0.6, 2.9], [-0.7, 0.6, 2.9]], closed: true, fill: true, tone: "ink", weight: "thin", name: "ceiling" }, { circle: "middle", r: 2.2, around: [0, 0, 1], dash: true, tone: "quiet", name: "circle" }, { line: "top middle", weight: "thin", label: "wire", side: "right" }, 
+        { dot: "R", tone: "gold", size: 4.4, name: "large" }, { line: "left right", weight: "thick", tone: "ink", name: "rod" }, { arrow: ["right", [2.2, 0.8, 0]], tone: "orange", label: "pull", side: "left" },
+        { dot: "left", tone: "blue", size: 1.9, name: "small" }, { dot: "right", tone: "blue", size: 1.9, name: "small" }, { dot: "L", tone: "gold", size: 4.4, name: "large" }, { arrow: ["left", [-2.2, -0.8, 0]], tone: "orange", label: "pull", side: "right" },
+      ],
+    } },
     { kind: "read", title: "And now, the mass of the Earth", body: [
       "And now we can weigh the Earth. The apple gave us g R² = G M, and Cavendish gave us G. Divide both sides by G, and M stands alone:",
       "M = g R² / G",
@@ -265,21 +412,36 @@ export const LESSON: Lesson = {
     { kind: "work", title: "Work one through: your weight on Mars", body: [
       "Your weight on any world is G M m / R². Take a trip to Mars. G stays the same and so does your own mass m. Only M and R change, so we need not put in all the numbers again. It is enough to compare.",
       "Mars has 0.107 of the Earth's mass and 0.53 of the Earth's radius. You weigh 600 N here. What do you weigh there?",
-    ], lines: [
-      { do: "Less mass: 0.107 times your weight", why: "M stands on top in the formula, so your weight goes in step with it. That alone would leave you 0.107 of your weight." },
-      { do: "Smaller world: 1 / 0.53² = 1 / 0.281 = 3.56 times your weight", why: "But Mars is also smaller, so you stand closer to its center, and closer means a stronger pull. R stands below and is squared. Dividing by a number smaller than 1 gives more.", ask: "Mars is smaller than the Earth. Does that make you heavier or lighter?" },
+    ], sketch: {
+      kind: "free", shows: "The Earth, and beside it Mars, which is 0.53 times as wide. A person stands on top of each, and an arrow for the weight points at the center of the world below. The arrow on Mars is much shorter", rough: "The people are drawn much too large.",
+      parts: [
+        { circle: [0, 0], r: 1, fill: true, tone: "blue", name: "Earth" }, { circle: [2.35, 0], r: 0.53, fill: true, tone: "gold", name: "Mars" }, { text: "Earth", at: [0, -1.18], name: "Earth" }, { text: "Mars", at: [2.35, -0.71], name: "Mars" },
+        { line: [[0, 0], [0.94, -0.342]], tone: "ink", label: "R", side: "below", name: "Earth radius" }, { line: [[2.35, 0], [2.848, -0.181]], tone: "ink", name: "Mars radius" }, { text: "0.53 R", at: [3.27, -0.25], name: "Mars radius" },
+        { thing: "person", at: [0, 1], size: 0.32 }, { thing: "person", at: [2.35, 0.53], size: 0.32 },
+        { arrow: [[0, 1], [0, 0.1]], tone: "orange", label: "600 N", side: "left", name: "Earth weight" }, { arrow: [[2.35, 0.53], [2.35, 0.188]], tone: "orange", name: "Mars weight" }, { text: "228 N", at: [2.92, 0.72], tone: "orange", name: "Mars weight" },
+      ],
+    }, lines: [
+      { do: "Less mass: 0.107 times your weight", why: "M stands on top in the formula, so your weight goes in step with it. That alone would leave you 0.107 of your weight.", point: ["Mars", "Earth weight"] },
+      { do: "Smaller world: 1 / 0.53² = 1 / 0.281 = 3.56 times your weight", why: "But Mars is also smaller, so you stand closer to its center, and closer means a stronger pull. R stands below and is squared. Dividing by a number smaller than 1 gives more.", ask: "Mars is smaller than the Earth. Does that make you heavier or lighter?", point: ["Earth radius", "Mars radius"] },
       { do: "Together: 0.107 × 3.56 = 0.38", why: "Both are factors in one formula, so we multiply them." },
-      { do: "0.38 × 600 N = 228 N", why: "Your weight here times 0.38." },
+      { do: "0.38 × 600 N = 228 N", why: "Your weight here times 0.38.", point: ["Earth weight", "+Mars weight"] },
     ], end: "If you weigh 600 N here, you weigh about 230 N there. Your mass has not changed on the way. Only the pull on it has." },
     { kind: "number", question: "The Moon has 1/81 of the Earth's mass and 0.27 of its radius. You weigh 600 N on the Earth. What would you weigh on the Moon?", answer: 101.6, unit: "N", hint: "81 times less mass divides your weight by 81. Being nearer to the center helps: divide by 0.27².", why: "600 / 81 is 7.4. Dividing by 0.27², which is 0.073, gives about 102 N, one sixth of your weight here." },
     { kind: "read", title: "Does it work among the stars?", body: [
       "Many stars come in pairs. Through a telescope you can follow, over the years, one circling the other in an ellipse, sweeping equal areas. The equal areas say that the pull points from star to star. And an ellipse with the other star at a focus is just what a pull of 1/r² gives. So the same law holds there.",
       "Gravity also gathers hundreds of thousands of stars into round swarms, and hundreds of billions into galaxies such as ours. New stars form when a cloud of gas is pulled together by its own weight and heats up as it falls in. It heats up because falling atoms gain speed, and faster atoms are what heat is.",
     ] },
-    { kind: "work", title: "Galaxies that turn too fast", body: ["Here we must be honest. Galaxies turn too fast for the matter we can see. Too fast compared with what?"], lines: [
+    { kind: "work", title: "Galaxies that turn too fast", body: ["Here we must be honest. Galaxies turn too fast for the matter we can see. Too fast compared with what? The graph shows how fast stars go around, from the middle of a galaxy outward."], sketch: {
+      kind: "curves", x: [0, 10], y: [0, 1.25], names: ["distance from the middle", "speed"],
+      curves: [
+        // Expected: the pull of matter that is packed into the middle. Measured: with more matter that reaches far out.
+        { of: "sqrt(1.82 (1 - exp(-x^2 / 2)) / x + 0.7 x^2 / (x^2 + 9))", from: 0.02, name: "measured", tone: "orange" }, { of: "sqrt(1.82 (1 - exp(-x^2 / 2)) / x)", from: 0.02, name: "expected", tone: "blue", dash: true },
+      ],
+      also: [{ text: "measured", at: [7.8, 1.07], tone: "orange", name: "measured" }, { text: "expected", at: [7.8, 0.63], tone: "blue", name: "expected" }],
+    }, lines: [
       { do: "Planets: the farther out, the slower", why: "Nearly all the mass is in the Sun, in the middle. We found that v² then goes as 1/r. Four times as far out, half the speed." },
-      { do: "Expected in a galaxy: outer stars slower and slower", why: "Most of the light comes from the middle. If most of the matter were there as well, the outer stars would go around it like planets around the Sun.", ask: "Most of a galaxy's light comes from its middle. How should its outer stars move?" },
-      { do: "Measured: about as fast as the stars farther in", why: "At that speed they should fly off, by Newton's law or by Einstein's, unless something more is pulling." },
+      { do: "Expected in a galaxy: outer stars slower and slower", why: "Most of the light comes from the middle. If most of the matter were there as well, the outer stars would go around it like planets around the Sun.", ask: "Most of a galaxy's light comes from its middle. How should its outer stars move?", point: ["+expected"] },
+      { do: "Measured: about as fast as the stars farther in", why: "At that speed they should fly off, by Newton's law or by Einstein's, unless something more is pulling.", point: ["measured", "expected"] },
     ], end: "Most physicists think there is a large amount of matter that gives no light, and call it dark matter. Nobody has yet caught a piece of it, and a few ask instead whether the law itself changes at such sizes." },
     { kind: "read", title: "A strange coincidence", body: [
       "Mass does two jobs. It decides how hard gravity pulls on a thing. It also decides how hard the thing is to get moving, which is called inertia. Why should these be the same number? A heavy stone is pulled ten times as hard as a light one, and is ten times as hard to move, so the two fall side by side.",
@@ -298,10 +460,18 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "But what is it?", body: [
       "The law tells us how strong the pull is, and nothing about how the Sun manages it across empty space. Newton was asked, and answered that he did not know and would not guess in print. Has anyone since found some machinery underneath?",
-      "Here is a clever try, worked out by Georges-Louis Le Sage in the 1700s. Suppose space is full of tiny particles flying fast in all directions, hitting everything. Normally the hits balance, as many from the left as from the right. But the Sun would block some, so on the side facing the Sun the Earth is hit less, and it gets pushed toward the Sun.",
+      "Here is a clever try, worked out by Georges-Louis Le Sage in the 1700s. Suppose space is full of tiny particles flying fast in all directions, hitting everything. Normally the hits balance, as many from the left as from the right. But the Sun would block some, so on the side facing the Sun the Earth is hit less, and it gets pushed toward the Sun, along the orange arrow.",
       "And the shadow does weaken as the square of the distance. Seen from twice as far, the Sun looks half as wide and half as tall. So it covers a quarter as much of the sky, and blocks a quarter as many particles.",
       "No mysterious pull, only bumps. But the Earth is moving through this rain at 30 km/s. Can you see what is wrong?",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2, shows: "The Earth is hit by particles from all sides, drawn as thin arrows. On the left stands the Sun, and the particles from that side stop at it. Between the two lies an empty shadow. A thick arrow shows that the Earth is pushed toward the Sun",
+      parts: [
+        { line: [[0, 0.98], [4, 0.45], [4, -0.45], [0, -0.98]], closed: true, fill: true, tone: "purple", weight: "none", name: "shadow" }, { text: "shadow", at: [1.95, 0.42], tone: "purple", name: "shadow" },
+        ...[0, 45, 90, 135, 225, 270, 315].map((a) => [Math.cos((a * Math.PI) / 180), Math.sin((a * Math.PI) / 180)]).map(([x, y]): Part => ({ arrow: [[4 + 1.75 * x, 1.75 * y], [4 + 0.58 * x, 0.58 * y]], weight: "thin", tone: "blue", name: "rain" })),
+        ...[-0.5, 0, 0.5].map((y): Part => ({ arrow: [[-2.6, y], [-1.52, y]], weight: "thin", tone: "blue", name: "blocked" })),
+        { thing: "sun", at: [0, 0], size: 2, label: "Sun", side: "below" }, { arrow: [[4, 0], [2.5, 0]], weight: "thick", tone: "orange", name: "push" }, { thing: "planet", at: [4, 0], size: 0.95, name: "Earth" }, { text: "Earth", at: [4.95, 0.3], small: true, name: "Earth" },
+      ],
+    } },
     { kind: "ask", question: "Why does the idea of a rain of tiny particles fail?", answer: 2, options: [
       { text: "It gives the wrong weakening with distance", why: "That is the part that works. The Sun's shadow covers a quarter as much of the sky at twice the distance." },
       { text: "Nobody has seen the particles", why: "That alone would not sink it. Atoms were a good idea long before anyone could see one. An idea fails when it predicts something that does not happen." },
@@ -324,9 +494,18 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "Einstein's correction", body: [
       "In Newton's law, if the Sun moved, we would feel it at once. The formula holds the distance r as it is now, and no waiting time. Einstein found that nothing can carry news faster than light, and even light needs 8 minutes from the Sun to us. So Newton's law cannot be the last word.",
-      "In his theory of 1915, mass bends space and time, and things moving freely follow the bends. Here is a picture for that. Two people start at the equator, some way apart, and both walk straight north. Neither turns, and nobody pulls them. Still they come closer and closer, and at the pole they meet, because the ground they walk on is curved. In the same way a planet goes as straight as it can. It is space and time around the Sun that are bent.",
+      "In his theory of 1915, mass bends space and time, and things moving freely follow the bends. Here is a picture for that. Two people start at the equator, some way apart, and both walk straight north. Neither turns, and nobody pulls them. Still they come closer and closer, and at the pole they meet, as the two orange lines do, because the ground they walk on is curved. In the same way a planet goes as straight as it can. It is space and time around the Sun that are bent.",
       "Light has energy, energy acts like mass, and so light must fall too. Starlight passing the Sun bends by twice what you would get by treating light as a fast Newtonian stone, and measurements agree with Einstein.",
-    ] },
+    ], sketch: {
+      kind: "free", after: 2, shows: "A ball like the Earth. Two lines start side by side on the equator, both straight north, and run together until they meet at the pole", view: { turn: 0, lift: 28 }, points: { M: [0, 0, 0], pole: [0, 0, 2] },
+      parts: [
+        { circle: "M", r: 2, around: [0, -0.8829, 0.4695], fill: true, tone: "blue", name: "ball" }, { arc: "M", r: 2, from: 180, to: 360, around: [0, 0, 1], tone: "blue", label: "equator", side: "below" },
+        ...[-32, 32].flatMap((side): Part[] => [
+          { line: northFrom(side, 18), tone: "orange", weight: "thick", name: "paths" }, { arrow: northFrom(side, 8), tone: "orange", name: "paths" }, { dot: northFrom(side, 0)[0], tone: "orange", size: 1.5, name: "paths" },
+        ]),
+        { dot: "pole", size: 1.3, name: "pole" }, { text: "pole", at: [0, 0, 2.62], name: "pole" },
+      ],
+    } },
     { kind: "read", title: "Where Newton ends and Einstein goes on", body: [
       "Mercury showed the same thing. Its ellipse turns slowly, so that its nearest point to the Sun moves on a little with every trip. After all the tugs of the other planets were counted, 43 seconds of arc in a century were left over. A degree has 3,600 seconds of arc, so that is about 1/84 of a degree. There was no unseen planet this time. The law itself needed the change.",
       "In 2017 ripples of gravity from two colliding stars reached us about 2 seconds before a flash of gamma rays, a kind of light, from the same crash. Both had been on the way for some 130 million years. After such a trip 2 seconds are nothing, and the flash may well have started a moment later than the ripples. So gravity does travel at the speed of light.",

@@ -1,7 +1,7 @@
 import type { Lesson } from "../types";
 
 export const LESSON: Lesson = {
-  slug: "kinds-of-force", title: "What is a force, really?", question: "Where do pushes and pulls come from?", minutes: 98,
+  slug: "kinds-of-force", title: "What is a force, really?", question: "Where do pushes and pulls come from?", minutes: 100,
   description: "Learn about drag, friction, springs, fields, nuclear forces and the fake forces you feel in a turning car, with a ramp to test.",
   steps: [
     { kind: "read", title: "Isn't F = m a just a definition?", body: [
@@ -29,7 +29,7 @@ export const LESSON: Lesson = {
     ], end: "But this is only a rough rule. The real flow curls into eddies, and engineers still measure c in wind tunnels. A car with a good shape lets most of the air slip aside, and its real drag is several times smaller than our count. But it still grows about as the square." },
     { kind: "number", question: "At 15 m/s the air pushes back on a car with 100 N. If drag goes as speed squared, what is it at 30 m/s?", answer: 400, unit: "N", hint: "Twice the speed. What does squaring do to the 2?", why: "2² × 100 = 400 N. This is why driving fast uses so much more fuel." },
     { kind: "work", title: "How fast does a skydiver fall?", body: ["Drag that grows with speed is the reason why a skydiver does not fall faster and faster. Take one with a mass of 80 kg and with c = 0.25. Where does it end? The arrows in the sketch show the forces on her, drawn to scale."], sketch: {
-      kind: "pair", names: ["At 20 m/s", "At 56 m/s"],
+      kind: "pair", names: ["At 20 m/s", "At top speed"],
       left: { kind: "forces", on: "person", place: "air", forces: [{ label: "784 N", name: "weight", size: 784, angle: -90 }, { label: "100 N", name: "drag", size: 100, angle: 90, from: "top" }] },
       right: { kind: "forces", on: "person", place: "air", forces: [{ label: "784 N", name: "weight", size: 784, angle: -90 }, { label: "784 N", name: "drag", size: 784, angle: 90 }], balanced: true },
     }, lines: [
@@ -52,9 +52,17 @@ export const LESSON: Lesson = {
     ] },
     { kind: "number", question: "A box presses on the floor with 50 N. The sliding friction coefficient is 0.4. How big is the friction?", answer: 20, unit: "N", hint: "F = μN.", why: "0.4 × 50 = 20 N." },
     { kind: "read", title: "Mountains on a tabletop", body: [
-      "What is going on underneath? Even a smooth surface is rough if you look closely enough. The surfaces are like mountain ranges and touch only at some of their peaks. Press twice as hard, and the peaks are squashed until about twice as much of the surface truly touches. That is why friction goes with the pressing force.",
+      "What is going on underneath? Even a smooth surface is rough if you look closely enough. The surfaces are like mountain ranges and touch only at some of their peaks, orange in the sketch. Press twice as hard, and the peaks are squashed until about twice as much of the surface truly touches. That is why friction goes with the pressing force, the arrow N.",
       "At the peaks the atoms catch, bend and snap free, which leaves them jiggling. And the jiggling of atoms is just what heat is. That is why rubbing makes heat.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "A thin slice where a block lies on a table, much enlarged. Both surfaces are jagged, and they touch only at three of their peaks. The force N presses the block down", rough: "The peaks are drawn much too high.",
+      parts: [
+        { line: [[0, -1.6], [0, 0.3], [0.8, 0.8], [1.5, 0.2], [2.1, 1.2], [2.7, 1.2], [3.4, 0.4], [4.2, 0.7], [5, 0], [5.7, 1.2], [6.2, 1.2], [6.9, 0.4], [7.8, 0.8], [8.7, 0.1], [9.4, 1.2], [10.1, 1.2], [10.7, 0.5], [11.4, 0.8], [12, 0.3], [12, -1.6]], closed: true, fill: true, tone: "blue", weight: "thin", name: "table" },
+        { line: [[0, 4], [0, 2.1], [0.9, 1.6], [1.5, 2.2], [2.1, 1.2], [2.7, 1.2], [3.3, 2.3], [4.1, 1.7], [4.9, 2.4], [5.7, 1.2], [6.2, 1.2], [6.8, 2.2], [7.7, 1.6], [8.6, 2.3], [9.4, 1.2], [10.1, 1.2], [10.6, 2.1], [11.4, 1.7], [12, 2.2], [12, 4]], closed: true, fill: true, tone: "gold", weight: "thin", name: "block" },
+        { text: "block", at: [2.6, 3.2], tone: "gold", name: "block" }, { text: "table", at: [2.6, -0.8], tone: "blue", name: "table" }, { arrow: [[5.95, 5.4], [5.95, 2.9]], tone: "purple", label: "N", side: "right" },
+        { line: [[2.1, 1.2], [2.7, 1.2]], tone: "orange", weight: "thick", name: "touch" }, { line: [[5.7, 1.2], [6.2, 1.2]], tone: "orange", weight: "thick", name: "touch" }, { line: [[9.4, 1.2], [10.1, 1.2]], tone: "orange", weight: "thick", name: "touch" },
+      ],
+    } },
     { kind: "read", title: "Friction at rest", body: [
       "A block at rest is a little different. Push it gently, with 5 N, and it does not move. So something pushes back with exactly 5 N. Push with 12 N, and it is 12. Friction then takes whatever value is needed to hold it, up to a limit.",
       "How does it know? The peaks that touch are bent a little by your push, like tiny springs. Push harder, and they bend farther and push back harder. At some point they snap free. That is the limit.",
@@ -83,11 +91,11 @@ export const LESSON: Lesson = {
     { kind: "try", title: "Find the slipping point", body: ["Raise the ramp angle one step at a time and press Run. Find the angle where the block first slides. Then change the mass and try again."],
       demo: { module: "incline", params: { angle: 15, mass: 5, staticFriction: 0.5, kineticFriction: 0.4 }, sliders: ["angle", "mass"] },
       saw: "It lets go at about 27 degrees, whatever the mass. A heavier block is pulled harder, but it is also pressed harder, and the two cancel. The next step shows it line by line, and also where the 27 comes from." },
-    { kind: "work", title: "Why 27 degrees, whatever the mass", body: ["To see how, turn your map by the angle of the ramp, as Ben did in the last lesson. One direction runs down along the ramp, the other straight into it. The weight m g then has two parts: one tries to make the block slide, the other presses it on. How large are they?"], sketch: { kind: "ramp", angle: 27, show: ["weight", "down", "into", "angle"] }, lines: [
+    { kind: "work", title: "Why 27 degrees, whatever the mass", body: ["To see how, turn your map by the angle of the ramp, as Ben did in the last lesson. One direction runs down along the ramp, the other straight into it. The weight m g then has two parts: one tries to make the block slide, the other presses it on. How large are they?"], sketch: { kind: "ramp", angle: 27, show: ["weight", "down", "into", "angle"], labels: { into: "" }, also: [{ text: "m g cos θ", at: [3.97, 1.21], tone: "gold", name: "cosine" }] }, lines: [
       { do: "The angle between the weight and the line into the ramp is θ", why: "On level ground the line into the ground points straight down, just as the weight does. Tilt the ground by θ, and this line tilts by θ with it. The weight still points straight down. So the angle at the foot of the ramp comes back inside the block, between the two arrows.", point: ["weight", "+into", "angle"] },
-      { do: "Into the ramp: m g cos θ. Down the ramp: m g sin θ", why: "The weight is the long side of a right-angled triangle. The part into the ramp is next to the angle, so it takes the cosine. The part down the ramp is across from it, so it takes the sine. Check it with θ = 0: on level ground nothing pulls the block sideways, and sin 0° is 0.", ask: "Which of the two parts takes the cosine, and which the sine?", point: ["weight", "+down", "into", "angle"] },
-      { do: "The most that friction can give: μ m g cos θ", why: "It is μ times the force that presses the block to the ramp, and only the part into the ramp presses.", point: ["into"] },
-      { do: "At the slipping angle: m g sin θ = μ m g cos θ", why: "The pull down the ramp has just reached the limit.", point: ["down", "into"] },
+      { do: "Into the ramp: m g cos θ. Down the ramp: m g sin θ", why: "The weight is the long side of a right-angled triangle. The part into the ramp is next to the angle, so it takes the cosine. The part down the ramp is across from it, so it takes the sine. Check it with θ = 0: on level ground nothing pulls the block sideways, and sin 0° is 0.", ask: "Which of the two parts takes the cosine, and which the sine?", point: ["weight", "+down", "into", "+cosine", "angle"] },
+      { do: "The most that friction can give: μ m g cos θ", why: "It is μ times the force that presses the block to the ramp, and only the part into the ramp presses.", point: ["into", "cosine"] },
+      { do: "At the slipping angle: m g sin θ = μ m g cos θ", why: "The pull down the ramp has just reached the limit.", point: ["down", "into", "cosine"] },
       { do: "μ = sin θ / cos θ", why: "The m g stands on both sides and cancels, and the mass is gone: twice the mass doubles the pull, and doubles the limit too. Then divide by cos θ. This quotient is called the tangent of the angle. It tells how steep the ramp is: how far up for each meter to the side." },
       { do: "26°: 0.438 / 0.899 = 0.49, and 27°: 0.454 / 0.891 = 0.51", why: "In the experiment μ was 0.5 at rest. At 26° the ramp does not reach that yet, and at 27° it is just past it. So this is where the block lets go." },
     ], end: "You can measure μ with a plank and a protractor. Tilt the plank until the thing slides, read off the angle, and take the tangent. No scales are needed." },
@@ -113,10 +121,17 @@ export const LESSON: Lesson = {
       "This is Hooke's law. Almost everything solid obeys it for small changes, including steel beams and tabletops. Why should a tabletop act like a spring? The reason is in the atoms.",
     ] },
     { kind: "read", title: "Why two atoms pull at all", body: [
-      "An atom as a whole has no electric charge, but it has positive and negative parts inside. Two atoms a little way apart shift each other's charges slightly. In each of them the parts that are pulled come a bit nearer to the other atom, and the parts that are pushed go a bit farther away. What is nearer counts more, so the result is a weak pull.",
+      "An atom as a whole has no electric charge, but it has positive and negative parts inside. Two atoms a little way apart shift each other's charges slightly. In each of them the parts that are pulled come a bit nearer to the other atom, and the parts that are pushed go a bit farther away. In the sketch the plus side of one atom has come to face the minus side of the other. What is nearer counts more, so the result is a weak pull.",
       "It fades as about 1/r⁷, where r is the distance: go twice as far and it is 2 × 2 × 2 × 2 × 2 × 2 × 2 = 128 times weaker. Gravity would be only 4 times weaker. So atoms notice each other only when they nearly touch. That is why a broken cup does not mend when you press the pieces together: only a few atoms get near enough.",
       "Some molecules, such as water, always have a plus side and a minus side. They pull on each other harder and turn to fit, plus side to minus side. In metals and salts the pull is stronger still. In salt an electron has gone over from one atom to the other, so whole charges pull on each other. In a metal the outer electrons belong to all the atoms together.",
-    ] },
+    ], sketch: {
+      kind: "free", shows: "Two atoms side by side. In each of them the minus charges have moved a little to the left and the plus charges to the right. So the plus side of the left atom is close to the minus side of the right one, and these two pull on each other", rough: "The shift inside the atoms is drawn much too large.",
+      parts: [
+        { circle: [-2, 0], r: 1.4, fill: true, tone: "blue", weight: "thin", name: "atoms" }, { circle: [2, 0], r: 1.4, fill: true, tone: "blue", weight: "thin", name: "atoms" },
+        { dot: [-2.7, 0], sign: "−", size: 1.3, name: "far" }, { dot: [-1.3, 0], sign: "+", size: 1.3, name: "near" }, { dot: [1.3, 0], sign: "−", size: 1.3, name: "near" }, { dot: [2.7, 0], sign: "+", size: 1.3, name: "far" },
+        { arrow: [[-0.85, 0], [-0.1, 0]], tone: "orange", name: "pull" }, { arrow: [[0.85, 0], [0.1, 0]], tone: "orange", name: "pull" }, { text: "pull", at: [0, 0.55], tone: "orange", name: "pull" }, { text: "one atom", at: [-2, -1.85], tone: "quiet", name: "atoms" }, { text: "the other", at: [2, -1.85], tone: "quiet", name: "atoms" },
+      ],
+    } },
     { kind: "work", title: "Going deeper: why the pull dies so fast", body: ["A seventh power looks odd. Here is the idea behind it, in three moves. (The first one is worked out in full in the lesson “Pairs of charges”.)"], lines: [
       { do: "The first atom pushes and pulls on a charge as about 1/r³", why: "Say that for a moment the minus charges of the first atom sit a little to one side of the plus. A single charge would push or pull as 1/r². But seen from far off, the plus and the minus beside it nearly cancel. The little that is left fades faster, as 1/r³." },
       { do: "It shifts the charges in the second atom: also 1/r³", why: "Twice the push, twice the shift, as with a spring. So the shift fades just as the push does." },
@@ -188,8 +203,8 @@ export const LESSON: Lesson = {
       "And a push at a right angle to the motion does no work. You know that from the last lesson: W = F · d is zero at a right angle. So a magnetic field by itself makes nothing faster or slower. It only bends the path. In the sketch the field points straight into the picture, which the small crosses stand for: one sees the tail of an arrow. The push is always square to the velocity, so the path becomes a circle.",
       "With E, B and F = m a you can work out the path of a charge. The picture on an old television was painted this way: a beam of electrons, bent left and right by magnetic fields.",
     ], sketch: { kind: "bend", field: "into", charge: "+" } },
-    { kind: "work", title: "Work one through: a beam between two plates", body: ["Let us follow a charge. An electron flies level at 2 × 10⁷ m/s and passes between two flat plates, 4 cm long. Between them is a steady field of 10,000 N/C, straight across its path. How far is the electron pushed aside by the time it leaves?"], sketch: { kind: "plates", beam: "−", labels: { path: "path" }, rough: "The bend is drawn much too large." }, lines: [
-      { do: "F = q E = 1.6 × 10⁻¹⁹ × 10⁴ = 1.6 × 10⁻¹⁵ N", why: "First the force. The charge of an electron has the size 1.6 × 10⁻¹⁹ C, and 10,000 is 10⁴. The charge is minus, so the push points against the field: up in the sketch.", point: ["field", "path"] },
+    { kind: "work", title: "Work one through: a beam between two plates", body: ["Let us follow a charge. An electron flies level at 2 × 10⁷ m/s and passes between two flat plates, 4 cm long. Between them is a steady field of 10,000 N/C, straight across its path. How far is the electron pushed aside by the time it leaves?"], sketch: { kind: "plates", beam: "−", labels: { path: "path" }, also: [{ arrow: [[2.1875, 1.06], [2.1875, 2.2]], tone: "gold", name: "push" }, { text: "F", at: [2.1875, 2.5], tone: "gold", name: "push" }], rough: "The bend is drawn much too large." }, lines: [
+      { do: "F = q E = 1.6 × 10⁻¹⁹ × 10⁴ = 1.6 × 10⁻¹⁵ N", why: "First the force. The charge of an electron has the size 1.6 × 10⁻¹⁹ C, and 10,000 is 10⁴. The charge is minus, so the push points against the field: up in the sketch.", point: ["+push", "field", "path"] },
       { do: "a = 1.6 × 10⁻¹⁵ / (9.1 × 10⁻³¹) = 1.76 × 10¹⁵ m/s²", why: "The force sounds like nothing. But the mass is only 9.1 × 10⁻³¹ kg, so a = F / m is gigantic. 1.6 / 9.1 is 0.176, and −15 − (−31) = 16, and 0.176 × 10¹⁶ is 1.76 × 10¹⁵.", ask: "The force is tiny. Is the acceleration tiny too?" },
       { do: "Its weight we leave out", why: "Gravity gives every thing 9.8 m/s². The field gives it more than a hundred million million times as much. So nobody could see the difference." },
       { do: "Time between the plates: 0.04 / (2 × 10⁷) = 2 × 10⁻⁹ s", why: "Nothing pushes the electron forward or back, so it covers the 4 cm at its steady speed." },
@@ -222,32 +237,38 @@ export const LESSON: Lesson = {
     { kind: "read", title: "On something that spins", body: [
       "Now stand on a merry-go-round. The floor under your feet goes around in a circle. So it is accelerating too, by v² / R, and toward the center, as we found in the last lesson. The extra force −m A points the opposite way.",
       "So on something that spins, the pretended force points outward and has size m v² / R, where R is the distance from the center and v the speed of the spinning floor there. It is called the centrifugal force.",
-      "Walk about on the spinning floor and a second one appears, sideways to your steps, called the Coriolis force. Say the floor turns to the left, and you walk from the middle outward. Farther out the floor moves faster. You bring along the smaller sideways speed from farther in, so the floor runs ahead under you, and you stagger to the right as if somebody had pushed you.",
+      "Walk about on the spinning floor and a second one appears, sideways to your steps, called the Coriolis force. Say the floor turns to the left, and you walk from the middle outward, along the dotted line in the sketch. Farther out the floor moves faster: that is the longer blue arrow. You bring along the smaller sideways speed from farther in, so the floor runs ahead under you, and you stagger to the right as if somebody had pushed you.",
       "Real forces have a source you can point to. A pseudo force comes only from how you, the observer, are moving.",
-    ] },
+    ], sketch: {
+      after: 3, kind: "free", shows: "A round floor seen from above. It turns to the left, against the clock. A dotted line leads from the middle straight out to the edge. On it two blue arrows show how fast the floor moves to the left: a short one farther in, and one twice as long twice as far out", points: { middle: [0, 0], edge: [0, 3], inner: [0, 1.1], outer: [0, 2.2] },
+      parts: [
+        { circle: "middle", r: 3, fill: true, tone: "gold", weight: "thin", name: "floor" }, { arc: "middle", r: 3.35, from: -28, to: 28, tip: true, tone: "ink", name: "turning" }, { text: "turns", at: [4.1, 0], name: "turning" }, { line: "middle edge", dash: true, tone: "ink", name: "way" }, { text: "your way", at: [1, 1.65], name: "way" },
+        { arrow: ["inner", [-0.8, 1.1]], tone: "blue", name: "slow" }, { text: "slow", at: [-0.5, 0.74], tone: "blue", name: "slow" }, { arrow: ["outer", [-1.6, 2.2]], tone: "blue", name: "fast" }, { text: "fast", at: [-0.9, 1.84], tone: "blue", name: "fast" }, { dot: "middle", label: "middle", side: "below" },
+      ],
+    } },
     { kind: "work", title: "Work one through: a key on a string", body: [
       "A key hangs on a string from the roof of a car. The car speeds up steadily at 2 m/s². The string no longer hangs straight down. Which way does it lean, and how far? Take g = 10 m/s², and call the mass of the key m.",
       "First from the sidewalk, with real forces only. There are just two: gravity, and the pull of the string.",
     ], sketch: {
       kind: "free", shows: "A key that hangs on a string from the roof of a car. The car speeds up to the right, and the string slants up and to the right from the key", points: { roof: [5, 8], key: [4.212, 4.06] },
       parts: [
-        { line: [[1.6, 0.3], [1.6, 8], [7.6, 8], [7.6, 0.3]], closed: true, fill: true, tone: "blue", name: "car" }, { thing: "wheel", at: [2.9, 0.2], size: 1.3, name: "car" }, { thing: "wheel", at: [6.3, 0.2], size: 1.3, name: "car" },
-      { arrow: [[8.1, 5.6], [9.8, 5.6]], dash: true, weight: "thin", label: "2 m/s²", side: "above", name: "car" }, { line: "roof key", name: "string" },
-        { arrow: ["key", [4.212, 6.86]], tone: "gold", label: "m × 10", side: "left", name: "up" }, { arrow: [[4.212, 6.86], [4.772, 6.86]], tone: "purple", label: "m × 2", side: "above", name: "forward" },
+        { line: [[0.9, 0.3], [0.9, 8], [7.6, 8], [7.6, 0.3]], closed: true, fill: true, tone: "blue", name: "car" }, { thing: "wheel", at: [2.2, 0.2], size: 1.3, name: "car" }, { thing: "wheel", at: [6.3, 0.2], size: 1.3, name: "car" },
+        { arrow: [[8.1, 5.6], [9.8, 5.6]], dash: true, weight: "thin", label: "2 m/s²", side: "above", name: "faster" }, { line: "roof key", name: "string" },
+        { arrow: ["key", [4.212, 6.86]], tone: "gold", label: "m × 10", side: "left", name: "up" }, { arrow: [[4.212, 6.86], [4.772, 6.86]], tone: "purple", name: "forward" }, { text: "m × 2", at: [3.7, 7.32], tone: "purple", name: "forward" },
         { arrow: ["key", [4.772, 6.86]], tone: "orange", label: "pull", side: "right", name: "pull" }, { arrow: ["key", [4.212, 1.26]], tone: "blue", label: "m × 10", side: "right", name: "gravity" }, { dot: "key", size: 1.6, label: "key", side: "left", name: "key" },
       ],
     }, lines: [
-      { do: "Something pulls the key forward", why: "The key speeds up along with the car, and that takes a force. Only the string can do that, since gravity points straight down.", point: ["pull", "string"] },
-      { do: "So the key hangs back, with the string slanting forward and up from it", why: "A string can pull only along itself. To pull the key forward, it must lead forward. In the sketch the car drives to the right.", ask: "The string has to pull the key up and forward. So where does the key hang?" },
+      { do: "Something pulls the key forward", why: "The key speeds up along with the car, and that takes a force. Only the string can do that, since gravity points straight down.", point: ["key", "gravity", "faster"] },
+      { do: "So the key hangs back, with the string slanting forward and up from it", why: "A string can pull only along itself. To pull the key forward, it must lead forward. In the sketch the car drives to the right.", ask: "The string has to pull the key up and forward. So where does the key hang?", point: ["key", "+string", "+pull", "faster"] },
       { do: "Upward part of the pull: m × 10. Forward part: m × 2", why: "The upward part carries the weight, since the key moves neither up nor down. The forward part speeds up the key. This is F = m a with the 2 m/s² of the car.", point: ["+up", "+forward", "gravity"] },
       { do: "2 forward for every 10 up", why: "These are the two parts of one arrow, and the string lies along this arrow.", point: ["up", "forward", "pull", "string"] },
     ], end: "So the string leans 2 cm back for every 10 cm down." },
     { kind: "work", title: "The same key, seen from inside", body: ["Now from inside the car. You sit next to the key, and for you it hangs still at its slant. Let us use the pretended force."], sketch: {
       kind: "free", shows: "The same key in the same car, seen from inside: the string slants, and the key hangs still", points: { roof: [5, 8], key: [4.212, 4.06], total: [3.572, 0.86] },
       parts: [
-        { line: [[1.6, 0.3], [1.6, 8], [7.6, 8], [7.6, 0.3]], closed: true, fill: true, tone: "blue", name: "car" }, { line: "roof key", name: "string" }, { line: [[4.212, 0.86], "total"], dash: true, tone: "quiet", name: "total" }, { line: [[3.572, 4.06], "total"], dash: true, tone: "quiet", name: "total" },
+        { line: [[0.9, 0.3], [0.9, 8], [7.6, 8], [7.6, 0.3]], closed: true, fill: true, tone: "blue", name: "car" }, { line: "roof key", name: "string" }, { line: [[4.212, 0.86], "total"], dash: true, tone: "quiet", name: "total" }, { line: [[3.572, 4.06], "total"], dash: true, tone: "quiet", name: "total" },
         { arrow: ["key", [4.212, 0.86]], tone: "blue", label: "m × 10", side: "right", name: "gravity" }, { arrow: ["key", [3.572, 4.06]], tone: "purple", label: "m × 2", side: "left", name: "pretended" },
-        { arrow: "key total", tone: "orange", label: "together", side: "left", name: "total" }, { arrow: ["key", [4.7, 6.5]], tone: "gold", label: "string", side: "right", name: "hold" }, { dot: "key", size: 1.6, name: "key" },
+        { arrow: "key total", tone: "orange", name: "total" }, { text: "together", at: [2.38, 2], tone: "orange", name: "total" }, { arrow: ["key", [4.7, 6.5]], tone: "gold", label: "string", side: "right", name: "hold" }, { dot: "key", size: 1.6, name: "key" },
       ],
     }, lines: [
       { do: "All the forces on the key must add up to zero", why: "Here the key hangs still, so a′ is zero. And m a′ is the total, the extra force included.", point: ["key"] },
@@ -268,6 +289,7 @@ export const LESSON: Lesson = {
       { line: [[0, 0], [10, 0], "front", "back"], closed: true, fill: true, tone: "blue", weight: "none", name: "water" }, { line: [[0, 5], [0, 0], [10, 0], [10, 5]], name: "tank" }, { line: "back front", tone: "blue", weight: "thick", name: "water" },
       { line: [[0, 2], "front"], dash: true, tone: "quiet", label: "10 cm", side: "below", name: "slope" }, { line: [[0, 2], "back"], tone: "orange", weight: "thick", label: "2 cm", side: "left", name: "slope" },
       { ground: [[8, 10.6], [3, 10.6]] }, { line: "roof key", name: "string" }, { dot: "key", size: 1.6, name: "string" }, { line: ["roof", [5.6, 5.6]], dash: true, tone: "quiet", label: "10", side: "right", name: "string" }, { line: [[5.6, 5.6], "key"], tone: "orange", weight: "thick", label: "2", side: "below", name: "string" },
+      { text: "back", at: [0, 5.6], tone: "quiet" }, { text: "front", at: [10, 5.6], tone: "quiet" },
     ] } },
     { kind: "number", question: "A fish tank 40 cm long stands in a van that speeds up steadily at 2.5 m/s². With g = 10 m/s², how much higher does the water stand at the back end than at the front?", answer: 10, unit: "cm", hint: "In the van there is a pull m g down and a pretended pull m A backward. The surface tilts so that its slope is A / g.", why: "The slope is 2.5 / 10, a quarter, and a quarter of 40 cm is 10 cm. The surface sets itself at right angles to the total of the two pulls." },
     { kind: "ask", question: "A helium balloon floats on a string in a car with all windows shut. The car speeds up forward. Which way does the balloon lean?", answer: 2, options: [
@@ -282,14 +304,24 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "A box without windows", body: [
       "Sit in a closed box. If it stands on the Earth, a dropped key falls to the floor. If it is far out in space and a rocket pulls it upward at 9.8 m/s², the key does just the same.",
-      "Why does the key fall out there, where nothing pulls it? You let it go, and it keeps the speed that it had. But the floor is being pulled up faster and faster, and so it comes to meet the key. From inside that looks like a fall at 9.8 m/s², and it is the same for a key, a feather and a stone.",
+      "Why does the key fall out there, where nothing pulls it? You let it go, and it keeps the speed that it had. But the floor is being pulled up faster and faster, on the right in the sketch, and so it comes to meet the key. From inside that looks like a fall at 9.8 m/s², and it is the same for a key, a feather and a stone.",
       "Inside a small box you cannot tell which it is. It works the other way around too. If the box itself falls freely on the Earth, the key floats beside you. Then gravity seems to be gone, as for the astronauts in the Space Station.",
-    ] },
+    ], sketch: {
+      after: 2, kind: "pair", names: ["On the Earth", "Far out in space"], alt: "The same closed box twice, with a person and a key inside. On the Earth the box stands still, and the key speeds up downward. Far out in space the key is left to itself, and a rocket pulls the box upward, faster and faster. From inside both look the same.",
+      left: { kind: "free", shows: "A box on the ground, with a person and a falling key", parts: [{ ground: [[-1.7, 0], [1.7, 0]] }, { line: [[-1.3, 0], [1.3, 0], [1.3, 2.7], [-1.3, 2.7]], closed: true, fill: true, tone: "blue", name: "box" }, { thing: "person", at: [-0.65, 0], tone: "green", name: "person" }, { arrow: [[0.45, 1.6], [0.45, 0.5]], tone: "orange", name: "falls" }, { dot: [0.45, 1.6], size: 1.4, label: "key", side: "above", name: "key" }] },
+      right: { kind: "free", shows: "A box that a rocket pulls up, with a person and a key", parts: [{ line: [[-1.3, 0], [1.3, 0], [1.3, 2.7], [-1.3, 2.7]], closed: true, fill: true, tone: "blue", name: "box" }, { thing: "person", at: [-0.65, 0], tone: "green", name: "person" }, { line: [[0, 2.7], [0, 3.3]], name: "rope" }, { thing: "rocket", at: [0, 3.3], size: 0.8, name: "rocket" }, { arrow: [[0.95, 3.1], [0.95, 4.2]], tone: "orange", name: "rises" }, { dot: [0.45, 1.6], size: 1.4, label: "key", side: "above", name: "key" }] },
+    } },
     { kind: "read", title: "Why one box is not enough", body: [
       "But there is a catch. People in Spain and people in New Zealand fall toward each other. They live on opposite sides of the Earth, and down points for both to the center. To pass gravity off as a speeding box, you would need a box in Spain that speeds up one way, and another in New Zealand that speeds up the other way. No single accelerating box can do away with gravity on both sides of the Earth at once.",
-      "Einstein's way out was geometry. Two airplanes leave the equator side by side and both fly due north. They draw closer and meet at the pole. No force pulled them together. The surface is curved.",
+      "Einstein's way out was geometry. Two airplanes leave the equator side by side and both fly due north, the two arrows in the sketch. They draw closer and meet at the pole. No force pulled them together. The surface is curved.",
       "In his theory, space and time are curved by mass, and falling things take the straightest path there is. The people in Spain and in New Zealand then need no pull at all to come closer, just as the airplanes needed none. A much later lesson, on curved space, tells how that works.",
-    ] },
+    ], sketch: {
+      after: 2, kind: "free", shows: "The Earth as a ball. Two ways start side by side on the equator. Both lead straight north, and they meet at the pole", view: { turn: 0, lift: 28 },
+      parts: [
+        { circle: [0, 0], r: 1, fill: true, tone: "blue", name: "Earth" }, { arc: [0, 0, 0], r: 1, from: 180, to: 360, around: [0, 0, 1], tone: "quiet", name: "equator" }, { text: "equator", at: [0, -0.66], tone: "quiet", small: true, name: "equator" },
+        { arc: [0, 0, 0], r: 1, from: 0, to: 89, around: [-0.8192, 0.5736, 0], tip: true, tone: "orange", weight: "normal", name: "planes" }, { arc: [0, 0, 0], r: 1, from: 0, to: 89, around: [-0.8192, -0.5736, 0], tip: true, tone: "gold", weight: "normal", name: "planes" }, { text: "pole", at: [0, 1.12], small: true, name: "pole" },
+      ],
+    } },
     { kind: "try", title: "Inside the nucleus", body: [
       "The nucleus of an atom holds protons that repel each other violently. What keeps it together is a different force between protons and neutrons, the nuclear force. It is far stronger than the electric push, but it reaches only about 10⁻¹⁵ m, a millionth of a millionth of a millimeter. The graph compares how fast the two fade. Each is set to 1 at the left edge, so only the fading is shown, not the strength.",
     ],

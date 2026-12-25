@@ -98,7 +98,7 @@ export const EXAMPLES: Record<Sketch["kind"], Sketch[]> = {
   wire: [{ kind: "wire", hand: true }, { kind: "wire", labels: { radius: "r" } }],
   coil: [{ kind: "coil" }, { kind: "coil", turns: 9, iron: true, labels: { core: "iron" } }],
   bend: [{ kind: "bend", field: "into", charge: "+", labels: { radius: "r" } }, { kind: "bend", field: "out", charge: "−" }],
-  frame: [{ kind: "frame", angle: 35 }],
+  frame: [{ kind: "frame", angle: 55 }],
   circuit: [
     { kind: "circuit", parts: [{ from: [0, 0], to: [0, 2], is: "battery", label: "V" }, { from: [0, 2], to: [2, 2], is: "resistor", label: "R" }, { from: [2, 2], to: [2, 0], is: "coil", label: "L" }, { from: [2, 0], to: [0, 0] }], currents: [{ at: [1, 0], angle: 180, label: "I" }] },
     { kind: "circuit", parts: [{ from: [0, 2], to: [1.5, 2], is: "box", label: "Z₁" }, { from: [1.5, 2], to: [3, 2], is: "box", label: "Z₂" }, { from: [0, 0], to: [0, 2], is: "generator" }, { from: [1.5, 2], to: [1.5, 0], is: "box", label: "Z₃" }, { from: [3, 2], to: [3, 0], is: "capacitor" }, { from: [0, 0], to: [1.5, 0] }, { from: [1.5, 0], to: [3, 0] }], windows: [{ at: [0.75, 1], label: "I₁" }, { at: [2.25, 1], label: "I₂" }] },

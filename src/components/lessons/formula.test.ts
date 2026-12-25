@@ -183,6 +183,7 @@ it.each([
   ["f = n c/(4L), with n = 1, 3, 5 and so on", ["=f = n c/(4L)", "with n = 1, 3, 5 and so on"]],
   ["J_z = j ħ, (j − 1) ħ, ... −j ħ", ["=J_z = j ħ, (j − 1) ħ, ... −j ħ"]],
   ["outside: N = S a³ / (3 D r), inside: N = S a² / (6 D)", ["outside:", "=N = S a³ / (3 D r)", "inside:", "=N = S a² / (6 D)"]],
+  ["left: e^(ikx) + r e^(−ikx), right: g e^(ikx)", ["left:", "=e^(ikx) + r e^(−ikx)", "right:", "=g e^(ikx)"]],
 ])("reads the line %s", (line, parts) => expect(readEquationLine(line)?.map(({ text, math }) => (math ? "=" : "") + text)).toEqual(parts));
 
 it.each([

@@ -1,9 +1,52 @@
-import { ask, graph, lesson, number, play, read, work } from "../write";
+import type { Of, Part } from "../sketch";
+import { ask, graph, lesson, number, play, point, read, work } from "../write";
 
-export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How do we know atoms are real?", "Learn how jiggling grains proved that atoms exist, why every instrument trembles, and how the glow of hot things led to the first quantum law.", 100, [
+// For the sketches: a place at a distance and a direction. The way of someone who turns by chance after each step, the same way each time it is drawn.
+const at = (far: number, degrees: number): [number, number] => [far * Math.cos((degrees * Math.PI) / 180), far * Math.sin((degrees * Math.PI) / 180)];
+const wander = (steps: number, seed: number): [number, number][] => {
+  const places: [number, number][] = [[0, 0]];
+  for (let i = 0, dice = seed; i < steps; i++) {
+    dice = (dice * 16807) % 2147483647;
+    const [x, y] = places[i], [dx, dy] = at(1, dice % 360);
+    places.push([x + dx, y + dy]);
+  }
+  return places;
+};
+// A grain is seen only at every ninth step of such a way.
+const marks = wander(15 * 9, 458).filter((_, i) => i % 9 === 0);
+// Oscillators beside a ladder: half as many above each rung as above the one below. They have every energy, or are pushed down to their rungs. Two of them stand out, at 2.7 and at 0.6 lumps.
+const crowd = (pushed: boolean): Of<"free"> => ({ kind: "free", shows: pushed ? "The same oscillators on the rungs below them" : "Oscillators with every energy", parts: [
+  ...[0, 1, 2, 3].flatMap((rung): Part[] => [{ line: [[0, rung], [3.5, rung]], tone: "quiet", weight: "thin", name: "rungs" }, { text: `${rung}`, at: [-0.25, rung], name: "rungs" }]),
+  // Their places within the stretch above each rung, from the lowest to the highest. They thin out evenly on the way up.
+  ...[[5, 12, 1, 9, 15, 3, 7, 13, 0, 10, 4, 14, 8, 2, 11, 6], [3, 6, 0, 5, 2, 7, 1, 4], [1, 3, 2, 0], [1, 0]].flatMap((places, rung) => places.map((place, i): Part[] => {
+    const many = places.length, orange = (rung === 2 && i === 2) || (rung === 0 && i === 9), share = (place + 0.5) / many;
+    const x = 0.2 + (3.1 * (i + 0.5)) / many, up = orange ? (rung ? 0.7 : 0.6) : -Math.log2(1 - share / 2);
+    return [...(orange && !pushed ? [{ arrow: [[x, rung + up], [x, rung + 0.04]], tone: "orange", weight: "thin", name: "push" } as Part] : []), { dot: [x, rung + (pushed ? 0.09 : up)], tone: orange ? "orange" : "blue", size: orange ? 1.1 : 0.7, name: orange ? "two" : "crowd" }];
+  }).flat()),
+] });
+// Eight oscillators on a ladder with rungs this far apart, beside a bar that is kT high.
+const ladder = (lump: number): Of<"free"> => ({ kind: "free", shows: `A bar for the energy kT, and rungs that are ${lump < 1 ? "much closer together" : "ten times as far apart"}`, parts: [
+  ...Array.from({ length: lump < 1 ? 19 : 2 }, (_, rung): Part => ({ line: [[0, rung * lump], [2.9, rung * lump]], tone: "quiet", weight: "thin", name: "rungs" })),
+  { line: [[-0.35, 0], [-0.35, 0.6]], tone: "orange", weight: "thick", label: "k T", side: "left", name: "kT" },
+  ...[1, 0, 3, 5, 2, 8, 3, 6].map((rung, i): Part => ({ dot: [0.25 + i * 0.27, (lump < 1 ? rung * lump : 0) + 0.07], tone: "blue", size: 0.8, name: "crowd" })),
+  lump < 1 ? { line: [[1.45, 3], [1.45, 3.6]], dash: true, tone: "quiet", name: "rungs" } : { span: [[2.6, 0], [2.6, 6]], tone: "purple", label: "10 k T", side: "left", name: "lump" },
+] });
+// A grain that takes equal hits from these directions, and what is left over of them.
+const hits = (from: number[], leftOver: string): Of<"free"> => {
+  const kick = from.map((way) => at(-0.85, way)).reduce(([x, y], [dx, dy]) => [x + dx, y + dy], [0, 0]);
+  return { kind: "free", shows: `A grain and the hits it takes from all sides. ${leftOver}`, parts: [
+    { circle: [0, 0], r: 0.72, fill: true, tone: "gold", name: "grain" },
+    ...from.flatMap((way): Part[] => [{ arrow: [at(1.7, way), at(0.85, way)], tone: "blue", weight: "thin", name: "hits" }, { dot: at(1.75, way), tone: "blue", size: 0.8, name: "hits" }]),
+    { arrow: [[0, 0], kick], tone: "orange", weight: "thick", name: "kick" },
+  ] };
+};
+
+export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How do we know atoms are real?", "Learn how jiggling grains proved that atoms exist, why every instrument trembles, and how the glow of hot things led to the first quantum law.", 102, [
   read("A botanist's puzzle",
     "In 1827 Robert Brown looked at tiny grains in water through his microscope. They would not keep still. He thought they might be alive, but dust from old rock did the same, even a chip of the Sphinx. They were being knocked about by molecules, too small to see, hitting a little harder on one side and then on the other.",
-    "Billions and billions of molecules hit such a grain every second, from all sides. Should that not cancel? It does, nearly. But the hits come by chance, and chance is never quite even. Flip a coin 10,000 times, and you are typically off from the middle by some 50 heads. In the same way a few too many hits come now from the left, and now from above. This small excess is what kicks the grain about."),
+    "Billions and billions of molecules hit such a grain every second, from all sides. Should that not cancel? It does, nearly. But the hits come by chance, and chance is never quite even. Flip a coin 10,000 times, and you are typically off from the middle by some 50 heads. In the same way a few too many hits come now from the left, and now from above.",
+    { kind: "pair", names: ["At one moment", "A moment later"], left: hits([130, 155, 180, 205, 230, 62, 27, -27, -62], "More of them come from the left, so it is kicked to the right"), right: hits([40, 65, 90, 115, 140, -28, -63, -117, -152], "Now more of them come from above, so it is kicked down"), rough: "A real grain takes billions of hits, and the excess is far smaller.", alt: "The same grain twice, with nine equal arrows for the hits it takes. At one moment five hits come from the left and four from the right, so an orange arrow pushes the grain to the right. A moment later five come from above and four from below, so the orange arrow points down." },
+    "On the board each blue arrow is a hit, and the orange arrow is what is left over of them. This small excess is what kicks the grain about."),
   read("Hands you cannot see",
     "Picture a huge balloon above a dense crowd in a square, and look down from a tower far away. You cannot make out the hands. You only see the balloon wander about, for no reason you can find. But from its wandering you could learn that there are hands, and even something about how hard they push. That is our plan.",
     "It took almost 80 years before anyone made a proper theory of it. It is worth the trouble. A grain is large enough to see and small enough to feel single atoms, so it stands between their world and ours.",
@@ -18,19 +61,39 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
     "For us that is slow. But it is 5,000 times the width of the grain, every second. Under the microscope it would be gone from sight at once."),
   read("Why nobody saw that speed",
     "People looked for that speed and saw something far slower. They were not careless. The water stops the grain within a tenth of a millionth of a second, and a new kick sends it elsewhere. In that time it moves by no more than a two-thousandth of its own width, and no microscope shows it.",
-    "What you see is not one move but the leftover of millions. So the thing to measure is not the speed. We will come to that.",
+    "What you see is not one move but the leftover of millions. On the board the thin blue line is what the grain does, and the orange arrow is what you see.",
+    { kind: "free", shows: "The way of a grain from its start to its end, a thin line that turns after each kick and crosses itself many times. One orange arrow leads straight from the start to the end", parts: [
+      { line: wander(90, 7), tone: "blue", weight: "thin", name: "way" }, { arrow: [[0, 0], wander(90, 7)[90]], tone: "orange", weight: "thick", name: "leftover" }, { dot: [0, 0], size: 1.4, label: "start", name: "start" }, { dot: wander(90, 7)[90], size: 1.4, label: "end", name: "end" },
+    ], rough: "These are 90 kicks. Between two looks there are millions.", alt: "The way of a grain from its start to its end. A thin blue line turns after each kick, runs far off and crosses itself many times. One orange arrow leads straight from the start to the end and is much shorter than the line." },
+    "So the thing to measure is not the speed. We will come to that.",
     "(The true speed was measured only in 2010. A glass bead in air, held by laser light, was followed fast enough to see it between kicks. It fitted the law.)"),
   ask("Why does a large ball in water not jiggle like a grain of dust?", 1, [["No molecules hit it", "Far more hit it than hit the dust."], ["So many hit it that they nearly balance, and it is heavy", "Right. The same law of large numbers as with coins. It also has 3/2 kT, but for a heavy ball that means a speed far too small to see."], ["Only small things are affected by heat", "Everything jiggles, the ball too, but by far less than you could see."]]),
   read("The mirror that will not rest",
-    "Now hang a tiny mirror on a very thin fiber and shine a light on it, so that a spot falls on a far wall. When the mirror turns a hair's breadth, the spot moves a lot. This is how people once measured very weak currents. The current makes a small magnetic pull that turns the mirror and twists the fiber, and the spot shows how far.",
+    "Now hang a tiny mirror on a very thin fiber and shine a light on it, so that a spot falls on a far wall. When the mirror turns a hair's breadth, the spot moves a lot.",
+    { kind: "free", shows: "A mirror on a fiber throws the light of a lamp onto a wall", alt: "A small upright mirror hangs on a thin fiber from the ceiling. Light from a lamp falls on it and goes on to a wall, where it makes a spot. An arrow around the fiber shows that the mirror can turn about it. An arrow with two heads shows that the spot then runs along the wall.", view: { turn: -24, lift: 24 }, parts: [
+      { line: [[5, -1.5, -1], [5, 1.9, -1], [5, 1.9, 1.5], [5, -1.5, 1.5]], closed: true, fill: true, tone: "quiet", weight: "thin", name: "wall" }, { text: "wall", at: [5, 1.3, 1.1], name: "wall" },
+      { line: [[-0.5, 0, 2.3], [0.5, 0, 2.3]], weight: "thick", name: "ceiling" }, { line: [[0, 0, 2.3], [0, 0, 0.45]], weight: "thin", label: "fiber", side: "left", name: "fiber" },
+      { line: [[-1, -3.8, 0], [0, 0, 0]], tone: "gold", name: "light" }, { arrow: [[0, 0, 0], [5, 0.4, 0]], tone: "gold", name: "light" },
+      { line: [[-0.42, -0.35, -0.45], [0.42, 0.35, -0.45], [0.42, 0.35, 0.45], [-0.42, -0.35, 0.45]], closed: true, fill: true, tone: "blue", label: "mirror", side: "left", name: "mirror" },
+      { arc: [0, 0, 1.15], r: 0.42, from: 200, to: 500, around: [0, 0, 1], tip: true, tone: "purple", name: "twist" },
+      { thing: "lamp", at: [-1, -3.8, 0], label: "lamp", side: "right", size: 1 }, { dot: [5, 0.4, 0], tone: "orange", size: 1.7, name: "spot" }, { arrow: [[5, -0.5, 0], [5, 1.3, 0]], both: true, tone: "orange", label: "spot", side: "below", name: "spot" },
+    ] },
+    "This is how people once measured very weak currents. The current makes a small magnetic pull that turns the mirror and twists the fiber, as the purple arrow shows, and the spot on the wall tells how far.",
     "A thinner fiber pulls back less, so the same current turns the mirror farther. Can we make it as sensitive as we like, with a thinner and thinner fiber?",
     "No. The mirror is hit by molecules of air as well. It trembles, and the spot wanders over the wall. How much? That we can work out."),
-  work("How wide is the trembling?", ["In the last lesson we found a rule: every way to hold energy that goes as a square gets ½ kT. It was true for the square of a speed, and for the square of the stretch of a spring. A twisted fiber is a spring too.", "Let θ (theta) be the angle of the twist, in radians. And let κ (kappa) be the stiffness of the fiber: how much turning force it takes for each radian of twist."], [
-    ["The energy of twisting the fiber is ½ κ θ²", "A spring stretched by x holds ½ K x². Here the angle θ is the stretch, and κ is the stiffness."],
+  work("How wide is the trembling?", ["In the last lesson we found a rule: every way to hold energy that goes as a square gets ½ kT. It was true for the square of a speed, and for the square of the stretch of a spring. A twisted fiber is a spring too.", "Let θ (theta) be the angle of the twist, in radians. And let κ (kappa) be the stiffness of the fiber: how much turning force it takes for each radian of twist. On the board you look down on the mirror from above. The upright dotted line is where it hangs at rest, and it has turned away from there by θ. The light comes from the wall on the right. At rest the mirror sends it straight back.",
+    { kind: "free", shows: "A mirror and a wall 5 m away, from above", alt: "A mirror and a wall 5 m away, seen from above. Light comes from the wall straight to the mirror. The mirror has turned by the small angle θ. A dotted line stands square on the turned mirror, θ above the light that comes in. The light leaves θ above the dotted line, so it is turned by twice the angle and meets the wall higher up.", points: { M: [0, 0], W: [5, 0], N: [4.6, 1.147], S: [5, 2.659], up: [0, 1.5], tilt: [-0.363, 1.455] }, rough: "The angle is drawn much too large.", parts: [
+      { line: [[5, 3.2], [5, -0.7]], weight: "thick", label: "wall", side: "below", name: "wall" }, { line: [[0, -0.95], [0, 0.95]], dash: true, tone: "quiet", name: "rest" }, { line: [[0.23, -0.922], [-0.23, 0.922]], weight: "thick", tone: "blue", label: "mirror", side: "below", name: "mirror" },
+      { arrow: "W M", tone: "gold", name: "light" }, { span: "M W", away: -26, label: "5 m", name: "far" },
+      { line: "M up", dash: true, tone: "quiet", name: "twist" }, { line: "M tilt", dash: true, tone: "quiet", name: "twist" }, { angle: ["up", "M", "tilt"], label: "θ", tone: "blue", name: "twist", out: 0.95 },
+      { line: "M N", dash: true, tone: "purple", name: "square" }, { angle: ["W", "M", "N"], label: "θ", tone: "purple", out: 2.1, name: "square" }, { angle: ["N", "M", "S"], label: "θ", tone: "purple", out: 2.5, name: "square" },
+      { arrow: "M S", tone: "orange", name: "beam" }, { span: "W S", away: -14, tone: "orange", label: "0.01 m", name: "beam" },
+    ] }], [
+    ["The energy of twisting the fiber is ½ κ θ²", "A spring stretched by x holds ½ K x². Here the angle θ is the stretch, and κ is the stiffness.", point("twist", "mirror")],
     ["½ κ θ² = ½ k T, on average", "It is a square, so it gets one share. A fiber can twist in only one way, around its own line, so it is one share and not three."],
     ["typical angle = √(k T/κ)", "Double both sides and divide by κ, and θ² is k T/κ. That is the average of the square. So take the root, as for the typical speed of an atom.", "How do we get the angle out of this?"],
     ["κ = 4 × 10⁻¹⁵: θ² = 4 × 10⁻²¹ ÷ (4 × 10⁻¹⁵) = 10⁻⁶", "Try it with a very soft fiber. At room temperature kT is 4 × 10⁻²¹ joules. The root is 10⁻³. So the typical angle is a thousandth of a radian."],
-    ["On a wall 5 m away: 5 × 2 × 10⁻³ = 0.01 m", "Turn a mirror by one degree. The light comes in one degree more slanted, and it also leaves one degree more slanted. So the beam turns by twice the angle. And the way across the wall is the distance times the angle in radians."],
+    ["On a wall 5 m away: 5 × 2 × 10⁻³ = 0.01 m", "Turn a mirror by one degree. The light comes in one degree more slanted, and it also leaves one degree more slanted. So the beam turns by twice the angle. (The purple dotted line on the board stands square on the mirror.) And the way across the wall is the distance times the angle in radians.", point("twist", "light", "far", "mirror", "wall", "+square", "+beam")],
   ], "The spot wanders by about a centimeter, though nobody touches the mirror and no current flows."),
   read("A floor under one quick look",
     "A softer fiber answers more to your current, but it also trembles more. So there is a floor under what one quick look can tell you. A turn that is smaller than the trembling is hidden in it.",
@@ -46,9 +109,13 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
   read("The hiss in a wire",
     "Electrons in a wire jiggle too, and electrons that move are a current. So in every wire tiny currents run back and forth, with no battery anywhere. And so a circuit trembles like the mirror.",
     "Take a coil L and a capacitor C joined in a loop, with a voltage V on the capacitor and a current I in the coil. In the lesson on resonance we saw that such a loop obeys the same law as a block on a spring. The charge q plays the part of the stretch, and the current I the part of the speed. L is the mass, and 1/C is the stiffness of the spring. So we only have to translate."),
-  work("The shares of a circuit", ["A block on a spring holds ½ K x² in the stretch and ½ m v² in the motion. What does the loop hold?"], [
-    ["In the capacitor: ½ q²/C = ½ C V²", "Put q for the stretch x, and 1/C for the stiffness K. A capacitor holds the charge C for each volt, so q = C V. Square it and divide by C, and one C is left."],
-    ["In the coil: ½ L I²", "Put L for the mass and I for the speed."],
+  work("The shares of a circuit", ["A block on a spring holds ½ K x² in the stretch and ½ m v² in the motion. (On the board x counts from the dotted line, where the block rests.) What does the loop hold?",
+    { kind: "pair", names: ["The block", "The circuit"], alt: "Two pictures to compare. The block: a block of mass m on a spring of stiffness K, stretched by x from its rest place, moves with the speed v. The circuit: a loop of a capacitor C with the charge q, and a coil L. The current I runs around it.", left: { kind: "free", shows: "A block with the mass m on a spring with the stiffness K. It is x away from its rest place and moves with the speed v", parts: [
+      { ground: [[-3, 1.5], [-3, 0], [1.9, 0]] }, { spring: [[-3, 0.5], [0, 0.5]], turns: 7, label: "K", side: "above", name: "spring" }, { thing: "block", at: [0.5, 0], size: 1, label: "m", side: "in", name: "block" }, { arrow: [[0.5, 1.4], [1.7, 1.4]], tone: "orange", label: "v", side: "above", name: "speed" },
+      { line: [[-0.7, -0.35], [-0.7, 1.1]], dash: true, tone: "quiet", name: "stretch" }, { span: [[-0.7, -0.75], [0.5, -0.75]], tone: "blue", label: "x", side: "below", name: "stretch" },
+    ] }, right: { kind: "circuit", parts: [{ from: [0, 0], to: [0, 1.7], is: "capacitor", label: "q, C", name: "capacitor" }, { from: [0, 1.7], to: [1.8, 1.7] }, { from: [1.8, 1.7], to: [1.8, 0], is: "coil", label: "L", name: "coil" }, { from: [1.8, 0], to: [0, 0] }], currents: [{ at: [0.9, 1.7], angle: 0, label: "I", name: "current" }] } }], [
+    ["In the capacitor: ½ q²/C = ½ C V²", "Put q for the stretch x, and 1/C for the stiffness K. A capacitor holds the charge C for each volt, so q = C V. Square it and divide by C, and one C is left.", point("left.spring", "left.stretch", "right.capacitor")],
+    ["In the coil: ½ L I²", "Put L for the mass and I for the speed.", point("left.block", "left.speed", "right.coil", "right.current")],
     ["Each gets ½ k T on average, so V² = k T/C", "Both are squares, so each gets one share. Double both sides of ½ C V² = ½ k T and divide by C.", "How much energy does each of them get?"],
     ["100 picofarads: V² = 4 × 10⁻²¹ ÷ 10⁻¹⁰ = 4 × 10⁻¹¹", "A small capacitor, as in a radio. 100 picofarads are 10⁻¹⁰ farad. The root is 6 × 10⁻⁶ volts."],
   ], "A capacitor of 100 picofarads at room temperature always has a restless 6 millionths of a volt across it."),
@@ -61,15 +128,17 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
     "Think of the kicks as a small random voltage made inside the resistor. Each kick is so short that it favors no rhythm. Hold down the right pedal of a piano and clap your hands once. Many strings begin to sound, low ones and high ones, because the clap strikes them all alike. In the same way every rhythm is in our random voltage, equally strong.",
     "To measure it, sort the hiss by rhythm into narrow bands, each one cycle per second wide. In each band the voltage goes back and forth, so its average is zero. But the average of its square is not. Let S be the average square of that voltage in each band one cycle per second wide. S is what we want.",
     "Here is the plan. Put the resistor in a loop with a coil and a capacitor. R is its resistance. With S we can say how much current the hiss drives around the loop. But how much it must be, we know already: ½ L I² has to be ½ kT. Set the two equal, and S comes out."),
-  work("What the loop does with the hiss", ["How much current does each band of the hiss drive? From the lesson on resonance: to drive a current I takes the voltage Z I, where Z is an arrow. It goes R across, and ω L − 1/(ω C) up. Here ω is the rhythm in radians per second. The first part up belongs to the coil and the second to the capacitor."], [
-    ["At the loop's own rhythm Z is just R, so I² = V²/R²", "Right at that rhythm the coil and the capacitor cancel, so nothing goes up, and the current is voltage divided by R. (V is now the small voltage of the hiss, and not the one on the capacitor.)"],
+  work("What the loop does with the hiss", ["How much current does each band of the hiss drive? From the lesson on resonance: to drive a current I takes the voltage Z I, where Z is an arrow. It goes R across, and ω L − 1/(ω C) up. Here ω is the rhythm in radians per second. The part ω L belongs to the coil and points up, as the green arrow on the board. The part 1/(ω C) belongs to the capacitor, and the minus sign turns it down: that is the blue arrow. Z is the orange one.",
+    { kind: "pair", names: ["Its own rhythm", "A faster rhythm"], left: { kind: "arrows", arrows: [{ label: "ω L", name: "coil", to: [0, 2], tone: "green" }, { label: "1/(ω C)", name: "capacitor", to: [0, -2], tone: "blue" }, { label: "Z = R", name: "Z", to: [1.5, 0], tone: "orange" }] }, right: { kind: "arrows", arrows: [{ label: "R", to: [1.5, 0], tone: "gold" }, { label: "ω L", name: "coil", to: [0, 2.6], tone: "green" }, { label: "1/(ω C)", name: "capacitor", to: [0, -1.54], tone: "blue" }], sum: "Z" } }], [
+    ["At the loop's own rhythm Z is just R, so I² = V²/R²", "Right at that rhythm the coil and the capacitor cancel, so nothing goes up, and the current is voltage divided by R. (V is now the small voltage of the hiss, and not the one on the capacitor.)", point("left")],
     ["So the average I² there is S/R² for each cycle per second", "S is the average of V² in a band one cycle per second wide."],
-    ["Away from it the answer drops", "Coil and capacitor no longer cancel. The arrow Z gets longer, and the same voltage drives less current.", "What happens a little above or below that rhythm?"],
+    ["Away from it the answer drops", "Coil and capacitor no longer cancel. The arrow Z gets longer, and the same voltage drives less current.", "What happens a little above or below that rhythm?", point("right")],
     ["The peak is γ = R/L wide at half its height", "For the block on a spring, the energy had a peak that was γ wide at half its height, and in a circuit γ is R/L. The square I² goes as the energy, so it has the same peak."],
   ], "So the loop answers only near its own rhythm. Draw I² for each band over the rhythm, and you get a narrow hill, S/R² high and R/L wide."),
   read("Add up all the rhythms",
     "How much is that over all rhythms together? Let a be the current that one rhythm drives at some moment, and b the current of another. The square of both together is a² + b² + 2 a b. Two different rhythms are as often in step as out of step, so the last piece averages to zero, and only the squares add.",
-    "That is why we may go through the hill band by band. Each band is a thin strip, one cycle per second wide and as high as the hill is there, and it brings that much I². All the strips together are the whole area of the peak. That is what we need.",
+    "That is why we may go through the hill band by band. Each band is a thin strip, like the orange one on the board. It is one cycle per second wide and as high as the hill is there, and it brings that much I². All the strips together are the whole area of the peak. That is what we need.",
+    { kind: "curves", x: [0, 10], y: [0, 1.12], names: ["rhythm", "I² in each band"], curves: [{ of: "1 / (1 + (x - 5)^2)", tone: "blue", name: "hill" }], area: { from: 0.25, to: 9.75, strips: 19, strip: 12, label: "one band" }, ticks: { y: [[1, "S/R²"]] }, also: [{ line: [[0, 1], [5, 1]], dash: true, tone: "quiet", name: "height" }, { span: [[4, 0.5], [6, 0.5]], tone: "purple", label: "R/L", name: "width" }], rough: "The strips are drawn much too wide." },
     "It is the height times the width times π/2. (That is more than a plain box, because the peak has long feet. The steps called “Going deeper” show where the π/2 comes from.)"),
   work("Set it equal to what we know", ["The hill is S/R² high and R/L wide at half its height. Its area is height times width times π/2."], [
     ["The width that counts: R/(2π L) × π/2 = R/(4 L)", "R/L is in radians per second. But S was meant for each cycle per second, and one cycle is 2π radians. So divide by 2π. Then the π cancels, and 2 × 2 is 4."],
@@ -82,33 +151,51 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
     "Coil and capacitor are gone. They were a ladder, and we can put it away. The electrons in the resistor jiggle in the same way whatever you connect to it. So the formula holds for any resistor.",
     "Take a resistor of a million ohms at room temperature, heard over all the 20,000 cycles per second an ear can catch. Then V² = 4 × 4 × 10⁻²¹ × 10⁶ × 20,000 = 3.2 × 10⁻¹⁰, and the root of that is 18 millionths of a volt. An amplifier turns it into a hiss you can hear.",
     "Turn the formula around, T = V²/(4 k R Δf), and it is a thermometer: the hiss tells you the temperature. John Johnson measured the hiss and Harry Nyquist explained it, in two papers of 1928."),
-  work("Going deeper: where the π/2 comes from", ["We want the area under the peak. So first we need its exact shape.", "Start at the loop's own rhythm ω, where the coil's part ω L and the capacitor's part 1/(ω C) are equal. Go up by a small step s. How much is left over?"], [
-    ["The coil's part, ω L, grows by s L", "(ω + s) L is ω L + s L."],
-    ["The capacitor's part, 1/(ω C), shrinks by the same share", "Make ω one percent larger, and 1/ω is one percent smaller, very nearly."],
-    ["That is s L again", "The two were equal at the start, and the same share of the same amount is the same."],
-    ["So 2 s L is left over, at a right angle to R", "One went up by s L and the other down by s L. In the arrow Z this part points up, while R points across."],
-    ["Z² = R² + (2 s L)²", "By Pythagoras. This is the square of the length of Z."],
+  work("Going deeper: where the π/2 comes from", ["We want the area under the peak. So first we need its exact shape.", "Start at the loop's own rhythm ω, where the coil's part ω L and the capacitor's part 1/(ω C) are equal. Go up by a small step s. How much is left over?",
+    { kind: "free", shows: "The parts of the coil and the capacitor, and the arrow Z", alt: "On the left the coil's part points up and the capacitor's part points down. Before the step both were 2 long. Now the coil's part is longer by s L, and the capacitor's part is shorter by the same s L. On the right is a triangle with a right angle: R goes across, what is left over, 2 s L, goes up, and Z is the slanted side.", rough: "The step is drawn much too large.", points: { O: [2.2, 0], A: [4.7, 0], B: [4.7, 1.2] }, parts: [
+      { line: [[-0.4, 0], [1.4, 0]], tone: "quiet", weight: "thin", name: "level" }, { line: [[0, 0], [0, 2]], tone: "green", weight: "thick", label: "ω L", side: "left", name: "coil" }, { arrow: [[0, 2], [0, 2.6]], tone: "orange", weight: "thick", label: "s L", side: "right", name: "grows" },
+      { arrow: [[1, 0], [1, -1.4]], tone: "blue", weight: "thick", label: "1/(ω C)", side: "left", name: "capacitor" }, { line: [[1, -1.4], [1, -2]], dash: true, tone: "orange", label: "s L", side: "right", name: "shrinks" },
+      { line: "O A", tone: "gold", label: "R", side: "below", name: "R" }, { arrow: "A B", tone: "orange", label: "2 s L", side: "right", name: "left" }, { arrow: "O B", tone: "purple", label: "Z", side: "above", name: "Z" }, { angle: "O A B", name: "left" },
+    ] }], [
+    ["The coil's part, ω L, grows by s L", "(ω + s) L is ω L + s L.", point("coil", "grows")],
+    ["The capacitor's part, 1/(ω C), shrinks by the same share", "Make ω one percent larger, and 1/ω is one percent smaller, very nearly.", point("capacitor", "shrinks")],
+    ["That is s L again", "The two were equal at the start, and the same share of the same amount is the same.", point("grows", "shrinks")],
+    ["So 2 s L is left over, at a right angle to R", "One went up by s L and the other down by s L. In the arrow Z this part points up, while R points across.", point("grows", "shrinks", "+R", "+left")],
+    ["Z² = R² + (2 s L)²", "By Pythagoras. This is the square of the length of Z.", point("R", "left", "+Z")],
     ["The average I² for each cycle per second is S/(R² + (2 s L)²)", "I² is V² divided by Z², and for one cycle per second the average of V² is S."],
     ["Write x = 2 s L/R", "This measures the step in units of R/(2 L). It will let us treat every loop at once. Turned around, 2 s L is x R.", "The letters R, L and s are in our way. Can one letter do for all?"],
     ["I² = S/R² × 1/(1 + x²)", "Below the line stands R² + x² R², which is R² times (1 + x²)."],
   ], "At x = 1 and at x = −1 the height is down to a half. That is a step of R/(2 L) to each side, so the peak is R/L wide, as we said. What remains is one area, the same for every loop: the one under 1/(1 + x²), from far left to far right."),
-  work("Going deeper: turn your head along a wall", ["Here is a way to see that area. Stand 1 m in front of a very long wall, and look at a spot x meters to the side. Let your eye move on along the wall by a tiny dx. How far do you turn?"], [
-    ["The spot is √(1 + x²) away", "By Pythagoras. It is 1 m straight to the wall, and x meters along it."],
-    ["Only the part dx/√(1 + x²) lies across your line of sight", "You see the wall at a slant there. Draw it. Make your line of sight to the spot a little longer, and from the far end of dx drop a line onto it at a right angle. That makes a tiny triangle at the spot. It has the same shape as the big one with the sides 1, x and √(1 + x²), because both have a right angle and both have the slant between the wall and your line of sight. Across from that slant lies the side 1 in the big one, and it is 1/√(1 + x²) of the longest side. In the tiny one the part across lies there, so it is the same share of dx."],
+  work("Going deeper: turn your head along a wall", ["Here is a way to see that area. Stand 1 m in front of a very long wall, and look at a spot x meters to the side. Let your eye move on along the wall by a tiny dx. How far do you turn?",
+    { kind: "free", shows: "You stand 1 m from a wall, and look at a place x to the side", alt: "Seen from above: you stand 1 m from a long wall and look at a spot that is x along the wall. The three lines make a big triangle with a right angle at the wall, and the line of sight, √(1 + x²), is its longest side. A little farther along the wall by dx is a second place. Your line of sight goes on a little behind the wall, and a short line drops onto it from the second place at a right angle. This makes a tiny triangle with the longest side dx. The angle between the wall and the line of sight is the same in both. Your eye turns by the angle dθ from the first place to the second.", rough: "The step dx is drawn much too large.", points: { you: [0, 0], F: [0, 4], S: [6, 4], T: [8, 4], P: [7.3846, 4.9231] }, parts: [
+      { line: "you F S", closed: true, fill: true, tone: "blue", weight: "none", name: "big" }, { line: "S T P", closed: true, fill: true, tone: "orange", weight: "none", name: "tiny" },
+      { line: [[-0.7, 4], [9.2, 4]], weight: "thin", tone: "quiet", name: "wall" }, { line: "you T", tone: "purple", dash: true, name: "turn" }, { angle: ["S", "you", "T"], label: "dθ", side: "below", tone: "purple", out: 2, name: "turn" }, { line: "S P", dash: true, tone: "quiet", name: "tiny" },
+      { line: "you F", tone: "blue", label: "1", side: "left", name: "big, one" }, { line: "F S", tone: "blue", label: "x", side: "above", name: "big" }, { line: "you S", tone: "blue", label: "√(1 + x²)", side: "above", name: "big, away" }, { angle: "you F S", tone: "blue", name: "big" },
+      { line: "S T", tone: "orange", label: "dx", side: "below", name: "tiny, dx" }, { line: "T P", tone: "orange", weight: "thick", label: "across", side: "right", name: "tiny, across" }, { angle: "S P T", tone: "orange", name: "tiny" },
+      { angle: "F S you", name: "slant", out: 0.8 }, { angle: "T S P", name: "slant", out: 0.8 }, { thing: "eye", at: "you", size: 0.9, turn: 34, name: "you" },
+    ] }], [
+    ["The spot is √(1 + x²) away", "By Pythagoras. It is 1 m straight to the wall, and x meters along it.", point("big")],
+    ["Only the part dx/√(1 + x²) lies across your line of sight", "You see the wall at a slant there. Make your line of sight a little longer, and from the far end of dx drop a line onto it at a right angle. That is the tiny orange triangle. It has the same shape as the big one, because both have a right angle and both have the slant between the wall and your line of sight, marked with a bow. Across from that slant lies the side 1 in the big one, and it is 1/√(1 + x²) of the longest side. In the tiny one the part across lies there, so it is the same share of dx.", point("tiny", "slant", "one")],
     ["Check: at x = 0 all of dx, at x = 1 only 0.71 of it", "Straight ahead you see the wall square on, and the whole dx counts. At x = 1 you see it at 45°, and 1/√2 is 0.71."],
-    ["Angle turned = part across ÷ distance", "That is what an angle in radians means."],
+    ["Angle turned = part across ÷ distance", "That is what an angle in radians means.", point("turn", "across", "away")],
     ["dθ = dx/(1 + x²)", "The distance is √(1 + x²) once more, and the root times itself is 1 + x². Check it at x = 1 with a step of 0.01: that makes 0.01 ÷ 2 = 0.005. A calculator says that the angle goes from 45° to 45.285°, and 0.285° is 0.005 radians.", "Divide the part across by the distance. What comes out?"],
     ["But that is just one thin slice of our area!", "A strip under the curve at x is 1/(1 + x²) high and dx wide. So the slice of area and the tiny turn are the same number."],
     ["The whole area is half a turn, or π", "Add up all the slices, and you get the whole angle you turn through, when you look from the far left end of the wall to the far right end. In radians, half a turn is π."],
   ]),
   read("Going deeper: the box and the feet",
-    "Measure the height in units of S/R² and the way along in units of x. Then the peak is 1 high and 2 wide at half its height, from x = −1 to x = 1. A box of that size has the area 2, and π is 2 × π/2. There it is: the area is the box times π/2.",
-    "The picture tells one more thing. At x = 1 the spot is as far to the side as the wall is in front of you, so you look at it at 45°. From x = −1 to x = 1 you turn by twice that, a quarter turn. That is half of the half turn. So exactly half of the hiss lies between the two half-height points, and the other half in the long feet."),
-  work("Going deeper: when the peak is wide", ["We took the peak to be narrow, so that a step up and a step down leave the same amount over. But the area is the same for any width. Here is why.", "Call what is left over y = ω L − 1/(ω C). The height of the peak depends only on y², because Pythagoras squares it. So every size of y turns up twice: at a rhythm ω₁ above the loop's own, where y is left over, and at a rhythm ω₂ below it, where it is −y. How far apart are the two?"], [
-    ["L ω₁² − y ω₁ − 1/C = 0", "Take y = ω₁ L − 1/(ω₁ C), multiply it by ω₁, and bring everything to one side. It is a quadratic equation for ω₁."],
+    "Measure the height in units of S/R² and the way along in units of x. Then the peak is 1 high and 2 wide at half its height, from x = −1 to x = 1. A box of that size, the dotted one on the board, has the area 2, and π is 2 × π/2. There it is: the area is the box times π/2.",
+    { kind: "curves", x: [-5, 5], y: [0, 1.15], names: ["x", ""], curves: [{ of: "1 / (1 + x^2)", tone: "blue", name: "peak" }], area: { from: -1, to: 1 }, ticks: { x: [[-1, "−1"], [1, "1"]] }, also: [{ line: [[-1, 0], [-1, 1], [1, 1], [1, 0]], dash: true, tone: "purple", name: "box" }, { text: "box", at: [1.75, 0.9], tone: "purple", name: "box" }, { text: "foot", at: [-3.3, 0.24], tone: "blue", name: "feet" }, { text: "foot", at: [3.3, 0.24], tone: "blue", name: "feet" }] },
+    "The picture tells one more thing. At x = 1 the spot is as far to the side as the wall is in front of you, so you look at it at 45°. From x = −1 to x = 1 you turn by twice that, a quarter turn. That is half of the half turn. So exactly half of the hiss lies between the two half-height points, the gold part, and the other half in the long feet."),
+  work("Going deeper: when the peak is wide", ["We took the peak to be narrow, so that a step up and a step down leave the same amount over. But the area is the same for any width. Here is why.", "Call what is left over y = ω L − 1/(ω C). The height of the peak depends only on y², because Pythagoras squares it. So every size of y turns up twice: at a rhythm ω₁ above the loop's own, where y is left over, and at a rhythm ω₂ below it, where it is −y. (The dot between them is the loop's own rhythm. There nothing is left over.) How far apart are the two?",
+    { kind: "curves", x: [0.25, 2.7], y: [-2.3, 2.5], names: ["", "left over"], curves: [{ of: "x - 1/x", tone: "blue", name: "curve" }], marks: [{ x: 1.618, name: "above" }, { x: 0.618, name: "below" }, { x: 1, name: "own" }], also: [
+      { line: [[0.25, 1], [1.618, 1], [1.618, 0]], dash: true, tone: "quiet", name: "above" }, { text: "y", at: [0.13, 1], name: "above" }, { text: "ω₁", at: [1.618, -0.32], name: "above" },
+      { line: [[0.25, -1], [0.618, -1], [0.618, 0]], dash: true, tone: "quiet", name: "below" }, { text: "−y", at: [0.1, -1], name: "below" }, { text: "ω₂", at: [0.618, 0.32], name: "below" },
+      { span: [[0.618, -1.55], [1.618, -1.55]], tone: "orange", label: "y/L", side: "below", name: "gap" }, { text: "rhythm", at: [2.42, -0.36], small: true, name: "axes" },
+    ], alt: "A curve of what is left over, against the rhythm. It rises from far below zero to above it, and crosses zero at the loop's own rhythm. At a rhythm ω₂ below that one it is −y, and at a rhythm ω₁ above it, it is y. The distance between ω₂ and ω₁ is y/L." }], [
+    ["L ω₁² − y ω₁ − 1/C = 0", "Take y = ω₁ L − 1/(ω₁ C), multiply it by ω₁, and bring everything to one side. It is a quadratic equation for ω₁.", point("curve", "above")],
     ["ω₁ = (y + √(y² + 4 L/C))/(2 L)", "The school formula for quadratic equations. The root is larger than y, so with a minus in front of it the rhythm would be below zero. Only the plus makes sense."],
-    ["ω₂ = (−y + √(y² + 4 L/C))/(2 L)", "The same with −y in place of y. The square y² does not notice the change."],
-    ["ω₁ − ω₂ = y/L", "The two roots are equal and cancel. What is left is y plus y, divided by 2 L.", "Subtract the second from the first. What cancels?"],
+    ["ω₂ = (−y + √(y² + 4 L/C))/(2 L)", "The same with −y in place of y. The square y² does not notice the change.", point("curve", "below")],
+    ["ω₁ − ω₂ = y/L", "The two roots are equal and cancel. What is left is y plus y, divided by 2 L.", "Subtract the second from the first. What cancels?", point("above", "below", "+gap")],
     ["When y grows by dy, the two slices together are dy/L wide", "The gap between ω₁ and ω₂ grows by dy/L. Whatever one side has less, the other has more."],
     ["In the narrow peak it was dy/L as well", "There y was 2 s L, so s = y/(2 L) on each side, and y/L on both together."],
   ], "So at every height the slices of a wide peak are together as wide as those of a narrow one. The same heights and the same widths make the same area."),
@@ -122,16 +209,23 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
     "Put a tiny oscillator inside: an electron on a spring with its own rhythm ω, in radians per second. The gas atoms in the oven knock it about. So it has an average energy kT for each direction it can swing: ½ kT for the motion and ½ kT for the stretch of the spring. It can swing along three directions, and that makes 3 kT in all.",
     "But a swinging charge sends out light, and that costs energy. From the lesson on scattering, it loses the share γ of its energy each second. (γ is its drag, and here the only drag is its own light.) So it gives out 3 γ k T each second."),
   read("Give and take",
-    "Why doesn't it run down? Because it also takes in light from the oven. When all is settled, it must take in exactly as much as it gives out.",
-    "But don't the gas atoms feed it too? They do. Suppose it gave out more light than it took in. Then the gas would pay the difference, and the oven would get brighter and brighter. But the more light there is, the more the oscillator takes in, until the two are equal. Only then does nothing change any more.",
+    "Why doesn't it run down? Because it also takes in light from the oven, the blue wave on the board. When all is settled, it must take in exactly as much as it gives out, the gold wave.",
+    { kind: "free", shows: "An electron on a spring in an oven", alt: "An electron on a spring inside the walls of an oven. It swings up and down. A blue wave of light comes in to it, marked 3 γ k T. A gold wave of light goes out from it, also marked 3 γ k T. A few atoms of gas fly about and knock against it.", parts: [
+      { line: [[-4.4, -2.3], [4.4, -2.3], [4.4, 2.3], [-4.4, 2.3]], closed: true, weight: "thick", tone: "quiet", name: "oven" }, { spring: [[0, 2.3], [0, 0.25]], turns: 6, name: "spring" }, { arrow: [[0, -0.45], [0, -1.5]], both: true, weight: "thin", name: "swing" },
+      { wave: [[-4.1, 0], [-0.5, 0]], waves: 4, high: 0.32, tip: true, tone: "blue", label: "in: 3 γ k T", side: "above", name: "in" }, { wave: [[0.5, 0], [4.1, 0]], waves: 4, high: 0.32, tip: true, tone: "gold", label: "out: 3 γ k T", side: "above", name: "out" },
+      ...([[-3.2, -1.5, 40], [-1.5, 1.7, 200], [2.1, -1.6, 150], [3.3, 1.7, 290]] as const).flatMap(([x, y, way]): Part[] => [{ arrow: [[x, y], [x + at(0.8, way)[0], y + at(0.8, way)[1]]], weight: "thin", tone: "purple", name: "gas" }, { dot: [x, y], tone: "purple", size: 1.5, name: "gas" }]),
+      { dot: [0, 0], sign: "−", size: 1.1, name: "electron" },
+    ] },
+    "But don't the gas atoms feed it too, the purple ones? They do. Suppose it gave out more light than it took in. Then the gas would pay the difference, and the oven would get brighter and brighter. But the more light there is, the more the oscillator takes in, until the two are equal. Only then does nothing change any more.",
     "That tells us how much light there has to be: just so much that this oscillator takes in 3 γ k T every second."),
   read("A target for light",
     "Call the brightness I(ω). It is the power crossing a square meter, from all sides together, for each unit of frequency. So take all the light in a thin band of rhythms and divide its power by the width of the band. That is how much light of this color there is.",
     "An oscillator acts as a target with a cross section σ. It takes as much power out of the light as falls on a patch of σ square meters. In the lesson on scattering we found the formula for it: huge at its own rhythm, tiny elsewhere. So it only catches light very close to ω. Once more we have a peak, and once more we need its area."),
-  work("What the oscillator takes in", ["We go through the peak in thin strips. Each strip is a little bit of frequency wide and as high as σ is there. The power caught in it is I(ω) × σ × that little bit."], [
-    ["At the top of the peak σ = 3 λ²/(2π), and it is γ wide at half its height", "Both are from the lesson on scattering. λ is the wavelength. This was the greatest target an electron can be, if only its own light brakes it."],
-    ["Its area is 3 λ²/(2π) × γ × π/2 = 3 λ² γ/4", "It has the same shape as the peak of the noisy loop. So its area is again the height times γ π/2. The π cancels, and 2 × 2 is 4."],
-    ["Taken in each second: ¾ λ² γ I(ω)", "The peak is so narrow that I(ω) is as good as the same all across it. So all strips together catch I(ω) times the area.", "What must you multiply the area with, to get the power?"],
+  work("What the oscillator takes in", ["We go through the peak in thin strips. Each strip is a little bit of frequency wide and as high as σ is there. The power caught in it is I(ω) × σ × that little bit.",
+    { kind: "curves", x: [0, 10], y: [0, 1.2], names: ["frequency ω", ""], curves: [{ of: "1 / (1 + ((x - 5) / 0.28)^2)", tone: "orange", name: "peak" }, { of: "0.2 + 0.02 x", tone: "blue", label: "I(ω)", name: "light" }], area: { from: 2.6, to: 7.4 }, also: [{ text: "3 λ²/(2π)", at: [6.45, 1], tone: "orange", name: "top" }, { text: "σ", at: [4.35, 0.9], tone: "orange", name: "peak" }, { span: [[4.72, 0.5], [5.28, 0.5]], tone: "purple", name: "width" }, { text: "γ", at: [4.3, 0.55], tone: "purple", name: "width" }], rough: "The peak is really far narrower.", alt: "Two curves against the frequency ω. The blue one is the brightness of the light, I(ω), and it rises slowly from left to right. The orange one is the target σ: almost nothing, with one narrow peak in the middle. The peak is 3 λ²/(2π) high and γ wide at half its height. Across the narrow peak the blue curve hardly changes." }], [
+    ["At the top of the peak σ = 3 λ²/(2π), and it is γ wide at half its height", "Both are from the lesson on scattering. λ is the wavelength. This was the greatest target an electron can be, if only its own light brakes it.", point("peak", "top", "width")],
+    ["Its area is 3 λ²/(2π) × γ × π/2 = 3 λ² γ/4", "It has the same shape as the peak of the noisy loop. So its area is again the height times γ π/2. The π cancels, and 2 × 2 is 4.", point("area", "peak")],
+    ["Taken in each second: ¾ λ² γ I(ω)", "The peak is so narrow that I(ω) is as good as the same all across it. So all strips together catch I(ω) times the area.", "What must you multiply the area with, to get the power?", point("light", "area")],
   ], "That is one side of the balance. The other side, 3 γ k T, we have already."),
   work("Do the balance", ["The oscillator gives out 3 γ k T each second and takes in ¾ λ² γ I(ω). The two must be equal."], [
     ["¾ λ² I(ω) = 3 k T", "Now watch: γ stands on both sides and cancels. Nothing about the electron is left, neither its charge nor its mass.", "Set the two equal. What cancels?"],
@@ -145,7 +239,10 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
   ask("An iron oven and a clay oven are equally hot. A pipe joins them, with a filter in it that lets only green light through. Which way does more light flow?", 2, [["From the iron one, since metal shines", "Out in the open, bare metal at the same heat gives out less light than clay. But in a closed oven the walls also throw back the light they do not swallow, and that makes up for it exactly."], ["From the clay one, since a rough, dark wall gives out more", "It does give out more. But it also swallows more of the light that falls on it, and throws less back. The two balance."], ["Neither. As much goes one way as the other", "Right. Otherwise one oven would heat up and the other cool down, by themselves. And the filter tells us more: the light must be the same color by color, not only in all."]]),
   read("A disaster",
     "Look at ω². The brightness grows with frequency, and never stops growing. More blue than red, more ultraviolet than blue, more X-rays than that. X-rays swing some 5,000 times as fast as the light we see, so they should be 25 million times as bright. Open a warm oven and a flood of X-rays should burn your face.",
-    "Add up all the frequencies and the energy in the box is endless, because the curve goes on rising for ever.",
+    { kind: "curves", x: [0, 14], y: [0, 150], names: ["", "brightness"], curves: [{ of: "x^2", to: 11.7, tone: "orange", label: "ω²", name: "curve" }], ticks: { x: [[4.3, "red"], [6.5, "blue"], [10.8, "ultraviolet"]] }, marks: [{ x: 4.3, name: "red" }, { x: 6.5, name: "blue" }, { x: 10.8, name: "ultraviolet" }], also: [
+      ...[4.3, 6.5, 10.8].map((x): Part => ({ line: [[x, 0], [x, x * x - 6]], dash: true, tone: "quiet", name: "heights" })), { arrow: [[11.65, 135.7], [12.2, 148.8]], tone: "orange", name: "curve" }, { text: "frequency", at: [12.2, -29], small: true, name: "axes" },
+    ], alt: "The brightness against the frequency, as the old law has it. The curve starts flat and gets steeper and steeper. Dotted lines show its height for red light, for blue, which is about twice as high, and for ultraviolet, more than six times as high as for red. Beyond that the curve goes on up and leaves the picture." },
+    "The board shows only the beginning of this curve. The X-rays would lie some 2,000 boards farther to the right, and it is still rising there. So add up all the frequencies, which means the whole area under the curve, and the energy in the box is endless, because the curve goes on rising for ever.",
     "This is plainly false. Later it was called the ultraviolet catastrophe."),
   read("Where is the mistake?",
     "For slow waves, such as radio and far infrared, the law agrees with measurements. For fast ones it is hopelessly wrong.",
@@ -157,7 +254,15 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
     "(We know today that the lowest rung itself lies at ½ ħ ω, not at zero. That lifts the whole ladder and changes nothing here, since that half lump can never be given away.)"),
   read("A ladder with q = ½",
     "To get the average, add up the energy of all the oscillators and divide by how many there are. Numbers first. Let each rung hold half as many as the one below, and let 32 oscillators stand on the lowest rung.",
-    "Then the rungs hold 32, 16, 8, 4, 2, 1 and so on. All together that is 64. (The first six make 63, and the halves and quarters after them add up to 1.)",
+    "Then the rungs hold 32, 16, 8, 4, 2, 1 and so on, as on the board. All together that is 64. (The first six make 63, and the halves and quarters after them add up to 1.)",
+    { kind: "free", shows: "A ladder with oscillators on its rungs", alt: "A ladder with the rungs 0 to 5, one lump ħ ω apart. The oscillators stand on the rungs as dots: 32 on the lowest, then 16, 8, 4, 2, and 1 on rung 5.", parts: [
+      ...[32, 16, 8, 4, 2, 1].flatMap((many, rung): Part[] => [
+        { line: [[0, rung], [9.1, rung]], tone: "quiet", weight: "thin", name: "rungs" }, { text: `${rung}`, at: [-0.45, rung + 0.1], name: "lumps" },
+        ...Array.from({ length: many }, (_, i): Part => ({ dot: [0.2 + i * 0.28, rung + 0.16], tone: "orange", size: 0.85, name: `rung${rung}` })),
+        { text: `${many}`, at: [0.2 + many * 0.28 + 0.35, rung + 0.32], tone: "orange", name: `rung${rung}` },
+      ]),
+      { text: "lumps", at: [-0.2, 5.75], small: true, name: "lumps" }, { span: [[8.6, 3], [8.6, 4]], tone: "blue", label: "ħ ω", side: "left", name: "lump" },
+    ] },
     "Now count lumps. The 32 on the lowest rung have none, the 16 on the next have one each, the 8 above have two, and so on: 16 × 1 + 8 × 2 + 4 × 3 + 2 × 4 + 1 × 5 + … If you go on, it makes 64 lumps.",
     "So there are 64 lumps for 64 oscillators. With q = ½ the average energy is exactly one lump, ħ ω. Now the same for any q."),
   work("Count heads, count lumps", ["There are N oscillators on the lowest rung, N q on the next, then N q², and so on. How many is that in all, and how much energy do they have?"], [
@@ -175,14 +280,16 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
   ], "In words: the average energy is one lump, divided by e to the power (lump over kT) minus one. This was the first formula of quantum mechanics."),
   graph("Climb the ladder", "Each step of the graph is one rung. The slider is kT compared with the size of one lump.", "ladder", "When kT is several lumps, many rungs are in use and the average energy is almost kT. The missing part is about half a lump. When kT is a fifth of a lump, nearly all oscillators sit at the bottom, and the average is far below kT. The motion is frozen."),
   read("Going deeper: push everybody down to the rung below",
-    "The old theory gave every oscillator kT on average. How much less is it on the ladder, and why? Here is a way to see it. Take the old crowd first, where every energy is allowed. Now push every oscillator down to the nearest rung below. One with 2.7 lumps keeps 2, and one with 0.6 lumps keeps none.",
+    "The old theory gave every oscillator kT on average. How much less is it on the ladder, and why? Here is a way to see it. Take the old crowd first, where every energy is allowed. Now push every oscillator down to the nearest rung below. One with 2.7 lumps keeps 2, and one with 0.6 lumps keeps none. Those are the two orange ones.",
+    { kind: "pair", names: ["Every energy", "Pushed down"], alt: "Two pictures of the same 30 oscillators beside a ladder with the rungs 0, 1, 2 and 3. On the left they have every energy: 16 dots lie between rung 0 and rung 1, 8 between 1 and 2, 4 between 2 and 3, and 2 above rung 3. Two of them are orange, at 2.7 and at 0.6, and arrows point from them down to rung 2 and to rung 0. On the right every dot lies on the rung below it: 16 on rung 0, 8 on rung 1, 4 on rung 2 and 2 on rung 3.", left: crowd(false), right: crowd(true) },
     "What you get is exactly Planck's ladder. For by Boltzmann's law the old crowd thins out by the factor q over every stretch of one lump. (For a thing on a spring every stretch of energy has equally much room, so nothing but this factor counts.) So there are q times as many between rung 1 and rung 2 as between rung 0 and rung 1, and so on up, as it should be.",
     "Now you can see what the lumps cost. If they are small compared with kT, everybody loses about half a lump on average, and that hardly matters. If they are large, nearly everybody was below the first rung, and loses all."),
-  work("Work it through at both ends", ["A new law must give back the old one wherever the old one was right. So take a slow oscillator first, with lumps much smaller than kT. Then a fast one, with lumps of 10 kT."], [
-    ["Slow: the bottom of the fraction is just ħ ω/(k T)", "For a small number s, e^s is very nearly 1 + s. Try s = 0.01: e^(0.01) is 1.01005. Here s is ħ ω/(k T), the lump compared with kT. Take 1 away from 1 + s, and s is left."],
-    ["E = ħ ω ÷ (ħ ω/(k T)) = k T", "To divide by a fraction, turn it over and multiply. ħ ω cancels. The rungs are so close together that nobody notices them. The old theory is right here, and we see why.", "One lump divided by (lump over kT). What is left?"],
-    ["Fast: E = 10 kT ÷ 22,000", "The lump is 10 kT, so the bottom is e¹⁰ − 1, about 22,000. That leaves less than a two-thousandth of kT."],
-    ["Only one such oscillator in 22,000 has a lump at all", "Of all N/(1 − q), N are on the lowest rung. That is the share 1 − q. So the share q has a lump or more, and here q is e⁻¹⁰. The others stand still."],
+  work("Work it through at both ends", ["A new law must give back the old one wherever the old one was right. So take a slow oscillator first, with lumps much smaller than kT. Then a fast one, with lumps of 10 kT. On the board kT is the orange bar, equally high on both sides.",
+    { kind: "pair", names: ["Slow", "Fast"], alt: "Two ladders to compare. In both an orange bar shows the energy kT, equally high. On the left the rungs are very close together, four of them within kT, and the dots stand on many rungs, some below and some above the end of the bar. On the right the first rung is 10 kT up, far above the end of the bar, and all the dots stand on the lowest rung.", left: ladder(0.15), right: ladder(6) }], [
+    ["Slow: the bottom of the fraction is just ħ ω/(k T)", "For a small number s, e^s is very nearly 1 + s. Try s = 0.01: e^(0.01) is 1.01005. Here s is ħ ω/(k T), the lump compared with kT. Take 1 away from 1 + s, and s is left.", point("left")],
+    ["E = ħ ω ÷ (ħ ω/(k T)) = k T", "To divide by a fraction, turn it over and multiply. ħ ω cancels. The rungs are so close together that nobody notices them. The old theory is right here, and we see why.", "One lump divided by (lump over kT). What is left?", point("left")],
+    ["Fast: E = 10 kT ÷ 22,000", "The lump is 10 kT, so the bottom is e¹⁰ − 1, about 22,000. That leaves less than a two-thousandth of kT.", point("right")],
+    ["Only one such oscillator in 22,000 has a lump at all", "Of all N/(1 − q), N are on the lowest rung. That is the share 1 − q. So the share q has a lump or more, and here q is e⁻¹⁰. The others stand still.", point("right.crowd", "right.lump")],
   ], "So that is what stops the flood of X-rays. A fast oscillator is not forbidden to take energy. But it takes none unless it can have a whole lump, and in a warm oven hardly anybody can pay for one."),
   number("An oscillator has lumps exactly as big as kT, so ħ ω/(k T) = 1. What is its average energy, as a share of kT?", 0.582, "of kT", "1 ÷ (e − 1), with e = 2.718.", "1 ÷ 1.718 = 0.58. The old theory says 1. So the motion is a little more than half awake."),
   graph("The glow of a hot body", "One curve is the old theory. The other uses Planck's average energy in place of kT. Visible light runs from about 400 to 790 on this scale.", "hotglow", "At low frequencies the two agree. Then Planck's curve turns over and dies away. Heat the body and the peak grows quickly and moves to higher frequencies. That is why hot iron first glows red and then yellow and white. At 3,000 K, like an old light bulb, about nine tenths of the light is still infrared, which only warms you."),
@@ -205,10 +312,14 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
   read("How far does a wanderer get?",
     "Now the third part, back to the grain. Its speed cannot be seen, so we need something else to measure. Kick after kick sends it in a random direction. Think of a hiker lost in thick fog, who picks a new direction by chance before every step.",
     "Where is she after N steps? On average, exactly where she started, since all directions are equally likely. That is not what we want. How far away is she? As in the lesson on probability, we average the square of the distance, because squares cannot cancel."),
-  work("What one more step adds", ["Call her distance R after some steps, and let her take one more, of length L. How much larger is R² then, on average?"], [
-    ["R = 10, L = 1: (11² + 9²)/2 = 101", "Numbers first. Forward gives more, 121, and backward gives less, 81. The average of the two is 1 more than 10² = 100, and 1 is L²."],
-    ["(new R)² = R² + L² + 2 R·L", "Now any direction. The new arrow is R + L. Dot it with itself, just as you square a sum. (The dot product R·L is R times the part of the step that points along R.)"],
-    ["So each step adds L² to the average of R²", "2 R·L depends on the angle between the step and R. It is as often positive as negative, and its average is zero.", "Which of the three pieces drops out on average?"],
+  work("What one more step adds", ["Call her distance R after some steps, and let her take one more, of length L. How much larger is R² then, on average?",
+    { kind: "free", shows: "A hiker at the distance R from the start, and her next step", alt: "An arrow R leads from the start to the hiker. Around her is a dotted circle of the radius L, on which her next step can end. One step leads forward, away from the start, one leads back, and one leads up at a slant. A dotted arrow from the start to the end of the slanted step is the new R.", points: { start: [0, 0], her: [5, 0], new: [5.55, 1.18] }, parts: [
+      { circle: "her", r: 1.3, dash: true, tone: "quiet", name: "circle" }, { arrow: "start her", tone: "blue", label: "R", side: "below", name: "R" }, { arrow: [[5, 0], [6.3, 0]], tone: "gold", name: "forward" }, { arrow: [[5, 0.14], [3.7, 0.14]], tone: "gold", name: "backward" },
+      { arrow: "her new", tone: "orange", label: "L", side: "right", name: "step" }, { arrow: "start new", tone: "purple", dash: true, label: "new R", side: "above", name: "new" }, { dot: "start", label: "start", side: "above", name: "start" }, { dot: "her", size: 1.6, name: "her" },
+    ], rough: "Beside R the step L is drawn too long." }], [
+    ["R = 10, L = 1: (11² + 9²)/2 = 101", "Numbers first. Forward gives more, 121, and backward gives less, 81. The average of the two is 1 more than 10² = 100, and 1 is L².", point("R", "forward", "backward")],
+    ["(new R)² = R² + L² + 2 R·L", "Now any direction. The new arrow is R + L. Dot it with itself, just as you square a sum. (The dot product R·L is R times the part of the step that points along R.)", point("R", "+step", "+new")],
+    ["So each step adds L² to the average of R²", "2 R·L depends on the angle between the step and R. All around the dotted circle it is as often positive as negative, and its average is zero.", "Which of the three pieces drops out on average?", point("circle", "R", "step")],
     ["R² = N L², on average", "She starts at R = 0, and each of the N steps adds L², always the same amount."],
     ["Check it on a straight road with two steps: (0 + 4 L²)/2 = 2 L²", "Either she is back at the start or 2 L away, equally often. So R² is 0 or 4 L², and the average is 2 L²."],
   ], "So the typical distance is R = √N × L. We met this square root with coins."),
@@ -217,6 +328,11 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
   read("From kicks to a formula",
     "What is the step of a grain, and how many does it take each second? We cannot see that. But we do know one thing. Every step adds the same amount to the average of R², so R² must grow in proportion to the time. We only need to know how fast. Einstein found out in 1905, and Marian Smoluchowski on his own a year later. Here is a shorter road, which Paul Langevin took in 1908.",
     "Follow the grain along one direction x. Two forces act: the random kicks F, and the drag of the water, which is −μ v. Here v is the speed and μ (mu) says how strong the drag is, in newtons for each meter per second. The minus sign says that the drag always pulls against the motion.",
+    { kind: "free", shows: "A grain on a line, at the distance x from the start", alt: "A grain on a line, at the distance x to the right of the start. It moves to the right with the speed v. At this moment the kick F points to the right, and the drag −μ v points to the left, against the motion.", parts: [
+      { arrow: [[-0.6, 0], [8.4, 0]], tone: "quiet", weight: "thin", name: "line" }, { dot: [0, 0], label: "start", side: "above", name: "start" }, { span: [[0, 0], [4.4, 0]], away: -34, label: "x", name: "x" },
+      { arrow: [[4.4, 0], [2.5, 0]], tone: "purple", name: "drag" }, { text: "−μ v", at: [3.1, 0.52], tone: "purple", name: "drag" }, { arrow: [[4.4, 0], [6.9, 0]], tone: "orange", name: "kick" }, { text: "F", at: [5.9, 0.52], tone: "orange", name: "kick" }, { arrow: [[4.4, 1.25], [6.1, 1.25]], tone: "blue", label: "v", side: "above", name: "speed" }, { thing: "ball", at: [4.4, 0], size: 0.8, tone: "gold", name: "grain" },
+    ] },
+    "On the board the kick happens to go to the right. The next one may go to the left.",
     "With a for the acceleration, Newton says",
     "m a = F − μ v"),
   read("Measure the drag",
@@ -233,15 +349,29 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
     "m x a = x F − μ x v",
     "Why should that help? The kicks F are the trouble, because nobody knows them. Multiplied by x and averaged they will drop out. And x v, as we will see in a moment, is just what makes x² grow.",
     "So we have three pieces: x F, x v and x a. Look at the pieces one at a time."),
-  work("The kicks, and the growth of x²", ["First x F, then x v, and last x a. The trick for the last two is to ask how things change in a tiny time dt."], [
+  work("The kicks, and the growth of x²", ["First x F, then x v, and last x a. The trick for the last two is to ask how things change in a tiny time dt.",
+    { kind: "free", shows: "A square with the side x that grows by v dt on two sides", alt: "A square with the side x. Its side grows by v dt. This adds two long thin strips, one on top and one at the right side, each with the area x v dt, and between them a tiny corner with the area v² dt².", rough: "The step v dt is drawn much too large.", parts: [
+      { line: [[0, 0], [4, 0], [4, 4], [0, 4]], closed: true, fill: true, tone: "blue", label: "x²", name: "square" }, { line: [[4, 0], [4.7, 0], [4.7, 4], [4, 4]], closed: true, fill: true, tone: "orange", name: "strips" }, { line: [[0, 4], [4, 4], [4, 4.7], [0, 4.7]], closed: true, fill: true, tone: "orange", name: "strips" },
+      { line: [[4, 4], [4.7, 4], [4.7, 4.7], [4, 4.7]], closed: true, fill: true, tone: "purple", name: "corner" }, { text: "x v dt", at: [5.7, 2], tone: "orange", name: "strips" }, { text: "x v dt", at: [2, 5.1], tone: "orange", name: "strips" }, { text: "v² dt²", at: [5.7, 4.5], tone: "purple", name: "corner" },
+      { span: [[0, 0], [4, 0]], away: -12, label: "x", name: "square" }, { span: [[4, 0], [4.7, 0]], away: -12, label: "v dt", side: "right", name: "step" },
+    ] }], [
     ["x F averages to zero", "The kicks go as often to one side as to the other, wherever the grain is. At x = 3, a kick of +1 or −1 makes x F +3 or −3. So the kicks are gone. This is why we took the average."],
-    ["(x + v dt)² = x² + 2 x v dt + v² dt²", "Now x v. In a tiny time dt the grain moves from x to x + v dt, for speed times time is the way it goes. Square that."],
-    ["x² grows at the rate 2 x v", "x² has grown by 2 x v dt, plus a square of dt that is too small to matter. With x = 10, v = 2 and dt = 0.01 they are 0.4 and 0.0004. Divide the growth by the time dt.", "How fast does x² grow?"],
+    ["(x + v dt)² = x² + 2 x v dt + v² dt²", "Now x v. In a tiny time dt the grain moves from x to x + v dt, for speed times time is the way it goes. Square that. On the board you get the old square, two strips and a tiny corner.", point("square", "strips", "corner", "step")],
+    ["x² grows at the rate 2 x v", "x² has grown by the two strips, 2 x v dt, plus a square of dt that is too small to matter. With x = 10, v = 2 and dt = 0.01 they are 0.4 and 0.0004. Divide the growth by the time dt.", "How fast does x² grow?", point("strips", "corner")],
     ["x v changes at the rate v² + x a", "Last x a. The product x v changes for two reasons: the place goes from x to x + v dt, and the speed from v to v + a × dt. Multiply the two new ones, and besides x v you find v² dt and x a × dt. (The last piece has dt twice, so it is too small to matter.) Divide by dt."],
   ], "There is our x a, together with v². And v² we know, for it tells the heat. If we only knew how fast x v changes on average, we could solve for x a."),
   read("What the water makes the grain forget",
     "Watch many grains that all start at x = 0. Soon those that go right are on the right, and those that go left are on the left. So x and v have the same sign, and the average of x v grows at first. Does it go on growing?",
     "No. Think of the place x as two pieces: the old place, where the grain was a millionth of a second ago, and the last little stretch since then. In that time the water has stopped the grain many times over, and new kicks have given it new speeds, to the right as often as to the left. So the old place says nothing about the speed now, and on average its part of x v is zero.",
+    { kind: "free", shows: "Four grains, their old places and the last stretch of each", alt: "Four grains that started on one dotted line. The old place of two of them is far to the right, that of the other two is to the left. In each case one moves to the right now and one to the left, as the short orange arrows show. Behind each grain stand two signs. Old place times speed is plus, minus, minus and plus, so it cancels. Last stretch times speed is plus all four times.", parts: [
+      { line: [[0, -0.55], [0, 3.55]], dash: true, tone: "quiet", name: "start" }, { text: "start", at: [0, 3.95], small: true, name: "start" },
+      ...([[3, 1], [3, -1], [-2.2, 1], [-2.2, -1]] as const).flatMap(([old, now], row): Part[] => {
+        const y = 3 - row;
+        return [{ line: [[0, y], [old, y]], tone: "blue", name: "old" }, { dot: [old, y], tone: "blue", name: "old" }, { arrow: [[old, y - 0.16], [old + 0.95 * now, y - 0.16]], tone: "orange", name: "last" }, { text: old * now > 0 ? "+" : "−", at: [5.4, y], tone: "blue", name: "old" }, { text: "+", at: [7.4, y], tone: "orange", name: "last" }];
+      }),
+      { text: "old\ntimes v", at: [5.4, 4.2], small: true, tone: "blue", name: "old" }, { text: "last\ntimes v", at: [7.4, 4.2], small: true, tone: "orange", name: "last" },
+    ] },
+    "On the board the blue lines are the old places of four grains. In the blue column plus and minus cancel. The orange arrows are the last stretches. As a rule they go the way the grain moves now, so in the orange column nothing cancels.",
     "What is left is the last stretch times the speed. And such a stretch is about as long at one time as at another, no matter how far the grain has come. So the water soon makes every grain forget how it started. After that the average of x v stays the same."),
   work("Put it all together", ["We have m x a = x F − μ x v, on average. We know that x F gives zero, and that x v no longer changes."], [
     ["v² + x a = 0, so x a = −v², on average", "This is the rate at which x v changes. What stays the same has the rate zero."],
@@ -266,7 +396,11 @@ export const LESSON = lesson("brownian-motion", "The dance of tiny grains", "How
     "Know k, and you can divide: 8.31 ÷ (1.38 × 10⁻²³) is 6.0 × 10²³. (To divide by 10⁻²³ means to multiply by 10²³.) That is how many molecules are in a mole.",
     "And now you can weigh one: 2 grams of hydrogen shared among them makes 0.002 ÷ (6.0 × 10²³) = 3.3 × 10⁻²⁷ kg for each molecule. In 1908 nobody could put a single molecule on a scale. A dancing grain did it for them."),
   read("Perrin at the microscope",
-    "Around 1908 Jean Perrin and his students did it. They sat at the microscope, marked where a grain was every 30 seconds, and averaged the squares of the steps between the marks. They also counted how grains thin out with height in a drop of water, as in the last lesson, and that is a second way to k.",
+    "Around 1908 Jean Perrin and his students did it. They sat at the microscope, marked where a grain was every 30 seconds, and averaged the squares of the steps between the marks. The board shows such marks, and the orange line is one step. (The grain did not go along these lines. They only join the marks.)",
+    { kind: "free", shows: "The marks of one grain, joined by straight lines", alt: "Sixteen dots, the places of one grain every 30 seconds, joined in their order by straight lines that cross each other at random. One of these lines is orange and marked as one step.", parts: [
+      { line: marks, tone: "blue", weight: "thin", name: "lines" }, { line: marks.slice(6, 8), tone: "orange", weight: "thick", label: "one step", name: "step" }, ...marks.map((mark): Part => ({ dot: mark, tone: "ink", name: "marks" })),
+    ] },
+    "They also counted how grains thin out with height in a drop of water, as in the last lesson, and that is a second way to k.",
     "The different ways gave nearly the same number. After that hardly anyone doubted that atoms exist. You cannot count things that are not there and always get the same count."),
 ], [
   "Tiny grains are kicked about by molecules, with 3/2 kT of motion each.",

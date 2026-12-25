@@ -44,17 +44,17 @@ const NUMBER = /^\d/;
 export const tokens = (formula: string): string[] =>
   formula.split(UNIT).flatMap((part, i) => (i % 2 ? [MEASURED + part] : part.match(TOKEN) ?? []));
 
-/** Parts of a vector are typed "vx" and "σz", and the electron's share "μe". They are shown with a small letter below: "v_x". "kx" alone is k times x. */
+/** Parts of a vector are typed "vx" and "σz", and the electron's share "μe". They are shown with a small letter below: "v_x". "kx" alone is k times x, and "day" is a word. */
 export const lowerParts = (formula: string): string =>
   formula
-    .replace(/(?<![A-Za-z])([di]?)([vaFEBALPugh])([xyz])(?![A-Za-z])/gu, "$1$2_$3")
+    .replace(/(?<![A-Za-z])(?!day(?![A-Za-z]))([di]?)([vaFEBALPugh])([xyz])(?![A-Za-z])/gu, "$1$2_$3")
     .replace(/(?<![A-Za-z])k([yz]|x(?=.*k[yz]))(?![A-Za-z])/gu, "k_$1")
     .replace(/([σμ])([ep]?[xyz]|[ep])(?!\p{L})/gu, "$1_$2")
     .replace(/σ([ep]?[xyz])(?=σ)/gu, "σ_$1 ");
 
 /** Words, as in "flux of E = charge inside / ε₀". In "cos At" the token `before` tells that it is A times t. */
 export const isWord = (token = "", before = ""): boolean =>
-  /^[A-Za-z]{2,}(?:['’][a-z]+)?$/.test(token) && !PAIR.test(token) && !new RegExp(`^(?:${FUNCTIONS})$`).test(token) && !(/^[A-Z]t$/.test(token) && /^(?:sin|cos)/.test(before));
+  token === "day" || /^[A-Za-z]{2,}(?:['’][a-z]+)?$/.test(token) && !PAIR.test(token) && !new RegExp(`^(?:${FUNCTIONS})$`).test(token) && !(/^[A-Z]t$/.test(token) && /^(?:sin|cos)/.test(before));
 
 const unwrap = (terms: Term[]): Term[] => (terms.length === 1 && terms[0].kind === "group" && terms[0].open === "(" ? terms[0].inner : terms);
 
@@ -170,11 +170,14 @@ function leadingWords(text: string): string {
   return words.slice(0, Math.max(lead, 0)).map((word) => `${word} `).join("");
 }
 
+/** The words that name an equation in the middle of a line: "left: …, right: …". */
+const NAMED = /^(?:, )?[a-z]+: /;
+
 /** Puts a piece back to the one before it where a comma or "and" does not start a new equation: "left and right = …", "J = j, j − 1, … −j". */
 const joinPieces = (pieces: string[]): string[] =>
   pieces.reduce<string[]>((all, piece) => {
     const last = all.at(-1);
-    const goesOn = last !== undefined && (!last.includes("=") || (!piece.includes("=") && !/[A-Za-z]{2}/.test(piece) && !/^, \d/.test(piece)));
+    const goesOn = last !== undefined && !NAMED.test(piece) && (!last.includes("=") || (!piece.includes("=") && !/[A-Za-z]{2}/.test(piece) && !/^, \d/.test(piece)));
     return goesOn ? [...all.slice(0, -1), last + (piece.startsWith(",") ? "" : " ") + piece] : [...all, piece];
   }, []);
 
@@ -197,12 +200,12 @@ export function readEquationLine(paragraph: string): Stretch[] | null {
   for (let i = 0; i < pieces.length; i++) {
     const piece = pieces[i].replace(/^, /, "");
     // Also "with n = 1, 3, 5 and so on".
-    if (i > 0 && (!piece.includes("=") || /^where\b/.test(piece) || (/= \d+$/.test(piece) && /^, \d/.test(pieces[i + 1] ?? "")))) {
+    if (i > 0 && !NAMED.test(piece) && (!piece.includes("=") || /^where\b/.test(piece) || (/= \d+$/.test(piece) && /^, \d/.test(pieces[i + 1] ?? "")))) {
       // From here on it is a remark, commas and all.
       add(pieces.slice(i).reduce((all, next) => all + (next.startsWith(",") ? "" : " ") + next).replace(/^, /, ""), false);
       break;
     }
-    const lead = i > 0 ? /^[a-z]+: /.exec(piece)?.[0] ?? leadingWords(piece) : "";
+    const lead = i > 0 ? NAMED.exec(piece)?.[0] ?? leadingWords(piece) : "";
     add(lead.trim(), false);
     add(piece.slice(lead.length), true);
   }

@@ -46,10 +46,10 @@ export function arrows(p: Of<"arrows">): Scene {
 
   p.axes?.forEach(({ names: [x, y] = ["", ""], turn: by = 0, tone = "quiet" }, i) => {
     const [u, v] = [polar(1, by), polar(1, by + 90)];
-    const l = far * 1.18;
-    points[`x${i}`] = mul(u, l);
-    points[`y${i}`] = mul(v, l);
-    for (const [way, label] of [[u, x], [v, y]] as const) {
+    for (const [way, label, tip] of [[u, x, `x${i}`], [v, y, `y${i}`]] as const) {
+      // Along a turned axis an arrow can reach farther than along the page.
+      const l = Math.max(far, ...ends.map(({ to }) => dot(to, way))) * 1.18;
+      points[tip] = mul(way, l);
       // The axes go back only where an arrow does.
       const back = Math.min(0, ...ends.map(({ to }) => dot(to, way))) * 1.15 - far * 0.08;
       pieces.push({ arrow: [mul(way, back), mul(way, l)], tone, weight: "thin", paint: { w: 2.2 }, name: `axes${i}` });
@@ -60,7 +60,7 @@ export function arrows(p: Of<"arrows">): Scene {
   specs.forEach((spec, i) => {
     const { from, to } = ends[i];
     points[names[i]] = to;
-    if (twoWays && p.chain) pieces.push({ line: [[0, 0], sub(to, from)], dash: true, tone: spec.tone ?? MIXED[i % 5], name: names[i] }, { line: [sub(to, from), total], ...CONSTRUCTION });
+    if (twoWays && p.chain) pieces.push({ line: [[0, 0], sub(to, from)], dash: true, tone: spec.tone ?? MIXED[i % 5], name: names[i] }, { line: [sub(to, from), total], ...CONSTRUCTION, ...(specs.length === 2 && { tone: specs[1 - i].tone ?? MIXED[1 - i] }) });
     pieces.push({ arrow: [from, to], label: spec.label, name: names[i], tone: spec.tone ?? (p.sum || p.split || specs.length > 1 ? MIXED[i % 5] : "orange") });
   });
   const words = specs.map((spec) => {
@@ -74,7 +74,7 @@ export function arrows(p: Of<"arrows">): Scene {
       points.sum = [0, 0];
     } else {
       points.sum = total;
-      if (!p.chain && specs.length === 2) for (const { to } of ends) pieces.push({ line: [to, total], ...CONSTRUCTION });
+      if (!p.chain && specs.length === 2) for (const { to } of ends) pieces.push({ line: [to, total], ...CONSTRUCTION, name: "sum" });
       pieces.push({ arrow: [[0, 0], total], label: p.sum, name: "sum", tone: "orange", weight: "thick" });
       said.push(`Their sum${p.sum && p.sum !== "sum" ? `, ${spoken(p.sum)},` : ""} goes from the start to the last tip${p.sum.includes("?") ? ". How long is it?" : `: ${num(len(total))} long, ${wayOf(total)}.`}`);
     }
@@ -159,13 +159,16 @@ export function hand(p: Of<"hand">): Scene {
   const to = (v: V): V => turn(v, way - 90);
   // Behind the arrow, then the arrow, then in front of it.
   const ring = (from: number, end: number) => oval([-0.03, 2.35], 0.85, 0.27, from, end).map(to);
+  const upright = Math.abs(Math.sin(way * RAD)) > 0.7;
   return {
     pieces: [
       ...one("fingers", { line: ring(0, 180), tone: "blue", weight: "thick", label: "" }),
       ...one("thumb", { line: [[-0.03, -0.85], [-0.03, -1.35]].map((v) => to(v as V)), tone: "orange", weight: "thick", label: "" }),
       { thing: "hand", at: [0, 0], size: 1.45, turn: way - 90, name: "hand" },
-      ...one("thumb", { arrow: [[-0.03, 1.72], [-0.03, 3.5]].map((v) => to(v as V)), tone: "orange", weight: "thick", side: Math.abs(Math.sin(way * RAD)) > 0.7 ? "right" : "above" }),
-      ...one("fingers", { arrow: ring(180, 330), tone: "blue", weight: "thick", side: Math.abs(Math.sin(way * RAD)) > 0.7 ? "right" : "above" }),
+      ...one("thumb", { arrow: [[-0.03, 1.72], [-0.03, 3.5]].map((v) => to(v as V)), tone: "orange", weight: "thick", side: upright ? "right" : "above" }),
+      ...one("fingers", { arrow: ring(180, 330), tone: "blue", weight: "thick", side: "above" }, upright ? { label: "" } : {}),
+      // Beside the ring, so that a long word does not lie on its far side.
+      ...(upright ? one("fingers", { hang: to([way > 0 ? 0.92 : -0.98, 2.35]), tone: "blue", side: "right" }) : []),
     ],
     words: [`A right hand. Its thumb points ${wayOf(polar(1, way))}, along the arrow ${spoken(label("thumb"))}. Its fingers curl the way the arrow ${spoken(label("fingers"))} goes around.`],
   };
@@ -184,13 +187,15 @@ export function forces(p: Of<"forces">): Scene {
   if (p.balanced && !calm) problems.push(`the forces should cancel, but ${num(len(total), 2)} is left over, ${wayOf(total)}`);
   const pieces: Piece[] = [];
   const wide = Math.max(hx + 0.8, 1.6);
-  if (p.place === "floor") pieces.push({ ground: [[mx - wide, my - hy], [mx + wide, my - hy]] });
+  // What stands, such as a person, stands on 0. Its middle and size are only round numbers.
+  const foot = Math.min(0, my - hy);
+  if (p.place === "floor") pieces.push({ ground: [[mx - wide, foot], [mx + wide, foot]] });
   if (p.place === "rope") {
     // Long enough for the pull that runs along it.
     const end = Math.max(my + hy + 1.1, ...p.forces.map((f) => my + reach(f)[1] * k + 0.45));
     pieces.push({ line: [[mx, my + hy], [mx, end]], name: "rope", paint: { w: 3 } }, { ground: [[mx + 1, end], [mx - 1, end]] });
   }
-  if (p.place === "elevator") pieces.push({ line: [[mx - 1.1, my - hy], [mx + 1.1, my - hy], [mx + 1.1, my + hy + 0.75], [mx - 1.1, my + hy + 0.75]], closed: true, paint: { fill: "quiet.soft", w: 4 }, name: "cabin" }, { line: [[mx, my + hy + 0.75], [mx, my + hy + 1.35]], paint: { w: 4 }, name: "cable" });
+  if (p.place === "elevator") pieces.push({ line: [[mx - 1.1, foot - 0.03], [mx + 1.1, foot - 0.03], [mx + 1.1, my + hy + 0.75], [mx - 1.1, my + hy + 0.75]], closed: true, paint: { fill: "quiet.soft", w: 4 }, name: "cabin" }, { line: [[mx, my + hy + 0.75], [mx, my + hy + 1.35]], paint: { w: 4 }, name: "cable" });
   if (p.place === "water") pieces.push({ line: [[mx - wide, my + hy + 0.7], [mx + wide, my + hy + 0.7], [mx + wide, my - hy - 0.9], [mx - wide, my - hy - 0.9]], closed: true, weight: "none", paint: { fill: "blue.soft" } }, { line: [[mx - wide, my + hy + 0.7], [mx + wide, my + hy + 0.7]], tone: "blue" });
   pieces.push({ thing: p.on, at: [0, 0], label: p.name, name: "thing", ...(p.name && !["block", "crate"].includes(p.on) && { side: "left" as const }) });
   p.forces.forEach((force, i) => {
@@ -208,7 +213,7 @@ export function forces(p: Of<"forces">): Scene {
     const at: V = Math.abs(way[0]) > Math.abs(way[1]) ? [mx - Math.max(hx, 0.5) - 0.75, my + hy + 0.6] : [mx - Math.max(hx, 1.1) - 0.7, my];
     pieces.push({ arrow: [add(at, way, -0.6), add(at, way, 0.9)], label: p.moves.label, name: "moves", tone: "ink", dash: true, weight: "thin" });
   }
-  const all = p.forces.map((f) => `${spoken(f.label)} ${wayOf(reach(f))}, ${num(len(reach(f)))} large`);
+  const all = p.forces.map((f) => `${spoken(f.label || f.name || "a force")} ${wayOf(reach(f))}, ${num(len(reach(f)))} large`);
   return {
     pieces, problems, points: { middle, ...starts, beside },
     words: [
@@ -271,7 +276,7 @@ export function lever(p: Of<"lever">): Scene {
     { line: [on(low - span * 0.06), on(high + span * 0.06)], weight: "thick", paint: { w: 9, line: "blue.fill" }, name: "beam" },
     ...p.loads.flatMap(({ at, weight, label, arm }, i): Piece[] => [
       { arrow: [on(at, 0), add(on(at, 0), [0, -(2.1 * weight) / heavy])], tone: "orange", name: `load${i}`, label, free: true },
-      ...(arm !== undefined && !p.supports ? ([{ line: [on(0, 0.62), on(at, 0.62)], tone: "gold", weight: "thin", paint: { w: 2.4 }, name: `arm${i}`, label: arm, side: "above", free: true }, { line: [on(at, 0.3), on(at, 0.8)], tone: "gold", weight: "thin", name: `arm${i}` }] as Piece[]) : []),
+      ...(arm !== undefined && !p.supports ? ([{ line: [on(0, 0.62), on(at, 0.62)], tone: "gold", weight: "thin", paint: { w: 2.4 }, name: `arm${i}`, label: arm, side: "above", free: true }, ...[0, at].map((end): Piece => ({ line: [on(end, 0.3), on(end, 0.8)], tone: "gold", weight: "thin", name: `arm${i}` }))] as Piece[]) : []),
     ]),
   ];
   const said = [`A beam with ${list(p.loads.map(({ at, weight, label }) => `${label ? `${spoken(label)}, ` : ""}a weight of ${num(weight)} at ${num(Math.abs(at), 2)}${p.supports ? "" : at < 0 ? " to the left of the support" : " to the right of the support"}`))}.`];
@@ -341,8 +346,9 @@ export function springs(p: Of<"spring">): Scene {
     if (Math.abs(shift) > 1e-9) {
       const off = p.hanging ? -0.8 : 0.72;
       const second = p.hanging ? 0.75 : -0.72;
+      // The pull of a squeezed spring reaches over the line of rest, so its name stands behind the tip.
       pieces.push(...one("shift", { line: [to(natural, row, second), to(x, row, second)], tone: "gold", paint: { w: 3.4 } }, { name: `shift, shift${row}`, side: p.hanging ? "right" : "below" }));
-      pieces.push(...one("pull", { arrow: [to(x + (shift > 0 ? 0 : 0.84), row, off), to(x + (shift > 0 ? 0 : 0.84) - (1.35 * shift) / most, row, off)], tone: "orange" }, { name: `pull, pull${row}`, side: p.hanging ? "left" : "above" }));
+      pieces.push(...one("pull", { arrow: [to(x + (shift > 0 ? 0 : 0.84), row, off), to(x + (shift > 0 ? 0 : 0.84) - (1.35 * shift) / most, row, off)], tone: "orange" }, { name: `pull, pull${row}`, side: shift > 0 ? (p.hanging ? "left" : "above") : p.hanging ? "below" : "right" }));
     }
   });
   return {

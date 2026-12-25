@@ -1,6 +1,51 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("more-two-states", "Light and strange particles", "Do two very different things obey the same math?", "Learn the short way to write every two-state problem, then use it on the polarization of single photons and on the odd K-meson, which turns into its own antiparticle. At the end the list of states grows from two to any number.", 133, [
+type Place = [number, number];
+type Tone = Part["tone"];
+/** A place, so far from another and turned by so many degrees against the clock. */
+const reach = (r: number, degrees: number, [x, y]: Place = [0, 0]): Place => [x + r * Math.cos((degrees * Math.PI) / 180), y + r * Math.sin((degrees * Math.PI) / 180)];
+/** The hand of the sum K + anti-K after so many short lifetimes, with the measured drift: 0.47 radians in each. The difference stays at [1, 0]. */
+const sumHand = (t: number): Place => reach(Math.exp(-t / 2), (-0.47 * t * 180) / Math.PI);
+/** Keeps room from one place to another, though nothing is drawn there. */
+const room = (places: number[]): Part[] => places.map((x) => ({ line: [[x, 0], [x + 0.01, 0]], weight: "none", name: "room" }));
+/** A state in a circle. */
+const state = (at: Place, says: string, tone: Tone = "blue", name = says, r = 0.5): Part[] => [{ circle: at, r, fill: true, tone, name }, { text: says, at, name }];
+/** An arrow from the edge of one circle to the edge of the next. With `bow` it runs a little beside the straight line. */
+const way = ([x, y]: Place, [u, v]: Place, look: { name?: string; tone?: Tone; label?: string; side?: "above" | "below"; both?: boolean; weight?: "thin" | "normal" | "thick" }, r = 0.5): Part => {
+  const l = Math.hypot(u - x, v - y), [a, b] = [(u - x) / l, (v - y) / l], out = r * (look.both ? 1.24 : 1.16), into = r * 1.24;
+  return { arrow: [[x + out * a, y + out * b], [u - into * a, v - into * b]], ...look };
+};
+/** Three small states in a triangle, for the terms of the long line: 1 on top, then clockwise. Those in `alone` stand by themselves. */
+const three = ([x, y]: Place, says: string, name: string, tone: Tone, alone: number[], arrows: [number, number][], both = false): Part[] => {
+  const at = (n: number) => reach(0.85, 90 - 120 * (n - 1), [x, y]);
+  return [
+    ...arrows.map(([a, b]) => way(at(a), at(b), { tone, name, both }, 0.3)), ...[1, 2, 3].flatMap((n) => state(at(n), String(n), alone.includes(n) ? "blue" : tone, name, 0.3)), { text: says, at: [x, y - 1.15], small: true, name },
+  ];
+};
+/** A square table. Its places are read like text, line by line, and `names` tells what each is called. The lower left corner stands at the given place. */
+const table = ([x, y]: Place, [w, h]: Place, places: string[], tones: Tone[], names: string[] = []): Part[] => {
+  const n = Math.sqrt(places.length);
+  return places.map((label, i): Part => {
+    const [a, b] = [x + (i % n) * w, y + (n - 1 - Math.floor(i / n)) * h];
+    return { line: [[a, b], [a + w, b], [a + w, b + h], [a, b + h]], closed: true, fill: tones[i] !== "quiet", weight: "thin", tone: tones[i], label, side: "in", name: names[i] ?? "table" };
+  });
+};
+/** The arrow of a spin, with its middle at a place, and what stands in front of it. */
+const spin = ([x, y]: Place, up: boolean, front = "", name = "spin"): Part[] => [
+  { arrow: [[x, y + (up ? -0.45 : 0.45)], [x, y + (up ? 0.45 : -0.45)]], tone: "ink", name }, ...(front ? [{ text: front, at: [x - 0.52, y] as Place, tone: "orange" as const, name }] : []),
+];
+/** A round window on the way of light. It shows how the light shakes as one sees it when it flies straight toward one, so many degrees from upright to the right. */
+const shaking = (at: Place, degrees: number, tone: Tone, name: string): Part[] => [
+  { circle: at, r: 0.64, fill: true, tone: "quiet", name }, { arrow: [reach(0.46, 270 - degrees, at), reach(0.46, 90 - degrees, at)], both: true, tone, name },
+];
+const PAULI: { is: string; tone: Tone; places: string[]; tones: Tone[] }[] = [
+  { is: "σx", tone: "orange", places: ["0", "1", "1", "0"], tones: ["quiet", "orange", "orange", "quiet"] },
+  { is: "σy", tone: "purple", places: ["0", "−i", "i", "0"], tones: ["quiet", "purple", "purple", "quiet"] },
+  { is: "σz", tone: "blue", places: ["1", "0", "0", "−1"], tones: ["blue", "quiet", "quiet", "blue"] },
+];
+
+export const LESSON = lesson("more-two-states", "Light and strange particles", "Do two very different things obey the same math?", "Learn the short way to write every two-state problem, then use it on the polarization of single photons and on the odd K-meson, which turns into its own antiparticle. At the end the list of states grows from two to any number.", 135, [
   read("Two puzzles",
     "Two light filters stand one behind the other, and no light comes through. Slip a third filter in between, and light appears. That is the first puzzle. Here is the second. A beam of particles flies through empty space. At the start none of them can cause a certain reaction. A few centimeters farther on some of them can, though nothing has touched them. The two puzzles are one and the same, and you already know nearly all it takes to solve them.",
     "The key is what we found at the end of the last lesson. Any system with two states behaves, mathematically, like a spin in a magnetic field. So you can solve a new problem by asking: which way does the arrow point, and what does it turn around? People do this for nuclei, for atoms in a laser beam, and for the parts of a quantum computer.",
@@ -10,18 +55,32 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "H₁₁ = −μBz and H₁₂ = −μ(Bx − iBy)",
     "H₂₁ = −μ(Bx + iBy) and H₂₂ = +μBz",
     "Remember what the four numbers do. Each state has its amplitude, a clock hand whose length, squared, is the chance to find the particle there. H₁₁ and H₂₂ set the pace of each hand by itself. H₁₂ says how strongly state 2 feeds state 1, and H₂₁ the reverse.",
-    "The table looks like a jumble. But look for one part of the field at a time. Bz stands only on the diagonal, the line from the upper left corner to the lower right one. Bx stands only in the two links. So does By, with an i in front. The table is a sum of three parts, one for each direction of the field."),
+    { kind: "free", shows: "The table of the spin", alt: "A square table with two rows and two columns. The first row, to state 1, holds −μBz from 1 and −μ(Bx − iBy) from 2. The second row, to state 2, holds −μ(Bx + iBy) from 1 and +μBz from 2. The two fields on the diagonal are blue, the two links are orange.", parts: [
+      ...table([0, 0], [3.3, 1.7], ["−μBz", "−μ(Bx − iBy)", "−μ(Bx + iBy)", "+μBz"], ["blue", "orange", "orange", "blue"]),
+      { text: "from 1", at: [1.65, 3.8] }, { text: "from 2", at: [4.95, 3.8] }, { text: "to 1", at: [-0.62, 2.55] }, { text: "to 2", at: [-0.62, 0.85] },
+    ] },
+    "The table looks like a jumble. But look for one part of the field at a time. Bz stands only on the diagonal, the line from the upper left corner to the lower right one. Those are the blue fields. Bx stands only in the two links, the orange ones. So does By, with an i in front. The table is a sum of three parts, one for each direction of the field."),
   read("Three little tables",
     "Let us take the three parts out, one by one. All of them have −μ in front, so we leave that aside for the moment. Where does Bx stand? Once in each link, and nowhere on the diagonal. So its part is a table with 1 in both links and 0 on the diagonal. By stands in the links as well, once with −i and once with +i. Bz stands only on the diagonal. So you have three little tables. Wolfgang Pauli gave them names. The letter σ is sigma.",
-    "σx has the first row 0, 1 and the second row 1, 0. σy has the first row 0, −i and the second row i, 0. σz has the first row 1, 0 and the second row 0, −1. (Why −1? We took −μ out of +μBz, and −μ × (−1) is +μ.)",
+    { kind: "free", shows: "Three little tables", alt: "Three square tables with two rows each. σx has the rows 0, 1 and 1, 0. σy has the rows 0, −i and i, 0. σz has the rows 1, 0 and 0, −1. The places that are not zero are colored: the links in σx and σy, the diagonal in σz.", parts: PAULI.flatMap(({ is, tone, places, tones }, i): Part[] => [
+      ...table([i * 3.1, 0], [1.2, 1.1], places, tones), { text: is, at: [i * 3.1 + 1.2, 2.75], tone },
+    ]) },
+    "Read them row by row. σx has 0, 1 and then 1, 0. σy has 0, −i and then i, 0. σz has 1, 0 and then 0, −1. (Why −1? We took −μ out of +μBz, and −μ × (−1) is +μ.)",
     "Now the whole table fits in one line:",
     "H = −μ(σx Bx + σy By + σz Bz)",
     "In words: multiply each little table by its part of the field and add them, number by number."),
-  work("Check it, place by place", ["Is this really the old table? Take its four places one after the other. What does each little table have there?"], [
-    ["Upper left: 0 × Bx + 0 × By + 1 × Bz = Bz", "σx and σy have a 0 in this corner, and σz has a 1. With −μ in front it is −μBz, and that is H₁₁."],
-    ["Upper right: 1 × Bx − i × By + 0 × Bz = Bx − iBy", "There σx has 1, σy has −i and σz has 0. So we get H₁₂ = −μ(Bx − iBy), as it should be.", "What do the three tables have in the upper right corner?"],
-    ["Lower left: Bx + iBy", "The same again, only that σy has +i here. With −μ in front it is H₂₁."],
-    ["Lower right: −Bz", "Only σz has a number here, and it is −1. With −μ in front that makes +μBz, our H₂₂."],
+  work("Check it, place by place", ["Is this really the old table? Take its four places one after the other. What does each little table have there? The large table below collects the sums.",
+    { kind: "free", shows: "Three tables and their sum", alt: "Above, the three little tables in a row, σx times Bx, plus σy times By, plus σz times Bz. Below, a larger table that collects the sums, place by place, with −μ in front.", parts: [
+      ...PAULI.flatMap(({ places, tones, tone }, i): Part[] => [
+        ...table([i * 3.15, 3], [0.9, 0.9], places, tones, ["ul", "ur", "ll", "lr"]), { text: ["Bx  +", "By  +", "Bz"][i], at: [i * 3.15 + (i < 2 ? 2.47 : 2.2), 3.9], tone },
+      ]),
+      ...table([2.05, 0], [2.9, 1.1], ["", "", "", ""], ["quiet", "quiet", "quiet", "quiet"], ["front", "front", "front", "front"]),
+      ...table([2.05, 0], [2.9, 1.1], ["Bz", "Bx − iBy", "Bx + iBy", "−Bz"], ["gold", "gold", "gold", "gold"], ["sum ul", "sum ur", "sum ll", "sum lr"]), { text: "= −μ ×", at: [0.95, 1.1], name: "front" }, { text: "H", at: [-0.25, 1.1], name: "front" },
+    ] }], [
+    ["Upper left: 0 × Bx + 0 × By + 1 × Bz = Bz", "σx and σy have a 0 in this corner, and σz has a 1. With −μ in front it is −μBz, and that is H₁₁.", point("ul", "+sum ul")],
+    ["Upper right: 1 × Bx − i × By + 0 × Bz = Bx − iBy", "There σx has 1, σy has −i and σz has 0. So we get H₁₂ = −μ(Bx − iBy), as it should be.", "What do the three tables have in the upper right corner?", point("ur", "+sum ur")],
+    ["Lower left: Bx + iBy", "The same again, only that σy has +i here. With −μ in front it is H₂₁.", point("ll", "+sum ll")],
+    ["Lower right: −Bz", "Only σz has a number here, and it is −1. With −μ in front that makes +μBz, our H₂₂.", point("lr", "+sum lr")],
   ], "All four are back. Nothing is new and nothing is lost, but the table now fits in one line."),
   read("It looks like a magnet",
     "The line looks just like the dot product of two arrows. For two ordinary arrows you multiply the parts that belong together, x with x, y with y and z with z, and add. So we also write",
@@ -31,26 +90,50 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "Add a fourth table, called 1, with the rows 1, 0 and 0, 1. Then you can build every possible Hamiltonian of a two-state system from these four, with ordinary real numbers in front.",
     "Count, and you see why four are enough. As long as no chance gets lost, a table has two real numbers on its diagonal, numbers without an i. Its link has a real and an imaginary part, and the other link is just the conjugate, the same number with the sign of the i flipped. That makes four real numbers, and we have four tables. Each has a job of its own. The 1 and σz fill the diagonal, σx gives the links their real part, and σy gives them the part with the i.",
     "The 1 only shifts both energies together. Then both clock hands turn a little faster, by the same amount. The angle between them stays as it was, and nothing else can be seen. The other three numbers are the parts of a pretended field. That is why all two-state systems are spins in disguise."),
-  work("Work one through: ammonia in a field", ["Take a table you know. In ammonia the nitrogen sits on top (state 1) or below (state 2). An electric field ε makes one side costlier by με and the other cheaper by με, where μ is the size of the molecule's dipole. So we had H₁₁ = E₀ + με and H₂₂ = E₀ − με. Both links were −A, for the leak from side to side. How is it built from the little tables?"], [
-    ["The diagonal needs only 1 and σz", "Begin with the diagonal. σx and σy have only zeros there."],
-    ["The 1 carries E₀", "In the table 1 both numbers have the same sign, so it gives the same to both places. It must carry the average of the two. That is E₀, because +με and −με cancel."],
-    ["σz carries με", "In σz the signs are opposite. It adds in the first place and takes away in the second. So it must carry half the difference. The difference is 2με.", "One place is above the average, and one is below. What must σz carry?"],
-    ["σx carries −A", "Now the links. Both are −A, and σx has a 1 in both."],
+  work("Work one through: ammonia in a field", ["Take a table you know. In ammonia the nitrogen sits on top (state 1) or below (state 2). An electric field ε makes one side costlier by με and the other cheaper by με, where μ is the size of the molecule's dipole. So we had H₁₁ = E₀ + με and H₂₂ = E₀ − με. Both links were −A, for the leak from side to side. How is it built from the little tables?",
+    { kind: "free", shows: "The table of ammonia and its three parts", alt: "Above, the table of ammonia. Its diagonal holds E₀ + με and E₀ − με, and both links are −A. Below, its three parts side by side: E₀ times the table 1, plus με times σz, minus A times σx.", parts: [
+      ...table([1.9, 3.1], [2.9, 1.05], ["E₀ + με", "−A", "−A", "E₀ − με"], ["blue", "orange", "orange", "blue"], ["diagonal", "links", "links", "diagonal"]), { text: "H  =", at: [1, 4.15] },
+      ...([["one", "E₀", "1", "gold", ["1", "0", "0", "1"]], ["z", "+ με", "σz", "blue", ["1", "0", "0", "−1"]], ["x", "− A", "σx", "orange", ["0", "1", "1", "0"]]] as [string, string, string, Tone, string[]][]).flatMap(([name, front, is, tone, places], i): Part[] => [
+        ...table([i * 3.5 + 0.6, 0], [0.9, 0.9], places, places.map((n): Tone => (n === "0" ? "quiet" : tone)), Array(4).fill(name)), { text: front, at: [i * 3.5 - (i ? 0.25 : 0), 0.9], tone, name }, { text: is, at: [i * 3.5 + 1.5, 2.2], tone, name },
+      ]),
+    ] }], [
+    ["The diagonal needs only 1 and σz", "Begin with the diagonal, the blue fields. σx and σy have only zeros there.", point("diagonal")],
+    ["The 1 carries E₀", "In the table 1 both numbers have the same sign, so it gives the same to both places. It must carry the average of the two. That is E₀, because +με and −με cancel.", point("diagonal", "+one")],
+    ["σz carries με", "In σz the signs are opposite. It adds in the first place and takes away in the second. So it must carry half the difference. The difference is 2με.", "One place is above the average, and one is below. What must σz carry?", point("diagonal", "+z")],
+    ["σx carries −A", "Now the links. Both are −A, and σx has a 1 in both.", point("links", "+x")],
     ["σy is not needed at all", "It would bring an i into the links, and there is no i in ours."],
-    ["H = E₀ × 1 + με σz − A σx", "Put the pieces together."],
+    ["H = E₀ × 1 + με σz − A σx", "Put the pieces together.", point("one", "z", "x")],
   ], "Compare this with the spin, H = −μ(σx Bx + σz Bz). The leak A plays the part of a field along x, and the electric field plays the part of a field along z. We said so in words in the last lesson. Now you can read it off. (The spin has a minus in front of σz and ammonia has a plus. That only means that this pretended field points down and not up.)"),
   ask("Some two-state system has H₁₁ = 7, H₂₂ = 3 and no links. How is it built from the little tables?", 2, [["7σz + 3σx", "σx would put links into the table, and we said there are none."], ["10 × 1 + 4σz", "Close. But 10 + 4 = 14 is not 7. You need the average, not the sum, and half the difference."], ["5 × 1 + 2σz", "Right. 5 + 2 = 7 and 5 − 2 = 3. The average is a plain shift, and half the difference is a pretended field along z."]]),
   read("Tables that do something",
     "You can also read a table as a machine. Put a state in, and another comes out. You know this from the devices in the lesson on how states change. There the columns stood for what goes in, and the rows for what comes out. So the first column (the first number of each row) tells what becomes of up, the second what becomes of down.",
-    "Try it with σx. Its first column is 0, 1. Put in up, and out comes no up and one whole down. Its second column is 1, 0. Put in down, and out comes up. So σx turns up into down and down into up.",
+    { kind: "free", shows: "Three machines", alt: "What three machines make of up and of down. σx turns up into down, and down into up. σz leaves up as it is, and makes minus down of down. σy turns up into i times down, and down into −i times up.", parts: [
+      { text: "up goes in", at: [2.1, 4.15] }, { text: "down goes in", at: [6.1, 4.15] },
+      ...([["σx", "orange", false, "", ""], ["σz", "blue", true, "", "−"], ["σy", "purple", false, "i", "−i"]] as [string, Tone, boolean, string, string][]).flatMap(([is, tone, same, one, two], i): Part[] => {
+        const y = 3 - i * 1.5;
+        return [
+          { text: is, at: [-0.4, y], tone }, ...spin([0.9, y], true), { arrow: [[1.25, y], [one ? 2.4 : 2.8, y]], tone, name: is }, ...spin([3.2, y], same, one),
+          ...spin([4.9, y], false), { arrow: [[5.25, y], [two ? 6.35 : 6.8, y]], tone, name: is }, ...spin([7.2, y], !same, two),
+        ];
+      }),
+    ] },
+    "Try it with σx. Its first column is 0, 1. Put in up, and out comes no up and one whole down. Its second column is 1, 0. Put in down, and out comes up. So σx turns up into down and down into up. That is the first row of the sketch.",
     "The columns of σz are 1, 0 and 0, −1. So σz leaves up as it is, and puts a minus sign on down.",
     "σy turns the two over like σx does, but with a quarter turn. Its columns are 0, i and −i, 0. Up becomes i times down, and down becomes −i times up."),
-  work("Two machines, one after the other", ["Now use two machines, one after the other. Does it matter which one comes first? Send in up, both times."], [
-    ["σy first: up becomes i down", "The first column of σy."],
-    ["Then σx: i down becomes i up", "σx turns down into up. The i is only a number in front, and it is carried along."],
-    ["Now the other way around. σx first: up becomes down", "The first column of σx."],
-    ["Then σy: down becomes −i up", "The second column of σy.", "What does σy make of down?"],
-    ["One order gives i up, the other −i up", "The results differ by a sign! The order matters."],
+  work("Two machines, one after the other", ["Now use two machines, one after the other. Does it matter which one comes first? Send in up, both times.",
+    { kind: "free", shows: "Up goes through two machines, in both orders", alt: "Two rows. In the upper row up goes through σy and then through σx, and comes out as i times up. In the lower row up goes through σx and then through σy, and comes out as −i times up.", parts: ([[2.4, ["σy", "σx"], ["i", "i"], ["one", "two"]], [0, ["σx", "σy"], ["", "−i"], ["three", "four"]]] as [number, string[], string[], string[]][]).flatMap(([y, boxes, fronts, names]): Part[] => [
+      ...spin([0, y], true, "", `into ${names[0]}`),
+      ...boxes.flatMap((is, i): Part[] => [
+        { arrow: [[i * 3.5 + 0.3, y], [i * 3.5 + 1.05, y]], tone: "quiet", weight: "thin", name: i ? `${names[0]}, into ${names[1]}` : `into ${names[0]}` }, { arrow: [[i * 3.5 + 2.2, y], [i * 3.5 + (fronts[i] ? 2.7 : 3.15), y]], tone: "quiet", weight: "thin", name: names[i] },
+        { line: [[i * 3.5 + 1.05, y - 0.55], [i * 3.5 + 2.15, y - 0.55], [i * 3.5 + 2.15, y + 0.55], [i * 3.5 + 1.05, y + 0.55]], closed: true, fill: true, tone: is === "σx" ? "orange" : "purple", label: is, side: "in", name: `into ${names[i]}` },
+        ...spin([i * 3.5 + 3.5, y], i === 1, fronts[i], names[i]),
+      ]),
+    ]) }], [
+    ["σy first: up becomes i down", "The first column of σy.", point("into one", "+one")],
+    ["Then σx: i down becomes i up", "σx turns down into up. The i is only a number in front, and it is carried along.", point("one", "into two", "+two")],
+    ["Now the other way around. σx first: up becomes down", "The first column of σx.", point("into three", "+three")],
+    ["Then σy: down becomes −i up", "The second column of σy.", "What does σy make of down?", point("three", "into four", "+four")],
+    ["One order gives i up, the other −i up", "The results differ by a sign! The order matters.", point("two", "four")],
     ["σxσy = iσz and σyσx = −iσz", "The same in symbols. (Read from right to left: the machine on the right acts first.) For up we have just seen it, since σz leaves up alone. Send in down, and you get −i down and i down. There the extra minus is the one that σz puts on down."],
   ], "The same holds if you go around in a circle: x, y, z, x. So σyσz = iσx, and σzσx = iσy, and each gets a minus sign when you swap the two."),
   ask("The order of σx and σz matters: σxσz is not σzσx. What does this tell you about a real spin?", 0, [["It cannot have a definite value along x and along z at the same time", "Right. A state with a sure answer for one direction is an even gamble for the other. Things that you can swap freely can both be sure. These cannot."], ["The calculation is only a trick, since real things do not depend on order", "Many real things do. Turn a book a quarter around a vertical line and then around a level one, and then try the other order. It ends up differently."], ["We made a mistake in the signs", "Try it out by hand with the tables. It really comes out like that."]]),
@@ -75,31 +158,59 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "It also shows that σ may really be treated like an arrow. Pick any direction, and let n be an arrow of length 1 that points along it. Build the table σ·n as we built σ·B: multiply σx, σy and σz by the three parts of n, and add. This table, we claim, is the spin along that direction.",
     "We have squared such a table already, with B in the place of n. The square was the length of the arrow, squared, and for n that is 1.",
     "Now look for the states that σ·n only multiplies by a number, as H did with E. Twice through must multiply by 1, so its only values are +1 and −1.",
-    "Which of them is up along n, and which is down? Let a field of strength B point along n. Then H is −μB times σ·n. So the value +1 has the energy −μB, the lowest one, and that is the spin that points with the field: up along n. The value −1 has the energy +μB, and that is down along n.",
+    "Which of them is up along n, and which is down? Let a field of strength B point along n. Then H is −μB times σ·n. So the value +1 has the energy −μB, the lowest one, and that is the spin that points with the field: up along n. The value −1 has the energy +μB, and that is down along n. (In the sketch the arrow n is blue and the spin is orange.)",
+    { kind: "free", shows: "Two levels", alt: "Two levels of energy. On the lower one, at −μB, the spin points along the arrow n. There σ·n is +1. On the upper one, at +μB, the spin points against n. There σ·n is −1. Between the two there is nothing.", parts: [-1, 1].flatMap((up): Part[] => {
+      const y = up * 1.6, way = (at: number, by: number): Place => [at + 0.6 * by, y + 1.15 + 0.7 * by];
+      return [
+        { line: [[0, y], [4.4, y]], weight: "thick", name: "levels" }, { text: up > 0 ? "+μB" : "−μB", at: [5.15, y] },
+        { arrow: [way(1.1, -1), way(1.1, 1)], tone: "blue", label: "n", side: "left", name: "n" }, { arrow: [way(2.9, up), way(2.9, -up)], tone: "orange", weight: "thick", name: "spin" },
+        { text: up > 0 ? "σ·n = −1" : "σ·n = +1", at: [-1.35, y + 1], tone: "orange" },
+      ];
+    }) },
     "So whichever way you ask, the answer is up or down, and never something in between. That is what Stern and Gerlach saw, when their beam of silver atoms split into two and left nothing in the middle."),
   read("One formula for every pair",
     "Now take any table with fixed numbers, for any two states at all. We want one formula that gives the levels of them all, so that we never have to solve such a thing again. We look for the states with a definite energy E.",
     "As before, both amplitudes then turn at the same rate. So write C₁ as a₁ times the turning hand e^(−i E t/ħ), and C₂ as a₂ times the same hand. a₁ and a₂ are fixed numbers. They say how much of each state there is. On the left of the law, iħ times the rate of change makes E a₁ out of a₁, as we just saw. The hand stands in every term, so it drops out, and E a₁ = H₁₁ a₁ + H₁₂ a₂ is left. The second line is like it. Bring H₁₁ a₁ to the left in the first and H₂₂ a₂ in the second, and the law of change becomes two ordinary equations:",
     "(E − H₁₁) a₁ = H₁₂ a₂ and (E − H₂₂) a₂ = H₂₁ a₁",
     "We know the four H numbers. We do not know a₁, a₂ and E. First we go after E."),
-  work("Throw out the amplitudes", ["Two equations, and three things we do not know. But the amplitudes can be made to drop out together."], [
+  work("Throw out the amplitudes", ["Two equations, and three things we do not know. But the amplitudes can be made to drop out together. (In the sketch every energy is a height.)",
+    { kind: "free", shows: "Four energies as heights, and a triangle", alt: "Energies drawn as heights on an upright line. H₁₁ lies a piece D above the middle M, and H₂₂ the same piece below it. A right triangle starts at M. Its level side is the size of the link, its upright side is D, and its long side is x. A half circle around M with the radius x meets the upright line at the two levels, M + x and M − x.", points: { M: [0, 0], C: [2.598, 0], T: [2.598, 1.5] }, parts: [
+      { arrow: [[0, -3.5], [0, 4]], tone: "quiet", weight: "thin", name: "energy" }, { text: "energy", at: [1.2, 3.8], tone: "quiet", name: "energy" },
+      { line: "M C T", closed: true, fill: true, tone: "gold", weight: "thin", name: "triangle" },
+      { line: [[-1.3, 1.5], [0, 1.5]], tone: "blue", label: "H₁₁", side: "left", name: "diagonal" }, { line: [[-1.3, -1.5], [0, -1.5]], tone: "blue", label: "H₂₂", side: "left", name: "diagonal" },
+      { line: [[-1.3, 0], [0, 0]], dash: true, tone: "ink", name: "M" }, { text: "M", at: [-1.65, 0], name: "M" },
+      { span: [[-0.6, 0], [-0.6, 1.5]], label: "D", side: "left", tone: "blue", name: "D" }, { span: [[-0.6, -1.5], [-0.6, 0]], label: "D", side: "left", tone: "blue", name: "D" },
+      { arc: "M", r: 3, from: -90, to: 90, dash: true, tone: "quiet", weight: "thin", name: "triangle" },
+      { line: "M C", tone: "gold", label: "link", side: "below", name: "triangle" }, { line: "C T", tone: "blue", name: "triangle" }, { text: "D", at: [2.24, 0.78], tone: "blue", name: "triangle" }, { line: "M T", tone: "orange", weight: "thick", label: "x", side: "above", name: "triangle" }, { angle: "M C T", tone: "quiet", name: "triangle" },
+      { line: [[-1.3, 3], [0, 3]], tone: "orange", weight: "thick", label: "M + x", side: "left", name: "levels" }, { line: [[-1.3, -3], [0, -3]], tone: "orange", weight: "thick", label: "M − x", side: "left", name: "levels" },
+    ] }], [
     ["(E − H₁₁)(E − H₂₂) a₁ a₂ = H₁₂ H₂₁ a₁ a₂", "Multiply left with left and right with right."],
     ["(E − H₁₁)(E − H₂₂) = H₁₂ H₂₁", "The product a₁ a₂ is on both sides and cancels. (We may do that, since neither of the two is zero. If one were, the link would make the other zero too, and nothing would be left.) Now only E is unknown.", "What stands on both sides?"],
-    ["H₁₁ = M + D and H₂₂ = M − D", "This is a quadratic equation for E, one with E² in it. It gets easy when you measure from the middle. So let M be the average of the two numbers on the diagonal, and D half their difference."],
+    ["H₁₁ = M + D and H₂₂ = M − D", "This is a quadratic equation for E, one with E² in it. It gets easy when you measure from the middle. So let M be the average of the two numbers on the diagonal, and D half their difference.", point("diagonal", "+M", "+D")],
     ["(x − D)(x + D) = x² − D²", "Write x for E − M, which is how far the level lies from the middle. E − H₁₁ is E − M − D, and that is x − D. In the same way the other bracket is x + D. In their product, −x D and +x D cancel."],
-    ["x = ±√(D² + H₁₂ H₂₁)", "So x² − D² is H₁₂ H₂₁. Bring D² to the other side and take the root. It can be plus or minus, and that is why there are two levels."],
-    ["E = ½(H₁₁ + H₂₂) ± √(¼(H₁₁ − H₂₂)² + H₁₂ H₂₁)", "E is M + x. Put back what M and D stand for. Half the difference, squared, has a ¼ in front."],
-  ], "In words: the average, plus or minus the long side of the right triangle whose short sides are half the difference and the size of the link. (The product H₁₂ H₂₁ is just that size squared, since the two links are complex conjugates. With 3 + 4i and 3 − 4i you get 9 + 16 = 25, and the size is 5.)"),
+    ["x = ±√(D² + H₁₂ H₂₁)", "So x² − D² is H₁₂ H₂₁. Bring D² to the other side and take the root. It can be plus or minus, and that is why there are two levels.", point("+triangle", "+levels")],
+    ["E = ½(H₁₁ + H₂₂) ± √(¼(H₁₁ − H₂₂)² + H₁₂ H₂₁)", "E is M + x. Put back what M and D stand for. Half the difference, squared, has a ¼ in front.", point("levels", "M")],
+  ], "In words: the average, plus or minus the long side of the right triangle whose short sides are half the difference and the size of the link. Swing the long side up and down around M, and its end meets the two levels. (The product H₁₂ H₂₁ is just that size squared, since the two links are complex conjugates. With 3 + 4i and 3 − 4i you get 9 + 16 = 25, and the size is 5.)"),
   read("And the states themselves",
     "Which states are these? The first equation tells you. Divide it by H₁₂ and by a₁:",
     "a₂/a₁ = (E − H₁₁)/H₁₂",
     "So once you know a level, you know how much of state 2 there is for each bit of state 1. And the thing must be somewhere, |a₁|² + |a₂|² = 1. That fixes the sizes, and you have everything, for any two-state thing whose table does not change with time.",
     "And the two states you find always exclude each other: a thing that is surely in one has no chance to be found in the other. You will see it happen in the example that follows. Why it is always so, we work out near the end of the lesson."),
-  work("Work one through: two levels and what they are made of", ["Say H₁₁ = 10 and H₂₂ = 0, and both links are 12, in some unit of energy."], [
-    ["The average is 5, and half the difference is 5 too", "(10 + 0)/2 and (10 − 0)/2."],
-    ["√(25 + 144) = 13", "The long side over 5 and 12. Their squares are 25 and 144, and 13 × 13 = 169."],
-    ["5 + 13 = 18 and 5 − 13 = −8", "These are the levels. Without the link they would be at 10 and 0. The link has pushed them apart, as links always do. But their sum is still 10."],
-    ["a₂/a₁ = (18 − 10)/12 = 2/3", "What is the upper state made of? Use the first equation, with E = 18."],
+  work("Work one through: two levels and what they are made of", ["Say H₁₁ = 10 and H₂₂ = 0, and both links are 12, in some unit of energy. (The sketch is the same, now with these numbers.)",
+    { kind: "free", shows: "The energies as heights, and the triangle", alt: "Energies drawn as heights on an upright line. H₁₁ lies at 10 and H₂₂ at 0, each 5 away from the average, 5. A right triangle starts at the average. Its level side is the link, 12, its upright side is 5, and its long side is 13. A half circle around the average with the radius 13 meets the upright line at the two levels, 18 and −8.", points: { M: [0, 5], C: [12, 5], T: [12, 10] }, parts: [
+      { arrow: [[0, -10], [0, 22]], tone: "quiet", weight: "thin", name: "energy" }, { text: "energy", at: [5.2, 21.2], tone: "quiet", name: "energy" },
+      { line: "M C T", closed: true, fill: true, tone: "gold", weight: "thin", name: "triangle" },
+      ...([[10, "10", "diagonal, first"], [0, "0", "diagonal"]] as [number, string, string][]).flatMap(([y, says, name]): Part[] => [{ line: [[-5.6, y], [0, y]], tone: "blue", name }, { text: says, at: [-7.2, y], tone: "blue", name }]),
+      { line: [[-5.6, 5], [0, 5]], dash: true, tone: "ink", name: "average" }, { text: "5", at: [-6.9, 5], name: "average" },
+      { span: [[-2.6, 5], [-2.6, 10]], label: "5", side: "left", tone: "blue", name: "half" }, { span: [[-2.6, 0], [-2.6, 5]], label: "5", side: "left", tone: "blue", name: "half" },
+      { line: "M C", tone: "gold", label: "12", side: "below", name: "triangle, link" }, { line: "C T", tone: "blue", name: "triangle" }, { text: "5", at: [10.2, 7.6], tone: "blue", name: "triangle" }, { line: "M T", tone: "orange", weight: "thick", label: "13", side: "above", name: "triangle, long" }, { angle: "M C T", tone: "quiet", name: "triangle" },
+      { arc: "M", r: 13, from: -90, to: 90, dash: true, tone: "quiet", weight: "thin", name: "levels" },
+      ...([[18, "18", "levels, upper"], [-8, "−8", "levels"]] as [number, string, string][]).flatMap(([y, says, name]): Part[] => [{ line: [[-5.6, y], [0, y]], tone: "orange", weight: "thick", name }, { text: says, at: [-7.3, y], tone: "orange", name }]),
+    ] }], [
+    ["The average is 5, and half the difference is 5 too", "(10 + 0)/2 and (10 − 0)/2.", point("diagonal", "+average", "+half")],
+    ["√(25 + 144) = 13", "The long side over 5 and 12. Their squares are 25 and 144, and 13 × 13 = 169.", point("+triangle")],
+    ["5 + 13 = 18 and 5 − 13 = −8", "These are the levels. Without the link they would be at 10 and 0. The link has pushed them apart, as links always do. But their sum is still 10.", point("average", "long", "+levels")],
+    ["a₂/a₁ = (18 − 10)/12 = 2/3", "What is the upper state made of? Use the first equation, with E = 18.", point("upper", "first", "link")],
     ["1 part in state 1, 4/9 part in state 2", "That is a ratio of amplitudes, so square it to get chances.", "The amplitudes are as 1 to 2/3. How are the chances?"],
     ["State 1 has 1 ÷ 13/9 = 9/13 = 69%", "Together that makes 13/9 parts, and state 1 has one of them. State 2 has the other 31 percent."],
   ], "So the upper level is mostly state 1, with a good part of state 2 mixed in."),
@@ -107,13 +218,22 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "Now put in the other level, −8. Then a₂/a₁ = (−8 − 10)/12 = −3/2. For each 1 part of chance in state 1 there are 9/4 parts in state 2, and 13/4 together. So it is 4/13 or 31 percent for state 1 and 69 for state 2, just the other way around.",
     "Do the two states exclude each other? Ask for the amplitude to find one of them in the other. The rule is the old one: multiply matching amplitudes and add. (The numbers of one list should get a star, but here there is no i to flip.) The lists are 1, 2/3 and 1, −3/2:",
     "1 × 1 + 2/3 × (−3/2) = 0",
-    "The amplitude is zero, so the chance is zero. They do."),
+    "The amplitude is zero, so the chance is zero. They do.",
+    { kind: "free", shows: "The two lists as arrows", alt: "The two lists as arrows from one point. The part in state 1 goes to the right, the part in state 2 up. The upper state reaches 1 to the right and 2/3 up. The lower state reaches 1 to the right and 3/2 down. The two arrows stand at a right angle.", points: { O: [0, 0], U: [1, 2 / 3], L: [1, -1.5] }, parts: [
+      { arrow: [[-0.45, 0], [1.75, 0]], tone: "quiet", weight: "thin", label: "state 1", side: "right" }, { arrow: [[0, -1.6], [0, 1.1]], tone: "quiet", weight: "thin" }, { text: "state 2", at: [-0.42, 0.95], tone: "quiet" },
+      { line: "U L", dash: true, tone: "quiet" }, { angle: "U O L", tone: "ink" },
+      { arrow: "O U", tone: "orange", name: "upper state" }, { text: "upper state", at: [1.2, 0.86], tone: "orange", name: "upper state" }, { arrow: "O L", tone: "blue", label: "lower\nstate", side: "left" },
+      { text: "2/3", at: [1.17, 0.35], tone: "orange" }, { text: "−3/2", at: [1.22, -0.75], tone: "blue" },
+    ] },
+    "You can see it, too. Draw each list as an arrow, the part in state 1 to the right and the part in state 2 up. The two arrows stand at a right angle. That is what excluding each other looks like."),
   number("An atom has H₁₁ = 9, H₂₂ = 3 and links H₁₂ = H₂₁ = 4, in some unit of energy. What is its upper level?", 11, "units", "The average is 6, half the difference is 3, and the link is 4.", "6 + √(3² + 4²) = 6 + 5 = 11. The lower level is at 1."),
   number("The same atom sits in its upper state, with E = 11. If you check, what is the chance to find it in state 1, in percent?", 80, "%", "a₂/a₁ = (11 − 9)/4 = 0.5. So the chances are as 1 to 0.5².", "For every 1 part in state 1 there is 0.25 part in state 2. So 1/1.25 = 0.8, or 80 percent. The upper state leans toward state 1, the one with the higher energy."),
   read("Photons",
     "Now to light. A photon that comes toward you also has two states: its electric field can shake up and down, or from side to side. Call them y and x. That is all there is, for the field of light is always sideways to its flight. It never shakes toward you and away.",
     "Every other polarization is a mixture. In the lesson on polarization we split a slanted field into two parts: of a field at the angle θ from the vertical, the share cos θ is upright and the share sin θ lies on its side. For a single photon these two shares are its amplitudes. So if the field shakes along a line at an angle θ from the vertical, the state is cos θ times y plus sin θ times x.",
-    "Does it add up? The chances are cos² θ and sin² θ, and together they are 1, as they must be."),
+    "Does it add up? The chances are cos² θ and sin² θ, and together they are 1, as they must be.",
+    { kind: "arrows", arrows: [{ label: "field", name: "field", size: 1, angle: 60 }], axes: [{ names: ["x", "y"] }], split: { of: "field", labels: ["sin θ", "cos θ"] }, between: [{ of: ["y0", "field"], label: "θ" }], also: [{ dot: [0, 0], sign: "out", name: "photon" }], alt: "The photon comes straight toward you. Its field is an arrow of length 1, which leans by the angle θ, here 30 degrees, from y, straight up, toward x, to the right. Along y it reaches cos θ, and along x sin θ." },
+    "In the sketch the photon comes straight toward you, out of the ring. Its field has the length 1. The share cos θ runs along y, the share sin θ along x, and Pythagoras does the rest."),
   read("Whole, or not at all",
     "Send one photon, slanted at 45 degrees, to a filter that lets through light shaking up and down. Does half of it get through? No. A photon carries the energy h f, and its frequency f is its color. Half the energy would be a photon of another color. Half a photon of that color does not exist, and nobody has ever seen one. It goes through whole, or it is swallowed whole, with equal chance. The amplitude is cos 45°, and the chance is the square, ½.",
     "And if it gets through, it now shakes up and down. It remembers nothing of its slant.",
@@ -122,33 +242,58 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
   ask("A single photon slanted at 45° meets a filter. What happens?", 2, [["Half of it gets through", "Then you would find photons with half the energy, that is, light of another color. Nobody ever has."], ["It always gets through", "Only if it is already lined up with the filter."], ["It gets through whole, or not at all", "Right. And nobody can say in advance which."]]),
   number("Of 200 photons slanted at 45°, about how many get through the filter?", 100, "photons", "cos² 45° = ½.", "About 100, give or take 7. The number varies because each photon takes its chance on its own."),
   read("More filters, more light",
-    "Put two filters one behind the other, the first upright and the second lying on its side. Nothing comes through. Now slip a third filter between them, slanted. A filter can only take light away, so surely it stays dark? Try it. Light comes through!",
-    "Here is why. The slanted filter asks a new question: along the slant, or across it? A photon that passes is in the slanted state, and such a photon has some chance to pass the last filter. The old answer, upright, is gone.",
+    "Put two filters one behind the other, the first upright and the second lying on its side. Nothing comes through. Now slip a third filter between them, slanted. A filter can only take light away, so surely it stays dark? But whoever tries it sees light come through!",
+    { kind: "pair", stacked: true, names: ["Two filters", "A third one between them"], left: { kind: "filters", light: 0, filters: [0, 90] }, right: { kind: "filters", light: 0, filters: [0, 45, 90] } },
+    "Here is why. Look at the lower half of the sketch. The slanted filter asks a new question: along the slant, or across it? A photon that passes is in the slanted state, and such a photon has some chance to pass the last filter. The old answer, upright, is gone.",
     "Count it for a slant of 45°. An upright photon passes the slanted filter with the chance cos² 45° = ½. Now it is slanted, and the last filter is turned by another 45°. So it passes that one with the chance ½ again. One thing after the other means multiply: ½ × ½ = ¼. One photon in four gets all the way through, where none did before."),
   number("Upright photons meet a filter turned by 30° and then a filter turned by 90°. What percent of them get through both? (cos² 30° = 0.75, cos² 60° = 0.25.)", 18.75, "%", "The step from the first filter to the second is 60°. Multiply the chances.", "0.75 × 0.25 = 0.1875, or 19 percent. Without the slanted filter it would be none. The chances multiply here, since the filter in the middle really does check each photon."),
   read("A crystal in the middle",
     "You can also use a crystal of calcite, the clear one that made two dots out of one. It does not swallow light, but sends the two slanted kinds along two different paths. Photons along the slant go one way, and photons across it go the other way. Block one path, and some light passes the last filter. That is the filter in the middle once more.",
-    "Now open both, and bring them back together in step, without checking which way each photon went. “In step” means that neither path makes the hand turn more than the other. Now two ways lead to the same end, and nothing tells them apart. So we must add the amplitudes first, and only then square."),
-  work("Two paths to the same end", ["An upright photon goes in. The slant leans by θ from upright toward the side. What is the amplitude to pass the last filter, which lets through only what shakes from side to side?"], [
-    ["along = y cos θ + x sin θ", "This is the slanted state we know."],
-    ["across = −y sin θ + x cos θ", "The state at a right angle to it. Turn the slanted line by a quarter, and it points to the side and a little down. The minus sign is that “down”."],
-    ["One path: cos θ × sin θ", "The amplitude is cos θ for an upright photon to go along the slant, times sin θ to pass the last filter from there. Both stand in the first line: cos θ is the share of y in it, and sin θ the share of x."],
-    ["Other path: −sin θ × cos θ", "It is −sin θ to go across, times cos θ to pass the last filter from there.", "Now read the second line in the same way. What is the amplitude by the other path?"],
-    ["cos θ sin θ − sin θ cos θ = 0", "They add to zero, and it is dark again."],
+    "Now open both, and bring them back together in step, as the second crystal in the sketch does, without checking which way each photon went. “In step” means that neither path makes the hand turn more than the other. Now two ways lead to the same end, and nothing tells them apart. So we must add the amplitudes first, and only then square. (The round windows in the sketch show how it shakes, if you look straight into the light.)",
+    { kind: "free", shows: "Two paths through a crystal", alt: "The way of a photon, from left to right. It comes in shaking upright and enters a crystal of calcite, which has two ways out. On the upper path the light shakes along the slant, on the lower path across it. A second crystal brings the two paths together again. Behind it stands the last filter, which lets through only what shakes from side to side. What comes out of it is still a question.", parts: [
+      { line: [[-2.5, 0], [0, 0]], tone: "quiet", name: "beam" }, { line: [[1.2, 1.05], [4, 1.05]], tone: "orange", name: "along" }, { line: [[1.2, -1.05], [4, -1.05]], tone: "blue", name: "across" }, { line: [[5.2, 0], [7, 0]], tone: "quiet", name: "beam" },
+      { line: [[0, -1.75], [1.2, -1.75], [1.2, 1.75], [0, 1.75]], closed: true, fill: true, tone: "gold", name: "crystal" }, { line: [[4, -1.75], [5.2, -1.75], [5.2, 1.75], [4, 1.75]], closed: true, fill: true, tone: "gold", name: "crystal" }, { text: "apart", at: [0.3, -2.25], tone: "gold" }, { text: "together", at: [4.95, -2.25], tone: "gold" },
+      ...shaking([-1.35, 0], 0, "ink", "in"), { text: "upright", at: [-1.35, 1.1], name: "in" }, ...shaking([2.6, 1.05], 30, "orange", "along"), { text: "along", at: [2.6, 2.1], tone: "orange", name: "along" }, ...shaking([2.6, -1.05], 120, "blue", "across"), { text: "across", at: [2.6, -2.1], tone: "blue", name: "across" },
+      { line: [[7, -1], [7, 1]], weight: "thick", name: "filter" }, { text: "last\nfilter", at: [7, 1.85], name: "filter" }, ...shaking([7, -1.75], 90, "ink", "filter"), { arrow: [[7, 0], [8.2, 0]], dash: true, tone: "quiet", weight: "thin", name: "out" }, { text: "?", at: [8.55, 0], name: "out" },
+    ] }),
+  work("Two paths to the same end", ["An upright photon goes in. The slant leans by θ from upright toward the side. What is the amplitude to pass the last filter, which lets through only what shakes from side to side?",
+    { kind: "free", shows: "The two slanted states and their shares", alt: "The directions y, up, and x, to the right. The state along leans by θ from y toward x. It reaches cos θ up and sin θ to the side. The state across stands at a right angle to it. It reaches cos θ to the side and sin θ down.", points: { O: [0, 0], Y: [0, 1.2], X: [1.2, 0], A: [0.5, 0.866], B: [0.866, -0.5] }, parts: [
+      { arrow: [[0, -0.65], [0, 1.2]], tone: "quiet", weight: "thin", label: "y", side: "above", name: "y" }, { arrow: [[-0.15, 0], [1.2, 0]], tone: "quiet", weight: "thin", label: "x", side: "right", name: "x" },
+      { arrow: "O A", tone: "orange", label: "along", side: "right", name: "along" }, { angle: "Y O A", label: "θ", name: "along" }, { line: [[0, 0], [0, 0.866]], tone: "orange", weight: "thin", label: "cos θ", side: "left", name: "a" }, { line: [[0, 0.866], [0.5, 0.866]], dash: true, tone: "orange", label: "sin θ", side: "above", name: "a" },
+      { arrow: "O B", tone: "blue", label: "across", side: "above", name: "across" }, { angle: "A O B", name: "across" }, { line: [[0, 0], [0, -0.5]], tone: "blue", weight: "thin", label: "−sin θ", side: "left", name: "b" }, { line: [[0, -0.5], [0.866, -0.5]], dash: true, tone: "blue", label: "cos θ", side: "below", name: "b" },
+    ] }], [
+    ["along = y cos θ + x sin θ", "This is the slanted state we know.", point("along", "a")],
+    ["across = −y sin θ + x cos θ", "The state at a right angle to it. Turn the slanted line by a quarter, and it points to the side and a little down. The minus sign is that “down”.", point("+across", "+b")],
+    ["One path: cos θ × sin θ", "The amplitude is cos θ for an upright photon to go along the slant, times sin θ to pass the last filter from there. Both stand in the first line: cos θ is the share of y in it, and sin θ the share of x.", point("along", "a")],
+    ["Other path: −sin θ × cos θ", "It is −sin θ to go across, times cos θ to pass the last filter from there.", "Now read the second line in the same way. What is the amplitude by the other path?", point("across", "b")],
+    ["cos θ sin θ − sin θ cos θ = 0", "They add to zero, and it is dark again.", point("along", "a", "across", "b")],
   ], "One open path gives light, and two open paths give none. With atoms and magnets it was the same story: with all beams of the tilted magnet open and no record kept, it was as if the magnet had not been there."),
   read("Light that turns",
     "Mix x and y equally, but with a quarter turn between their hands:",
     "R = (x + i y)/√2",
-    "Each has the amplitude 1/√2 in size, so each has the chance ½. But what does the i do to the light? As time goes on both hands turn. The field that you can measure is only one part of the hand, how far it reaches along one fixed line. When the hand of x lies along that line, the hand of y stands at a right angle to it and reaches nowhere. A quarter of a cycle later it is the other way around.",
+    "Each has the amplitude 1/√2 in size, so each has the chance ½. But what does the i do to the light? As time goes on both hands turn. The field that you can measure is only one part of the hand, how far it reaches along one fixed line. When the hand of x lies along that line, as on the left of the sketch, the hand of y stands at a right angle to it and reaches nowhere. So the field points along x. A quarter of a cycle later it is the other way around, and the field points along y.",
+    { kind: "pair", names: ["The hands, now", "The field"], alt: "Two pictures. On the left the hands of x and y on a clock, now. The hand of x lies along the level dotted line, and the hand of y stands at a right angle to it, a quarter turn ahead. Both turn clockwise. On the right the field that comes out, for light that comes toward you: now it points to the right, along x, and a quarter of a cycle later up, along y. Its tip goes around in a circle, against the clock.",
+      left: { kind: "free", shows: "Two hands at a right angle", parts: [{ line: [[-1.25, 0], [1.25, 0]], dash: true, tone: "quiet", name: "line" }, { circle: [0, 0], r: 1, tone: "quiet", weight: "thin", name: "clock" }, { arrow: [[0, 0], [1, 0]], tone: "blue", label: "x", side: "below", name: "x" }, { arrow: [[0, 0], [0, 1]], tone: "gold", label: "y", side: "left", name: "y" }, { arc: [0, 0], r: 1.2, from: 70, to: 22, tip: true, tone: "quiet", name: "turning" }] },
+      right: { kind: "free", shows: "The field goes around", parts: [{ circle: [0, 0], r: 1, dash: true, tone: "quiet", name: "path" }, { arrow: [[0, 0], [1, 0]], tone: "orange", label: "now", side: "below", name: "now" }, { arrow: [[0, 0], [0, 1]], tone: "purple", label: "later", side: "left", name: "later" }, { arc: [0, 0], r: 1.2, from: 20, to: 68, tip: true, tone: "ink", name: "turning" }] } },
     "So the two shakings are out of step by a quarter, and the field does not shake along a line. It goes around in a circle. The mixture with −i, called L, goes around the other way. This is circular polarization, right-handed and left-handed. (Not all books agree on which of the two is which.)"),
   read("A line made of two circles",
     "It works backward too. Add R and L, and the parts with y cancel. What is left is 2x/√2, and that is √2 times x. Divide by √2 once more:",
     "x = (R + L)/√2",
-    "Light that shakes along a line is an equal mixture of the two ways of turning. Picture two arrows of the same length that go around in opposite directions. They meet on the right. A quarter turn later one points up and the other down, and they cancel. Then they meet on the left. So their sum only goes from side to side.",
+    "Light that shakes along a line is an equal mixture of the two ways of turning. Look at the two arrows in the sketch, the blue one of R and the gold one of L. They have the same length and go around in opposite directions. They meet on the right. A quarter turn later one points up and the other down, and they cancel. Then they meet on the left. So their sum, the orange arrow, only goes from side to side.",
+    { kind: "free", shows: "Two arrows of the same length on a circle, one turned up by 50 degrees and going on against the clock, the other turned down by 50 degrees and going on with the clock. Their sum lies on the level line", points: { O: [0, 0], R: reach(1, 50), L: reach(1, -50), S: [2 * Math.cos((50 * Math.PI) / 180), 0] }, parts: [
+      { circle: "O", r: 1, tone: "quiet", weight: "thin", name: "circle" }, { line: [[-2, 0], [2, 0]], dash: true, tone: "orange", name: "range" }, { line: "R S L", dash: true, tone: "quiet", name: "sides" },
+      { arrow: "O R", tone: "blue", label: "R", side: "left", name: "R" }, { arrow: "O L", tone: "gold", label: "L", side: "left", name: "L" }, { arrow: "O S", tone: "orange", weight: "thick", name: "sum" }, { text: "R + L", at: [1.72, 0.2], tone: "orange", name: "sum" },
+      { arc: "O", r: 1.16, from: 58, to: 96, tip: true, tone: "blue", name: "R" }, { arc: "O", r: 1.16, from: -58, to: -96, tip: true, tone: "gold", name: "L" },
+    ] },
     "R and L are a second set of base states for a photon, just as good as x and y. For one question they are much better, as you will see now: what happens when you turn the photon?"),
-  work("What a photon carries", ["Take an R photon that comes toward you, with x to the right and y up. Turn it by an angle θ around its line of flight, counterclockwise. What do you get?"], [
-    ["x becomes x cos θ + y sin θ", "Turn an arrow that points right, and it still points mostly right, but a little up."],
-    ["y becomes −x sin θ + y cos θ", "An arrow that points up tips over to the left. Left is minus x."],
+  work("What a photon carries", ["Take an R photon that comes toward you, with x to the right and y up. Turn it by an angle θ around its line of flight, counterclockwise. What do you get?",
+    { kind: "free", shows: "The arrows x and y, and both turned by θ", alt: "The directions x, to the right, and y, up, and the two arrows turned by the angle θ against the clock. The turned x reaches cos θ to the right and sin θ up. The turned y reaches cos θ up and sin θ to the left.", points: { O: [0, 0], X: [1.12, 0], Y: [0, 1.12], A: reach(1, 28), B: reach(1, 118) }, parts: [
+      { arrow: "O X", tone: "quiet", weight: "thin", label: "x", side: "right", name: "x" }, { arrow: "O Y", tone: "quiet", weight: "thin", label: "y", side: "above", name: "y" },
+      { arrow: "O A", tone: "blue", name: "x turned" }, { angle: "X O A", label: "θ", name: "x turned" }, { line: [[0, 0], [reach(1, 28)[0], 0]], tone: "blue", weight: "thin", label: "cos θ", side: "below", name: "x turned" }, { line: [[reach(1, 28)[0], 0], reach(1, 28)], dash: true, tone: "blue", label: "sin θ", side: "right", name: "x turned" },
+      { arrow: "O B", tone: "gold", name: "y turned" }, { angle: "Y O B", label: "θ", name: "y turned" }, { line: [[0, 0], [0, reach(1, 118)[1]]], tone: "gold", weight: "thin", label: "cos θ", side: "right", name: "y turned" }, { line: [[0, reach(1, 118)[1]], reach(1, 118)], dash: true, tone: "gold", label: "−sin θ", side: "above", name: "y turned" },
+    ] }], [
+    ["x becomes x cos θ + y sin θ", "Turn an arrow that points right, and it still points mostly right, but a little up.", point("x turned")],
+    ["y becomes −x sin θ + y cos θ", "An arrow that points up tips over to the left. Left is minus x.", point("+y turned")],
     ["x + i y becomes x (cos θ − i sin θ) + y (sin θ + i cos θ)", "Put them into R and collect what belongs to x and what belongs to y. (The 1/√2 stays in front of everything.)"],
     ["cos θ − i sin θ = e^(−iθ)", "This goes with x. You know e^(iθ) = cos θ + i sin θ, the arrow of length 1 turned by θ. With the minus it is turned by θ the other way."],
     ["sin θ + i cos θ = i e^(−iθ)", "This goes with y, and it is i times the same thing. Multiply it out: i × cos θ, and i × (−i sin θ) = sin θ.", "Is there an e^(−iθ) hidden in the part with y, too?"],
@@ -162,7 +307,13 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "So a photon is a thing of spin one. But a spin-one atom has three states, +ħ, 0 and −ħ. The photon has no 0!",
     "Why can the atom not do without it? You can bring an atom to rest. Then no direction is special, and you may tilt it any way you like. We saw that a tilt mixes +ħ, 0 and −ħ, so the atom needs all three. A state may be missing only for a thing without mass, which always flies at the speed of light and can never be brought to rest. For it, the direction of flight is always special."),
   read("Feel the twist",
-    "Is this angular momentum real? In 1936 Richard Beth hung a thin crystal plate on a fine quartz thread and sent circular light through it. The plate holds one of the two shakings back by half a cycle. That turns i into −i, so it reverses the turning of each photon: in with +ħ, out with −ħ. Angular momentum does not get lost, so each photon must leave 2ħ in the plate. The thread twisted, by the right amount."),
+    "Is this angular momentum real? In 1936 Richard Beth hung a thin crystal plate on a fine quartz thread and sent circular light through it. The plate holds one of the two shakings back by half a cycle. That turns i into −i, so it reverses the turning of each photon: in with +ħ, out with −ħ. In the sketch the blue arrows show how the light turns, below the plate and above it.",
+    { kind: "free", shows: "A round plate on a thread, with light going up through it", alt: "A thin round plate hangs level on an upright thread. Light goes straight up through it. Below the plate the light turns against the clock, seen from above, and each photon carries +ħ. Above the plate it turns the other way, and each photon carries −ħ. The plate itself is pushed around against the clock and gets 2ħ from each photon.", view: { turn: 0, lift: 22 }, parts: [
+      { arrow: [[0, 0, -3.1], [0, 0, -0.75]], tone: "gold", weight: "thick", name: "light" }, { arc: [0, 0, -1.9], r: 0.95, from: 200, to: 380, around: [0, 0, 1], tip: true, tone: "blue", name: "in" }, { text: "in: +ħ", at: [2.05, 0, -1.95], tone: "blue", name: "in" },
+      { circle: [0, 0, 0], r: 1.9, around: [0, 0, 1], fill: true, tone: "orange", name: "plate" }, { arc: [0, 0, 0], r: 1.4, from: 215, to: 330, around: [0, 0, 1], tip: true, tone: "orange", weight: "normal", name: "plate" }, { text: "plate: +2ħ", at: [3.3, 0, 0], tone: "orange", name: "plate" },
+      { line: [[0, 0, 0], [0, 0, 3.4]], tone: "ink", weight: "thin", name: "thread" }, { text: "thread", at: [-0.85, 0, 3.1], name: "thread" }, { arrow: [[0.28, 0, 0.35], [0.28, 0, 2.7]], tone: "gold", weight: "thick", name: "light" }, { arc: [0, 0, 1.6], r: 0.95, from: 340, to: 160, around: [0, 0, 1], tip: true, tone: "blue", name: "out" }, { text: "out: −ħ", at: [2.05, 0, 1.6], tone: "blue", name: "out" },
+    ] },
+    "Angular momentum does not get lost, so each photon must leave 2ħ in the plate. The thread twisted, by the right amount."),
   ask("An R photon meets an ordinary upright filter. What is its chance to get through, and does it matter how the filter is turned?", 1, [["Certain, because its field points along the filter at some moment", "The field does go around through every direction. But the amplitude for upright is only 1/√2 in size, all the time."], ["One half, however the filter is turned", "Right. The amplitude has the size 1/√2 for every direction. That is what a circle looks like to a straight filter. What comes out is no longer circular."], ["One half for an upright filter, but zero for a slanted one", "That would be so for light that shakes along a line. For a circle, no direction is special."]]),
   ask("Now take light that shakes along a line. A black disk swallows it, one photon after another. How much angular momentum along the beam does each photon bring?", 1, [["None, since the field of such light does not go around", "For the average over many photons that is right. But one photon cannot bring 0, for it has no such state."], ["+ħ or −ħ, each half of the time, and nobody can say which comes next", "Right. The state is (R + L)/√2, so the chances for R and for L are one half each. It is the slanted photon at the filter again: always a whole answer, and only the average lies between."], ["Half of ħ", "Mixing changes the chances of the answers, not the answers. A photon has only two, +ħ and −ħ."]]),
   read("A particle that dies too slowly",
@@ -170,7 +321,12 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "Why is this strange? A link works in both directions. The force that makes a thing out of others can also turn it back into others, and it is no weaker then. So if the same forces made and destroyed them, they ought to die as fast as they are born. People called them strange, and the name has stuck."),
   read("Count the strangeness",
     "Murray Gell-Mann, and independently Kazuhiko Nishijima, found the rule. Give each particle a number S, its strangeness. Protons, neutrons and pions have S = 0. The neutral K-meson has S = +1. A heavier particle, the Λ (lambda), has S = −1. The strong force, the one that holds nuclei together, keeps the total S the same. (Today we know what is counted: strange quarks, each with S = −1, and their antiparticles with S = +1.)",
-    "So strange things are born in pairs: a pion with negative charge hits a proton, and out come a Λ and a K. Add up S. Before it is 0 + 0, and after it is −1 + 1.",
+    "So strange things are born in pairs: a pion with negative charge hits a proton, and out come a Λ and a K. Add up S, in the sketch from left to right. Before it is 0 + 0, and after it is −1 + 1.",
+    { kind: "free", shows: "A pion hits a proton, and a Λ and a K fly out", alt: "A pion with S = 0 comes from the left and hits a proton with S = 0. Out come a Λ with S = −1 and a K with S = +1, in two different directions.", parts: [
+      { arrow: [[-3.4, 0], [-0.35, 0]], tone: "ink", name: "before" }, { text: "pion", at: [-2.4, 0.42], name: "before" }, { text: "S = 0", at: [-2.4, -0.45], name: "before" },
+      { dot: [0, 0], tone: "ink", size: 2.2, name: "before" }, { text: "proton", at: [-0.1, 0.65], name: "before" }, { text: "S = 0", at: [-0.1, -0.65], name: "before" },
+      { arrow: [[0.3, 0.12], [3.2, 1.25]], tone: "blue", label: "Λ", side: "right", name: "Λ" }, { text: "S = −1", at: [1.7, 1.25], tone: "blue", name: "Λ" }, { arrow: [[0.3, -0.12], [3.2, -1.25]], tone: "orange", label: "K", side: "right", name: "K" }, { text: "S = +1", at: [1.7, -1.25], tone: "orange", name: "K" },
+    ] },
     "Once apart, neither can die by the strong force. The K would have to pass its +1 on to something lighter, and nothing lighter has any. The Λ could give its −1 to a lighter particle, which we meet in the next step. But then a proton or a neutron would be left over too, and the two together weigh more than the Λ. So only a much weaker force, which does not care about S, can end them. That is why they live so long."),
   work("The anti-K", ["Every particle has an antiparticle, with the same mass and with labels like S turned around. So the anti-K has S = −1. How could you tell it from a K? And can you have a beam of K alone? Count S, before and after."], [
     ["anti-K and proton → Λ and positive pion: −1 + 0 = −1 + 0", "An anti-K can hit a proton and make a Λ, with a positive pion left over. The two sums are equal, so the strong force allows it."],
@@ -182,7 +338,12 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "So the K and the anti-K are different particles. But both can die into two pions, one plus and one minus, by the weak force that does not care about S. (It is the force that also makes many nuclei radioactive.) Gell-Mann and Abraham Pais saw in 1955 what this must mean.",
     "If K can turn into two pions, and two pions can turn into an anti-K, then there is a link between K and anti-K. (Can two pions turn into an anti-K? An anti-K can turn into two pions, and links work both ways.) Two states that look alike, with a link. We know this! It is ammonia again."),
   read("Four equal numbers",
-    "Call the amplitudes C₁ for K and C₂ for anti-K. The road through two pions leads from each to each: from K back to itself, from K to anti-K, and the same from the other side. Each road has two halves, into the pions and out of them again. And the pions should treat a particle and its antiparticle alike. By this symmetry all four roads are the same number, w. (We leave out the common energy, which only turns both hands.) So",
+    "Call the amplitudes C₁ for K and C₂ for anti-K. The road through two pions leads from each to each: from K back to itself, from K to anti-K (the orange road), and the same from the other side. Each road has two halves, into the pions and out of them again.",
+    { kind: "free", shows: "Roads through two pions", alt: "On the left K and anti-K, in the middle two pions, on the right K and anti-K again. An arrow leads from each on the left into the pions, and from the pions to each on the right. So there are four roads. One of them stands out: from K through the pions to anti-K.", parts: [
+      { arrow: [[0.75, -1.1], [2.5, -0.35]], tone: "quiet", name: "others" }, { arrow: [[4.5, 0.35], [6.2, 1.1]], tone: "quiet", name: "others" }, { arrow: [[0.45, 1.2], [2.5, 0.35]], tone: "orange", name: "road" }, { arrow: [[4.5, -0.35], [5.75, -0.9]], tone: "orange", name: "road" },
+      { circle: [3.5, 0], r: [1.05, 0.62], fill: true, tone: "gold", label: "2 pions", side: "in", name: "pions" }, { text: "K", at: [0, 1.35], tone: "blue" }, { text: "anti-K", at: [0, -1.35], tone: "blue" }, { text: "K", at: [6.6, 1.35], tone: "blue" }, { text: "anti-K", at: [6.6, -1.35], tone: "blue" }, { text: "one road: w", at: [3.3, 1.35], tone: "orange", name: "road" },
+    ] },
+    "And the pions should treat a particle and its antiparticle alike. By this symmetry all four roads are the same number, w. (We leave out the common energy, which only turns both hands.) So",
     "iħ dC₁/dt = w(C₁ + C₂) and iħ dC₂/dt = w(C₁ + C₂)",
     "In words: each of the two is fed by both, in the same way. Two unknowns are tangled up with each other, just as in ammonia. There we added the two lines, and then subtracted them."),
   work("Add them, then subtract them", ["What does the sum C₁ + C₂ do, and what does the difference C₁ − C₂ do?"], [
@@ -194,23 +355,37 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
   ], "The sum turns and shrinks, like the atom that decays in the lesson on amplitudes in time. The difference stays."),
   read("One particle, two lifetimes",
     "So the sum dies quickly into two pions. The ordinary part of w shifts the energy of the sum a little, so its hand turns at a slightly different rate from the hand of the difference.",
-    "The difference cannot die that way. In it K and anti-K have opposite signs, and both take the same road, so the amplitude from K and the amplitude from anti-K cancel. It must wait for rarer ways, such as three pions. (These weigh nearly as much as the K itself. So little energy is left over for them to fly apart with, and such a death is slow.)",
+    "The difference cannot die that way. In it K and anti-K have opposite signs, and both take the same road, so the amplitude from K and the amplitude from anti-K cancel, like the blue and the gold arrow in the sketch. It must wait for rarer ways, such as three pions. (These weigh nearly as much as the K itself. So little energy is left over for them to fly apart with, and such a death is slow.)",
+    { kind: "pair", names: ["The sum", "The difference"], alt: "The amplitude to die into two pions, drawn as arrows. For the sum the arrow from K and the arrow from anti-K point the same way, and together they make one of twice the length. For the difference they point opposite ways, and nothing is left.",
+      left: { kind: "free", shows: "Two arrows the same way", parts: [{ arrow: [[0, 1.6], [1, 1.6]], tone: "blue", label: "from K", side: "above", name: "K" }, { arrow: [[1, 1.1], [2, 1.1]], tone: "gold", label: "from anti-K", side: "below", name: "anti-K" }, { line: [[1, 1.6], [1, 1.1]], dash: true, tone: "quiet" }, { arrow: [[0, 0], [2, 0]], tone: "orange", weight: "thick", label: "both", side: "above", name: "both" }] },
+      right: { kind: "free", shows: "Two arrows that cancel", parts: [{ arrow: [[0.5, 1.6], [1.5, 1.6]], tone: "blue", label: "from K", side: "above", name: "K" }, { arrow: [[1.5, 1.1], [0.5, 1.1]], tone: "gold", label: "from anti-K", side: "below", name: "anti-K" }, { line: [[1.5, 1.6], [1.5, 1.1]], dash: true, tone: "quiet" }, { dot: [0.5, 0], tone: "orange", size: 1.5, name: "both" }, { text: "nothing", at: [1.15, 0], tone: "orange", name: "both" }, ...room([0, 2])] } },
     "So a K does not have one lifetime. The sum lives about 0.9 × 10⁻¹⁰ seconds and the difference about 570 times as long. To picture this: light gets less than 3 centimeters far in the first of these times, and some 15 meters in the second. When this was predicted, nobody had seen the long-lived one. It was found a year later."),
   read("How many change over?",
     "Let us work out the chance to find an anti-K after a time t. We start with a pure K, so C₁ = 1 and C₂ = 0. Then the sum and the difference are both 1.",
-    "The difference stays 1, if we do not wait so long that the long-lived kind dies. The sum shrinks and turns. After a time t it has the length e^(−βt), and it has turned by the angle αt against the difference. So β tells how fast it dies and α how fast the two hands drift apart. The short life, 0.9 × 10⁻¹⁰ seconds, is 1/(2β), with a 2 because the chance is the square, e^(−2βt).",
+    { kind: "free", shows: "The hand of the difference and the hand of the sum", alt: "The hand of the difference points to the right and keeps its length, 1. The hand of the sum starts beside it. After one short lifetime it is 0.61 long and turned by 27 degrees with the clock, after two it is 0.37 long and turned by 54 degrees. Its tip runs along a spiral into the middle.", points: { O: [0, 0] }, parts: [
+      { line: Array.from({ length: 25 }, (_, i) => sumHand(i / 3)), smooth: true, dash: true, tone: "blue", name: "way" }, { arrow: ["O", [1, 0]], tone: "gold", weight: "thick", label: "difference: 1", side: "above", name: "difference" },
+      { arrow: ["O", sumHand(1)], tone: "blue", name: "sum" }, { arrow: ["O", sumHand(2)], tone: "blue", name: "sum" }, { text: "sum", at: [-0.13, -0.1], tone: "blue", name: "sum" }, { text: "1 lifetime", at: [0.75, -0.3], tone: "blue", name: "sum" }, { text: "2 lifetimes", at: [0.27, -0.38], tone: "blue", name: "sum" },
+    ] },
+    "The difference stays 1, if we do not wait so long that the long-lived kind dies. The sum shrinks and turns, along the dotted line in the sketch. After a time t it has the length e^(−βt), and it has turned by the angle αt against the difference. So β tells how fast it dies and α how fast the two hands drift apart. The short life, 0.9 × 10⁻¹⁰ seconds, is 1/(2β), with a 2 because the chance is the square, e^(−2βt).",
     "How do we get C₂ back? Take the sum minus the difference. C₁ drops out, and C₂ is there twice. So divide by 2."),
-  work("The gap between two arrows", ["So we need the gap between the tips of two arrows, one of length 1 and one of length e^(−βt), with the angle αt between them. The chance is the square of half that gap."], [
-    ["gap² = 1 + e^(−2βt) − 2 e^(−βt) cos αt", "It is the rule from interference, only with a minus sign, because we subtract: add the two squares, then take away twice the product times the cosine of the angle. If both arrows point the same way, the cosine is 1 and this is (1 − e^(−βt))², as it should be."],
-    ["chance of going over = ¼(1 + e^(−2βt) − 2 e^(−βt) cos αt)", "The 2 that we divide by becomes a 4 when we square."],
+  work("The gap between two arrows", ["So we need the gap between the tips of two arrows, one of length 1 and one of length e^(−βt), with the angle αt between them. The chance is the square of half that gap.",
+    { kind: "free", shows: "Two arrows and the gap between their tips", alt: "Two arrows from one point: the difference, of length 1, and the sum, of length e^(−βt), with the angle αt between them. A line joins the two tips. This is the gap. Half of it is the amplitude C₂.", points: { O: [0, 0], D: [1, 0], S: sumHand(2) }, parts: [
+      { line: "D S", tone: "orange", name: "gap" }, { line: "D D~S", tone: "purple", weight: "thick", label: "half: C₂", side: "below", name: "half" }, { arrow: "O D", tone: "gold", label: "1", side: "above", name: "one" }, { arrow: "O S", tone: "blue", label: "e^(−βt)", side: "left", name: "two" }, { angle: "D O S", label: "αt", name: "angle" }, { text: "gap", at: [0.46, -0.29], tone: "orange", name: "gap" },
+    ] }], [
+    ["gap² = 1 + e^(−2βt) − 2 e^(−βt) cos αt", "It is the rule from interference, only with a minus sign, because we subtract: add the two squares, then take away twice the product times the cosine of the angle. If both arrows point the same way, the cosine is 1 and this is (1 − e^(−βt))², as it should be.", point("gap", "one", "two", "angle")],
+    ["chance of going over = ¼(1 + e^(−2βt) − 2 e^(−βt) cos αt)", "The 2 that we divide by becomes a 4 when we square.", point("gap", "+half")],
     ["At the start: ¼(1 + 1 − 2) = 0", "Test it. At t = 0 both powers of e are 1, and so is the cosine. Nobody has gone over yet, as it must be."],
-    ["Much later: ¼", "The two terms with e are gone.", "And when the sum has died out?"],
+    ["Much later: ¼", "The two terms with e are gone, for by then the blue arrow of the sketch has shrunk to nothing. The gap is the whole gold arrow, 1. Half of it is ½, and that squared is ¼.", "And when the sum has died out?", point("one")],
   ], "In between, the cosine makes it swing. For the chance to be still a K, the last sign is a plus, because there you add the two arrows."),
   graph("A K becomes an anti-K", "The beam starts as pure K. Look at the chances as time goes on. Then slide the drift between the two hands to zero, and make it bigger.", "kaonmix", "The beam held only K at the start, and yet anti-K appears, even with no drift at all, because the short-lived half dies away. With a drift the curves also swing, as in ammonia. The measured value, 0.47, gives one shallow dip in the K curve and then calm: what is left is the long-lived mixture, half K and half anti-K."),
   number("You start with 1,000 K-mesons. Wait until the short-lived kind is gone, but not so long that the other kind has begun to die. How many of them would now act as anti-K in a block of matter?", 250, "mesons", "A K is an equal mixture of the short-lived and the long-lived kind. The long-lived kind is an equal mixture of K and anti-K.", "500 are left, all of the long-lived kind, and half of these act as anti-K. That makes 250, from a beam that had none."),
   ask("A slow beam of pure K is made. Close to that place its particles never produce a Λ when they hit a proton. Farther along, some do. Why?", 0, [["Part of the beam has turned into anti-K on the way, through empty space", "Right. K has S = +1 and cannot make a Λ, which has S = −1. An anti-K can. The two are linked, so one grows out of the other."], ["The particles have slowed down", "In a vacuum they keep their speed. And slowing down cannot give a K the strangeness −1 that it needs to make a Λ."], ["They hit air and picked up strangeness there", "It happens in a perfect vacuum too. The strong force could not change the total S anyway."]]),
   read("Filters for mesons",
-    "Compare the two halves of this lesson. K and anti-K are like upright and sideways light. The short-lived and the long-lived kind are like the two slanted states: equal mixtures, one with a plus and one with a minus. Empty space lets the short-lived kind die and is a filter that keeps only the other slant.",
+    "Compare the two halves of this lesson. K and anti-K are like upright and sideways light. The short-lived and the long-lived kind are like the two slanted states: equal mixtures, one with a plus and one with a minus. In the sketch you see all four as directions.",
+    { kind: "free", shows: "Four directions", alt: "Four arrows of the same length from one point. K points up and anti-K to the right. The short-lived kind points halfway between them, so it is K plus anti-K. The long-lived kind points up and to the left, so it is K minus anti-K. It stands at a right angle to the short-lived kind.", points: { O: [0, 0], A: reach(1, 45), B: reach(1, 135) }, parts: [
+      { arrow: [[0, 0], [0, 1]], tone: "blue", label: "K", side: "above", name: "K" }, { arrow: [[0, 0], [1, 0]], tone: "blue", label: "anti-K", side: "right", name: "anti-K" }, { arrow: "O A", tone: "orange", label: "short-lived", side: "right", name: "short-lived" }, { arrow: "O B", tone: "orange", label: "long-lived", side: "left", name: "long-lived" }, { angle: "A O B", tone: "quiet" },
+    ] },
+    "Empty space lets the short-lived kind die and is a filter that keeps only the other slant.",
     "Now send the long-lived beam through a block of matter. Matter swallows anti-K more than K, because an anti-K can make a Λ. So it is a filter of the first kind, and what comes out is mostly K. But a K is an equal mixture of the short-lived and the long-lived kind. So out of the block come short-lived ones again, though they had all died out long before! It has been seen, and it works just like the third filter in the light.",
     "From the swinging you can also read how fast the two hands drift apart. A hand turns faster the more energy it has, and the energy of a thing at rest is its mass times c². So the drift tells how much the masses of the two kinds differ. The answer is 3.5 millionths of an electronvolt, out of 498 million. That is 1 part in 140 million million. No scale could ever do that."),
   work("Going deeper: Weighing with two hands", ["How do you get from the drift of two hands to 3.5 millionths of an electronvolt?"], [
@@ -235,23 +410,39 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "Take two of them: the first has the list a₁, a₂ and so on, with the energy E, and the second has the list b₁, b₂ and so on, with the energy E′. Let s be the amplitude to find the first in the second:",
     "s = b₁* a₁ + b₂* a₂ + …",
     "Multiply matching numbers and add, with the star on the list where the trip ends. We want to show that s is zero. The trick: put the machine H on the way between them, and work out the same amplitude in two ways."),
-  work("Read the trip in two ways", ["Start in the first state, go through H, and ask for the second state at the end. With two states there are four ways, for you can go into H by 1 or 2 and come out by 1 or 2. Add them: b₁* H₁₁ a₁ + b₁* H₁₂ a₂ + b₂* H₂₁ a₁ + b₂* H₂₂ a₂. That is one number. With more states there are only more ways of the same kind."], [
-    ["b₁* (H₁₁ a₁ + H₁₂ a₂) = b₁* E a₁", "Take the two ways that come out by 1. In the bracket stands what H makes of the first list, in the place of state 1. But H only multiplies that list by E."],
-    ["Forward: E times s", "The ways that come out by 2 give b₂* E a₂ in the same manner. Together that is E × (b₁* a₁ + b₂* a₂)."],
+  work("Read the trip in two ways", ["Start in the first state, go through H, and ask for the second state at the end. With two states there are four ways, for you can go into H by 1 or 2 and come out by 1 or 2. Add them: b₁* H₁₁ a₁ + b₁* H₁₂ a₂ + b₂* H₂₁ a₁ + b₂* H₂₂ a₂. That is one number. With more states there are only more ways of the same kind. (The sketch runs from right to left, like the letters in each term.)",
+    { kind: "free", shows: "Four ways through H", alt: "The first state is at the right and the second state at the left. Between them stands the machine H, a box with the states 1 and 2 on each side. You can go in by 1 or by 2, marked a₁ and a₂, and come out by 1 or by 2, marked b₁* and b₂*. So four ways cross the box.", parts: [
+      { line: [[2.05, -2], [6.15, -2], [6.15, 2], [2.05, 2]], closed: true, fill: true, tone: "gold", weight: "thin", name: "H" }, { text: "H", at: [4.1, 2.4], tone: "gold", name: "H" },
+      way([8.2, 0], [5.5, 1.2], { tone: "orange", label: "a₁", side: "above", name: "in 1, out 1, out 2" }), way([8.2, 0], [5.5, -1.2], { tone: "orange", label: "a₂", side: "below", name: "in 2, out 1, out 2" }),
+      way([5.5, 1.2], [2.7, 1.2], { tone: "orange", name: "in 1, out 1" }), way([5.5, -1.2], [2.7, 1.2], { tone: "orange", name: "in 2, out 1" }), way([5.5, 1.2], [2.7, -1.2], { tone: "orange", name: "in 1, out 2" }), way([5.5, -1.2], [2.7, -1.2], { tone: "orange", name: "in 2, out 2" }),
+      way([2.7, 1.2], [0, 0], { tone: "orange", label: "b₁*", side: "above", name: "out 1, in 1, in 2" }), way([2.7, -1.2], [0, 0], { tone: "orange", label: "b₂*", side: "below", name: "out 2, in 1, in 2" }),
+      ...state([5.5, 1.2], "1", "blue", "in 1, out 1, out 2"), ...state([5.5, -1.2], "2", "blue", "in 2, out 1, out 2"), ...state([2.7, 1.2], "1", "blue", "out 1, in 1, in 2"), ...state([2.7, -1.2], "2", "blue", "out 2, in 1, in 2"),
+      { circle: [8.2, 0], r: 0.5, fill: true, tone: "gold", name: "first, in 1, in 2, out 1, out 2" }, { circle: [0, 0], r: 0.5, fill: true, tone: "gold", name: "second, in 1, in 2, out 1, out 2" }, { text: "first", at: [8.2, -0.95], name: "first, in 1, in 2, out 1, out 2" }, { text: "second", at: [0, -0.95], name: "second, in 1, in 2, out 1, out 2" },
+    ] }], [
+    ["b₁* (H₁₁ a₁ + H₁₂ a₂) = b₁* E a₁", "Take the two ways that come out by 1. In the bracket stands what H makes of the first list, in the place of state 1. But H only multiplies that list by E.", point("out 1")],
+    ["Forward: E times s", "The ways that come out by 2 give b₂* E a₂ in the same manner. Together that is E × (b₁* a₁ + b₂* a₂).", point("out 1", "out 2")],
     ["b₁* H₁₂ a₂ = (H₂₁ b₁)* a₂", "Now add up the same four ways again, but let H work on the second list. We may do that, because the table is the same backward: H₂₁ is the conjugate of H₁₂. So H₁₂ can go under the star, as H₂₁. (The numbers on the diagonal have no i, and a star does nothing to them.)"],
-    ["(H₂₁ b₁ + H₂₂ b₂)* a₂ = (E′ b₂)* a₂", "Take the two ways that go in by 2. In the bracket stands what H makes of the second list, in the place of state 2. And H only multiplies that list too, by its own energy E′.", "What does H do to the second list?"],
-    ["Backward: E′ times s", "The ways that go in by 1 give the same with a₁."],
+    ["(H₂₁ b₁ + H₂₂ b₂)* a₂ = (E′ b₂)* a₂", "Take the two ways that go in by 2. In the bracket stands what H makes of the second list, in the place of state 2. And H only multiplies that list too, by its own energy E′.", "What does H do to the second list?", point("in 2")],
+    ["Backward: E′ times s", "The ways that go in by 1 give the same with a₁.", point("in 1")],
     ["E s = E′ s, so s = 0", "Both are the same number. If E and E′ differ, s must be zero. Five times something is never eight times the same thing, unless the thing is nothing."],
   ], "In our example it was 18 s = −8 s, and s was indeed zero."),
   read("When two levels are equal",
     "I was a little careless. When H works on the second state, you really get the conjugate of E′, because every number of that list has a star. But now take the same state both times. Then s is 1, and the argument says that E equals its own conjugate. Only a number without an i does that. So as long as no chance leaks away, every level is an ordinary real number, and the star does not matter.",
     "And if two levels are equal? Then the argument fails, but any mixture of the two states has that same energy too, since H multiplies both parts of it by the same number. So you can always pick two mixtures that exclude each other.",
     "So these states can serve as a new set of base states. In this new set the table is as simple as can be: energies on the diagonal and nothing else, for none of these states feeds another. To solve a quantum problem is to find this set."),
-  work("Work one through: three in a ring", ["Take three equal states in a ring, each with energy E₀ and with a link −A to both neighbors. This is so even that we can guess the lists."], [
-    ["E a₁ = E₀ a₁ − A a₂ − A a₃", "The first line of the law, with these numbers put in. The other two look alike."],
+  work("Work one through: three in a ring", ["Take three equal states in a ring, each with energy E₀ and with a link −A to both neighbors. This is so even that we can guess the lists.",
+    { kind: "free", shows: "Three homes in a ring, and three arrows", alt: "Three homes at the corners of a triangle, each linked to the other two by −A. In each home a clock hand, and each hand is turned by a third of a circle against the last. Beside the ring the same three hands are laid tip to tail. They close to a triangle.", points: { one: reach(1.45, 90), two: reach(1.45, 210), three: reach(1.45, 330), P: [3.6, -0.9], Q: reach(1.9, 90, [3.6, -0.9]), R: reach(1.9, 210, reach(1.9, 90, [3.6, -0.9])) }, parts: [
+      { line: "one~two:0.23 one~two:0.77", tone: "gold", label: "−A", side: "left", name: "links" }, { line: "one~three:0.23 one~three:0.77", tone: "gold", label: "−A", side: "right", name: "links" }, { line: "two~three:0.23 two~three:0.77", tone: "gold", label: "−A", side: "below", name: "links" },
+      ...[90, 210, 330].flatMap((angle, i): Part[] => [
+        { circle: reach(1.45, angle), r: 0.56, tone: "ink", weight: "thin", name: "homes" }, { arrow: [reach(0.42, angle + 180, reach(1.45, angle)), reach(0.42, angle, reach(1.45, angle))], tone: i ? "blue" : "orange", name: "hands" },
+      ]),
+      { text: "a₁", at: [0.9, 1.75], tone: "orange", name: "homes" }, { text: "a₂", at: [-2.05, -0.95], tone: "blue", name: "homes" }, { text: "a₃", at: [2.05, -0.95], tone: "blue", name: "homes" },
+      { arrow: "P Q", tone: "orange", label: "a₁", side: "right", name: "sum" }, { arrow: "Q R", tone: "blue", label: "a₂", side: "above", name: "sum" }, { arrow: "R P", tone: "blue", label: "a₃", side: "below", name: "sum" },
+    ] }], [
+    ["E a₁ = E₀ a₁ − A a₂ − A a₃", "The first line of the law, with these numbers put in. The other two look alike.", point("homes", "links")],
     ["E = E₀ − 2A", "Guess a list: all three amplitudes the same. Each line then has the same number in every term, and it cancels. This is what remains.", "Try the list with a₁ = a₂ = a₃. What is E?"],
-    ["Now each hand is a third of a circle ahead of the last", "Another guess. Let the hand turn by a third of a circle from each home to the next. After three steps it is back where it began, so this list fits the ring."],
-    ["a₂ + a₃ = −a₁", "What do the two neighbors of a home send in? One hand is a third of a turn ahead, the other a third of a turn behind. Three equal arrows, a third of a turn apart, add up to nothing. Lay them tip to tail, and they close to a triangle. So the two neighbors together are just minus the arrow at home. That is so for every home in the ring, so all three lines fit."],
+    ["Now each hand is a third of a circle ahead of the last", "Another guess. Let the hand turn by a third of a circle from each home to the next. After three steps it is back where it began, so this list fits the ring.", point("+hands", "homes")],
+    ["a₂ + a₃ = −a₁", "What do the two neighbors of a home send in? One hand is a third of a turn ahead, the other a third of a turn behind. Three equal arrows, a third of a turn apart, add up to nothing. Lay them tip to tail, as beside the ring, and they close to a triangle. So the two neighbors together are just minus the arrow at home. That is so for every home in the ring, so all three lines fit.", point("+sum")],
     ["E = E₀ + A", "The line becomes E a₁ = E₀ a₁ − A × (−a₁). Minus times minus gives plus A."],
   ], "And if you let the hands turn the other way around, you get the same energy once more. That is the third list."),
   read("A handy check",
@@ -275,7 +466,11 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
   read("The condition for three",
     "Throw out one unknown after the other, as we did for two states, and the condition for the fit is what remains. (The part just before this one does it, line by line.) It is the determinant for three:",
     "d₁d₂d₃ + H₁₂H₂₃H₃₁ + H₁₃H₃₂H₂₁ − d₁H₂₃H₃₂ − d₂H₁₃H₃₁ − d₃H₁₂H₂₁ = 0",
-    "It looks wild, but you can read it. First the three numbers on the diagonal. Then the round trip through all three states: the little numbers in H₁₂H₂₃H₃₁ run from 1 to 2, from 2 to 3 and from 3 back to 1. The next term is the same trip the other way. Then, with a minus sign, each state left alone while the other two trade."),
+    { kind: "free", shows: "The six terms", alt: "Six small pictures of the states 1, 2 and 3, one for each term. First all three alone, with a plus. Then the round trip from 1 to 2 to 3 and back to 1, and the round trip the other way, both with a plus. Below, with a minus, three trades: 2 with 3 while 1 is alone, 1 with 3 while 2 is alone, and 1 with 2 while 3 is alone.", parts: [
+      ...three([0, 3.1], "+ d₁d₂d₃", "alone", "blue", [1, 2, 3], []), ...three([3.2, 3.1], "+ H₁₂H₂₃H₃₁", "trips", "orange", [], [[1, 2], [2, 3], [3, 1]]), ...three([6.4, 3.1], "+ H₁₃H₃₂H₂₁", "trips", "orange", [], [[1, 3], [3, 2], [2, 1]]),
+      ...three([0, 0], "− d₁H₂₃H₃₂", "trades", "purple", [1], [[2, 3]], true), ...three([3.2, 0], "− d₂H₁₃H₃₁", "trades", "purple", [2], [[1, 3]], true), ...three([6.4, 0], "− d₃H₁₂H₂₁", "trades", "purple", [3], [[1, 2]], true),
+    ] },
+    "It looks wild, but you can read it, term by term, with the sketch. First the three numbers on the diagonal. Then the round trip through all three states: the little numbers in H₁₂H₂₃H₃₁ run from 1 to 2, from 2 to 3 and from 3 back to 1. The next term is the same trip the other way. Then, with a minus sign, each state left alone while the other two trade."),
   work("Test it on the ring", ["Every link of the ring is −A. Do we get the three levels that we guessed?"], [
     ["x = E₀ − E", "All three d's are the same, E₀ − E. Call that x."],
     ["Round trips: −2A³", "A round trip multiplies three links, and (−A) × (−A) × (−A) is −A³. There are two such trips."],
@@ -298,13 +493,23 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
   ], "The sum is zero, whatever the six letters are. And in each pair one of the two has one group more than the other."),
   read("Going deeper: One group more, one group less",
     "That is no accident. Read a product as a map: the number from line 1 says where state 1 sends you, the number from line 2 where state 2 sends you, and so on. A state alone sends you back to itself.",
-    "Let lines 1 and 2 be equal, and exchange where they send you. The product keeps its value, since both lines hold the same numbers. But the map changes. If 1 and 2 were on one round trip, then from 1 you now take the part that came after 2, and it ends at 1. So the trip closes without 2, and one group has been cut into two. If they were on two trips, the exchange joins them into one.",
+    "Let lines 1 and 2 be equal, and exchange where they send you. The product keeps its value, since both lines hold the same numbers. But the map changes. If 1 and 2 were on one round trip, then from 1 you now take the part that came after 2, and it ends at 1. So the trip closes without 2, and one group has been cut into two. In the sketch the two exchanged arrows are orange. If they were on two trips, the exchange joins them into one.",
+    { kind: "pair", names: ["Before", "After"], alt: "Four states at the corners of a square. Before the exchange there is one round trip: 1 sends you to 3, 3 to 2, 2 to 4, and 4 back to 1. After it 1 sends you to 4 and 2 sends you to 3. So there are two trades: 1 with 4, and 2 with 3.",
+      left: { kind: "free", shows: "One round trip through 1, 3, 2 and 4", parts: [...room([-0.8, 2.8]), way([0, 2], [2, 2], { tone: "orange", weight: "thick" }, 0.36), way([2, 2], [2, 0], { tone: "quiet" }, 0.36), way([2, 0], [0, 0], { tone: "orange", weight: "thick" }, 0.36), way([0, 0], [0, 2], { tone: "quiet" }, 0.36), ...state([0, 2], "1", "blue", "1", 0.36), ...state([2, 2], "3", "blue", "3", 0.36), ...state([2, 0], "2", "blue", "2", 0.36), ...state([0, 0], "4", "blue", "4", 0.36)] },
+      right: { kind: "free", shows: "Two trades, 1 with 4 and 2 with 3", parts: [...room([-0.8, 2.8]), way([0.18, 2], [0.18, 0], { tone: "orange", weight: "thick" }, 0.36), way([1.82, 0], [1.82, 2], { tone: "orange", weight: "thick" }, 0.36), way([-0.2, 0], [-0.2, 2], { tone: "quiet" }, 0.36), way([2.2, 2], [2.2, 0], { tone: "quiet" }, 0.36), ...state([0, 2], "1", "blue", "1", 0.36), ...state([2, 2], "3", "blue", "3", 0.36), ...state([2, 0], "2", "blue", "2", 0.36), ...state([0, 0], "4", "blue", "4", 0.36)] } },
     "And the sign? Say our rule in another way: each group brings one minus for every state in it but one. All together that is the number of states less the number of groups. So one group more or less flips the sign, and the product cancels with its partner. (Cut a round trip of four, which has a minus, into two trades. Each has a minus, and together they make a plus.)"),
-  work("Going deeper: A ring of four", ["Test the rule on a ring of four, with x for all four d's and the link −A between neighbors. States that lie across from each other have no link."], [
-    ["All alone: x⁴", "Each state gives its x."],
-    ["One pair trades and two stay alone: −4A²x²", "There are four pairs of neighbors. The trade gives −A², and the two others give x²."],
-    ["Two pairs trade at once: +2A⁴", "This can be done in two ways, and each gives (−A²) × (−A²).", "In how many ways can all four trade in pairs at once?"],
-    ["The round trip through all four: −2A⁴", "It has two directions. Its links make A⁴, and four is even, so the sign is minus."],
+  work("Going deeper: A ring of four", ["Test the rule on a ring of four, with x for all four d's and the link −A between neighbors. States that lie across from each other have no link. (The sketch draws one split of each kind.)",
+    { kind: "free", shows: "Four ways to split a ring of four", alt: "Four small pictures of a ring of four states. In the first all four stand alone. In the second one pair of neighbors trades and two stay alone, which can be done in 4 ways. In the third two pairs trade at once, in 2 ways. In the fourth a round trip runs through all four, in 2 directions.", parts: ([["alone", "1 way", "blue", []], ["one", "4 ways", "purple", [[0, 1]]], ["two", "2 ways", "purple", [[0, 1], [2, 3]]], ["trip", "2 ways", "orange", [[0, 1], [1, 2], [2, 3], [3, 0]]]] as [string, string, Tone, [number, number][]][]).flatMap(([name, says, tone, arrows], i): Part[] => {
+      const at = (n: number): Place => [(i % 2) * 5 + [0, 1.7, 1.7, 0][n], (i < 2 ? 2.7 : 0) + [1.7, 1.7, 0, 0][n]], busy = arrows.flat();
+      return [
+        ...[0, 1, 2, 3].map((n): Part => ({ line: [at(n), at((n + 1) % 4)], tone: "quiet", weight: "thin", name })), ...arrows.map(([a, b]) => way(at(a), at(b), { tone, name, both: name !== "trip" }, 0.28)),
+        ...[0, 1, 2, 3].map((n): Part => ({ circle: at(n), r: 0.28, fill: true, tone: busy.includes(n) ? tone : "blue", name })), { text: says, at: [(i % 2) * 5 + 3, (i < 2 ? 2.7 : 0) + 0.85], name },
+      ];
+    }) }], [
+    ["All alone: x⁴", "Each state gives its x.", point("alone")],
+    ["One pair trades and two stay alone: −4A²x²", "There are four pairs of neighbors. The trade gives −A², and the two others give x².", point("+one")],
+    ["Two pairs trade at once: +2A⁴", "This can be done in two ways, and each gives (−A²) × (−A²).", "In how many ways can all four trade in pairs at once?", point("+two")],
+    ["The round trip through all four: −2A⁴", "It has two directions. Its links make A⁴, and four is even, so the sign is minus.", point("+trip")],
     ["x⁴ − 4A²x² = x²(x² − 4A²) = 0", "The last two parts cancel. Take x² out in front."],
     ["x is 2A, 0, 0 and −2A", "Either x² is zero, which counts twice, or x² is 4A²."],
   ], "The levels are E₀ − 2A, twice E₀, and E₀ + 2A. They add up to 4E₀, as they must. Keep them in mind. In the lesson on crystals they turn up again, as four points on one curve."),
@@ -315,7 +520,11 @@ export const LESSON = lesson("more-two-states", "Light and strange particles", "
     "Look at what you do when you throw out an unknown. You take a multiple of one line and add it to another. What does that do to the sum? Every product takes exactly one number from each line. So the sum gains the same multiple of a sum in which two lines are equal, and that is zero. The sum does not change!",
     "Try it with the two lines p, q and r, s. Their sum is ps − qr. Add 5 times the first line to the second, and you have p(s + 5q) − q(r + 5p). The two new parts are 5pq and −5pq, and they cancel. (If a line lacks the unknown that you need, exchange it with one further down. That only flips the sign of the sum.)"),
   read("Going deeper: One product is left",
-    "Go on until each line has lost all the unknowns that come before its own. Then there are only zeros below the diagonal, and only the product straight down the diagonal is left. Every other one has a zero in it. (A product takes one number from each line and each column. In the first column only line 1 has one. Then in the second column only line 2 is left, and so on.)",
+    "Go on until each line has lost all the unknowns that come before its own. Then there are only zeros below the diagonal, and only the product straight down the diagonal is left, the blue one in the sketch. Every other one has a zero in it. (A product takes one number from each line and each column. In the first column only line 1 has one. Then in the second column only line 2 is left, and so on.)",
+    { kind: "free", shows: "A table of four lines with zeros below its diagonal", alt: "A square table with four lines and four columns. The four places on the diagonal are blue. Below them there are only zeros. Above them stand any numbers, marked by dots.", parts: [
+      ...table([0, 0], [1.3, 0.9], Array.from({ length: 16 }, (_, i) => (i % 4 < Math.floor(i / 4) ? "0" : "•")), Array.from({ length: 16 }, (_, i): Tone => (i % 4 === Math.floor(i / 4) ? "blue" : "quiet"))),
+      { text: "•  any number", at: [2.6, -0.5], tone: "quiet" },
+    ] },
     "Say none of the numbers on this diagonal is zero. The last line has only the last unknown in it, so it says that this unknown is zero. With that, the line above says the same of its own unknown, and so on up to the top. All are zero, so there is no list.",
     "But if there is a zero on the diagonal, take the first one from the top. Set its unknown to 1 and all the later ones to 0, and the lines above it give you the rest. There is your list. So a list exists just when the product is zero, and apart from a sign the product is our sum."),
   work("Going deeper: Why the levels add up", ["Why do the levels add up to the diagonal? Take three states with the levels E₁, E₂ and E₃. Write our sum in two ways, and compare the terms with E²."], [

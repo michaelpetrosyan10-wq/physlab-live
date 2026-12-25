@@ -49,15 +49,26 @@ export function useReading(ids: readonly string[], shown: unknown): [reading: nu
   const [reading, setReading] = useState<number | null>(null);
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
+    // A short step at the end of the page cannot come up to that line. There it is the last one that is read.
+    const atEnd = () => {
+      if (scrollY + innerHeight < document.documentElement.scrollHeight - 4) return;
+      const last = ids.findLastIndex((id) => document.getElementById(id)?.offsetHeight);
+      if (last >= 0) setReading(last);
+    };
     const watch = new IntersectionObserver((entries) => {
       const now = entries.findLast((entry) => entry.isIntersecting);
       if (now) setReading(ids.indexOf(now.target.id));
+      atEnd();
     }, { rootMargin: "-38% 0px -61% 0px" });
     for (const id of ids) {
       const section = document.getElementById(id);
       if (section) watch.observe(section);
     }
-    return () => watch.disconnect();
+    addEventListener("scroll", atEnd, { passive: true });
+    return () => {
+      watch.disconnect();
+      removeEventListener("scroll", atEnd);
+    };
   }, [ids, shown]);
   return [reading, setReading];
 }

@@ -2,7 +2,7 @@
 
 import type { Of } from "@/lib/lessons/sketch";
 import type { Piece, Scene } from "./board";
-import { add, clip, dice, dist, dot, len, mul, polar, RAD, range, spread, type Rect, type V, type V3 } from "./geo";
+import { add, clip, dice, dist, dot, len, mix, mul, polar, RAD, range, spread, type Rect, type V, type V3 } from "./geo";
 import { add3, CONSTRUCTION, list, named, num } from "./scenes-force";
 
 export function row(p: Of<"row">): Scene {
@@ -55,13 +55,22 @@ export function gas(p: Of<"gas">): Scene {
   const near = Math.min(0.85, 0.72 * Math.sqrt(((inside[2] - inside[0]) * (inside[3] - inside[1])) / total));
   const [a, b] = p.apart ? [scatter(p.count, [0.32, 0.32, half - 0.32, H - 0.32], 7, near), scatter(p.others ?? 0, [half + 0.32, 0.32, end - 0.32, H - 0.32], 11, near)]
     : ((all) => [all.filter((_, i) => i < p.count), all.slice(p.count)])(scatter(total, inside, 7, near));
-  const roll = dice(5);
-  const atom = (at: V, kind: "gas" | "others"): Piece[] => {
-    const way = polar(0.3 + 0.55 * roll(), 360 * roll());
-    // An arrow never leaves the box.
-    const to = add(at, way), stay = to[0] > 0.1 && to[0] < end - 0.1 && to[1] > 0.1 && to[1] < H - 0.1;
-    return [...(p.arrows ? ([{ arrow: [at, stay ? to : add(at, way, -1)], tone: kind === "gas" ? "blue" : "orange", weight: "thin", paint: { w: 2.2 }, name: kind }] as Piece[]) : []), { circle: at, r, weight: "none", paint: { fill: kind === "gas" ? "blue.fill" : "orange.fill" }, name: kind }];
+  // With this start, some of the atoms near a piston fly at it.
+  const roll = dice(2472);
+  const drawn: V[] = [];
+  /** Where an arrow ends: in the box, and of some ways that chance offers the one with the most room, so that it runs into no other atom or arrow. */
+  const flies = (at: V): V => {
+    const long = 0.5 + 0.4 * roll();
+    const along = (to: V) => [0.5, 0.75, 1].map((t) => mix(at, to, t));
+    const room = (to: V) => (to[0] < 0.1 || to[0] > end - 0.1 || to[1] < 0.1 || to[1] > H - 0.1 ? -1 : Math.min(...along(to).flatMap((q) => [...[...a, ...b].filter((other) => other !== at).map((other) => dist(q, other) - r), ...drawn.map((other) => dist(q, other))])));
+    const best = range(12).map(() => add(at, polar(long, 360 * roll()))).reduce((one, other) => (room(one) < 0.2 && room(other) > room(one) ? other : one));
+    drawn.push(...along(best));
+    return best;
   };
+  const atom = (at: V, kind: "gas" | "others"): Piece[] => [
+    ...(p.arrows ? ([{ arrow: [at, flies(at)], tone: kind === "gas" ? "blue" : "orange", weight: "thin", paint: { w: 2.2 }, name: kind }] as Piece[]) : []),
+    { circle: at, r, weight: "none", paint: { fill: kind === "gas" ? "blue.fill" : "orange.fill" }, name: kind },
+  ];
   return {
     problems, points: { piston: [end, H / 2], corner: [0, 0] }, pieces: [
       { line: [[0, 0], [end, 0], [end, H], [0, H]], closed: true, weight: "none", paint: { fill: "quiet.soft" } }, ...a.flatMap((at) => atom(at, "gas")), ...b.flatMap((at) => atom(at, "others")),
@@ -118,7 +127,8 @@ export function cell(p: Of<"cell">): Scene {
   const { one, shown, label } = named(p, { a: "", b: "", c: "", corners: "", extra: "", plane: "" });
   const [la, lb, lc] = (p.sides ?? [1, 1, 1]).map((s) => s * (2.6 / Math.max(...(p.sides ?? [1, 1, 1])))) as V3;
   const ball = (at: V3, kind: "corners" | "extra", r = 0.17): Piece => ({ dot: at, size: (r / 0.17) * 1.75, paint: { fill: kind === "corners" ? "blue.fill" : "orange.fill" }, name: kind });
-  const view = { turn: 26, lift: 17 };
+  // From 26 degrees the front edge would hide the point in the middle of the back.
+  const view = { turn: p.type === "face" ? 20 : 26, lift: 17 };
   if (p.type === "hexagon" || p.type === "thirds") {
     const hex = (z: number, by = 0): V3[] => range(6).map((i) => [1.7 * Math.cos((60 * i + by) * RAD), 1.7 * Math.sin((60 * i + by) * RAD), z]);
     const h = 2.7;
@@ -166,8 +176,10 @@ export function dipoles(p: Of<"dipoles">): Scene {
   const { one } = named(p, { field: "E", pairs: "", left: "", right: "" }, p.order > 0 ? ["field", "pairs", "left", "right"] : ["pairs"]);
   const [nx, ny] = p.count ?? [6, 4], roll = dice(3);
   const pieces: Piece[] = [], step = 1.35, tall = 1.05;
+  // A jumble really adds up to nothing: every direction comes once, in an order that is thrown with dice.
+  const ways = range(nx * ny).map((k) => [roll(), ((k + 0.5) / (nx * ny)) * 360 - 180]).sort(([a], [b]) => a - b);
   for (const j of range(ny)) for (const i of range(nx)) {
-    const angle = (roll() * 360 - 180) * (1 - p.order) ** 1.1, at: V = [i * step, j * tall], u = polar(1, angle);
+    const angle = ways[j * nx + i][1] * (1 - p.order) ** 1.1, at: V = [i * step, j * tall], u = polar(1, angle);
     if (p.magnets) pieces.push({ arrow: [add(at, u, -0.46), add(at, u, 0.46)], tone: "orange", name: "pairs" });
     else pieces.push({ line: [add(at, u, -0.27), add(at, u, 0.27)], paint: { w: 13, line: "quiet.soft" }, name: "pairs" }, { circle: add(at, u, -0.27), r: 0.2, weight: "none", paint: { fill: "blue.fill" }, name: "pairs" }, { circle: add(at, u, 0.27), r: 0.2, weight: "none", paint: { fill: "orange.fill" }, name: "pairs" }, { text: "−", at: add(at, u, -0.27), z: 0.6, name: "pairs" }, { text: "+", at: add(at, u, 0.27), z: 0.6, name: "pairs" });
   }
@@ -257,7 +269,9 @@ export function cube(p: Of<"cube">): Scene {
   const hidden = (side: string) => side === "left" || side === "back" || side === "bottom";
   const arrow = ([side, [amount, label]]: [string, [number, string?]]): Piece => {
     const w = ways[side], size = (hidden(side) ? 0.95 : 0.45) + (1.05 * Math.abs(amount)) / most;
-    const [near, far] = [add3([0, 0, 0], w, s * 1.02), add3([0, 0, 0], w, s * 1.02 + size)];
+    // What flows into a side that one cannot see ends where the box begins to hide it, so that the tip is seen.
+    const gap = amount < 0 && side === "left" ? 0.57 : amount < 0 && side === "bottom" ? 0.52 : s * 0.02;
+    const [near, far] = [add3([0, 0, 0], w, s + gap), add3([0, 0, 0], w, s * 1.02 + size)];
     return { arrow: amount >= 0 ? [near, far] : [far, near], tone: amount >= 0 ? "orange" : "purple", weight: "thick", name: label ? `${side}, ${label}` : side, label: label ?? "", free: true };
   };
   const total = flow.reduce((sum, [, [amount]]) => sum + amount, 0);

@@ -1,27 +1,55 @@
-import { ask, graph, lesson, number, play, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, play, point, read, work } from "../write";
 
-export const LESSON = lesson("gases", "What makes gas push", "How do flying atoms hold up a tire?", "Learn kinetic theory: work out pressure, temperature and the gas law from bouncing atoms, see why a quick squeeze heats a gas, and find the pressure of light.", 86, [
+// For the sketches: an atom, in the plane or in space, with an arrow for the way it flies. The tip of an arrow with a length and a direction. A cart. A molecule of two atoms.
+type Place = [number, number] | [number, number, number];
+const atom = (at: Place, by: Place, tone: "orange" | "blue", name: string): Part[] => [{ arrow: [at, at.map((c, i) => c + by[i]) as Place], tone, weight: "thin", name: `${name} ways` }, { dot: at, tone, size: 2, name }];
+const tip = (length: number, degrees: number): [number, number] => [length * Math.cos((degrees * Math.PI) / 180), length * Math.sin((degrees * Math.PI) / 180)];
+const cart = (x: number, y: number, size: number, name: string): Part[] => [-0.28, 0.28].map((side): Part => ({ circle: [x + side * size, y + 0.14], r: 0.14, fill: true, tone: "ink", name })).concat({ thing: "block", at: [x, y + 0.24], size, tone: "gold", name });
+const column = (x: number, high: number, tone: "orange" | "blue", label: string, name: string): Part[] => [{ line: [[x, 0], [x, high], [x + 1, high], [x + 1, 0]], closed: true, fill: true, tone, weight: "thin", name }, { text: label, at: [x + 0.5, high + 0.3], tone, name }];
+// Seen with a turn of 18 degrees, this is `right` to the right of the first one and `up` above it.
+const beside = (right: number, up: number, [x, y, z]: [number, number, number] = [0, 0, 0]): [number, number, number] => [0.951 * right + x, 0.309 * right + y, up / 0.914 + z];
+const pair = (right: number, up: number, name: string): Part[] => [{ line: [beside(right, up, [-1, 0, 0]), beside(right, up, [1, 0, 0])], weight: "thick", tone: "quiet", name }, ...[-1, 1].map((side): Part => ({ thing: "ball", at: beside(right, up, [side, 0, 0]), tone: "gold", size: 0.75, name }))];
+// The circle on which the two atoms of such a molecule turn, with an arrow for each.
+const turning = (right: number, up: number, axis: [number, number, number], name: string): Part[] => [{ circle: beside(right, up), r: 1, around: axis, dash: true, tone: "quiet", weight: "thin", name }, ...[44, 224].map((from): Part => ({ arc: beside(right, up), r: 1, from, to: from + 86, around: axis, tip: true, tone: "blue", weight: "normal", name }))];
+
+export const LESSON = lesson("gases", "What makes gas push", "How do flying atoms hold up a tire?", "Learn kinetic theory: work out pressure, temperature and the gas law from bouncing atoms, see why a quick squeeze heats a gas, and find the pressure of light.", 88, [
   read("From atoms to things",
     "We know that matter is made of atoms, and we know Newton's laws. Can we work out from that how a tire, a balloon or a pan of water behaves? That is a big program, and mostly very hard. In a liquid or a solid every atom is pulled by many neighbors at once.",
     "A gas is the friendly case. The atoms are far apart, each flies straight on until it hits something, and there are enormous numbers of them. Nobody could follow them one by one. But we don't have to. We only need averages, and averages over so many atoms are extremely steady, as with the coins in the lesson on chance. (There is also a road that asks nothing about atoms and starts from a few general laws of heat. We take it a few lessons from now, and the two meet.)",
     "We will use the laws of Newton. We know that atoms really follow quantum mechanics, so somewhere this must go wrong. Watch for the place. It comes at the end."),
   read("A piston under fire",
-    "Think of a box with a movable lid, a piston. Atoms strike it, bounce, and each one gives it a tiny kick. In ordinary air every square centimeter takes about 3 × 10²³ hits a second. The kicks come so often that they feel like a steady push. To hold the lid still, you must push back.",
-    "That push, shared over the area, is pressure: P = F/A, the force F divided by the area A. It says how hard the push is on each square meter. (In the first lesson we wrote a small p for it. From now on it is a capital P, because we need the small p for momentum.)",
+    "Think of a box with a movable lid, a piston. In the sketch it is the gold one. Atoms strike it, bounce, and each one gives it a tiny kick. In ordinary air every square centimeter takes about 3 × 10²³ hits a second. The kicks come so often that they feel like a steady push. To hold the lid still, you must push back. That is the orange arrow, F.",
+    { kind: "gas", count: 22, piston: 0.25, arrows: true, labels: { push: "F", piston: "A" } },
+    "That push, shared over the area, is pressure: P = F/A, the force F divided by the area A of the lid. It says how hard the push is on each square meter. (In the first lesson we wrote a small p for it. From now on it is a capital P, because we need the small p for momentum.)",
     "On a lid twice as big there are twice as many hits, so the force doubles. But the area has doubled as well, so F/A is what it was. The pressure does not depend on the size of the lid. It tells us something about the gas alone."),
   play("Count the hits", "Raise the temperature and watch the number of hits on the walls. Then double the number of atoms.", "atoms", "Faster atoms hit more often, and each hit is harder too. Both count, so pressure goes as the speed squared, which is to say as the energy of motion. Twice as many atoms give twice as many hits, so pressure goes with their number too."),
   read("What one hit gives",
     "Now we want the exact number. First we ask what a single hit gives to the piston, then we count the hits, then we multiply.",
     "What a hit gives is momentum, mass times velocity. We ask for it because of Newton's law: a force is momentum handed over, so much every second.",
-    "Begin with a ball of 0.1 kg that flies at a wall at 10 m/s and comes straight back just as fast. It brings the momentum 0.1 × 10 = 1, in kg·m/s. The wall first stops it, and that takes 1. Then it throws the ball back, and that takes 1 more. So the ball's momentum goes from 1 to −1, a change of 2. What the ball loses, the wall gains.",
+    "Begin with a ball of 0.1 kg that flies at a wall at 10 m/s and comes straight back just as fast. It brings the momentum 0.1 × 10 = 1, in kg·m/s. The wall first stops it, and that takes 1. Then it throws the ball back, and that takes 1 more. So the ball's momentum goes from 1 to −1, a change of 2. What the ball loses, the wall gains: the blue arrow is as long as the two orange ones together.",
+    { kind: "free", shows: "A ball that flies at a wall and comes back just as fast. Its momentum is 1 toward the wall before the hit and 1 away from it afterward, and the wall gets 2", parts: [
+      { ground: [[0, -2.2], [0, 1.9]] }, { arrow: [[-4, 1.2], [-2, 1.2]], is: 1, tone: "orange", label: "before: 1", side: "above" }, { thing: "ball", at: [-4.25, 1.2], size: 0.5, tone: "gold", name: "ball" },
+      { arrow: [[-2, -0.2], [-4, -0.2]], is: 1, tone: "orange", label: "after: −1", side: "above" }, { thing: "ball", at: [-1.75, -0.2], size: 0.5, tone: "gold", name: "ball" },
+      { arrow: [[-4, -1.6], [0, -1.6]], is: 2, tone: "blue", label: "the wall gets 2", side: "above" },
+    ] },
     "Now let one atom of mass m come at the piston with speed v toward it, and bounce straight back. Its momentum changes from m v to −m v, so the piston receives 2 m v."),
   work("Now count exactly", [
     "How many atoms arrive? Let n be the number of atoms in each cubic meter, and A the area of the piston. We watch for a time t.",
     "To begin with, let all atoms fly at the same speed v, half of them straight toward the piston and half of them straight away from it. No gas is like that. We will put it right on the next screens.",
+    { kind: "free", shows: "A block of space in front of a piston", alt: "A gold piston, and a block of space that stands on its face. The face of the block is the area A, and its depth is v t. There are eight atoms in the block: four fly toward the piston and four away from it. One more atom flies toward the piston from farther away than v t, and it comes too late.", view: { turn: -32, lift: 20 }, parts: [
+      { line: [[0, 0, 0], [0, 2, 0], [0, 2, 2], [0, 0, 2]], closed: true, fill: true, tone: "gold", weight: "thick", name: "face" }, { text: "A", at: [0, 1, 1], name: "face" },
+      { line: [[-3.6, 2, 0], [0, 2, 0]], tone: "quiet", dash: true, name: "block" }, { line: [[-3.6, 2, 0], [-3.6, 2, 2]], tone: "quiet", dash: true, name: "block" }, { line: [[-3.6, 2, 0], [-3.6, 0, 0]], tone: "quiet", dash: true, name: "block" },
+      { line: [[-3.6, 0, 0], [0, 0, 0], [0, 0, 2], [-3.6, 0, 2]], closed: true, weight: "thin", name: "block" }, { line: [[-3.6, 0, 2], [-3.6, 2, 2], [0, 2, 2]], weight: "thin", name: "block" },
+      ...([[-3.2, 1.5, 1.5], [-2.4, 0.4, 0.6], [-2.1, 1.4, 1.1], [-1.5, 0.5, 1.6]] as Place[]).flatMap((at) => atom(at, [0.8, 0, 0], "orange", "toward")),
+      ...([[-2.5, 1.5, 0.3], [-2.2, 0.5, 1.75], [-0.8, 1.6, 0.3], [-0.6, 0.35, 0.4]] as Place[]).flatMap((at) => atom(at, [-0.8, 0, 0], "blue", "away")),
+      ...atom([-5.5, 0.6, 1], [0.8, 0, 0], "orange", "late"), { text: "too late", at: [-5.2, 0.6, 0.5], name: "late" },
+      { span: [[-3.6, 0, 0], [0, 0, 0]], away: -16, label: "v t", name: "depth" },
+    ] },
   ], [
-    ["Only atoms closer than v t can reach the piston", "In the time t an atom covers the distance v t. At 500 m/s and in a thousandth of a second, that is half a meter. An atom farther away comes too late."],
-    ["They fill a volume A v t, so there are n A v t of them", "Picture a block of space that stands on the piston. Its face is the area A, and its depth is v t. In each cubic meter of it there are n atoms."],
-    ["Hits = n A v t/2", "No, for half of them are flying the other way.", "Do all the atoms in this block hit the piston?"],
+    ["Only atoms closer than v t can reach the piston", "In the time t an atom covers the distance v t. At 500 m/s and in a thousandth of a second, that is half a meter. An atom farther away comes too late.", point("depth", "late", "late ways")],
+    ["They fill a volume A v t, so there are n A v t of them", "Look at the block of space that stands on the gold piston. Its face is the area A, and its depth is v t. In each cubic meter of it there are n atoms.", point("block", "face", "depth", "toward", "away")],
+    ["Hits = n A v t/2", "No, for half of them are flying the other way: the blue ones.", "Do all the atoms in this block hit the piston?", point("toward", "away", "+toward ways", "+away ways")],
     ["Momentum handed over = (n A v t/2) × 2 m v = n m v² A t", "The number of hits, times 2 m v for each. The 2 and the half cancel, and v times v is v²."],
     ["F = n m v² A", "Divide by the time to get the force, because a force is the momentum handed over each second."],
     ["P = n m v²", "Divide by the area A to get the pressure. The size of the piston drops out, as we expected."],
@@ -31,13 +59,22 @@ export const LESSON = lesson("gases", "What makes gas push", "How do flying atom
     "And we assumed perfect bounces off a smooth wall. A real wall catches atoms and lets them go again, but if it is as warm as the gas, the average comes out the same. If the atoms left faster, on average, than they came, the wall would heat a gas that is exactly as warm as itself. Nobody has ever seen that: equally warm things leave each other as they are."),
   read("Only the motion toward the wall counts",
     "Real atoms fly every way at all sorts of speeds. Take one that comes in at a slant. Its velocity is an arrow, and we may split it into parts, as in the lesson on vectors: one part straight toward the piston, and the rest along its face. Only the part of the motion toward the piston counts. Call it v_x.",
-    "An example. An atom flies at 500 m/s, 60° away from straight ahead. The cosine of 60° is ½, so v_x is 250 m/s. A smooth wall pushes straight back and never sideways. So the bounce turns the 250 into −250, and leaves the sideways part as it was.",
+    "An example. An atom flies at 500 m/s, 60° away from straight ahead. The cosine of 60° is ½, so v_x is 250 m/s. A smooth wall pushes straight back and never sideways. So the bounce turns the 250 into −250, and leaves the sideways part, the dotted line, as it was.",
+    { kind: "pair", names: ["Before the hit", "After it"], left: { kind: "free", shows: "An atom that flies at 500 meters a second toward a wall, 60 degrees away from straight ahead. Its part toward the wall is 250 meters a second", points: { a: [-2.9, 0], b: [-0.4, 0], c: [-0.4, 4.33] }, parts: [
+      { ground: [[0, -0.7], [0, 4.8]] }, { line: "b c", dash: true, tone: "quiet", name: "sideways" }, { arrow: "a c", tone: "ink", label: "500 m/s", name: "v", side: "left" }, { arrow: "a b", tone: "orange", label: "v_x = 250 m/s", name: "vx", side: "below" }, { angle: "b a c", label: "60°" }, { dot: "a", tone: "blue", size: 2.4 },
+    ] }, right: { kind: "free", shows: "The same atom after the bounce. The part toward the wall has turned around, and the part along the wall is what it was", points: { a: [-0.5, 0], b: [-3, 0], c: [-3, 4.33] }, parts: [
+      { ground: [[0, -0.7], [0, 4.8]] }, { line: "b c", dash: true, tone: "quiet", name: "sideways" }, { arrow: "a c", tone: "ink", label: "500 m/s", name: "v", side: "right" }, { arrow: "a b", tone: "orange", label: "v_x = −250 m/s", name: "vx", side: "below" }, { angle: "b a c", label: "60°" }, { dot: "a", tone: "blue", size: 2.4 },
+    ] } },
     "So v_x takes the place of v, both in the kick and in how soon the atom arrives. Atoms with different v_x give different pushes, so we must take the average. Then P = n m × the average of v_x². (Mind the order: first square, then average. The fast atoms count for more than their share, because they hit harder and also more often.)"),
   work("All directions, all speeds", [
     "What we know about atoms is how fast they fly, whatever the direction. That is v, and not v_x. How are the two connected? Once we have v², we can bring in the energy of motion, ½ m v², and that is what we need for heat.",
+    { kind: "free", shows: "The velocity of one atom and its three parts", alt: "The velocity v of one atom as an arrow in space. It runs from one corner of a box to the opposite corner. Three edges of the box, tip to tail, lead there too: v x toward the piston, v y sideways, and v z up.", view: { turn: 28, lift: 22 }, points: { O: [0, 0, 0], X: [3, 0, 0], Y: [3, 2.4, 0], Z: [3, 2.4, 2.1], U: [0, 0, 2.1], P: [0, 2.4, 0], Q: [0, 2.4, 2.1], R: [3, 0, 2.1] }, parts: [
+      { line: "O P Y", tone: "quiet", weight: "thin" }, { line: "P Q", tone: "quiet", weight: "thin" }, { line: "O U R X", tone: "quiet", weight: "thin" }, { line: "U Q Z R", tone: "quiet", weight: "thin" },
+      { arrow: "O Z", weight: "thick", label: "v", side: "above" }, { arrow: "O X", tone: "orange", label: "v_x", name: "vx" }, { arrow: "X Y", tone: "blue", label: "v_y", name: "vy" }, { arrow: "Y Z", tone: "green", label: "v_z", name: "vz" },
+    ] },
   ], [
-    ["v² = v_x² + v_y² + v_z²", "This is Pythagoras, with one part for each direction in space: toward the piston, sideways, and up. It is true for every single atom."],
-    ["average of v_x² = one third of the average of v²", "No direction is special. A gas does not know which of its walls we call the piston. So the three averages are equal, and together they make up the average of v².", "Is the average of v_x² larger than that of v_y² or v_z²?"],
+    ["v² = v_x² + v_y² + v_z²", "This is Pythagoras, with one part for each direction in space: toward the piston (orange), sideways (blue), and up (green). It is true for every single atom.", point("v", "vx", "vy", "vz")],
+    ["average of v_x² = one third of the average of v²", "No direction is special. A gas does not know which of its walls we call the piston. So the three averages are equal, and together they make up the average of v².", "Is the average of v_x² larger than that of v_y² or v_z²?", point("vx", "vy", "vz")],
     ["P = n m v²/3", "Put this into the pressure. From here on, v² in such a formula means the average of v² over all the atoms."],
     ["P = (2/3) n × (average of ½ m v²)", "Now the energy. m v² is two times ½ m v². The 2 goes on top, and the 3 stays below."],
     ["P V = (2/3) N × (average of ½ m v²)", "Multiply both sides by V, the volume of the box. There are n atoms in each cubic meter, and V cubic meters. So n V is the total number of atoms. Call it N."],
@@ -46,8 +83,15 @@ export const LESSON = lesson("gases", "What makes gas push", "How do flying atom
   number("One cubic meter of air has a mass of 1.2 kg. Its molecules fly at about 500 m/s. The mass of all molecules in a cubic meter is n m. What pressure does this give, in thousands of pascals? (A pascal is one newton on a square meter.)", 100, "thousand Pa", "P = n m v²/3 = 1.2 × 500² ÷ 3.", "1.2 × 250,000 ÷ 3 = 100,000 pascals. That is just the pressure of the air around you, ten tons on every square meter. It comes from nothing but bouncing."),
   ask("Pump up a bicycle tire quickly and the pump gets hot. Why?", 1, [["It is only friction in the pump", "Friction helps, but the air itself really gets hot."], ["The moving piston hits the atoms and speeds them up", "Right. A ball that meets a bat swinging toward it flies off faster than it came. So does an atom that meets the advancing piston."], ["Squeezed air has more atoms", "The number is the same. It is their speed that went up."]]),
   read("Push the lid in",
-    "How much energy does your push give to the gas? You push, and the lid moves in by a small distance. So you do work: force times distance. The pressure is the force on one square meter, so the force is P A. Then the work is P × A × distance.",
-    "Look at the last two of these. The lid has passed over a flat slab of space. The face of the slab is the area of the lid, and its thickness is the distance. So area times distance is the volume swept away, and the work you do on the gas is P times the loss of volume.",
+    "How much energy does your push give to the gas? You push, and the lid moves in by a small distance. So you do work: force times distance. The pressure is the force on one square meter, so the force is P A, the blue arrow. Then the work is P × A × distance.",
+    { kind: "free", shows: "A lid and the slab of space in front of it", alt: "A gold lid that is pushed in, to the left, by an arrow with the force P A. In front of the lid lies a flat orange slab of space that it will pass over. The face of the slab is the area A of the lid, and its thickness is the distance.", rough: "The slab is drawn much too thick.", view: { turn: 30, lift: 22 }, parts: [
+      { line: [[-3.6, 2.2, 0], [-0.9, 2.2, 0]], dash: true, tone: "quiet", name: "box" }, { line: [[-3.6, 0, 0], [-3.6, 2.2, 0], [-3.6, 2.2, 2.2]], dash: true, tone: "quiet", name: "box" },
+      { line: [[-0.9, 0, 0], [-0.9, 2.2, 0], [-0.9, 2.2, 2.2], [-0.9, 0, 2.2]], closed: true, fill: true, tone: "orange", weight: "thin", name: "slab" }, { line: [[-0.9, 0, 0], [0, 0, 0], [0, 0, 2.2], [-0.9, 0, 2.2]], closed: true, fill: true, tone: "orange", weight: "thin", name: "slab" }, { line: [[-0.9, 0, 2.2], [0, 0, 2.2], [0, 2.2, 2.2], [-0.9, 2.2, 2.2]], closed: true, fill: true, tone: "orange", weight: "thin", name: "slab" },
+      { line: [[-0.9, 0, 0], [-3.6, 0, 0], [-3.6, 0, 2.2], [-0.9, 0, 2.2]], weight: "thin", name: "box" }, { line: [[-3.6, 0, 2.2], [-3.6, 2.2, 2.2], [-0.9, 2.2, 2.2]], weight: "thin", name: "box" },
+      { line: [[0, 0, 0], [0, 2.2, 0], [0, 2.2, 2.2], [0, 0, 2.2]], closed: true, fill: true, tone: "gold", weight: "thick", name: "lid" }, { text: "A", at: [0, 1.75, 1.75], name: "lid" },
+      { arrow: [[2.6, 1.1, 1.1], [0, 1.1, 1.1]], weight: "thick", tone: "blue", label: "P A", name: "force" }, { span: [[-0.9, 0, 0], [0, 0, 0]], away: -16, label: "distance", tone: "orange", name: "distance" },
+    ] },
+    "Look at the last two of these. The lid passes over a flat slab of space, the orange one. The face of the slab is the area of the lid, and its thickness is the distance. So area times distance is the volume swept away, and the work you do on the gas is P times the loss of volume.",
     "Try it. A lid of 0.01 square meters, about as large as your palm, goes in by 0.002 meters. That sweeps away 0.00002 cubic meters. At a pressure of 100,000 newtons on each square meter you have done 100,000 × 0.00002 = 2 joules of work.",
     "In symbols:",
     "dW = −P dV",
@@ -76,8 +120,13 @@ export const LESSON = lesson("gases", "What makes gas push", "How do flying atom
     "dV/V is the change of the volume as a share of the volume, and dP/P is the same for the pressure. The minus sign says that one goes up when the other goes down. One percent less volume, γ percent more pressure, again and again."),
   work("Which law does this at every step?", [
     "A real squeeze is many small steps, one after the other. For one rule that covers it all, we look for something that stays the same at every step. For that we need a fact about powers.",
+    { kind: "free", shows: "A square that grows by one percent", alt: "A square with sides of 1 whose sides grow to 1.01. Two orange strips are added, one at the side and one on top. Each has one percent of the area of the square. Between them is a tiny corner that is almost nothing.", rough: "The strips are drawn much too wide.", parts: [
+      { line: [[0, 0], [3, 0], [3, 3], [0, 3]], closed: true, fill: true, tone: "blue", name: "square" }, { text: "1 × 1", at: [1.5, 1.5], name: "square" },
+      { line: [[3, 0], [3.42, 0], [3.42, 3], [3, 3]], closed: true, fill: true, tone: "orange", weight: "thin", name: "strips" }, { line: [[0, 3], [3, 3], [3, 3.42], [0, 3.42]], closed: true, fill: true, tone: "orange", weight: "thin", name: "strips" },
+      { line: [[3, 3], [3.42, 3], [3.42, 3.42], [3, 3.42]], closed: true, fill: true, tone: "purple", weight: "thin", name: "corner" }, { text: "1 percent", at: [4.35, 1.5], name: "strips" }, { text: "1 percent", at: [1.5, 3.8], name: "strips" }, { text: "almost nothing", at: [4.62, 3.21], small: true, name: "corner" }, { span: [[0, 0], [3.42, 0]], away: -16, label: "1.01 long" },
+    ] },
   ], [
-    ["1.01² = 1.0201 and 1.01³ = 1.0303", "A square with sides one percent longer has two percent more area. The side counts twice, so its percent counts twice. Three factors give three percent."],
+    ["1.01² = 1.0201 and 1.01³ = 1.0303", "Make the sides of a square one percent longer, and it gets two percent more area: the two orange strips. The side counts twice, so its percent counts twice. Three factors give three percent.", point("strips", "corner")],
     ["Raise a number to a power, and a small change in percent is multiplied by the power", "Every factor brings its own percent along. Fractions work as well: the root of 1.01 is 1.005, because two such halves must make one percent."],
     ["V^γ loses γ percent when V loses one percent", "Try helium, with the power 5/3. A calculator gives 0.99^(5/3) = 0.9834, and that is 1.66 percent less than 1."],
     ["P V^γ = constant", "P gains γ percent and V^γ loses γ percent, so their product stands still. In our numbers: 1.0168 × 0.9834 = 0.9999. And if it stands still at every small step, it is the same at the end of the squeeze as at the beginning.", "What does the product of P and V^γ do in such a step?"],
@@ -108,20 +157,32 @@ export const LESSON = lesson("gases", "What makes gas push", "How do flying atom
   work("Going deeper: why light upsets a heavy star", [
     "(Steps called “Going deeper” work out in full what the others only use. You can pass them by.) Why are the stars that light holds up so easily upset? The last two questions about a squeeze tell us. Pressed into one eighth of its volume, a gas of single particles pushes 32 times as hard, and light only 16 times.",
     "Imagine that something presses a whole star together until it is half as wide. Will it spring back?",
+    { kind: "free", shows: "A star before and after it is pressed together", alt: "A star before and after it is pressed together to half its width. The level slice through its middle has a quarter of the area it had, and gravity presses on it 4 times as hard.", parts: [
+      { circle: [0, 0], r: 2, fill: true, tone: "gold", name: "before" }, { circle: [0, 0], r: [2, 0.62], fill: true, tone: "blue", weight: "thin", name: "area1, areas" }, { arrow: [[0, 0.5], [0, 0]], is: 1, tone: "orange", label: "pull 1", name: "pull1", side: "right" }, { span: [[-2, -2], [2, -2]], away: -18, label: "before" },
+      { circle: [4.6, 0], r: 1, fill: true, tone: "gold", name: "after" }, { circle: [4.6, 0], r: [1, 0.31], fill: true, tone: "blue", weight: "thin", name: "area2, areas" }, { arrow: [[4.6, 2], [4.6, 0]], is: 4, tone: "orange", label: "pull 4", name: "pull2", side: "right" }, { span: [[3.6, -2], [5.6, -2]], away: -18, label: "half as wide" },
+      { text: "area 1", at: [-1.15, 0], small: true, name: "area1, areas" }, { text: "area ¼", at: [4.6, -0.56], small: true, name: "area2, areas" },
+    ] },
   ], [
-    ["Volume: ½ × ½ × ½ = 1/8", "The star shrinks in all three directions. So this is just the squeeze in the two questions."],
-    ["Gravity pulls 4 times as hard", "Any two parts of the star are now at half the distance, and gravity goes as one over the distance squared."],
-    ["The area that must hold it is ¼ as large", "Every layer rests on a surface that is half as long and half as wide."],
+    ["Volume: ½ × ½ × ½ = 1/8", "The star shrinks in all three directions. So this is just the squeeze in the two questions.", point("before", "after", "half as wide")],
+    ["Gravity pulls 4 times as hard", "Any two parts of the star are now at half the distance, and gravity goes as one over the distance squared.", point("pull1", "+pull2")],
+    ["The area that must hold it is ¼ as large", "Every layer rests on a surface that is half as long and half as wide.", point("area1", "+area2")],
     ["So the star needs 4 × 4 = 16 times the pressure", "Four times the force on a quarter of the area.", "Pressure is force over area. How much more of it is needed to hold up the star now?"],
     ["A gas of single particles gives 32 times", "That is twice what is needed. So the gas drives the star apart again, back to its old size. Such a star is steady, like a ball in a bowl."],
     ["Light gives 16 times", "That is just enough and no more. Nothing drives the star back. It stays where it was pushed, like a ball on a level table."],
   ], "A real heavy star holds both. The more of its weight the light carries, the more weakly the star returns to its size after a push. That is why it is easily upset."),
   read("Equal pressure is not the end",
     "So much for pressure. Now for temperature. Put two gases on the two sides of a piston that slides freely. It soon settles where the pressures are equal. But is that the end?",
-    "On the left there may be a few very fast atoms, on the right many slow ones, with the same pressure. Our formula allows it: P is (2/3) n × the average energy of an atom, and only the product counts. One atom with the energy 4 pushes as hard as four atoms with the energy 1. Can it stay like that for ever?"),
+    "On the left there may be a few very fast atoms, on the right many slow ones, with the same pressure. Our formula allows it: P is (2/3) n × the average energy of an atom, and only the product counts.",
+    { kind: "free", shows: "A box with a sliding piston in its middle", alt: "A box with a sliding gold piston in its middle. On the left there are 3 fast atoms, on the right 12 slow ones. The arrows on the left are twice as long.", parts: [
+      { line: [[-4.2, -1.8], [4.2, -1.8], [4.2, 1.8], [-4.2, 1.8]], closed: true, name: "box" }, { line: [[-0.16, -1.72], [0.16, -1.72], [0.16, 1.72], [-0.16, 1.72]], closed: true, fill: true, tone: "gold", weight: "thick", name: "piston" },
+      ...([[-3.5, 0.9, 25], [-2.5, -1.2, 10], [-1.2, 0.3, 190]]).flatMap(([x, y, turn]) => atom([x, y], tip(1.5, turn), "orange", "fast")),
+      ...([[0.7, 1.2, 20], [1.8, 1.3, 215], [2.7, 1.2, 330], [3.7, 1.2, 250], [0.8, 0.2, 130], [1.7, 0.3, 300], [2.6, 0.1, 60], [3.6, 0.1, 160], [0.8, -1.1, 70], [1.7, -1.2, 95], [2.8, -0.9, 200], [3.7, -1.1, 100]]).flatMap(([x, y, turn]) => atom([x, y], tip(0.75, turn), "blue", "slow")),
+      { text: "3 fast", at: [-2.2, -2.25], name: "fast" }, { text: "12 slow", at: [2.2, -2.25], name: "slow" },
+    ] },
+    "Count the atoms in the sketch: 3 against 12. But each arrow on the left is twice as long. Twice the speed is 4 times the energy, and one atom with the energy 4 pushes as hard as four atoms with the energy 1. Can it stay like that for ever?"),
   read("The trembling piston",
     "Look closely and the piston is never quite still. It trembles from the uneven hits. An atom that meets the piston coming toward it leaves faster. One that meets it moving away leaves slower.",
-    "Do the two cancel? Not quite. Say the atom comes at 500 m/s, and the piston moves at 10 m/s. Then it leaves at 520 or at 480 m/s. The energy goes with the square of the speed, and the average of 520² and 480² is a little more than 500². So on average the atom gains a little energy from the trembling.",
+    "Do the two cancel? Not quite. Say the atom comes at 500 m/s, and the piston moves at 10 m/s. Then it leaves at 520 or at 480 m/s. (That was the moving wall of the first lesson: the 10 counts twice, once as they meet and once as they part.) The energy goes with the square of the speed, and the average of 520² and 480² is 250,400, a little more than 500², which is 250,000. So on average the atom gains a little energy from the trembling.",
     "But the piston trembles only because atoms kick it. With one kind on each side it trembles more than the slow atoms alone could make it, and less than the energetic ones alone would. So the slow ones get more energy from it than they give, and the energetic ones give more than they get back.",
     "So the trembling piston carries energy across, bit by bit, from the side with the more energetic atoms to the other."),
   read("What temperature is",
@@ -131,15 +192,27 @@ export const LESSON = lesson("gases", "What makes gas push", "How do flying atom
   read("Why should the energies become equal?",
     "That claim deserves a proof. Mix two gases, with masses m₁ and m₂. Look at one collision, between velocities v₁ and v₂. What does it change, and what does it leave alone?",
     "Two things matter. One is the velocity of their common center of mass, V = (m₁ v₁ + m₂ v₂)/(m₁ + m₂). That is the total momentum, divided by the total mass, and it tells how the pair moves as a whole. (Take care: in this proof V is a velocity, and not a volume.)",
-    "The other is the velocity of one as seen from the other, w = v₁ − v₂. All of these are arrows."),
+    "The other is the velocity of one as seen from the other, w = v₁ − v₂.",
+    { kind: "free", shows: "The velocities of two atoms, and of the pair", points: { O: [0, 0], one: [3, 2.4], two: [3.6, -1.2], C: [3.4, 0] }, alt: "The arrows v₁, up to the right, and v₂, down to the right, start at one point. The arrow w leads from the tip of v₂ to the tip of v₁. The arrow V starts where v₁ and v₂ start, and ends on w, a third of the way from the tip of v₂ to the tip of v₁.", parts: [
+      { arrow: "O one", label: "v₁", name: "v1", side: "above" }, { arrow: "O two", label: "v₂", name: "v2", side: "below" }, { arrow: "two one", tone: "orange", label: "w", name: "w", side: "right" }, { arrow: "O C", tone: "blue", label: "V", name: "V", weight: "thick", side: "above" },
+    ] },
+    "All of these are arrows. Draw v₁ and v₂ from one point. Then w, the orange one, leads from the tip of v₂ to the tip of v₁. And V, the blue one, ends on w, nearer to the heavier atom. In the sketch atom 2 is twice as heavy, so V ends a third of the way along."),
   read("What a collision leaves alone",
     "Take the carts from the lesson on momentum. A 1 kg cart at 3 m/s hits a 2 kg cart at rest, and they bounce perfectly. Afterward the light one comes back at 1 m/s, and the heavy one leaves at 2 m/s.",
-    "Before the hit V is (1 × 3 + 2 × 0)/3 = 1 m/s. After it, V is (1 × (−1) + 2 × 2)/3 = 1 m/s again, for now the light cart moves backward. It has to be the same: on top stands the total momentum, and no collision changes that.",
-    "And w is how the light cart moves, as seen from the heavy one. Before the hit it is 3 − 0 = 3 m/s, and after it −1 − 2 = −3 m/s. The same length, in the other direction. That is so in every perfect bounce.",
+    { kind: "free", shows: "Two carts before and after a perfect bounce", alt: "Two carts before and after a perfect bounce. Before, the light cart moves to the right at 3 meters a second, and the heavy cart stands still. After it, the light cart moves to the left at 1 meter a second, and the heavy one to the right at 2. The arrow V is the same both times: 1 meter a second to the right. The arrow w has the length of 3 meters a second both times, but it points to the right before the bounce and to the left after it.", parts: [
+      { ground: [[0, 3.6], [9.2, 3.6]] }, ...cart(0.9, 3.6, 0.8, "light"), ...cart(6.6, 3.6, 1.2, "heavy"), { arrow: [[1.45, 4.2], [4.45, 4.2]], tone: "ink", label: "3 m/s", side: "above", name: "before" }, { text: "before", at: [0.9, 2.8], name: "before" }, { arrow: [[2.1, 2.8], [5.1, 2.8]], tone: "orange", label: "w = 3 m/s", name: "w", side: "below" }, { arrow: [[5.8, 2.8], [6.8, 2.8]], tone: "blue", label: "V = 1 m/s", name: "V", side: "right" },
+      { ground: [[0, 0], [9.2, 0]] }, ...cart(3.7, 0, 0.8, "light"), ...cart(6.1, 0, 1.2, "heavy"), { arrow: [[3.15, 0.6], [2.15, 0.6]], tone: "ink", label: "1 m/s", side: "left", name: "after" }, { arrow: [[6.85, 0.75], [8.85, 0.75]], tone: "ink", label: "2 m/s", side: "above", name: "after" }, { text: "after", at: [0.75, -0.8], name: "after" }, { arrow: [[5.1, -0.8], [2.1, -0.8]], tone: "orange", label: "w = −3 m/s", name: "w", side: "below" }, { arrow: [[5.8, -0.8], [6.8, -0.8]], tone: "blue", label: "V = 1 m/s", name: "V", side: "right" },
+    ] },
+    "Before the hit V is (1 × 3 + 2 × 0)/3 = 1 m/s. After it, V is (1 × (−1) + 2 × 2)/3 = 1 m/s again, for now the light cart moves backward. It has to be the same: on top stands the total momentum, and no collision changes that. So the blue arrow is the same twice.",
+    "And w, the orange arrow, is how the light cart moves, as seen from the heavy one. Before the hit it is 3 − 0 = 3 m/s, and after it −1 − 2 = −3 m/s. The same length, in the other direction. That is so in every perfect bounce.",
     "Carts on a rail can only go back and forth. Two atoms may hit each other squarely, or only graze each other, and each time w turns by another angle. So the collision leaves V alone. It only turns w into some new direction."),
   read("No part along V is left",
     "Now let this happen again and again. After many collisions, w points in any direction at all, whatever V is. For every pair whose w points along V, there is another whose w points against it.",
-    "So on average w has no part along V. The dot product says this in one line. It measures how much two arrows point the same way: above zero when they roughly agree, below zero when they roughly oppose each other, and zero at a right angle. All of these are equally common here. So it averages to zero:",
+    { kind: "free", shows: "The arrow V, and arrows w that point from one place in twelve directions, equally often in each", alt: "One arrow V to the right. Beside it twelve arrows w of equal length point from one place in all directions. Five of them, orange, point more or less the way V does. Five, purple, point more or less against it. Two stand at a right angle to it.", parts: [
+      ...[-60, -30, 0, 30, 60].map((turn): Part => ({ arrow: [[0, 0], tip(2.1, turn)], tone: "orange", weight: "thin", name: "along" })), ...[120, 150, 180, 210, 240].map((turn): Part => ({ arrow: [[0, 0], tip(2.1, turn)], tone: "purple", weight: "thin", name: "against" })), ...[90, 270].map((turn): Part => ({ arrow: [[0, 0], tip(2.1, turn)], tone: "quiet", weight: "thin", name: "square" })),
+      { arrow: [[-5.4, 0], [-2.7, 0]], tone: "blue", weight: "thick", label: "V", name: "V", side: "above" }, { text: "w · V above 0", at: [3.05, 2], tone: "orange", name: "along" }, { text: "w · V below 0", at: [-3.05, 2], tone: "purple", name: "against" },
+    ] },
+    "So on average w has no part along V. The dot product says this in one line. It measures how much two arrows point the same way: above zero when they roughly agree (the orange ones), below zero when they roughly oppose each other (the purple ones), and zero at a right angle. All of these are equally common here. So it averages to zero:",
     "w · V = 0",
     "The equal energies are hidden in this one line. We only have to put in what w and V are, and multiply out."),
   work("Multiply it out", [
@@ -197,19 +270,27 @@ export const LESSON = lesson("gases", "What makes gas push", "How do flying atom
     "Crowd the molecules, or cool them, and their size and their pull on each other begin to show, as we saw in the first lesson. In the end the gas turns liquid."),
   work("Work one through: the tire", [
     "Now we can answer the question we began with. On a cool morning, at 7 °C, the gauge on a car tire says 2.2 atmospheres. How can air hold up a car? Say the car weighs 14,000 newtons.",
+    { kind: "free", shows: "A tire on the road", alt: "A tire on the road, seen from the side. The car presses down on its axle with 3,500 newtons. The air in it pushes outward on all sides, and at the bottom, where the tire is flat, it pushes down on the road.", rough: "The flat part is drawn too large.", parts: [
+      { ground: [[-4, -2.72], [4, -2.72]] }, { line: [...Array.from({ length: 63 }, (_, i) => tip(3, -65 + 5 * i))], closed: true, fill: true, weight: "thick", name: "tire" }, { circle: [0, 0], r: 1.25, fill: true, tone: "gold", weight: "thin", name: "rim" },
+      ...[-30, 0, 30, 60, 90, 120, 150, 180, 210].map((turn): Part => ({ arrow: [tip(1.75, turn), tip(2.75, turn)], tone: "blue", weight: "thin", name: "air" })), ...[-0.85, 0, 0.85].map((x): Part => ({ arrow: [[x, -1.62], [x, -2.58]], tone: "blue", weight: "thin", name: "air, bottom" })),
+      { arrow: [[0, 0.95], [0, -0.95]], tone: "orange", weight: "thick", name: "load" }, { text: "3,500 N", at: [4.5, 1.05], tone: "orange", name: "load" }, { line: [[3.45, 0.92], [0.25, 0.07]], tone: "quiet", weight: "thin", name: "load" }, { line: [[-1.27, -2.72], [1.27, -2.72]], weight: "thick", tone: "orange", name: "area" }, { text: "0.016 m²", at: [0, -3.42], tone: "orange", name: "area" },
+    ] },
   ], [
-    ["14,000 ÷ 4 = 3,500 N", "Each tire carries a quarter of the car."],
-    ["2.2 × 100,000 = 220,000 N on each square meter", "The gauge tells how much harder the air inside pushes than the air outside. That is what carries the load. One atmosphere is about 100,000 newtons on each square meter."],
-    ["Area = 3,500 ÷ 220,000 = 0.016 square meters", "Pressure is force over area, so the area is force over pressure. This is 160 square centimeters, about the size of your hand.", "How much of the tire must lie on the road?"],
-    ["The tire goes flat at the bottom until it has just this much of the road under it", "With less, the push from the road is too small. Then the car sinks, and the flat part grows until the two are equal."],
+    ["14,000 ÷ 4 = 3,500 N", "Each tire carries a quarter of the car. The orange arrow is that load on the axle.", point("load")],
+    ["2.2 × 100,000 = 220,000 N on each square meter", "The gauge tells how much harder the air inside pushes than the air outside. That is what carries the load. (These are the blue arrows.) One atmosphere is about 100,000 newtons on each square meter.", point("air")],
+    ["Area = 3,500 ÷ 220,000 = 0.016 square meters", "Pressure is force over area, so the area is force over pressure. This is 160 square centimeters, about the size of your hand.", "How much of the tire must lie on the road?", point("+area", "bottom")],
+    ["The tire goes flat at the bottom until it has just this much of the road under it", "With less, the push from the road is too small. Then the car sinks, and the flat part grows until the two are equal.", point("area", "load")],
   ], "Your car rides on four hands full of flying molecules. Let air out, and the flat part must grow. That is why a soft tire bulges."),
   work("The tire gets warm", [
     "What will the gauge say when driving has warmed the tire to 47 °C? No air gets in or out, and the tire hardly changes its size. So N and V stay the same, and P grows in step with T. But take care with both numbers.",
+    { kind: "pair", names: ["Temperature", "Pressure"], alt: "Two pairs of bars. On the left the temperature, 280 kelvins in the morning and 320 kelvins when warm. A dotted line across them, near the top of the first bar, marks zero degrees Celsius. On the right the pressure, 3.2 atmospheres in the morning and 3.7 when warm. A dotted line low on them marks the zero of the gauge, at 1 atmosphere. The warm bar is taller by the same factor in both.",
+      left: { kind: "free", shows: "Two temperatures, counted from absolute zero", parts: [...column(0, 4.2, "blue", "280 K", "cold"), ...column(1.35, 4.8, "orange", "320 K", "warm"), { line: [[-0.2, 0], [2.6, 0]] }, { line: [[-0.2, 4.095], [2.6, 4.095]], dash: true, tone: "purple", name: "zero" }, { text: "0 °C", at: [-0.75, 4], tone: "purple", name: "zero" }] },
+      right: { kind: "free", shows: "Two pressures, counted from nothing", parts: [...column(0, 4.2, "blue", "3.2", "cold"), ...column(1.35, 4.8, "orange", "3.7", "warm"), { line: [[-0.2, 0], [2.6, 0]] }, { line: [[-0.2, 1.3125], [2.6, 1.3125]], dash: true, tone: "purple", name: "zero" }, { text: "gauge\n0", at: [-0.85, 1.3125], tone: "purple", name: "zero" }] } },
   ], [
-    ["T goes from 280 K to 320 K", "The law counts from absolute zero: 7 + 273 and 47 + 273."],
-    ["The whole pressure is 2.2 + 1 = 3.2 atmospheres", "The law wants the whole pressure, all the hits on the inside of the tire, not only what is above the air outside."],
-    ["P = 3.2 × 320 ÷ 280 = 3.7 atmospheres", "T has grown by the factor 320 ÷ 280, and P grows by the same factor. The gauge again leaves out the 1 atmosphere outside, and says 2.7."],
-    ["Careless: 2.2 × 47 ÷ 7, nearly 15 atmospheres", "That is more than a car tire can stand.", "What would come out if you put the gauge number and Celsius into the law?"],
+    ["T goes from 280 K to 320 K", "The law counts from absolute zero: 7 + 273 and 47 + 273.", point("left.cold", "+left.warm")],
+    ["The whole pressure is 2.2 + 1 = 3.2 atmospheres", "The law wants the whole pressure, all the hits on the inside of the tire, not only what is above the air outside. The purple line is where the gauge says zero.", point("right.cold", "right.zero")],
+    ["P = 3.2 × 320 ÷ 280 = 3.7 atmospheres", "T has grown by the factor 320 ÷ 280, and P grows by the same factor. The gauge again leaves out the 1 atmosphere outside, and says 2.7.", point("+right.warm")],
+    ["Careless: 2.2 × 47 ÷ 7, nearly 15 atmospheres", "Then only the pieces above the purple lines are compared. That is more than a car tire can stand.", "What would come out if you put the gauge number and Celsius into the law?", point("left.zero", "right.zero", "left.cold", "left.warm", "right.cold")],
   ], "In the law zero really means nothing: at zero pressure there are no hits at all, and at zero kelvins no pressure is left. The zero of the Celsius scale is only where water freezes, and the zero of the gauge only means “the same as outside”."),
   number("A sealed can at 300 K has a pressure of 1 atmosphere. It is heated to 600 K. What is the pressure?", 2, "atmospheres", "Twice the absolute temperature, same volume.", "P = N k T/V. Double the temperature, double the pressure. Going from 27 °C to 54 °C would not do it, for you must count from absolute zero."),
   read("Molecules that turn and shake",
@@ -228,7 +309,12 @@ export const LESSON = lesson("gases", "What makes gas push", "How do flying atom
   ], "The molecule as a whole behaves like one atom! That is why P V = N k T holds for molecules too, with N the number of molecules."),
   read("Six ways to move",
     "All the motion is (3/2) r k T, and (3/2) k T of it is flying along. The rest, (3/2)(r − 1) k T, is motion inside: turning and shaking.",
-    "Let us count the ways. A pair of atoms has six ways to move, because each of its two atoms has three directions. The pair can travel in three directions. It can turn in two ways: think of a dumbbell on a table, which can spin flat like the hand of a clock, or tip up end over end. (Rolling about its own long axis would not move the atoms, which are like points on that axis.) And it can shake in one way: the two atoms swing toward each other and apart.",
+    { kind: "free", shows: "The six ways in which a pair of atoms can move", alt: "Four pictures of a pair of atoms, joined like a dumbbell. In the first, arrows show that it can travel in three directions: to the side, forward and up. In the second the two atoms swing toward each other and apart. In the last two it turns: flat, like the hand of a clock, and end over end.", view: { turn: 18, lift: 24 }, parts: [
+      { arrow: [[0, 0, 0], [0, 2, 0]], tone: "orange", name: "travel" }, ...pair(0, 0, "travel"), { arrow: [[0, 0, 0], [0, 0, 1.5]], tone: "orange", name: "travel" }, { arrow: [[1.35, 0, 0], [2.3, 0, 0]], tone: "orange", name: "travel" }, { text: "3 to travel", at: beside(0.2, -1.2), name: "travel" },
+      ...pair(5.2, 0, "shake"), { arrow: [beside(5.2, 0, [-1.4, 0, 0]), beside(5.2, 0, [-2.2, 0, 0])], both: true, tone: "purple", name: "shake" }, { arrow: [beside(5.2, 0, [1.4, 0, 0]), beside(5.2, 0, [2.2, 0, 0])], both: true, tone: "purple", name: "shake" }, { text: "1 to shake", at: beside(5.2, -1.2), name: "shake" },
+      ...pair(0.6, -3.1, "turn, flat"), ...turning(0.6, -3.1, [0, 0, 1], "turn, flat"), ...pair(4.8, -3.1, "turn, over"), ...turning(4.8, -3.1, [0, 1, 0], "turn, over"), { text: "2 to turn", at: beside(2.7, -4.6), name: "turn" },
+    ] },
+    "Let us count the ways. A pair of atoms has six ways to move, because each of its two atoms has three directions. The pair can travel in three directions, the orange arrows. It can turn in two ways, the blue ones: think of a dumbbell on a table, which can spin flat like the hand of a clock (on the left), or tip up end over end (on the right). (Rolling about its own long axis would not move the atoms, which are like points on that axis.) And it can shake in one way (purple): the two atoms swing toward each other and apart.",
     "Three to travel, two to turn and one to shake make six, and each has ½ k T. Together that is 3 k T, just what two atoms should have. The rule is short: every independent way of moving gets ½ k T on average."),
   number("Take the rule at its word for carbon dioxide, a molecule of 3 atoms. How much energy of turning and shaking motion does each molecule have, in units of k T?", 3, "k T", "(3/2) × (r − 1), with r = 3.", "(3/2) × 2 = 3. With the (3/2) k T for flying along, that makes 4.5 in all, which is 1.5 for each atom."),
   ask("A helium atom and a big, wobbling molecule of gasoline vapor fly in the same warm air. Which has more energy of flying along, on average?", 2, [["The gasoline molecule, because it is heavier", "Its mass is larger, but it flies slower, and the two balance."], ["The helium atom, because it is faster", "It is faster, but far lighter, and the two balance."], ["They have the same", "Right. Each has (3/2) k T for its travel. The big molecule has much more energy in all, but the extra is in its turning and shaking."]]),

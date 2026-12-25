@@ -48,6 +48,8 @@ export interface Extra {
   z?: number;
   /** Label places to try, best first. */
   labelAt?: Spot[];
+  /** The tip of the axis that this label names. It stands there if there is room, and only then along its line. */
+  axisTip?: Spot;
   /** The length written on it is not one to measure. */
   free?: boolean;
   /** Cut off at the edge of the window. */
@@ -56,9 +58,9 @@ export interface Extra {
   rim?: Paint;
 }
 /** A label beside a place where nothing is drawn. */
-interface Hang { hang: Spot; away?: number; label?: string; name?: string; tone?: Tone; side?: Side }
+interface Hang { hang: Spot; away?: number; label?: string; name?: string; tone?: Tone; side?: Side; plain?: boolean }
 /** Very many small dots, written as one path. */
-interface Specks { specks: V[]; name?: string; tone?: Tone; label?: undefined; side?: undefined }
+interface Specks { specks: V[]; name?: string; tone?: Tone; label?: undefined; side?: undefined; plain?: undefined }
 export type Piece = (Part | Hang | Specks) & Extra;
 
 export interface Scene {
@@ -127,6 +129,9 @@ const box = (points: V[]): Rect => points.reduce<Rect>(([a, b, c, d], [x, y]) =>
 const around = (a: Rect, b: Rect): Rect => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
 const circlePoints = (at: V, r: number, count = 40): V[] => range(count + 1).map((i) => add(at, polar(r, (360 * i) / count)));
 
+/** The color of an inside: a pale one of its tone, or a shade of gray from 0, dark, to 1, light. */
+const inner = (fill: boolean | number | undefined, tone: Tone): Paint | undefined => (typeof fill === "number" ? `shade.${Math.round(clamp(fill, 0, 1) * 100)}` : fill ? `${tone}.soft` : undefined);
+
 const SIDES: Record<Exclude<Side, "in">, V> = { above: [0, 1], below: [0, -1], left: [-1, 0], right: [1, 0] };
 /** Where the middle of a label can stand when it hangs on a place in one direction. */
 const beside = (at: V, way: V, w: number, h: number, gap: number): V => {
@@ -183,7 +188,7 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
   };
   const wish = (text: string | undefined, piece: Piece, places: (w: number, h: number) => { at: V; way: V }[], inFill?: Paint | boolean) => {
     if (!text) return;
-    const rows = text.split("\n").map(typeset);
+    const rows = text.split("\n").map((row): Run[] => (piece.plain ? [{ t: row, s: "word" }] : typeset(row)));
     const z = LETTER * (piece.z ?? 1);
     const [w, h] = [Math.max(...rows.map((row) => widthOf(row, z))), z * (0.86 + (rows.length - 1) * 1.08)];
     const at = piece.labelAt ? piece.labelAt.map(px) : sided(places(w, h), piece.side);
@@ -214,8 +219,10 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       return ways.map((way) => ({ at: beside(p, way, w, h, gap), way }));
     });
   };
-  const aroundSpot = (at: V, r: number) => (w: number, h: number) =>
-    [90, 0, 180, 270, 45, 135, 315, 225].map((a) => polar(1, a)).map((way) => ({ at: beside(at, way, w, h, r + 4), way }));
+  /** A small mark such as the 1 of θ₁ hangs lower than its letter, and so does the tail of a q. Over a line or a dot its rim would cut a gap into it. */
+  const hangs = (label = "") => (typeset(label).some(({ v }) => v === -1) ? 6 : /[gjpqyμρφ][^\n]*$/.test(label) ? 3 : 0);
+  const aroundSpot = (at: V, r: number, label?: string) => (w: number, h: number) =>
+    [90, 0, 180, 270, 45, 135, 315, 225].map((a) => polar(1, a)).map((way) => ({ at: beside(at, way, w, h, r + 4 + hangs(label) * Math.max(0, way[1])), way }));
   const middle = (at: V) => () => [{ at, way: [0, 0] as V }];
 
   const head = (tip: V, way: V, size: number, wide: number): V[] => {
@@ -252,11 +259,14 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
   };
   /** A circle or an arc, also one that lies in space. */
   const bow = (at: Spot, r: number | [number, number], from: number, to: number, axis: V3 | undefined, lean = 0): V[] => {
-    const count = Math.max(6, Math.ceil(Math.abs(to - from) / 6));
+    // Real circles are written as bows later. Ellipses and bows with a tip keep these corners, so there are many.
+    const count = Math.max(6, Math.ceil(Math.abs(to - from) / 3));
     const [rx, ry] = typeof r === "number" ? [r, r] : r;
     if (!axis) {
       const p = place(at);
-      return spread(from, to, count + 1).map((a) => mul(flat(p.length === 3 ? p : (add(p, turn([rx * Math.cos(a * RAD), ry * Math.sin(a * RAD)], lean)))), s));
+      const rim = (a: number) => turn([rx * Math.cos(a * RAD), ry * Math.sin(a * RAD)], lean);
+      // A ball in space looks round from every side.
+      return spread(from, to, count + 1).map((a) => mul(p.length === 3 ? add(flat(p), rim(a)) : flat(add(p, rim(a))), s));
     }
     const n = axis.map((c) => c / len(axis)) as V3;
     // From the right end of the ring, against the clock for one who looks back along the axis.
@@ -274,7 +284,7 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       if (piece.smooth) line = smooth(line, piece.closed);
       if (piece.closed) line = [...line, line[0]];
       const weight = piece.weight === "none" ? 0 : piece.paint?.w ?? (piece.dash && !piece.weight ? 2.6 : WEIGHT[piece.weight ?? "normal"]);
-      const fill = piece.paint?.fill ?? (piece.fill ? `${tone}.soft` : undefined);
+      const fill = piece.paint?.fill ?? inner(piece.fill, tone);
       put({ lines: [line], closed: piece.closed, fill, ...(weight > 0 && { line: piece.paint?.line ?? tone, w: weight }), ...(piece.dash && { dash: `0.1 ${(weight * 2.3).toFixed(1)}` }), hard: weight === 0 ? 0 : piece.dash || tone === "quiet" ? 0.5 : 1 }, piece);
       const size = spots.reduce((sum: number, p, i) => (i ? sum + real(p, spots[i - 1]) : 0), 0);
       if (size === 0) problems.add(`a line "${piece.label ?? piece.name ?? spots.join(" ")}" has no length`);
@@ -285,6 +295,11 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
         wish(piece.label, piece, middle(middlePoint), fill?.endsWith(".fill"));
       } else wish(piece.label, piece, (w, h) => {
         const side = alongside(line, weight / 2 + 4)(w, h);
+        if (piece.axisTip) {
+          const [x, y] = px(piece.axisTip);
+          // Below the tip, a little before it, or beyond it when the name is only a letter or two.
+          return [[-w / 2, -h / 2 - 8], [-w / 2 - 16, -h / 2 - 8], ...(w < 40 ? [[w / 2 + 6, 0]] : [])].map(([dx, dy]) => ({ at: [x + dx, y + dy] as V, way: SIDES.below })).concat(side);
+        }
         if (!piece.side || piece.side === "in" || side.some(({ way }) => dot(way, SIDES[piece.side as "above"]) > 0.35)) return side;
         // An upright line with its name above has it beyond its end.
         const [first, last] = [sub(line[0], line[1]), sub(line.at(-1)!, line.at(-2)!)];
@@ -292,7 +307,7 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       });
     } else if ("arrow" in piece) {
       const spots = listOf(piece.arrow);
-      const line = spots.map(px);
+      const line = piece.smooth ? smooth(spots.map(px)) : spots.map(px);
       const weight = piece.weight ?? "normal";
       const size = spots.reduce((sum: number, p, i) => (i ? sum + real(p, spots[i - 1]) : 0), 0);
       if (size === 0) problems.add(`the arrow "${piece.label ?? piece.name ?? spots.join(" ")}" has no length`);
@@ -301,9 +316,10 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       wish(piece.label, piece, (w, h) => {
         const way = sub(line.at(-1)!, line.at(-2)!);
         const tip = { at: beside(line.at(-1)!, way, w, h, 5), way };
-        // Beside a short arrow the label would run into its head.
-        const long = dist(line[0], line.at(-1)!);
-        const side = alongside(line, long < 64 ? ARROW[weight].wide + 6 : ARROW[weight].w / 2 + 5)(w, h);
+        // Beside a short arrow the label would run into its head, and so does a wide one over a level arrow.
+        const [from, to] = [line[0], line.at(-1)!], long = dist(from, to);
+        const meets = long < 64 || (Math.abs(to[1] - from[1]) < long / 10 && w > long - 2 * ARROW[weight].head);
+        const side = alongside(line, meets ? ARROW[weight].wide + 6 : ARROW[weight].w / 2 + 5)(w, h);
         return long < 34 ? [tip, ...side] : [...side.slice(0, 4), tip, ...side.slice(4)];
       });
     } else if ("angle" in piece) {
@@ -339,7 +355,7 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       wish(piece.label, piece, (w, h) => {
         const half = unit(side(0.5));
         const [one, two] = [unit(side(0.18)), unit(side(0.82))];
-        const out = (way: V, more: number) => ({ at: beside(at, way, w, h, r + more), way });
+        const out = (way: V, more: number) => ({ at: beside(at, way, w, h, r + more + hangs(piece.label) * Math.max(0, way[1])), way });
         // Outside the wedge, close to one end of the arc.
         const beyond = [ea, ec].map((leg, i) => {
           const n = left(unit(leg)), way = dot(n, half) > 0 ? mul(n, -1) : n;
@@ -351,12 +367,12 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       const line = bow(piece.circle, piece.r, 0, 360, piece.around, piece.turn);
       const at = px(piece.circle);
       const weight = piece.weight === "none" ? 0 : piece.paint?.w ?? (piece.dash && !piece.weight ? 2.6 : WEIGHT[piece.weight ?? "normal"]);
-      const fill = piece.paint?.fill ?? (piece.fill ? `${tone}.soft` : undefined);
+      const fill = piece.paint?.fill ?? inner(piece.fill, tone);
       const round = typeof piece.r === "number" && !piece.around && !scene.map ? { round: { at, r: piece.r * s }, bow: piece.r * s } : {};
       put({ lines: [line], closed: true, fill, ...(weight > 0 && { line: piece.paint?.line ?? tone, w: weight }), ...(piece.dash && { dash: `0.1 ${(weight * 2.3).toFixed(1)}` }), hard: weight === 0 ? 0 : piece.dash || tone === "quiet" ? 0.5 : 1, ...round }, piece);
       const r = typeof piece.r === "number" ? piece.r * s : Math.max(...piece.r) * s;
       if (piece.side === "in" || (fill && !piece.side)) wish(piece.label, piece, middle(at), fill?.endsWith(".fill"));
-      else wish(piece.label, piece, aroundSpot(at, r));
+      else wish(piece.label, piece, aroundSpot(at, r, piece.label));
     } else if ("arc" in piece) {
       const line = bow(piece.arc, piece.r, piece.from, piece.to, piece.around);
       if (piece.tip) arrow(line, piece, piece.weight ?? "thin", false, piece.dash);
@@ -372,13 +388,14 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       const color = piece.sign === "+" ? "orange.fill" : piece.sign === "−" ? "blue.fill" : piece.sign ? "board" : tone;
       const rim = piece.sign === "out" || piece.sign === "into" ? tone : undefined;
       put({ lines: [circlePoints(at, r, 20)], closed: true, fill: piece.paint?.fill ?? color, ...(rim && { line: rim, w: 2.6 }), round: { at, r } }, piece);
-      const mark = (lines: V[][], paint: Paint) => put({ lines, line: paint, w: 2.8, hard: 0 }, piece);
+      // The sign of a large charge is as bold as the charge is large.
+      const mark = (lines: V[][], paint: Paint) => put({ lines, line: paint, w: 2.8 * Math.max(1, 0.75 * (piece.size ?? 1)), hard: 0 }, piece);
       const bar = (way: V, k: number): V[] => [add(at, way, k * r), add(at, way, -k * r)];
       if (piece.sign === "+") mark([bar([1, 0], 0.5), bar([0, 1], 0.5)], "dark");
       else if (piece.sign === "−") mark([bar([1, 0], 0.5)], "dark");
       else if (piece.sign === "into") mark([bar(unit([1, 1]), 0.62), bar(unit([1, -1]), 0.62)], tone);
       else if (piece.sign === "out") put({ lines: [circlePoints(at, r * 0.32, 12)], closed: true, fill: tone, round: { at, r: r * 0.32 }, hard: 0 }, piece);
-      wish(piece.label, piece, aroundSpot(at, r));
+      wish(piece.label, piece, aroundSpot(at, r, piece.label));
     } else if ("span" in piece) {
       const [a, b] = listOf(piece.span);
       const [p, q] = [px(a), px(b)];
@@ -404,12 +421,18 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
         problems.add((error as Error).message);
         continue;
       }
-      const lines: V[][] = [[]];
-      for (const x of spread(piece.from, piece.to, 161)) {
-        const y = f(x);
-        if (!Number.isFinite(y) || Math.abs(y) > 1e6) lines.push([]);
-        else lines.at(-1)!.push(px([x, y]));
-      }
+      const trace = (count: number) => {
+        const lines: V[][] = [[]];
+        for (const x of spread(piece.from, piece.to, count)) {
+          const y = f(x);
+          if (!Number.isFinite(y) || Math.abs(y) > 1e6) lines.push([]);
+          else lines.at(-1)!.push(px([x, y]));
+        }
+        return lines;
+      };
+      // A narrow hump or a wave with many swings needs more points, or its tops get corners.
+      const few = trace(161);
+      const lines = few.some((line) => line.some((p, k) => k > 0 && k < line.length - 1 && dot(unit(sub(p, line[k - 1])), unit(sub(line[k + 1], p))) < 0.985)) ? trace(641) : few;
       const w = piece.paint?.w ?? WEIGHT[piece.weight ?? "normal"] * 1.25;
       put({ lines: lines.filter((line) => line.length > 1), line: piece.paint?.line ?? tone, w: piece.dash ? 3 : w, ...(piece.dash && { dash: "0.1 7" }) }, piece);
       const longest = lines.sort((a, b) => b.length - a.length)[0];
@@ -443,10 +466,13 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       wish(piece.label, piece, alongside([a, b], 14));
     } else if ("ground" in piece) {
       const line = listOf(piece.ground).map(px);
-      const back = [...line].reverse().map((p, i, all) => {
-        const before = all[Math.max(0, i - 1)], after = all[Math.min(all.length - 1, i + 1)];
-        return add(p, left(unit(sub(after, before))), 12);
-      });
+      const ways = line.slice(1).map((p, i) => unit(sub(p, line[i])));
+      const back = line.map((p, i) => {
+        // At a corner the band is as deep on the one side as on the other.
+        const [come, go] = [ways[Math.max(0, i - 1)], ways[Math.min(ways.length - 1, i)]];
+        const down = left(unit(add(come, go)));
+        return add(p, down, -12 / Math.max(0.3, dot(down, left(come))));
+      }).reverse();
       put({ lines: [[...line, ...back, line[0]]], closed: true, fill: "ink.soft", hard: 0.3 }, piece);
       put({ lines: [line], line: tone, w: 3.2 }, piece);
       wish(piece.label, piece, alongside(line, 16));
@@ -456,9 +482,11 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
       const main = piece.tone ? (piece.tone === "ink" ? "ink" : `${piece.tone}.fill`) : color;
       const to = ([x, y]: V): V => add(at, turn([x * size * (piece.flip ? -1 : 1), y * size], piece.turn ?? 0));
       const paint = (role?: string) => (role === "main" ? main : role);
-      const { label, ...rest } = piece;
+      const { label, ...drawn } = piece;
+      // Like every other part, a thing without a name is called by its label.
+      const rest = { ...drawn, name: piece.name ?? label };
       for (const { d, c, fill, line, w, text, at: where } of layers) {
-        if (text) wish(text, { ...rest, tone: undefined }, middle(to(where!)), true);
+        if (text) wish(text, { ...rest, tone: undefined, plain: true }, middle(to(where!)), true);
         const width = (w ?? 3) * clamp(size / 60, 0.5, 1.1);
         if (c) put({ lines: [circlePoints(to([c[0], c[1]]), c[2] * size, 24)], closed: true, fill: paint(fill), ...(line && { line: paint(line), w: width }), round: { at: to([c[0], c[1]]), r: c[2] * size }, hard: 0.8 }, rest);
         if (d) put({ lines: readPath(d).map((l) => l.map(to)), closed: !!fill, fill: paint(fill), ...(line && { line: paint(line), w: width }), hard: 0.8 }, rest);
@@ -623,12 +651,14 @@ export function drawScene(scene: Scene, { rough, wide = WIDE, high = scene.high 
     return [{ ...shape, line: "board", w: (shape.line ? shape.w : 0) + 3.6, ...(shape.fill && { fill: "board" }) }, shape];
   });
   const marks = rimmed.map((shape): Mark => ({ d: pathOf(shape, to), ...(shape.fill && { fill: shape.fill }), ...(shape.line && { line: shape.line, w: Number(shape.w.toFixed(1)) }), ...(shape.dash && { dash: shape.dash }), ...(shape.n && { n: shape.n }) }));
-  const labels = wishes.flatMap(({ rows, h: tall, z, color, n, rim }, i): Label[] => {
+  const labels = wishes.flatMap(({ text, rows, h: tall, z, color, n, rim }, i): Label[] => {
     const under = rim ?? shapes.findLast(({ fill, lines, closed }) => fill && closed && lines.some((line) => inside(places[i], line)))?.fill ?? "board";
     const [x, y] = to(places[i]);
-    const strong = STRONG.test(under);
+    // A lone + or − is lower than the digits. Lifted a little, it sits in the middle of its place.
+    const lift = /^[+−]$/.test(text) ? 0.11 : 0;
+    const letters = under.startsWith("shade.") ? (Number(under.slice(6)) < 47 ? "light" : "dark") : STRONG.test(under) ? "dark" : color;
     return rows.map((runs, k) => ({
-      x: Number(fmt(x)), y: Number(fmt(y - tall / 2 + z * (0.76 + k * 1.08))), z: Number(z.toFixed(1)), color: strong ? "dark" : color, rim: under, runs, ...(n && { n }),
+      x: Number(fmt(x)), y: Number(fmt(y - tall / 2 + z * (0.76 - lift + k * 1.08))), z: Number(z.toFixed(1)), color: letters, rim: under, runs, ...(n && { n }),
     }));
   });
   const names = [...new Set([...shapes, ...wishes].flatMap(({ n }) => n ?? []))];

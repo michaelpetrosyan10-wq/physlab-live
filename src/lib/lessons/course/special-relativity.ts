@@ -1,7 +1,7 @@
 import type { Lesson } from "../types";
 
 export const LESSON: Lesson = {
-  slug: "special-relativity", title: "Special relativity", question: "Why do moving clocks run slow?", minutes: 98,
+  slug: "special-relativity", title: "Special relativity", question: "Why do moving clocks run slow?", minutes: 100,
   description: "Learn special relativity from the ground up: the light clock, shrinking lengths, simultaneity, the Lorentz transformation and mass as energy.",
   steps: [
     { kind: "read", title: "The train with the blinds down", body: [
@@ -15,10 +15,17 @@ export const LESSON: Lesson = {
     ] },
     { kind: "work", title: "From the platform to the train", body: [
       "Newton's laws agree that nobody on such a train can tell that it moves. To see why, we need the rule that turns what you write down on the platform into what the passengers write down.",
-      "A train passes you at 30 m/s. As its tail goes by, everybody sets their watch to 0. You measure every distance along the track from where you stand, and call it x. The passengers measure from the tail of their train, and call it X. A bird flies along the track. After 10 seconds it is at x = 400 m. What is its X?",
-    ], lines: [
-      { do: "X = 400 − 30 × 10 = 100 m", why: "In 10 seconds the tail of the train has gone 30 × 10 = 300 m. So the bird is 100 m ahead of the tail." },
-      { do: "X = x − v t", why: "The same for a thing at the distance x at the time t, and a train of speed v. We take away the stretch v t that the train has covered." },
+      "A train passes you at the speed v = 30 m/s. As its tail goes by, everybody sets their watch to 0. You measure every distance along the track from where you stand, and call it x. The passengers measure from the tail of their train, and call it X. A bird flies along the track. After the time t = 10 seconds it is at x = 400 m. What is its X?",
+    ], sketch: { after: 2,
+      kind: "free", shows: "The track after 10 seconds. You stand at the left, the train is to the right of you, and a bird flies ahead of its tail",
+      parts: [
+        { ground: [[-0.5, 0], [5, 0]] }, { thing: "person", at: [0, 0], size: 0.52, tone: "blue", label: "you", side: "above" }, { thing: "train", at: [3.85, 0], size: 0.85, name: "train" },
+        { line: [[3, 0], [3, 1.25]], dash: true, tone: "quiet", name: "tail" }, { text: "tail", at: [3, 1.45], name: "tail" }, { line: [[4, 1.85], [4, 0]], dash: true, tone: "quiet", name: "bird" }, { line: [[3.66, 2.06], [3.83, 2.17], [4, 1.98]], smooth: true, weight: "thick", tone: "orange", name: "bird" }, { line: [[4, 1.98], [4.17, 2.17], [4.34, 2.06]], smooth: true, weight: "thick", tone: "orange", name: "bird" }, { text: "bird", at: [4, 2.42], tone: "orange", name: "bird" },
+        { span: [[0, 0], [3, 0]], away: -30, is: 3, tone: "purple", label: "v t = 300 m", name: "gone" }, { span: [[3, 0], [4, 0]], away: -30, is: 1, tone: "orange", label: "X", name: "X" }, { span: [[0, 0], [4, 0]], away: -72, is: 4, tone: "blue", label: "x = 400 m", name: "x" },
+      ],
+    }, lines: [
+      { do: "X = 400 − 30 × 10 = 100 m", why: "In 10 seconds the tail of the train has gone 30 × 10 = 300 m. So the bird is 100 m ahead of the tail.", point: ["x", "tail", "+gone", "+X"] },
+      { do: "X = x − v t", why: "The same for a thing at the distance x at the time t, and a train of speed v. We take away the stretch v t that the train has covered.", point: ["x", "gone", "X"] },
       { do: "T = t", why: "The time that the passengers write down is the same as yours, it seems. That looks so natural that we would hardly think of writing it down. Keep an eye on this line." },
       { do: "40 − 30 = 10 m/s", why: "In each second x grows by 40 m and the tail moves up by 30 m. So the two velocities differ by v, the speed of the train. And v is steady. If the bird speeds up to 42 for you, it speeds up to 12 for them. Both of you see it gain 2 m/s, so the accelerations are the same.", ask: "The bird flies at 40 m/s for you. How fast is it for the passengers?" },
       { do: "F = m a, on both sides of the window", why: "For Newton, the push of the wings and the mass of the bird do not depend on who looks on. Neither does the acceleration. So if his law is right on the platform, it is right on the train." },
@@ -31,66 +38,125 @@ export const LESSON: Lesson = {
     { kind: "read", title: "Compared with the lamp?", body: [
       "Throw a ball forward from a train, and the speed of the train is added to it. Does light get such an extra push when the lamp is moving?",
       "No, say Maxwell's laws. A wave that has left its source no longer cares how the source moves. Sound in air is like that too. The horn gives the air a shake, and the air passes it along at its own pace.",
-      "And the sky agrees. Many stars come in pairs that circle each other, so half of the time such a star comes toward us, and half of the time it goes away. Suppose a moving star did give its light an extra push. Then light sent while it comes would be a little faster than light sent earlier, while it went away. On the very long way to us it would overtake that light, and the orbit would look scrambled. The orbits we see are tidy.",
-    ] },
+      "And the sky agrees. Many stars come in pairs that circle each other, so half of the time such a star comes toward us, and half of the time it goes away. The sketch shows one of them at both times, from above. Suppose a moving star did give its light an extra push. Then light sent while it comes would be a little faster than light sent earlier, while it went away. On the very long way to us it would overtake that light, and the orbit would look scrambled. The orbits we see are tidy.",
+    ], sketch: { after: 3,
+      kind: "free", shows: "The orbit of a star around its partner, seen from above. We are far away to the right. The star is drawn at two places: at the top it moves away from us, at the bottom toward us. From both places light goes to the right",
+      parts: [
+        { circle: [0, 0], r: 1.5, dash: true, tone: "quiet", name: "orbit" }, { thing: "sun", at: [0, 0], size: 0.5, tone: "quiet", label: "partner", side: "above" }, { thing: "sun", at: [0, 1.5], size: 0.62, name: "away" }, { thing: "sun", at: [0, -1.5], size: 0.62, name: "coming" },
+        { arrow: [[-0.6, 1.5], [-1.85, 1.5]], tone: "orange", label: "goes away", side: "above", name: "away" }, { arrow: [[-1.85, -1.5], [-0.6, -1.5]], tone: "orange", label: "comes to us", side: "below", name: "coming" },
+        { wave: [[0.45, 1.5], [2.7, 1.5]], tip: true, tone: "gold", label: "light", side: "above" }, { wave: [[0.45, -1.5], [2.7, -1.5]], tip: true, tone: "gold", label: "light", side: "below" }, { thing: "eye", at: [3.6, 0], size: 0.8, flip: true, label: "us,\nfar away", side: "below" },
+      ],
+    } },
     { kind: "work", title: "Going deeper: Would light overtake light?", body: [
       "Take a pair of stars 100 light-years away. A light-year is the distance light covers in one year. The two stars go around each other once a week, and one of them moves at 30 kilometers a second.",
-      "Suppose, for a moment, that its light does get the speed of the star as an extra push. When would the light arrive? We count the days from the moment when light sent on day 0 should have come.",
-    ], lines: [
+      "Suppose, for a moment, that its light does get the speed of the star as an extra push. When would the light arrive? We count the days from the moment when light sent on day 0 should have come. The upper row of the sketch is the day it is sent, the lower row the day it comes in.",
+    ], sketch: { after: 2,
+      kind: "free", shows: "Two rows of days. The upper one tells when light is sent, the lower one when it comes in",
+      parts: [
+        { arrow: [[-0.4, 2], [4.3, 2]], weight: "thin", tone: "quiet", name: "rows" }, { arrow: [[-0.4, 0], [4.3, 0]], weight: "thin", tone: "quiet", name: "rows" }, { text: "sent", at: [1.75, 2.3], name: "rows" }, { text: "comes in", at: [1.75, -0.28], name: "rows" },
+        { dot: [0, 2], size: 1.3, tone: "blue", name: "first" }, { text: "day 0", at: [0, 2.3], tone: "blue", name: "first" }, { dot: [3.5, 2], size: 1.3, tone: "orange", name: "second" }, { text: "day 3.5", at: [3.5, 2.3], tone: "orange", name: "second" },
+        { arrow: [[0, 2], [3.65, 0]], tone: "blue", name: "slow" }, { text: "day 3.65", at: [3.65, -0.28], tone: "blue", name: "slow" }, { arrow: [[3.5, 2], [-0.15, 0]], tone: "orange", name: "fast" }, { text: "day −0.15", at: [-0.15, -0.28], tone: "orange", name: "fast" },
+      ],
+    }, lines: [
       { do: "30/300,000 = 1/10,000", why: "The push, compared with the speed of light. It makes the light faster or slower by one part in ten thousand." },
       { do: "36,500/10,000 = 3.65 days", why: "Without a push the light needs 100 years, which is 36,500 days. If it goes faster by one part in ten thousand, it needs less time by the same small share." },
-      { do: "Sent while going away: day 3.65", why: "The star moves away, so this light is slower. Say it was sent on day 0. Then it comes 3.65 days late." },
-      { do: "Sent while coming: 3.5 − 3.65 = −0.15", why: "Half a week later, on day 3.5, the star has gone halfway around and comes toward us. That light starts 3.5 days later, but it wins 3.65 days on the way.", ask: "The light sent half a week later is faster. When does it arrive?" },
-    ], end: "The light that was sent later would arrive first. We would see such a star in several places of its path at once. Nobody ever has." },
+      { do: "Sent while going away: day 3.65", why: "The star moves away, so this light is slower. Say it was sent on day 0. Then it comes 3.65 days late.", point: ["first", "+slow"] },
+      { do: "Sent while coming: 3.5 − 3.65 = −0.15", why: "Half a week later, on day 3.5, the star has gone halfway around and comes toward us. That light starts 3.5 days later, but it wins 3.65 days on the way.", ask: "The light sent half a week later is faster. When does it arrive?", point: ["second", "+fast"] },
+    ], end: "The arrows cross: the light that was sent later would arrive first. We would see such a star in several places of its path at once. Nobody ever has." },
     { kind: "read", title: "A sharper test", body: [
       "A sharper test was made in 1964 at CERN, the great particle laboratory near Geneva. Particles called pions, moving at 99.975% of light speed, broke up into light.",
       "Here the pion is the moving lamp. If it gave its light a push, the light sent straight ahead would go at nearly 2 c. It did not go at nearly 2 c. It went at c. So c is not the speed compared with the lamp.",
     ] },
     { kind: "read", title: "Compared with something that fills space?", body: [
       "Sound has its speed compared with the air. Most physicists supposed that light travels in the same way through some thin stuff filling all space, the ether, and that c is its speed through the ether.",
-      "Then whoever moves through the ether would find another speed. Chase a flash of light at speed v. After a time t the flash is at c t and you are at v t, so by the rule above it is at X = c t − v t for you. In each second it gets away from you by only c − v.",
+      "Then whoever moves through the ether would find another speed. Chase a flash of light at speed v. After a time t the flash is at c t and you are at v t, so by the rule above it is at X = c t − v t for you, the orange piece in the sketch. In each second it gets away from you by only c − v.",
       "So an experiment with light, done inside the train with the blinds down, would show that you were moving. The principle of relativity would hold for balls and tea, but not for light.",
-    ] },
+    ], sketch: { after: 2,
+      kind: "free", shows: "You run after a flash of light. Both of you began at the same place, at the left. After the time t the flash has gone c t and you have gone v t. The piece between you and the flash is c t less v t",
+      parts: [
+        { ground: [[-0.4, 0], [5.5, 0]] }, { line: [[0, 0], [0, 1.1]], dash: true, tone: "quiet", name: "start" }, { text: "start", at: [0, 1.3], name: "start" }, { thing: "person", at: [2.5, 0], size: 0.62, tone: "blue", label: "you", side: "above" },
+        { line: [[5, 0], [5, 0.62]], dash: true, tone: "quiet", name: "flash" }, { wave: [[3.6, 0.62], [5, 0.62]], tip: true, tone: "gold", label: "flash", side: "above" },
+        { span: [[0, 0], [2.5, 0]], away: -30, tone: "purple", label: "v t" }, { span: [[2.5, 0], [5, 0]], away: -30, tone: "orange", label: "c t − v t" }, { span: [[0, 0], [5, 0]], away: -72, tone: "gold", label: "c t" },
+      ],
+    } },
     { kind: "read", title: "A wind that we should feel", body: [
-      "On a still day, hold your hand out of a moving car, and you feel a wind, because you rush through the air. The Earth goes around the Sun at 30 kilometers a second. So if there is an ether, we should feel an ether wind.",
+      "On a still day, hold your hand out of a moving car, and you feel a wind, because you rush through the air. The Earth goes around the Sun at 30 kilometers a second. So if there is an ether, we should feel an ether wind. In the sketch the Earth moves to the right, and the wind meets it from the right.",
       "That is only one ten-thousandth of the speed of light, too little to time directly. But in a race between two beams of light we only need to see which one comes in later. How such a race works is easier to see on a river.",
-    ] },
+    ], sketch: { after: 1,
+      kind: "free", shows: "The Earth on its way around the Sun, seen from above. At the place shown it moves to the right, so the ether wind blows toward it, to the left", rough: "Sun and Earth are drawn much too large.",
+      parts: [
+        { circle: [0, 0], r: 1.7, dash: true, tone: "quiet", name: "path" }, { thing: "sun", at: [0, 0], size: 0.95, label: "Sun", side: "above" }, { thing: "planet", at: [0, -1.7], size: 0.62, label: "Earth", side: "below" },
+        { arrow: [[0.45, -1.7], [1.7, -1.7]], tone: "orange", label: "30 km/s", side: "below" },
+        { arrow: [[4, -1.3], [2.3, -1.3]], weight: "thin", tone: "purple", label: "ether wind", side: "above", name: "wind" }, { arrow: [[4, -1.7], [2.3, -1.7]], weight: "thin", tone: "purple", name: "wind" }, { arrow: [[4, -2.1], [2.3, -2.1]], weight: "thin", tone: "purple", name: "wind" },
+      ],
+    } },
     { kind: "number", question: "First, a race on a river. A boat makes 5 km/h through the water, and the river flows at 3 km/h. The boat goes 8 km upstream and 8 km back. How many hours does it take?", answer: 5, unit: "hours", hint: "Upstream it makes 5 − 3 = 2 km/h over the ground. Downstream it makes 5 + 3 = 8 km/h.", why: "8 ÷ 2 = 4 hours up and 8 ÷ 8 = 1 hour down, 5 in all. A trip straight across and back over the same distance is quicker. The boat must aim partly upstream, which leaves √(5² − 3²) = 4 km/h, so 16 km take 4 hours. The two trips never tie while the river flows." },
     { kind: "read", title: "Straight across the river", body: [
-      "Where does the 4 km/h for the trip across come from? In each hour the boat makes 5 km through the water, and the river carries it 3 km down. To come out straight across, 3 of its 5 km must point upstream.",
+      "Where does the 4 km/h for the trip across come from? In each hour the boat makes 5 km through the water, the blue arrow, and the river carries it 3 km down, the purple one. To come out straight across, 3 of its 5 km must point upstream.",
       "Upstream and straight across are at right angles. So the 3 km and the part across are the short sides of a right-angled triangle, and the 5 km through the water are its long side. By Pythagoras",
       "5² = 3² + (across)²",
-      "Take 9 away from 25, and 16 is left. Its root is 4. So the boat gets 4 km across in each hour, both ways.",
+      "Take 9 away from 25, and 16 is left. Its root is 4. So the boat gets 4 km across in each hour, both ways: the orange arrow.",
       "And why does the trip along the river lose? The slow part, upstream, lasts so much longer than the fast one.",
-    ] },
+    ], sketch: { after: 2,
+      kind: "free", shows: "One hour on the river, seen from above. The river flows to the right. The boat aims to the upper left, and comes out straight across",
+      points: { A: [0, 0], B: [-3, 4], C: [0, 4] },
+      parts: [
+        { ground: [[-4, -0.35], [2.7, -0.35]] }, { arrow: [[1.2, 0.7], [2.6, 0.7]], weight: "thin", tone: "purple", name: "river" }, { arrow: [[1.2, 1.5], [2.6, 1.5]], weight: "thin", tone: "purple", label: "river", side: "above", name: "river" },
+        { arrow: "A B", is: 5, tone: "blue", label: "5 km", side: "left", name: "water" }, { arrow: "B C", is: 3, tone: "purple", label: "3 km", side: "above", name: "down" }, { arrow: "A C", is: 4, tone: "orange", weight: "thick", label: "4 km", side: "right", name: "across" }, { angle: "A C B" }, { thing: "boat", at: [0, 0], size: 0.62, turn: 126.87, tone: "gold", name: "boat" },
+      ],
+    } },
     { kind: "read", title: "The race of two light beams", body: [
       "Albert Michelson and Edward Morley ran this race with light in 1887. A half-silvered mirror, which lets half of the light through and turns the other half aside, split a beam in two. One half went along the supposed wind and back, the other went across it and back, over arms of equal length L with a mirror at the end. Then the halves met again.",
-      "How long should each trip take? We work it out as for the boat. Now light is the boat, and c is its speed through the ether, like the 5 km/h. The ether wind is the river, with the speed v, like the 3 km/h. L is one way, like the 8 km.",
-    ] },
+      "How long should each trip take? We work it out as for the boat. Now light is the boat, and c is its speed through the ether, like the 5 km/h. The ether wind is the river, with the speed v, like the 3 km/h. In the sketch it blows to the left, so the light on the way out to the right goes upstream. L is one way, like the 8 km.",
+    ], sketch: { after: 1,
+      kind: "free", shows: "The instrument from above. Light from a lamp meets a slanted half mirror. One half runs on to the right to a mirror and back, the other half up to a mirror and back. Below, an eye sees both halves together. The wind blows to the left",
+      points: { O: [0, 0] },
+      parts: [
+        { arrow: [[-1.55, 0], [0, 0]], tone: "gold", name: "lamp" }, { thing: "lamp", at: [-1.95, 0], size: 0.75, turn: -90, name: "lamp" }, { arrow: [[0.12, 0], [2.96, 0]], both: true, tone: "gold", label: "L", side: "below", name: "along" }, { arrow: [[0, 0.12], [0, 2.46]], both: true, tone: "gold", label: "L", side: "right", name: "across" }, { arrow: [[0, 0], [0, -0.8]], tone: "gold", name: "eye" },
+        { line: [[-0.36, -0.36], [0.36, 0.36]], weight: "thick", tone: "blue", name: "half mirror" }, { text: "half\nmirror", at: [-0.75, 0.62], tone: "blue", name: "half mirror" }, { thing: "mirror", at: [3, 0], size: 0.45, turn: 90, name: "along" }, { thing: "mirror", at: [0, 2.5], size: 0.45, turn: 180, name: "across" }, { thing: "eye", at: [0, -1.1], size: 0.75, turn: 90, name: "eye" },
+        { arrow: [[3, 1.9], [1.5, 1.9]], weight: "thin", tone: "purple", label: "wind v", side: "above", name: "wind" }, { arrow: [[3, 1.5], [1.5, 1.5]], weight: "thin", tone: "purple", name: "wind" }, { arrow: [[3, 1.1], [1.5, 1.1]], weight: "thin", tone: "purple", name: "wind" },
+      ],
+    } },
     { kind: "work", title: "Along the wind and back", body: [
-      "First the beam that goes along the wind. Seen from the ether, the light always goes at c. But the mirrors move.",
-    ], lines: [
-      { do: "Out: L/(c − v)", why: "The far mirror runs away from the light at v. So the light gains on it by only c − v in each second. Upstream it was 8/(5 − 3)." },
-      { do: "Back: L/(c + v)", why: "Now the mirror at home comes to meet the light. The gap closes by c + v in each second. Downstream it was 8/(5 + 3)." },
+      "First the beam that goes along the wind. Seen from the ether, the light always goes at c. But the mirrors move, to the right, against the wind. The sketch shows them at three moments, for a wind as strong as our river, v = 0.6 c.",
+    ], sketch: { after: 1,
+      kind: "free", shows: "The two mirrors of the arm along the wind at three moments, one below the other. At the top the light starts. In the middle it reaches the far mirror, which has moved on. At the bottom it is back at the near mirror, which has moved too. The way out is four times as long as the way back",
+      parts: [
+        { line: [[0, 2.1], [0, 2.7]], weight: "thick", tone: "blue", name: "start" }, { line: [[1, 2.1], [1, 2.7]], weight: "thick", tone: "blue", name: "start" }, { span: [[0, 2.4], [1, 2.4]], label: "L", name: "start" }, { dot: [0, 2.4], tone: "gold", size: 1.4, name: "start" }, { text: "the light starts", at: [1.9, 2.4], name: "start" },
+        { line: [[1.5, 1.05], [1.5, 1.65]], weight: "thick", tone: "blue", name: "out" }, { line: [[2.5, 1.05], [2.5, 1.65]], weight: "thick", tone: "blue", name: "out" }, { arrow: [[0, 1.35], [2.5, 1.35]], tone: "gold", weight: "thick", name: "out" }, { text: "out", at: [0.7, 1.56], name: "out" }, { arrow: [[1, 1.02], [2.5, 1.02]], weight: "thin", tone: "purple", label: "runs away", side: "below", name: "out" },
+        { line: [[1.875, -0.1], [1.875, 0.5]], weight: "thick", tone: "blue", name: "back" }, { line: [[2.875, -0.1], [2.875, 0.5]], weight: "thick", tone: "blue", name: "back" }, { arrow: [[2.5, 0.2], [1.875, 0.2]], tone: "gold", weight: "thick", name: "back" }, { text: "back", at: [2.24, 0.42], name: "back" }, { arrow: [[1.5, -0.12], [1.875, -0.12]], weight: "thin", tone: "purple", label: "comes to meet it", side: "below", name: "back" },
+      ],
+    }, lines: [
+      { do: "Out: L/(c − v)", why: "The far mirror runs away from the light at v. So the light gains on it by only c − v in each second. Upstream it was 8/(5 − 3).", point: ["start", "out"] },
+      { do: "Back: L/(c + v)", why: "Now the mirror at home comes to meet the light. The gap closes by c + v in each second. Downstream it was 8/(5 + 3).", point: ["back"] },
       { do: "(L (c + v) + L (c − v))/((c − v)(c + v))", why: "To add two fractions they need the same bottom. So we multiply the first one by c + v above and below, and the second one by c − v. That changes neither of them." },
       { do: "2 L c/(c² − v²)", why: "Multiply out. On top L v and −L v cancel, and L c is there twice. Below, c v and −v c cancel." },
       { do: "(2 L/c)/(1 − v²/c²)", why: "Divide the top and the bottom by c². Now 2 L/c stands by itself. That is the time with no wind at all. For the boat it is 16/5 = 3.2 hours, and 3.2/(1 − 9/25) = 3.2/0.64 gives our 5 hours back." },
     ], end: "The wind makes the trip along longer, because we divide by 1 − v²/c², a number a little below 1." },
     { kind: "work", title: "Across the wind and back", body: [
       "Now the other beam. Its mirror stands off to the side, at the distance L, and it moves on while the light is on its way. So the light must go along a slant to hit it. Call the time for half of the trip t.",
-    ], lines: [
-      { do: "Slant: c t. Sideways: v t", why: "In the time t the light goes c t, and the mirror moves v t. With the distance L across they make a right-angled triangle, and the slant is its long side." },
-      { do: "(c t)² = L² + (v t)²", why: "Pythagoras: the square on the long side is the two others together." },
+    ], sketch: { after: 1,
+      kind: "free", shows: "The beam across the wind, seen from the ether. The mirror at the top moves to the right while the light is on its way, so the light runs up along a slant, meets it, and comes down along a slant",
+      points: { A: [0, 0], F: [3, 0], B: [3, 4], D: [6, 0] },
+      parts: [
+        { thing: "mirror", at: [0, 4], size: 0.62, turn: 180, tone: "quiet", name: "mirrors" }, { thing: "mirror", at: [3, 4], size: 0.62, turn: 180, name: "mirrors" }, { thing: "mirror", at: [6, 4], size: 0.62, turn: 180, tone: "quiet", name: "mirrors" },
+        { arrow: "A B", is: 5, tone: "gold", weight: "thick", label: "c t", side: "left", name: "slant" }, { arrow: "B D", tone: "gold", name: "back" }, { arrow: "A F", is: 3, tone: "purple", label: "v t", side: "below", name: "side" }, { line: "F B", is: 4, dash: true, tone: "ink", label: "L", side: "right" }, { angle: "A F B" },
+      ],
+    }, lines: [
+      { do: "Slant: c t. Sideways: v t", why: "In the time t the light goes c t, and the mirror moves v t. With the distance L across they make a right-angled triangle, and the slant is its long side.", point: ["slant", "side"] },
+      { do: "(c t)² = L² + (v t)²", why: "Pythagoras: the square on the long side is the two others together.", point: ["slant", "side", "L"] },
       { do: "t² (c² − v²) = L²", why: "We want t. So bring (v t)² over to the left. Now both pieces there have t² in them, and we take it out in front of a bracket." },
       { do: "t = L/√(c² − v²) = (L/c)/√(1 − v²/c²)", why: "Divide by the bracket and take the square root. Then take c² out of the bracket. Its root is c, and that goes under the L." },
-      { do: "(2 L/c)/√(1 − v²/c²)", why: "The way back is just the same, so we double it. For the boat: 3.2/√0.64 = 3.2/0.8 = 4 hours, as before." },
+      { do: "(2 L/c)/√(1 − v²/c²)", why: "The way back is just the same, so we double it. For the boat: 3.2/√0.64 = 3.2/0.8 = 4 hours, as before.", point: ["slant", "back"] },
     ], end: "So the trip across is divided only by the root of 1 − v²/c². The root of a number below 1 lies closer to 1, as 0.8 does compared with 0.64. So the along trip should take longer." },
     { kind: "read", title: "What they saw", body: [
-      "At the speed of the Earth the loser should be behind by only about a fifth of one wave of light. But light waves are a fine ruler.",
+      "At the speed of the Earth the loser should be behind by only about a fifth of one wave of light, like the lower wave in the sketch. (Time runs to the right there, so the lower one comes to its crest later.) But light waves are a fine ruler.",
       "When two beams of light meet, their waves add up. Where a crest meets a crest, it is bright. Where a crest meets a trough, the two cancel, and it is dark. So you see a pattern of bright and dark bands. If one beam falls behind, even by a fifth of a wave, the pattern shifts.",
       "They could not switch off the wind to compare. So they turned the whole instrument slowly and watched. After a quarter of a turn the two arms have changed places. The beam that was behind is now ahead, and the bands should have moved.",
       "The shift never came. What they saw was far smaller than the ether predicted, no more than the errors of the instrument. Modern versions with lasers are vastly finer, and still see nothing.",
-    ] },
+    ], sketch: { after: 1,
+      kind: "waves", rows: [{ label: "across", waves: 2, tone: "gold" }, { label: "along", waves: 2, late: 72, tone: "orange" }], late: "a fifth"
+    } },
     { kind: "work", title: "Going deeper: How far behind is the loser?", body: [
       "Where does the fifth of a wave come from? The Earth moves at 30 kilometers a second, and light at 300,000.",
     ], lines: [
@@ -115,33 +181,53 @@ export const LESSON: Lesson = {
       "We take Einstein's two rules, and nothing else, and see what they force on a clock, on a ruler, and on the words “at the same time”.",
     ] },
     { kind: "read", title: "A clock made of light", body: [
-      "Imagine a very simple clock: a flash of light bouncing between two mirrors, one above the other. Each round trip is one tick. All it has is a distance and the speed of light, so we know everything about it.",
+      "Imagine a very simple clock: a flash of light bouncing between two mirrors, one above the other. Each round trip is one tick, up and down in the sketch. All it has is a distance and the speed of light, so we know everything about it.",
       "Now let that clock fly past you. Its light has to go up and along at the same time, so you see it follow a longer, slanted path. But light has only one speed. So each tick must take longer.",
-    ] },
+    ], sketch: { after: 1,
+      kind: "free", shows: "A light clock: two level mirrors, one above the other, and a flash of light that runs up to the upper one and down again. That is one tick",
+      parts: [
+        { line: [[-1, 3], [1, 3]], weight: "thick", tone: "blue", name: "mirrors" }, { line: [[-1, 0], [1, 0]], weight: "thick", tone: "blue", name: "mirrors" }, { text: "mirror", at: [1.85, 3], tone: "blue", name: "mirrors" }, { text: "mirror", at: [1.85, 0], tone: "blue", name: "mirrors" },
+        { arrow: [[-0.3, 0.1], [-0.3, 2.88]], tone: "gold", weight: "thick", name: "light" }, { arrow: [[0.3, 2.9], [0.3, 0.12]], tone: "gold", weight: "thick", name: "light" }, { text: "light", at: [1.05, 1.5], tone: "gold", name: "light" }, { text: "up and down:\none tick", at: [-2, 1.5], name: "tick" },
+      ],
+    } },
     { kind: "try", title: "The light clock", body: ["Both clocks are identical. Count the ticks, then change the speed."], demo: { widget: "lightclock" },
       saw: "The moving clock ticks more slowly. At 60% of light speed it runs slow by 1.25 times, and near 95% by more than 3 times. At everyday speeds the effect is far too small to notice." },
     { kind: "work", title: "How slow, exactly?", body: [
-      "Let the mirrors be a distance w apart, and look at half a tick, from one mirror to the other. For the person riding with the clock, the light goes straight up. For you it goes along a slant, and that takes a longer time. Call your time t.",
+      "Let the mirrors be a distance w apart, and look at half a tick, from one mirror to the other. For the person riding with the clock, the light goes straight up. For you it goes along a slant, and that takes a longer time. Call your time t. In the sketch the clock is at rest on the left, and on the right it flies past at 60% of light speed.",
       "You have done this calculation once already, for the beam across the wind. Only now c is the speed for everybody.",
-    ], lines: [
-      { do: "For the rider: w/c", why: "Distance divided by speed. The rider sees the clock at rest, so the light covers just the gap w." },
-      { do: "For you: c t up the slant, v t to the side", why: "In your time t the light goes c t, and the clock moves on by v t. With the gap w they make a right-angled triangle, and the slant is its long side." },
-      { do: "(c t)² = w² + (v t)², so t² (c² − v²) = w²", why: "Pythagoras. Then bring (v t)² over to the left and take t² out." },
+    ], sketch: { after: 1,
+      kind: "lightclock", speed: 0.6, labels: { rest: "w", up: "w", slanted: "c t", along: "v t" }
+    }, lines: [
+      { do: "For the rider: w/c", why: "Distance divided by speed. The rider sees the clock at rest, so the light covers just the gap w.", point: ["rest"] },
+      { do: "For you: c t up the slant, v t to the side", why: "In your time t the light goes c t, and the clock moves on by v t. With the gap w they make a right-angled triangle, and the slant is its long side.", point: ["slanted", "along"] },
+      { do: "(c t)² = w² + (v t)², so t² (c² − v²) = w²", why: "Pythagoras. Then bring (v t)² over to the left and take t² out.", point: ["slanted", "up", "along"] },
       { do: "t = (w/c)/√(1 − v²/c²)", why: "Divide by the bracket, take the root, and take c out from under it, as before. Now we can see the clock's own time, w/c, inside your time." },
-      { do: "1/√(1 − 0.36) = 1/0.8 = 1.25", why: "Put in 60% of light speed. Then v²/c² is 0.6 × 0.6 = 0.36. That leaves 0.64, and its root is 0.8. It is the 1.25 that you saw in the experiment.", ask: "How many times longer is your time at v = 0.6 c?" },
+      { do: "1/√(1 − 0.36) = 1/0.8 = 1.25", why: "Put in 60% of light speed. Then v²/c² is 0.6 × 0.6 = 0.36. That leaves 0.64, and its root is 0.8. It is the 1.25 that you saw in the experiment.", ask: "How many times longer is your time at v = 0.6 c?", point: ["slanted", "up"] },
     ], end: "In words: your time is the clock's own time, stretched by 1/√(1 − v²/c²)." },
     { kind: "read", title: "A name for the stretch", body: [
       "This factor comes up so often that it has a name, the Greek letter gamma:",
       "γ = 1/√(1 − v²/c²)",
-      "At rest v is 0, the root is 1, and γ is 1: no stretch at all. At 60% of c it is 1.25. At 99% of c the root is √(1 − 0.9801) = 0.141, and γ is about 7. The closer v comes to c, the closer the root comes to zero, and 1 divided by something close to zero is huge. So γ grows without limit near c.",
+      "At rest v is 0, the root is 1, and γ is 1: no stretch at all. At 60% of c it is 1.25. At 99% of c the root is √(1 − 0.9801) = 0.141, and γ is about 7. The closer v comes to c, the closer the root comes to zero, and 1 divided by something close to zero is huge. So γ grows without limit near c, as the curve in the sketch shows. (v/c is the speed as a share of c.)",
       "And in a car? Drive at 30 meters a second for 80 years, day and night, and your watch falls behind by 13 millionths of a second. That is why you never noticed.",
-    ] },
+    ], sketch: { after: 3,
+      kind: "curves", x: [0, 1], y: [0, 8], names: ["v/c", "γ"], curves: [{ of: "1 / sqrt(1 - x^2)", to: 0.9921 }], marks: [{ x: 0, name: "rest", drop: ["", "1"] }, { x: 0.6, drop: ["0.6", ""], label: "1.25", name: "middle" }, { x: 0.99, drop: ["0.99", "7"], name: "fast" }]
+    } },
     { kind: "read", title: "Did we cheat?", body: [
       "We used the same gap w for the rider and for you. But perhaps moving things change their size.",
       "Here is a way to find out. Hold two equal sticks upright, one in your hand and one in mine, and let them fly past each other, each with a wet brush at the top. If one is shorter, its brush paints a mark on the other one, below the top.",
-      "Suppose moving sticks got shorter. For me, you are the one who moves. So your stick marks mine below its top. But for you, I am the one who moves. So mine should mark yours. Both cannot happen. If moving sticks got longer, we would run into the same trouble the other way around.",
+      "Suppose moving sticks got shorter. For me, you are the one who moves. So your stick marks mine below its top, as on the left. But for you, I am the one who moves. So mine should mark yours, as on the right. Both cannot happen. If moving sticks got longer, we would run into the same trouble the other way around.",
       "So lengths across the motion do not change. The gap w lies across the motion, and we did not cheat.",
-    ] },
+    ], sketch: { after: 3,
+      kind: "pair", names: ["As I see it", "As you see it"], rough: "Only a guess: what if moving sticks got shorter?",
+      left: { kind: "free", shows: "Your stick flies past mine. If moving sticks got shorter, its brush would mark my stick below the top", parts: [
+        { ground: [[-0.7, 0], [2.3, 0]] }, { line: [[0, 0], [0, 2.4]], tone: "blue", weight: "thick", name: "mine" }, { text: "mine", at: [0, 2.68], tone: "blue", name: "mine" }, { line: [[1.5, 0], [1.5, 1.7]], tone: "orange", weight: "thick", name: "yours" }, { dot: [1.5, 1.7], tone: "purple", size: 1.4, name: "yours" }, { text: "yours", at: [1.55, 2.05], tone: "orange", name: "yours" },
+        { arrow: [[1.3, 0.85], [0.35, 0.85]], tone: "orange", weight: "thin", name: "yours" }, { line: [[-0.17, 1.7], [0.17, 1.7]], tone: "purple", weight: "thick", name: "mark" }, { text: "mark", at: [-0.82, 1.7], tone: "purple", name: "mark" },
+      ] },
+      right: { kind: "free", shows: "My stick flies past yours. Then its brush would mark your stick below the top", parts: [
+        { ground: [[-2.3, 0], [0.7, 0]] }, { line: [[0, 0], [0, 2.4]], tone: "orange", weight: "thick", name: "yours" }, { text: "yours", at: [0, 2.68], tone: "orange", name: "yours" }, { line: [[-1.5, 0], [-1.5, 1.7]], tone: "blue", weight: "thick", name: "mine" }, { dot: [-1.5, 1.7], tone: "purple", size: 1.4, name: "mine" }, { text: "mine", at: [-1.5, 2.05], tone: "blue", name: "mine" },
+        { arrow: [[-1.3, 0.85], [-0.35, 0.85]], tone: "blue", weight: "thin", name: "mine" }, { line: [[-0.17, 1.7], [0.17, 1.7]], tone: "purple", weight: "thick", name: "mark" }, { text: "mark", at: [0.82, 1.7], tone: "purple", name: "mark" },
+      ] },
+    } },
     { kind: "number", question: "At 60% of light speed clocks run slow by a factor of 1.25. A traveler's watch shows 4 hours. How many hours pass for you?", answer: 5, unit: "hours", hint: "More time passes for you, so multiply.", why: "4 × 1.25 = 5 hours." },
     { kind: "ask", question: "Is it only light clocks that slow down?", answer: 1, options: [
       { text: "Yes, ordinary clocks are not affected", why: "Then comparing the two on a sealed train would reveal its motion, and nothing can do that." },
@@ -160,19 +246,35 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "What the muon says", body: [
       "But the muon thinks its own life is perfectly normal. It is at rest compared with itself, so it lives its 2.2 millionths of a second. How does it explain reaching the ground?",
-      "For the muon, it is the air that rushes past, and the air is squashed. Ten kilometers of it become about 630 meters, 16 times less. In 2.2 millionths of a second 660 meters of air can rush by. So the ground gets there in time.",
+      "For the muon, it is the air that rushes past, and the air is squashed. Ten kilometers of it become about 630 meters, 16 times less. That is the thin layer on the right side of the sketch. In 2.2 millionths of a second 660 meters of air can rush by. So the ground gets there in time.",
       "Both stories end in the same way, as they must. A muon either hits your roof or it does not.",
       "But is it true that lengths shrink? So far that was only a proposal to save one experiment. Now we can find out, with our clock of light.",
-    ] },
+    ], sketch: { after: 2,
+      kind: "pair", names: ["For us", "For the muon"],
+      left: { kind: "free", shows: "Ten kilometers of air, and a muon that flies down through all of it to the ground", parts: [
+        { line: [[-1.6, 0], [1.6, 0], [1.6, 10], [-1.6, 10]], closed: true, fill: true, weight: "none", tone: "blue", name: "air" }, { ground: [[-2, 0], [2, 0]] }, { span: [[-1.6, 0], [-1.6, 10]], away: 14, label: "10 km", name: "air" }, { dot: [0, 10], tone: "orange", size: 1.5, label: "muon", side: "above" }, { arrow: [[0, 9.5], [0, 0.2]], tone: "orange", name: "muon" },
+      ] },
+      right: { kind: "free", shows: "The same air for the muon, only 0.63 kilometers thick. The muon keeps its place, and the ground comes up", parts: [
+        { line: [[-1.6, 0], [1.6, 0], [1.6, 0.63], [-1.6, 0.63]], closed: true, fill: true, weight: "none", tone: "blue", name: "air" }, { ground: [[-2, 0], [2, 0]] }, { text: "630 m", at: [-2.9, 0.5], name: "air" }, { dot: [0, 0.63], tone: "orange", size: 1.5, label: "muon", side: "above" }, { arrow: [[1.1, -2.1], [1.1, -0.7]], tone: "purple", name: "ground" }, { arrow: [[-1.1, -2.1], [-1.1, -0.7]], tone: "purple", name: "ground" }, { text: "comes up", at: [0, -2.6], tone: "purple", name: "ground" },
+      ] },
+    } },
     { kind: "work", title: "Why lengths must shrink", body: [
       "Now lay the light clock on its side, so that its light runs along the motion. L is the clock's length for the rider, for whom it does not move. There one tick, out and back, takes 2 L/c.",
-      "It must tick at the same rate as an upright clock beside it, or the rider could detect the motion. So for you this clock runs slow by γ too. What length l must you find for it, so that this comes out?",
-    ], lines: [
-      { do: "γ (2 L/c) = (2 L/c)/√(1 − v²/c²)", why: "How long one tick takes for you, because the clock is slow." },
-      { do: "(2 l/c)/(1 − v²/c²)", why: "The same tick, this time by following the light. For you one mirror runs away from the light and the other comes to meet it. That is the trip along the wind again, only with the length that you measure, l." },
+      "It must tick at the same rate as an upright clock beside it, or the rider could detect the motion. So for you this clock runs slow by γ too. What length l must you find for it, so that this comes out? The sketch shows the clock at 60% of light speed.",
+    ], sketch: { after: 2,
+      kind: "free", shows: "A light clock on its side. At the top as the rider sees it: two mirrors, and light that runs out and back between them. Below as you see it, at three moments: the clock is shorter and moves to the right. The way out to the far mirror is long, the way back is short",
+      parts: [
+        { line: [[0, 6.3], [0, 7.5]], weight: "thick", tone: "blue", name: "rider" }, { line: [[5, 6.3], [5, 7.5]], weight: "thick", tone: "blue", name: "rider" }, { arrow: [[0.2, 7.15], [4.8, 7.15]], both: true, tone: "gold", name: "rider" }, { span: [[0, 6.6], [5, 6.6]], label: "L", side: "below", name: "rider, L" }, { text: "for the rider", at: [8.4, 6.9], tone: "blue", name: "rider" },
+        { line: [[0, 4.1], [0, 5.1]], weight: "thick", tone: "orange", name: "l, you" }, { line: [[4, 4.1], [4, 5.1]], weight: "thick", tone: "orange", name: "l, you" }, { span: [[0, 4.5], [4, 4.5]], label: "l", side: "above", name: "l, you" }, { text: "for you", at: [8.4, 4.6], tone: "orange", name: "you" },
+        { line: [[6, 2.1], [6, 3.1]], weight: "thick", tone: "orange", name: "you" }, { line: [[10, 2.1], [10, 3.1]], weight: "thick", tone: "orange", name: "you" }, { arrow: [[0, 2.6], [10, 2.6]], tone: "gold", weight: "thick", name: "out, you" }, { text: "out", at: [2.8, 3.15], name: "out, you" },
+        { line: [[7.5, 0.1], [7.5, 1.1]], weight: "thick", tone: "orange", name: "you" }, { line: [[11.5, 0.1], [11.5, 1.1]], weight: "thick", tone: "orange", name: "you" }, { arrow: [[10, 0.6], [7.5, 0.6]], tone: "gold", weight: "thick", name: "back, you" }, { text: "back", at: [6.2, 0.6], name: "back, you" },
+      ],
+    }, lines: [
+      { do: "γ (2 L/c) = (2 L/c)/√(1 − v²/c²)", why: "How long one tick takes for you, because the clock is slow.", point: ["rider"] },
+      { do: "(2 l/c)/(1 − v²/c²)", why: "The same tick, this time by following the light. For you one mirror runs away from the light and the other comes to meet it. That is the trip along the wind again, only with the length that you measure, l.", point: ["+you"] },
       { do: "(2 l/c)/(1 − v²/c²) = (2 L/c)/√(1 − v²/c²)", why: "It is one tick, so both must give the same time. The 2/c stands on both sides and cancels." },
-      { do: "l = L √(1 − v²/c²)", why: "Multiply both sides by 1 − v²/c², which is the root times itself. On the right one of the two roots cancels, and one is left on top." },
-      { do: "1 m × 0.8 = 0.8 m", why: "At 60% of light speed a meter stick that flies past you lengthwise is 80 centimeters long." },
+      { do: "l = L √(1 − v²/c²)", why: "Multiply both sides by 1 − v²/c², which is the root times itself. On the right one of the two roots cancels, and one is left on top.", point: ["L", "l"] },
+      { do: "1 m × 0.8 = 0.8 m", why: "At 60% of light speed a meter stick that flies past you lengthwise is 80 centimeters long.", point: ["L", "l"] },
     ], end: "So the shrinking is no trick. It follows from the two rules. It is a fact about measuring space and time, not a force that squeezes things." },
     { kind: "number", question: "A rocket is 100 m long for its crew. It passes you at 80% of light speed, where √(1 − v²/c²) = 0.6. How long do you measure it to be?", answer: 60, unit: "m", hint: "Moving things are shorter along their motion, so multiply by 0.6.", why: "100 × 0.6 = 60 m. The crew notices nothing. By their rulers, you are the one who is squashed. By “measure” we mean marking where both ends are at one moment. A photograph would show something else, because light from the far end needs longer to reach you." },
     { kind: "ask", question: "A ship passes the Earth at a steady 60% of light speed. We find that its clocks run slow. What does the crew find about our clocks?", answer: 0, options: [
@@ -183,10 +285,19 @@ export const LESSON: Lesson = {
     { kind: "read", title: "What does “at the same time” mean?", body: [
       "One more idea has to go, and it is the hardest to let go of.",
       "A lamp hangs in the middle of a railway carriage. It flashes. Each end door has a sensor and opens when the light arrives. For the passengers both doors are equally far away, so they open at the same moment.",
-      "Now watch from the platform. The light goes at speed c in both directions for you too. That is the second rule: the lamp gives it no push forward. But the rear door is coming to meet the light, and the front door is running away. So the rear door opens first.",
+      "Now watch from the platform. The light goes at speed c in both directions for you too. That is the second rule: the lamp gives it no push forward. But the rear door is coming to meet the light, and the front door is running away. So the rear door opens first. The lower half of the sketch shows that moment: the light has gone equally far both ways, and only the rear door has it. (The carriage is also shorter for you, as we have just found.)",
       "It is not that the light from the doors reaches your eyes late. Put helpers with good clocks all along the platform, and let each write down when a door opens right beside him. Their notes say it too.",
       "The passengers are not mistaken, and neither are you. We call something that happens at one place and one moment an event. Two events in different places can be simultaneous for one and not for the other.",
-    ] },
+    ], sketch: { after: 3,
+      kind: "pair", stacked: true, names: ["For the passengers", "For you on the platform"],
+      left: { kind: "free", shows: "A carriage with a lamp in the middle. The light reaches both end doors at once", parts: [
+        { line: [[-5, 0], [5, 0], [5, 2.6], [-5, 2.6]], closed: true, fill: true, weight: "thin", tone: "quiet", name: "carriage" }, { line: [[-5, 0.15], [-5, 2.45]], weight: "thick", tone: "orange", name: "doors" }, { line: [[5, 0.15], [5, 2.45]], weight: "thick", tone: "blue", name: "doors" }, { arrow: [[-0.4, 1.3], [-4.8, 1.3]], tone: "gold", name: "light" }, { arrow: [[0.4, 1.3], [4.8, 1.3]], tone: "gold", name: "light" }, { dot: [0, 1.3], tone: "gold", size: 2, label: "flash", side: "above" },
+      ] },
+      right: { kind: "free", shows: "The carriage has moved on to the right since the flash. The light has gone equally far to both sides. It has reached the rear door, but not yet the front door", parts: [
+        { line: [[-2.5, 0], [5.5, 0], [5.5, 2.6], [-2.5, 2.6]], closed: true, fill: true, weight: "thin", tone: "quiet", name: "carriage" }, { line: [[-2.5, 0.15], [-2.5, 2.45]], weight: "thick", tone: "orange", name: "rear" }, { text: "rear\ndoor", at: [-3.6, 1.3], tone: "orange", name: "rear" }, { line: [[5.5, 0.15], [5.5, 2.45]], weight: "thick", tone: "blue", name: "front" }, { text: "front\ndoor", at: [6.7, 1.3], tone: "blue", name: "front" },
+        { arrow: [[-0.35, 1.3], [-2.4, 1.3]], tone: "gold", name: "light" }, { arrow: [[0.35, 1.3], [2.4, 1.3]], tone: "gold", name: "light" }, { dot: [0, 1.3], tone: "gold", size: 2, label: "flash", side: "above" }, { arrow: [[-1.6, -0.6], [1, -0.6]], tone: "purple", weight: "thin", label: "train moves", side: "right", name: "moves" },
+      ] },
+    } },
     { kind: "ask", question: "Two flashes happen at the same moment for you. For someone flying past, were they at the same moment?", answer: 2, options: [
       { text: "Yes, the same moment is the same for everyone", why: "That feels certain, but it is the very idea relativity gives up." },
       { text: "Yes, if their watch is accurate", why: "A perfect watch does not help. They truly disagree about distant events." },
@@ -194,28 +305,50 @@ export const LESSON: Lesson = {
     ] },
     { kind: "work", title: "How far out of step are the clocks?", body: [
       "Go back to the two doors. How big is the disagreement? Take a giant train at 60% of light speed, and measure distance in light-seconds. That is how far light goes in one second, so c is 1 and v is 0.6.",
-      "Say the train is l long for you, and here that is 8 light-seconds. The lamp is in the middle, 4 from each door.",
-    ], lines: [
-      { do: "Rear: 4/(1 + 0.6) = 2.5 seconds", why: "The door comes to meet the light, so the gap between them closes at c + v. (Nothing outruns light here. Two things are closing one gap from both sides.) With letters (½ l)/(c + v)." },
-      { do: "Front: 4/(1 − 0.6) = 10 seconds", why: "This door runs away, so the gap closes at only c − v. With letters (½ l)/(c − v).", ask: "And how long does the light need to the front door?" },
-      { do: "10 − 2.5 = 7.5 seconds", why: "So for you the front door opens 7.5 seconds after the rear one." },
+      "Say the train is l long for you, and here that is 8 light-seconds. The lamp is in the middle, 4 from each door. The sketch will show the train at three moments, as you see it.",
+    ], sketch: { after: 2,
+      kind: "free", shows: "The train as seen from the platform at three moments, one below the other. At 0 seconds the lamp in the middle flashes. At 2.5 seconds the light meets the rear door. At 10 seconds it catches the front door",
+      parts: [
+        { line: [[-4, 6.4], [4, 6.4], [4, 8.1], [-4, 8.1]], closed: true, fill: true, weight: "thin", tone: "quiet", name: "start" }, { line: [[-4, 6.5200000000000005], [-4, 7.98]], weight: "thick", tone: "orange", name: "start" }, { line: [[4, 6.5200000000000005], [4, 7.98]], weight: "thick", tone: "blue", name: "start" }, { dot: [0, 7.25], tone: "gold", size: 1.7, name: "start" }, { text: "0 s", at: [-6.2, 7.25], name: "start" }, { span: [[-4, 6.4], [0, 6.4]], away: -9, is: 4, label: "4", name: "start" }, { span: [[0, 6.4], [4, 6.4]], away: -9, is: 4, label: "4", name: "start" },
+        { line: [[-2.5, 2.9], [5.5, 2.9], [5.5, 4.6], [-2.5, 4.6]], closed: true, fill: true, weight: "thin", tone: "quiet", name: "rear" }, { line: [[-2.5, 3.02], [-2.5, 4.48]], weight: "thick", tone: "orange", name: "rear" }, { line: [[5.5, 3.02], [5.5, 4.48]], weight: "thick", tone: "blue", name: "rear" }, { dot: [0, 3.75], tone: "gold", size: 1.1, name: "rear" }, { arrow: [[0, 3.75], [-2.4, 3.75]], tone: "gold", name: "rear" }, { arrow: [[0, 3.75], [2.4, 3.75]], tone: "gold", name: "rear" }, { text: "2.5 s", at: [-6.2, 3.75], tone: "orange", name: "rear" },
+        { line: [[2, 0], [10, 0], [10, 1.7], [2, 1.7]], closed: true, fill: true, weight: "thin", tone: "quiet", name: "front" }, { line: [[2, 0.12], [2, 1.58]], weight: "thick", tone: "orange", name: "front" }, { line: [[10, 0.12], [10, 1.58]], weight: "thick", tone: "blue", name: "front" }, { dot: [0, 0.85], tone: "gold", size: 1.1, name: "front" }, { arrow: [[0, 0.85], [9.9, 0.85]], tone: "gold", name: "front" }, { text: "10 s", at: [-6.2, 0.85], tone: "blue", name: "front" },
+      ],
+    }, lines: [
+      { do: "Rear: 4/(1 + 0.6) = 2.5 seconds", why: "The door comes to meet the light, so the gap between them closes at c + v. (Nothing outruns light here. Two things are closing one gap from both sides.) With letters (½ l)/(c + v).", point: ["start", "+rear"] },
+      { do: "Front: 4/(1 − 0.6) = 10 seconds", why: "This door runs away, so the gap closes at only c − v. With letters (½ l)/(c − v).", ask: "And how long does the light need to the front door?", point: ["start", "+front"] },
+      { do: "10 − 2.5 = 7.5 seconds", why: "So for you the front door opens 7.5 seconds after the rear one.", point: ["rear", "front"] },
       { do: "(½ l) ((c + v) − (c − v))/((c − v)(c + v)) = l v/(c² − v²)", why: "Now subtract with letters. Both fractions get the same bottom, as in the race along the wind. On top c cancels, and v is left twice. Half of 2 v is v." },
     ], end: "For you the front door opens later by l v/(c² − v²)." },
     { kind: "work", title: "The clock in front is behind", body: [
-      "Let the passengers use the flash to start a clock at each door. For them the two clocks agree, because the light came to both doors at once. For you the front clock was started 7.5 seconds too late. So it is behind the rear one. By how much, if you read the two clocks?",
-    ], lines: [
-      { do: "7.5 × 0.8 = 6 seconds", why: "Their clocks run slow for you. So of your 7.5 seconds the rear clock counts only the share √(1 − v²/c²), which is 0.8. It shows 6 when the front clock starts from 0, and the front one stays 6 behind." },
-      { do: "l = L √(1 − v²/c²)", why: "Now with letters. We would like to use L, the length of the train for the passengers, since these are their clocks. Here 8 = 10 × 0.8, so L is 10 light-seconds." },
+      "Let the passengers use the flash to start a clock at each door. For them the two clocks agree, because the light came to both doors at once. For you the front clock was started 7.5 seconds too late. So it is behind the rear one. By how much, if you read the two clocks? The sketch shows them at the moment when the front one starts.",
+    ], sketch: { after: 1,
+      kind: "free", shows: "The train as you see it, at the moment when the light starts the clock at the front door. The clock at the rear door has been running for some time",
+      parts: [
+        { line: [[0, 0], [8, 0], [8, 1.8], [0, 1.8]], closed: true, fill: true, weight: "thin", tone: "quiet", name: "train" }, { arrow: [[3.1, 0.9], [4.9, 0.9]], tone: "purple", weight: "thin", label: "0.6 c", side: "above", name: "train" }, { line: [[0, 0], [0, 2.9]], tone: "orange", weight: "thick", name: "rear" }, { line: [[8, 0], [8, 2.9]], tone: "blue", weight: "thick", name: "front" },
+        { circle: [0, 3.6], r: 0.8, fill: true, tone: "orange", name: "rear" }, { text: "6", at: [0, 3.6], name: "reads" }, { circle: [8, 3.6], r: 0.8, fill: true, tone: "blue", name: "front" }, { text: "0", at: [8, 3.6], name: "front" }, { text: "rear", at: [2, 3.6], tone: "orange", name: "rear" }, { text: "front", at: [6, 3.6], tone: "blue", name: "front" },
+        { span: [[0, 0], [8, 0]], away: -16, is: 8, label: "l = 8", name: "l" },
+      ],
+    }, lines: [
+      { do: "7.5 × 0.8 = 6 seconds", why: "Their clocks run slow for you. So of your 7.5 seconds the rear clock counts only the share √(1 − v²/c²), which is 0.8. It shows 6 when the front clock starts from 0, and the front one stays 6 behind.", point: ["rear", "front", "+reads"] },
+      { do: "l = L √(1 − v²/c²)", why: "Now with letters. We would like to use L, the length of the train for the passengers, since these are their clocks. Here 8 = 10 × 0.8, so L is 10 light-seconds.", point: ["l"] },
       { do: "L v (1 − v²/c²)/(c² − v²)", why: "Take the delay l v/(c² − v²). One root comes in because the train is short, and one more because the clocks are slow. A root times itself is the number under it." },
-      { do: "v L/c²", why: "The bottom c² − v² is c² (1 − v²/c²). The same bracket stands on top, and it cancels. Test it on the giant train: 0.6 × 10/1 is 6 again." },
+      { do: "v L/c²", why: "The bottom c² − v² is c² (1 − v²/c²). The same bracket stands on top, and it cancels. Test it on the giant train: 0.6 × 10/1 is 6 again.", point: ["rear", "front", "reads"] },
     ], end: "The front clock is behind the rear one by v L/c². For a real train, 400 meters long and at 80 meters a second, that is less than a millionth of a millionth of a second. No wonder nobody noticed." },
     { kind: "read", title: "Where is it, for the crew?", body: [
       "Moving clocks run slow, moving rulers are short, and clocks that agree on board are out of step for you. So the old rule of the train, X = x − v t and T = t, needs a repair.",
       "A ship flies past you at speed v. As its tail passes you, you both set your clocks to 0. Later a lamp flashes somewhere. You write down where and when, x and t, by your rulers and your clocks. The crew write down X and T by theirs, and they measure from the tail of the ship. What X do they read?",
-      "At time t the ship's tail is at v t, so the gap from it to the lamp is x − v t, by your rulers. That is the old rule. But the ship's rulers are short, so more of them fit in. At 0.6 c, what the crew call one meter is only 0.8 m for you. Into a gap of 4 fit 4/0.8 = 5 of them, and the crew read 5. The 0.8 was the root. So for any speed we divide by the root:",
+      "At time t the ship's tail is at v t, so the gap from it to the lamp is x − v t, by your rulers. That is the old rule. But the ship's rulers are short, so more of them fit in. At 0.6 c, what the crew call one meter is only 0.8 m for you. Into a gap of 4 fit 4/0.8 = 5 of them, the orange ones in the sketch, and the crew read 5. The 0.8 was the root. So for any speed we divide by the root:",
       "X = (x − v t)/√(1 − v²/c²)",
       "That is the first half of the new rule. With γ it is shorter: X = γ (x − v t).",
-    ] },
+    ], sketch: { after: 3,
+      kind: "free", shows: "You stand at place 0. The tail of the ship is at v t, and the lamp at x. Four of your meters fill the gap between tail and lamp, or five of the crew's shorter ones",
+      parts: [
+        { ground: [[-0.6, 0], [8, 0]] }, { thing: "person", at: [0, 0], size: 0.85, tone: "blue", label: "you", side: "above" }, { thing: "rocket", at: [3, 3.15], size: 1.15, turn: -90, tone: "orange", name: "ship" }, { line: [[3, 2.7], [3, 0]], dash: true, tone: "quiet", name: "ship" }, { line: [[7, 2.7], [7, 0]], dash: true, tone: "quiet", name: "lamp" }, { thing: "lamp", at: [7, 3.3], size: 0.95, name: "lamp" },
+        { line: [[3, 0.35], [7, 0.35], [7, 0.8], [3, 0.8]], closed: true, fill: true, weight: "thin", tone: "blue", name: "yours" }, { line: [[4, 0.35], [4, 0.8]], weight: "thin", tone: "blue", name: "yours" }, { line: [[5, 0.35], [5, 0.8]], weight: "thin", tone: "blue", name: "yours" }, { line: [[6, 0.35], [6, 0.8]], weight: "thin", tone: "blue", name: "yours" }, { text: "4 of yours", at: [5, 1.12], tone: "blue", name: "yours" },
+        { line: [[3, 1.65], [7, 1.65], [7, 2.1], [3, 2.1]], closed: true, fill: true, weight: "thin", tone: "orange", name: "theirs" }, { line: [[3.8, 1.65], [3.8, 2.1]], weight: "thin", tone: "orange", name: "theirs" }, { line: [[4.6, 1.65], [4.6, 2.1]], weight: "thin", tone: "orange", name: "theirs" }, { line: [[5.4, 1.65], [5.4, 2.1]], weight: "thin", tone: "orange", name: "theirs" }, { line: [[6.2, 1.65], [6.2, 2.1]], weight: "thin", tone: "orange", name: "theirs" }, { text: "5 of theirs", at: [5, 2.42], tone: "orange", name: "theirs" },
+        { span: [[0, 0], [3, 0]], away: -26, tone: "purple", label: "v t" }, { span: [[3, 0], [7, 0]], away: -26, label: "x − v t" }, { span: [[0, 0], [7, 0]], away: -64, tone: "blue", label: "x" },
+      ],
+    } },
     { kind: "work", title: "When is it, for the crew?", body: [
       "Now the time T. There is a shortcut. By Einstein's first rule the crew may just as well say that they stand still and you fly past, backward. So the rule for the place must also work the other way around.",
     ], lines: [
@@ -252,16 +385,32 @@ export const LESSON: Lesson = {
     ], end: "Each finds the other's clock slow, and one rule gives both answers." },
     { kind: "read", title: "Two different comparisons", body: [
       "How can both be right? There is no contradiction, because these are two different comparisons.",
-      "In the first, their one clock is checked against two of yours: one here, when it passes you, and one at x = 3, where it is 5 seconds later. In the second, your one clock is checked against two of theirs. And you do not agree on how two distant clocks should be set. For you your two clocks agree. For the crew they are out of step, just as the clocks at the train doors were for you.",
+      "In the first, their one clock is checked against two of yours: one here, when it passes you, and one at x = 3, where it is 5 seconds later. In the second, your one clock is checked against two of theirs. (In the sketch, a dotted ring is the moving clock at the start.) And you do not agree on how two distant clocks should be set. For you your two clocks agree. For the crew they are out of step, just as the clocks at the train doors were for you.",
       "Everybody agrees on what two clocks show when they pass right by each other. All the quarrel is about clocks far away.",
-    ] },
+    ], sketch: { after: 2,
+      kind: "pair", stacked: true, names: ["Their one clock, two of yours", "Your one clock, two of theirs"],
+      left: { kind: "free", shows: "Your two clocks stand 3 light-seconds apart. The ship's clock passes the first when both show 0, and the second when that shows 5 and the ship's clock shows 4", parts: [
+        { arrow: [[0.5, 1.15], [2.55, 1.15]], tone: "purple", name: "flies" }, { circle: [0, 1.15], r: 0.4, dash: true, tone: "orange", label: "0", side: "in", name: "theirs" }, { circle: [3, 1.15], r: 0.4, fill: true, tone: "orange", label: "4", name: "theirs" }, { circle: [0, 0], r: 0.4, fill: true, tone: "blue", label: "0", name: "yours" }, { circle: [3, 0], r: 0.4, fill: true, tone: "blue", label: "5", name: "yours" },
+        { text: "theirs", at: [4.1, 1.15], tone: "orange", name: "theirs" }, { text: "yours", at: [4.1, 0], tone: "blue", name: "yours" }, { span: [[0, 0], [3, 0]], away: -42, is: 3, label: "3" },
+      ] },
+      right: { kind: "free", shows: "For the crew your clock flies backward. It passes one of their clocks when both show 0, and another one, 3.75 light-seconds behind, when that shows 6.25 and your clock shows 5", parts: [
+        { arrow: [[-0.5, 0], [-3.3, 0]], tone: "purple", name: "flies" }, { circle: [0, 1.15], r: 0.4, fill: true, tone: "orange", label: "0", name: "theirs" }, { circle: [-3.75, 1.15], r: 0.46, fill: true, tone: "orange", label: "6.25", name: "theirs" }, { circle: [0, 0], r: 0.4, dash: true, tone: "blue", label: "0", side: "in", name: "yours" }, { circle: [-3.75, 0], r: 0.4, fill: true, tone: "blue", label: "5", name: "yours" },
+        { text: "theirs", at: [1.1, 1.15], tone: "orange", name: "theirs" }, { text: "yours", at: [1.1, 0], tone: "blue", name: "yours" },
+      ] },
+    } },
     { kind: "work", title: "Going deeper: What the crew say about your two clocks", body: [
-      "You say that the clock at the ship's tail runs slow: it counted 4 seconds while yours counted 5. The crew saw the same meeting, and say that it is your clocks that run slow. How do they get there?",
-    ], lines: [
-      { do: "Theirs 4, yours 5", why: "When their clock met your clock at x = 3, it showed 4, and yours showed 5. The two were at the same place, so nobody can argue about that." },
-      { do: "v L/c² = 0.6 × 3 = 1.8 seconds", why: "But for the crew your clocks fly backward, and the clock in front is behind. The one at x = 0 flies in front, so the one at x = 3 is ahead of it, by 1.8 seconds." },
-      { do: "5 − 1.8 = 3.2 seconds", why: "So that clock had a head start. Take it off, and only 3.2 seconds have passed on your clocks.", ask: "How much time do the crew say has passed on your clocks?" },
-      { do: "4/3.2 = 1.25", why: "Their clock counted 4 meanwhile. So for the crew yours are the slow ones, by the same factor 1.25." },
+      "You say that the clock at the ship's tail runs slow: it counted 4 seconds while yours counted 5. The crew saw the same meeting, and say that it is your clocks that run slow. How do they get there? The sketch shows the meeting as the crew see it.",
+    ], sketch: { after: 1,
+      kind: "free", shows: "The meeting as the crew see it. Their ship stands still. Your two clocks fly backward, to the left, and the one from x = 0 flies in front",
+      parts: [
+        { thing: "rocket", at: [0.42, 1.75], size: 0.9, turn: -90, tone: "orange", name: "ship" }, { circle: [0, 1.75], r: 0.4, fill: true, tone: "orange", label: "4", name: "theirs" }, { text: "theirs", at: [0, 2.45], tone: "orange", name: "theirs" }, { circle: [0, 0], r: 0.4, fill: true, tone: "blue", label: "5", name: "far" }, { circle: [-2.4, 0], r: 0.4, fill: true, tone: "blue", name: "home" }, { text: "3.2", at: [-2.4, 0], name: "now" },
+        { text: "yours at x = 3", at: [0.3, -0.72], tone: "blue", name: "far" }, { text: "yours at x = 0", at: [-2.5, -0.72], tone: "blue", name: "home" }, { arrow: [[-0.5, 0], [-1.45, 0]], tone: "purple", name: "fly" }, { arrow: [[-2.9, 0], [-3.85, 0]], tone: "purple", name: "fly" },
+      ],
+    }, lines: [
+      { do: "Theirs 4, yours 5", why: "When their clock met your clock at x = 3, it showed 4, and yours showed 5. The two were at the same place, so nobody can argue about that.", point: ["theirs", "far"] },
+      { do: "v L/c² = 0.6 × 3 = 1.8 seconds", why: "But for the crew your clocks fly backward, and the clock in front is behind. The one at x = 0 flies in front, so the one at x = 3 shows more, by 1.8 seconds.", point: ["far", "home", "fly"] },
+      { do: "5 − 1.8 = 3.2 seconds", why: "So that clock had a head start. Take it off, and only 3.2 seconds have passed on your clocks.", ask: "How much time do the crew say has passed on your clocks?", point: ["home", "+now"] },
+      { do: "4/3.2 = 1.25", why: "Their clock counted 4 meanwhile. So for the crew yours are the slow ones, by the same factor 1.25.", point: ["theirs", "home", "now"] },
     ], end: "Slow clocks and clocks out of step belong together. With only one of the two there would be a contradiction." },
     { kind: "number", question: "Test the new rule on light. A ship passes you at 0.6 c, so γ = 1.25. As its tail passes you, at time 0, a flash leaves that point and flies ahead. After 5 seconds by your clocks it lights up a rock 5 light-seconds away. At what time T does this happen for the crew? (Again c = 1.)", answer: 2.5, unit: "seconds", hint: "T = γ (t − v x/c²), with t = 5, x = 5, v = 0.6 and c = 1.", why: "1.25 × (5 − 0.6 × 5) = 2.5 seconds. And how far had the light gone for the crew? X = 1.25 × (5 − 0.6 × 5) = 2.5 light-seconds. So 2.5 light-seconds in 2.5 seconds: the crew also finds the speed c. That is what the rule was built to do." },
     { kind: "read", title: "Newton, repaired", body: [

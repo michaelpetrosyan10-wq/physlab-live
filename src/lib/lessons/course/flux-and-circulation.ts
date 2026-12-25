@@ -1,41 +1,111 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part, Tone } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "How can the edge tell you about the inside?", "Learn flux and circulation with water, wind and heat, the theorems of Gauss and Stokes, and how heat spreads.", 122, [
+type Place = [number, number];
+type Space = [number, number, number];
+const polar = (r: number, degrees: number): Place => [r * Math.cos((degrees * Math.PI) / 180), r * Math.sin((degrees * Math.PI) / 180)];
+/** Water through a round net bag of radius 1, one arrow for each height. */
+const through = (heights: number[], out: boolean): Part[] => heights.map((y): Part => {
+  const x = Math.sqrt(1 - y * y);
+  return { arrow: out ? [[x, y], [x + 0.75, y]] : [[-x - 0.75, y], [-x, y]], tone: out ? "orange" : "purple", weight: "thin", name: out ? "out" : "in" };
+});
+/** A piece of an ellipse, from one angle to another. */
+const bow = (wide: number, high: number, from: number, to: number, [x, y]: Place = [0, 0]): Place[] => Array.from({ length: 25 }, (_, i) => polar(1, from + ((to - from) * i) / 24)).map(([a, b]) => [x + a * wide, y + b * high]);
+/** The outline of half a ball, seen a little from above (18 degrees). Below 0 it is a bowl. */
+const bowl = (r: number, z: number, turn: 1 | -1): Space[] => Array.from({ length: 37 }, (_, i): Space => {
+  const [x, up] = polar(r, 5 * i * turn);
+  return [x, 0.309 * up, 0.951 * up + z];
+});
+/** Half a ball that stands on its rim. One sees its outside, down to the near half of the rim. */
+const dome = (r: number, z: number): Space[] => [...bowl(r, z, 1), ...bow(r, r, 185, 355).map(([x, y]): Space => [x, y, z])];
+/** A river from above, slow at its bank and fast in the middle, 5 up from there. */
+const river: Part[] = [
+  { ground: [[-1.6, 0], [11.6, 0]] }, { text: "bank", at: [5, -1.05], tone: "quiet" },
+  ...[1, 2, 3, 4, 5].flatMap((y) => [1, 6.2].map((x): Part => ({ arrow: [[x, y === 5 ? 5.55 : y], [x + 0.6 * y, y === 5 ? 5.55 : y]], tone: "blue", weight: "thin", name: "water", ...(y === 5 && x < 2 && { label: "2 m/s", side: "above" as const }) }))),
+];
+const ringOfBeads = [0, 45, 90, 135, 180, 225, 270, 315].map((a): Part => ({ dot: polar(1, a), tone: "blue", size: 1.2, name: "beads" }));
+const paddles: Part[] = [...[45, 135].map((a): Part => ({ line: [polar(-0.62, a), polar(0.62, a)], tone: "ink", weight: "thick", name: "wheel" })), { dot: [0, 0], size: 1.4, name: "wheel" }];
+/** A place counted from a square that leans by 40 degrees to the right: along it, away from us, and straight up from it. */
+const tilted = (along: number, away: number, up: number): Space => [0.766 * along + 0.643 * up, away, 0.766 * up - 0.643 * along];
+/** Boxes of side 1 inside a bag of radius 5.5: how far up and down each column reaches. */
+const columns = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4].map((x) => ({ x, high: [5, 5, 4, 3, 2][x < 0 ? -x - 1 : x] }));
+
+export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "How can the edge tell you about the inside?", "Learn flux and circulation with water, wind and heat, the theorems of Gauss and Stokes, and how heat spreads.", 125, [
   read("Is there a tap in there?",
     "Imagine a closed net bag held in a river. Water flows in one side and out the other. Water can hardly be squeezed, so the bag always holds the same amount. In each second, as much must leave as enters.",
-    "Now suppose that more comes out than goes in. The extra water did not come in through the net, and it was not stored in the bag either. So there must be a tap inside. (If less comes out than goes in, there is a drain.) You did not need to look in. The flow through the surface told you.",
+    { kind: "pair", names: ["As much out as in", "More out than in"], alt: "Two round net bags in a stream. Into the first go three arrows on the left, and three come out on the right. Into the second also go three, but five come out. In its middle is a tap.",
+      left: { kind: "free", shows: "A round net bag in a stream", parts: [{ circle: [0, 0], r: 1, fill: true, dash: true, tone: "blue", name: "bag" }, ...through([-0.5, 0, 0.5], false), ...through([-0.5, 0, 0.5], true)] },
+      right: { kind: "free", shows: "The same bag with a tap inside", parts: [{ circle: [0, 0], r: 1, fill: true, dash: true, tone: "blue", name: "bag" }, ...through([-0.5, 0, 0.5], false), ...through([-0.7, -0.35, 0, 0.35, 0.7], true), { dot: [0, 0], tone: "gold", size: 2, label: "tap", side: "below" }] } },
+    "In the sketch each arrow is the same amount of water each second. Now suppose that more comes out than goes in, as in the right bag. The extra water did not come in through the net, and it was not stored in the bag either. So there must be a tap inside. (If less comes out than goes in, there is a drain.) You did not need to look in. The flow through the surface told you.",
     "The total flow out through a closed surface is called the flux. It counts the sources inside.",
     "This lesson is about three facts of that kind. Each says: add something up over the inside, and you get something that you can read off at the edge. For a solid thing like the bag, the edge is its whole skin. For a sheet it is the line that runs around it. For a path it is just two points, the start and the end. We begin with the simplest, for a path."),
-  work("From the hut to the peak", ["You walk from a hut to a peak and write down each small rise and each small drop: up 300 meters, down 100, up 400. At the end you add them all up. What is this number? Let the hut stand at 1,200 meters, so that we can write down the heights as well."], [
-    ["The heights on the way: 1,200, then 1,500, 1,400 and 1,800", "From the hut 300 up, then 100 down to a saddle, then 400 up to the peak."],
-    ["300 − 100 + 400 = 600", "Those are the rises added up, with a drop counted as minus."],
-    ["(1,500 − 1,200) + (1,400 − 1,500) + (1,800 − 1,400)", "This is the same sum. We have only written each rise as what it is: the height at the end of a piece, minus the height at its start."],
-    ["The 1,500 and the 1,400 drop out", "The end of each piece is the start of the next. So every height in the middle turns up twice, once with a plus and once with a minus.", "Which heights in this sum cancel?"],
-    ["1,800 − 1,200 = 600", "Only the two ends are left. The sum is the height of the peak minus the height of the hut."],
-    ["Another path: −300 + 900 = 600", "A friend first goes down to a lake at 900 meters, and then up to the peak in one go. Other heights in the middle, but they drop out all the same."],
+  work("From the hut to the peak", ["You walk from a hut to a peak and write down each small rise and each small drop: up 300 meters, down 100, up 400. At the end you add them all up. What is this number? Let the hut stand at 1,200 meters, so that we can write down the heights as well.", {
+    kind: "free", shows: "A path over a hill, seen from the side, with its heights. Upright arrows show how far it goes up, down and up again. A dotted path leads down to a lake first, and then up to the same peak",
+    points: { hut: [0, 1200], top: [650, 1500], saddle: [1100, 1400], peak: [1800, 1800], lake: [1000, 900] }, parts: [
+      { line: "hut lake peak", dash: true, tone: "purple", name: "friend" }, { dot: "lake", tone: "purple", label: "900", side: "below", name: "friend" },
+      { line: [[0, 1200], [650, 1200]], tone: "quiet", weight: "thin", name: "rises" }, { line: [[650, 1500], [1100, 1500]], tone: "quiet", weight: "thin", name: "rises" }, { line: [[1100, 1400], [1800, 1400]], tone: "quiet", weight: "thin", name: "rises" },
+      { line: "hut top saddle peak", tone: "blue", weight: "thick", name: "path" },
+      { arrow: [[650, 1200], [650, 1500]], tone: "orange", label: "300", side: "left", name: "rises" }, { arrow: [[1100, 1500], [1100, 1400]], tone: "orange", name: "rises" }, { text: "100", at: [1110, 1565], tone: "orange", name: "rises" }, { arrow: [[1800, 1400], [1800, 1800]], tone: "orange", label: "400", side: "right", name: "rises" },
+      { dot: "hut", label: "hut\n1,200", side: "above", name: "ends" }, { dot: "peak", label: "peak\n1,800", side: "above", name: "ends" }, { dot: "top", label: "1,500", side: "above", name: "middle" }, { dot: "saddle", label: "1,400", side: "below", name: "middle" },
+    ],
+  }], [
+    ["The heights on the way: 1,200, then 1,500, 1,400 and 1,800", "From the hut 300 up, then 100 down to a saddle, then 400 up to the peak.", point("path", "ends", "middle")],
+    ["300 − 100 + 400 = 600", "Those are the rises added up, the orange arrows, with a drop counted as minus.", point("rises")],
+    ["(1,500 − 1,200) + (1,400 − 1,500) + (1,800 − 1,400)", "This is the same sum. We have only written each rise as what it is: the height at the end of a piece, minus the height at its start.", point("rises", "ends", "middle")],
+    ["The 1,500 and the 1,400 drop out", "The end of each piece is the start of the next. So every height in the middle turns up twice, once with a plus and once with a minus.", "Which heights in this sum cancel?", point("middle")],
+    ["1,800 − 1,200 = 600", "Only the two ends are left. The sum is the height of the peak minus the height of the hut.", point("ends")],
+    ["Another path: −300 + 900 = 600", "A friend takes the dotted path, first down to a lake at 900 meters, and then up to the peak in one go. Other heights in the middle, but they drop out all the same.", point("+friend", "ends")],
   ], "It does not matter which path you took, or into how many pieces you cut it. The sum of the rises knows only the two ends."),
   read("Adding up slopes along a path",
     "Now in the language of fields. Let ψ (psi) be any number field: height, temperature, voltage. At each place it has a gradient, the arrow ∇ψ. It points straight uphill, and its length is the slope that way, how much ψ rises for each meter.",
-    "Take a small step. A step is an arrow too, and we call it ds. In the last lesson we found that the rise in ψ is ∇ψ · ds. The dot takes the part of the gradient that lies along your step, and multiplies it by the length of the step. That is slope times distance. If you step at a right angle to the gradient, no part of it lies along your step. You walk on level ground, and the rise is zero.",
+    { kind: "free", shows: "A path on a map", alt: "A path on a map with dotted lines of equal height. At one place an arrow for a small step ds runs along the path, and the arrow ∇ψ stands square to the level lines. A dotted line leads from its tip down to the step, at a right angle. It cuts off the part of ∇ψ that lies along the step.",
+      rough: "The step is drawn much too large.", points: { O: [0, 0], G: polar(2.6, 78), F: polar(2.6 * Math.cos((58 * Math.PI) / 180), 20), D: polar(2.1, 20) }, parts: [
+        ...[-2, -1, 0, 1, 2].map((k): Part => ({ line: [-3.4, 3.4].map((s): Place => [polar(k * 1.15, 78)[0] + polar(s, -12)[0], polar(k * 1.15, 78)[1] + polar(s, -12)[1]]), dash: true, tone: "quiet", name: "level" })),
+        { line: [[-3.3, -2.1], [-1.7, -0.75], [0, 0], [1.7, 0.75], [3.3, 0.7]], smooth: true, tone: "blue", label: "path", side: "below" },
+        { line: "G F", dash: true, tone: "purple", name: "part" }, { angle: "O F G" }, { arrow: "O D", tone: "orange", weight: "thick", label: "ds", side: "below" },
+        { line: "O F", tone: "purple", weight: "thick", name: "part" }, { arrow: "O G", tone: "gold", label: "∇ψ", side: "left" }, { dot: "O" },
+      ] },
+    "In the sketch you look down on the land. The dotted lines are level ground, and ∇ψ stands square to them. Now take a small step along the path. A step is an arrow too, and we call it ds. In the last lesson we found that the rise in ψ is ∇ψ · ds. The dot takes the part of the gradient that lies along your step (purple), and multiplies it by the length of the step. That is slope times distance. If you step at a right angle to the gradient, no part of it lies along your step. You walk on level ground, and the rise is zero.",
     "Add up the rises along the path. Such a sum over tiny steps is written with a long S, for sum, and is called a line integral:",
     "∫ ∇ψ · ds = ψ(end) − ψ(start)",
     "In words: take the part of the gradient along your step, times the length of the step, and add these up. The steps must be tiny, because slope times distance is right only while the slope stays the same. The result is the difference between the two ends. Everything in the middle has dropped out, as it did on the way to the peak."),
   read("When the way does matter",
     "The sum knows only the two ends. This is true only for a field that is a gradient. For other fields the sum depends on the way you go. Here is one.",
-    "A river runs at 2 m/s in the middle and stands still along the bank. Take two spots on the bank, the second one 10 m farther down. Go from the first to the second and collect the velocity of the water: at each step the part of it that points along your step, times the length of the step.",
-    "If you walk along the bank, the water beside you is still, and you collect 0. Now wade straight out to the middle, go 10 m down the middle, and come straight back. On the way out and back the water runs across your steps, so no part of it points along them. In the middle you collect 2 × 10 = 20.",
+    "A river runs at 2 m/s in the middle and stands still along the bank. In the sketch you see it from above, and the blue arrows are the water. Take two spots A and B on the bank, the second one 10 m farther down. Go from the first to the second and collect the velocity of the water: at each step the part of it that points along your step, times the length of the step.",
+    { kind: "free", shows: "A river from above", alt: "A river from above, with the bank at the bottom. The arrows of the water point to the right and get longer toward the middle, where the water runs at 2 meters a second. One way leads from A to B along the bank. The other goes straight out to the middle, 10 meters down the middle, and straight back to B.",
+      points: { A: [0, 0], B: [10, 0], C: [0, 5], D: [10, 5] }, parts: [
+        ...river,
+        { arrow: "A B", tone: "purple", name: "bank way" }, { arrow: "A C", tone: "orange", name: "middle way" }, { arrow: "C D", tone: "orange", label: "10 m", side: "below", name: "middle way" }, { arrow: "D B", tone: "orange", name: "middle way" },
+        { dot: "A", label: "A", side: "left" }, { dot: "B", label: "B", side: "right" },
+      ] },
+    "If you walk along the bank, the purple way, the water beside you is still, and you collect 0. Now take the orange way, out to the middle, down the middle and back. On the way out and back the water runs across your steps, so no part of it points along them. In the middle you collect 2 × 10 = 20.",
     "The start and the end are the same, but one way gives 0 and the other gives 20. So no number at the end, minus a number at the start, can be the answer for both. That will be our third story."),
   number("You carry a thermometer along a path. For 3 m the gradient along the path is 2 degrees per meter. The next 5 m follow a line of equal temperature. The last 4 m have a gradient of −0.5 degrees per meter. How much warmer is the end than the start?", 4, "°", "Slope along the path times length, for each piece. Then add.", "2 × 3 + 0 × 5 − 0.5 × 4 = 4 degrees. A friend who goes straight there finds the same 4 degrees."),
   read("What goes through one patch?",
     "Back to the bag. Cut its surface into tiny patches, and look at one of them. Let v be the velocity of the water there, and dA the area of the patch. The d means “a tiny bit of”.",
     "Say the water comes straight out at 2 m/s, and the patch is 0.01 square meters. After one second the water that was just coming through is 2 m away, and all the water behind it came through after it. That is a column 2 m long with an end of 0.01 square meters, or 0.02 cubic meters. Speed times area is the volume that comes through each second.",
-    "What if the water comes out at a slant? Then only the part of v that points straight out counts. The other part runs along the patch and carries nothing through it. To pick out the right part, put an arrow n on the patch. It has the length 1 and points straight out. The dot product v · n is the length of v, times 1, times the cosine of the angle between the two. That is the part of v along n. If the 2 m/s make an angle of 60° with n, the cosine is 0.5, so the part is 1 m/s, and only half as much comes through.",
+    { kind: "pair", names: ["Straight out", "At a slant"], rough: "The patch is drawn much too large.",
+      left: { kind: "free", shows: "A small patch, seen from its edge. The water that came through it in one second stands on it as a straight column, 2 high", parts: [
+        { line: [[-0.4, 0], [0.4, 0], [0.4, 2], [-0.4, 2]], closed: true, fill: true, tone: "gold", weight: "none", name: "water" }, { arrow: [[0, 0], [0, 2]], is: 2, tone: "orange", name: "v" }, { text: "2 m/s", at: [1.05, 1.1], tone: "orange", name: "v" }, { line: [[-0.4, 0], [0.4, 0]], tone: "blue", weight: "thick", label: "dA", side: "below", name: "patch" }] },
+      right: { kind: "free", shows: "The same patch, but the water leaves it at 60 degrees from the arrow n that stands straight out. The column leans over and is only 1 high, half as high as before", points: { O: [0, 0], V: polar(2, 30), H: [0, 1], N: [0, 2.1] }, parts: [
+        { line: [[-0.4, 0], [0.4, 0], [0.4 + polar(2, 30)[0], 1], [polar(2, 30)[0] - 0.4, 1]], closed: true, fill: true, tone: "gold", weight: "none", name: "water" }, { arrow: "O N", tone: "ink", weight: "thin", name: "n" }, { text: "n", at: [-0.25, 1.8] }, { line: "H V", dash: true, tone: "purple", name: "part" }, { arrow: "O V", tone: "orange", label: "2 m/s", side: "below", name: "v" }, { arrow: "O H", tone: "purple", label: "1 m/s", side: "left", name: "part" }, { angle: "V O N", label: "60°" }, { line: [[-0.4, 0], [0.4, 0]], tone: "blue", weight: "thick", label: "dA", side: "below", name: "patch" }] } },
+    "What if the water comes out at a slant, as on the right? Then the column leans over, and less water stands on the patch. Only the part of v that points straight out counts. The other part runs along the patch and carries nothing through it. To pick out the right part, put an arrow n on the patch. It has the length 1 and points straight out. The dot product v · n is the length of v, times 1, times the cosine of the angle between the two. That is the part of v along n. If the 2 m/s make an angle of 60° with n, the cosine is 0.5, so the part is 1 m/s, the purple arrow, and only half as much comes through.",
     "The sign takes care of itself. Where water comes in, v points against n. Then the cosine is less than zero, and v · n is minus."),
   read("Flux, written down",
     "So the flow through a patch is the part of v along n, times the area dA of the patch. Add up all patches:",
     "flux out = ∫ v · n dA",
     "It is the same long S as before, but now the sum runs over the patches of a surface and not over the steps of a path. The last letters tell you which: ds is a step, dA is a patch.",
-    "Outflow counts as plus, inflow as minus, because n points out. For water the flux is in cubic meters each second. We think of water, but v may be any field of arrows in all that follows."),
+    { kind: "free", shows: "A bag in a stream, and three patches of its skin", alt: "A round bag in a stream that runs to the right. On three patches of its skin the thin arrow n points straight out of the bag, and the thick arrow of the water points to the right. On the left the water runs into the bag, against n, and that is marked minus. On the right it runs out, along with n, and that is marked plus. At the top it runs along the skin, at a right angle to n, and that is marked zero.", parts: [
+      { circle: [0, 0], r: 2, fill: true, dash: true, tone: "blue", name: "bag" },
+      ...([[150, "purple", "minus", 0.62, -0.42], [90, "blue", "zero", 0.95, 0.4], [30, "orange", "plus", 0.75, -0.42]] as [number, Tone, string, number, number][]).flatMap(([a, tone, sign, x, y]): Part[] => {
+        const [at, along] = [polar(2, a), polar(0.42, a + 90)];
+        return [
+          { arrow: [at, polar(3.15, a)], tone: "ink", weight: "thin", label: "n", side: a === 90 ? "left" : "above", name: "n" }, { arrow: [at, [at[0] + 1.3, at[1]]], tone, weight: "thick", name: "water" },
+          { line: [[at[0] - along[0], at[1] - along[1]], [at[0] + along[0], at[1] + along[1]]], tone: "ink", weight: "thick", name: "patch" }, { text: sign, at: [at[0] + x, at[1] + y], tone, name: "sign" },
+        ];
+      }),
+    ] },
+    "Outflow counts as plus, inflow as minus, because n points out. See it on the bag in the sketch. The thick arrows are the water, and it runs to the right everywhere. On the left it runs against n, so its v · n is minus. On the right it runs along with n, and that is plus. At the top it runs along the skin, square to n, and v · n is zero. For water the flux is in cubic meters each second. We think of water, but v may be any field of arrows in all that follows."),
   read("Heat that leaves a body",
     "For heat the flux has a clear meaning. Let h be the heat flow of the last lesson, in joules each second for each square meter. Then h · n dA is the heat that goes out through one patch in a second. So the flux of h is all the heat that leaves the body in a second.",
     "Heat is energy, and energy does not vanish. So if nothing inside makes heat, the heat Q in the body must go down by just as much:",
@@ -45,24 +115,42 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
     "The same line can be written for anything that is neither made nor lost: water, electric charge, energy."),
   ask("A closed bag lies in a steady river with no taps or drains in it. What is the total flow out through its surface?", 0, [["Zero", "Right. All that enters leaves again."], ["It depends on the shape of the bag", "The shape changes where the water crosses, not the total."], ["It is the speed of the river", "As much comes in at the front as goes out at the back."]]),
   number("Into a box flows 7 liters a second, and out flow 10. How strong is the tap inside, in liters a second?", 3, "L/s", "Out minus in.", "10 − 7 = 3."),
-  work("Cut the bag in two", ["We want to find the taps without adding up the whole skin. The idea is to cut the bag into pieces. Let us see what one cut does, with the numbers of the last question. Each second 7 liters come in on the left and 10 go out on the right. The tap that makes the other 3 sits in the left half. Now put a wall of net through the middle. Then each half has its own closed surface, and the new wall belongs to both."], [
-    ["Through the wall go 10 liters a second, from left to right", "The left half always holds the same amount of water. It gets 7 from outside and 3 from the tap, so 10 must move on."],
-    ["Left half: −7 + 10 = 3", "It takes in 7 through its outer skin, and that counts as minus. Through the wall 10 leave it, and that counts as plus. The answer 3 is its tap."],
-    ["Right half: −10 + 10 = 0", "The same 10 enter the right half through the wall, so here they count as minus. On the far side 10 go out. There is no tap in here.", "The right half has the same wall. With which sign does it count those 10 liters?"],
-    ["Together: −7 + 10 − 10 + 10 = 3", "Add the two fluxes. In the middle stand +10 and −10. That is the same water, counted once as leaving the one half and once as entering the other."],
-    ["What is left: −7 + 10 = 3", "The wall drops out. You have the flux of the whole bag, through its outer skin alone."],
+  work("Cut the bag in two", ["We want to find the taps without adding up the whole skin. The idea is to cut the bag into pieces. Let us see what one cut does, with the numbers of the last question. Each second 7 liters come in on the left and 10 go out on the right. The tap that makes the other 3 sits in the left half. Now put a wall of net through the middle. Then each half has its own closed surface, and the new wall belongs to both.", {
+    kind: "free", shows: "A bag with a wall down its middle", alt: "A bag with a wall down its middle. An arrow marked 7 goes into the left half from outside, and an arrow marked 10 comes out of the right half. In the left half is a tap, marked 3. One more arrow leads through the wall, from the left half into the right one.", parts: [
+      ...(["left", "right"] as const).flatMap((half): Part[] => {
+        const look = { line: half === "left" ? bow(3, 1.9, 90, 270) : bow(3, 1.9, -90, 90), tone: half === "left" ? "blue" : "gold", name: `${half} half, skin` } as const;
+        return [{ ...look, closed: true, fill: true, weight: "none" }, look];
+      }),
+      { line: [[0, -1.9], [0, 1.9]], tone: "ink", weight: "thick", name: "wall, left half, right half" },
+      { arrow: [[-4.4, 0], [-3, 0]], tone: "purple", label: "7", side: "above", name: "in, left half" }, { dot: [-1.7, 0.85], tone: "blue", size: 1.6, label: "tap 3", side: "below", name: "tap, left half" },
+      { arrow: [[-1, 0], [1, 0]], is: 10, tone: "orange", name: "through, left half, right half" }, { text: "10", at: [0.55, -0.45], tone: "orange", name: "through, left half, right half" }, { arrow: [[3, 0], [5, 0]], tone: "orange", label: "10", side: "above", name: "out, right half" },
+    ],
+  }], [
+    ["Through the wall go 10 liters a second, from left to right", "The left half always holds the same amount of water. It gets 7 from outside and 3 from the tap, so 10 must move on.", point("in", "tap", "+through")],
+    ["Left half: −7 + 10 = 3", "It takes in 7 through its outer skin, and that counts as minus. Through the wall 10 leave it, and that counts as plus. The answer 3 is its tap.", point("left half")],
+    ["Right half: −10 + 10 = 0", "The same 10 enter the right half through the wall, so here they count as minus. On the far side 10 go out. There is no tap in here.", "The right half has the same wall. With which sign does it count those 10 liters?", point("right half")],
+    ["Together: −7 + 10 − 10 + 10 = 3", "Add the two fluxes. In the middle stand +10 and −10. That is the same water, counted once as leaving the one half and once as entering the other.", point("through", "wall")],
+    ["What is left: −7 + 10 = 3", "The wall drops out. You have the flux of the whole bag, through its outer skin alone.", point("in", "out", "skin")],
   ], "We never used where the tap was, or the shape of the bag. What leaves one half through a wall enters the other half, so a wall inside always drops out."),
   read("Small pieces add up",
-    "Go on cutting, into as many tiny boxes as you like. Where two boxes touch, the flows cancel. Only the outside is left. So the sum of the little outflows inside equals the flow through the surface.",
-    "But the bag is round and the boxes are not. Along the skin they make a staircase. Does that spoil it? No. Between the steps and the skin there is a gap. What goes into the gap through the steps comes out of it through the skin, unless there is a tap in the gap itself.",
-    "Now make the boxes smaller, and the gap gets as thin as you like. In a ball 1 m wide, boxes of 1 cm leave a gap that holds about 6 percent of the ball. With boxes of 1 mm it is 0.6 percent, and so on down. There is no room in it for a tap worth counting, so what crosses the steps also crosses the skin.",
+    "Go on cutting, into as many tiny boxes as you like. Where two boxes touch, the flows cancel: the orange arrow leaves one box and enters the next. Only the outside is left. So the sum of the little outflows inside equals the flow through the surface.",
+    { kind: "free", shows: "A round bag cut into small square boxes", rough: "The boxes are drawn much too large.", alt: "A round bag, seen in a cut, filled with small square boxes. Along the skin the boxes make a staircase, and a thin gap is left between the steps and the skin. An arrow crosses the wall between two boxes in the middle.", parts: [
+      { circle: [0, 0], r: 5.5, fill: true, tone: "gold", name: "gap, skin" },
+      { line: [...columns.flatMap(({ x, high }): Place[] => [[x, high], [x + 1, high]]), ...[...columns].reverse().flatMap(({ x, high }): Place[] => [[x + 1, -high], [x, -high]])], closed: true, fill: true, tone: "blue", name: "boxes" },
+      ...columns.slice(1).map(({ x, high }, i): Part => ({ line: [[x, -Math.min(high, columns[i].high)], [x, Math.min(high, columns[i].high)]], tone: "blue", weight: "thin", name: "boxes" })),
+      ...[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((y): Part => ({ line: [[-columns.filter(({ high }) => high >= Math.abs(y)).length / 2, y], [columns.filter(({ high }) => high >= Math.abs(y)).length / 2, y]], tone: "blue", weight: "thin", name: "boxes" })),
+      { arrow: [[-0.65, 0.5], [0.65, 0.5]], tone: "orange", name: "flow" },
+    ] },
+    "But the bag is round and the boxes are not. Along the skin they make a staircase. Does that spoil it? No. Between the steps and the skin there is a gap, gold in the sketch. What goes into the gap through the steps comes out of it through the skin, unless there is a tap in the gap itself.",
+    "Now make the boxes smaller, and the gap gets as thin as you like. In a ball 1 m wide, boxes of 1 cm leave a gap that holds about 4.5 percent of the ball. With boxes of 1 mm it is 0.45 percent, and so on down. There is no room in it for a tap worth counting, so what crosses the steps also crosses the skin.",
     "All we need now is the outflow of one tiny box."),
   ask("Why do the flows between neighboring boxes cancel?", 2, [["They are too small to matter", "Each is small, but there are very many."], ["Water cannot cross between boxes", "It crosses freely."], ["What leaves one is exactly what enters the next", "Right. It is counted once as plus and once as minus."]]),
-  work("One box with numbers", ["Take a small box with edges of 0.1 m. Water runs through it to the right, and it gets faster on the way. At the left face it has 3 m/s, at the right face 3.2 m/s. Along the other four faces it only slides by, so nothing goes through them. How much more comes out than goes in?"], [
-    ["Each face: 0.1 × 0.1 = 0.01 square meters", "Speed times area is the flow, so we need the area first."],
-    ["Left face: 3 × 0.01 = 0.03 cubic meters a second, inward", "As outflow it counts −0.03."],
-    ["Right face: 3.2 × 0.01 = 0.032, outward", "It counts +0.032."],
-    ["Flux out: 0.032 − 0.03 = 0.002 cubic meters a second", "Nearly everything cancels. What is left comes only from the change of the speed, 0.2 m/s on the way across."],
+  work("One box with numbers", ["Take a small box with edges of 0.1 m. Water runs through it to the right, and it gets faster on the way. At the left face it has 3 m/s, at the right face 3.2 m/s. Along the other four faces it only slides by, so nothing goes through them. How much more comes out than goes in?",
+    { kind: "cube", show: "through", flow: { left: [-3, "3 m/s"], right: [3.2, "3.2 m/s"] }, sides: ["0.1 m", "0.1 m", "0.1 m"], alt: "A small box with edges of 0.1 m. Water comes in through the left face at 3 meters a second and leaves through the right face at 3.2 meters a second." }], [
+    ["Each face: 0.1 × 0.1 = 0.01 square meters", "Speed times area is the flow, so we need the area first.", point("sides")],
+    ["Left face: 3 × 0.01 = 0.03 cubic meters a second, inward", "As outflow it counts −0.03.", point("left")],
+    ["Right face: 3.2 × 0.01 = 0.032, outward", "It counts +0.032.", point("right")],
+    ["Flux out: 0.032 − 0.03 = 0.002 cubic meters a second", "Nearly everything cancels. What is left comes only from the change of the speed, 0.2 m/s on the way across.", point("left", "right")],
     ["For each cubic meter: 0.002 / 0.001 = 2", "A bigger box would have a bigger outflow. To get a number that belongs to the place and not to the box, divide by the volume. It is 0.1 × 0.1 × 0.1 = 0.001 cubic meters."],
     ["The slope of the speed: 0.2 / 0.1 = 2", "The speed grew by 0.2 over a distance of 0.1 m. That is the same 2.", "How much does the speed grow for each meter to the right?"],
   ], "The outflow for each unit of volume is the slope of the speed. Soon we see that this is no accident."),
@@ -70,12 +158,14 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
     "What does the 2 say? Out of each cubic meter come 2 cubic meters more than go in, each second. Cubic meters a second, for each cubic meter: the cubic meters cancel, and the unit is 1/s.",
     "If the number is zero, all that enters leaves again. If it is minus, more goes in than comes out, as around a drain.",
     "Our box had water that ran only to the right. In a real flow the arrows may point anywhere, up and back as well. So let us do the count once more, with letters, for any small box in any field."),
-  work("One tiny box", ["Take a box with edges Δx, Δy and Δz. The Δ stands for “a small piece of”. Call the three parts of the field vx, vy and vz.", "Look first at the two faces that stand across the x direction, left and right. Each has the area Δy Δz. Their arrows n point along x, so only vx counts there. The parts vy and vz run along these faces and carry nothing through."], [
-    ["Left face: outflow −vx Δy Δz", "Speed times area. Through the left face it flows in, so as outflow it is minus. (On each face vx also varies a little from corner to corner. Take the value in its middle. The error fades away as the box gets smaller.)"],
-    ["On the right the speed is vx + (∂vx/∂x) Δx", "The right face is a little farther along, and there vx has changed by its slope times the distance. The slope ∂vx/∂x says how much vx grows for each meter along x, while y and z stay as they are. In our box with numbers that was 3 + 2 × 0.1 = 3.2.", "The slope of vx along x is ∂vx/∂x. How large is vx on the right face?"],
-    ["Right face: outflow (vx + (∂vx/∂x) Δx) Δy Δz", "Again speed times area. Here it flows out, so it is plus."],
-    ["Add the two: (∂vx/∂x) Δx Δy Δz", "Multiply the bracket out. It gives vx Δy Δz, and (∂vx/∂x) Δx Δy Δz. The first cancels with the left face. The big parts cancel and only the change is left. It is the slope times the volume of the box, for that is Δx Δy Δz."],
-    ["The other faces: (∂vy/∂y) × volume and (∂vz/∂z) × volume", "The other two pairs of faces give the same with y and z. The faces across y have the area Δx Δz and lie Δy apart, and that makes the volume again. So do the faces across z."],
+  work("One tiny box", ["Take a box with edges Δx, Δy and Δz. The Δ stands for “a small piece of”. Call the three parts of the field vx, vy and vz.", { kind: "cube", show: "through", flow: { left: [-1, "vx"], right: [1.2, "vx + change"], front: [-0.6], back: [0.7], bottom: [-0.6], top: [0.7] }, sides: ["Δx", "Δy", "Δz"], alt: "A small box with the edges Δx to the right, Δy away from us and Δz upward. The flow comes in through the left face and goes out through the right face, where it has changed a little. The same goes for front and back, and for bottom and top.",
+      also: [{ line: [[1, -1, -1], [1, 1, -1], [1, 1, 1], [1, -1, 1]], closed: true, tone: "gold", weight: "thick", name: "face" }] },
+    "Look first at the two faces that stand across the x direction, left and right. Each has the area Δy Δz. The one with the gold edge is one of them. Their arrows n point along x, so only vx counts there. The parts vy and vz run along these faces and carry nothing through."], [
+    ["Left face: outflow −vx Δy Δz", "Speed times area. Through the left face it flows in, so as outflow it is minus. (On each face vx also varies a little from corner to corner. Take the value in its middle. The error fades away as the box gets smaller.)", point("left")],
+    ["On the right the speed is vx + (∂vx/∂x) Δx", "The right face is a little farther along, and there vx has changed by its slope times the distance. The slope ∂vx/∂x says how much vx grows for each meter along x, while y and z stay as they are. In our box with numbers that was 3 + 2 × 0.1 = 3.2.", "The slope of vx along x is ∂vx/∂x. How large is vx on the right face?", point("+right")],
+    ["Right face: outflow (vx + (∂vx/∂x) Δx) Δy Δz", "Again speed times area. Here it flows out, so it is plus.", point("right", "face")],
+    ["Add the two: (∂vx/∂x) Δx Δy Δz", "Multiply the bracket out. It gives vx Δy Δz, and (∂vx/∂x) Δx Δy Δz. The first cancels with the left face. The big parts cancel and only the change is left. It is the slope times the volume of the box, for that is Δx Δy Δz.", point("left", "right", "sides")],
+    ["The other faces: (∂vy/∂y) × volume and (∂vz/∂z) × volume", "The other two pairs of faces give the same with y and z. The faces across y have the area Δx Δz and lie Δy apart, and that makes the volume again. So do the faces across z.", point("+front", "+back", "+bottom", "+top")],
     ["flux out of the box = (∂vx/∂x + ∂vy/∂y + ∂vz/∂z) × volume", "Add up all three pairs, and take the volume out of the sum."],
   ], "Look at the bracket. It is the divergence ∇ · v from the last lesson. So now we know what it means: the divergence is the outflow from a tiny box, for each unit of its volume."),
   read("Going deeper: how good is one value for a whole face?",
@@ -86,31 +176,54 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
     "∫ v · n dA (over the surface) = ∫ ∇ · v dV (over the inside)",
     "dV is the volume of a tiny box. On the left you walk over the skin and add up patches. On the right you go through the inside and add up boxes.",
     "In words: the flow out through the skin is the sum of all sources inside. A drain has a divergence below zero and counts as minus. That is Gauss's theorem. It looks like deep mathematics, but it is only careful bookkeeping."),
-  work("Test it on a ball", ["Let us test it on a case where both sides can be worked out. Take the field v = (x, y, z). Its arrow at each point is just as long as the arrow from the center to that point, and points the same way. So it always points straight out from the center, and it is longer the farther out you are. The surface is a ball of radius R around the center."], [
+  work("Test it on a ball", ["Let us test it on a case where both sides can be worked out. Take the field v = (x, y, z). Its arrow at each point is just as long as the arrow from the center to that point, and points the same way. So it always points straight out from the center, and it is longer the farther out you are. The surface is a ball of radius R around the center.", {
+    kind: "free", shows: "A ball around a center, and arrows that all point straight away from the center", alt: "A ball of radius R around a center. All arrows point straight away from the center. An arrow that starts halfway out is half of R long, so it just reaches the skin. An arrow that starts on the skin is as long as R.", parts: [
+      { circle: [0, 0], r: 2, fill: true, tone: "blue", name: "ball, skin" },
+      ...[30, 90, 150, 210, 270, 330].map((a): Part => ({ arrow: [polar(1, a), polar(2, a)], tone: "gold", weight: "thin", name: "inside" })),
+      ...[0, 60, 120, 180, 240, 300].map((a): Part => ({ arrow: [polar(2, a), polar(4, a)], tone: "orange", name: "arrows on the skin", ...(a === 0 && { label: "R", side: "above" as const }) })),
+      { line: [[0, 0], polar(2, 180)], tone: "ink", weight: "thin", name: "radius" }, { text: "R", at: [-0.5, 0.27], name: "radius" }, { dot: [0, 0], name: "radius" },
+    ],
+  }], [
     ["The divergence is 1 + 1 + 1 = 3", "The first part of v is x. Go 1 m along x, and it grows by 1, so its slope along x is 1. The same goes for y and for z, and this is so everywhere."],
-    ["Inside: 3 × (4/3) π R³ = 4π R³", "The divergence is the same in every tiny box, so adding up the boxes is the same as multiplying by the whole volume. A ball has the volume (4/3) π R³."],
-    ["On the skin: v · n = R", "Every point of the skin is a distance R from the center, so the arrow there has the length R. It points straight out, just as n does, so all of it counts.", "How long is the arrow at a point on the skin, and how much of it points straight out?"],
-    ["Skin: R × 4π R² = 4π R³", "This is the same on every patch, so multiply by the whole area. The skin of a ball has the area 4π R²."],
+    ["Inside: 3 × (4/3) π R³ = 4π R³", "The divergence is the same in every tiny box, so adding up the boxes is the same as multiplying by the whole volume. A ball has the volume (4/3) π R³.", point("ball", "inside")],
+    ["On the skin: v · n = R", "Every point of the skin is a distance R from the center, so the arrow there has the length R. It points straight out, just as n does, so all of it counts.", "How long is the arrow at a point on the skin, and how much of it points straight out?", point("radius", "arrows on the skin")],
+    ["Skin: R × 4π R² = 4π R³", "This is the same on every patch, so multiply by the whole area. The skin of a ball has the area 4π R².", point("skin", "arrows on the skin")],
   ], "They agree: 4π R³ from the inside, and 4π R³ from the skin."),
   number("Air moves along x, and its speed in meters per second is 4 times x, so v = (4x, 0, 0). An open cube-shaped frame has edges 2 m long and reaches from x = 1 m to x = 3 m. What is the flux out of it?", 32, "m³/s", "Do it both ways. Skin: the flow out at x = 3 minus the flow in at x = 1. Inside: divergence times volume.", "Skin: at x = 3 the speed is 12, times an area of 4 is 48 out. At x = 1 it is 4, times 4 is 16 in. 48 − 16 = 32. Inside: the divergence is 4 and the volume is 8, so 4 × 8 = 32. There need not be a tap. Air can stretch, so here it may simply be getting thinner."),
   read("A heater in the ground",
     "Now use it. A small heater is buried deep in the ground and has been on for a long time. It gives off W joules each second. The temperatures no longer change. How strong is the flow of heat at a distance r?",
-    "Think of a ball of radius r around the heater. You may choose any closed surface you like, and a ball makes it easy. By symmetry the flow points straight outward and is equally strong all over the ball.",
-    "What does “by symmetry” mean? The ground is the same on every side of the heater. Turn the whole picture about the heater, and nothing has changed. So the flow cannot be stronger on one side of the ball than on another, for what would make it so? And it cannot lean to the left, since nothing there tells left from right."),
-  work("From the ball to the flow", ["We know what the heater gives off, W. We know that the flow h points straight out through the ball and has the same strength all over it. That is enough."], [
-    ["Heat out through the ball = W", "Nothing inside it is warming up any more, so dQ/dt is zero. Then all the heat that is made must go out through the skin."],
-    ["Flux = h × 4π r²", "The flow goes straight through every patch and is the same on all of them. So multiply it by the whole area, and the skin of a ball of radius r has 4π r²."],
-    ["h × 4π r² = W", "These are two ways to write the same flux."],
+    { kind: "free", shows: "A ball around a heater", alt: "A heater in the middle of a ball of radius r that one only thinks of. The heat flow h points straight out through the ball, equally strong on all sides. One dotted arrow leans to the side, with a question mark.", parts: [
+      { circle: [0, 0], r: 2, fill: true, tone: "blue", name: "ball" }, { line: bow(2, 0.6, 0, 180), dash: true, tone: "blue", weight: "thin", name: "ball" }, { line: bow(2, 0.6, 180, 360), tone: "blue", weight: "thin", name: "ball" },
+      ...[15, 45, 75, 105, 135, 165, 195, 225, 255, 285, 315, 345].map((a): Part => ({ arrow: [polar(1.96, a), polar(3.1, a)], tone: "orange", name: "h", ...(a === 15 && { label: "h", side: "right" as const }) })),
+      { arrow: [polar(1.96, 105), [polar(1.96, 105)[0] - 1.05, polar(1.96, 105)[1] + 0.45]], dash: true, tone: "purple", weight: "thin", label: "?", side: "left", name: "leaning" },
+      { line: [[0, 0], polar(2, 128)], weight: "thin", name: "r" }, { text: "r", at: [-1, 0.86], name: "r" }, { thing: "flame", at: [0, -0.3], size: 0.75, name: "heater" },
+    ] },
+    "Think of a ball of radius r around the heater. You may choose any closed surface, and a ball makes it easy. By symmetry the flow points straight outward and is equally strong all over the ball.",
+    "What does “by symmetry” mean? The ground is the same on every side of the heater. Turn the whole picture about the heater, and nothing has changed. So the flow cannot be stronger on one side of the ball than on another, for what would make it so? And it cannot lean to the left, like the dotted arrow, since nothing there tells left from right."),
+  work("From the ball to the flow", ["We know what the heater gives off, W. We know that the flow h points straight out through the ball and has the same strength all over it. That is enough.", {
+    kind: "free", shows: "Two balls around the heater", alt: "The heater from the last sketch in the middle of a ball of radius r. The arrows h point straight out through it. Around it is a second ball, twice as wide. The arrows on its skin are only a quarter as long.", parts: [
+      { circle: [0, 0], r: 2.4, dash: true, tone: "purple", name: "far" }, { circle: [0, 0], r: 1.2, fill: true, tone: "blue", name: "ball" },
+      ...[30, 90, 150, 210, 270, 330].map((a): Part => ({ arrow: [polar(1.2, a), polar(2.2, a)], tone: "orange", name: "h", ...(a === 30 && { label: "h", side: "above" as const }) })),
+      ...[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a): Part => ({ arrow: [polar(2.4, a), polar(2.65, a)], tone: "purple", name: "far" })),
+      { line: [[0, 0], polar(1.2, 180)], weight: "thin", label: "r", side: "above", name: "r" }, { line: [[0, 0], polar(2.4, 315)], tone: "purple", weight: "thin", name: "far" }, { text: "2 r", at: [0.85, -1.42], tone: "purple", name: "far" }, { thing: "flame", at: [0, -0.2], size: 0.55, name: "heater" },
+    ],
+  }], [
+    ["Heat out through the ball = W", "Nothing inside it is warming up any more, so dQ/dt is zero. Then all the heat that is made must go out through the skin.", point("heater", "ball")],
+    ["Flux = h × 4π r²", "The flow goes straight through every patch and is the same on all of them. So multiply it by the whole area, and the skin of a ball of radius r has 4π r².", point("h", "ball", "r")],
+    ["h × 4π r² = W", "These are two ways to write the same flux.", point("h", "ball", "heater")],
     ["h = W / (4π r²)", "Divide both sides by the area."],
-    ["At 2 r: h is a quarter", "The square of 2 is 4. A ball twice as wide has 4 times the skin, and the same heat is spread over it.", "What happens to h if you go twice as far away?"],
+    ["At 2 r: h is a quarter", "The square of 2 is 4. A ball twice as wide has 4 times the skin, and the same heat is spread over it. So the purple arrows are only a quarter as long.", "What happens to h if you go twice as far away?", point("+far", "h")],
   ], "Double the distance, a quarter of the flow."),
   number("The heater gives off 10 watts. How much heat flows through each square meter at a distance of 0.5 m, in watts?", 3.18, "W/m²", "The area of a ball of radius r is 4π r². With r = 0.5 that is 3.14 square meters.", "10 ÷ 3.14 = 3.18 watts on each square meter."),
-  work("How warm is the ground?", ["We have the flow. What about the temperature? The last lesson gave us the link between the two: h = −κ ∇T, where κ says how well the ground conducts. Heat flows down the slope of the temperature. Here it flows straight out, so all we need is the slope of T as you go outward."], [
+  work("How warm is the ground?", ["We have the flow. What about the temperature? The last lesson gave us the link between the two: h = −κ ∇T, where κ says how well the ground conducts. Heat flows down the slope of the temperature. Here it flows straight out, so all we need is the slope of T as you go outward.", {
+    kind: "curves", x: [0, 5], y: [0, 2.3], names: ["r", "T"], curves: [{ of: "1/x", label: "1/r", name: "curve" }], marks: [{ x: 2, name: "place", drop: ["2", "0.5"] }], alt: "The temperature T, upward, against the distance r from the heater, which sits at the left end. The curve 1/r is high close to the heater and gets flatter and flatter farther out. At r = 2 it has the height 0.5, and a straight line that touches it there falls by 1 while it goes 4 to the right.",
+    also: [{ line: [[0, 1], [4, 0]], tone: "blue", name: "touching" }, { thing: "flame", at: [0, 0], size: 0.7, name: "heater" }],
+  }], [
     ["−κ × slope of T = W / (4π r²)", "The left side is h by the law of the last lesson. The right side is h from the ball."],
     ["The slope of T is −W / (4π κ r²)", "Divide both sides by −κ. The minus sign says that it gets colder as you go out. W, 4π and κ are fixed numbers, so what we need is a curve that falls the way −1/r² says."],
-    ["Try 1/r. At r = 2 its slope is −0.25", "At r = 2 we have 1/r = 0.5. At r = 2.01 it is 0.49751. It fell by 0.00249 over a step of 0.01, and that is 0.249 for each unit of distance. And 1/r² is 1/4 = 0.25 there. It fits.", "Which curve has the slope −1/r²? Can you think of one to try?"],
+    ["Try 1/r. At r = 2 its slope is −0.25", "At r = 2 we have 1/r = 0.5. At r = 2.01 it is 0.49751. It fell by 0.00249 over a step of 0.01, and that is 0.249 for each unit of distance. And 1/r² is 1/4 = 0.25 there. It fits. The blue line, which touches the curve there, has the same slope: it falls by 1 on a way of 4.", "Which curve has the slope −1/r²? Can you think of one to try?", point("+curve", "+place", "+touching")],
     ["For any r: 1/r − 1/(r + dr) = dr / (r (r + dr))", "Take a tiny step dr. Bring the two fractions to the same bottom, r (r + dr). On top is left r + dr − r = dr. Down there the tiny dr hardly counts, so the drop is dr/r². Divide it by the step dr. It is a drop, so the slope of 1/r is −1/r²."],
-    ["T = W / (4π κ r) + the temperature far away", "So W/(4π κ) times 1/r has just the slope we need. You may add a fixed number to it, since that changes no slope. Far away 1/r is zero and only this number is left, so it is the temperature there."],
+    ["T = W / (4π κ r) + the temperature far away", "So W/(4π κ) times 1/r has just the slope we need. You may add a fixed number to it, since that changes no slope. Far away 1/r is zero and only this number is left, so it is the temperature there.", point("curve", "heater")],
     ["With 10 watts and κ = 1, at 0.5 m: 10 / (4π × 1 × 0.5) = 1.6 degrees", "κ = 1 is about right for soil, in watts for each meter and degree. 4π × 0.5 is 6.28, and 10 divided by that is 1.6."],
   ], "The ground is warmer than far away by W / (4π κ r). Twice as far from the heater, you find half of the extra warmth, but only a quarter of the flow."),
   read("The same problem twice",
@@ -141,14 +254,33 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
     "Here it is again, in one line:",
     "C ∂T/∂t = κ ∇ · ∇T, or ∂T/∂t = D ∇²T, with D = κ / C",
     "This is the diffusion equation. What does the equation say? On the left is how fast a place warms up. On the right, ∇²T compares a point with its neighbors, as we saw at the end of the last lesson. It is plus if they are warmer on average than the point itself, and minus if they are colder. So a place warms up if its neighbors are warmer on average, and it cools down if they are colder.",
+    { kind: "curves", x: [0, 7], y: [0, 1.15], names: ["place", "T"], curves: [{ of: "exp(-(x-3)^2/2)", tone: "orange", name: "T now" }], alt: "The temperature along a rod with a warm spot in the middle. A dotted line joins the two neighbors of the hottest place. The middle of the line lies below the curve, and an arrow leads from the place down to it, marked: cools. Out on the side a dotted line joins the two neighbors of another place. There the middle of the line lies above the curve, and the arrow leads up, marked: warms.",
+      also: ([[3, "cools", 0, -0.09], [5.3, "warms", 0.6, 0.09]] as [number, string, number, number][]).flatMap(([at, what, x, y]): Part[] => {
+        const T = (place: number) => Math.exp((-(place - 3) * (place - 3)) / 2), reach = 1, mean = (T(at - reach) + T(at + reach)) / 2;
+        return [
+          { line: [[at - reach, T(at - reach)], [at + reach, T(at + reach)]], dash: true, tone: "ink", name: "average" }, { dot: [at - reach, T(at - reach)], tone: "blue", name: "neighbors" }, { dot: [at + reach, T(at + reach)], tone: "blue", name: "neighbors" },
+          { arrow: [[at, T(at)], [at, mean]], tone: "purple", name: what }, { dot: [at, T(at)], name: "place" }, { text: what, at: [at + x, mean + y], tone: "purple", name: what },
+        ];
+      }) },
+    "In the sketch the dotted line joins the two neighbors of a place, the blue dots. The middle of the line is their average. At the top of a warm spot the average lies below the place, so the place cools. Out on the side it lies above, so the place warms up.",
     "The number D says how quickly differences even out. A large κ helps, since heat gets through easily. A large C holds it back, since every degree costs more heat. For copper D is about 1.2 square centimeters a second, for steel about 0.14. Steel needs about as much heat as copper to get warm, but it conducts eight times less well."),
   read("Not only heat",
     "We used only bookkeeping and the rule that things flow from much to little. So the same equation holds for ink in still water, the smell of a flower in still air, and neutrons wandering through graphite, as long as few of them get swallowed.",
     "Take the ink. None of it gets lost, so in each tiny box it goes down where more flows out than in. And it wanders from much to little, faster where the difference is steeper. Those are our two facts. Neutrons that get swallowed vanish without having flowed out, so the books do not balance. If they are many, the equation needs one more piece, which counts the losses."),
   graph("A hot spot on a rod", "One spot on a long rod has been heated with a flame. The rod is well wrapped, so no heat escapes to the air. Guess first: when the top sinks, what do the sides do? Let time run. Then change the material: D is about 0.14 for steel and 1.2 for copper.", "heatspot", "The top sinks and the sides fill in. The area under the curve stays the same, because no heat is lost, only spread. It goes fast at first and then ever more slowly. Where the curve bends down, as at the top, the rod cools. Where it bends up, out on the sides, it warms."),
-  work("Draw the spot three times wider", ["How long does heat need to get somewhere? The equation tells you, without solving it. Take any picture of a spreading spot and draw it 3 times wider, with the same height. What does the equation say about the wide one?"], [
-    ["A fall of 6 degrees over 1 cm becomes 6 degrees over 3 cm", "The heights stay, the distances grow. The slope was 6 degrees per cm, and now it is 2. Every slope is now 3 times gentler."],
-    ["The slope of the slope: from 6 per cm to 2/3 per cm", "Say the curve levels off after that fall, so that its slope goes from 6 to 0 within 1 cm. In the wide picture it goes from 2 to 0 within 3 cm, and that is 2/3 for each cm. A third of the change, over three times the distance: the slope of the slope is 9 times gentler.", "The slope is 3 times smaller, and it changes over 3 times the distance. What does that do to the slope of the slope?"],
+  work("Draw the spot three times wider", ["How long does heat need to get somewhere? The equation tells you, without solving it. Take any picture of a spreading spot and draw it 3 times wider, with the same height. What does the equation say about the wide one? The sketch shows the right half of both, the narrow one in orange.", {
+    kind: "curves", x: [0, 9.6], y: [0, 12.6], names: ["cm", "T"], alt: "The right halves of two hot spots, equally high. The narrow one falls by 6 degrees over 1 cm and then levels off within 1 cm. The wide one falls by the same 6 degrees over 3 cm and then levels off within 3 cm.",
+    curves: [
+      { of: "12 - 3 x^2", from: 0, to: 1, tone: "orange", name: "narrow" }, { of: "15 - 6 x", from: 1, to: 2, tone: "orange", name: "narrow, falls" }, { of: "3 (3 - x)^2", from: 2, to: 3, tone: "orange", name: "narrow, levels off" },
+      { of: "12 - x^2 / 3", from: 0, to: 3, tone: "blue", name: "wide" }, { of: "15 - 2 x", from: 3, to: 6, tone: "blue", name: "wide, falls" }, { of: "(9 - x)^2 / 3", from: 6, to: 9, tone: "blue", name: "wide, levels off" },
+    ],
+    also: [
+      { line: [[1, 9], [1, 3]], tone: "ink", weight: "thin", label: "6°", side: "left", name: "narrow, falls" }, { line: [[1, 3], [2, 3]], tone: "ink", weight: "thin", label: "1 cm", side: "below", name: "narrow, falls" },
+      { line: [[3, 9], [3, 3]], tone: "ink", weight: "thin", label: "6°", side: "left", name: "wide, falls" }, { line: [[3, 3], [6, 3]], tone: "ink", weight: "thin", label: "3 cm", side: "below", name: "wide, falls" },
+    ],
+  }], [
+    ["A fall of 6 degrees over 1 cm becomes 6 degrees over 3 cm", "The heights stay, the distances grow. The slope was 6 degrees per cm, and now it is 2. Every slope is now 3 times gentler.", point("falls")],
+    ["The slope of the slope: from 6 per cm to 2/3 per cm", "Say the curve levels off after that fall, so that its slope goes from 6 to 0 within 1 cm. In the wide picture it goes from 2 to 0 within 3 cm, and that is 2/3 for each cm. A third of the change, over three times the distance: the slope of the slope is 9 times gentler.", "The slope is 3 times smaller, and it changes over 3 times the distance. What does that do to the slope of the slope?", point("levels off")],
     ["∇²T is 9 times smaller everywhere", "∇²T is made of slopes of slopes, and nothing else."],
     ["∂T/∂t is 9 times smaller everywhere", "By the equation, ∂T/∂t is D times ∇²T. So each degree of change takes 9 times as long, and everything happens 9 times more slowly."],
     ["3 times as far takes 3 × 3 = 9 times as long", "A moment later the wide spot is still the narrow one drawn 3 times wider, so the same is true again. It is the same film, only larger and slower. With 2 in place of 3 you get 4 times as long, with 10 you get 100 times."],
@@ -165,72 +297,111 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
   number("A sudden change of temperature needs about 1 minute to be felt through a slab of stone 1 cm thick. How many minutes does it need for a slab of the same stone 3 cm thick?", 9, "min", "The time grows with the distance squared.", "3² = 9 minutes. Twice as thick, four times as slow. This is why a big roast takes so much longer than a small one, and why thick cellar walls hardly notice a hot day."),
   ask("In a wall the temperature falls in a straight line from 20° on one side to 0° on the other, and heat runs through it all the time. How does the temperature in the middle change?", 1, [["It falls, because heat is leaving", "Heat leaves on the cold side, but as much arrives from the warm side."], ["It stays the same", "Right. On a straight line each point is just the average of its neighbors, so ∇²T is zero. What flows in flows out."], ["It rises, because heat is arriving", "It arrives, but it leaves again at the same rate."]]),
   read("Is it going around?",
-    "Now the other question. Bend a thin wire into a closed ring, thread light beads on it all the way around, and hold it under water. The water drags each bead along the wire. In some places it drags them forward, in others back. Do the beads, taken together, start to go around? In a whirlpool they do. In a smooth, even stream they do not: as much drags them one way as the other.",
+    "Now the other question. Bend a thin wire into a closed ring, thread light beads on it all the way around, and hold it under water. The water drags each bead along the wire. In some places it drags them forward, in others back. Do the beads, taken together, start to go around? In a whirlpool they do. In a smooth, even stream they do not: at the top of the ring the water drags them one way around, and at the bottom just as hard the other way.",
+    { kind: "pair", names: ["A whirlpool", "An even stream"], alt: "Two rings with beads on them, in water. In the first the water runs around with the ring on all sides. In the second it runs straight to the right everywhere: at the top that is with the clock around the ring, at the bottom against the clock.",
+      left: { kind: "free", shows: "A ring in a whirlpool", parts: [{ circle: [0, 0], r: 1, tone: "quiet", weight: "thick", name: "ring" }, ...ringOfBeads, ...[20, 110, 200, 290].map((a): Part => ({ arc: [0, 0], r: 1.42, from: a, to: a + 62, tip: true, tone: "orange", name: "water" }))] },
+      right: { kind: "free", shows: "A ring in an even stream", parts: [{ circle: [0, 0], r: 1, tone: "quiet", weight: "thick", name: "ring" }, ...ringOfBeads, ...[1.42, 0.5, -0.5, -1.42].map((y): Part => ({ arrow: [[-0.75, y], [0.75, y]], tone: "orange", weight: "thin", name: "water" }))] } },
     "Written down it looks like the sum along a path, but the path comes back to its start:",
     "circulation = ∫ v · ds (once around the loop)",
     "At each step take the part of v along the step, times the length of the step. With you counts as plus, against you as minus, and across your step counts nothing. For a flow of water the result is in square meters a second, a speed times a length."),
   read("A test for a hill",
     "If v is a gradient, the result is zero, because you end at the height where you began. That is our first fact: the sum along a path is ψ(end) − ψ(start). On a closed loop the two are the same number.",
     "So circulation is a test. If you find even one loop where it is not zero, the field has no hill behind it: it is not the slope of anything.",
+    { kind: "free", shows: "A loop in the river", alt: "The river from above, with a closed loop in it. The way straight out from the bank is marked 0. The way of 10 meters down the middle, along with the water, is marked 20. The way straight back is marked 0, and so is the way home along the bank.", points: { A: [0, 0], B: [10, 0], C: [0, 5], D: [10, 5] }, parts: [
+      ...river, { arrow: "A C", tone: "orange", weight: "thick", label: "0", side: "left", name: "loop" }, { arrow: "C D", tone: "orange", weight: "thick", label: "20", side: "below", name: "loop" }, { arrow: "D B", tone: "orange", weight: "thick", label: "0", side: "right", name: "loop" }, { arrow: "B A", tone: "orange", weight: "thick", label: "0", side: "above", name: "loop" },
+    ] },
     "Take the river again, with 2 m/s in the middle and still water along the bank. Go straight out to the middle, 10 m down the middle, straight back, and home along the bank. You collect 0 + 20 + 0 + 0 = 20. That is not zero, so this river has no hill behind it."),
   read("Cut the loop in two",
-    "Small pieces add up here too. Stretch a sheet over the loop and cut it in two with a line. Go around both halves in the same sense.",
-    "Picture a rectangle on a page, cut by a line down its middle, and go around both halves against the clock. The middle line is the right side of the left half, so there you walk up it. And it is the left side of the right half, so there you walk down it. That is once forward and once back. If you collect 5 on the way up, you collect −5 on the way down, and it drops out.",
-    "All the other pieces together are the outer edge, once around. The two circulations add up to that of the whole loop.",
+    "Small pieces add up here too. Stretch a sheet over the loop and cut it in two with a line. Go around both halves in the same sense, as the arrows do in the sketch.",
+    { kind: "loop", cells: [2, 1], show: [], also: [{ text: "5", at: [1.17, 0.85], tone: "quiet", name: "shared" }, { text: "−5", at: [2.26, 0.85], tone: "quiet", name: "shared" }] },
+    "Look at the middle line. It is the right side of the left half, so there you walk up it. And it is the left side of the right half, so there you walk down it. That is once forward and once back, the two gray arrows. If you collect 5 on the way up, you collect −5 on the way down, and it drops out.",
+    "All the other pieces, the gold arrows, together are the outer edge, once around. The two circulations add up to that of the whole loop.",
     "Go on cutting, into tiny squares. All we need now is the circulation around one of them."),
-  work("One square with numbers", ["A small square has edges of 0.1 m. Let x run to the right and y up the page. We measure the water along each edge. Along the bottom it runs to the right at 1 m/s, and along the top to the right at 0.9 m/s. Up the page it runs at 2 m/s on the left side, and at 2.3 m/s on the right side. Walk around against the clock."], [
-    ["Bottom, to the right: 1 × 0.1 = 0.1", "You walk with the water. Speed along the step, times the length of the step."],
-    ["Top, back to the left: −0.9 × 0.1 = −0.09", "Now you walk against the water, so it is minus.", "Along the top you walk to the left, and the water runs to the right. Plus or minus?"],
-    ["Right side, up: 2.3 × 0.1 = 0.23. Left side, down: −2 × 0.1 = −0.2", "On the right you walk with the water, on the left against it."],
-    ["Once around: 0.1 − 0.09 + 0.23 − 0.2 = 0.04", "Bottom and top leave 0.01. Right and left leave 0.03. Only the differences between opposite sides are left."],
+  work("One square with numbers", ["A small square has edges of 0.1 m. Let x run to the right and y up the page. We measure the water along each edge. Along the bottom it runs to the right at 1 m/s, and along the top to the right at 0.9 m/s. Up the page it runs at 2 m/s on the left side, and at 2.3 m/s on the right side. The straight arrows in the sketch are the water. Walk around against the clock.", {
+    kind: "loop", flow: [1, 2.3, -0.9, -2], labels: { bottom: "1 m/s", right: "2.3 m/s", top: "0.9 m/s", left: "2 m/s" }, alt: "A small square. Along the bottom the water runs to the right at 1 meter a second, along the top to the right at 0.9. On the left side it runs up at 2, on the right side up at 2.3. One walks around against the clock.",
+    also: [{ arc: [1.5, 1.5], r: 0.85, from: -70, to: 215, tip: true, tone: "gold", name: "walk" }, { text: "your\nwalk", at: [1.5, 1.5], tone: "gold", name: "walk" }],
+  }], [
+    ["Bottom, to the right: 1 × 0.1 = 0.1", "You walk with the water, so its arrow is orange. Speed along the step, times the length of the step.", point("bottom", "walk")],
+    ["Top, back to the left: −0.9 × 0.1 = −0.09", "Now you walk against the water, so its arrow is purple, and it counts as minus.", "Along the top you walk to the left, and the water runs to the right. Plus or minus?", point("top", "walk")],
+    ["Right side, up: 2.3 × 0.1 = 0.23. Left side, down: −2 × 0.1 = −0.2", "On the right you walk with the water, on the left against it.", point("right", "left", "walk")],
+    ["Once around: 0.1 − 0.09 + 0.23 − 0.2 = 0.04", "Bottom and top leave 0.01. Right and left leave 0.03. Only the differences between opposite sides are left.", point("bottom", "top", "right", "left")],
     ["For each unit of area: 0.04 / 0.01 = 4", "The square has the area 0.1 × 0.1 = 0.01 square meters. As with the box, we divide by the size to get a number that belongs to the place."],
     ["The slopes: 3 − (−1) = 4", "The upward speed grows by 0.3 over 0.1 m to the right, so its slope along x is 3. The speed to the right falls by 0.1 over 0.1 m up the page, so its slope along y is −1. The first minus the second is 4."],
   ], "So the going around, for each unit of area, is one slope minus another."),
   read("Why one slope counts as minus",
-    "Think of the paddle wheel of the last lesson. If the upward speed grows toward the right, the water pushes the right side up harder than the left. That turns the wheel against the clock, the way we walk. So the slope of vy along x counts as plus.",
-    "If the speed to the right grows up the page, the water pushes the top harder than the bottom. That turns the wheel with the clock, against our walk. So the slope of vx along y counts as minus.",
+    "Think of the paddle wheel of the last lesson. If the upward speed grows toward the right, as in the left picture, the water pushes the right side up harder than the left. That turns the wheel against the clock, the way we walk. So the slope of vy along x counts as plus.",
+    { kind: "pair", names: ["Faster on the right", "Faster at the top"], alt: "Two paddle wheels in water. In the first the water runs up the page, faster on the right, and the wheel turns against the clock. In the second it runs to the right, faster at the top, and the wheel turns with the clock.",
+      left: { kind: "free", shows: "A paddle wheel that turns against the clock", parts: [...[-1.75, -1.15, 1.15, 1.75].map((x): Part => ({ arrow: [[x, -0.7 - 0.3 * x], [x, 0.7 + 0.3 * x]], tone: "blue", name: "water" })), ...paddles, { arc: [0, 0], r: 0.85, from: 40, to: 140, tip: true, tone: "orange", weight: "normal", name: "turning" }] },
+      right: { kind: "free", shows: "A paddle wheel that turns with the clock", parts: [...[-1.75, -1.15, 1.15, 1.75].map((y): Part => ({ arrow: [[-0.7 - 0.3 * y, y], [0.7 + 0.3 * y, y]], tone: "blue", name: "water" })), ...paddles, { arc: [0, 0], r: 0.85, from: 140, to: 40, tip: true, tone: "orange", weight: "normal", name: "turning" }] } },
+    "If the speed to the right grows up the page, as in the right picture, the water pushes the top harder than the bottom. That turns the wheel with the clock, against our walk. So the slope of vx along y counts as minus.",
     "In our square the speed to the right falls on the way up, so it helps to turn the wheel our way. That is why −(−1) adds 1. Now the same walk with letters."),
-  work("Around one tiny square", ["Let the square lie flat, with edges Δx and Δy. Walk around it against the clock: along the bottom to the right, up the right side, back along the top, down the left side. Bottom and top first. There you walk along x, so only the part vx lies along your steps."], [
-    ["Bottom: vx Δx", "The part of v along your steps, times the length. On the bottom you collect vx Δx."],
-    ["At the top the speed is vx + (∂vx/∂y) Δy", "vx is a little different there, because y is larger by Δy. The change is slope times distance."],
-    ["Top: −(vx + (∂vx/∂y) Δy) Δx", "On the top you walk the other way, and that is where the minus sign in front comes from."],
-    ["Bottom and top together: −(∂vx/∂y) Δx Δy", "Multiply the bracket out. The piece −vx Δx cancels with the bottom, and only the change is left."],
-    ["Right side, going up: (vy + (∂vy/∂x) Δx) Δy. Left side, coming down: −vy Δy", "Right and left go the same way. Now you walk along y, so only vy counts. On the right side x is larger by Δx. On the left side x has its old value, and you walk against y."],
-    ["Right and left together: (∂vy/∂x) Δx Δy", "The two vy Δy cancel, and again only the change is left.", "What is left when you add the right side and the left side?"],
-    ["circulation around the square = (∂vy/∂x − ∂vx/∂y) × area", "Add the two pairs. Δx Δy is the area of the square, and both have it."],
+  work("Around one tiny square", ["Let the square lie flat, with edges Δx and Δy. Walk around it against the clock, as the arrows do. Bottom and top first. There you walk along x, so only the part vx lies along your steps.", {
+    kind: "loop", labels: { bottom: "vx", right: "vy + change", top: "", left: "vy" }, alt: "A small square with the edges Δx and Δy. One walks around it against the clock. On the bottom vx counts, on the top vx with a small change. On the left side vy counts, on the right side vy with a small change.",
+    also: [{ text: "vx + change", at: [2.2, 3.27], tone: "orange", name: "top" }, { text: "Δx", at: [1.5, 0.3], name: "Δx" }, { text: "Δy", at: [2.68, 1.5], name: "Δy" }],
+  }], [
+    ["Bottom: vx Δx", "The part of v along your steps, times the length. On the bottom you collect vx Δx.", point("bottom", "Δx")],
+    ["At the top the speed is vx + (∂vx/∂y) Δy", "vx is a little different there, because y is larger by Δy. The change is slope times distance.", point("top", "Δy")],
+    ["Top: −(vx + (∂vx/∂y) Δy) Δx", "On the top you walk the other way, and that is where the minus sign in front comes from.", point("top", "Δx")],
+    ["Bottom and top together: −(∂vx/∂y) Δx Δy", "Multiply the bracket out. The piece −vx Δx cancels with the bottom, and only the change is left.", point("bottom", "top")],
+    ["Right side, going up: (vy + (∂vy/∂x) Δx) Δy. Left side, coming down: −vy Δy", "Right and left go the same way. Now you walk along y, so only vy counts. On the right side x is larger by Δx. On the left side x has its old value, and you walk against y.", point("right", "left", "Δx", "Δy")],
+    ["Right and left together: (∂vy/∂x) Δx Δy", "The two vy Δy cancel, and again only the change is left.", "What is left when you add the right side and the left side?", point("right", "left")],
+    ["circulation around the square = (∂vy/∂x − ∂vx/∂y) × area", "Add the two pairs. Δx Δy is the area of the square, and both have it.", point("bottom", "right", "top", "left", "Δx", "Δy")],
   ], "The bracket is the part of the curl ∇ × v that stands straight up from the square. And that is what the curl means: the circulation around a tiny loop, for each unit of its area."),
   read("A tilted square",
-    "Our square lay flat. If the square is tilted, take the part of the curl along its upright n. That is the arrow of length 1 that stands straight up from the square. So the circulation around it is (∇ × v) · n, times its area.",
+    "Our square lay flat. If the square is tilted, take the part of the curl along its upright n. That is the arrow of length 1 that stands straight up from the square. In the sketch this part is purple. So the circulation around it is (∇ × v) · n, times its area.",
+    { kind: "free", shows: "A tilted square in space", alt: "A square in space that leans by 40 degrees. The arrow n stands square on it. The arrow of the curl, ∇ × v, points straight up, 40 degrees away from n. A dotted line leads from its tip to the line of n, at a right angle, and cuts off the part of the curl along n. One walks around the square the way the fingers of the right hand curl when the thumb points along n.",
+      view: { turn: 14, lift: 24 }, points: { O: [0, 0, 0], N: tilted(0, 0, 2.6), C: [0, 0, 2.9], F: tilted(0, 0, 2.9 * Math.cos((40 * Math.PI) / 180)), P: tilted(-1.2, -1.2, 0), Q: tilted(1.2, -1.2, 0), R: tilted(1.2, 1.2, 0), S: tilted(-1.2, 1.2, 0) }, parts: [
+        { line: "P Q R S", closed: true, fill: true, tone: "blue", name: "square" }, { arrow: "P P~Q:0.65", tone: "blue", weight: "thin", name: "walk" }, { arrow: "Q Q~R:0.65", tone: "blue", weight: "thin", name: "walk" }, { arrow: "R R~S:0.65", tone: "blue", weight: "thin", name: "walk" }, { arrow: "S S~P:0.65", tone: "blue", weight: "thin", name: "walk" },
+        { line: "C F", dash: true, tone: "purple", name: "part" }, { angle: "O F C" }, { arrow: "O N", weight: "thin", label: "n", side: "right" }, { line: "O F", tone: "purple", weight: "thick", name: "part" }, { arrow: "O C", tone: "orange", label: "∇ × v", side: "left" },
+      ] },
     "Why are we allowed to say that? Nobody told us how to lay our axes. So you may turn your axes until the square lies flat, and do the same sum. It gives you the part of the curl along the new upright axis, and that axis is n. And the curl is a real arrow, the same for any axes. So this is the part along n of the very same arrow that everybody else finds.",
     "Hold a small ring in the water and turn it. When n points along the arrow of the curl, you find the most circulation. When n is at a right angle to that arrow, you find none."),
   number("Water flows along y, and its speed in meters per second is 3 times x, so v = (0, 3x, 0). Walk against the clock around a small square that reaches from x = 1 m to x = 1.1 m, and is 0.1 m long in the y direction too. What is the circulation?", 0.03, "m²/s", "Do it both ways. Edge: what you collect going up the right side, minus what you lose coming down the left side. Inside: curl times area.", "Edge: up the right side the speed is 3.3, times 0.1 m is 0.33. Down the left side you walk against 3, so −0.30. Bottom and top lie across the flow and give nothing. Together 0.03. Inside: the curl is 3 and the area is 0.01, so 3 × 0.01 = 0.03. All of the water runs straight ahead, and still there is circulation, because one side is faster than the other."),
   read("Stokes's theorem",
-    "Add up all the squares. All the inner lines cancel, and the loop at the edge is left. Each square gives (∇ × v) · n times its little area dA. So:",
+    { kind: "loop", cells: [3, 2], show: [] },
+    "Add up all the squares. All the inner lines cancel, the gray arrows, and the loop at the edge is left. Each square gives (∇ × v) · n times its little area dA. So:",
     "∫ v · ds (around the loop) = ∫ (∇ × v) · n dA (over the sheet)",
     "On the left you walk along the rim and add up steps. On the right you go over the sheet and add up squares. In words: the circling around the edge is the sum of all the little whirls inside. This is Stokes's theorem.",
     "(Little steps along a curved rim do no harm, for the same reason as with the bag. The tiny corners between the steps and the rim have hardly any area, and so hardly any circulation.)"),
   read("Any sheet will do",
-    "The sheet need not be flat. Any sheet with that loop as its rim will do, and all of them give the same sum. Is that not strange? A flat sheet over a ring and a deep bag that hangs from the same ring have different areas and lie in different water.",
+    "The sheet need not be flat. Any sheet with that loop as its rim will do, and all of them give the same sum. Is that not strange? A flat sheet over a ring and a deep bag that hangs from the same ring, gold and blue in the sketch, have different areas and lie in different water.",
+    { kind: "free", shows: "A ring in space with two sheets", alt: "A ring in space, seen a little from above. A flat sheet lies over it, and a deep bag hangs from it. An arrow on the ring goes around against the clock. The arrow n points up from the flat sheet, and at the bottom of the bag n points up into the bag.",
+      view: { turn: 0, lift: 18 }, parts: [
+        { line: bowl(2, 0, -1), closed: true, fill: true, tone: "blue", name: "bag" }, { circle: [0, 0, 0], r: 2, around: [0, 0, 1], fill: true, tone: "gold", name: "sheet" }, { circle: [0, 0, 0], r: 2, around: [0, 0, 1], tone: "ink", weight: "thick", name: "loop" },
+        { arc: [0, 0, 0], r: 2, from: 215, to: 325, around: [0, 0, 1], tip: true, tone: "orange", weight: "thick", name: "walk" }, { arrow: [[0, 0, 0], [0, 0, 1.3]], tone: "purple", label: "n", side: "right" }, { arrow: [[0, 0, -1.95], [0, 0, -0.95]], tone: "purple", label: "n", side: "right" },
+      ] },
     "But look at the left side of the theorem. It speaks of the loop and of nothing else. The same loop gives the same left side, so the right sides must be the same too, whatever sheet you took.",
-    "Which way does n point, and which way do you go around? The two must fit together. Curl the fingers of your right hand the way you walk, and your thumb gives n. Go around a flat square against the clock, seen from above, and n points up at you, as it did for ours. Walk the other way, and n turns around. Then both sides of the theorem change their sign."),
+    "Which way does n point, and which way do you go around? The two must fit together. Curl the fingers of your right hand the way you walk, along the orange arrow, and your thumb gives n. Go around a flat square against the clock, seen from above, and n points up at you, as it did for ours. Walk the other way, and n turns around. Then both sides of the theorem change their sign."),
   number("A record turns at 3 radians per second, so a point at distance r from the center moves with speed 3 r. What is the circulation of the velocity around a circle of radius 0.5 m on it?", 4.71, "m²/s", "The speed is the same all around the circle and points along it. So multiply speed by length, 2π r.", "The speed is 1.5 m/s and the length is 3.14 m, so 4.71. Now with Stokes: the area is 0.785, and 4.71 ÷ 0.785 = 6. So the curl is 6, twice the 3 radians per second. That holds for any spinning body: its curl is twice its rate of turning."),
   graph("A whirl in the bath", "In a simple model of a whirl, the middle turns like a solid disk, and outside the core the speed falls as 1/r. Guess first: does a bigger loop always have more circulation? Then change the size of the core, and the loop you read off.", "whirl", "Inside the core each larger loop has more circulation, because it takes in more curl. Outside the core the circulation does not grow any more. The path gets longer, but the speed drops by the same factor. So there is no curl out there, though the water goes around. A tiny paddle wheel would be carried in a circle without turning on its own axle. All the turning is in the core."),
-  work("Why the count stops growing", ["Put numbers to that whirl. Let the core have a radius of 2 cm, and let the water at the edge of the core run at 10 cm/s. Inside the core the speed grows with the distance r, as on a turning record. Outside it falls as 1/r. The water runs along circles around the middle, so the circulation is the speed times the length 2π r."], [
-    ["At 1 cm: speed 5, circulation 5 × 2π × 1 = 31", "Halfway to the edge of the core the speed is half of 10. The result is in square centimeters a second."],
-    ["At 2 cm: speed 10, circulation 10 × 2π × 2 = 126", "Twice the speed on twice the path makes four times as much. The area inside has grown four times too, so the circulation for each unit of area is the same all over the core."],
-    ["At 4 cm: speed 5, circulation 5 × 2π × 4 = 126", "Now we are outside. Twice as far as the edge of the core, so half the speed. But the path is twice as long.", "At 4 cm the speed is half of 10, and the path is twice as long as at 2 cm. What is the circulation?"],
-    ["In the band between 2 cm and 4 cm the curl adds up to 126 − 126 = 0", "By Stokes the circulation is the curl added up inside. The large circle takes in the band and the small one does not, so the difference must come from the band. The same holds for any band outside the core, as thin as you like, and all around a thin band the curl is the same. So there is no curl out there at all."],
+  work("Why the count stops growing", ["Put numbers to that whirl. Let the core have a radius of 2 cm, and let the water at the edge of the core run at 10 cm/s. Inside the core the speed grows with the distance r, as on a turning record. Outside it falls as 1/r. The water runs along circles around the middle, so the circulation is the speed times the length 2π r.", {
+    kind: "free", shows: "A whirl from above", alt: "A whirl from above. Its core is a disk with a radius of 2 cm. Three circles are drawn, at 1, 2 and 4 cm from the middle. The water runs around them against the clock, at 5, 10 and again 5 centimeters a second. The band between the core and the large circle is colored.", parts: [
+      { circle: [0, 0], r: 4, fill: true, tone: "gold", name: "large, band" }, { circle: [0, 0], r: 2, fill: true, tone: "blue", name: "edge, core, band" }, { circle: [0, 0], r: 1, dash: true, tone: "blue", name: "small" },
+      { line: [[0, 0], polar(1, 30)], weight: "thin", name: "small" }, { text: "1 cm", at: [0, -0.5], name: "small" }, { line: [[0, 0], polar(2, 347)], weight: "thin", name: "edge" }, { text: "2 cm", at: [0, -1.48], name: "edge" }, { line: [[0, 0], polar(4, 188)], weight: "thin", tone: "quiet", name: "large" }, { text: "4 cm", at: [-2.9, -0.85], name: "large" },
+      { arrow: [[0, 1], [-1.25, 1]], tone: "orange", name: "small" }, { text: "5", at: [-0.4, 1.42], tone: "orange", name: "small" }, { arrow: [[2, 0], [2, 2.5]], tone: "orange", label: "10", side: "right", name: "edge" }, { arrow: [[0, -4], [1.25, -4]], tone: "orange", label: "5", side: "above", name: "large" },
+    ],
+  }], [
+    ["At 1 cm: speed 5, circulation 5 × 2π × 1 = 31", "Halfway to the edge of the core the speed is half of 10. The result is in square centimeters a second.", point("small")],
+    ["At 2 cm: speed 10, circulation 10 × 2π × 2 = 126", "Twice the speed on twice the path makes four times as much. The area inside has grown four times too, so the circulation for each unit of area is the same all over the core.", point("edge")],
+    ["At 4 cm: speed 5, circulation 5 × 2π × 4 = 126", "Now we are outside. Twice as far as the edge of the core, so half the speed. But the path is twice as long.", "At 4 cm the speed is half of 10, and the path is twice as long as at 2 cm. What is the circulation?", point("large")],
+    ["In the band between 2 cm and 4 cm the curl adds up to 126 − 126 = 0", "By Stokes the circulation is the curl added up inside. The large circle takes in the gold band and the small one does not, so the difference must come from the band. The same holds for any band outside the core, as thin as you like, and all around a thin band the curl is the same. So there is no curl out there at all.", point("band")],
   ], "That is why the paddle wheel does not turn out there. Its turning is half the curl, and the curl is zero."),
   ask("In that whirl you draw a small loop outside the core, which does not go around the core. What is the circulation around it?", 2, [["The same as for a loop around the core", "The core is what gives a loop its circulation, and this loop has none of it inside."], ["Not zero, because the water there moves in a curve", "On the side near the core you gain, on the far side you lose. The far side is slower but longer. What counts is the curl inside the loop."], ["Zero", "Right. There is no curl anywhere inside the loop, so Stokes's theorem gives zero. The faster water on the near side is just made up for by the longer path on the far side."]]),
   read("Going deeper: the sums in round coordinates",
     "In the last lesson the short sums for divergence and curl needed straight axes x, y and z. A round flow is easier to describe by the distance r from the middle.",
     "We need not turn the old sums around. We can count afresh, as outflow and as circulation. For now we know what the two really are. The divergence is the outflow, divided by the size of the piece. The curl is the circulation, divided by the area. So we take a small piece that fits a round flow, count, and divide.",
     "We do it for three flows: water that spreads over a plate, a flow that spreads in space, and water that goes around."),
-  work("Going deeper: spreading over a plate", ["Let water spread straight outward over a flat plate, with a speed v that depends only on r. Take the thin ring between r and r + dr. How much more leaves it than enters it? We count for each unit of depth, so the flow is length times speed."], [
-    ["Through a circle of radius r: 2π r v", "The water goes straight across the circle, so what flows through is its length times the speed. The length is 2π r."],
-    ["Out of the ring in all: 2π × the growth of r v", "It enters through the inner circle and leaves through the outer one. The 2π is the same for both, so all that counts is how much r v grows from the one to the other."],
+  work("Going deeper: spreading over a plate", ["Let water spread straight outward over a flat plate, with a speed v that depends only on r. Take the thin ring between r and r + dr. How much more leaves it than enters it? We count for each unit of depth, so the flow is length times speed.", {
+    kind: "free", shows: "A thin ring on a plate, seen from above", rough: "The ring is drawn much too wide.", alt: "Two circles around the same middle, seen from above. The inner one has the radius r, the outer one is dr larger. The ring between them is colored. Water runs straight outward on all sides, in through the inner circle and out through the outer one.", parts: [
+      { circle: [0, 0], r: 3, fill: true, tone: "gold", name: "ring, outer" }, { circle: [0, 0], r: 2, fill: true, tone: "blue", name: "ring, inner" }, { dot: [0, 0], name: "r" },
+      ...[0, 45, 90, 135, 180, 225, 270, 315].flatMap((a): Part[] => [{ arrow: [polar(1.6, a), polar(2.35, a)], tone: "purple", weight: "thin", name: "inner" }, { arrow: [polar(2.75, a), polar(3.7, a)], tone: "orange", weight: "thin", name: "outer", ...(a === 180 && { label: "v", side: "above" as const }) }]),
+      { line: [[0, 0], polar(2, 203)], label: "r", side: "above" }, { line: [polar(2, 22.5), polar(3, 22.5)], label: "dr", side: "below" },
+    ],
+  }], [
+    ["Through a circle of radius r: 2π r v", "The water goes straight across the circle, so what flows through is its length times the speed. The length is 2π r.", point("inner", "r")],
+    ["Out of the ring in all: 2π × the growth of r v", "It enters through the inner circle and leaves through the outer one. The 2π is the same for both, so all that counts is how much r v grows from the one to the other.", point("inner", "outer")],
     ["The growth of r v is ∂(r v)/∂r × dr", "Slope times distance again. This is the slope of r v, taken as one thing."],
-    ["The ring has the area 2π r dr", "Cut it open and lay it out straight. It is a strip 2π r long and dr wide."],
+    ["The ring has the area 2π r dr", "Cut it open and lay it out straight. It is a strip 2π r long and dr wide.", point("ring", "r", "dr")],
     ["∇ · v = (1/r) × ∂(r v)/∂r", "Divide the outflow by the area. 2π cancels, and so does dr. This is the outflow for each unit of area.", "Divide 2π × ∂(r v)/∂r × dr by 2π r dr. What is left?"],
   ], "So in a round flow it is r v whose growth counts, and not v alone."),
   read("Going deeper: what the extra term does",
@@ -243,33 +414,63 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
     "∇ · v = (1/r²) × ∂(r² v)/∂r",
     "It is zero when v falls as 1/r², for then r² v is the same everywhere and has no slope. That is the heat around our heater, and the field around a charge.",
     "That was spreading. Now the going around, first with numbers."),
-  work("Going deeper: a curved patch with numbers", ["Take our whirl again. Outside the core, at 4 cm, the water runs at 5 cm/s. At 8 cm it runs at half of that, 2.5 cm/s. Walk around a small loop beside the core: along the circle at 8 cm, straight in to 4 cm, back along the circle at 4 cm, and straight out again. Let the outer arc be 8 cm long. Then the inner arc is 4 cm long, because everything is half as large there."], [
-    ["Outer arc, with the water: 2.5 × 8 = 20", "Speed times length."],
-    ["Inner arc, against the water: −5 × 4 = −20", "The water is twice as fast here, but the arc is half as long.", "At 4 cm the water runs at 5 cm/s, and you walk 4 cm against it. What do you collect?"],
-    ["The two straight ends: 0", "They run in and out, and the water runs across them."],
-    ["Once around: 20 − 20 = 0", "The faster water on the near side is just made up for by the longer path on the far side."],
+  work("Going deeper: a curved patch with numbers", ["Take our whirl again. Outside the core, at 4 cm, the water runs at 5 cm/s. At 8 cm it runs at half of that, 2.5 cm/s. Walk around a small loop beside the core: along the circle at 8 cm, straight in to 4 cm, back along the circle at 4 cm, and straight out again. Let the outer arc be 8 cm long. Then the inner arc is 4 cm long, because everything is half as large there.", {
+    kind: "free", shows: "A loop beside the core of a whirl, seen from above", alt: "A curved patch, seen from above. Its outer edge is an arc 8 cm long, at 8 cm from the middle of the whirl. Its inner edge is an arc 4 cm long, at 4 cm. The water runs to the left past both, at 2.5 cm a second outside and at 5 cm a second inside. One walks along the outer arc with the water, straight in, along the inner arc against the water, and straight out again.", parts: [
+      { line: [...bow(8, 8, 61.35, 118.65), ...bow(4, 4, 118.65, 61.35)], closed: true, fill: true, tone: "gold", weight: "thin", name: "patch" },
+      { arc: [0, 0], r: 8, from: 61.35, to: 118.65, tip: true, tone: "orange", weight: "normal", label: "8 cm", side: "below", name: "outer" }, { arc: [0, 0], r: 4, from: 118.65, to: 61.35, tip: true, tone: "purple", weight: "normal", label: "4 cm", side: "above", name: "inner" },
+      { arrow: [polar(8, 118.65), polar(4, 118.65)], tone: "ink", weight: "thin", name: "ends" }, { arrow: [polar(4, 61.35), polar(8, 61.35)], tone: "ink", weight: "thin", name: "ends" },
+      { arrow: [[1.25, 8.55], [-1.25, 8.55]], tone: "blue", label: "2.5 cm/s", side: "above", name: "outer" }, { arrow: [[2.5, 2.95], [-2.5, 2.95]], tone: "blue", label: "5 cm/s", side: "below", name: "inner" }, { dot: [0, 0], label: "middle", side: "right" },
+    ],
+  }], [
+    ["Outer arc, with the water: 2.5 × 8 = 20", "Speed times length.", point("outer")],
+    ["Inner arc, against the water: −5 × 4 = −20", "The water is twice as fast here, but the arc is half as long.", "At 4 cm the water runs at 5 cm/s, and you walk 4 cm against it. What do you collect?", point("inner")],
+    ["The two straight ends: 0", "They run in and out, and the water runs across them.", point("ends")],
+    ["Once around: 20 − 20 = 0", "The faster water on the near side is just made up for by the longer path on the far side.", point("outer", "inner")],
   ], "So water can run in a curve and still have no curl. On a record it is different. There the far side is longer and faster."),
-  work("Going deeper: flowing around the middle", ["Now any flow that goes around the middle, with speed v at the distance r. Walk along the edge of a small piece of the ring between r and r + dr, one that spans a small angle α. It looks like the crust of a slice of pizza. We measure α in radians, so an arc is the angle times the radius."], [
-    ["At the distance r its arc is α r long", "The outer arc is a little longer than the inner one, because its r is larger by dr."],
-    ["Along an arc you collect α r v", "Length times speed. You go with the flow on the outer arc and against it on the inner arc. The two short ends lie across it and give nothing."],
-    ["Left over: α times the growth of r v", "Outer arc minus inner arc. α is the same for both, so only the change of r v is left."],
-    ["The area is α r dr", "The piece is nearly a small rectangle, α r long and dr wide."],
+  work("Going deeper: flowing around the middle", ["Now any flow that goes around the middle, with speed v at the distance r. Walk along the edge of a small piece of the ring between r and r + dr, one that spans a small angle α. It looks like the crust of a slice of pizza. We measure α in radians, so an arc is the angle times the radius.", {
+    kind: "free", shows: "A slice with its crust", rough: "The piece is drawn much too large.", alt: "A slice of a round plate with the angle α at the middle. The inner side of its crust is at the distance r and has the length α r. The crust is dr wide. One walks along its outer arc with the flow, and back along its inner arc.", points: { O: [0, 0], A: polar(4, 70), B: polar(4, 110) }, parts: [
+      { line: "O A", tone: "quiet", label: "r", side: "right", name: "r" }, { line: "O B", tone: "quiet", name: "r" }, { angle: "A O B", label: "α" },
+      { line: [...bow(5, 5, 70, 110), ...bow(4, 4, 110, 70)], closed: true, fill: true, tone: "gold", weight: "thin", name: "piece" },
+      { arc: [0, 0], r: 5, from: 70, to: 110, tip: true, tone: "orange", weight: "normal", name: "outer" }, { arc: [0, 0], r: 4, from: 110, to: 70, tip: true, tone: "purple", weight: "normal", label: "α r", side: "below", name: "inner" },
+      { line: ["A", polar(5, 70)], tone: "ink", label: "dr", side: "right", name: "ends, dr" }, { line: ["B", polar(5, 110)], tone: "ink", name: "ends" },
+    ],
+  }], [
+    ["At the distance r its arc is α r long", "The outer arc is a little longer than the inner one, because its r is larger by dr.", point("inner", "r", "α")],
+    ["Along an arc you collect α r v", "Length times speed. You go with the flow on the outer arc and against it on the inner arc. The two short ends lie across it and give nothing.", point("outer", "inner", "ends")],
+    ["Left over: α times the growth of r v", "Outer arc minus inner arc. α is the same for both, so only the change of r v is left.", point("outer", "inner")],
+    ["The area is α r dr", "The piece is nearly a small rectangle, α r long and dr wide.", point("piece", "inner", "dr")],
     ["curl = (1/r) × ∂(r v)/∂r", "Divide the circulation by the area. α drops out, and dr turns the growth into a slope. It is the same sum as for the spreading water, but v now points around and not outward."],
     ["On a record: r v = ω r², its slope is 2 ω r, and the curl is 2 ω", "A record that turns at ω has v = ω r. Multiply by r. If r grows by dr, r² grows by 2 r dr and a tiny dr² that we may drop, so the slope of r² is 2 r. Divide by r at the end.", "On a record v = ω r. What is r v, and what is its slope?"],
   ], "In the whirl outside the core v is a fixed number divided by r. So r v is the same everywhere, it has no slope, and the curl is zero. Both are what we found before."),
   number("Air streams straight out from a point in space, in all directions, at 2 m/s everywhere. What is its divergence at a distance of 4 m from the point?", 1, "1/s", "Here r² v is 2 r². Take its slope along r and divide by r².", "The slope of 2 r² is 4 r, and 4 r ÷ r² = 4/r. At 4 m that is 1 per second. The speed never changes, but the balls grow, so a cubic meter of new air must appear in every cubic meter each second. On a flat plate it would be v/r, only half as much."),
   read("No curl, so there is a hill",
     "Two facts from the last lesson now become easy to see. The first is about fields with no curl.",
-    "Say that the curl is zero everywhere. Then by Stokes the circulation around every loop is zero. Take two points and two different ways to go between them. One way there and the other way back makes a loop, and around it you collect zero. So what you collect on the one way there, you must lose on the other way back. In the forward direction, then, both ways give the same sum.",
+    "Say that the curl is zero everywhere. Then by Stokes the circulation around every loop is zero. Take two points A and B and two different ways to go between them. One way there and the other way back makes a loop, and around it you collect zero. So what you collect on the orange way there, you must lose on the blue way back. In the forward direction, then, both ways give the same sum.",
+    { kind: "free", shows: "Two ways between two points", alt: "Two points, A and B. An orange way leads from A to B in a bow above, and a blue way leads back from B to A in a bow below. Together they make a loop.", points: { A: [0, 0], B: [6, 1] }, parts: [
+      { arrow: [[0, 0], [1.2, 1.7], [3.2, 2.5], [5.2, 2.2], [6, 1]], smooth: true, tone: "orange", label: "there", side: "above", name: "there" }, { arrow: [[6, 1], [5.2, -0.6], [3.4, -0.9], [1.6, -1.1], [0, 0]], smooth: true, tone: "blue", label: "back", side: "below", name: "back" },
+      { dot: "A", label: "A", side: "left" }, { dot: "B", label: "B", side: "right" },
+    ] },
     "Then we can pick a starting point and give every point one number: the sum along any way to it. If the sum depended on the way, as in our river, such a number would make no sense. The field is the gradient of that number field. To see it, take one more small step ds. The number grows by v · ds, and that is just what the gradient has to do for every step.",
     "This is how the electric field of charges at rest gets its voltage. The other way around, a gradient has no circulation around any loop, so its curl is zero."),
   read("Take care with holes",
     "Take care with holes. Outside the core of the whirl the curl is zero, but a loop around the core still has circulation. We found 126 for it. Does that break the rule?",
     "No. Stokes adds up the curl over a whole sheet that has the loop as its rim. The core runs through the water like a stick, from the top to the bottom. If the loop goes around the stick, the stick pokes through any sheet you stretch over it, however you let the sheet bulge.",
-    "You can only trust the rule if every loop can be filled with a sheet on which the curl is zero, and here every sheet runs through the core."),
+    { kind: "free", shows: "Two loops and the core of a whirl", alt: "The core of a whirl runs like a stick from the bottom to the top. A large loop goes around it, and a sheet is stretched over the loop like a dome. The stick pokes through the top of the dome. A small loop lies beside the stick, and its flat sheet has no hole.",
+      view: { turn: 0, lift: 18 }, parts: [
+        { line: [[-0.2, 0, -1.7], [0.2, 0, -1.7], [0.2, 0, 0], [-0.2, 0, 0]], closed: true, fill: true, tone: "gold", name: "core" }, { circle: [0, 0, 0], r: 1.9, around: [0, 0, 1], tone: "orange", weight: "thick", name: "loop" },
+        { line: dome(1.9, 0), closed: true, fill: true, tone: "blue", weight: "thin", name: "sheet" }, { arc: [0, 0, 0], r: 1.9, from: 180, to: 360, around: [0, 0, 1], tone: "orange", weight: "thick", name: "loop" },
+        { line: [[-0.2, 0, 1.9], [0.2, 0, 1.9], [0.2, 0, 3.1], [-0.2, 0, 3.1]], closed: true, fill: true, tone: "gold", label: "core", side: "right", name: "core" }, { circle: [0, 0, 1.9], r: 0.3, around: [0, 0, 1], tone: "ink", weight: "normal", name: "hole" },
+        { circle: [3.5, 0, 0], r: 0.9, around: [0, 0, 1], fill: true, tone: "green", name: "small loop" },
+      ] },
+    "You can only trust the rule if every loop can be filled with a sheet on which the curl is zero. The small green loop beside the core can. But every sheet over the orange loop is pierced by the core."),
   read("The skin of an orange",
-    "Second, take a closed surface, like the skin of an orange, and add up the curl of some field over it. That is the flux of the curl out of the orange. Cut the skin into two bowls, an upper and a lower one. Stokes says: for each bowl, walk around its rim. Both have the same rim.",
-    "But outward is up for the upper bowl and down for the lower one, so by the right-hand rule you walk the rim once one way and once the other. If you collect 5 the one way, you collect −5 the other way. The two sums cancel. So the flux of a curl out of any closed surface is zero, even out of a tiny one.",
+    "Second, take a closed surface, like the skin of an orange, and add up the curl of some field over it. That is the flux of the curl out of the orange. Cut the skin into two bowls, an upper and a lower one. Stokes says: for each bowl, walk around its rim. Both have the same rim. In the sketch the two are pulled apart a little.",
+    { kind: "free", shows: "The skin of an orange, cut into two bowls", alt: "A ball cut into an upper and a lower bowl, pulled apart a little. On the upper bowl the arrow n points up and out, and one walks around its rim against the clock, seen from above. On the lower bowl n points down and out, and one walks around its rim the other way.",
+      view: { turn: 0, lift: 18 }, parts: [
+        { line: bowl(1.7, -0.75, -1), closed: true, fill: true, tone: "blue", name: "lower" }, { circle: [0, 0, -0.75], r: 1.7, around: [0, 0, 1], fill: true, tone: "blue", name: "lower" }, { arc: [0, 0, -0.75], r: 1.7, from: 325, to: 215, around: [0, 0, 1], tip: true, tone: "purple", weight: "thick", name: "lower" }, { arrow: [[0, 0, -2.35], [0, 0, -3.35]], tone: "purple", label: "n", side: "right", name: "lower" },
+        { line: dome(1.7, 0.75), closed: true, fill: true, tone: "gold", name: "upper" }, { arc: [0, 0, 0.75], r: 1.7, from: 215, to: 325, around: [0, 0, 1], tip: true, tone: "orange", weight: "thick", name: "upper" }, { arrow: [[0, 0, 2.45], [0, 0, 3.45]], tone: "orange", label: "n", side: "right", name: "upper" },
+      ] },
+    "But outward is up for the upper bowl and down for the lower one, so by the right-hand rule you walk the rim once one way and once the other, as the two arrows show. If you collect 5 the one way, you collect −5 the other way. The two sums cancel. So the flux of a curl out of any closed surface is zero, even out of a tiny one.",
     "And for a tiny box we know what the flux is: the divergence times the volume. If this is zero, the divergence is zero. That means the divergence of a curl is zero everywhere:",
     "∇ · (∇ × v) = 0",
     "Such a field never starts or ends. It has no taps and no drains, and all that flows into a tiny box flows out of it again."),
@@ -294,11 +495,17 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
     "Bx = −∂Ay/∂z and By = ∂Ax/∂z",
     "The slope along z is how something changes as you go straight up. So these two lines say how the other parts change on the way up. Ax grows at the rate By, and Ay shrinks at the rate Bx.",
     "That is enough to build them from the floor up, like a tower. The third line we keep for later. It must come out as well."),
-  work("Going deeper: the recipe", ["So begin at the floor, z = 0, and add up on the way."], [
-    ["Ax = sum of By dz from the floor up", "For each small bit of height dz we add By dz. So on the way up Ax grows at the rate By, and that is what the second line asks for. On the floor we have added nothing yet, so Ax is zero there."],
-    ["Ay = S − sum of Bx dz from the floor up", "Here S is the value of Ay on the floor. It may depend on x and y, and we are free to choose it. S does not change with height, so the first line comes out whatever S is."],
-    ["On the floor: ∂S/∂x = Bz", "Now the third line, first on the floor only. There Ax is zero and Ay is S. So of ∂Ay/∂x − ∂Ax/∂y only ∂S/∂x is left, and it must be Bz.", "The third line is Bz = ∂Ay/∂x − ∂Ax/∂y. What is left of it on the floor?"],
-    ["S = the sum of Bz along x on the floor", "Go along x and add up Bz dx. Then the slope of S along x is Bz, as it should be."],
+  work("Going deeper: the recipe", ["So begin at the floor, z = 0, and add up on the way.", {
+    kind: "free", shows: "A tower on a floor", rough: "The bits dz are drawn much too large.", alt: "A floor with the directions x and y, and the height z above it. An upright tower of small pieces stands on one place of the floor, each piece dz high. On the floor an arrow runs along x from the edge to the foot of the tower.", view: { turn: 28, lift: 24 }, parts: [
+      { line: [[0, 0, 0], [4, 0, 0], [4, 3, 0], [0, 3, 0]], closed: true, fill: true, tone: "gold", weight: "thin", name: "floor" }, { arrow: [[0, 0, 0], [4.6, 0, 0]], weight: "thin", label: "x", side: "below", name: "axes" }, { arrow: [[0, 0, 0], [0, 3.6, 0]], weight: "thin", label: "y", side: "left", name: "axes" }, { arrow: [[0, 0, 0], [0, 0, 3.2]], weight: "thin", label: "z", side: "left", name: "axes" },
+      { arrow: [[0, 1.5, 0], [2.6, 1.5, 0]], tone: "purple", weight: "thick", label: "S", side: "below", name: "S" }, { dot: [2.6, 1.5, 0], name: "foot" },
+      ...[0, 1, 2, 3, 4].map((i): Part => ({ line: [[2.6, 1.5, i * 0.6], [2.6, 1.5, i * 0.6 + 0.6]], tone: "orange", weight: "thick", name: "tower" })), ...[0, 1, 2, 3, 4, 5].map((i): Part => ({ circle: [2.6, 1.5, i * 0.6], r: 0.16, around: [0, 0, 1], fill: true, tone: "orange", name: "tower" })), { span: [[2.6, 1.5, 1.8], [2.6, 1.5, 2.4]], away: -22, tone: "orange", label: "dz", side: "right", name: "tower" },
+    ],
+  }], [
+    ["Ax = sum of By dz from the floor up", "For each small bit of height dz we add By dz. So on the way up Ax grows at the rate By, and that is what the second line asks for. On the floor we have added nothing yet, so Ax is zero there.", point("tower", "foot")],
+    ["Ay = S − sum of Bx dz from the floor up", "Here S is the value of Ay on the floor. It may depend on x and y, and we are free to choose it. S does not change with height, so the first line comes out whatever S is.", point("tower", "foot")],
+    ["On the floor: ∂S/∂x = Bz", "Now the third line, first on the floor only. There Ax is zero and Ay is S. So of ∂Ay/∂x − ∂Ax/∂y only ∂S/∂x is left, and it must be Bz.", "The third line is Bz = ∂Ay/∂x − ∂Ax/∂y. What is left of it on the floor?", point("floor")],
+    ["S = the sum of Bz along x on the floor", "Go along x, on the purple arrow, and add up Bz dx. Then the slope of S along x is Bz, as it should be.", point("+S", "floor", "foot")],
   ], "The first two lines now hold everywhere, and the third holds on the floor. Does it hold higher up as well? Let us look at an example first."),
   work("Going deeper: try the recipe", ["Try it on B = (x, y, −2z). So Bx is x, By is y and Bz is −2z. Its divergence is 1 + 1 − 2 = 0, so we are allowed to use the recipe."], [
     ["Ax = y z", "Add up By dz from the floor. By is y, and y does not change on the way straight up. So the sum is y times the height z."],
@@ -323,7 +530,13 @@ export const LESSON = lesson("flux-and-circulation", "Outflow and circling", "Ho
     "We used the zero divergence once, in the third line, and there it was just what we needed. So mind the holes here too.",
     "Around a charge E has no divergence, but in the charge it has. Could E at least outside the charge be the curl of something? Draw a ball around the charge, so that its skin lies outside. The flux of a curl out of any closed surface is zero. That was the orange. But the flux of E out of this ball is not zero, as it would have to be for a curl. So this E is not the curl of anything, not even outside the charge."),
   read("Three sentences and one use",
-    "Here is all of it. For a path: the sum of the slopes is the difference between the two ends. For a sheet: the sum of the curl is the circulation around its rim. For a solid: the sum of the divergence is the flux through its skin. Three times the same idea. What is inside cancels piece by piece, and the edge knows the total.",
+    "Here is all of it. For a path: the sum of the slopes is the difference between the two ends. For a sheet: the sum of the curl is the circulation around its rim. For a solid: the sum of the divergence is the flux through its skin.",
+    { kind: "free", shows: "A path, a sheet and a solid with their edges", alt: "Three things side by side. The edge of each is orange: a path with its two end points, a sheet with the line that runs around it, and a ball with its whole skin.", parts: [
+      { line: [[0, -0.7], [0.5, 0.3], [1.1, 0], [1.7, 0.8]], smooth: true, tone: "blue", name: "path" }, { dot: [0, -0.7], tone: "orange", size: 1.9, name: "path" }, { dot: [1.7, 0.8], tone: "orange", size: 1.9, name: "path" }, { text: "path", at: [0.85, -1.6] },
+      { circle: [3.8, 0], r: [1.2, 0.75], turn: 12, fill: true, tone: "blue", weight: "none", name: "sheet" }, { circle: [3.8, 0], r: [1.2, 0.75], turn: 12, tone: "orange", weight: "thick", name: "sheet" }, { text: "sheet", at: [3.8, -1.6] },
+      { circle: [6.9, 0], r: 1, fill: true, tone: "orange", weight: "thick", name: "solid" }, { line: bow(1, 0.3, 180, 360, [6.9, 0]), tone: "orange", weight: "thin", name: "solid" }, { text: "solid", at: [6.9, -1.6] },
+    ] },
+    "Three times the same idea, and in the sketch the edge is always orange. What is inside cancels piece by piece, and the edge knows the total.",
     "What is it good for? You can now go back and forth between two ways to state a law. The long form speaks of a whole surface or a whole loop. The short form speaks of a single point. We try it on two laws of electricity."),
   work("From a whole volume to a point", ["Take the first law of electricity. In the long form: the flux of E out of any closed surface is the charge inside, divided by ε₀ (a fixed number). What does it say about a single point?"], [
     ["The flux is ∫ ∇ · E dV", "By Gauss the flux of E through the skin is ∇ · E added up over the inside."],

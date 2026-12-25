@@ -1,13 +1,58 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", "How can you learn about matter without knowing what it is made of?", "Learn how one tiny engine links rubber bands, batteries, boiling water, melting ice and glowing stars.", 120, [
+// For the sketches. A block of something, with its name on it.
+type Place = [number, number];
+const slab = (x: number, y: number, wide: number, high: number, tone: Part["tone"], text = "", name = text): Part[] => [
+  { line: [[x, y], [x + wide, y], [x + wide, y + high], [x, y + high]], closed: true, fill: true, tone, weight: "none", name }, ...(text ? [{ text, at: [x + wide / 2, y + high / 2], name } as Part] : []),
+];
+// A cylinder with its piston at the height `to`. With `from`, the dotted line is where the piston was before.
+const cylinder = (x: number, to: number, tone: Part["tone"], name: string, { from, high = 3.4, wide = 1.5 }: { from?: number; high?: number; wide?: number } = {}): Part[] => [
+  ...slab(x, 0, wide, to, tone, "", name), { line: [[x, high], [x, 0], [x + wide, 0], [x + wide, high]], name }, { line: [[x, to], [x + wide, to]], weight: "thick", tone: "gold", name },
+  ...(from === undefined ? [] : [{ line: [[x, from], [x + wide, from]], dash: true, name }, { arrow: [[x + wide / 2, from], [x + wide / 2, to]], tone: "ink", name }] as Part[]),
+];
+// Molecules, spread evenly but not in rows.
+const spread = (count: number, x: number, y: number, wide: number, high: number) =>
+  Array.from({ length: count }, (_, i): Place => [x + wide * ((0.3 + i * 0.618) % 1), y + (high * (i + 0.5 + 0.4 * Math.sin(5 * i))) / count]);
+const specks = (places: Place[], tone: Part["tone"], name: string): Part[] => places.map((dot) => ({ dot, tone, size: 0.62, name }));
+// The tiny engine on a graph: the step `go` at T, a small step down to the colder line, the same way back at T − ΔT, and a small step up again.
+const strip = ([x, y]: Place, go: Place, drop: Place): Part[] => {
+  const corners: Place[] = [[x, y], [x + go[0], y + go[1]], [x + go[0] + drop[0], y + go[1] + drop[1]], [x + drop[0], y + drop[1]]];
+  return [
+    { line: corners, closed: true, fill: true, tone: "gold", weight: "none", name: "area" },
+    ...corners.flatMap(([a, b], i): Part[] => {
+      const [c, d] = corners[(i + 1) % 4], look = { tone: (["orange", "purple", "blue", "purple"] as const)[i], name: ["out", "ends, fall", "back", "ends, rise"][i] };
+      return [{ line: [[a, b], [c, d]], ...look }, { arrow: [[a, b], [a + 0.6 * (c - a), b + 0.6 * (d - b)]], weight: "thin", ...look }];
+    }),
+  ];
+};
+const note = (text: string, x: number, y: number, tone?: Part["tone"], name = text): Part => ({ text, at: [x, y], tone, name });
+const dotted = (a: Place, b: Place, name: string): Part => ({ line: [a, b], dash: true, tone: "quiet", name });
+
+// A hot box with a hole in its right wall.
+const room: Part[] = [{ line: [[3, 1.9], [3, 3], [0, 3], [0, 0], [3, 0], [3, 1.1]], tone: "orange", weight: "thick", name: "box" }];
+// A piece of a sphere around the center of the Sun, seen from the side.
+const wide = (r: number): Place[] => Array.from({ length: 21 }, (_, i) => i - 10).map((a) => [r * Math.cos((a * Math.PI) / 180), r * Math.sin((a * Math.PI) / 180)]);
+// Half an orange over the hole, seen a little from above, with cuts at equal steps of height. Of each cut only the front is drawn.
+const LIFT = 14, TILT = (LIFT * Math.PI) / 180;
+const cut = (h: number): Part => {
+  const r = Math.sqrt(1 - h * h), more = (Math.asin(Math.min(1, (h * Math.tan(TILT)) / r)) * 180) / Math.PI;
+  return { arc: [0, 0, h], r, from: 180 - more, to: 360 + more, around: [0, 0, 1], tone: "orange", weight: h ? "thin" : "normal", name: h ? "slices" : "ball" };
+};
+const halfBall: Place[] = Array.from({ length: 73 }, (_, i) => (i * Math.PI) / 36).map((a) => [Math.cos(a), Math.sin(a) * (a > Math.PI ? Math.sin(TILT) : 1)]);
+
+export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", "How can you learn about matter without knowing what it is made of?", "Learn how one tiny engine links rubber bands, batteries, boiling water, melting ice and glowing stars.", 122, [
   read("Two odd facts about rubber",
     "Stretch a wide rubber band quickly and touch it to your lip. It is warm. (The lip is good at feeling small differences.) And in the last lesson we built a wheel that turns because heated rubber pulls harder and shrinks. These look like two separate oddities of rubber. They are not. If one is true, the other must be. You can prove it, and you need to know nothing at all about what rubber is.",
     "Here is the trick. Imagine running the stuff through a small perfect engine. Carnot tells you how much work it must give. That ties together two things you can measure, such as how the pressure changes with temperature and how much heat goes in. One of the two is often easy to measure and the other hard. So you measure the easy one, and you know them both.",
     "It is the same trick every time, and it is worth seeing it work on things as different as rubber, batteries and starlight."),
   read("What we need from Carnot",
     "Three things from the last lesson are enough. The first is the first law: the energy inside a body grows by the heat you put in, plus the work you do on it. The sign Δ (delta) means “the change in”.",
-    "The second is the perfect engine. It has no friction, and things of different temperature never touch in it. In each round it takes in heat at the temperature T₁. The share 1 − T₂/T₁ of this heat becomes work, and the rest goes out at the colder temperature T₂. Between 400 K and 300 K the share is 1 − 300/400, a quarter.",
+    "The second is the perfect engine. It has no friction, and things of different temperature never touch in it. In each round it takes in heat at the temperature T₁. The share 1 − T₂/T₁ of this heat becomes work, and the rest goes out at the colder temperature T₂. Between 400 K and 300 K the share is 1 − 300/400, a quarter. Of every 4 J that come in, 1 J becomes work and 3 J go out.",
+    { kind: "free", shows: "What a perfect engine does with heat", alt: "An engine, a gold circle with anything inside, between a hot side at 400 K above and a cold side at 300 K below. An orange arrow of 4 J leads from the hot side into it. A purple arrow of 1 J, the work, leads out of it to the side. A blue arrow of 3 J leads down to the cold side.", parts: [
+      ...slab(-2.4, 3.6, 4.8, 0.75, "orange", "hot, 400 K", "hot"), ...slab(-2.4, -3.65, 4.8, 0.75, "blue", "cold, 300 K", "cold"), { circle: [0, 0], r: 0.75, fill: true, tone: "gold", name: "engine" }, note("anything\ninside", -2.25, 0, "gold", "engine"),
+      { arrow: [[0, 3.55], [0, 0.75]], tone: "orange", weight: "thick", name: "in" }, note("4 J", -0.65, 2.2, "orange", "in"), { arrow: [[0.75, 0], [1.45, 0]], tone: "purple", weight: "thick", name: "work" }, note("1 J, work", 2.8, 0, "purple", "work"), { arrow: [[0, -0.75], [0, -2.85]], tone: "blue", weight: "thick", name: "out" }, note("3 J", -0.65, -1.7, "blue", "out"),
+    ] },
     "The third is what makes our trick possible. The share is the same for every perfect engine, whatever is inside. So fill one with rubber, with water or with light. Carnot has the answer ready before we start, and he does not ask what the filling is. We only have to work out the same answer in a second way, from what the filling does. Then we set the two equal."),
   read("Two knobs",
     "Take some water, or gas, in a cylinder. You can set its temperature T and its volume V. Once these two are fixed, everything else is fixed too: its pressure P and its internal energy U, which is all the energy inside. So think of T and V as two knobs, and of P and U as two dials.",
@@ -15,7 +60,10 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
   read("How fast does a dial move?",
     "Turn one knob a little and hold the other still. How fast does a dial move? We need a way to write that. (∂P/∂T) with a small V beside it means “the change in P for each degree, while V is held fixed”. The curly ∂ is there to remind you that something else is being held.",
     "Put numbers in. Air in a closed box is at 300 K, with a pressure of 100,000 Pa. Make it one degree warmer, and the gauge climbs by 333 Pa: the pressure goes as T, and one degree in 300 adds one part in 300. So here (∂P/∂T) with a small V is 333 pascals per degree.",
-    "It matters which one you hold. Warm a gas in a closed box and the pressure climbs. Warm it under a loose piston and the pressure does not change at all, because the gas makes itself more room instead. The same air, the same degree, and once we get 333 and once zero. That is why the small letter must be there."),
+    { kind: "pair", names: ["Locked", "Loose"], rough: "The rise of the piston is drawn much too large.", alt: "Two cylinders with the same air, each with a flame under it that makes it one degree warmer, and a pressure gauge beside it. In the first the piston is locked. The air cannot swell, and the gauge climbs by 333 Pa. In the second the piston is loose. It has risen a little from the dotted line where it was, and the gauge shows no change.",
+      left: { kind: "free", shows: "A cylinder with a locked piston over a flame", parts: [...cylinder(0, 2, "blue", "air"), { thing: "block", at: [0.1, 2.07], size: 0.42, tone: "purple", name: "lock" }, { thing: "block", at: [1.4, 2.07], size: 0.42, tone: "purple", name: "lock" }, { thing: "flame", at: [0.75, -1.05], size: 0.95 }, note("+1 degree", 2.4, -0.8), { line: [[1.5, 0.75], [2.2, 0.75]], name: "gauge" }, { thing: "meter", at: [2.7, 0.75], turn: -40, name: "gauge" }, note("+333 Pa", 2.7, -0.1, "orange", "gauge")] },
+      right: { kind: "free", shows: "The same cylinder with a loose piston", parts: [...cylinder(0, 2.5, "blue", "air", { from: 2 }), { thing: "flame", at: [0.75, -1.05], size: 0.95 }, note("+1 degree", 2.4, -0.8), { line: [[1.5, 0.75], [2.2, 0.75]], name: "gauge" }, { thing: "meter", at: [2.7, 0.75], turn: 25, name: "gauge" }, note("+0 Pa", 2.7, -0.1, "orange", "gauge")] } },
+    "It matters which one you hold. Warm a gas in a closed box, where the purple blocks hold the piston, and the pressure climbs. Warm it under a loose piston and the pressure does not change at all, because the gas makes itself more room instead: the piston rises from the dotted line. The same air, the same degree, and once we get 333 and once zero. That is why the small letter must be there."),
   read("What one degree costs",
     "One of these you know. Hold V fixed. Then the walls do not move. Work is force times distance, so no work is done, and all the heat goes into U. The change in U per degree is then the heat needed per degree. It is called the heat capacity at constant volume, C with a small V.",
     "For a liter of water, C is about 4,100 joules per degree. So if 8,200 J flow into a liter of water that cannot swell, it gets two degrees warmer."),
@@ -30,19 +78,29 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
   read("The tiny engine",
     "Now a very small Carnot engine, filled with anything you like. It has the four strokes of the last lesson, and each of them is tiny.",
     "Our plan is this. First we go through the strokes. Then we work out how much work they give, from what a pressure gauge would show. After that we ask Carnot for the same number. The two must agree, and that will tell us how much heat goes in."),
-  work("Four tiny strokes", ["The stuff is at the temperature T, in a cylinder with a piston."], [
-    ["One: at T, let it swell by a small volume ΔV", "It stands on something large that keeps it at T."],
-    ["On the way it takes in some heat ΔQ", "Most things would cool when they swell, since they push something away and that costs energy. So to stay at T they take in some heat. (If yours would warm instead, ΔQ is less than zero, and all that follows still holds.)"],
-    ["Two: wrap it up and let it swell a hair more", "Now no heat can come in, so it cools. We stop when it is colder by ΔT."],
-    ["Three: squeeze it back at that lower temperature", "It stands on something large at T − ΔT, and gives heat away there."],
-    ["Four: wrap it up again, and squeeze the last hair", "It warms up. We stop when it is at T and at its first volume. (How large the third stroke must be, so that this fits, we need not know. It fits for one size.)"],
+  work("Four tiny strokes", ["The stuff is at the temperature T, in a cylinder with a piston. The board shows it after each stroke. The dotted line is where the piston was before. Orange stuff is at T, and blue stuff is colder by ΔT.", { kind: "free", shows: "The four tiny strokes, side by side", rough: "All four strokes are drawn much too large.", alt: "Four cylinders side by side, one for each stroke. One: it stands on something large at T, heat delta Q flows in, and the piston goes up by the small volume delta V. Two: it is wrapped up, and the piston goes up a hair more. The stuff is now at T minus delta T. Three: it stands on something large at T minus delta T. The piston is pushed down, and a little heat flows out. Four: it is wrapped up again, and the piston is pushed down the last hair, to where it was at the start of stroke one.", parts: [
+      ...cylinder(0, 2.1, "orange", "one", { from: 1.2 }), ...slab(-0.25, -0.85, 2, 0.75, "orange", "T", "one"), { arrow: [[0.3, -0.75], [0.3, 0.5]], tone: "orange", name: "heat" }, note("ΔQ in", 0.75, -1.3, "orange", "heat"), note("one", 0.75, 3.85), { span: [[1.5, 1.2], [1.5, 2.1]], away: -9, label: "ΔV", name: "one", side: "right" },
+      ...cylinder(3.35, 2.5, "blue", "two", { from: 2.1 }), { line: [[3.15, 3.4], [3.15, -0.2], [5.05, -0.2], [5.05, 3.4]], tone: "purple", weight: "thick", name: "two" }, note("wrapped", 4.1, -0.7, "purple", "two"), note("two", 4.1, 3.85),
+      ...cylinder(6, 1.6, "blue", "three", { from: 2.5 }), ...slab(5.85, -0.85, 2.5, 0.75, "blue", "", "three"), { text: "T − ΔT", at: [7.4, -0.48], small: true, name: "three" }, { arrow: [[6.25, 0.5], [6.25, -0.75]], tone: "blue", name: "three" }, note("out", 6.75, -1.3, "blue", "three"), note("three", 6.75, 3.85),
+      ...cylinder(8.9, 1.2, "orange", "four", { from: 1.6 }), { line: [[8.7, 3.4], [8.7, -0.2], [10.6, -0.2], [10.6, 3.4]], tone: "purple", weight: "thick", name: "four" }, note("wrapped", 9.65, -0.7, "purple", "four"), note("four", 9.65, 3.85),
+    ] }], [
+    ["One: at T, let it swell by a small volume ΔV", "It stands on something large that keeps it at T.", point("one")],
+    ["On the way it takes in some heat ΔQ", "Most things would cool when they swell, since they push something away and that costs energy. So to stay at T they take in some heat. (If yours would warm instead, ΔQ is less than zero, and all that follows still holds.)", point("one", "+heat")],
+    ["Two: wrap it up and let it swell a hair more", "Now no heat can come in, so it cools. We stop when it is colder by ΔT.", point("+two")],
+    ["Three: squeeze it back at that lower temperature", "It stands on something large at T − ΔT, and gives heat away there.", point("+three")],
+    ["Four: wrap it up again, and squeeze the last hair", "It warms up. We stop when it is at T and at its first volume. (How large the third stroke must be, so that this fits, we need not know. It fits for one size.)", point("+four")],
   ], "Nothing has changed inside, for the stuff is back where it began. It took in heat at T and gave a little less away at T − ΔT. The difference has become work."),
-  work("How large is the work?", ["Draw pressure against volume: volume to the right, pressure up. The stuff goes once around a small loop. In the last lesson we saw that the work we keep is the area inside the loop: what we gain under the line of the way out, less what we pay under the line of the way back. So how large is this area?"], [
-    ["The way out is the upper line and the way back is the lower one", "On the way back it is colder, and at the same volume it pushes less hard."],
-    ["The loop is a thin, slanted strip", "The two lines lie close together, since their temperatures differ only by ΔT. Strokes two and four, the wrapped ones, are its two short ends."],
-    ["The strip is ΔP high", "Stay at one volume and go from the upper line down to the lower. That is the pressure ΔP which the stuff loses when it cools by ΔT at a fixed volume.", "How far is it from the upper line straight down to the lower one?"],
-    ["The strip is ΔV long", "We measure it straight across, from left to right. That is how much the stuff swelled in the first stroke."],
-    ["Work = ΔP × ΔV", "Its ends are slanted, but what is missing at one end is added at the other. Think of a stack of paper that you push over: it leans, and its side still shows the same area."],
+  work("How large is the work?", ["Draw pressure against volume: volume to the right, pressure up. The stuff goes once around a small loop.", { kind: "curves", x: [0, 7.4], y: [0, 4.9], names: ["V", "P"], curves: [], rough: "The strip is really far thinner and shorter.", alt: "A graph of the pressure P against the volume V, with a loop that is a slanted strip. An orange line at T runs down to the right. A short purple line leads from its end down to a blue line at T minus delta T, which runs back to the left, beside the orange one and below it. Another short purple line leads up to the start. Measured straight down, the strip is delta P high. Measured straight across, the orange line is delta V long. Dotted lines cut a small triangle off the right end, and it fits into the gap at the left end.", also: [
+      ...strip([1.5, 4.4], [4, -2], [0.6, -1.5]), note("out, at T", 4.3, 3.95, "orange", "out"), note("back, at T − ΔT", 3.12, 1.32, "blue", "back"),
+      { arrow: [[4.1, 3.1], [4.1, 1.9]], both: true, name: "ΔP" }, note("ΔP", 4.62, 2.17, undefined, "ΔP"),
+      dotted([1.5, 4.4], [1.5, 0.35], "ΔV, corners"), dotted([5.5, 2.4], [5.5, 0.35], "ΔV, corners"), { arrow: [[1.5, 0.35], [5.5, 0.35]], both: true, name: "ΔV" }, note("ΔV", 4.98, 0.75, undefined, "ΔV"),
+      { line: [[1.5, 4.4], [1.5, 3.2], [2.1, 2.9]], closed: true, fill: true, tone: "green", dash: true, name: "corners" }, { line: [[5.5, 2.4], [5.5, 1.2], [6.1, 0.9]], closed: true, fill: true, tone: "green", dash: true, name: "corners" },
+    ] }, "In the last lesson we saw that the work we keep is the area inside the loop: what we gain under the line of the way out, less what we pay under the line of the way back. So how large is this area?"], [
+    ["The way out is the upper line and the way back is the lower one", "On the way back it is colder, and at the same volume it pushes less hard.", point("out", "back")],
+    ["The loop is a thin, slanted strip", "The two lines lie close together, since their temperatures differ only by ΔT. Strokes two and four, the wrapped ones, are its two short ends.", point("area", "ends")],
+    ["The strip is ΔP high", "Stay at one volume and go from the upper line down to the lower. That is the pressure ΔP which the stuff loses when it cools by ΔT at a fixed volume.", "How far is it from the upper line straight down to the lower one?", point("+ΔP")],
+    ["The strip is ΔV long", "We measure it straight across, from left to right. That is how much the stuff swelled in the first stroke.", point("+ΔV")],
+    ["Work = ΔP × ΔV", "Its ends are slanted, but what is missing at one end is added at the other: cut off the green corner on the right, and it just fills the gap on the left. Think of a stack of paper that you push over: it leans, and its side still shows the same area.", point("area", "+corners")],
   ]),
   read("Ask Carnot for the same number",
     "So a pressure gauge tells us the work: it is ΔP × ΔV. The heat has not come into it yet.",
@@ -80,8 +138,14 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     "Try it on a thin gas, where P is proportional to T. Then T times the rise per degree is just P, as in our example, where 300 × 333 gave back the 100,000 Pa. So the difference is zero.",
     "The energy of such a gas does not depend on its volume at all. That fits the picture of atoms that do not pull on each other. If they did pull, it would cost energy to move them farther apart. They do not, so they do not care how much room they have.",
     "You can also read it the other way. Measure that the energy does not depend on the volume, and our rule gives you the whole gas law, without one atom. (The next steps, called “Going deeper”, do that. You can pass them by.)"),
-  work("Going deeper: the gas law without atoms", ["Forget the atoms and begin with an experiment. Joule joined two flasks, one full of air and one empty, and set them in water. He opened the tap, and the air rushed over."], [
-    ["The energy U of the air stays the same", "The air rushed into nothing, so it pushed nothing away and did no work. And the water got no warmer and no colder, as well as he could measure, so no heat went in or out."],
+  work("Going deeper: the gas law without atoms", ["Forget the atoms and begin with an experiment. Joule joined two flasks, one full of air and one empty, and set them in water. He opened the tap, and the air rushed over.", { kind: "free", shows: "Joule's two flasks", alt: "A tank of water with two flasks in it, joined by a pipe. The left flask is full of air and the right one is empty. An arrow shows the way that the air rushes through the pipe when the tap is open.", parts: [
+      ...slab(-3.9, -1.8, 7.8, 3.75, "blue", "", "water"), { line: [[-3.9, 2.4], [-3.9, -1.8], [3.9, -1.8], [3.9, 2.4]], weight: "thick", name: "tank" }, { line: [[-3.9, 1.95], [3.9, 1.95]], tone: "blue", name: "water" },
+      { line: [[-1, 0.16], [1, 0.16]], name: "flasks" }, { line: [[-1, -0.16], [1, -0.16]], name: "flasks" }, { circle: [-2.1, 0], r: 1.2, weight: "thick", name: "flasks" }, { circle: [2.1, 0], r: 1.2, weight: "thick", name: "flasks, room" },
+      ...specks(spread(26, -3.1, -1, 2, 2).filter(([x, y]) => Math.hypot(x + 2.1, y) < 1), "orange", "air"),
+      { line: [[0, -0.42], [0, 0.42]], weight: "thick", tone: "purple", name: "tap" }, { line: [[-0.25, 0.42], [0.25, 0.42]], weight: "thick", tone: "purple", name: "tap" }, note("tap", 0, 0.85, "purple"),
+      { arrow: [[-0.85, -0.65], [0.85, -0.65]], tone: "orange", name: "air" }, note("air", -2.1, 1.52, "orange"), note("empty", 2.1, 0, undefined, "room"), note("water", -3.15, -1.5, "blue"),
+    ] }], [
+    ["The energy U of the air stays the same", "The air rushed into nothing, so it pushed nothing away and did no work. And the water got no warmer and no colder, as well as he could measure, so no heat went in or out.", point("room", "water")],
     ["So U does not depend on the volume", "The air ended as warm as the water around it, and the water had not changed. So the volume has grown, T has not changed, and U has not changed."],
     ["T × ∂P/∂T = P", "The left side of our rule, ∂U/∂V = T × ∂P/∂T − P, is zero. So the two pieces on the right must be equal."],
     ["ΔP/P = ΔT/T", "Divide by P and by T, and multiply by the step ΔT. One percent more T gives one percent more P."],
@@ -103,12 +167,19 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     "Now we can prove that the two odd facts are one. Look at the first fact closely. Stretch the band quickly and it is warm on your lip. Let it relax and it feels cool.",
     "If you stretch it slowly instead, the warmth has time to leave. The band stays as warm as the room, and the heat goes into the air. So a band that is stretched at a steady temperature gives out heat. If you let it shrink at a steady temperature, it takes heat in.",
     "The second fact is about the pull: heat the band without letting it change its length, and it pulls harder. We are looking for a rule that ties the heat to the pull. So send the band through the same tiny engine."),
-  work("The band in the engine", ["Only now the substance pulls with a force F over a length L, instead of pushing with a pressure over a volume. That turns the direction around. What pushes does work for us as it swells. What pulls does work for us as it shrinks, like a band that lifts a weight. So we let it shrink on the way out."], [
-    ["One: at T, let it shrink by ΔL", "It pulls with F and does the work F × ΔL for us. It would cool, so it takes in some heat ΔQ to stay at T."],
+  work("The band in the engine", ["Only now the substance pulls with a force F over a length L, instead of pushing with a pressure over a volume. That turns the direction around. What pushes does work for us as it swells. What pulls does work for us as it shrinks, like a band that lifts a weight. So we let it shrink on the way out. (On the board, a dotted line shows where the end of the band was before.)", { kind: "free", shows: "The band on the way out and on the way back", rough: "ΔL and ΔF are drawn much too large.", alt: "The same rubber band twice, hanging from a ceiling with a weight on it. On the left, on the way out at T, it has shrunk by delta L and lifted the weight. It pulls up with the force F. On the right, on the way back at T minus delta T, it is stretched by delta L again. It pulls up with a shorter arrow, F minus delta F. What is missing up to F is delta F.", parts: [
+      ...([[1, 2.1, 1.1, "orange", "one"], [4.9, 1.1, 2.1, "blue", "three"]] as const).flatMap(([x, end, from, tone, name]): Part[] => [
+        { ground: [[x + 0.75, 5.1], [x - 0.75, 5.1]], name }, { line: [[x - 0.13, 5.1], [x + 0.13, 5.1], [x + 0.13, end], [x - 0.13, end]], closed: true, fill: true, tone, name }, { thing: "weight", at: [x, end - 0.82], size: 1.1, name },
+        { line: [[x - 1.05, from], [x + 0.5, from]], dash: true, tone: "quiet", name }, { arrow: [[x - 0.8, from], [x - 0.8, end]], label: "ΔL", side: "left", weight: "thin", name },
+      ]),
+      { arrow: [[1.75, 2.1], [1.75, 4.3]], tone: "orange", weight: "thick", label: "F", side: "right", name: "one, F" }, { arrow: [[5.65, 1.1], [5.65, 2.7]], tone: "blue", weight: "thick", name: "three, less" }, note("F − ΔF", 6.75, 1.7, "blue", "three, less"),
+      { line: [[5.65, 2.7], [5.65, 3.3]], tone: "orange", weight: "thick", label: "ΔF", side: "right", name: "ΔF" }, note("out, at T", 1, -0.3, "orange", "one"), note("back, at T − ΔT", 4.9, -0.3, "blue", "three"),
+    ] }], [
+    ["One: at T, let it shrink by ΔL", "It pulls with F and does the work F × ΔL for us. It would cool, so it takes in some heat ΔQ to stay at T.", point("one")],
     ["Two: wrap it up and let it shrink a hair more", "No heat comes in, so it cools. We stop when it is colder by ΔT."],
-    ["Three: at T − ΔT, stretch it back by ΔL", "This costs us work. The colder band may pull less hard. Say that at the same length its pull is lower by ΔF. (If it is higher, ΔF is less than zero. We do not know yet.)"],
+    ["Three: at T − ΔT, stretch it back by ΔL", "This costs us work. The colder band may pull less hard. Say that at the same length its pull is lower by ΔF. (If it is higher, ΔF is less than zero. We do not know yet.)", point("+three")],
     ["Four: wrap it up and stretch the last hair", "It warms up to T, and we are back at the start."],
-    ["Work gained = ΔF × ΔL", "On the way out we got F for each meter, and on the way back we paid F − ΔF. The difference is ΔF for each meter.", "We got some work and paid some back. How much is left?"],
+    ["Work gained = ΔF × ΔL", "On the way out we got F for each meter, and on the way back we paid F − ΔF. The difference is ΔF for each meter.", "We got some work and paid some back. How much is left?", point("F", "less", "+ΔF")],
     ["ΔQ = T × (ΔF/ΔT) × ΔL", "Carnot says that the work is the share ΔT/T of the heat. So ΔQ × ΔT/T = ΔF × ΔL. Multiply by T and divide by ΔT, as before."],
   ], "This is the heat that the band takes in when it shrinks. Every stroke of a perfect engine can run backward. So when you stretch the band by ΔL, it gives out the same heat."),
   read("The two facts are one",
@@ -121,12 +192,16 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
   read("Press instead of swell",
     "Often it is easier to set the pressure than the volume. You put a weight on the piston and let the stuff take whatever room it wants. Then the question is: how much heat comes out when you press harder, by ΔP, at a steady temperature?",
     "The same engine gives a rule for that. We only have to go around the loop with other strokes: first press, and then cool."),
-  work("The engine, pressed", ["Again the stuff is at the temperature T. This time it is one that swells when you warm it, like most things."], [
-    ["Raise the pressure by ΔP at a steady temperature T", "Call the heat that comes out ΔQ. That is what we want."],
-    ["Cool by ΔT", "Wrap it up and take a hair off the pressure. It swells a little, gets no heat for it, and cools."],
-    ["Let the pressure down again by ΔP, and warm up", "The pressure falls at T − ΔT. Then a last hair, wrapped up, brings the stuff back to T, and the loop is closed."],
-    ["The strip on the graph has the height ΔP and the width ΔV", "We went up by ΔP along the line for T, and down by ΔP along the line for T − ΔT. For the width, stay at one pressure and go across from one line to the other: ΔV is the amount the substance swells when it warms by ΔT at a fixed pressure."],
-    ["ΔQ × ΔT/T = ΔP × ΔV", "Once more the work is the heat times ΔT/T, and it is the area of the strip.", "What do Carnot and the graph say about the work?"],
+  work("The engine, pressed", ["Again the stuff is at the temperature T. This time it is one that swells when you warm it, like most things.", { kind: "curves", x: [0, 7.4], y: [0, 5.2], names: ["V", "P"], curves: [], rough: "The strip is really far thinner and shorter.", alt: "A graph of the pressure P against the volume V, with a loop that is a slanted strip. An orange line at T runs up to the left, for the pressure rises by delta P. A short purple line leads from its end down to a blue line at T minus delta T. That one runs down to the right, again by delta P. Another short purple line leads back up to the start. Measured upward, the orange line is delta P high. Measured straight across, from the blue line to the orange one, the strip is delta V wide.", also: [
+      ...strip([5.2, 1.9], [-2.6 / 1.2, 2.6], [0.375, -1.5]), note("press, at T", 5.35, 3.45, "orange", "out"), note("back, at T − ΔT", 2.75, 1.3, "blue", "back"),
+      dotted([5.2, 1.9], [6.75, 1.9], "ΔP"), dotted([5.2 - 2.6 / 1.2, 4.5], [6.75, 4.5], "ΔP"), { arrow: [[6.6, 1.9], [6.6, 4.5]], both: true, label: "ΔP", side: "right", name: "ΔP" },
+      { arrow: [[5.2 - 0.4 / 1.2 - 0.875, 2.3], [5.2 - 0.4 / 1.2, 2.3]], both: true, name: "ΔV" }, note("ΔV", 3.32, 2.3, undefined, "ΔV"),
+    ] }], [
+    ["Raise the pressure by ΔP at a steady temperature T", "Call the heat that comes out ΔQ. That is what we want.", point("out", "ΔP")],
+    ["Cool by ΔT", "Wrap it up and take a hair off the pressure. It swells a little, gets no heat for it, and cools.", point("fall")],
+    ["Let the pressure down again by ΔP, and warm up", "The pressure falls at T − ΔT. Then a last hair, wrapped up, brings the stuff back to T, and the loop is closed.", point("back", "rise")],
+    ["The strip on the graph has the height ΔP and the width ΔV", "We went up by ΔP along the line for T, and down by ΔP along the line for T − ΔT. For the width, stay at one pressure and go across from one line to the other: ΔV is the amount the substance swells when it warms by ΔT at a fixed pressure.", point("ΔP", "+ΔV")],
+    ["ΔQ × ΔT/T = ΔP × ΔV", "Once more the work is the heat times ΔT/T, and it is the area of the strip.", "What do Carnot and the graph say about the work?", point("area", "ΔP", "ΔV")],
     ["ΔQ = T × (ΔV/ΔT) × ΔP", "Solve for the heat as before. Here ΔV/ΔT is the swelling per degree, at a fixed pressure."],
   ], "So the heat is the temperature, times the swelling per degree, times the rise in pressure."),
   read("Which way does it flow?",
@@ -145,12 +220,15 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     "A battery pushes electric charge around a circuit. If its voltage is E, then each coulomb of charge that passes gives E joules of work. (A coulomb is the unit of charge.) A battery of 1.5 volts gives 1.5 joules for each coulomb, to a lamp or a motor.",
     "Where does this energy come from? You might think that this is just the energy of the chemicals. Not quite. A battery may also take in heat from the room, or give some out. For the change inside it may need heat, as ice does when it melts. Then the work and the energy of the chemicals are not the same.",
     "How much heat is it? It would be hard to catch, for it seeps in slowly while the battery works. But we know what to do. Make it into a tiny engine."),
-  work("A battery in the engine", ["We need a battery that can be charged again, so that its chemistry runs both ways. E is its voltage at the temperature T."], [
-    ["Let one coulomb pass while the battery stays at T", "We get E joules of work. To stay at T, the battery takes in some heat ΔQ from the room. That is what we want to know. (If it gives heat out, ΔQ is less than zero.)"],
-    ["Cool it by ΔT", "Now its voltage is a little different. Say it is lower by ΔE. No charge passes, so no work is done."],
-    ["Push the coulomb back through", "We push against a voltage that is now lower by ΔE. So this costs only E − ΔE joules."],
-    ["Warm it up again", "It takes back the heat that it gave off when it cooled. The battery is as it was, and the loop is closed."],
-    ["The gain is ΔE joules", "We got E and paid E − ΔE."],
+  work("A battery in the engine", ["We need a battery that can be charged again, so that its chemistry runs both ways. E is its voltage at the temperature T. Draw a graph: the voltage goes upward, and to the right goes the charge that has passed.", { kind: "curves", x: [0, 6.9], y: [0, 4.8], names: ["charge", "voltage"], curves: [], ticks: { x: [[0.9, "0"], [5.9, "1 coulomb"]], y: [[3.9, "E"], [2.7, "E − ΔE"]] }, rough: "ΔE is drawn much too large.", alt: "A graph of the voltage against the charge that has passed. The loop is a flat strip. An orange line runs level at the voltage E from 0 to 1 coulomb, at the temperature T. A purple line leads straight down by delta E. A blue line runs back at the voltage E minus delta E, at T minus delta T, and another purple line leads up to the start. The strip is delta E high and 1 coulomb long.", also: [
+      ...strip([0.9, 3.9], [5, 0], [0, -1.2]), note("out, at T", 3.4, 4.35, "orange", "out"), note("back, at T − ΔT", 3.4, 2.25, "blue", "back"),
+      { arrow: [[2.1, 3.9], [2.1, 2.7]], both: true, name: "ΔE" }, note("ΔE", 2.65, 3.3, undefined, "ΔE"),
+    ] }], [
+    ["Let one coulomb pass while the battery stays at T", "We get E joules of work. To stay at T, the battery takes in some heat ΔQ from the room. That is what we want to know. (If it gives heat out, ΔQ is less than zero.)", point("out")],
+    ["Cool it by ΔT", "Now its voltage is a little different. Say it is lower by ΔE. No charge passes, so no work is done.", point("fall")],
+    ["Push the coulomb back through", "We push against a voltage that is now lower by ΔE. So this costs only E − ΔE joules.", point("back")],
+    ["Warm it up again", "It takes back the heat that it gave off when it cooled. The battery is as it was, and the loop is closed.", point("rise")],
+    ["The gain is ΔE joules", "We got E and paid E − ΔE. That is the area of the strip: ΔE high, and one coulomb long.", point("area", "+ΔE")],
     ["ΔQ = T × (ΔE/ΔT)", "Carnot says that the gain is the heat times ΔT/T. So ΔE = ΔQ × ΔT/T. Multiply by T and divide by ΔT. This is the heat taken in for each coulomb.", "What does Carnot make of that?"],
   ], "E has taken the place of the pressure, and the charge the place of the volume. The rest is the same."),
   work("What do the chemicals give up?", ["Now make the balance for one coulomb that passes at a steady temperature. The work E goes out, and the heat T × (ΔE/ΔT) comes in."], [
@@ -170,11 +248,14 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     "Now P is fixed. So the cost of the push, P ΔV, is just the growth of P times V. This is the trick: add P V to the energy, once and for all, and give the sum a letter of its own.",
     "H = U + P V",
     "It is called the enthalpy. While we heat, U grows by ΔU and P V grows by P ΔV. So H grows by both together, and the change in H is exactly the heat that went in. Tables of chemical heats give H for this reason. Nothing new is in it. It is bookkeeping."),
-  work("One degree, in the box and in the pot", ["Take a mole of air, and make it one degree warmer. How much heat does it take in a closed box, and how much under a loose piston?"], [
-    ["In the box: 5/2 × 8.31 = 20.8 J", "Air is made of pairs of atoms. In the lesson on gases each pair had five shares of ½ k T. For a mole, N₀ k is R = 8.31 J per degree."],
-    ["Under the piston U grows by the same 20.8 J", "The energy of a thin gas depends only on its temperature, and not on its volume."],
-    ["For a mole P V = R T, so P ΔV = R × 1 degree = 8.31 J", "P is fixed. When T grows by one degree, P V grows by R. That is what the push costs."],
-    ["Under the piston: 20.8 + 8.31 = 29.1 J", "It takes 8.31 J more to warm it under a loose piston than in a closed box."],
+  work("One degree, in the box and in the pot", ["Take a mole of air, and make it one degree warmer. How much heat does it take in a closed box, and how much under a loose piston?", { kind: "free", shows: "The two heats as stacks", alt: "Two stacks, as high as the heats. In the closed box the stack is one orange block of 20.8 J, which stays inside. Under the piston it is the same orange block of 20.8 J, with a smaller gold block of 8.31 J on top that pays for the push.", parts: [
+      ...slab(0, 0, 2.2, 20.8 / 5, "orange", "20.8 J", "box"), note("in the box", 1.1, -0.45), ...slab(3.7, 0, 2.2, 20.8 / 5, "orange", "20.8 J", "inside"), ...slab(3.7, 20.8 / 5 + 0.06, 2.2, 8.31 / 5, "gold", "8.31 J", "push"), note("under the piston", 4.8, -0.45),
+      { line: [[-0.4, 0], [6.3, 0]], name: "floor" }, note("stays\ninside", 7, 2.1, "orange", "inside"), note("the\npush", 6.75, 5, "gold", "push"),
+    ] }], [
+    ["In the box: 5/2 × 8.31 = 20.8 J", "Air is made of pairs of atoms. In the lesson on gases each pair had five shares of ½ k T. For a mole, N₀ k is R = 8.31 J per degree.", point("+box", "in the box")],
+    ["Under the piston U grows by the same 20.8 J", "The energy of a thin gas depends only on its temperature, and not on its volume.", point("+inside", "under the piston")],
+    ["For a mole P V = R T, so P ΔV = R × 1 degree = 8.31 J", "P is fixed. When T grows by one degree, P V grows by R. That is what the push costs.", point("+push", "under the piston")],
+    ["Under the piston: 20.8 + 8.31 = 29.1 J", "It takes 8.31 J more to warm it under a loose piston than in a closed box.", point("inside", "push", "under the piston")],
   ], "In 1842 Mayer used this difference to work out how much work a given amount of heat is worth. In his time heat was measured by how much water it could warm, and nobody knew how much work that was. But the extra heat pays for the push, and the push is a force times a distance. So the two must be worth the same. (And 29.1 ÷ 20.8 is 1.4. If you know that number from somewhere, the next step is for you.)"),
   work("Going deeper: the 1.4 comes back", ["The heat in the open pot, divided by the heat in the closed box, is 1.4 for air. That is γ, the number from the quick squeeze. It is no accident."], [
     ["P V = (γ − 1) U", "We wrote this in the lesson on gases."],
@@ -182,16 +263,28 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     ["R = (γ − 1) × 20.8 J", "If P V is always (γ − 1) times U, then so is its growth."],
     ["Open pot: 20.8 + (γ − 1) × 20.8 = γ × 20.8 J", "The open pot needs R more than the box. One of the 20.8 and γ − 1 of them are γ of them."],
   ], "So for such a gas, the one heat divided by the other is γ. You can measure γ with a heater and a thermometer."),
-  work("The partner rule", ["We know how U changes when a thing swells at a steady temperature. What does H do when you press on it at a steady temperature? We need that whenever a gas streams through a valve, from high pressure to low. And we have all the pieces. Raise the pressure by ΔP. The volume changes by a little, ΔV, which is less than zero. H is U + P V, so we go through its parts."], [
+  work("The partner rule", ["We know how U changes when a thing swells at a steady temperature. What does H do when you press on it at a steady temperature? We need that whenever a gas streams through a valve, from high pressure to low.", "We have all the pieces. Raise the pressure by ΔP. The volume changes by a little, ΔV, which is less than zero. H is U + P V, so we go through its parts. On the board P V is the area of a rectangle, V wide and P high.", { kind: "free", shows: "The product P V before and after the squeeze", rough: "ΔV and ΔP are drawn much too large.", alt: "A blue rectangle, V wide and P high. Its area is P V. When the stuff is pressed, the rectangle loses an orange strip at its right side, as high as P and as wide as the lost volume. It gains a green strip on top, as wide as V and delta P high. A small dotted corner at the top right, where the two strips would meet, is a bit times a bit.", parts: [
+      { line: [[0, 0], [5, 0], [5, 3], [0, 3]], closed: true, fill: true, tone: "blue", name: "P V" }, note("P V", 2.1, 1.5), { span: [[0, 0], [5, 0]], label: "V", side: "below", name: "sides" }, { span: [[0, 0], [0, 3]], label: "P", side: "left", name: "sides" },
+      { line: [[4.3, 0], [5, 0], [5, 3], [4.3, 3]], closed: true, fill: true, tone: "orange", name: "lost" }, note("−P ΔV", 5.8, 1.5, "orange", "lost"),
+      { line: [[0, 3], [5, 3], [5, 3.6], [0, 3.6]], closed: true, fill: true, tone: "green", name: "won" }, note("V ΔP", 2.1, 4, "green", "won"),
+      { line: [[4.3, 3], [5, 3], [5, 3.6], [4.3, 3.6]], closed: true, dash: true, tone: "ink", name: "corner" }, note("a bit × a bit", 5.2, 4, undefined, "corner"),
+    ] }], [
     ["U loses the heat that comes out, T × (swelling per degree) × ΔP", "That was our rule for pressing."],
-    ["U gains the work of the squeeze, −P ΔV", "ΔV is less than zero, so −P ΔV is more than zero."],
-    ["P V changes by P ΔV + V ΔP", "Both factors change. Try P = 100 and V = 1, and go to 101 × 0.99 = 99.99. The two parts are −1 and +1, and together they say that nothing changes. The missing 0.01 is a bit times a bit, too tiny to count."],
-    ["ΔH = V ΔP − T × (swelling per degree) × ΔP", "One P ΔV came with a minus and one with a plus, so the two cancel. V ΔP less the heat is left.", "Now add it all up. What cancels?"],
+    ["U gains the work of the squeeze, −P ΔV", "ΔV is less than zero, so −P ΔV is more than zero. It is the orange strip: P high, and as wide as the volume that is lost.", point("+lost")],
+    ["P V changes by P ΔV + V ΔP", "Both factors change. The rectangle loses the orange strip and gains the green one. Try P = 100 and V = 1, and go to 101 × 0.99 = 99.99. The two parts are −1 and +1, and together they say that nothing changes. The missing 0.01 is a bit times a bit, the dotted corner, too tiny to count.", point("lost", "+won", "+corner")],
+    ["ΔH = V ΔP − T × (swelling per degree) × ΔP", "One P ΔV came with a minus and one with a plus, so the two cancel. V ΔP less the heat is left. On the board: P V loses the same orange strip that U has gained, and only the green one is new.", "Now add it all up. What cancels?", point("won")],
     ["For each bit of pressure: V − T × (swelling per degree)", "Divide by ΔP."],
     ["For a thin gas this is zero", "V goes as T. So T times the swelling per degree is just V, and the two terms are equal. Pressing does not change H at all."],
   ]),
   read("Going deeper: gas in a narrow valve",
-    "Let a gas stream slowly through a narrow valve, from the pressure P₁ to the lower pressure P₂, with no heat in or out. Follow one portion of it. The gas behind pushes it into the valve, and does the work P₁ V₁ on it. On the other side it must push away the gas in front, and that costs it P₂ V₂. So by the first law U₂ = U₁ + P₁ V₁ − P₂ V₂, or",
+    "Let a gas stream slowly through a narrow valve, from the pressure P₁ to the lower pressure P₂, with no heat in or out. Follow one portion of it.",
+    { kind: "free", shows: "One portion of gas before the valve and behind it", alt: "A pipe with a narrow valve in its middle. Before the valve, on the left, one portion of the gas is crowded into the small volume V₁. The gas behind pushes it to the right with the pressure P₁, a long arrow. Behind the valve, on the right, the same portion fills the larger volume V₂. The gas in front pushes against it, to the left, with the lower pressure P₂, a shorter arrow.", parts: [
+      ...slab(1.9, 0, 2, 2, "orange", "", "before"), ...slab(5.3, 0, 3.6, 2, "blue", "", "after"), ...specks(spread(20, 2, 0.1, 1.8, 1.8), "orange", "before"), ...specks(spread(20, 5.45, 0.1, 3.3, 1.8), "blue", "after"),
+      { line: [[0, 2], [10.6, 2]], weight: "thick", name: "pipe" }, { line: [[0, 0], [10.6, 0]], weight: "thick", name: "pipe" }, ...([0, 1] as const).map((up): Part => ({ line: [[4.2, 2 * up], [5, 2 * up], [4.68, 1 + (up - 0.5) * 0.3], [4.52, 1 + (up - 0.5) * 0.3]], closed: true, fill: true, tone: "ink", name: "valve" })),
+      { arrow: [[0.1, 1], [1.8, 1]], weight: "thick", tone: "purple", name: "P₁" }, note("P₁", 0.75, 1.55, "purple"), { arrow: [[9.94, 1], [9, 1]], weight: "thick", tone: "purple", name: "P₂" }, note("P₂", 9.6, 1.55, "purple"),
+      { span: [[1.9, 2], [3.9, 2]], away: 10, label: "V₁", side: "above" }, { span: [[5.3, 2], [8.9, 2]], away: 10, label: "V₂", side: "above" }, note("valve", 4.6, -0.5),
+    ] },
+    "On the board you see the same portion twice, orange before the valve and blue behind it. On the left the gas behind pushes it into the valve, and does the work P₁ V₁ on it. On the other side it must push away the gas in front, and that costs it P₂ V₂. So by the first law U₂ = U₁ + P₁ V₁ − P₂ V₂, or",
     "U₂ + P₂ V₂ = U₁ + P₁ V₁",
     "What stays the same is H, and not U. Now ask the partner rule. In a real gas the molecules attract each other. That draws the gas together a little, and less so when it is hot. So for each degree most gases swell a bit more than a thin gas would, and T × (swelling per degree) is a bit more than V. Then the partner rule gives less than zero: at a steady temperature H would grow when the pressure falls.",
     "But in the valve H cannot grow. So the gas gets colder to make up for it. That is why the valve of a diver's air bottle can ice up. Since 1895 air has been cooled in this way, over and over, until it turns liquid."),
@@ -203,14 +296,23 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     "The whole subject is full of such pairs, and long tables of them exist. You need not learn them. They all come from the one little engine."),
   read("Boiling at a steady pressure",
     "Put some water in a cylinder, with nothing else in it, and keep it at 100 °C. Pull the piston out slowly. The pressure does not fall, as it would with a gas. More water turns to steam and the pressure stays put.",
-    "Why? Think of the traffic at the surface. The water always loses the same number of molecules each second, for its temperature is steady. Give the steam more room, and it gets a little thinner. So fewer molecules come back than leave, until the steam is as crowded as before. The same crowding at the same temperature is the same pressure.",
-    "Only when the last drop is gone does the pressure fall like that of any gas. So on the graph the line has a long flat stretch, and its height depends on nothing but the temperature."),
-  work("An engine that boils", ["That makes our engine very simple. We take one kilogram of water, for instance."], [
-    ["Take the whole flat stretch as the swelling stroke", "All the liquid turns to vapor at T, with the pressure P all along."],
-    ["The heat taken in is L, the latent heat", "This is what it costs to turn all of the liquid to vapor, without making it any warmer."],
-    ["The volume grows from V₁ to V₂, so ΔV = V₂ − V₁", "V₁ is for the liquid and V₂ for the vapor."],
-    ["Come back along the flat stretch for T − ΔT", "There the vapor turns to liquid again. Its pressure is lower by ΔP. Both lines are flat, so the strip is ΔP high from end to end. That is why the rule holds, though the swelling is large this time. Only the step in temperature must be small."],
-    ["L = T × (ΔP/ΔT) × (V₂ − V₁)", "Put these in the rule: L for ΔQ, and V₂ − V₁ for ΔV."],
+    { kind: "free", shows: "Boiling at a steady temperature", rough: "Steam really takes up about 1600 times as much room as its water.", alt: "Three cylinders at 100 degrees. In the first there is much water with a little steam over it, and the pressure is P. In the second the piston is farther out. There is less water and more steam, but the steam is just as crowded, and the pressure is still P. In the third the last drop is gone and the piston is out still farther. The steam is thinner now, and the pressure is less than P.", parts: [
+      ...([[0, 1.2, 2.1, 5, "first", "P"], [3, 0.6, 3, 15, "second", "P"], [6, 0, 4.7, 18, "third", "less than P"]] as const).flatMap(([x, water, piston, count, name, says]): Part[] => [
+        ...cylinder(x, piston, "quiet", name, { high: 5.1, wide: 1.8 }), ...(water ? slab(x, 0, 1.8, water, "blue", "", `${name}, water`) : []), ...(water ? [{ arrow: [[x + 0.5, water - 0.3], [x + 0.5, water + 0.5]], tone: "ink", weight: "thin", name }, { arrow: [[x + 1.3, water + 0.5], [x + 1.3, water - 0.3]], tone: "ink", weight: "thin", name }] as Part[] : []),
+        ...specks(spread(count, x + 0.12, water + 0.12, 1.56, piston - water - 0.24).filter(([a, b]) => !water || b > water + 0.62 || Math.abs(Math.abs(a - x - 0.9) - 0.4) > 0.2), "blue", name), note(says, x + 0.9, 5.5, "orange", name),
+      ]), ...slab(-0.3, -0.85, 8.4, 0.72, "orange", "100 °C"), note("water", 0.9, 0.42, "blue", "first"),
+    ] },
+    "Why? Think of the traffic at the surface, the arrows up and down. The water always loses the same number of molecules each second, for its temperature is steady. Give the steam more room, and it gets a little thinner. So fewer molecules come back than leave, until the steam is as crowded as before. The same crowding at the same temperature is the same pressure.",
+    "Only when the last drop is gone, as in the third cylinder, does the pressure fall like that of any gas. So on the graph the line has a long flat stretch, and its height depends on nothing but the temperature."),
+  work("An engine that boils", ["That makes our engine very simple. We take one kilogram of water, for instance.", { kind: "curves", x: [0, 7], y: [0, 4.8], names: ["V", "P"], curves: [], ticks: { x: [[0.7, "V₁"], [5.9, "V₂"]] }, rough: "V₁ and ΔP are drawn much too large.", alt: "A graph of the pressure P against the volume V. The loop is a long flat strip. Its upper line runs level at T from V₁ to V₂, and the heat L is taken in there. Its lower line runs back at T minus delta T. It is delta P lower all along.", also: [
+      ...strip([0.7, 3.9], [5.2, 0], [0.2, -1.2]), dotted([0.7, 3.9], [0.7, 0], "ΔV"), dotted([5.9, 3.9], [5.9, 0], "ΔV"), { arrow: [[0.7, 0.75], [5.9, 0.75]], both: true, name: "ΔV" }, note("V₂ − V₁", 3.3, 1.2, undefined, "ΔV"),
+      note("out, at T", 2, 4.35, "orange", "out"), note("L in", 4.6, 4.35, "orange", "L"), note("back, at T − ΔT", 3.3, 2.25, "blue", "back"), { arrow: [[2.2, 3.9], [2.2, 2.7]], both: true, name: "ΔP" }, note("ΔP", 2.75, 3.3, undefined, "ΔP"),
+    ] }], [
+    ["Take the whole flat stretch as the swelling stroke", "All the liquid turns to vapor at T, with the pressure P all along.", point("out")],
+    ["The heat taken in is L, the latent heat", "This is what it costs to turn all of the liquid to vapor, without making it any warmer.", point("out", "+L")],
+    ["The volume grows from V₁ to V₂, so ΔV = V₂ − V₁", "V₁ is for the liquid and V₂ for the vapor.", point("+ΔV")],
+    ["Come back along the flat stretch for T − ΔT", "There the vapor turns to liquid again. Its pressure is lower by ΔP. Both lines are flat, so the strip is ΔP high from end to end. That is why the rule holds, though the swelling is large this time. Only the step in temperature must be small.", point("back", "+ΔP")],
+    ["L = T × (ΔP/ΔT) × (V₂ − V₁)", "Put these in the rule: L for ΔQ, and V₂ − V₁ for ΔV.", point("L", "ΔP", "ΔV")],
     ["ΔP/ΔT = L/(T (V₂ − V₁))", "Turn it around. Divide both sides by T and by V₂ − V₁.", "What we want is how fast P climbs with T. How do we get it alone?"],
   ], "This is called the Clausius-Clapeyron equation, although Carnot had already found the link in his book of 1824. It says how fast the boiling pressure climbs with temperature."),
   read("More pressure, higher boiling point",
@@ -281,7 +383,10 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     "That is what a fourth power does: 1.01 × 1.01 × 1.01 × 1.01 is 1.04. Every factor brings its own percent. It is so in every small step, and so over the whole way: u goes as T⁴. At twice the temperature there is 2 × 2 × 2 × 2 = 16 times the light in the box, and at half the temperature a sixteenth."),
   read("What a black surface sends out",
     "A small hole in the box lets out light in proportion to u: twice as much light in the box, twice as much comes out. And it shines just like a perfectly black surface of the same temperature.",
-    "Why like a black one? Light that falls into the hole is lost inside. So the hole takes in everything, and that is what black means. Now hold a black surface of the same temperature in front of the hole. It swallows all that comes out of the hole, and the hole swallows all that comes from it. If one of them gave more than the other, one would get warmer and the other cooler, by themselves. So they give the same."),
+    { kind: "pair", names: ["Light falls in", "Face to face"], alt: "Two pictures of a box with a small hole. In the first a ray of light comes through the hole and bounces from wall to wall inside, weaker each time, without finding the way out. In the second a black plate stands before the hole. One arrow of light goes from the hole to the plate, and one just as large goes from the plate into the hole.",
+      left: { kind: "free", shows: "A ray that falls into the hole", parts: [...room, { line: [[3.6, 1.85], [3, 1.5], [0.4286, 0], [0, 0.25], [3, 2]], tone: "gold", name: "ray" }, { line: [[3, 2], [1.2857, 3], [0, 2.25], [3, 0.5], [2.1429, 0]], tone: "gold", dash: true, name: "ray" }, { arrow: [[4.6, 2.4333], [3.5, 1.7917]], tone: "gold", name: "ray" }] },
+      right: { kind: "free", shows: "A black plate before the hole", parts: [...room, note("light\ninside", 1.5, 1.5, undefined, "room"), { line: [[4.5, 0.55], [4.85, 0.55], [4.85, 2.45], [4.5, 2.45]], closed: true, fill: true, tone: "ink", name: "plate" }, note("black", 4.5, 0.1, undefined, "plate"), { wave: [[2.95, 1.78], [4.4, 1.78]], tip: true, waves: 3, tone: "orange", name: "from the hole" }, { wave: [[4.4, 1.22], [2.95, 1.22]], tip: true, waves: 3, tone: "blue", name: "from the plate" }] } },
+    "Why like a black one? Light that falls into the hole is lost inside, as on the left: at each wall some of it is swallowed, and only the dotted rest goes on. So the hole takes in everything, and that is what black means. Now hold a black surface of the same temperature in front of the hole, as on the right. It swallows all that comes out of the hole (orange), and the hole swallows all that comes from it (blue). If one of them gave more than the other, one would get warmer and the other cooler, by themselves. So they give the same."),
   read("A law for everything that glows",
     "Now we can put it together. In the box u goes as T⁴. The hole lets out light in proportion to u, and a black surface shines like the hole. So such a surface gives",
     "I = σ T⁴",
@@ -294,10 +399,14 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     "I(ω) = ħ ω³/(π² c² (e^(ħ ω/(k T)) − 1))",
     "The letters once more: ω is the frequency of the light, ħ is Planck's constant and c the speed of light. The size of one lump of light is ħ ω, and k T is about what heat has to give. So the power of e is the lump, measured in kT.",
     "We want the light from a hole of one square meter, all colors together. That takes two moves. First we ask how much of I(ω) comes out through a hole. Then we add up all the frequencies."),
-  work("How much comes out of the hole?", ["I(ω) counts all the light near a point, whichever way it goes, as if the square meter were turned to face each ray. A hole faces only one way."], [
-    ["Only half of the light is heading outward at all", "The other half is on its way back into the box."],
-    ["Most of that arrives at a slant, for which the hole looks narrower", "Straight ahead you see the whole hole. From 60° to the side it looks half as wide, for the cosine of 60° is ½. From 90° you see only the edge."],
-    ["The cosine is spread evenly between 0 and 1", "Think of a round orange, cut into slices of the same thickness. Each slice has the same amount of peel, the flat one at the top and the wide one at the middle. The peel stands for all the directions, and the height in the orange is the cosine. So each value of it comes up equally often."],
+  work("How much comes out of the hole?", ["I(ω) counts all the light near a point, whichever way it goes, as if the square meter were turned to face each ray. A hole faces only one way.", { kind: "free", shows: "Half an orange over the hole", view: { turn: 0, lift: LIFT }, alt: "Half an orange stands on the hole, cut side down. Each place on its peel is one direction out of the hole. A blue arrow goes from the hole to the peel, 60 degrees off the upright line. It ends at the height one half. The orange is cut into four slices of the same thickness.", parts: [
+      { line: halfBall, closed: true, fill: true, tone: "orange", weight: "none", name: "ball" }, { arc: [0, 0], r: 1, from: 0, to: 180, tone: "orange", name: "ball" }, cut(0), cut(0.25), cut(0.5), cut(0.75),
+      { circle: [0, 0, 0], r: 0.13, around: [0, 0, 1], fill: true, name: "hole" }, note("hole", 0, -0.13), { line: [[0, 0, 0], [0, 0, 1]], dash: true, tone: "quiet", name: "ray" },
+      { arrow: [[0, 0, 0], [Math.sqrt(0.75), 0, 0.5]], tone: "blue", name: "ray" }, { angle: [[0, 0, 1], [0, 0, 0], [Math.sqrt(0.75), 0, 0.5]], label: "60°", name: "ray" }, { line: [[0, 0, 0.5], [Math.sqrt(0.75), 0, 0.5]], dash: true, tone: "purple", name: "height" }, { line: [[0, 0, 0], [0, 0, 0.5]], tone: "purple", weight: "thick", label: "½", side: "left", name: "height" },
+    ] }], [
+    ["Only half of the light is heading outward at all", "The other half is on its way back into the box. The half ball on the board stands for all the directions outward.", point("ball", "hole")],
+    ["Most of that arrives at a slant, for which the hole looks narrower", "Straight ahead you see the whole hole. From 60° to the side it looks half as wide, for the cosine of 60° is ½. That is the purple height on the board. From 90° you see only the edge.", point("ray", "height")],
+    ["The cosine is spread evenly between 0 and 1", "Think of a round orange, cut into slices of the same thickness. Each slice has the same amount of peel, the flat one at the top and the wide one at the middle. The peel stands for all the directions, and the height in the orange is the cosine. So each value of it comes up equally often.", point("slices")],
     ["Averaged over all directions, this costs another half", "Numbers spread evenly between 0 and 1 have the average ½.", "Then what is the average of the cosine?"],
     ["So I(ω)/4 comes out", "Half of a half."],
   ], "It is the same quarter as for the molecules that hit the surface of water."),
@@ -316,8 +425,10 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
   ], "There is the fourth power again, found by a wholly different road."),
   read("The last bit: one area",
     "One number is still missing, the area under x³/(e^x − 1). The curve starts at zero, climbs to about 1.4 near x = 3, and dies away again. We could draw it on squared paper and count squares. That gives about 6.5.",
+    { kind: "curves", x: [0, 10], y: [0, 1.6], names: ["x", ""], curves: [{ of: "x^3 / (exp(x) - 1)", name: "whole", from: 0.001 }, { of: "x^3 exp(-x)", tone: "blue", name: "first" }, { of: "x^3 exp(-2 x)", tone: "gold", name: "second" }], ticks: { x: [[3, "3"]] }, alt: "A graph with three curves over x. The orange one is the whole. It starts at zero, climbs to about 1.4 near x = 3 and dies away, and its area is 6.5. The blue one, the first piece, runs just under it and has the area 6. The gold one, the second piece, is a low hump near x = 1.5 with the area 6/16.",
+      also: [note("the whole, 6.5", 6.5, 1.2, "orange", "whole"), note("first piece, 6", 3.45, 0.62, "blue", "first"), note("second, 6/16", 5, 0.17, "gold", "second")] },
     "But we can do better. The sum from Planck's ladder says that 1/(e^x − 1) is e^(−x) + e^(−2x) + e^(−3x) and so on. So the area falls into pieces.",
-    "The first piece, x³ e^(−x), has the area 6. The second, x³ e^(−2x), is the same curve squeezed to half its width and an eighth of its height. So it has a sixteenth of the area, 6/16. The next has 6/81, then 6/256. Together they make 6.49. (The exact value is π⁴/15. If you want to see where the sum and the 6 come from, open the steps called “Going deeper”, right after the next one.)"),
+    "The first piece, x³ e^(−x), has the area 6 (the blue curve). The second, x³ e^(−2x), is the same curve squeezed to half its width and an eighth of its height (the gold one). So it has a sixteenth of the area, 6/16. The next has 6/81, then 6/256. Together they make 6.49. (The exact value is π⁴/15. If you want to see where the sum and the 6 come from, open the steps called “Going deeper”, right after the next one.)"),
   read("The number σ",
     "Now compare. The light from the hole is (k T)⁴/(4 π² ħ³ c²) × 6.49, and we call it σ T⁴. Since (k T)⁴ is k⁴ T⁴, all the rest must be σ. Put in the measured k, ħ and c: k is 1.3806 × 10⁻²³ joules per kelvin, ħ is 1.0546 × 10⁻³⁴ joule seconds, and c is 2.998 × 10⁸ meters per second. (On the way k⁴ is 3.633 × 10⁻⁹², and 4 π² ħ³ c² is 4.162 × 10⁻⁸⁴.)",
     "σ = 6.49 × k⁴/(4 π² ħ³ c²) = 5.67 × 10⁻⁸ watts per square meter per K⁴",
@@ -347,10 +458,14 @@ export const LESSON = lesson("using-thermodynamics", "Reasoning without atoms", 
     ["σ = π² k⁴/(60 ħ³ c²)", "π⁴ divided by π² is π², and 15 × 4 is 60."],
   ], "So σ can be written without any drawn curve, with nothing in it but k, ħ and c."),
   number("Suppose ħ were only half as large, and nothing else had changed. How many times as much light would hot things give off?", 8, "times", "In σ, ħ³ stands below the line.", "Half of ħ makes ħ³ an eighth, so there is 8 times as much light. Let ħ shrink to nothing and the light grows without end. That is the disaster of the old theory, the oven full of X-rays, now seen in a single number. It is the size of the lumps that keeps the glow of the world modest."),
-  work("A thermometer for the Sun", ["Nobody has ever put a thermometer into the Sun. But just outside our air, each square meter that faces the Sun receives 1,361 watts of sunlight. Satellites measure it. How hot must the Sun be for that, if it glows like a black surface?"], [
-    ["We are 215 times as far from the center of the Sun as its surface is", "The Earth is 150 million kilometers away, and the Sun has a radius of 696,000 kilometers. Divide the two."],
-    ["The light has spread over 215² times the area", "On its way out it fills larger and larger spheres, and the surface of a sphere goes as the square of its radius."],
-    ["1,361 × 215 × 215 = 63 million watts", "So each square meter of the surface must send out 215² times what a square meter gets here."],
+  work("A thermometer for the Sun", ["Nobody has ever put a thermometer into the Sun. But just outside our air, each square meter that faces the Sun receives 1,361 watts of sunlight. Satellites measure it. How hot must the Sun be for that, if it glows like a black surface?", { kind: "free", shows: "The light of the Sun spreads on its way to us", rough: "The Earth is really 215 times as far from the center as the Sun's surface, not 5 times.", alt: "The Sun on the left and the Earth on the right. The light from one patch of the Sun's surface spreads until it covers a far larger patch at the Earth. From the center of the Sun to its surface it is 1 step, and to the Earth 215 steps. At the Sun one square meter sends out 63 million watts, and at the Earth one square meter gets 1,361 watts.", parts: [
+      { circle: [0, 0], r: 1, fill: true, tone: "gold", name: "Sun" }, { line: [[0, 0], ...wide(5)], closed: true, fill: true, tone: "gold", weight: "none", name: "light" }, { line: [[0, 0], wide(5)[0]], tone: "gold", weight: "thin", name: "light" }, { line: [[0, 0], wide(5).at(-1)!], tone: "gold", weight: "thin", name: "light" },
+      { line: wide(1), tone: "orange", weight: "thick", name: "near" }, { line: wide(5), tone: "orange", weight: "thick", name: "far" }, { thing: "planet", at: [5.65, 0], size: 0.7, name: "Earth" }, note("63 million watts\nper square meter", 1.3, 1.65, "orange", "power"), note("1,361 watts\nper square meter", 4.6, 1.65, "orange", "far"),
+      { span: [[0, -1.25], [1, -1.25]], label: "1", side: "below", name: "distance" }, { span: [[0, -2], [5, -2]], label: "215", side: "below", name: "distance" },
+    ] }], [
+    ["We are 215 times as far from the center of the Sun as its surface is", "The Earth is 150 million kilometers away, and the Sun has a radius of 696,000 kilometers. Divide the two.", point("distance")],
+    ["The light has spread over 215² times the area", "On its way out it fills larger and larger spheres, and the surface of a sphere goes as the square of its radius.", point("light", "near", "far")],
+    ["1,361 × 215 × 215 = 63 million watts", "So each square meter of the surface must send out 215² times what a square meter gets here.", point("near", "far", "+power")],
     ["T⁴ = 63 × 10⁶ ÷ 5.67 × 10⁻⁸ = 1.11 × 10¹⁵", "I = σ T⁴. Divide by σ."],
     ["T² = 3.33 × 10⁷", "Take the square root once.", "How do you take a fourth root with an ordinary calculator?"],
     ["T = 5,770 K, or about 5,800 K", "And once more. That is the fourth root."],

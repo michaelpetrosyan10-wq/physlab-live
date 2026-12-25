@@ -22,6 +22,8 @@ interface Look {
   label?: string;
   /** Where the label stands. Without it the best free place is found. */
   side?: Side;
+  /** Sets the label upright, like a word: H for heads. A letter alone leans otherwise, like a symbol. */
+  plain?: boolean;
 }
 
 export type Thing =
@@ -31,12 +33,12 @@ export type Thing =
 /** One thing to draw. These can be put together freely, alone or on top of a ready-made scene (`also`). */
 export type Part = Look & (
   /** `is` is the length the text gives. The test compares it with the drawing. */
-  | { line: Spots; is?: number; closed?: boolean; /** Colors the inside. */ fill?: boolean; dash?: boolean; weight?: "thin" | "normal" | "thick" | "none"; smooth?: boolean }
-  | { arrow: Spots; is?: number; both?: boolean; dash?: boolean; weight?: "thin" | "normal" | "thick" }
+  | { line: Spots; is?: number; closed?: boolean; /** Colors the inside. A number is a shade of gray that is the same by day and by night: 0 is dark, 1 is light. */ fill?: boolean | number; dash?: boolean; weight?: "thin" | "normal" | "thick" | "none"; smooth?: boolean }
+  | { arrow: Spots; is?: number; both?: boolean; dash?: boolean; weight?: "thin" | "normal" | "thick"; /** Bends softly through all its places. */ smooth?: boolean }
   /** The angle at the middle one of three places. A right angle gets its square. `is` in degrees. */
   | { angle: Spots; is?: number; /** How far out the arc is drawn, 1 is usual. */ out?: number }
   /** Two radii make an ellipse. `around` is the axis of a circle in space. */
-  | { circle: Spot; r: number | [number, number]; turn?: number; fill?: boolean; dash?: boolean; around?: [number, number, number]; weight?: "thin" | "normal" | "thick" | "none" }
+  | { circle: Spot; r: number | [number, number]; turn?: number; fill?: boolean | number; dash?: boolean; around?: [number, number, number]; weight?: "thin" | "normal" | "thick" | "none" }
   /** Degrees, counted from the right and against the clock. */
   | { arc: Spot; r: number; from: number; to: number; /** Puts an arrowhead at its end. */ tip?: boolean; dash?: boolean; around?: [number, number, number]; weight?: "thin" | "normal" | "thick" }
   | { dot: Spot; /** Signs of charges, and arrows that come out of the board or go into it. */ sign?: "+" | "−" | "out" | "into"; size?: number }
@@ -567,6 +569,8 @@ export interface BarsSketch extends Common {
   names?: string[];
   /** Written on top of the bars. `true` writes the values. */
   labels?: string[] | true;
+  /** A color for each bar, where the bars stand for things that have one, such as lamps. Without it all are blue. */
+  tones?: Exclude<Tone, "ink">[];
   level?: { at: number; label: string };
   axis?: string;
 }

@@ -1,9 +1,50 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is a light wave when nothing is there?", "Learn how waves follow from Maxwell's equations in empty space: flat waves, polarization, round waves, and why nobody can really picture a field.", 114, [
+/** The directions of this lesson for sketches in space: x to the right, y up, z toward you. */
+const VIEW = { turn: 28, lift: 22 };
+const at = (x: number, y: number, z: number): [number, number, number] => [x, -z, y];
+/** E, B and the way of the wave, as three arrows from one place. */
+const triad = (e: [number, number, number], b: [number, number, number]): Part[] => [
+  { arrow: [at(0, 0, 0), at(2, 0, 0)], tone: "ink", weight: "thin", label: "x", name: "way" },
+  { arrow: [at(0, 0, 0), at(...e)], tone: "orange", label: "E" },
+  { arrow: [at(0, 0, 0), at(...b)], tone: "blue", label: "B" },
+];
+/** A field that goes up and down like a sine along x: its outline, and an arrow at every eighth of a wave. */
+const rolling = (name: string, tone: "orange" | "blue", side: "above" | "below", to: (x: number, high: number) => [number, number, number]): Part[] => [
+  ...[0.5, 1, 1.5, 2.5, 3, 3.5, 4.5, 5, 5.5].map((x): Part => ({ arrow: [at(x, 0, 0), to(x, 1.25 * Math.sin((Math.PI * x) / 2))], tone, weight: "thin", name })),
+  { line: Array.from({ length: 37 }, (_, i) => to(i / 6, 1.25 * Math.sin((Math.PI * i) / 12))), smooth: true, tone, label: name, side },
+];
+/** In front of the thumb: an arrow from the middle outward (one step), or a bow of the fingers (many). 0 degrees is up, 90 is toward you, which is drawn down to the left. */
+const turned = (from: number, long: number, to: number, steps: number): [number, number][] => [...(steps > 1 ? [] : [[2.62, 0.03] as [number, number]]), ...Array.from({ length: steps > 1 ? steps + 1 : 1 }, (_, i) => ((from + ((to - from) * i) / steps) * Math.PI) / 180).map((a): [number, number] => [2.62 - 0.55 * long * Math.sin(a), 0.03 + long * (Math.cos(a) - 0.5 * Math.sin(a))])];
+/** Once around a circle, against the clock or with it. */
+const ring = (r: number, way: 1 | -1): [number, number][] => Array.from({ length: 73 }, (_, i) => (way * i * Math.PI) / 36).map((a) => [r * Math.cos(a), r * Math.sin(a)]);
+/** A field that grows toward you, and the other one in a circle around it, against the clock (1) or with it (-1). */
+const circling = (grows: string, tone: "orange" | "blue", field: string, other: "orange" | "blue", way: 1 | -1): Part[] => [
+  { dot: [0, 0], sign: "out", tone, size: 1.2, name: "grows" }, { text: grows, at: [0, -0.52], tone, name: "grows" },
+  ...[45, 165, 285].map((from): Part => ({ arc: [0, 0], r: 1.25, from: way * from, to: way * (from + 100), tip: true, tone: other, weight: "normal", name: "circle" })),
+  { text: field, at: [1.25, 1.12], tone: other, name: "circle" },
+];
+/** A place on a ball, by how far up and how far to the right of its front it is, in degrees. */
+const onBall = (up: number, right: number): [number, number, number] => {
+  const [u, w] = [up, right].map((d) => (d * Math.PI) / 180);
+  return at(2 * Math.cos(u) * Math.sin(w), 2 * Math.sin(u), 2 * Math.cos(u) * Math.cos(w));
+};
+
+export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is a light wave when nothing is there?", "Learn how waves follow from Maxwell's equations in empty space: flat waves, polarization, round waves, and why nobody can really picture a field.", 117, [
   read("Switch it on",
     "Go back to the large flat sheet of charge from the lesson “Maxwell's equations”, with an equal sheet of opposite charge right behind it, so that outside there is no field at all. Suddenly we pull the first sheet along its own plane at a steady speed. A sheet of moving charge is a current, and a current makes a magnetic field. But far away nothing has happened yet. The news of it leaves the sheet in both directions, at the speed of light. Behind the front there are new fields, ahead of it nothing.",
-    "Switch the motion off, and a second front follows the first. In between, a slab of field goes off on its own, with nothing left to hold on to.",
+    "Switch the motion off, and a second front follows the first. In between, a slab of field goes off on its own, with nothing left to hold on to. On the board you look at the sheet from its edge. One slab runs off to the right and one to the left, and the orange arrows are their electric field.",
+    { kind: "free", shows: "Two slabs of field leave a sheet", alt: "A flat sheet of charge, seen from its edge as an upright line. On both sides, at some distance from it, a slab of electric field runs away from the sheet.", parts: [
+      { line: [[0, -1.7], [0, 1.7]], weight: "thick", tone: "gold", label: "sheet", side: "above" },
+      ...[-1, 1].flatMap((s): Part[] => [
+        { line: [[1.5 * s, -1.7], [3 * s, -1.7], [3 * s, 1.7], [1.5 * s, 1.7]], closed: true, fill: true, tone: "orange", weight: "none", name: "slab" },
+        { line: [[3 * s, -1.7], [3 * s, 1.7]], tone: "blue", name: "front", ...(s > 0 && { label: "first front", side: "above" as const }) },
+        { line: [[1.5 * s, -1.7], [1.5 * s, 1.7]], tone: "blue", name: "second", ...(s > 0 && { label: "second front", side: "below" as const }) },
+        ...[1.9, 2.6].flatMap((x) => [-1.25, 0.25].map((y): Part => ({ arrow: [[x * s, y], [x * s, y + 1]], tone: "orange", name: "field" }))),
+        { arrow: [[3.1 * s, 0], [4.1 * s, 0]], tone: "blue", weight: "thin", name: "front" },
+      ]),
+    ] },
     "What is that slab? There is no charge in it, no current, no air, no matter at all. Yet it moves, and it can warm your face. Let us ask Maxwell's laws what can happen in a place where there is nothing."),
   ask("After the source is switched off, what keeps the wave going?", 1, [["Energy still coming from the source", "The source is off. It could even have been destroyed."], ["The two changing fields make each other", "Right. A changing magnetic field makes an electric field, and a changing electric field makes a magnetic one. The light of a star that blew up long ago can still be on its way to us."], ["The ether, a thin substance filling space", "People looked hard for it and found nothing. No substance is needed."]]),
   read("What the laws say about nothing",
@@ -11,17 +52,44 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
     "With no charges and no currents, the four laws become short and nearly twins:",
     "No E flows out of any small box: ∇·E = 0. No B flows out either: ∇·B = 0.",
     "Where B changes, E circles around it: ∇ × E = −(rate of change of B).",
-    "Where E changes, B circles around it: c² ∇ × B = rate of change of E.",
-    "Here c is the speed of light, 3 × 10⁸ m/s. The last two differ only by a minus sign and by the c². That is what we have to work with, and it will be enough."),
+    "Where E changes, B circles around it: c² ∇ × B = (rate of change of E).",
+    { kind: "pair", names: ["E circles", "B circles"], alt: "Two pictures. On the left B points toward you and grows, and E circles around it with the clock. On the right E points toward you and grows, and B circles around it against the clock.",
+      left: { kind: "free", shows: "E circles around a growing B", parts: circling("B grows", "blue", "E", "orange", -1) }, right: { kind: "free", shows: "B circles around a growing E", parts: circling("E grows", "orange", "B", "blue", 1) } },
+    "Here c is the speed of light, 3 × 10⁸ m/s. The last two differ only by a minus sign and by the c². On the board both fields point toward you and grow. The minus sign turns the one circle around: E goes with the clock, B against it. That is what we have to work with, and it will be enough."),
   read("The simplest wave there could be",
     "One answer is that both fields are zero everywhere. It is allowed, but dull. Are there others? To find them, begin with the simplest case.",
-    "Let the fields be the same all over any flat wall that stands across one direction, x. Think of a loaf of bread. The direction x runs along the loaf, and each slice is a wall. Within one slice the field is everywhere the same. The next slice may have another field. So the fields change only as you go along x, and with time.",
+    "Let the fields be the same all over any flat wall that stands across one direction, x. Think of a loaf of bread. The direction x runs along the loaf, and each slice is a wall. The board shows four of them. Within one slice the field is everywhere the same, so all its arrows are equal. The next slice may have another field. So the fields change only as you go along x, and with time.",
+    { kind: "free", shows: "Four slices of a plane wave", alt: "Four flat square walls, one behind the other along the direction x, like slices of a loaf. On each wall all arrows of the field are equal, but from wall to wall they differ in length, and on the last one they point down.", view: { turn: 34, lift: 18 }, parts: [
+      { arrow: [at(-0.7, 0, 0), at(6.1, 0, 0)], weight: "thin", name: "x" }, { text: "x", at: at(5.7, 0.4, 0), name: "x" },
+      ...[[0, 0.5], [1.5, 0.9], [3, 0.6], [4.5, -0.5]].flatMap(([x, long]): Part[] => [
+        { line: [at(x, 0, -1), at(x, 0, 1), at(x, 2.2, 1), at(x, 2.2, -1)], closed: true, fill: true, tone: "gold", weight: "thin", name: "slices" },
+        ...[0.62, 1.62].flatMap((y) => [-0.55, 0.55].map((z): Part => ({ arrow: [at(x, y - long / 2, z), at(x, y + long / 2, z)], tone: "orange", name: "field" }))),
+      ]),
+    ] },
     "That is called a plane wave. Light from a far lamp is very nearly like that."),
   read("Never along the way",
     "Which way can the field point? Use the first law. Put a flat box in the way, with its two big faces across x. What flows in must flow out again.",
-    "Look at the narrow side walls first. Because nothing changes sideways, whatever flows in through one side wall flows out through the opposite one. So the side walls add up to zero, and the two big faces must balance as well. Through them only the part of E along x flows. So the part of E that points along x must be the same on both faces. It cannot change from place to place."),
+    { kind: "free", shows: "A flat box in the way", alt: "A flat box with its two big faces across the direction x. Orange arrows along x go in through one big face and come out of the other. Blue arrows go in through the narrow bottom and come out of the narrow top, and they are all equal.", view: { turn: 34, lift: 18 }, parts: [
+      { text: "in", at: at(-2.6, 1.5, -0.4), tone: "orange", name: "along" },
+      ...[0.5, 1.5].flatMap((y) => [-0.35, 0.65].map((z): Part => ({ arrow: [at(-2.2, y, z), at(-0.95, y, z)], tone: "orange", name: "along" }))),
+      ...[-0.55, 0.55].map((z): Part => ({ arrow: [at(0.35, -1.25, z), at(0.35, -0.32, z)], tone: "blue", name: "side" })),
+      { line: [at(0, 0, 1), at(0.7, 0, 1), at(0.7, 2, 1), at(0, 2, 1)], closed: true, fill: true, tone: "gold", name: "box" },
+      { line: [at(0.7, 0, 1), at(0.7, 0, -1), at(0.7, 2, -1), at(0.7, 2, 1)], closed: true, fill: true, tone: "gold", name: "box" },
+      { line: [at(0, 2, 1), at(0.7, 2, 1), at(0.7, 2, -1), at(0, 2, -1)], closed: true, fill: true, tone: "gold", name: "box" },
+      ...[-0.55, 0.55].map((z): Part => ({ arrow: [at(0.35, 2, z), at(0.35, 2.95, z)], tone: "blue", name: "side" })),
+      ...[0.5, 1.5].flatMap((y) => [-0.5, 0.5].map((z): Part => ({ arrow: [at(0.7, y, z), at(2, y, z)], tone: "orange", name: "along", ...(y > 1 && z < 0 && { label: "out", side: "above" as const }) }))),
+      { arrow: [at(1.6, -0.6, 0), at(2.7, -0.6, 0)], weight: "thin", label: "x", name: "x" },
+    ] },
+    "Look at the narrow side walls first. Because nothing changes sideways, whatever flows in through one side wall flows out through the opposite one, like the blue arrows. So the side walls add up to zero, and the two big faces must balance as well. Through them only the part of E along x flows, the orange arrows. So the part of E that points along x must be the same on both faces. It cannot change from place to place."),
   read("And it cannot change in time",
-    "Can the part of E along x change in time? The last law says: if this part of E changes in time, then B circles around the x direction. To see whether it does, walk around a small loop that lies in one of our slices. On one side you walk with B, on the opposite side against it. In a slice B is everywhere the same, so what you collect on one side you lose on the other. B would have to change from side to side, and nothing does that here. So the part of E along x cannot change in time either.",
+    "Can the part of E along x change in time? The last law says: if this part of E changes in time, then B circles around the x direction. To see whether it does, walk around a small loop that lies in one of our slices. On the board you look straight along x at such a slice. At the bottom you walk with B, at the top against it. In a slice B is everywhere the same, so what you collect on one side you lose on the other. B would have to change from side to side, and nothing does that here. So the part of E along x cannot change in time either.",
+    { kind: "free", shows: "A walk in one slice", alt: "A slice, seen along the direction x. Everywhere the arrows of B are the same and point to the right. A square walk runs against the clock: at the bottom with B, at the top against it, and up and down at the sides.", parts: [
+      ...[-1.9, -0.63, 0.63, 1.9].flatMap((y) => [-3.1, -0.45, 2.2].map((x): Part => ({ arrow: [[x, y], [x + 0.9, y]], tone: "blue", weight: "thin", name: "B", ...(y > 1 && x > 2 && { label: "B", side: "above" as const }) }))),
+      { arrow: [[-1.4, -1.2], [1.4, -1.2]], tone: "purple", label: "with B", side: "below", name: "bottom" },
+      { arrow: [[1.4, -1.2], [1.4, 1.2]], tone: "purple", name: "right" },
+      { arrow: [[1.4, 1.2], [-1.4, 1.2]], tone: "purple", label: "against B", side: "above", name: "top" },
+      { arrow: [[-1.4, 1.2], [-1.4, -1.2]], tone: "purple", name: "left" },
+    ] },
     "At most it is some steady even field, like that of a large charged plate far away. It is not part of a wave. The same goes for B. There we use the other two laws, ∇·B = 0 and the one for the circling of E.",
     "So all that can wave is the part of E that points across the direction of travel, and the part of B that does. Light is a sideways wave, and now you know why. It follows from ∇·E = 0."),
   ask("In a light wave going north, which way can the electric field point?", 0, [["East, west, up or down, but not north", "Right. In fact any slant between those will do, as long as it is across the direction of travel."], ["Only north", "Sound shakes along its direction. Light does not."], ["Any way at all", "Along the direction of travel is ruled out, because then field would have to start and end in empty space."]]),
@@ -29,22 +97,44 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
     "Now use the two circling laws. They speak about a walk around a loop. At each step you take the part of the field along your step, times the length of the step, and you add it all up. That is called the circulation. For a small loop the first of the two laws says:",
     "circulation of E = −(rate of change of B) × (area of the loop)",
     "where only the part of B counts that goes straight through the loop. The second law says the same with E and B exchanged, with c² and without the minus.",
-    "We may choose the loop, so let us make it easy. Say that x points to the right, y up, and z toward you. Let E point along y. Our loops will be thin rectangles, 1 m long and only a small step wide along x. We need two of them, one that stands upright and one that lies flat."),
-  work("The upright rectangle", ["Draw a thin upright rectangle along the way, with its two long sides across x. It is 1 m tall and 0.1 m wide. At its left side E is 600 volts per meter, and at its right side 603. Walk around it: up on the right, and down on the left. The B that goes through it points along z, toward you."], [
-    ["Up the right side: +603", "Here you go with E, for 1 m."],
-    ["Down the left side: −600", "Here you go against it."],
-    ["Along the top and the bottom: 0", "Your steps go along x, and E stands at a right angle to them."],
-    ["Circulation: 603 − 600 = 3 volts", "So the circulation is the difference between E here and E a small step farther on."],
-    ["3 = −(rate of change of B) × 0.1", "This is the law, with the area 1 × 0.1 square meters."],
-    ["Rate of change of B: −30 tesla each second", "Divide by the area. And 30 is 3 volts per meter over 0.1 m. It is the slope of E, how much E grows for each meter along x.", "How much does E grow for each meter along x?"],
+    "We may choose the loop, so let us make it easy. Say that x points to the right, y up, and z toward you. Let E point along y. Our loops will be thin rectangles, 1 m long and only a small step wide along x. We need two of them, one that stands upright and one that lies flat.",
+    { kind: "free", shows: "Two thin rectangles in space", alt: "Three directions from one place: x to the right, y up and z toward you. The arrow E points up along y. One thin rectangle stands upright, with its long sides along y. Another one lies flat, with its long sides along z.", view: VIEW, parts: [
+      { arrow: [at(0, 0, 0), at(4, 0, 0)], weight: "thin", name: "x" }, { arrow: [at(0, 0, 0), at(0, 2.4, 0)], weight: "thin", name: "y" }, { arrow: [at(0, 0, 0), at(0, 0, 2.6)], weight: "thin", name: "z" },
+      { text: "x", at: at(3.9, 0.32, 0), name: "x" }, { text: "y", at: at(-0.28, 2.3, 0), name: "y" }, { text: "z", at: at(-0.3, 0, 2.3), name: "z" },
+      { arrow: [at(0.9, 0, 0), at(0.9, 1.3, 0)], tone: "orange", weight: "thick", label: "E" },
+      { line: [at(2.2, 0, 0), at(2.7, 0, 0), at(2.7, 2, 0), at(2.2, 2, 0)], closed: true, fill: true, tone: "purple", name: "upright" }, { text: "upright", at: at(3.45, 1.6, 0), tone: "purple", name: "upright" },
+      { line: [at(2.2, 0, 0), at(2.7, 0, 0), at(2.7, 0, 2), at(2.2, 0, 2)], closed: true, fill: true, tone: "purple", name: "flat" }, { text: "flat", at: at(3.3, 0, 1.8), tone: "purple", name: "flat" },
+    ] }),
+  work("The upright rectangle", ["Draw a thin upright rectangle along the way, with its two long sides across x. It is 1 m tall and 0.1 m wide. At its left side E is 600 volts per meter, and at its right side 603. Walk around it as the purple arrows do: up on the right, and down on the left. The B that goes through it points along z, toward you.",
+    { kind: "free", shows: "The upright rectangle", alt: "An upright rectangle, 1 meter high and 0.1 meters wide. Purple arrows go around it against the clock. On both sides an orange arrow E points up, 600 volts per meter on the left and 603 on the right. In the middle B comes toward you.", rough: "The rectangle is drawn much too wide.", parts: [
+      { line: [[0, 0], [1.8, 0], [1.8, 3], [0, 3]], closed: true, fill: true, tone: "blue", weight: "none", name: "area" },
+      { arrow: [[-0.78, 0.6], [-0.78, 2.1]], tone: "orange", weight: "thick", label: "E = 600", side: "above", name: "E left" }, { arrow: [[2.58, 0.6], [2.58, 2.1075]], tone: "orange", weight: "thick", label: "E = 603", side: "above", name: "E right" },
+      { arrow: [[0, 0], [1.8, 0]], tone: "purple", name: "short" }, { arrow: [[1.8, 0], [1.8, 3]], tone: "purple", name: "up" }, { arrow: [[1.8, 3], [0, 3]], tone: "purple", name: "short" }, { arrow: [[0, 3], [0, 0]], tone: "purple", name: "down" },
+      { dot: [0.9, 1.5], sign: "out", tone: "blue", label: "B", side: "right" },
+      { span: [[0, 0], [1.8, 0]], away: -20, label: "0.1 m", name: "width" }, { span: [[0, 0], [0, 3]], away: 104, label: "1 m", name: "height" },
+    ] }], [
+    ["Up the right side: +603", "Here you go with E, for 1 m.", point("up", "E right")],
+    ["Down the left side: −600", "Here you go against it.", point("down", "E left")],
+    ["Along the top and the bottom: 0", "Your steps go along x, and E stands at a right angle to them.", point("short", "E left", "E right")],
+    ["Circulation: 603 − 600 = 3 volts", "So the circulation is the difference between E here and E a small step farther on.", point("up", "down")],
+    ["3 = −(rate of change of B) × 0.1", "This is the law, with the area 1 × 0.1 square meters.", point("area", "B", "width", "height")],
+    ["Rate of change of B: −30 tesla each second", "Divide by the area. And 30 is 3 volts per meter over 0.1 m. It is the slope of E, how much E grows for each meter along x.", "How much does E grow for each meter along x?", point("E left", "E right", "width")],
     ["slope of E along x = −(rate of change of B)", "So it is for any numbers. The height is on both sides and cancels. The difference divided by the width is the slope."],
   ], "Where E is uneven, B must change. And 30 tesla each second is not as wild as it sounds. In a wave of FM radio it lasts for about 5 billionths of a second, and then it goes the other way."),
-  work("The flat rectangle", ["The upright rectangle told us which way B points: along z, at a right angle to E. Now do the same with a flat rectangle, which E passes through. It lies level, 1 m long toward you and 0.1 m wide along x. Which way around do we go? Point the thumb of your right hand up, along E, and the fingers show it: on the left side toward you, along z, and on the right side back again. Say that B is 2.00 millionths of a tesla on the left, and 2.01 on the right."], [
-    ["Left side: +2.00. Right side: −2.01", "On the left you go with B and on the right against it. The short sides give nothing, for there B is at a right angle to your steps."],
-    ["Circulation: −0.01 millionths, or −10⁻⁸", "The difference again. But this time the far side counts as minus. That is where the minus sign of the next rule comes from.", "In the first rectangle the right side counted as plus. And here?"],
-    ["c² × (−10⁻⁸) = (rate of change of E) × 0.1", "The last law, with the same area as before."],
+  work("The flat rectangle", ["The upright rectangle told us which way B points: along z, at a right angle to E. Now do the same with a flat rectangle, which E passes through. It lies level, 1 m long toward you and 0.1 m wide along x. Which way around do we go? Point the thumb of your right hand up, along E, and the fingers show it: on the left side toward you, along z, and on the right side back again. The board shows the rectangle from above, so z runs down the board and E comes straight out of it. Say that B is 2.00 millionths of a tesla on the left, and 2.01 on the right.",
+    { kind: "free", shows: "The flat rectangle", alt: "The flat rectangle, seen from above, so that z points down the board. It is 1 meter long along z and 0.1 meters wide along x. Purple arrows go around it, down on the left and up on the right. On both sides a blue arrow B points along z, 2.00 on the left and 2.01 on the right. In the middle E comes straight out.", rough: "The rectangle is drawn much too wide.", parts: [
+      { line: [[0, 0], [1.8, 0], [1.8, 3], [0, 3]], closed: true, fill: true, tone: "orange", weight: "none", name: "area" },
+      { arrow: [[-0.5, 2.25], [-0.5, 0.75]], tone: "blue", weight: "thick", name: "B left" }, { text: "B = 2.00", at: [-1.42, 1.5], tone: "blue", name: "B left" }, { arrow: [[2.3, 2.25], [2.3, 0.742]], tone: "blue", weight: "thick", name: "B right" }, { text: "B = 2.01", at: [3.22, 1.5], tone: "blue", name: "B right" },
+      { arrow: [[0, 3], [0, 0]], tone: "purple", name: "left" }, { arrow: [[0, 0], [1.8, 0]], tone: "purple", name: "short" }, { arrow: [[1.8, 0], [1.8, 3]], tone: "purple", name: "right" }, { arrow: [[1.8, 3], [0, 3]], tone: "purple", name: "short" },
+      { dot: [0.9, 1.5], sign: "out", tone: "orange", label: "E", side: "right" },
+      { arrow: [[-2.4, 3], [-2.4, 2.1]], weight: "thin", label: "z", name: "z" }, { arrow: [[-2.4, 3], [-1.5, 3]], weight: "thin", label: "x", name: "x" },
+      { span: [[0, 0], [1.8, 0]], away: -20, label: "0.1 m", name: "width" },
+    ] }], [
+    ["Left side: +2.00. Right side: −2.01", "On the left you go with B and on the right against it. The short sides give nothing, for there B is at a right angle to your steps.", point("left", "right", "B left", "B right")],
+    ["Circulation: −0.01 millionths, or −10⁻⁸", "The difference again. But this time the far side counts as minus. That is where the minus sign of the next rule comes from.", "In the first rectangle the right side counted as plus. And here?", point("left", "right")],
+    ["c² × (−10⁻⁸) = (rate of change of E) × 0.1", "The last law, with the same area as before.", point("area", "E")],
     ["Rate of change of E: −9 × 10⁹ V/m each second", "c² is 9 × 10¹⁶. Times 10⁻⁸ is 9 × 10⁸, and divided by 0.1 it is 9 × 10⁹. So in a billionth of a second E falls by 9 volts per meter."],
-    ["slope of B along x = −(1/c²) × (rate of change of E)", "The slope of B is the difference divided by the width. And c² has gone to the other side."],
+    ["slope of B along x = −(1/c²) × (rate of change of E)", "The slope of B is the difference divided by the width. And c² has gone to the other side.", point("B left", "B right", "width")],
   ], "In words: where E is uneven, B must change, and where B is uneven, E must change. Neither can sit still."),
   work("Put one into the other", ["We have two rules, and both fields stand in each of them. We would like one equation for E alone. The first rule: slope of E = −(rate of change of B). The second: slope of B = −(1/c²) × (rate of change of E)."], [
     ["Take the slope of the first rule once more", "On the left stands now the slope of the slope of E: by how much the slope itself changes for each meter."],
@@ -56,16 +146,30 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
     "Here it is once more, on its own:",
     "∂²E/∂t² = c² × ∂²E/∂x²",
     "On the left is the rate of change of the rate of change. For a moving thing that would be the acceleration. It says how strongly E is being pushed up or down.",
-    "On the right is the slope of the slope. Draw E as a curve along x and look at a hollow. On its left side the curve goes down, on its right side it goes up. So from left to right the slope grows, and the slope of the slope is above zero. The curve bends upward. On a bump it is the other way around. On a straight slope, however steep, there is no bend.",
-    "So in words: where the curve of E bends upward, E is being pushed upward, and the push is c² times the bend. Hollows are pushed up, bumps are pushed down.",
+    "On the right is the slope of the slope. The board shows E as a curve along x. Look at the hollow. On its left side the curve goes down, on its right side it goes up. So from left to right the slope grows, and the slope of the slope is above zero. The curve bends upward. On a bump it is the other way around. On a straight slope, however steep, there is no bend.",
+    { kind: "curves", alt: "A curve of E along x, with a hollow and then a bump. Left of the hollow the curve goes down, right of it it goes up. Arrows push the hollow up and the bump down.", x: [0, 10], y: [-1.35, 1.35], names: ["", "E"], curves: [{ of: "-sin(pi x / 5)", tone: "orange", name: "E" }], also: [
+      { text: "x", at: [9.8, -0.17], name: "axes" }, { line: [[0.45, -0.482], [1.6, -0.993]], tone: "ink", weight: "thin", name: "down" }, { line: [[3.4, -0.993], [4.55, -0.482]], tone: "ink", weight: "thin", name: "up" },
+      { text: "goes\ndown", at: [0.75, -1.12], small: true, name: "down" }, { text: "goes\nup", at: [4.25, -1.12], small: true, name: "up" },
+      ...[1.5, 2.5, 3.5, 6.5, 7.5, 8.5].map((x): Part => ({ arrow: [[x, -Math.sin((Math.PI * x) / 5)], [x, -0.36 * Math.sin((Math.PI * x) / 5)]], tone: "purple", name: "push" })),
+      { text: "bump", at: [7.5, 1.22], name: "bump" }, { text: "hollow", at: [2.5, -1.22], name: "hollow" },
+    ] },
+    "So in words: where the curve of E bends upward, E is being pushed upward, and the push is c² times the bend. Hollows are pushed up, bumps are pushed down. Those are the purple arrows.",
     "It is the same equation as for a wave on a string, but here there is no string."),
   read("Any shape will do",
     "What solves it? Take any curve you like, and call it f. So f(5) is the height of the curve at the place 5. Now let it slide along at speed c without changing. Then at place x and time t you find f(x − c t).",
-    "Why x − c t? Say that f has its top at 0. At the time t the top is found where x − c t is 0, and that is at x = c t. After one second it has gone on by c, after two seconds by 2 c. What is true for the top is true for every other point of the shape. So the whole shape slides to the right at speed c.",
+    "Why x − c t? Say that f has its top at 0, like the orange curve on the board. At the time t the top is found where x − c t is 0, and that is at x = c t. After one second it has gone on by c, after two seconds by 2 c. What is true for the top is true for every other point of the shape. So the whole shape slides to the right at speed c.",
+    { kind: "curves", alt: "The same uneven hump at three moments. Its top is at 0 at the start, at c after 1 second and at 2 c after 2 seconds.", x: [-2.6, 8], y: [0, 1.25], names: ["", ""], curves: [{ of: "exp(-x^2) + 0.4 exp(-1.5 (x + 1.4)^2)", tone: "orange", name: "start", to: 3 }, { of: "exp(-(x-3)^2) + 0.4 exp(-1.5 (x - 1.6)^2)", tone: "blue", name: "one", from: -0.4, to: 6 }, { of: "exp(-(x-6)^2) + 0.4 exp(-1.5 (x - 4.6)^2)", tone: "gold", name: "two", from: 2.6 }], ticks: { x: [[0, "0"], [3, "c"], [6, "2c"]] }, also: [
+      { text: "x", at: [8.05, -0.1], name: "axes" },
+      { text: "start", at: [-1.35, 1.08], tone: "orange", name: "start" }, { text: "after 1 s", at: [3, 1.14], tone: "blue", name: "one" }, { text: "after 2 s", at: [6.2, 1.14], tone: "gold", name: "two" },
+    ] },
     "Is that a solution? We must put it into the equation and see."),
-  work("Does a sliding shape obey the equation?", ["Stand at a fixed place and watch the shape slide by. How does what you see change in time?"], [
-    ["A slope of 2 for each meter, sliding by at 3 m/s: it falls by 6 each second", "Try it with numbers first. The shape rises to the right, and it moves to the right. After one second you have before you what was 3 m to your left, and that is 3 × 2 lower.", "The shape rises to the right and slides to the right. Does what you see rise or fall?"],
-    ["Rate of change in time = −c × slope", "The same for any slope and the speed c."],
+  work("Does a sliding shape obey the equation?", ["Stand at a fixed place, the dotted line on the board, and watch the shape slide by. How does what you see change in time?",
+    { kind: "curves", alt: "A straight line that rises to the right by 2 for each meter, and the same line 1 second later, 3 meters farther to the right. At the place where you stand it is now 6 lower.", x: [0, 9], y: [0, 14], names: ["place", "height"], curves: [{ of: "2 x - 2", tone: "orange", label: "now", name: "now", from: 1, to: 8 }, { of: "2 x - 8", tone: "blue", name: "later", from: 4, dash: true }], ticks: { x: [[6, "you"]] }, also: [
+      { line: [[6, 0], [6, 13.4]], dash: true, tone: "quiet", name: "you" }, { arrow: [[3, 4], [6, 4]], tone: "blue", weight: "thin", label: "3 m", side: "below", name: "way" },
+      { arrow: [[6, 10], [6, 4]], tone: "purple", label: "6", side: "right", name: "fall" }, { dot: [6, 10], tone: "orange", name: "now" }, { dot: [6, 4], tone: "blue", name: "later" }, { text: "1 s later", at: [7.75, 4.4], tone: "blue", name: "later" },
+    ] }], [
+    ["A slope of 2 for each meter, sliding by at 3 m/s: it falls by 6 each second", "Try it with numbers first. The shape rises to the right, and it moves to the right. After one second you have before you what was 3 m to your left, and that is 3 × 2 lower.", "The shape rises to the right and slides to the right. Does what you see rise or fall?", point("now", "+later", "+way", "+fall")],
+    ["Rate of change in time = −c × slope", "The same for any slope and the speed c.", point("fall", "way")],
     ["The slope slides along too", "At each place f has a slope. These slopes make a curve of their own, and it slides along with the shape at the same speed. So the rule holds for it as well: the rate of change of the slope is −c × (slope of the slope)."],
     ["Rate of change of the rate of change = −c × (−c × slope of the slope)", "Use the rule twice, first for the shape and then for its slope."],
     ["= c² × (slope of the slope)", "Minus times minus is plus. That is just what the equation asks for."],
@@ -75,12 +179,15 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
     "And the laws only add. E stands in the equation just once on each side, never squared. So if two fields obey it, their sum obeys it too, and any two solutions together are a solution:",
     "E = f(x − c t) + g(x + c t)",
     "Now, two flashes that meet pass through each other, and neither one notices. (Quantum theory predicts a tiny exception: light can scatter off light. The first signs of it were reported in 2017, from collisions of lead nuclei at CERN. For any light you will ever meet, simple adding is right.)"),
-  work("Two shapes fit any beginning", ["That sum is the most general solution there is. To see why, ask what you must know at the start: the value of E at every place, and how fast it is changing there. The equation then settles all that follows, as it tells how the rate itself changes from there on. So we must be able to match two curves. Take an example. At the start E has the shape of a bump, and at this moment it is not changing at all."], [
-    ["f + g = the bump", "At t = 0 the sum is f(x) + g(x), and that must be the E we were given."],
+  work("Two shapes fit any beginning", ["That sum is the most general solution there is. To see why, ask what you must know at the start: the value of E at every place, and how fast it is changing there. The equation then settles all that follows, as it tells how the rate itself changes from there on. So we must be able to match two curves. Take an example. At the start E has the shape of a bump, the orange curve, and at this moment it is not changing at all.",
+    { kind: "curves", alt: "A bump of E in the middle, and a dotted one of half its height at the same place. Later two such halves run apart, f to the right and g to the left.", x: [-5.6, 5.6], y: [0, 1.2], names: ["x", "E"], curves: [{ of: "exp(-x^2)", tone: "orange", label: "the bump", name: "bump", from: -2.6, to: 2.6 }, { of: "0.5 exp(-x^2)", tone: "purple", name: "half", from: -2.6, to: 2.6, dash: true }, { of: "0.5 exp(-(x-3.6)^2)", tone: "blue", name: "f", from: 1.2 }, { of: "0.5 exp(-(x+3.6)^2)", tone: "gold", name: "g", to: -1.2 }], also: [
+      { text: "half", at: [1.85, 0.42], tone: "purple", name: "half" }, { arrow: [[3.1, 0.62], [4.7, 0.62]], tone: "blue", weight: "thin", label: "f", side: "above", name: "f" }, { arrow: [[-3.1, 0.62], [-4.7, 0.62]], tone: "gold", weight: "thin", label: "g", side: "above", name: "g" },
+    ] }], [
+    ["f + g = the bump", "At t = 0 the sum is f(x) + g(x), and that must be the E we were given.", point("bump")],
     ["Rate of change = −c × (slope of f) + c × (slope of g)", "One shape slides to the right, the other to the left."],
     ["This must be 0, so f and g have the same slope everywhere", "The field is not changing at the start, so the two parts must cancel. And two curves with the same slopes have the same shape. (One could lie higher by a fixed amount, and the other lower. In the sum that cancels.)", "The field does not change at first. What does that say about f and g?"],
-    ["f = g = half of the bump", "Two equal shapes that together make the bump."],
-    ["One half runs to the right, the other to the left", "So a bump of field at rest cannot stay. It splits, and the halves run apart at speed c."],
+    ["f = g = half of the bump", "Two equal shapes that together make the bump.", point("bump", "+half")],
+    ["One half runs to the right, the other to the left", "So a bump of field at rest cannot stay. It splits, and the halves run apart at speed c.", point("+f", "+g")],
     ["Any other beginning", "The value of E gives the sum of f and g, and with it the sum of their slopes. The rate of change gives the difference of their slopes. If you know the sum and the difference of two things, you know both. And from its slopes you can draw a curve."],
   ], "That makes two curves, and with two free shapes f and g you can match any two."),
   work("How big is B?", ["Take a wave E = f(x − c t) going forward. We know its E. How large is its B? We make a guess and check it with both rules."], [
@@ -93,10 +200,20 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
   ], "For a wave going backward the rate of change is +c × slope, and the sign of B is turned around: B = −E/c."),
   read("In step, not in turns",
     "So in every wave traveling one way, E and B are exactly in step. They are largest together and zero together, and at a right angle to each other.",
-    "Many people expect them to take turns, one large while the other is zero, like the height and the speed of a swing. But look at the two rules again. What makes B change is not the size of E, but how uneven E is from place to place. And in a smooth, rolling wave E is most uneven just where it passes through zero. There the curve is steepest. At a crest it is level for a moment.",
+    { kind: "free", shows: "A wave in space", view: { turn: 17, lift: 27 }, alt: "A wave in space, frozen at one moment, that travels along x to the right. The orange arrows of E point up and down, the blue arrows of B toward you and away from you. Both are largest at the same places and zero at the same places.", parts: [
+      { arrow: [at(-0.4, 0, 0), at(7, 0, 0)], weight: "thin", name: "x" }, { text: "x", at: at(6.75, 0.4, 0), name: "x" },
+      ...rolling("B", "blue", "below", (x, high) => at(x, 0, high)), ...rolling("E", "orange", "above", (x, high) => at(x, high, 0)),
+      ...[2, 4].map((x): Part => ({ dot: at(x, 0, 0), tone: "purple", size: 1.3, name: "zero" })),
+    ] },
+    "Many people expect them to take turns, one large while the other is zero, like the height and the speed of a swing. But look at the two rules again. What makes B change is not the size of E, but how uneven E is from place to place. And in a smooth, rolling wave E is most uneven just where it passes through zero, at the purple dots. There the curve is steepest. At a crest it is level for a moment.",
     "So the rule asks B to change fastest where both are zero, and not at all at the crests. Does a B in step with E do that? Yes. When a crest of B passes you, B neither rises nor falls for a moment. When its zero passes you, it changes fastest."),
   read("Which way, and how fast",
-    "Which way does the wave go? Turn E toward B with the fingers of your right hand, and the thumb shows it. In our case E points up and B toward you, and the thumb points to the right, along x.",
+    "Which way does the wave go? Turn E toward B with the fingers of your right hand, and the thumb shows it. In our case E points up and B toward you. So the fingers go as the purple arrow does, and the thumb points to the right, along x.",
+    { kind: "hand", thumb: 0, alt: "A right hand with its thumb along x, to the right. In front of the thumb the arrow E points up and the arrow B toward you. The fingers curl the way of the purple arrow, which leads from E to B.", show: [], also: [
+      { line: [[-0.85, 0.03], [-1.35, 0.03]], weight: "thick", name: "thumb" }, { arrow: [[1.75, 0.03], [4.1, 0.03]], weight: "thick", name: "thumb" }, { text: "x", at: [3.85, 0.42], name: "thumb" },
+      { arrow: turned(0, 1.15, 0, 1), tone: "orange", weight: "thick", name: "E" }, { text: "E", at: [2.98, 0.98], tone: "orange", name: "E" }, { arrow: turned(90, 1.15, 90, 1), tone: "blue", weight: "thick", name: "B" }, { text: "B", at: [2.3, -0.75], tone: "blue", name: "B" },
+      { arrow: turned(12, 0.72, 78, 12), tone: "purple", name: "fingers" },
+    ] },
     "The speed c is not something we put in. It already sat in the laws. You can find it on a laboratory bench, by comparing how hard charges push with how hard currents pull. And then the wave equation says that waves must run at just this speed.",
     "And no word was said about how fast the source moves, or the one who looks. The laws give one speed for all of them. You know where that thought led Einstein."),
   number("Bright sunlight has an electric field that reaches about 870 volts per meter. How large is its magnetic field, in millionths of a tesla? Use c = 3 × 10⁸ m/s.", 2.9, "millionths of a tesla", "B = E/c.", "870 ÷ 300,000,000 = 0.0000029 tesla, or 2.9 millionths. The Earth's own field is almost twenty times larger. So a compass does not notice sunlight, also because it flips direction hundreds of trillions of times a second."),
@@ -104,11 +221,21 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
     "Any shape can travel. So what decides which one does? The source.",
     "Take the sheet again, with a current J through each meter of its width. When it was switched on, the field beside it was B = J/(2 ε₀ c²). We found that in the lesson “Maxwell's equations”, with a walk around a loop across the sheet. So E = c B has the size J/(2 ε₀ c), and it points against the current.",
     "In numbers, 1/(2 ε₀ c) is 188 volts for each ampere. So a current of 1 ampere through each meter makes a field of 188 volts per meter."),
-  work("Build the current from steps", ["Now let J change in any way you like. You can build such a current out of many small steps, each switched on at its own moment. Begin with only two. At time 0 a current of 1 ampere through each meter is switched on. At 10 ns, ten billionths of a second later, 2 more are added. You stand 3 m away from the sheet. What do you see?"], [
-    ["The first front reaches you at 10 ns, with 188 V/m", "Light runs 0.3 m in each nanosecond, so 3 m take 10 ns."],
-    ["The second front reaches you at 20 ns, with 2 × 188 more", "It sets out at 10 ns and needs just as long. Each step sends out its own front at speed c, and the fields add."],
-    ["From then on: 3 × 188 = 564 V/m", "Now you see the full current of 3 amperes."],
-    ["At 15 ns you see 188 V/m, though the current is already 3", "What you see belongs to the current as it was 10 ns before, at 5 ns. Then it was still 1.", "Which current do you see at 15 ns: the one now, or an older one?"],
+  work("Build the current from steps", ["Now let J change in any way you like. You can build such a current out of many small steps, each switched on at its own moment. Begin with only two. At time 0 a current of 1 ampere through each meter is switched on. At 10 ns, ten billionths of a second later, 2 more are added. You stand 3 m away from the sheet. On the board time runs to the right. Above is the current in the sheet, below the field at your place. What do you see?",
+    { kind: "free", shows: "The current and the field", alt: "Two graphs over the same time. Above, the current in the sheet: it steps up to 1 ampere at time 0 and to 3 amperes at 10 nanoseconds. Below, the field 3 meters away: the same two steps, to 188 and to 564 volts per meter, but each 10 nanoseconds later.", parts: [
+      { arrow: [[-0.8, 2.6], [7.4, 2.6]], weight: "thin", name: "axes" }, { arrow: [[-0.8, 0], [7.4, 0]], weight: "thin", name: "axes" },
+      { line: [[-0.8, 2.6], [0, 2.6], [0, 3.1], [2.4, 3.1], [2.4, 4.1], [7, 4.1]], tone: "blue", weight: "thick", name: "current" },
+      { text: "1 A", at: [1.2, 3.44], tone: "blue", name: "current" }, { text: "3 A in the sheet", at: [4.7, 4.44], tone: "blue", name: "current" },
+      { line: [[-0.8, 0], [2.4, 0], [2.4, 0.5], [4.8, 0.5]], tone: "orange", weight: "thick", name: "first" }, { text: "188 V/m", at: [1.15, 0.36], tone: "orange", name: "first" },
+      { line: [[4.8, 0.5], [4.8, 1.5], [7, 1.5]], tone: "orange", weight: "thick", name: "second" }, { text: "564 V/m", at: [6, 1.84], tone: "orange", name: "second" },
+      ...([[0, "0"], [2.4, "10 ns"], [4.8, "20 ns"]] as const).map(([x, text]): Part => ({ text, at: [x, -0.38], small: true, name: "times" })),
+      { arrow: [[0, 2.6], [2.4, 0.55]], dash: true, tone: "quiet", weight: "thin", name: "news one" }, { arrow: [[2.4, 2.6], [4.8, 0.55]], dash: true, tone: "quiet", weight: "thin", name: "news two" },
+      { arrow: [[1.2, 3.1], [3.6, 0.55]], tone: "purple", weight: "thin", name: "15 ns" }, { dot: [1.2, 3.1], tone: "purple", name: "15 ns" }, { line: [[3.6, 0], [3.6, 0.42]], tone: "purple", name: "15 ns" }, { text: "15 ns", at: [3.6, -0.38], small: true, tone: "purple", name: "15 ns" },
+    ] }], [
+    ["The first front reaches you at 10 ns, with 188 V/m", "Light runs 0.3 m in each nanosecond, so 3 m take 10 ns.", point("+news one", "+first")],
+    ["The second front reaches you at 20 ns, with 2 × 188 more", "It sets out at 10 ns and needs just as long. Each step sends out its own front at speed c, and the fields add.", point("+news two", "+second")],
+    ["From then on: 3 × 188 = 564 V/m", "Now you see the full current of 3 amperes.", point("second")],
+    ["At 15 ns you see 188 V/m, though the current is already 3", "What you see belongs to the current as it was 10 ns before, at 5 ns. Then it was still 1.", "Which current do you see at 15 ns: the one now, or an older one?", point("+15 ns", "first")],
     ["E = −J/(2 ε₀ c), with J taken at the earlier time t − x/c", "The same for any number of steps, and so for any current. The news needs the time x/c for the distance x. The minus says that E points against the current."],
   ], "In words: the field out there repeats what the sheet was doing when the news set out."),
   read("A record of the past",
@@ -126,23 +253,47 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
   number("An aerial shakes charges at 150 MHz, which is 150 million times a second. How far apart are two crests, in meters?", 2, "m", "How far does a crest run, at 300 million meters a second, before the next one sets out?", "The next crest sets out 1/150 of a millionth of a second later. In that time the first has run 300 ÷ 150 = 2 meters. That distance is the wavelength."),
   graph("Two waves meet", "One pulse comes from the left, one from the right. Stop them just as they overlap, at about 13 ns, and look at both fields. Then turn the second pulse upside down.", "twopulses", "When both pulses point up, the electric fields add to twice the size, while the magnetic fields cancel. With one pulse upside down it is the other way around: for a moment there is no electric field at all. Has the wave gone? No. Its energy is in the magnetic field, and a moment later both pulses go on as if nothing had happened."),
   ask("Two equal pulses, one the upside-down copy of the other, meet head-on. For a moment E is zero everywhere. Why do the pulses come out again?", 2, [["They bounced off each other", "Fields in empty space simply add. There is nothing for one wave to bounce off."], ["The energy was destroyed and then made again", "Energy is never destroyed. Look for the place where it was kept."], ["At that moment B is large, and a B that varies in space makes E change", "Right. E is zero, but it is not standing still. It is like a swing at its lowest point: no height, but plenty of speed."]]),
-  work("Count the energy", ["The two pulses canceled their E. Did they lose half of their energy for a moment? In each cubic meter of field sits the energy ½ ε₀ E² + ½ ε₀ c² B². Let us count at the place where the two tops meet, one pulse up and the other upside down."], [
-    ["One pulse alone: 1 + 1 = 2 units", "In a wave B = E/c, so c² B² is E², and the two parts are equal. Call the electric part at the top of a pulse 1 unit."],
-    ["Two pulses, still apart: 2 + 2 = 4 units", "Each brings its own 2."],
-    ["Where they meet, E = 0", "One points up and the other down."],
-    ["B is twice as large", "The second pulse runs backward, and that turns its B around. It is also upside down, and that turns it around once more. So both B point the same way.", "What about the two magnetic fields? Two things are turned around here."],
-    ["Energy: 0 + 4 = 4 units", "Twice the field is four times the energy."],
+  work("Count the energy", ["The two pulses canceled their E. Did they lose half of their energy for a moment? In each cubic meter of field sits the energy ½ ε₀ E² + ½ ε₀ c² B². Let us count at the place where the two tops meet, one pulse up and the other upside down. The board shows them on their way. Below them comes the moment when they meet.",
+    { kind: "free", shows: "Two pulses", alt: "Two pulses that run toward each other. In the left one, which runs to the right, E points up. In the right one, which runs to the left, E points down. In both of them B points toward you. Below, the moment when they meet: the two bumps of E, one up and one down, add up to a level line at zero, and the two B stand side by side and both point toward you.", parts: [
+      { line: [[-4.4, 0], [4.4, 0]], tone: "quiet", weight: "thin", name: "axis" },
+      { curve: "1.5 exp(-1.6 (x + 2.2)^2)", from: -4.4, to: 0, tone: "orange", name: "one" }, { curve: "-1.5 exp(-1.6 (x - 2.2)^2)", from: 0, to: 4.4, tone: "orange", name: "two" },
+      { arrow: [[-2.2, 0], [-2.2, 1.45]], tone: "orange", name: "E, one" }, { text: "E", at: [-3.15, 1.05], tone: "orange", name: "E, one" }, { arrow: [[2.2, 0], [2.2, -1.45]], tone: "orange", name: "E, two" }, { text: "E", at: [3.15, -1.05], tone: "orange", name: "E, two" },
+      { arrow: [[-1.2, 1.1], [0, 1.1]], weight: "thin", name: "one" }, { arrow: [[1.2, -1.1], [0, -1.1]], weight: "thin", name: "two" },
+      { dot: [-2.2, -0.55], sign: "out", tone: "blue", label: "B", side: "left", name: "B, B one" }, { dot: [2.2, 0.55], sign: "out", tone: "blue", label: "B", side: "right", name: "B, B two" },
+      { curve: "1.5 exp(-1.6 x^2) - 3.6", from: -1.9, to: 1.9, tone: "orange", dash: true, name: "meet" }, { curve: "-1.5 exp(-1.6 x^2) - 3.6", from: -1.9, to: 1.9, tone: "orange", dash: true, name: "meet" }, { line: [[-1.9, -3.6], [1.9, -3.6]], tone: "orange", weight: "thick", name: "meet" },
+      { text: "where\nthey meet", at: [-3.35, -3.6], name: "meet" }, { text: "E = 0", at: [1.75, -2.9], tone: "orange", name: "meet" }, { dot: [2.6, -3.6], sign: "out", tone: "blue", name: "double" }, { dot: [3.25, -3.6], sign: "out", tone: "blue", name: "double" }, { text: "2 B", at: [4.05, -3.6], tone: "blue", name: "double" },
+    ] }], [
+    ["One pulse alone: 1 + 1 = 2 units", "In a wave B = E/c, so c² B² is E², and the two parts are equal. Call the electric part at the top of a pulse 1 unit.", point("one", "+B one")],
+    ["Two pulses, still apart: 2 + 2 = 4 units", "Each brings its own 2.", point("one", "two", "B one")],
+    ["Where they meet, E = 0", "One points up and the other down. In the sum nothing is left.", point("E", "+meet")],
+    ["B is twice as large", "The second pulse runs backward, and that turns its B around. It is also upside down, and that turns it around once more. So both B point the same way, toward you.", "What about the two magnetic fields? Two things are turned around here.", point("B one", "+B two", "+double")],
+    ["Energy: 0 + 4 = 4 units", "Twice the field is four times the energy.", point("meet", "double")],
   ], "Nothing is missing. For a moment all of it is magnetic. If both pulses point up, it is the other way around, and all of it is electric."),
   read("A second direction",
-    "We chose E along y. We could have chosen z as well. Then B points along −y, and everything works the same. (Check it with your right hand: turn from z toward −y, and the thumb points along x.)",
+    "We chose E along y. We could have chosen z as well, as on the right of the board. Then B points along −y, and everything works the same. (Check it with your right hand: turn from z toward −y, and the thumb points along x.)",
+    { kind: "pair", names: ["E along y", "E along z"], alt: "Two waves that travel along x, to the right. In the first, E points up and B toward you. In the second, E points toward you and B down.",
+      left: { kind: "free", shows: "E up, B toward you", view: VIEW, parts: triad([0, 1.7, 0], [0, 0, 1.7]) }, right: { kind: "free", shows: "E toward you, B down", view: VIEW, parts: triad([0, 0, 1.7], [0, -1.7, 0]) } },
     "The two do not even know about each other: the equations for one never mention the other. In our two rectangles only the E along y and the B along z came up. For the second wave you draw them the other way, and only the E along z and the B along y come up.",
     "So each direction of travel has two independent waves. This is called polarization."),
-  work("A line or a circle", ["Every other plane wave going that way is a mixture of these two. Let the wave come straight toward you, with two equal parts: one shakes left and right, the other up and down. Where is the tip of the arrow E? Follow it through one cycle, in steps of a quarter. The first number says how far right it is, the second how far up."], [
-    ["In step: (1, 1), (0, 0), (−1, −1), (0, 0)", "Both parts are largest together and zero together."],
-    ["That is a slanted line", "The tip is always as far up as it is to the right."],
-    ["A quarter of a cycle late: (1, 0), (0, 1), (−1, 0), (0, −1)", "Now the second part is always where the first was a quarter before. When the first is largest, the second is just passing zero.", "The up and down part runs a quarter late. Where is it when the first part is largest?"],
-    ["Halfway between: (0.71, 0.71)", "After an eighth of a cycle both parts are at 0.71. The arrow has the length √(0.71² + 0.71²) = 1, the same as before."],
-    ["The tip of the arrow goes around in a circle", "Right, up, left, down, and always at the distance 1."],
+  work("A line or a circle", ["Every other plane wave going that way is a mixture of these two. Let the wave come straight toward you, with two equal parts: one shakes left and right, the other up and down. Where is the tip of the arrow E? Follow it through one cycle, in steps of a quarter. On the board the steps are counted 1, 2, 3, 4. In the brackets, the first number says how far right the tip is, the second how far up.",
+    { kind: "pair", names: ["In step", "A quarter late"], alt: "Two pictures of the tip of the arrow E, for a wave that comes toward you. In step: the tip goes from the upper right through the middle to the lower left and back, along a slanted line. A quarter late: it is at the right, at the top, at the left and at the bottom, one after the other, on a circle.",
+      left: { kind: "free", shows: "A slanted line", parts: [
+        { line: [[-1.35, 0], [1.35, 0]], tone: "quiet", weight: "thin", name: "axes" }, { line: [[0, -1.35], [0, 1.35]], tone: "quiet", weight: "thin", name: "axes" },
+        { line: [[-1, -1], [1, 1]], tone: "blue", name: "line" },
+        { arrow: [[0, 0], [1, 1]], tone: "orange", name: "tips" }, { arrow: [[0, 0], [-1, -1]], tone: "orange", name: "tips" },
+        { text: "1", at: [1.18, 1.18], name: "tips" }, { text: "2, 4", at: [-0.36, 0.22], name: "tips" }, { text: "3", at: [-1.18, -1.18], name: "tips" }, { dot: [0, 0], tone: "orange", name: "tips" },
+      ] },
+      right: { kind: "free", shows: "A circle", parts: [
+        { line: [[-1.35, 0], [1.35, 0]], tone: "quiet", weight: "thin", name: "axes" }, { line: [[0, -1.35], [0, 1.35]], tone: "quiet", weight: "thin", name: "axes" },
+        { arc: [0, 0], r: 1, from: 0, to: 350, tip: true, tone: "blue", name: "circle" },
+        ...[[1, 0], [0, 1], [-1, 0], [0, -1]].flatMap(([x, y], i): Part[] => [{ arrow: [[0, 0], [x, y]], tone: "orange", name: "tips" }, { text: String(i + 1), at: [1.2 * x + 0.2 * y, 1.2 * y + 0.2 * x], name: "tips" }]),
+        { arrow: [[0, 0], [0.7071, 0.7071]], tone: "purple", name: "halfway" },
+      ] } }], [
+    ["In step: (1, 1), (0, 0), (−1, −1), (0, 0)", "Both parts are largest together and zero together.", point("+left.tips")],
+    ["That is a slanted line", "The tip is always as far up as it is to the right.", point("+left.line")],
+    ["A quarter of a cycle late: (1, 0), (0, 1), (−1, 0), (0, −1)", "Now the second part is always where the first was a quarter before. When the first is largest, the second is just passing zero.", "The up and down part runs a quarter late. Where is it when the first part is largest?", point("+right.tips")],
+    ["Halfway between: (0.71, 0.71)", "After an eighth of a cycle both parts are at 0.71. The arrow has the length √(0.71² + 0.71²) = 1, the same as before.", point("+right.halfway")],
+    ["The tip of the arrow goes around in a circle", "Right, up, left, down, and always at the distance 1.", point("+right.circle", "right.tips", "right.halfway")],
   ], "In step, they make a slanted line. If they are equally strong and one is a quarter of a cycle late, they make a circle. The next picture draws the path for any delay."),
   graph("Mix the two", "The wave comes straight toward you. You see the path that the tip of its electric field draws, from two equal waves: one shakes left and right, the other up and down. Make the second one late.", "tippath", "At 0° you get a slanted line, at 90° a circle, and in between an ellipse. At 180° it is a line again, slanted the other way. Nothing new was needed, only the same two waves added with a different delay."),
   read("All that is free in light",
@@ -153,11 +304,17 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
     "∂²E/∂t² = c² ∇²E",
     "Here ∇²E means: take the slope of the slope along x, along y and along z, and add the three. It holds separately for each part of E, for each part of B, and for the potentials φ and A too, if the freedom in them is used well. (Many different potentials give the same E and B, and you may choose among them.)",
     "We shall see in a moment where this comes from. First let us find out what it says. There is a way to read ∇² that needs no slopes at all."),
-  work("Ask the neighbors", ["Look at a row of three places, one step apart. The field is 4 on the left, 3 here, and 6 on the right."], [
-    ["The slope on the left is 3 − 4 = −1, on the right 6 − 3 = 3", "How much the field grows in one step."],
-    ["The slope of the slope is 3 − (−1) = 4", "By this much the slope itself has grown on the way."],
-    ["The average of the two neighbors is 5", "Half of 4 + 6. It lies 2 above the field here."],
-    ["The slope of the slope is twice the gap: 4 = 2 × 2", "This is always so. The slope of the slope is 4 + 6 − 2 × 3, and the gap is half of that.", "Compare the slope of the slope with the gap between us and the average. What do you see?"],
+  work("Ask the neighbors", ["Look at a row of three places, one step apart. The field is 4 on the left, 3 here, and 6 on the right.",
+    { kind: "curves", alt: "Three places in a row with the field 4 on the left, 3 here and 6 on the right. The line from the left to here has the slope −1, the one from here to the right the slope 3. A dotted line from the left value to the right one passes over the middle at 5, which is 2 above the 3.", x: [-1.5, 1.5], y: [0, 7], names: ["", "field"], curves: [], ticks: { x: [[-1, "left"], [0, "here"], [1, "right"]] }, also: [
+      ...[[-1, 4], [0, 3], [1, 6]].map(([x, y]): Part => ({ line: [[x, 0], [x, y]], tone: "quiet", weight: "thin", name: "places" })),
+      { line: [[-1, 4], [0, 3]], tone: "blue", name: "slopes" }, { text: "slope −1", at: [-0.56, 2.75], tone: "blue", name: "slopes" }, { line: [[0, 3], [1, 6]], tone: "blue", name: "slopes" }, { text: "slope 3", at: [0.6, 3.3], tone: "blue", name: "slopes" },
+      { line: [[-1, 4], [1, 6]], tone: "orange", dash: true, name: "average" }, { arrow: [[0, 3], [0, 5]], tone: "purple", label: "2", side: "left", name: "gap" }, { dot: [0, 5], tone: "orange", label: "5", side: "above", name: "average" },
+      ...([[-1, 4, "4"], [0, 3, "3"], [1, 6, "6"]] as const).map(([x, y, label]): Part => ({ dot: [x, y], label, side: x < 0 ? "left" : x > 0 ? "right" : "below", size: 1.3, name: "places" })),
+    ] }], [
+    ["The slope on the left is 3 − 4 = −1, on the right 6 − 3 = 3", "How much the field grows in one step.", point("places", "+slopes")],
+    ["The slope of the slope is 3 − (−1) = 4", "By this much the slope itself has grown on the way.", point("slopes")],
+    ["The average of the two neighbors is 5", "Half of 4 + 6. It lies 2 above the field here.", point("+average", "+gap")],
+    ["The slope of the slope is twice the gap: 4 = 2 × 2", "This is always so. The slope of the slope is 4 + 6 − 2 × 3, and the gap is half of that.", "Compare the slope of the slope with the gap between us and the average. What do you see?", point("gap", "slopes")],
     ["In space there are six neighbors", "Two along x, two along y and two along z. Add the three slopes of slopes, and you get six times the gap between here and the average of all six. (That is for steps of length 1. For another step, divide by its square.)"],
   ], "So ∇² compares a point with the average all around it. If the neighbors are equal to it on average, ∇² is zero."),
   read("Pulled toward the neighbors",
@@ -203,13 +360,20 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
     "What should we expect? The energy of the wave spreads over larger and larger spheres, and their area grows as r². So on each square meter the energy falls as 1/r². Energy goes as the square of the field, and so the field should fall as 1/r.",
     "That suggests how to look for the answer. Write ψ = u/r, where u is some new curve. The 1/r takes care of the thinning out, and we hope that u will be simple.",
     "We need ∇²ψ for such a wave. In the lesson on outflow and circling we saw another way to read it. Take the slope of ψ as if it were a flow. Then ∇²ψ says how much more flows out of each cubic meter than flows in. So we need the inflow and outflow through round shells."),
-  work("Flow through a round shell", ["A shell is the space between a sphere of radius r and one that is a tiny bit larger, r + dr. What flows out through the outer sphere, and did not come in through the inner one?"], [
-    ["Outward through a sphere of radius r goes 4π r² × (slope of ψ)", "The area of the sphere, times the flow through each square meter."],
+  work("Flow through a round shell", ["A shell is the space between a sphere of radius r and one that is a tiny bit larger, r + dr. On the board it is cut through the middle: the gold ring. What flows out through the outer sphere, and did not come in through the inner one?",
+    { kind: "free", shows: "A round shell", alt: "A round shell, cut through the middle: a ring between a circle of radius r and one that is larger by dr. Blue arrows of the flow go in through the inner circle, and orange ones come out of the outer circle.", rough: "The step dr is drawn much too large.", parts: [
+      { line: [...ring(2.2, 1), ...ring(1.75, -1)], closed: true, fill: true, weight: "none", tone: "gold", name: "shell" }, { circle: [0, 0], r: 2.2, tone: "gold", name: "shell, outer" }, { circle: [0, 0], r: 1.75, tone: "gold", name: "shell, inner" },
+      ...Array.from({ length: 8 }, (_, i) => (i * 45 * Math.PI) / 180).flatMap((a): Part[] => [
+        { arrow: [[1.1 * Math.cos(a), 1.1 * Math.sin(a)], [1.72 * Math.cos(a), 1.72 * Math.sin(a)]], tone: "blue", name: "in" }, { arrow: [[2.24 * Math.cos(a), 2.24 * Math.sin(a)], [2.95 * Math.cos(a), 2.95 * Math.sin(a)]], tone: "orange", name: "out" },
+      ]),
+      { dot: [0, 0], name: "radius" }, { line: [[0, 0], [1.617, 0.67]], weight: "thin", name: "radius" }, { text: "r", at: [0.62, 0.52], name: "radius" }, { line: [[1.617, 0.67], [2.033, 0.842]], tone: "purple", weight: "thick", name: "step" }, { text: "dr", at: [2.42, 0.98], tone: "purple", name: "step" },
+    ] }], [
+    ["Outward through a sphere of radius r goes 4π r² × (slope of ψ)", "The area of the sphere, times the flow through each square meter.", point("inner", "radius", "in")],
     ["slope of ψ = (slope of u)/r − u/r²", "ψ is u times 1/r, and both change with r. The rule for products: first let u change, then 1/r. The slope of 1/r is −1/r²."],
     ["r² × (slope of ψ) = r × (slope of u) − u", "Multiply by r². We put the 4π back at the end."],
-    ["How does this change as r grows? By slope of u + r × (slope of the slope of u) − slope of u", "The rule for products again, now for r times the slope of u. The last piece is the slope of −u."],
+    ["How does this change as r grows? By slope of u + r × (slope of the slope of u) − slope of u", "The rule for products again, now for r times the slope of u. The last piece is the slope of −u.", point("in", "out", "step")],
     ["Two pieces cancel! What is left is r × (slope of the slope of u)", "The slope of u is there with a plus and with a minus.", "Look at the three pieces. What can be cancelled?"],
-    ["∇²ψ = (1/r) × (slope of the slope of u)", "The flow gains 4π r × (slope of the slope of u) × dr on the way through the shell. The shell has the volume 4π r² × dr. Divide the one by the other."],
+    ["∇²ψ = (1/r) × (slope of the slope of u)", "The flow gains 4π r × (slope of the slope of u) × dr on the way through the shell. The shell has the volume 4π r² × dr. Divide the one by the other.", point("shell", "step")],
   ], "That is the side with the space. It could hardly be simpler, and that is the reward for writing ψ = u/r."),
   work("The other side, and the answer", ["Now the other side of the wave equation, the one with time. The equation is ∂²ψ/∂t² = c² ∇²ψ, with ψ = u/r."], [
     ["∂²ψ/∂t² = (1/r) × (second rate of change of u)", "We stay at one place and let the time go on. So r is a fixed number there, and only u changes."],
@@ -232,7 +396,13 @@ export const LESSON = lesson("waves-in-space", "Waves in empty space", "What is 
   read("No light is perfectly round",
     "One more surprise. The electric field itself can never make a perfectly round wave. It must lie across the direction of travel. The light goes straight out from the center, so on a sphere the field would have to lie flat everywhere, like combed hair on a ball.",
     "That cannot be done. Try it on a coconut, or look for the crown on the back of a head. Somewhere there is always a spot where the hair has no direction to lie in, and there the field must be zero.",
-    "For a simple rod of shaking charge those spots lie straight out beyond its two ends, all the time. One part of the potential A may go out perfectly round. The light may not."),
+    { kind: "free", shows: "A ball around a rod", alt: "A ball with an upright rod in its middle. On the ball the arrows of E lie flat and run from bottom to top. They are longest around the middle and get shorter toward the top and the bottom. At the two spots straight above and below the rod there is no arrow at all.", view: { turn: 0, lift: 20 }, parts: [
+      { circle: at(0, 0, 0), r: 2, around: [0, -Math.cos(Math.PI / 9), Math.sin(Math.PI / 9)], fill: true, tone: "gold", name: "ball" },
+      { line: [at(0, -0.5, 0), at(0, 0.5, 0)], weight: "thick", tone: "blue", label: "rod", name: "rod" },
+      ...[-60, -25, 60, 25].flatMap((right) => [-52, -12, 30, 62].map((up): Part => ({ arrow: [-1, -0.5, 0, 0.5, 1].map((t) => onBall(up + t * 15 * Math.cos((up * Math.PI) / 180), right)), tone: "orange", name: "E", ...(right === 60 && up === -12 && { label: "E", side: "right" as const }) }))),
+      { dot: at(0, 2, 0), tone: "purple", size: 1.5, label: "no field", side: "above", name: "spots" }, { dot: at(0, -2, 0), tone: "purple", size: 1.5, name: "spots" },
+    ] },
+    "For a simple rod of shaking charge those spots lie straight out beyond its two ends, all the time: the purple dots on the board. One part of the potential A may go out perfectly round. The light may not."),
 ], [
   "In empty space the laws allow fields that cut loose and travel at speed c, with no substance to carry them.",
   "E and B point across the direction of travel, at right angles to each other, in step, with B = E/c.",

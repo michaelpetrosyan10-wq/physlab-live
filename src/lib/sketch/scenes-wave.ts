@@ -19,18 +19,23 @@ export function waves(p: Of<"waves">): Scene {
   const pieces: Piece[] = [], problems: string[] = [];
   let y = 0;
   const lines: { f: (x: number) => number; y: number }[] = [];
+  // Many short waves need more points, or their tops get corners.
+  const count = Math.max(201, 36 * Math.ceil(Math.max(...p.rows.map((row) => row.waves ?? 0))) + 1);
   const put = (f: (x: number) => number, high: number, row: Partial<WaveRow>, name: string, tone: WaveRow["tone"], thick = false) => {
     const top = Math.max(0.35, high) * unitHigh;
-    y -= lines.length ? top + 0.42 : 0;
+    const x = row.shape && row.shape !== "wave" ? (row.place ?? 0.5) * LONG : LONG * 0.5, by = row.moves === "left" ? -1 : 1;
+    const above = lines.at(-1);
+    if (row.moves && above) {
+      // The arrow of its way lies 0.12 under the row above. It keeps clear of a valley that is there.
+      const valley = above.y + unitHigh * Math.min(0, ...spread(x - 0.4 * by, x + 1.5 * by, 25).map(above.f));
+      y -= Math.max(0, y + 0.26 - valley);
+    }
+    y -= above ? top + 0.42 : 0;
     const at = y;
     lines.push({ f, y: at });
-    pieces.push({ line: [[0, at], [LONG, at]], ...CONSTRUCTION, paint: { w: 2 } }, { line: spread(0, LONG, 201).map((x): V => [x, at + unitHigh * f(x)]), tone, name, paint: { w: thick ? 5 : 3.8 } });
+    pieces.push({ line: [[0, at], [LONG, at]], ...CONSTRUCTION, paint: { w: 2 } }, { line: spread(0, LONG, count).map((x): V => [x, at + unitHigh * f(x)]), tone, name, paint: { w: thick ? 5 : 3.8 } });
     if (row.label) pieces.push({ hang: [0, at], label: row.label, side: "left", away: 7, tone, name });
-    if (row.moves) {
-      const x = row.shape && row.shape !== "wave" ? (row.place ?? 0.5) * LONG : LONG * 0.5;
-      const by = row.moves === "right" ? 1 : -1;
-      pieces.push({ arrow: [[x - 0.2 * by, at + top + 0.3], [x + 1.3 * by, at + top + 0.3]], tone: "ink", weight: "thin", name });
-    }
+    if (row.moves) pieces.push({ arrow: [[x - 0.2 * by, at + top + 0.3], [x + 1.3 * by, at + top + 0.3]], tone: "ink", weight: "thin", name });
     y -= top;
   };
   p.rows.forEach((row, i) => put(heightOf(row), Math.abs(row.high ?? 1), row, row.name ?? `row${i}`, row.tone ?? TONES[(i + 1) % TONES.length]));
@@ -55,7 +60,10 @@ export function waves(p: Of<"waves">): Scene {
     const [a, b] = [crest(first, k), crest(p.rows[1], k)];
     const { y: y1 } = lines[1], top1 = y1 + unitHigh * Math.abs(p.rows[1].high ?? 1);
     const level = top1 + 0.26;
-    pieces.push({ line: [[a, top0], [a, level]], ...CONSTRUCTION, name: "late" }, { line: [[a, level], [b, level]], tone: "ink", name: "late", label: p.late, weight: "thick" });
+    // A label that is wider than the bar would lie across the dotted line. Then it stands beside the bar.
+    const fits = b - a > (Math.max(...p.late.split("\n").map(({ length }) => length)) * LONG) / 36;
+    pieces.push({ line: [[a, top0], [a, level]], ...CONSTRUCTION, name: "late" }, { line: [[a, level], [b, level]], tone: "ink", name: "late", label: fits ? p.late : undefined, weight: "thick" });
+    if (!fits && p.late) pieces.push({ hang: [a, level], label: p.late, side: "left", away: 7, tone: "ink", name: "late" });
     if (Math.abs((first.waves ?? 2.5) - (p.rows[1].waves ?? 2.5)) > 1e-9) problems.push("two waves of different length are not late by one fixed angle");
   }
   const sentence = (row: WaveRow, i: number) => {
@@ -390,15 +398,15 @@ export function slits(p: Of<"slits">): Scene {
 
 export function layers(p: Of<"layers">): Scene {
   const { shown, label } = named(p, { gap: "d", extra: "d sin θ", angle: "θ", rays: "", layers: "", square: "" });
-  const a = p.angle, rows = p.rows ?? 3, d = 2.2, step = 1.9;
+  // At a flat angle the name of the angle needs more room beside the middle atom, so there the atoms stand farther apart.
+  const a = p.angle, rows = p.rows ?? 3, d = 2.2, end = 4.2, [step, wide] = a < 27 ? [2.8, 1] : [1.9, 2];
   const go = polar(1, -a), up = polar(1, a), L = 4.1;
   const [U, D]: V[] = [[0, 0], [0, -d]];
   const extra = d * Math.sin(a * RAD);
   const [P, Q] = [add(D, go, -extra), add(D, up, extra)];
   const pieces: Piece[] = [];
-  const wide = 2;
   for (const row of range(rows)) {
-    pieces.push({ line: [[-wide * step - 0.4, -row * d], [wide * step + 0.4, -row * d]], tone: "quiet", paint: { w: 2 }, name: "layers" });
+    pieces.push({ line: [[-end, -row * d], [end, -row * d]], tone: "quiet", paint: { w: 2 }, name: "layers" });
     for (const k of range(2 * wide + 1)) pieces.push({ circle: [(k - wide) * step, -row * d], r: 0.24, weight: "none", paint: { fill: "blue.fill" }, name: "layers" });
   }
   if (shown("rays")) {
@@ -408,9 +416,10 @@ export function layers(p: Of<"layers">): Scene {
     }
   }
   if (shown("extra")) pieces.push({ line: [P, D], tone: "orange", weight: "thick", name: "extra, extra0", label: label("extra"), free: true, labelAt: [[-1.75, -d - 0.6]] }, { line: [D, Q], tone: "orange", weight: "thick", name: "extra, extra1", label: label("extra"), free: true, labelAt: [[1.75, -d - 0.6]] });
-  if (shown("square")) pieces.push({ line: [P, U, Q], tone: "purple", dash: true, name: "square" }, { angle: [U, P, D], tone: "purple", name: "square" }, { angle: [U, Q, D], tone: "purple", name: "square" });
-  if (shown("angle")) pieces.push({ angle: [[-1, 0], U, add(U, go, -1)], label: label("angle"), name: "angle", out: 1.2 }, { angle: [P, U, D], label: label("angle"), name: "angle", out: 0.9 });
-  if (shown("gap")) pieces.push({ line: [U, D], tone: "ink", dash: true, name: "gap" }, { span: [[wide * step + 0.75, 0], [wide * step + 0.75, -d]], label: label("gap"), name: "gap", side: "right" });
+  if (shown("square")) for (const [i, foot] of [P, Q].entries()) pieces.push({ line: [U, foot], tone: "purple", dash: true, name: `square, square${i}` }, { angle: [U, foot, D], tone: "purple", name: `square, square${i}` });
+  // The second θ leans on the line that is square to the ray, so it waits for that line.
+  if (shown("angle")) pieces.push({ angle: [[-1, 0], U, add(U, go, -1)], label: label("angle"), name: "angle", out: 1.2 }, ...(shown("square") ? ([{ angle: [P, U, D], label: label("angle"), name: "angle, square, lean", out: 0.9 }] as Piece[]) : []));
+  if (shown("gap")) pieces.push({ line: [U, D], tone: "ink", dash: true, name: "gap" }, { span: [[end + 0.35, 0], [end + 0.35, -d]], label: label("gap"), name: "gap", side: "right" });
   return {
     pieces, problems: a < 8 || a > 70 ? ["the angle must be between 8 and 70 degrees"] : [], points: { upper: U, lower: D, in: P, out: Q }, high: 340,
     words: [`${rows} level layers of atoms, one below the other. Two rays come down from the left at ${num(a)} degrees to the layers and go up to the right at the same angle. One bounces off an atom of the first layer, the other off the atom straight below it. Lines from the upper atom square to the lower ray cut off the extra path: two equal pieces, one on the way in and one on the way out, each ${num(Math.sin(a * RAD), 2)} of the distance between two layers.`],

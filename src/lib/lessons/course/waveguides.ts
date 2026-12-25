@@ -1,6 +1,32 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio through an empty pipe?", "Learn how a cable carries a wave, why it has a resistance of its own, how a hollow pipe carries radio and how much power, why some frequencies cannot get through, and how crests can run faster than light while signals cannot.", 136, [
+type Flat = [number, number];
+type Space = [number, number, number];
+/** The pipe from above, 2.4 wide, with the wave running to the right. Half a wave is 3 long. E is strongest at the places 0, 3 and 6, and there it points up, down and up. */
+const WIDE = 2.4, HALF = 3;
+/** A closed line of B around one of the places where E is zero, 1.5 or 4.5. On it sin(π x/a) sin(k z) = height, and halving finds how far out that is in each direction. */
+const loopOfB = (cell: 0 | 1, height: number): Flat[] => Array.from({ length: 48 }, (_, i) => (i * Math.PI) / 24).map((way): Flat => {
+  let [low, high] = [0, Math.PI / 2];
+  for (let k = 0; k < 24; k++) [low, high] = Math.cos(((low + high) / 2) * Math.cos(way)) * Math.cos(((low + high) / 2) * Math.sin(way)) > height ? [(low + high) / 2, high] : [low, (low + high) / 2];
+  return [(cell + 0.5 + (low * Math.cos(way)) / Math.PI) * HALF, (0.5 + (low * Math.sin(way)) / Math.PI) * WIDE];
+});
+/** Arrows of a field in the opening of a pipe, all with their middle at one height. */
+const upright = (places: number[], middle: number, strength: (x: number) => number): Part[] =>
+  places.map((x): Part => ({ arrow: [[x, middle - strength(x) / 2], [x, middle + strength(x) / 2]], tone: "orange", weight: "thin", name: "E" }));
+/** The zigzag on a stretch 8 long of a pipe 2 wide, seen from above, for this sine of the angle: λ/(2a). */
+const zigzag = (sine: number): Part[] => {
+  const step = (2 * Math.sqrt(1 - sine * sine)) / sine, count = Math.max(1, Math.floor(8 / step));
+  return [{ ground: [[-0.2, 0], [8.4, 0]], name: "walls" }, { ground: [[8.4, 2], [-0.2, 2]], name: "walls" }, { arrow: Array.from({ length: count + 1 }, (_, i): Flat => [i * step, i % 2 ? 2 : 0]), tone: "orange", name: "light" }];
+};
+/** The slant of the light in this lesson, 37 degrees with the pipe: 3 across and 4 along on a way of 5. */
+const SINE = 0.6, COSINE = 0.8;
+/** The end of a cable, for the bumps that run to it: joined by metal, or with nothing there. */
+const end = (joined: boolean): Part => ({ line: [[10, 1], [10, -2.6]], ...(joined ? { weight: "thick" as const } : { dash: true, tone: "quiet" as const }), name: "end" });
+/** The four walls of a pipe, looked into from its end. */
+const opening = (wide: number, high: number): Part => ({ line: [[0, 0], [wide, 0], [wide, high], [0, high]], closed: true, weight: "thick", name: "walls" });
+
+export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio through an empty pipe?", "Learn how a cable carries a wave, why it has a resistance of its own, how a hollow pipe carries radio and how much power, why some frequencies cannot get through, and how crests can run faster than light while signals cannot.", 139, [
   read("Two wires",
     "Close a switch at one end of a long pair of wires. The lamp at the other end does not light at once. A wave has to travel there, at close to the speed of light. The wires are only rails. The energy goes through the space between them.",
     "Why there? When we counted the energy of a capacitor and of a coil, all of it sat in the fields, ½ ε₀ E² and ½ ε₀ c² B² in each cubic meter. Between two wires with a voltage and a current there is both an E and a B. And as the fields move on, their energy moves on with them.",
@@ -11,20 +37,41 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
     ["Through the fields around the wires", "Right. The wires guide it."],
   ]),
   read("A cable is a ladder",
-    "Look at the cable of a television aerial: a wire inside a metal tube. Cut it, in your mind, into short pieces. The current makes a magnetic field between wire and tube, so each piece is a little coil. The two conductors have a voltage between them, so each piece is a little capacitor as well. That is the endless ladder of coils and capacitors from two lessons ago.",
+    "Look at the cable of a television aerial: a wire inside a metal tube. Cut it, in your mind, into short pieces. The current makes a magnetic field between wire and tube, so each piece is a little coil. The two conductors have a voltage between them, so each piece is a little capacitor as well. Look at both in the sketch: one piece of the cable, in gold, is one section of the ladder below it. That is the endless ladder of coils and capacitors from two lessons ago.",
+    { kind: "pair", stacked: true, names: ["the cable, cut open", "the same as a ladder"], alt: "Two pictures, one below the other. Above: a cable, cut open along its length, with a wire in the middle of a tube. The current runs to the right in the wire and to the left in the tube. Dotted lines cut the cable into equal pieces, and the first of them is gold. Below: a ladder with one section for each piece, and the first is gold too. In each section a coil lies in the upper wire, and a capacitor leads from the upper wire to the lower one.",
+      left: { kind: "free", shows: "A cable, cut open along its length", parts: [
+        // As wide as the ladder, whose sections are 2.5 long.
+        { line: [[0.5, -1.3], [3, -1.3], [3, 1.3], [0.5, 1.3]], closed: true, fill: true, tone: "gold", weight: "none", name: "piece" }, { ground: [[-0.2, -1.3], [11.85, -1.3]], name: "tube" }, { ground: [[11.85, 1.3], [-0.2, 1.3]], name: "tube" },
+        ...[0.5, 3, 5.5, 8, 10.5].map((x): Part => ({ line: [[x, -1.65], [x, 1.65]], dash: true, tone: "purple", name: "cuts" })),
+        { line: [[-0.2, 0], [11.85, 0]], weight: "thick", name: "wire" }, { arrow: [[3.4, 0], [5.2, 0]], tone: "orange", name: "I" }, ...[1.3, -1.3].map((y): Part => ({ arrow: [[5.2, y], [3.4, y]], tone: "orange", name: "I" })), { text: "I", at: [4.25, 0.62], tone: "orange", name: "I" },
+      ] },
+      right: { kind: "ladder", sections: 4, devices: ["coil", "capacitor"], labels: { along: "", down: "", section: "" }, end: "endless" } },
     "Let L₀ be the inductance of each meter and C₀ the capacitance of each meter. V is the voltage between wire and tube, and I is the current that runs out in the wire and back in the tube. We now ask how V and I change along the cable."),
-  work("One short piece", ["Cut out a piece of the length dz, so short that V and I are nearly the same at its two ends. We want the small difference. Two kinds of change meet here, so keep them apart: “how fast” means a change in time, for each second, and “drop” means a change from one end of the piece to the other."], [
-    ["V drops along the piece by L₀ dz × (how fast I changes)", "The piece is a coil with the inductance L₀ dz, since each meter has L₀. A coil in the way of a changing current needs a voltage, V = L × (how fast I changes). So much less is left at the far end."],
+  work("One short piece", ["Cut out a piece of the length dz, so short that V and I are nearly the same at its two ends. We want the small difference. Two kinds of change meet here, so keep them apart: “how fast” means a change in time, for each second, and “drop” means a change from one end of the piece to the other.",
+    { kind: "circuit", alt: "One short piece of the cable as a circuit. In the upper wire lies a coil L₀ dz. Behind it a capacitor C₀ dz leads down to the lower wire. The current I comes in from the left. A part of it goes down into the capacitor, and what is left goes on to the right. The voltage between the wires is V on the left and a little less on the right.", parts: [
+      { from: [-0.75, 1.5], to: [0, 1.5] }, { from: [0, 1.5], to: [1.5, 1.5], is: "coil", label: "L₀ dz", name: "L", tone: "gold" }, { from: [1.5, 1.5], to: [1.5, 0], is: "capacitor", label: "C₀ dz", name: "C", tone: "blue", side: "left" }, { from: [1.5, 1.5], to: [2.6, 1.5] }, { from: [-0.75, 0], to: [1.5, 0] }, { from: [1.5, 0], to: [2.6, 0] },
+    ], also: [
+      { arrow: [[-1.25, 2.95], [-0.15, 2.95]], tone: "orange", label: "I", side: "above", name: "I" }, { arrow: [[3.35, 2.95], [4.3, 2.95]], tone: "orange", label: "less", side: "above", name: "I less" }, { arrow: [[2.95, 2.45], [2.95, 1.65]], tone: "orange", name: "stays" },
+      { arrow: [[-1, 0.1], [-1, 2.45]], both: true, tone: "purple", weight: "thin", label: "V", side: "right", name: "V" }, { arrow: [[4.1, 0.1], [4.1, 2.45]], both: true, tone: "purple", weight: "thin", label: "less", side: "right", name: "V less" },
+    ] }], [
+    ["V drops along the piece by L₀ dz × (how fast I changes)", "The piece is a coil with the inductance L₀ dz, since each meter has L₀. A coil in the way of a changing current needs a voltage, V = L × (how fast I changes). So much less is left at the far end.", point("L", "V", "V less")],
     ["For each meter, V drops by L₀ × (how fast I changes)", "Divide by the length dz."],
-    ["I drops along the piece by C₀ dz × (how fast V changes)", "The piece is also a capacitor, and it holds the charge C₀ dz × V. When V grows, the charge has to grow. Some of the current stays behind to charge the piece, and does not come out at the far end.", "Less current comes out of the piece than went in. Where is the rest?"],
+    ["I drops along the piece by C₀ dz × (how fast V changes)", "The piece is also a capacitor, and it holds the charge C₀ dz × V. When V grows, the charge has to grow. Some of the current stays behind to charge the piece, and does not come out at the far end.", "Less current comes out of the piece than went in. Where is the rest?", point("C", "I", "I less", "+stays")],
     ["For each meter, I drops by C₀ × (how fast V changes)", "Divide by dz again."],
   ], "So where I changes in time, V is uneven along the cable, and where V changes in time, I is uneven. With E and B in empty space it was the same, and out of it came light."),
   read("A ladder without a limit",
     "The ladder had a limiting frequency, 2/√(L C), where L and C belong to one section. Does a cable have one too?",
     "Here we can make the pieces as short as we please. Take pieces half as long. Then L and C of a piece are both halved, the product L C is a quarter, its root is a half, and the limit is twice as high. Go on like this. L and C of a piece go to zero, and the limit goes up beyond every number. A perfect cable passes everything."),
-  work("The speed and the ratio", ["Suppose a shape runs along the cable at a speed v and does not change. Stand still, and watch the slope of the shape go by. We leave out signs and compare only sizes."], [
-    ["A slope of 2 volts for each meter, running by at 3 m/s: V changes by 6 volts each second", "In one second 3 meters of the shape pass you, and for each meter V differs by 2 volts."],
-    ["How fast V changes = v × slope of V", "The same for any numbers. And the current changes at v times its own slope."],
+  work("The speed and the ratio", ["Suppose a shape runs along the cable at a speed v and does not change. Stand still, and watch the slope of the shape go by. The sketch shows the front of a wave twice: now, and one second later, dotted. We leave out signs and compare only sizes.",
+    { kind: "free", shows: "The front of a wave that runs by", alt: "The voltage along the cable. The front of a wave slopes down to the right, 2 volts for each meter. A dotted line shows the same front one second later, 3 meters farther to the right. At the place where you stand the voltage has grown by 6 volts in that second.", parts: [
+      { arrow: [[-1.2, 0], [8.6, 0]], weight: "thin", label: "meters", side: "below", name: "axes" }, { arrow: [[-1.2, 0], [-1.2, 4.2]], weight: "thin", label: "volts", side: "above", name: "axes" },
+      { line: [[-1.2, 3.2], [0, 3.2], [4, 0]], tone: "orange", weight: "thick", name: "front" }, { line: [[0, 3.2], [3, 3.2], [7, 0]], dash: true, tone: "orange", name: "later" },
+      { line: [[0.92, 2.464], [1.92, 2.464]], tone: "gold", label: "1 m", side: "above", name: "slope" }, { line: [[1.92, 2.464], [1.92, 1.664]], tone: "gold", name: "slope" }, { text: "2 V", at: [2.42, 2.08], tone: "gold", name: "slope" },
+      { arrow: [[3, 0.8], [3, 3.2]], tone: "purple", name: "6 V" }, { text: "6 V", at: [3.58, 1.4], tone: "purple", name: "6 V" }, { arrow: [[3.5, 0.4], [6.5, 0.4]], tone: "blue", label: "3 m", side: "above", name: "3 m" },
+      { dot: [3, 0], tone: "purple", size: 1.4, label: "you", side: "below", name: "you" },
+    ] }], [
+    ["A slope of 2 volts for each meter, running by at 3 m/s: V changes by 6 volts each second", "In one second 3 meters of the shape pass you, and for each meter V differs by 2 volts.", point("slope", "3 m", "+6 V", "you")],
+    ["How fast V changes = v × slope of V", "The same for any numbers. And the current changes at v times its own slope.", point("6 V", "3 m", "slope")],
     ["slope of V = L₀ v × slope of I", "Put that into the first rule. The drop for each meter is the slope, and it was L₀ × (how fast I changes)."],
     ["slope of I = C₀ v × slope of V", "The same with the second rule."],
     ["1 = L₀ C₀ v²", "Multiply the two lines. On both sides stands (slope of V) × (slope of I). The slopes cancel.", "Multiply the left sides, and multiply the right sides. What can you strike out?"],
@@ -41,15 +88,29 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
     ["slope of the slope of V = L₀ C₀ × (rate of change of the rate of change of V)", "Put in the second rule for the slope of I. Two minus signs make a plus."],
   ], "That is the wave equation you know, with L₀ C₀ in the place of 1/c². V alone obeys it, and I alone does too. So waves can run both ways at once in one cable, and they simply add."),
   read("Put in the fields",
-    "How large are L₀ and C₀ for a real cable? Let the inner wire have the radius a and the tube the radius b. Between them both fields fall as 1/r, where r is the distance from the middle. The way around is 2π r. The electric lines have to spread out over it, and the magnetic field, added up along it, must always come to the same.",
+    "How large are L₀ and C₀ for a real cable? Let the inner wire have the radius a and the tube the radius b. Between them both fields fall as 1/r, where r is the distance from the middle. The way around is 2π r. The electric lines, orange in the sketch, have to spread out over it, and the magnetic field, blue, added up along it, must always come to the same.",
+    { kind: "free", shows: "A cable from its end, with both fields", alt: "A cable, seen from its end. The wire in the middle has the radius a, the tube around it the radius b. The current in the wire comes toward you. Lines of E run from the wire straight out to the tube, and lines of B run in circles around the wire, against the clock. Both are crowded near the wire.", parts: [
+      { circle: [0, 0], r: 2.6, weight: "thick", name: "tube" },
+      ...[1.1, 1.55, 2.15].map((r): Part => ({ circle: [0, 0], r, tone: "blue", weight: "thin", name: "B" })), ...[1.1, 1.55, 2.15].map((r): Part => ({ arc: [0, 0], r, from: 24, to: 54, tip: true, tone: "blue", name: "B" })),
+      ...[15, 60, 105, 150, 195, 240, 285, 330].map((d) => (d * Math.PI) / 180).map((w): Part => ({ arrow: [[0.75 * Math.cos(w), 0.75 * Math.sin(w)], [2.5 * Math.cos(w), 2.5 * Math.sin(w)]], tone: "orange", weight: "thin", name: "E" })),
+      { circle: [0, 0], r: 0.75, fill: true, tone: "gold", weight: "thick", name: "wire" }, { arrow: [[0, 0], [-0.75, 0]], weight: "thin", name: "a" }, { text: "a", at: [-0.3, 0.3], name: "a" },
+      { line: [[0, 0], [0, -3.2]], dash: true, tone: "quiet", name: "b" }, { line: [[2.6, 0], [2.6, -3.2]], dash: true, tone: "quiet", name: "b" }, { span: [[0, -3], [2.6, -3]], label: "b", side: "below", name: "b" },
+      { text: "E", at: [1.86, 0.1], tone: "orange", name: "E" }, { text: "B", at: [-1.14, 1.46], tone: "blue", name: "B" },
+    ] },
     "Adding up 1/r from a to b gives the natural logarithm, ln(b/a). We used that when we worked out the inductance of a cable: ln r is the curve whose slope is 1/r. (μ₀, mu zero, is the usual short name for 1/(ε₀ c²).)",
     "L₀ = (μ₀/2π) ln(b/a) and C₀ = 2π ε₀/ln(b/a)",
     "For L₀ the sum is the flux that a given current makes, so the logarithm stands on top. For C₀ it is the voltage that a given charge makes. But capacitance is charge for each volt, so there the logarithm stands below."),
-  work("Going deeper: L₀ and C₀ of a round cable", ["Take one meter of the cable. Let it carry the current I, and let it have the charge q on the wire and −q on the tube."], [
-    ["B = (μ₀/2π) I/r", "The field of a long wire, which we wrote as I/(2π ε₀ c² r). The tube adds nothing in here."],
-    ["Flux between wire and tube: (μ₀/2π) I × ln(b/a)", "Lay a flat strip one meter long from the wire to the tube. B goes straight through it. Add up B over the way from a to b."],
+  work("Going deeper: L₀ and C₀ of a round cable", ["Take one meter of the cable. Let it carry the current I, and let it have the charge q on the wire and −q on the tube.",
+    { kind: "free", shows: "One meter of a cable in space", alt: "One meter of the cable, lying level, with the tube drawn as if it were clear. The current runs to the right in the wire. From the wire up to the tube stands a flat strip, one meter long, and the field B goes straight through it, toward you. Around the wire lies a can of radius r, just as long.", view: { turn: 18, lift: 16 }, parts: [
+      ...[0, 5].map((x): Part => ({ circle: [x, 0, 0], r: 2, around: [1, 0, 0], tone: "quiet", name: "tube" })), ...[[0, 0, 2], [0, 0, -2]].map(([, y, z]): Part => ({ line: [[0, y, z], [5, y, z]], tone: "quiet", name: "tube" })),
+      { line: [[0, 0, 0.1], [5, 0, 0.1], [5, 0, 2], [0, 0, 2]], closed: true, fill: true, tone: "gold", name: "strip" }, { text: "strip", at: [0.75, 0, 1.5], tone: "gold", name: "strip" }, ...[1.9, 3, 4.1].map((x): Part => ({ dot: [x, 0, 1.25], sign: "out", tone: "blue", name: "B" })), { text: "B", at: [4.6, 0, 1.6], tone: "blue", name: "B" },
+      ...[0, 5].map((x): Part => ({ circle: [x, 0, 0], r: 0.85, around: [1, 0, 0], tone: "purple", name: "can" })), ...[0.85, -0.85].map((z): Part => ({ line: [[0, 0, z], [5, 0, z]], tone: "purple", name: "can" })), { text: "can of radius r", at: [2.6, 0, -1.3], tone: "purple", name: "can" },
+      { arrow: [[-0.8, 0, 0], [6.2, 0, 0]], tone: "orange", weight: "thick", label: "I", side: "right", name: "I" }, { span: [[0, 0, -2], [5, 0, -2]], away: -22, label: "1 meter", side: "below", name: "long" },
+    ] }], [
+    ["B = (μ₀/2π) I/r", "The field of a long wire, which we wrote as I/(2π ε₀ c² r). The tube adds nothing in here.", point("I", "B")],
+    ["Flux between wire and tube: (μ₀/2π) I × ln(b/a)", "Lay a flat strip one meter long from the wire to the tube. B goes straight through it. Add up B over the way from a to b.", point("strip", "B", "long")],
     ["L₀ = (μ₀/2π) ln(b/a)", "Inductance is flux for each ampere, so divide by I."],
-    ["E = q/(2π ε₀ r)", "Gauss's law, with a can of radius r and one meter long. Its side has the area 2π r."],
+    ["E = q/(2π ε₀ r)", "Gauss's law, with a can of radius r and one meter long. Its side has the area 2π r.", point("+can", "long")],
     ["V = q/(2π ε₀) × ln(b/a)", "The voltage is E added up on the way from the wire to the tube. The same sum again."],
     ["C₀ = 2π ε₀/ln(b/a)", "Divide q by V. The charge drops out, and the logarithm comes below.", "Capacitance is charge for each volt. What do you get for q divided by V?"],
   ]),
@@ -70,10 +131,16 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
     "The front of a wave comes down the cable. It knows nothing yet of the far end. As long as it runs, each ampere comes with z₀ volts. So the generator feels a plain resistor, although there is nothing in the cable to use up energy. It is stored in more and more cable.",
     "At the end there may be something with its own opinion about volts and amperes. A resistor R insists on V = R I. If R equals z₀, both agree, and the resistor swallows the wave as if the cable went on forever.",
     "If not, the volts and amperes that arrive do not suit the resistor. Then a second wave must run back to make up the difference. How strong is it?"),
-  work("How strong is the echo?", ["Let V be the voltage of the wave that arrives and W that of the wave going back. We ask what the resistor feels at the end of the cable."], [
-    ["Voltage at the end: V + W", "Two waves in one cable simply add."],
-    ["Current at the end: V/z₀ − W/z₀", "The arriving wave brings V/z₀. The wave going back has the opposite sign, −W/z₀, for its current runs the other way."],
-    ["V + W = R (V − W)/z₀", "On the left the voltage from the first line. On the right R times the current from the second line, with both parts over the same z₀.", "The resistor demands volts = R × amperes. Write that down with the two lines above."],
+  work("How strong is the echo?", ["Let V be the voltage of the wave that arrives and W that of the wave going back. We ask what the resistor feels at the end of the cable.",
+    { kind: "circuit", alt: "The end of a cable, drawn as two wires that are joined by a resistor R at the right. Above them one wave of voltage V runs to the right, toward the resistor, and another one, W, runs back to the left. On the upper wire the current V/z₀ flows to the right and the current W/z₀ to the left.", parts: [
+      { from: [0, 1.3], to: [3.3, 1.3] }, { from: [3.3, 1.3], to: [3.3, 0], is: "resistor", label: "R", tone: "gold" }, { from: [3.3, 0], to: [0, 0] },
+    ], also: [
+      { wave: [[0.2, 3.65], [2.5, 3.65]], tip: true, waves: 2, tone: "blue", label: "V", side: "above", name: "V" }, { wave: [[5.4, 3.65], [3.1, 3.65]], tip: true, waves: 2, high: 0.1, tone: "orange", label: "W", side: "above", name: "W" },
+      { arrow: [[0.3, 2.28], [2.4, 2.28]], tone: "blue", name: "I in" }, { text: "V/z₀", at: [1.35, 1.6], tone: "blue", name: "I in" }, { arrow: [[5.3, 2.28], [3.2, 2.28]], tone: "orange", name: "I back" }, { text: "W/z₀", at: [4.2, 1.6], tone: "orange", name: "I back" },
+    ] }], [
+    ["Voltage at the end: V + W", "Two waves in one cable simply add.", point("V", "W", "R")],
+    ["Current at the end: V/z₀ − W/z₀", "The arriving wave brings V/z₀. The wave going back has the opposite sign, −W/z₀, for its current runs the other way.", point("+I in", "+I back", "R")],
+    ["V + W = R (V − W)/z₀", "On the left the voltage from the first line. On the right R times the current from the second line, with both parts over the same z₀.", "The resistor demands volts = R × amperes. Write that down with the two lines above.", point("R", "V", "W", "I in", "I back")],
     ["z₀ V + z₀ W = R V − R W", "Multiply both sides by z₀, and multiply out the bracket."],
     ["(R + z₀) W = (R − z₀) V", "Collect the W on one side: R W comes over to the left, and z₀ V goes to the right."],
     ["W/V = (R − z₀)/(R + z₀)", "Divide by V and by the bracket."],
@@ -82,7 +149,9 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
     "Put 150 Ω at the end of a 50 Ω cable: W/V = (150 − 50)/(150 + 50) = 100/200 = ½. Half the voltage comes back. And with it a quarter of the energy. For the power of a wave is volts times amperes, and the amperes are V/z₀. That makes V²/z₀, so energy goes as the square, and ½ × ½ = ¼.",
     "For a cable cut open, R is endless. With a million ohms in the place of 150 the rule gives 999,950/1,000,050, as good as 1. So all of it comes back. The two currents cancel at the end, as they must where no current can go on.",
     "For a short circuit, R = 0, the rule gives −50/50 = −1. All of it comes back upside down. The two voltages cancel at the end, as they must where the two conductors touch.",
-    "A rope does the same. Tied to a wall it sends the wave back upside down, and with a free end it sends it back as it came. The wave coming and the wave going back together make a standing pattern. As on a string, its quiet places lie half a wavelength apart."),
+    { kind: "pair", names: ["Cut open", "Short circuit"], alt: "Two pictures to compare. In each a bump of voltage runs to the right, toward the end of the cable, and below it runs the bump that comes back to the left. At an open end, a dotted line, it comes back as it was. At a short circuit, a thick line of metal, it comes back upside down.",
+      left: { kind: "waves", rows: [{ shape: "pulse", place: 0.4, moves: "right", tone: "blue" }, { shape: "pulse", place: 0.4, moves: "left", tone: "orange" }], also: [end(false)] }, right: { kind: "waves", rows: [{ shape: "pulse", place: 0.4, moves: "right", tone: "blue" }, { shape: "pulse", place: 0.4, moves: "left", high: -1, tone: "orange" }], also: [end(true)] } },
+    "In the sketch the blue bumps run to the end of the cable, and the orange ones come back. A rope does the same. Tied to a wall it sends the wave back upside down, and with a free end it sends it back as it came. The wave coming and the wave going back together make a standing pattern. As on a string, its quiet places lie half a wavelength apart."),
   number("Old flat aerial leads are made for 300 Ω. Someone joins one straight to a 75 Ω cable. To a wave in the cable, the lead is just a resistor of 300 Ω, as long as nothing comes back from its far end. What percent of the wave's energy turns back at the joint?", 36, "%", "First find W/V. Then remember that energy goes as the square.", "W/V = 225 ÷ 375 = 0.6, and 0.6 × 0.6 = 0.36. More than a third turns back. That is why shops sold a little transformer to put in between. Check it on the next graph."),
   graph("Match it", "A steady wave comes along a 75 Ω cable. Begin with a short circuit, 0 Ω. Then make the resistor larger and watch how much the voltage swings at each place.", "lineend", "With a short circuit the voltage is zero at the end, and again after each half wavelength. At 75 Ω the pattern is gone: the swing is the same everywhere, and nothing comes back. Beyond 75 Ω the pattern returns, but now the largest swing is at the end."),
   ask("“75 Ω” is printed on a television cable. You connect an ohmmeter to one end, with the other end open, and it reads no connection at all. What does the 75 mean?", 0, [
@@ -96,7 +165,12 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
   read("A field that suits the pipe",
     "Take a pipe with a rectangular opening of width a. We look for a wave that can live in it. What must the field look like?",
     "Let the electric field point straight up, from the floor to the ceiling. There it stands upright on the metal, and that is allowed, since charges in the metal can end it. At the two side walls it must be zero, since no field can run along good metal. From floor to ceiling let it be the same, so that no field line has to begin or end in the empty space.",
-    "Across the pipe give it the shape of half a sine: nothing at one wall, strongest in the middle, nothing at the other. Along the pipe, let it be a running wave:",
+    { kind: "free", shows: "The opening of the pipe", alt: "The opening of a rectangular pipe of width a. Arrows of the electric field point straight up. In the middle they are longest, toward the side walls they get shorter like half a sine, and at the walls there are none.", parts: [
+      opening(4.8, 2.4), ...upright([0.6, 1.2, 1.8, 2.4, 3, 3.6, 4.2], 1.2, (x) => 1.95 * Math.sin((Math.PI * x) / 4.8)),
+      { curve: "1.2 + 0.975 sin(pi x / 4.8)", from: 0, to: 4.8, dash: true, tone: "blue", name: "sine" }, { curve: "1.2 - 0.975 sin(pi x / 4.8)", from: 0, to: 4.8, dash: true, tone: "blue", name: "sine" },
+      { span: [[0, 0], [4.8, 0]], away: -22, label: "a" }, { text: "E", at: [0.42, 2], tone: "orange", name: "E" }, { arrow: [[5.2, 0], [5.9, 0]], weight: "thin", label: "x", side: "right" },
+    ] },
+    "Across the pipe give it the shape of half a sine: nothing at one wall, strongest in the middle, nothing at the other. In the sketch you look into the pipe, and a longer arrow is a stronger field. Along the pipe, let it be a running wave:",
     "E = E₀ sin(π x/a) cos(ωt − k z)",
     "Here x goes across, from 0 at one side wall to a at the other. There the angle π x/a is 0 and π, and both sines are zero. z runs along the pipe, and k is 2π divided by the distance from crest to crest in the pipe. E₀ is the largest value the field ever has."),
   work("Does it obey the law of waves?", ["In the empty space inside, the law of waves must hold: c² ∇²E = ∂²E/∂t². The left side asks for the slope of the slope, in all three directions. Remember that the slope of the slope of sin K x is −K² sin K x, and it is the same for a cosine."], [
@@ -111,21 +185,43 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
     "Where there is a changing electric field there is a magnetic one. Here the electric field is strong in the middle of the pipe and weak at the sides, and it changes along the pipe as well.",
     "The law of induction then gives a magnetic field with two parts, and both lie flat. In the last lessons we had a handy form of that law. Where E has a slope, B changes, just as fast as the slope is steep. And the B that changes stands at a right angle to E and to the direction of the slope.",
     "Our E points up. So for each of its two slopes B lies flat."),
-  work("Which way does B point?", ["Take the two slopes one after the other."], [
-    ["The slope along the pipe makes a B across the pipe", "At a right angle to “up” and to “along” there is only “across”. This is the B of an ordinary light wave."],
-    ["It is strongest in the middle, and in step with E", "In the middle E is largest, so its slopes along the pipe are too. And as in any running wave, E is steepest where it passes through zero. There B changes fastest, and so it passes through zero as well."],
-    ["The slope across the pipe makes a B along the pipe", "At a right angle to “up” and to “across” there is only “along”.", "And for the slope from wall to wall: which direction is left for B?"],
-    ["It is strongest at the side walls, just where the electric field is zero", "Half a sine is steepest at its two ends, and level in the middle."],
-    ["It is a quarter cycle out of step", "Here the slope is largest when E is at its top. Then B changes fastest, and that means it is just passing through zero."],
+  work("Which way does B point?", ["Take the two slopes one after the other. The sketch shows the pipe from above. Dots are E that comes up toward you, crosses are E that goes down.",
+    { kind: "free", shows: "The pipe from above, with both fields", alt: "The pipe from above, with the wave running to the right between two side walls. In the middle of the pipe E comes up toward you at one place, goes down half a wave farther on, and comes up again another half wave farther. At these places the field B points straight across the pipe, first one way, then the other. Halfway between them, close to the side walls, B points along the pipe. Together the lines of B are closed loops that lie flat, one around each place where E is zero.", parts: [
+      { ground: [[-0.7, 0], [6.7, 0]], name: "walls" }, { ground: [[6.7, WIDE], [-0.7, WIDE]], name: "walls" },
+      ...([0, 1] as const).flatMap((cell) => [0.3, 0.72].map((height): Part => ({ line: loopOfB(cell, height), closed: true, tone: "blue", weight: "thin", name: "loops" }))),
+      ...[0, 1, 2].map((i): Part => ({ arrow: i % 2 ? [[i * HALF, 0.55], [i * HALF, 1.85]] : [[i * HALF, 1.85], [i * HALF, 0.55]], tone: "blue", name: "across" })),
+      ...[0, 1].flatMap((i): Part[] => { const [from, to] = i ? [5.1, 3.9] : [0.9, 2.1]; return [{ arrow: [[from, 0.2], [to, 0.2]], tone: "purple", name: "along" }, { arrow: [[to, WIDE - 0.2], [from, WIDE - 0.2]], tone: "purple", name: "along" }]; }),
+      ...[0, 1, 2].flatMap((i) => [-0.36, 0.36].map((side): Part => ({ dot: [i * HALF + side, 1.2], sign: i % 2 ? "into" : "out", tone: "orange", size: 0.9, name: "E" }))),
+      { arrow: [[4.4, WIDE + 0.6], [6, WIDE + 0.6]], weight: "thin", label: "the wave", side: "left", name: "wave" }, { text: "E", at: [-0.36, 0.62], tone: "orange", name: "E" }, { text: "B", at: [HALF, 0.28], tone: "blue", name: "across" },
+    ] }], [
+    ["The slope along the pipe makes a B across the pipe", "At a right angle to “up” and to “along” there is only “across”. This is the B of an ordinary light wave.", point("+across", "wave")],
+    ["It is strongest in the middle, and in step with E", "In the middle E is largest, so its slopes along the pipe are too. And as in any running wave, E is steepest where it passes through zero. There B changes fastest, and so it passes through zero as well.", point("across", "E")],
+    ["The slope across the pipe makes a B along the pipe", "At a right angle to “up” and to “across” there is only “along”.", "And for the slope from wall to wall: which direction is left for B?", point("+along")],
+    ["It is strongest at the side walls, just where the electric field is zero", "Half a sine is steepest at its two ends, and level in the middle.", point("along", "walls")],
+    ["It is a quarter cycle out of step", "Here the slope is largest when E is at its top. Then B changes fastest, and that means it is just passing through zero.", point("along", "E", "+loops")],
   ], "Together the lines form flat closed loops that move along with the wave. They must close, for magnetic lines never begin or end."),
   read("Where does the current go?",
     "What do the walls do? The electric lines end on charges in the floor and the ceiling. This pattern of plus and minus runs along with the wave, so there must be currents in the inner skin of the metal.",
     "Which way do they flow? A current and the magnetic field right beside it are at right angles. Down the middle of the floor and the ceiling B lies across, so there the currents flow along the pipe. At the side walls B lies along the pipe, so in the side walls they flow straight up and down.",
-    "So the current does not need a second wire to go back. It goes forward in one place, around over the side walls, and back half a wave farther on. The gap from floor to ceiling is closed by the changing electric field, as in a capacitor."),
-  work("There is a limit", ["Look at our rule again: (π/a)² + k² = ω²/c². The first term is fixed by the width. It takes its share first. Only what is left over can go into running along the pipe."], [
-    ["k² = ω²/c² − (π/a)²", "This is what is left over."],
-    ["If ω/c is smaller than π/a, nothing is left", "Then k² would have to be less than zero, and no wave can run."],
-    ["ω₀ = π c/a", "At the limit the two are equal. So there is a lowest frequency.", "Set ω/c equal to π/a. What is ω?"],
+    { kind: "free", shows: "Currents in the walls of the pipe", alt: "A piece of the pipe in space, one wave long, drawn as if its walls were clear. On the ceiling the currents run along the pipe: they part at one place, and half a wave farther on they meet again from both sides. Below the first place the current runs down the side wall, and below the second it runs up. Inside, a dotted arrow shows that the electric field changes upward at the first place and downward at the second.", view: { turn: 14, lift: 26 }, parts: [
+      { line: [[0, 0, 0], [6, 0, 0], [6, 2.4, 0], [0, 2.4, 0]], closed: true, tone: "quiet", weight: "thin", name: "floor" },
+      ...[1.5, 4.5].map((z, i): Part => ({ arrow: i ? [[z, 1.2, 1.3], [z, 1.2, 0.1]] : [[z, 1.2, 0.1], [z, 1.2, 1.3]], dash: true, tone: "purple", name: "changing E" })),
+      { line: [[0, 0, 1.4], [6, 0, 1.4], [6, 2.4, 1.4], [0, 2.4, 1.4]], closed: true, name: "ceiling" }, { line: [[0, 0, 0], [6, 0, 0], [6, 0, 1.4], [0, 0, 1.4]], closed: true, name: "side wall" }, { line: [[6, 0, 0], [6, 2.4, 0], [6, 2.4, 1.4]], name: "side wall" },
+      { arrow: [[1.75, 1.2, 1.4], [4.25, 1.2, 1.4]], tone: "gold", weight: "thick", name: "along" }, { arrow: [[1.25, 1.2, 1.4], [0.1, 1.2, 1.4]], tone: "gold", weight: "thick", name: "along" }, { arrow: [[5.9, 1.2, 1.4], [4.75, 1.2, 1.4]], tone: "gold", weight: "thick", name: "along" },
+      { arrow: [[1.5, 1, 1.4], [1.5, 0.1, 1.4]], tone: "gold", name: "around" }, { arrow: [[1.5, 0, 1.3], [1.5, 0, 0.1]], tone: "gold", name: "around" }, { arrow: [[4.5, 0, 0.1], [4.5, 0, 1.3]], tone: "gold", name: "around" }, { arrow: [[4.5, 0.1, 1.4], [4.5, 1, 1.4]], tone: "gold", name: "around" },
+      { arrow: [[1.5, 1.4, 1.4], [1.5, 2.3, 1.4]], tone: "gold", name: "around" }, { arrow: [[4.5, 2.3, 1.4], [4.5, 1.4, 1.4]], tone: "gold", name: "around" },
+      { text: "ceiling", at: [3.3, 2.95, 1.4], name: "ceiling" }, { text: "side wall", at: [3, 0, 0.42], name: "side wall" },
+    ] },
+    "So the current does not need a second wire to go back. It goes forward in one place, around over the side walls, and back half a wave farther on. The gap from floor to ceiling is closed by the changing electric field, as in a capacitor. In the sketch these are the dotted arrows."),
+  work("There is a limit", ["Look at our rule again: (π/a)² + k² = ω²/c². The first term is fixed by the width. It takes its share first. Only what is left over can go into running along the pipe. Draw it as a triangle with a right angle. The upright side is fixed, and the slanted side has to reach from its top down to the floor.",
+    { kind: "free", shows: "The rule as a triangle", alt: "A triangle with a right angle. Its upright side is π/a, its slanted side ω/c, and the side on the floor is k. Another slanted side is shorter than the upright one, and it does not reach the floor at all.", parts: [
+      { ground: [[-0.6, 0], [3.9, 0]], name: "floor" }, { line: [[0, 0], [0, 2.4]], tone: "blue", weight: "thick", label: "π/a", side: "left" },
+      { line: [[0, 2.4], [3.2, 0]], tone: "orange", weight: "thick", label: "ω/c", side: "right" }, { line: [[0, 0], [3.2, 0]], tone: "gold", weight: "thick", name: "k" }, { text: "k", at: [1.7, -0.36], tone: "gold", name: "k" }, { angle: [[3, 0], [0, 0], [0, 2]], name: "right" },
+      { line: [[0, 2.4], [0.62, 0.95]], tone: "purple", weight: "thick", name: "too short" }, { text: "too short", at: [1.05, 0.62], tone: "purple", name: "too short" },
+    ] }], [
+    ["k² = ω²/c² − (π/a)²", "This is what is left over.", point("k", "ω/c", "π/a")],
+    ["If ω/c is smaller than π/a, nothing is left", "Then k² would have to be less than zero, and no wave can run.", point("+too short", "π/a")],
+    ["ω₀ = π c/a", "At the limit the two are equal. So there is a lowest frequency.", "Set ω/c equal to π/a. What is ω?", point("π/a")],
     ["λ = 2π c/ω₀ = 2a", "This is the wave in open space that belongs to it. One swing takes the time 2π/ω₀, and in that time light goes 2π c/ω₀. Put in ω₀, and the π and the c cancel."],
     ["50 Hz: λ = 300,000 / 50 = 6000 km", "Light goes 300,000 km in a second. For the 50 Hz of the mains, the pipe would have to be half of that, 3000 km wide."],
   ], "In terms of waves: the longest wave that can get in has λ = 2a. Half of it just fits across the width. Every pipe is a filter that passes high frequencies and stops low ones."),
@@ -159,14 +255,26 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
   ], "The root is less than 1, and we divide by it. So the crests run at more than c!"),
   read("News needs a change",
     "Is relativity in trouble? No. A steady wave that has always been there carries no news. To send a message you must change something, make a bump.",
-    "And we saw in the lesson on beats that a bump moves at another speed. The ripples go at ω/k, but the lump goes at dω/dk: a small change in ω divided by the change in k that goes with it. So we need that slope for the pipe."),
-  work("How fast does the bump go?", ["Multiply the rule by c² and it says ω² = c² k² + ω₀². Make k larger by a little bit, dk."], [
-    ["ω² grows by 2ω dω", "The square of ω + dω is ω² + 2ω dω and a tiny rest, dω times dω, which we drop."],
-    ["c² k² grows by 2c² k dk", "In the same way. And ω₀² stays, for the pipe has not changed."],
-    ["2ω dω = 2c² k dk", "Both sides of the rule must grow alike."],
-    ["dω/dk = c² k/ω", "Divide by 2ω and by dk.", "What is dω/dk?"],
-    ["speed of the signal = c √(1 − (ω₀/ω)²)", "Put in k, which was ω/c times the root. One c and the ω cancel."],
-  ], "The root is less than 1. So the signal always goes at less than c."),
+    "And we saw in the lesson on beats that a bump moves at another speed. The ripples go at ω/k, but the lump goes at dω/dk: a small change in ω divided by the change in k that goes with it. So we need that slope for the pipe.",
+    { kind: "free", shows: "A bump in the pipe, now and a moment later", alt: "A bump made of ripples, twice: above now, below a moment later. A dotted outline goes over each bump. Two arrows show how far things have run to the right. The marked crest was in the middle of its bump. It has run farther than the bump, and now it is near the front.", parts: [
+      ...[0, 1].flatMap((later): Part[] => { const y = later ? -3.1 : 0, middle = 2.2 + 2.4 * later, crest = 2.2 + 3.75 * later, outline = `exp(-((x - ${middle}) / 1.55)^2)`; return [
+        { line: [[0, y], [9, y]], tone: "quiet", weight: "thin", name: "pipe" }, { curve: `${y} + ${outline}`, from: Math.max(0, middle - 3), to: middle + 3, dash: true, tone: "blue", weight: "normal", name: "bump" },
+        { curve: `${y} + ${outline} cos(2 pi (x - ${crest}))`, from: Math.max(0, middle - 3.2), to: middle + 3.2, tone: "orange", name: "ripples" }, { dot: [crest, y + Math.exp(-(((crest - middle) / 1.55) ** 2))], tone: "purple", size: 1.6, name: "crest" },
+      ]; }),
+      { arrow: [[2.2, -1.75], [4.6, -1.75]], tone: "blue", name: "bump" }, { text: "bump", at: [5.45, -1.75], tone: "blue", name: "bump" }, { arrow: [[2.2, -1.3], [5.95, -1.3]], tone: "purple", name: "crest" }, { text: "crest", at: [6.75, -1.27], tone: "purple", name: "crest" },
+      { text: "now", at: [6.3, 0.6], name: "now" }, { text: "a moment later", at: [1.45, -3.92], name: "later" },
+    ] },
+    "In the sketch the marked crest has run on, and the bump has stayed behind."),
+  work("How fast does the bump go?", ["Multiply the rule by c² and it says ω² = c² k² + ω₀². Make k larger by a little bit, dk. The dotted line in the sketch is light in the open, ω = c k.",
+    { kind: "curves", x: [0, 3.2], y: [0, 3.3], names: ["k", "ω"], curves: [{ of: "sqrt(1 + x^2)", name: "pipe", tone: "orange" }, { of: "x", name: "open", tone: "quiet", dash: true }], ticks: { y: [[1, "ω₀"]] }, slope: { at: 1.1, run: 0.8, labels: ["dk", "dω"] },
+      also: [{ text: "in the pipe", at: [0.95, 2.35], tone: "orange", name: "pipe" }, { text: "in the open", at: [2.45, 1.25], tone: "quiet", name: "open" }], rough: "The step dk is drawn much too large.",
+      alt: "The frequency ω against k. For a wave in the pipe the curve starts at ω₀, level, and bends upward. For light in the open it is a straight line through zero, below the curve, and the curve gets closer and closer to it. A small triangle on the curve shows a step dk to the right and the rise dω that goes with it. It is less steep than the straight line." }], [
+    ["ω² grows by 2ω dω", "The square of ω + dω is ω² + 2ω dω and a tiny rest, dω times dω, which we drop.", point("rise", "pipe")],
+    ["c² k² grows by 2c² k dk", "In the same way. And ω₀² stays, for the pipe has not changed.", point("run", "pipe")],
+    ["2ω dω = 2c² k dk", "Both sides of the rule must grow alike.", point("run", "rise")],
+    ["dω/dk = c² k/ω", "Divide by 2ω and by dk.", "What is dω/dk?", point("slope", "run", "rise")],
+    ["speed of the signal = c √(1 − (ω₀/ω)²)", "Put in k, which was ω/c times the root. One c and the ω cancel.", point("slope", "open")],
+  ], "The root is less than 1. So the signal always goes at less than c. In the sketch the curve is always less steep than the dotted line."),
   read("As if it had become heavy",
     "Look at the two speeds side by side. One is c divided by the root, the other is c times the same root. So if you multiply them, you get exactly c².",
     "You may have seen this before. The energy and momentum of a particle with mass obey the same equation, E² = p² c² + m² c⁴. E stands where ω stood, p where k stood, and the mass in the place of ω₀. And there, too, the ripples outrun light while the particle does not. Shut in a pipe, a radio wave behaves as if it had become heavy.",
@@ -187,28 +295,55 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
     ["To say something the friend must change the wave, and the change runs at the slower speed", "Right. An even wave that never changes tells nobody anything. Make a bump in it, and the bump goes at 0.8 c."],
   ]),
   read("Another way to see it",
-    "Is there a picture behind all this? Think of the wave as light zigzagging between the side walls. Let it make an angle θ with the pipe. Every bit of it moves at c, but on a slant.",
+    "Is there a picture behind all this? Think of the wave as light zigzagging between the side walls. The sketch shows the pipe from above. Let the light make an angle θ with the pipe. Every bit of it moves at c, but on a slant.",
+    { kind: "free", shows: "Light that zigzags along the pipe", alt: "The pipe from above, with its two side walls. Light runs along it to the right in a zigzag, from wall to wall, always at the same angle θ with the pipe.", parts: [
+      { ground: [[-0.6, 0], [14, 0]], name: "walls" }, { ground: [[14, 3], [-0.6, 3]], name: "walls" }, { text: "side wall", at: [8, 4.05], name: "walls" },
+      ...[0, 1, 2].map((i): Part => ({ arrow: i % 2 ? [[4 * i, 3], [4 * i + 4, 0]] : [[4 * i, 0], [4 * i + 4, 3]], tone: "orange", name: "light" })), { angle: [[4, 0], [0, 0], [4, 3]], label: "θ" },
+    ] },
     "In this picture both speeds must have a meaning. What goes at less than c, and what at more?"),
-  work("The two speeds in the zigzag", ["Take a slant where 5 m of the way bring you 4 m along the pipe and 3 m across it. That is a triangle with a right angle, since 4² + 3² = 5²."], [
-    ["While the light goes 5 m, it gets ahead by 4 m: 0.8 c", "The energy sits in the light. So this is the speed of the signal."],
-    ["For any angle: c cos θ", "The cosine is the side along the pipe divided by the slanted way, here 4/5."],
-    ["The crests are lines straight across the slanted way", "As with any wave. They stand like the front of a row of marchers."],
-    ["When the crest has gone 4 m on its way, the place where it touches the wall has moved 5 m: 1.25 c", "Draw it. The crest moves at a right angle to itself. So its own way is now one of the two short sides of the triangle, and the way along the wall is the long side. The place where they touch has to go farther in the same time.", "The crest hits the wall at a slant. Does the place where it touches run faster or slower than the crest itself?"],
-    ["For any angle: c/cos θ", "Along the wall you need the way of the crest divided by cos θ. These are the crests you see in the pipe."],
+  work("The two speeds in the zigzag", ["Take a slant where 5 m of the way bring you 4 m along the pipe and 3 m across it. That is a triangle with a right angle, since 4² + 3² = 5². The sketch shows one side wall from above, first with the light, and then with one of its crests.",
+    { kind: "pair", stacked: true, names: ["the light", "one of its crests"], alt: "Two pictures, one below the other, each with a side wall of the pipe along the bottom. Above: light goes 5 meters on a slant, at the angle θ with the wall. That is 4 meters along the wall and 3 meters across. Below: a crest, drawn as a line straight across the slanted way, at two moments. It moves 4 meters on its way, at the same angle θ. In that time the place where it touches the wall moves 5 meters along the wall.",
+      left: { kind: "free", shows: "The way of the light", points: { A: [0, 0], B: [4, 0], C: [4, 3] }, parts: [
+        { ground: [[-1.9, 0], [5.8, 0]], name: "wall" }, { arrow: "A C", tone: "orange", weight: "thick", label: "5 m", side: "above" }, { arrow: "A B", tone: "blue", weight: "thick", name: "4 m" }, { text: "4 m", at: [2.4, 0.5], tone: "blue", name: "4 m" }, { line: "B C", dash: true, tone: "gold", label: "3 m", side: "right" }, { angle: "B A C", name: "angle" }, { text: "θ", at: [1.32, 0.42], name: "angle" }, { angle: "A B C", name: "3 m" },
+      ] },
+      right: { kind: "free", shows: "The way of a crest", points: { A: [0, 0], D: [3.2, 2.4], E: [5, 0], F: [-1.8, 2.4] }, parts: [
+        { ground: [[-1.9, 0], [5.8, 0]], name: "wall" }, { line: "A F", tone: "purple", weight: "thick", name: "crest" }, { line: "E D", tone: "purple", weight: "thick", name: "crest" }, { text: "crest", at: [-1.95, 0.9], tone: "purple", name: "crest" },
+        { arrow: "A D", tone: "orange", label: "4 m", side: "above", name: "way" }, { arrow: "A E", tone: "blue", weight: "thick", name: "touch" }, { text: "5 m", at: [3, 0.5], tone: "blue", name: "touch" }, { angle: "E A D", label: "θ", name: "angle" }, { angle: "A D E", name: "crest" },
+      ] } }], [
+    ["While the light goes 5 m, it gets ahead by 4 m: 0.8 c", "The energy sits in the light. So this is the speed of the signal.", point("left.5 m", "left.4 m")],
+    ["For any angle: c cos θ", "The cosine is the side along the pipe divided by the slanted way, here 4/5.", point("left.angle", "left.4 m", "left.5 m")],
+    ["The crests are lines straight across the slanted way", "As with any wave. They stand like the front of a row of marchers.", point("right.crest", "right.way")],
+    ["When the crest has gone 4 m on its way, the place where it touches the wall has moved 5 m: 1.25 c", "Look at the lower sketch. The crest moves at a right angle to itself. So its own way is now one of the two short sides of the triangle, and the way along the wall is the long side. The place where they touch has to go farther in the same time.", "The crest hits the wall at a slant. Does the place where it touches run faster or slower than the crest itself?", point("right.way", "right.crest", "+right.touch")],
+    ["For any angle: c/cos θ", "Along the wall you need the way of the crest divided by cos θ. These are the crests you see in the pipe.", point("right.angle", "right.way", "right.touch")],
   ], "So the crests, being slanted, sweep along the wall at c/cos θ, like the point where a slanting water wave breaks along a beach. Nothing is carried along the wall at that speed."),
   read("A row of mirror images",
     "Which angle does the zigzag have? Put an aerial wire in the middle of the pipe, standing upright. Each wall acts as a mirror. In front of a metal plate a charge looks as if it had a partner of the opposite sign behind the plate, just as far away. With a wire it is the same: its image carries the opposite current.",
-    "The wall is half a width away, so the first image stands a whole width a from the wire. And each wall also mirrors the images behind the other wall, again with the sign turned around. So the pipe looks like an endless row of wires, a distance a apart, each one opposite to its neighbors.",
+    "The wall is half a width away, so the first image stands a whole width a from the wire. And each wall also mirrors the images behind the other wall, again with the sign turned around. So the pipe looks like an endless row of wires, a distance a apart, each one opposite to its neighbors. The sketch shows them from above, with the pipe running up the board.",
+    { kind: "free", shows: "The row of mirror images from above", alt: "The pipe from above, running up the board between two walls. In its middle stands the wire, and its current comes up toward you. To the right and to the left, behind the walls, stand its images in a row, all the same distance a apart. The nearest two have the opposite current, the next two the same current as the wire.", parts: [
+      { line: [[-1, -1.5], [1, -1.5], [1, 1.5], [-1, 1.5]], closed: true, fill: true, tone: "gold", weight: "none", name: "pipe" }, ...[-1, 1].map((x): Part => ({ line: [[x, -1.5], [x, 1.5]], weight: "thick", name: "walls" })),
+      ...[-4, -2, 0, 2, 4].map((x): Part => ({ dot: [x, 0], sign: x % 4 ? "into" : "out", tone: x ? "blue" : "orange", size: x ? 1 : 1.4, name: x ? "images" : "wire" })),
+      { text: "wire", at: [0, 0.62], tone: "orange", name: "wire" }, { text: "image", at: [2.35, 0.62], tone: "blue", name: "images" }, { text: "image", at: [-2.35, 0.62], tone: "blue", name: "images" }, { span: [[0, 0], [2, 0]], away: -26, label: "a", side: "below" }, { text: "wall", at: [1, 1.85], name: "walls" },
+    ] },
     "In which direction do they all help each other?"),
-  work("The angle of the zigzag", ["Look along a direction that makes the angle θ with the pipe. The row of wires stands straight across the pipe."], [
-    ["From one wire to the next the path differs by a sin θ", "Straight along the pipe all paths are equal. To the side, one wire is ahead of its neighbor. The distance a is the long side of a triangle, and the extra way is the side opposite θ."],
-    ["It must be half a wavelength: a sin θ = λ/2", "Half a wavelength turns the wave upside down. That is just what it takes to make up for the opposite sign. (One and a half would do it too. That belongs to one of the other patterns, which come later.)", "Two neighbors send opposite waves. How much farther must one of them go, so that they arrive in step?"],
+  work("The angle of the zigzag", ["Look along a direction that makes the angle θ with the pipe. The row of wires stands straight across the pipe. The sketch shows two neighbors, again with the pipe running up the board.",
+    { kind: "free", shows: "Two neighbors of the row", points: { P: [0, 0], Q: [2, 0], F: [2 * SINE * SINE, 2 * SINE * COSINE], O: [2, 1] }, parts: [
+      { line: [[-1.2, 0], [3.2, 0]], dash: true, tone: "quiet", name: "row" }, { line: [[2, 0], [2, 2.3]], dash: true, tone: "quiet", name: "angle" }, { text: "the pipe", at: [2.7, 2.1], tone: "quiet", name: "angle" },
+      ...[0, 2].map((x): Part => ({ arrow: [[x, 0], [x + 4.2 * SINE, 4.2 * COSINE]], tone: "blue", weight: "thin", name: "ways" })),
+      { line: "P F", tone: "orange", weight: "thick", label: "a sin θ", side: "left", name: "extra" }, { line: "Q F", dash: true, tone: "purple", name: "square" }, { angle: "P F Q", tone: "purple", name: "square" },
+      { angle: ["O", "Q", [2 + SINE, COSINE]], label: "θ", name: "angle" }, { angle: "P Q F", label: "θ", name: "angle" }, { span: "P Q", away: -22, label: "a", side: "below", name: "gap" },
+      { dot: "P", sign: "out", tone: "orange", name: "wires" }, { dot: "Q", sign: "into", tone: "blue", name: "wires" },
+    ],
+      alt: "Two neighboring wires of the row, a distance a apart. The current of the left one comes toward you, that of the right one goes away from you. From each a way leads to the upper right, at the angle θ with the pipe. A line from the right wire, square across to the way of the left one, cuts off its extra piece. Row, square line and extra piece make a small triangle with a right angle. Its long side is a, and the extra piece is a sin θ." }], [
+    ["From one wire to the next the path differs by a sin θ", "Straight along the pipe all paths are equal. To the side, one wire is ahead of its neighbor. The distance a is the long side of a triangle, and the extra way is the side opposite θ.", point("extra", "gap", "angle", "square")],
+    ["It must be half a wavelength: a sin θ = λ/2", "Half a wavelength turns the wave upside down. That is just what it takes to make up for the opposite sign. (One and a half would do it too. That belongs to one of the other patterns, which come later.)", "Two neighbors send opposite waves. How much farther must one of them go, so that they arrive in step?", point("extra", "wires")],
     ["sin θ = λ/(2a)", "Divide by a. Then every wire of the row helps its neighbor, and so all of them do."],
     ["λ/(2a) = ω₀/ω", "λ is 2π c/ω, and half of it over a is π c/(a ω). And π c/a is ω₀. So this is our old rule in new clothes."],
     ["cos θ = √(1 − (ω₀/ω)²)", "The squares of sine and cosine add up to 1."],
   ], "So cos θ is the root we know, and c cos θ and c/cos θ are just the two speeds we found."),
   read("Short waves, long waves",
-    "Read the angle off the rule sin θ = λ/(2a). For short waves the angle is small, and the wave runs nearly straight. Longer waves zigzag more steeply.",
+    "Read the angle off the rule sin θ = λ/(2a). For short waves the angle is small, and the wave runs nearly straight. Longer waves zigzag more steeply. You see both in the sketch, for a wave half as long as the pipe is wide, and for one 1.8 times as long.",
+    { kind: "pair", stacked: true, names: ["λ = 0.5 a", "λ = 1.8 a"], alt: "The pipe from above, twice. Above, for a short wave, the light crosses the pipe only once on this stretch, at about 14 degrees to the pipe. Below, for a long wave, it bounces from wall to wall eight times on the same stretch, at 64 degrees.",
+      left: { kind: "free", shows: "A short wave, with a small angle", parts: zigzag(0.25) }, right: { kind: "free", shows: "A long wave, with a large angle", parts: zigzag(0.9) } },
     "At λ = 2a the sine is 1 and the angle is 90°. The wave goes straight across, back and forth, and never gets ahead. For longer waves there is no such direction at all, for no sine is larger than 1, and the row of wires cancels itself."),
   number("Waves of 4 cm run in a pipe that is 4 cm wide. What angle do the zigzag waves make with the pipe, in degrees?", 30, "°", "sin θ = λ/(2a).", "4 ÷ 8 = 0.5, and the angle with this sine is 30°. The signal goes at cos 30° = 0.87 of light speed."),
   read("What the pipe delivers",
@@ -245,10 +380,20 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
     "Cut a thin slot along the middle of the wide side. The currents in the wall run along the slot there and not across it. So the slot does not cut them, and it does little harm. Slide a small probe with a detector along it."),
   read("Sending the wave one way",
     "How do you get the waves in? With a short bare wire that sticks up into the pipe, along the electric field, like a tiny aerial. It sends waves both ways, but you want them all to go forward. So close the pipe behind it with a metal plate, about a quarter of a wavelength away.",
-    "Follow the wave that runs back. It goes a quarter there and a quarter back, so it is half a wave late. The plate is a short circuit, and from that the echo comes back upside down, which is as good as another half. That makes a whole wave. So when it passes the wire again it is just right to help the wave going forward."),
+    { kind: "free", shows: "The start of the pipe, cut open", alt: "The start of the pipe, cut open along its length. At the left a metal plate closes it. A quarter of a wavelength in front of the plate a short wire sticks up from the floor. One wave runs from the wire straight to the right. The other one runs left to the plate and back again past the wire.", parts: [
+      { ground: [[0, 0], [8.4, 0]], name: "walls" }, { ground: [[8.4, 2.4], [0, 2.4]], name: "walls" }, { line: [[0, 0], [0, 2.4]], weight: "thick", tone: "ink", name: "plate" }, { text: "plate", at: [0.25, 3.1], name: "plate" },
+      { arrow: [[1.75, 1.45], [0.1, 1.45], [0.1, 0.75], [7.9, 0.75]], tone: "blue", name: "back" }, { arrow: [[2.2, 1.6], [7.9, 1.6]], tone: "orange", name: "forward" },
+      { line: [[2, 0], [2, 1.25]], weight: "thick", tone: "gold", name: "wire" }, { text: "wire", at: [2, 3.1], tone: "gold", name: "wire" }, { line: [[2, 1.35], [2, 2.75]], dash: true, tone: "quiet", name: "wire" }, { span: [[0, 0], [2, 0]], away: -26, label: "¼ wave", side: "below", name: "quarter" },
+    ] },
+    "Follow the wave that runs back, blue in the sketch. It goes a quarter there and a quarter back, so it is half a wave late. The plate is a short circuit, and from that the echo comes back upside down, which is as good as another half. That makes a whole wave. So when it passes the wire again it is just right to help the wave going forward."),
   read("A ruler for the wave",
     "Let the pipe end in a long wedge of something that soaks up the waves, so that nothing comes back. In such a running wave every place gets the full swing, one after the other, and the detector reads the same everywhere.",
-    "Now take the wedge out and close the far end with a metal plate. The echo makes a standing wave, and the detector finds zeros, one after each half of the distance from crest to crest. So you can measure that distance, call it g, with a ruler."),
+    "Now take the wedge out and close the far end with a metal plate. The echo makes a standing wave, and the detector finds zeros (the purple dots), one after each half of the distance from crest to crest. So you can measure that distance, call it g, with a ruler.",
+    { kind: "free", shows: "The swing of the field in front of a plate", alt: "The pipe from the side, closed by a plate at the right end. In it is a standing wave: the field swings between two curves that cross at the plate and at three more places, equally far apart. There the field is always zero. Two of them are half of g apart. Above the pipe a small detector can slide along.", parts: [
+      { ground: [[-0.4, -1.3], [7.5, -1.3]], name: "walls" }, { ground: [[7.5, 1.3], [-0.4, 1.3]], name: "walls" }, { line: [[7.5, -1.3], [7.5, 1.3]], weight: "thick", name: "plate" }, { text: "plate", at: [7.3, 1.95], name: "plate" },
+      { curve: "sin(pi (7.5 - x) / 2.5)", from: 0, to: 7.5, tone: "orange", name: "swing" }, { curve: "-sin(pi (7.5 - x) / 2.5)", from: 0, to: 7.5, tone: "orange", dash: true, name: "swing" }, ...[0, 2.5, 5, 7.5].map((x): Part => ({ dot: [x, 0], tone: "purple", size: 1.4, name: "zeros" })),
+      { line: [[2.5, -1.75], [2.5, 0]], dash: true, tone: "purple", name: "half" }, { line: [[5, -1.75], [5, 0]], dash: true, tone: "purple", name: "half" }, { span: [[2.5, -1.8], [5, -1.8]], label: "½ g", side: "below", tone: "purple", name: "half" }, { thing: "detector", at: [1.25, 2.05], size: 0.75, turn: -90, name: "detector" }, { text: "detector", at: [2.75, 2.05], tone: "purple", name: "detector" },
+    ] }),
   work("From the ruler to the open wave", ["Let λ be the wavelength the same radio wave would have in the open. Our rule ties it to g and to the width a."], [
     ["(π/a)² + k² = ω²/c²", "The rule. We write all three terms as 2π divided by some length."],
     ["π/a = 2π/(2a) and k = 2π/g", "In the first we multiply above and below by 2. The second is what k means."],
@@ -261,34 +406,58 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
   read("Plumbing",
     "Pipes for waves have to be joined, like water pipes. They end in flat rims called flanges that are bolted together. But strong currents run in the inner skin of the walls. At a bad joint they are cut, and part of the wave turns back or leaks out.",
     "Bends and twists are allowed if they are gentle, over a few wavelengths. A sharp corner sends an echo back, though with care you can add a second echo that cancels the first."),
-  work("A gap that acts like a wall", ["For the joint there is a clever cure. Leave a narrow gap at the joint, and let it lead to a groove in the rim. Make the way from the pipe to the closed bottom of the groove half a wavelength long. Now follow the wave in the groove, from the bottom back to the pipe."], [
-    ["At the bottom: no voltage across the groove, a large current", "The bottom is metal, a short circuit."],
-    ["A quarter wavelength back: a large voltage, and no current", "You saw it in the graph of the 75 Ω cable. With a short circuit at the end, the swing of the voltage is largest a quarter wavelength away. The current does the opposite."],
-    ["Half a wavelength back: a short circuit again", "We saw on the cable that a short circuit repeats itself after half a wavelength.", "And another quarter farther? Think of the zeros in the graph."],
-    ["There sits the joint", "So the bottom of the groove acts as a short circuit right at the joint, as if the wall were whole. The currents of the pipe can cross."],
-    ["Metal touches metal at the quarter", "The place where metal touches metal is halfway, where no current flows. So a bad contact does no harm."],
+  work("A gap that acts like a wall", ["For the joint there is a clever cure. Leave a narrow gap at the joint, and let it lead to a groove in the rim. Make the way from the pipe to the closed bottom of the groove half a wavelength long. The sketch cuts through the two rims, just above the inside of the pipe. Now follow the wave in the groove, from the bottom back to the pipe.",
+    { kind: "free", shows: "The joint, cut open", alt: "The rims of two pipes, cut open, with the inside of the pipe below them. Between the rims a narrow gap leads up from the pipe, a quarter of a wavelength. There it opens into a groove in the right rim, which goes on for another quarter and is closed at its end by metal. Above the groove the two rims touch.", rough: "The gap and the groove are drawn much too wide.", parts: [
+      { line: [[-2.2, 0], [0, 0], [0, 3.7], [-2.2, 3.7]], closed: true, fill: true, tone: "blue", name: "rims" }, { line: [[0.4, 0], [3.9, 0], [3.9, 3.7], [0, 3.7], [0, 2.6], [2.4, 2.6], [2.4, 2.2], [0.4, 2.2]], closed: true, fill: true, tone: "blue", name: "rims" },
+      { line: [[0, 2.65], [0, 3.7]], tone: "gold", weight: "thick", name: "touch" }, { text: "metal touches\nmetal here", at: [-1.1, 4.45], tone: "gold", name: "touch" }, { line: [[2.4, 2.4], [0.2, 2.4]], dash: true, tone: "ink", name: "way" }, { line: [[0.2, 2.4], [0.2, 0]], dash: true, tone: "ink", name: "way on" },
+      { dot: [2.4, 2.4], tone: "orange", size: 1.8, name: "bottom" }, { text: "bottom", at: [2.6, 3.1], tone: "orange", name: "bottom" }, { dot: [0.2, 2.4], tone: "purple", size: 1.8, name: "quarter" }, { dot: [0.2, 0], tone: "orange", size: 1.8, name: "joint" }, { text: "joint", at: [0.2, -0.6], tone: "orange", name: "joint" },
+      { text: "¼", at: [1.3, 1.75], name: "way" }, { text: "¼", at: [-0.4, 1.15], name: "way on" }, { text: "inside of the pipe", at: [2.6, -0.6], tone: "quiet", name: "inside" },
+    ] }], [
+    ["At the bottom: no voltage across the groove, a large current", "The bottom is metal, a short circuit.", point("bottom")],
+    ["A quarter wavelength back: a large voltage, and no current", "You saw it in the graph of the 75 Ω cable. With a short circuit at the end, the swing of the voltage is largest a quarter wavelength away. The current does the opposite.", point("+quarter", "way")],
+    ["Half a wavelength back: a short circuit again", "We saw on the cable that a short circuit repeats itself after half a wavelength.", "And another quarter farther? Think of the zeros in the graph.", point("way", "way on", "quarter")],
+    ["There sits the joint", "So the bottom of the groove acts as a short circuit right at the joint, as if the wall were whole. The currents of the pipe can cross.", point("+joint")],
+    ["Metal touches metal at the quarter", "The place where metal touches metal is halfway, where no current flows. So a bad contact does no harm.", point("touch", "quarter")],
   ], "The gap is open, and to the wave it is closed."),
   read("One way only",
     "Lay a second pipe beside the first and join them by two small holes, a quarter of a wavelength apart. A little of the wave leaks through each hole. In the second pipe it can run both ways.",
     "So in each direction there are two bits, one from each hole. Do they help each other or cancel? We only have to count how far each has gone."),
-  work("Count the quarters", ["The main wave runs to the right and passes the first hole, then the second. Measure all ways from the first hole, in wavelengths of the wave in the pipe."], [
-    ["To the right, through the first hole: ¼ to the second hole", "It goes through at once, and then runs a quarter in the second pipe."],
-    ["To the right, through the second hole: ¼ to the second hole", "It runs a quarter in the main pipe, and then goes through."],
-    ["Equally far, so they add", "Going the same way as the main wave, the two bits arrive in step."],
-    ["To the left, through the first hole: 0", "It goes through and is already at the first hole."],
-    ["To the left, through the second hole: ¼ + ¼ = ½", "It has gone a quarter farther to get there, and has to go a quarter back.", "Now the bit that goes through the second hole and turns back. How far has it gone when it is at the first hole again?"],
-    ["Half a wavelength apart, so they cancel", "One is up where the other is down."],
+  work("Count the quarters", ["The main wave runs to the right and passes the first hole, then the second. Measure all ways from the first hole, in wavelengths of the wave in the pipe.",
+    { kind: "free", shows: "Two pipes with two holes", alt: "Two pipes, one above the other, with two holes in the wall between them, a quarter of a wavelength apart. The main wave runs to the right in the lower pipe. Into the upper pipe lead four ways: two that go on to the right, one through each hole, and two that turn back to the left, one through each hole.", parts: [
+      { ground: [[-3, 0], [6, 0]], name: "walls" }, { ground: [[6, 4.4], [-3, 4.4]], name: "walls" }, ...([[-3, -0.35], [0.35, 2.65], [3.35, 6]] as const).map(([from, to]): Part => ({ line: [[from, 1.8], [to, 1.8]], weight: "thick", name: "walls" })),
+      { arrow: [[-2.8, 0.9], [-0.9, 0.9]], weight: "thick", name: "main" }, { text: "main wave", at: [-1.75, 0.42], name: "main" }, { text: "second pipe", at: [4.65, 3.95], tone: "quiet", name: "walls" },
+      { arrow: [[-0.12, 0.9], [-0.12, 2.35], [2.75, 2.35]], tone: "orange", name: "one" }, { arrow: [[0.05, 0.9], [3, 0.9], [3, 2.35], [5.8, 2.35]], tone: "blue", name: "two" },
+      { arrow: [[-0.12, 0.9], [-0.12, 2.95], [-2.8, 2.95]], tone: "gold", name: "three" }, { arrow: [[0.05, 0.5], [3.17, 0.5], [3.17, 3.5], [-2.8, 3.5]], tone: "purple", name: "four" },
+      { span: [[0, 0], [3, 0]], away: -26, label: "¼", side: "below", name: "quarter" }, { text: "first hole", at: [-0.6, -1.3], name: "quarter" }, { text: "second hole", at: [3.95, -1.3], name: "quarter" },
+    ] }], [
+    ["To the right, through the first hole: ¼ to the second hole", "It goes through at once, and then runs a quarter in the second pipe.", point("+one", "quarter")],
+    ["To the right, through the second hole: ¼ to the second hole", "It runs a quarter in the main pipe, and then goes through.", point("+two", "quarter")],
+    ["Equally far, so they add", "Going the same way as the main wave, the two bits arrive in step.", point("one", "two")],
+    ["To the left, through the first hole: 0", "It goes through and is already at the first hole.", point("+three")],
+    ["To the left, through the second hole: ¼ + ¼ = ½", "It has gone a quarter farther to get there, and has to go a quarter back.", "Now the bit that goes through the second hole and turns back. How far has it gone when it is at the first hole again?", point("+four", "quarter")],
+    ["Half a wavelength apart, so they cancel", "One is up where the other is down.", point("three", "four")],
   ], "This is a directional coupler. The second pipe picks up a sample of what runs forward, and nothing of what runs backward."),
   read("Listening to the echo",
     "What is it good for? With it you can listen to the echo alone, while the strong wave goes past.",
     "The strong wave runs to the right, so in the second pipe you find it only at the right end. Put your detector at the left end. There its two bits cancel. But an echo in the main pipe runs to the left. For the echo the left is the way forward, so its two bits add just there. So you can measure how well a pipe is matched while it is working."),
   graph("A quarter there, a quarter back", "Change the distance between the holes.", "coupler", "The wave running the same way does not care. The backward one vanishes when the wavelength in the pipe is four times the distance between the holes, and stays weak a little to both sides. (For holes far apart there is a second such place, at a third of that wavelength.) With more holes you can keep it weak over a wider range."),
   read("A joint with four arms",
-    "Another joint has four arms: a straight pipe with one arm on its side and one on its top. A wave entering by the side arm splits evenly into the two ends of the straight pipe. Nothing goes up the top arm. Why not?",
-    "In the top arm the field would have to point along the straight pipe, toward its left end or toward its right end. But the pattern that comes in from the side is the same on the left and on the right. It gives no reason for the one or the other. So the top arm accepts only the difference of the two sides, and equal minus equal is nothing. Radar uses such joints to compare two signals."),
+    "Another joint has four arms: a straight pipe with one arm on its side and one on its top. A wave entering by the side arm splits evenly into the two ends of the straight pipe, as the blue arrows show. Nothing goes up the top arm. Why not?",
+    { kind: "free", shows: "A joint with four arms", alt: "A joint of pipes in space. A straight pipe lies from left to right. In its middle a side arm comes toward you, and a top arm stands on it. A wave comes in through the side arm and goes on to the left and to the right. Its field points up in the side arm and in both ends. In the top arm a field would have to lie flat, along the straight pipe.", view: { turn: 24, lift: 27 }, parts: [
+      ...([[[-3, 0, 0.8], [3, 0, 0.8], [3, 1.6, 0.8], [-3, 1.6, 0.8]], [[-3, 0, 0], [3, 0, 0], [3, 0, 0.8], [-3, 0, 0.8]]] as Space[][]).map((face): Part => ({ line: face, closed: true, fill: true, tone: "quiet", weight: "thin", name: "straight" })), { line: [[3, 0, 0], [3, 1.6, 0], [3, 1.6, 0.8], [3, 0, 0.8]], closed: true, fill: true, tone: "gold", weight: "thin", name: "straight" },
+      ...([[[-0.8, -2.4, 0.8], [0.8, -2.4, 0.8], [0.8, 0, 0.8], [-0.8, 0, 0.8]], [[0.8, -2.4, 0], [0.8, 0, 0], [0.8, 0, 0.8], [0.8, -2.4, 0.8]]] as Space[][]).map((face): Part => ({ line: face, closed: true, fill: true, tone: "quiet", weight: "thin", name: "side arm" })), { line: [[-0.8, -2.4, 0], [0.8, -2.4, 0], [0.8, -2.4, 0.8], [-0.8, -2.4, 0.8]], closed: true, fill: true, tone: "gold", weight: "thin", name: "side arm" },
+      ...([[[-0.4, 0, 0.8], [0.4, 0, 0.8], [0.4, 0, 2.6], [-0.4, 0, 2.6]], [[0.4, 0, 0.8], [0.4, 1.6, 0.8], [0.4, 1.6, 2.6], [0.4, 0, 2.6]]] as Space[][]).map((face): Part => ({ line: face, closed: true, fill: true, tone: "quiet", weight: "thin", name: "top arm" })), { line: [[-0.4, 0, 2.6], [0.4, 0, 2.6], [0.4, 1.6, 2.6], [-0.4, 1.6, 2.6]], closed: true, fill: true, tone: "gold", weight: "thin", name: "top arm" },
+      { arrow: [[0, -2.1, 0.8], [0, -0.35, 0.8]], tone: "blue", name: "wave" }, { arrow: [[0.9, 0.6, 0.8], [2.8, 0.6, 0.8]], tone: "blue", name: "wave" }, { arrow: [[-0.9, 0.6, 0.8], [-2.8, 0.6, 0.8]], tone: "blue", name: "wave" },
+      { arrow: [[-0.35, -2.4, 0.02], [-0.35, -2.4, 0.78]], tone: "orange", name: "E" }, { arrow: [[3, 0.8, 0.02], [3, 0.8, 0.78]], tone: "orange", name: "E" }, { text: "E", at: [0.3, -2.4, 0.4], tone: "orange", name: "E" },
+      { arrow: [[-0.75, 0.8, 2.95], [0.75, 0.8, 2.95]], both: true, tone: "purple", name: "flat" }, { text: "top arm", at: [-1.75, 0.8, 2.1], name: "top arm" }, { text: "side arm", at: [1.85, -2.4, 0.3], name: "side arm" }, { text: "straight pipe", at: [2.35, 1.6, 1.35], name: "straight" },
+    ] },
+    "In the top arm the field would have to point along the straight pipe, like the purple arrow, toward its left end or toward its right end. But the pattern that comes in from the side is the same on the left and on the right. It gives no reason for the one or the other. So the top arm accepts only the difference of the two sides, and equal minus equal is nothing. Radar uses such joints to compare two signals."),
   read("Other patterns",
     "Half a sine across the pipe was the simplest fit. A full sine fits too, with the field up on the left and down on the right. It is zero at both walls and in the middle.",
     "Or turn the pattern on its side, with the field from wall to wall. Then it must be zero at the floor and at the ceiling, and the height b takes the place of the width.",
+    { kind: "pair", names: ["a full sine", "on its side"], alt: "Two pictures of the opening of the pipe. Left: the arrows of the field point up in the left half and down in the right half. They are longest a quarter of the way in from each side wall, and there are none at the walls and in the middle. Right: the arrows lie level, from wall to wall. The one at half the height is longest, those near the floor and the ceiling are short.",
+      left: { kind: "free", shows: "A full sine across the opening", parts: [opening(4, 2.2), ...upright([0.35, 1, 1.65, 2.35, 3, 3.65], 1.1, (x) => 1.8 * Math.sin((Math.PI * x) / 2))] },
+      right: { kind: "free", shows: "The pattern on its side", parts: [opening(4, 2.2), ...[0.3, 0.7, 1.1, 1.5, 1.9].map((y): Part => ({ arrow: [[2 - 1.7 * Math.sin((Math.PI * y) / 2.2), y], [2 + 1.7 * Math.sin((Math.PI * y) / 2.2), y]], tone: "orange", weight: "thin", name: "E" }))] } },
     "In general you need two whole numbers, m across and n up, not both zero. They count the half waves that fit, just as on a drum with corners. These are the modes of the pipe, and each has a limit of its own."),
   work("The limit of each pattern", ["We need the rule for m half waves across and n half waves up."], [
     ["(mπ/a)² + (nπ/b)² + k² = ω²/c²", "With m half waves across, the angle grows by mπ on the way a, so the bend brings (mπ/a)². Upward it is the same with n and b. That is no longer zero."],
@@ -304,6 +473,9 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
   read("Why not both across?",
     "In open space both fields of a light wave lie fully across its direction. A hollow pipe has no wave with both fields fully across. Why not?",
     "The magnetic lines would then lie flat across the pipe, in closed loops, for they never end. By the fourth law something must pass through each loop: a current in an inner wire, or a changing electric field that points along the pipe. The hollow pipe has no wire. And an electric field along the pipe is just what such a wave must not have.",
+    { kind: "pair", names: ["a cable", "a hollow pipe"], alt: "Two pictures, both seen from the end. Left: a cable. A closed line of B runs around the wire in the middle, and the current in the wire passes through it. Right: a hollow pipe. A closed line of B lies in the opening, and a question mark stands inside it, for there is nothing that passes through.",
+      left: { kind: "free", shows: "A cable from its end", parts: [{ circle: [0, 0], r: 1.9, weight: "thick", name: "tube" }, { arc: [0, 0], r: 1.1, from: -60, to: 285, tip: true, tone: "blue", name: "B" }, { text: "B", at: [0, 1.48], tone: "blue", name: "B" }, { dot: [0, 0], sign: "out", tone: "orange", size: 1.3, name: "wire" }] },
+      right: { kind: "free", shows: "A hollow pipe from its end", parts: [{ line: [[-1.9, -1.5], [1.9, -1.5], [1.9, 1.5], [-1.9, 1.5]], closed: true, weight: "thick", name: "walls" }, { arc: [0, 0], r: 1.1, from: -60, to: 285, tip: true, tone: "blue", name: "B" }, { text: "B", at: [-1.45, 0.95], tone: "blue", name: "B" }, { text: "?", at: [0, 0], tone: "orange", name: "nothing" }] } },
     "With two conductors, as in the cable, it can be done, for there the loops go around the inner wire. And such a wave has no limit."),
   read("One pattern at a time",
     "Too many modes are a nuisance, because they run at different speeds and blur the signal. So people pick a frequency above the first limit and below the second.",
@@ -313,6 +485,10 @@ export const LESSON = lesson("waveguides", "Waves in pipes", "Can you send radio
   read("The pipe that carries the internet",
     "Does the pipe have to be metal? No. All it takes is walls that send the wave back.",
     "In a glass fiber the wave zigzags in a thin core and is turned back at its edge, because the glass around it carries light a little faster. This is the total reflection we met with light. A ray that goes from slower to faster glass is bent toward the edge. If it comes in on a long enough slant, there is no direction left on the other side for it to go, and all of it turns back.",
+    { kind: "free", shows: "A glass fiber, cut open along its length", alt: "A glass fiber, cut open along its length. A thin core lies in the middle of the outer glass. The light zigzags along the core at a small angle and turns back at its edge each time. At the right end the core stands out a little from the outer glass.", rough: "The core is drawn much too thick, and the angle too large.", parts: [
+      { line: [[0, -1.5], [7.6, -1.5], [7.6, 1.5], [0, 1.5]], closed: true, fill: true, tone: "blue", weight: "thin", name: "outer glass" }, { line: [[0, -0.5], [8.3, -0.5], [8.3, 0.5], [0, 0.5]], closed: true, fill: true, tone: "gold", name: "core" },
+      { arrow: [[0, -0.5], [2.75, 0.5], [5.5, -0.5], [8.05, 0.43]], tone: "orange", weight: "thick", name: "light" }, { text: "outer glass", at: [3.8, 1.02], tone: "blue", name: "outer glass" }, { text: "core", at: [9, 0], tone: "gold", name: "core" },
+    ] },
     "The field reaches a little into the outer glass and fades there, just as in a pipe below its limit."),
   read("One mode for fifteen kilometers",
     "The core of a long-distance fiber is about 8 thousandths of a millimeter wide, made so that only one pattern fits. Several would arrive one after the other, and the short flashes that make up a message would run into each other.",

@@ -69,14 +69,14 @@ export const THINGS: Record<Thing, ThingArt> = {
   jet: { color: "orange.fill", middle: [0, 0], half: [1, 0.5], layers: [{ d: "M1 0Q.6 .12 .3 .13L-.62 .62L-.86 .6L-.42 .12L-.7 .1L-.95 .26H-1L-.9 0L-1 -.26H-.95L-.7 -.1L-.42 -.12L-.86 -.6L-.62 -.62L.3 -.13Q.6 -.12 1 0Z", fill: "main" }] },
   rocket: {
     color: "blue.fill", middle: [0, 0.7], half: [0.3, 0.75],
-    layers: [{ d: "M-.2 .06L-.42 -.12V.22L-.2 .5ZM.2 .06L.42 -.12V.22L.2 .5Z", fill: "dark" }, { d: "M-.22 0V.86Q-.2 1.24 0 1.5Q.2 1.24 .22 .86V0Z", fill: "main" }, { c: [0, 0.86, 0.11], fill: "light" }],
+    layers: [{ d: "M-.2 .06L-.42 -.12V.22L-.2 .5ZM.2 .06L.42 -.12V.22L.2 .5Z", fill: "person" }, { d: "M-.22 0V.86Q-.2 1.24 0 1.5Q.2 1.24 .22 .86V0Z", fill: "main" }, { c: [0, 0.86, 0.11], fill: "light" }],
   },
   train: {
     color: "green.fill", middle: [0, 0.55], half: [1, 0.5],
     layers: [{ d: "M-1 .18V.92Q-1 1 -.92 1H.46Q.84 .98 1 .42V.18Z", fill: "main" }, { d: "M-.86 .58H-.5V.84H-.86ZM-.36 .58H0V.84H-.36ZM.14 .58H.78Q.68 .82 .44 .84H.14Z", fill: "light" }, ...wheel(-0.62, 0.16, 0.16), ...wheel(-0.16, 0.16, 0.16), ...wheel(0.6, 0.16, 0.16)],
   },
   balloon: { color: "orange.fill", middle: [0, 0], half: [0.42, 0.5], layers: [{ d: "M0 -.5L-.08 -.62H.08Z", fill: "main" }, { d: "M0 .5C.3 .5 .42 .28 .42 .06C.42 -.2 .16 -.44 0 -.52C-.16 -.44 -.42 -.2 -.42 .06C-.42 .28 -.3 .5 0 .5Z", fill: "main" }] },
-  sun: { color: "gold.fill", middle: [0, 0], half: [0.5, 0.5], layers: [{ d: SUN_RAYS, fill: "main" }, { c: [0, 0, 0.47], fill: "main" }] },
+  sun: { color: "gold.fill", middle: [0, 0], half: [0.7, 0.7], layers: [{ d: SUN_RAYS, fill: "main" }, { c: [0, 0, 0.47], fill: "main" }] },
   planet: { color: "blue.fill", middle: [0, 0], half: [0.5, 0.5], layers: [{ c: [0, 0, 0.5], fill: "main" }, { d: "M-.44 .23Q-.1 .3 0 .1Q.14 -.06 -.08 -.14Q-.24 -.2 -.2 -.42Q-.5 -.26 -.5 0Q-.5 .13 -.44 .23ZM.2 .45Q.42 .36 .49 .08Q.3 .04 .22 .18Q.1 .3 .2 .45Z", fill: "green.fill" }] },
   moon: { color: "quiet.fill", middle: [0, 0], half: [0.5, 0.5], layers: [{ c: [0, 0, 0.5], fill: "main" }, { c: [-0.16, 0.14, 0.12], fill: "quiet.soft" }, { c: [0.18, -0.12, 0.09], fill: "quiet.soft" }] },
   lamp: { color: "gold.fill", middle: [0, 0], half: [0.36, 0.45], layers: [{ d: "M-.15 -.28H.15V-.5Q.15 -.56 .09 -.56H-.09Q-.15 -.56 -.15 -.5Z", fill: "quiet.fill" }, { d: "M-.15 -.28Q-.17 -.16 -.28 -.06C-.5 .2 -.3 .52 0 .52C.3 .52 .5 .2 .28 -.06Q.17 -.16 .15 -.28Z", fill: "main" }] },

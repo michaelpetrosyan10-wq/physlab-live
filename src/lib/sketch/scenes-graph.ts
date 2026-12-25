@@ -11,7 +11,7 @@ const W = 10;
 /** Two arrows with a name each, for a graph. */
 const axis = (zero: V, right: number, up: number, [x, y]: readonly [string?, string?] = [], low: V = zero): Piece[] => [
   { arrow: [[low[0], zero[1]], [right, zero[1]]], weight: "thin", paint: { w: 2.4 }, name: "axes" }, { arrow: [[zero[0], low[1]], [zero[0], up]], weight: "thin", paint: { w: 2.4 }, name: "axes" },
-  ...(x ? ([{ line: [[right * 0.42, Math.min(low[1], zero[1])], [right, Math.min(low[1], zero[1])]], weight: "none", label: x, side: "below", z: 0.92, name: "axes" }] as Piece[]) : []),
+  ...(x ? ([{ line: [[zero[0] + (right - zero[0]) * 0.42, Math.min(low[1], zero[1])], [right, Math.min(low[1], zero[1])]], weight: "none", label: x, side: "below", z: 0.92, name: "axes", ...(low[1] < zero[1] && { axisTip: [right, zero[1]] }) }] as Piece[]) : []),
   ...(y ? ([{ hang: [zero[0], up], label: y, side: "right", away: 4, z: 0.92, name: "axes" }] as Piece[]) : []),
 ];
 
@@ -71,8 +71,10 @@ export function curves(p: Of<"curves">): Scene {
     }
   }
   pieces.push(...axis(zero, x1 + (x1 - x0) * 0.03, y1 + (y1 - y0) * 0.05, p.names, [x0, y0]));
-  p.ticks?.x?.forEach(([x, label]) => pieces.push({ line: [[x, zero[1] - (y1 - y0) * 0.018], [x, zero[1] + (y1 - y0) * 0.018]], paint: { w: 2.2 }, name: "axes" }, { hang: [x, Math.min(zero[1], zero[1])], label, side: "below", away: 5, z: 0.86, name: "axes" }));
-  p.ticks?.y?.forEach(([y, label]) => pieces.push({ line: [[zero[0] - (x1 - x0) * 0.012, y], [zero[0] + (x1 - x0) * 0.012, y]], paint: { w: 2.2 }, name: "axes" }, { hang: [zero[0], y], label, side: "left", away: 5, z: 0.86, name: "axes" }));
+  // A comma parts two names.
+  const tick = (label: string) => `axes, tick ${label.replace(/,/g, "")}`;
+  p.ticks?.x?.forEach(([x, label]) => pieces.push({ line: [[x, zero[1] - (y1 - y0) * 0.018], [x, zero[1] + (y1 - y0) * 0.018]], paint: { w: 2.2 }, name: tick(label) }, { hang: [x, Math.min(zero[1], zero[1])], label, side: "below", away: 5, z: 0.86, name: tick(label) }));
+  p.ticks?.y?.forEach(([y, label]) => pieces.push({ line: [[zero[0] - (x1 - x0) * 0.012, y], [zero[0] + (x1 - x0) * 0.012, y]], paint: { w: 2.2 }, name: tick(label) }, { hang: [zero[0], y], label, side: "left", away: 5, z: 0.86, name: tick(label) }));
   p.levels?.forEach(({ y, label, name, tone = "purple", from = x0, to = x1 }) => {
     pieces.push({ line: [[from, y], [to, y]], tone, dash: true, label, name: name ?? label ?? "level" });
     said.push(`A level line${label ? `, ${spoken(label)},` : ""} runs at ${num(y, 2)}.`);
@@ -128,6 +130,7 @@ export function bars(p: Of<"bars">): Scene {
   const problems = [
     ...(p.values.some((v) => v < 0) ? ["a bar cannot be shorter than nothing"] : []),
     ...(p.names && p.names.length !== n ? [`there are ${n} bars but ${p.names.length} names`] : []),
+    ...(p.tones && p.tones.length !== n ? [`there are ${n} bars but ${p.tones.length} colors`] : []),
     ...(labels ?? []).flatMap((label, i) => {
       const claim = claimOf(label);
       const value = claim && claim.unit === "%" ? claim.value / 100 : claim?.value;
@@ -139,7 +142,7 @@ export function bars(p: Of<"bars">): Scene {
   return {
     problems, room: [0, 0, W, 1], points: Object.fromEntries(p.values.map((v, i) => [`top${i}`, [x(i), (v / most) * H] as V])),
     pieces: [
-      ...p.values.map((v, i): Piece => ({ line: [[x(i) - wide / 2, 0], [x(i) - wide / 2, (v / most) * H], [x(i) + wide / 2, (v / most) * H], [x(i) + wide / 2, 0]], closed: true, weight: "none", paint: { fill: "blue.fill" }, name: `bar${i}` })),
+      ...p.values.map((v, i): Piece => ({ line: [[x(i) - wide / 2, 0], [x(i) - wide / 2, (v / most) * H], [x(i) + wide / 2, (v / most) * H], [x(i) + wide / 2, 0]], closed: true, weight: "none", paint: { fill: `${p.tones?.[i] ?? "blue"}.fill` }, name: `bar${i}` })),
       { line: [[0, 0], [W, 0]], paint: { w: 2.6 } },
       ...(labels ?? []).map((label, i): Piece => ({ hang: [x(i), (p.values[i] / most) * H], label, side: "above", away: 1, name: `bar${i}` })),
       ...(p.names ?? []).map((label, i): Piece => ({ hang: [x(i), 0], label, side: "below", away: 3, name: `bar${i}`, z: n > 6 ? 0.88 : 1 })),
@@ -187,7 +190,7 @@ export function dots(p: Of<"dots">): Scene {
 export function coins(p: Of<"coins">): Scene {
   const longest = Math.max(...p.rows.map((row) => row.length));
   const pieces = p.rows.flatMap((row, i): Piece[] => [
-    ...[...row].map((side, k): Piece => ({ circle: [k * 1.1, -i * 1.15], r: 0.48, weight: "none", paint: { fill: side === "H" ? "gold.fill" : "quiet.fill" }, label: side, side: "in", name: `row${i}`, z: 0.95 })),
+    ...[...row].map((side, k): Piece => ({ circle: [k * 1.1, -i * 1.15], r: 0.48, weight: "none", paint: { fill: side === "H" ? "gold.fill" : "quiet.fill" }, label: side, side: "in", name: `row${i}`, plain: true })),
     ...(p.notes?.[i] ? ([{ hang: [(longest - 1) * 1.1 + 0.48, -i * 1.15], label: p.notes[i], side: "right", away: 6, name: `row${i}` }] as Piece[]) : []),
   ]);
   return {

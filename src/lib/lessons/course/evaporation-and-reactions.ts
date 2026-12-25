@@ -1,19 +1,58 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Of, Part, Tone } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("evaporation-and-reactions", "Rare events that matter", "Why do things go so much faster when they are a little hotter?", "Learn why evaporation, glowing wires, stars and chemistry all depend so sharply on temperature, and how the same bookkeeping leads to the laser.", 98, [
+// For the sketches: a closed jar half full of water, with molecules that leave (orange) and come back (purple).
+const jar = (leave: number, back: number, vapor: [number, number][]): Of<"free"> => ({ kind: "free", shows: `A jar with a lid, half full of water. ${leave} molecules leave the water, and ${back} come${back === 1 ? "s" : ""} back`, parts: [
+  { line: [[-2, -2.6], [-2, 0], [2, 0], [2, -2.6]], closed: true, fill: true, tone: "blue", weight: "none", name: "water" }, { line: [[-2, 0], [2, 0]], tone: "blue", weight: "thin", name: "water" },
+  { line: [[-2, 2.9], [-2, -2.6], [2, -2.6], [2, 2.9]], weight: "thick", tone: "quiet", name: "jar" }, { line: [[-2.2, 2.95], [2.2, 2.95]], weight: "thick", name: "lid" },
+  ...vapor.map((at): Part => ({ dot: at, tone: "ink", size: 0.7, name: "vapor" })),
+  ...Array.from({ length: leave }, (_, i): Part => ({ arrow: [[-1.66 + i * 0.95, 0.05], [-1.66 + i * 0.95, 1.15]], tone: "orange", name: "leave" })),
+  ...Array.from({ length: back }, (_, i): Part => ({ arrow: [[1.66 - i * 0.95, 1.2], [1.66 - i * 0.95, 0.1]], tone: "purple", name: "back" })),
+] });
+// The energy on the way from X + Y to XY: a dip at 2.69, the top at 4.4 and the valley at 1.1.
+const HILL = "1.85 - 0.75 tanh((x - 5.6) / 0.7) + 1.95 exp(-((x - 4.9) / 0.85)^2) + 2 exp(-1.1 x)";
+const landscape = (more: Pick<Of<"curves">, "ball" | "also">): Of<"curves"> => ({ kind: "curves", x: [0.3, 9.6], y: [0, 5], names: ["", "energy"], curves: [{ of: HILL, tone: "green", name: "hill" }], land: true, ...more });
+// The energy of an electron between a hot wire and a plate, with an electron that has just left the wire.
+const slope = (start: number, steep: number): Of<"curves"> => ({ kind: "curves", x: [0, 10], y: [0, 4.6], names: ["", "energy"], ticks: { x: [[1, "wire"], [9, "plate"]] }, curves: [{ of: `${start} + ${steep} x`, tone: "green", name: "slope" }], land: true, ball: { x: 1.6, moves: "right" }, also: [
+  ...(steep > 0 ? [{ line: [[1, start + steep], [9.4, start + steep]], dash: true, tone: "quiet", name: "climb" }, { arrow: [[9, start + steep], [9, start + 9 * steep]], tone: "purple", name: "climb" }, { text: "q × voltage", at: [4.4, 3.3], tone: "purple", name: "climb" }] as Part[] : []),
+] });
+// Two levels with atoms on them, twenty in a row, and how many of them a beam moves.
+const beam = (up: number, down: number, lifted: number, pushed: number): Of<"free"> => ({ kind: "free", shows: `${down} atoms down and ${up} up. The beam lifts ${lifted} and pushes down ${pushed}`, parts: [
+  ...([[0, down, "blue", "down"], [2.6, up, "orange", "up"]] as const).flatMap(([y, many, tone, name]): Part[] => [
+    { line: [[0, y], [4.6, y]], tone: "quiet", name }, ...Array.from({ length: many }, (_, i): Part => ({ dot: [0.18 + (i % 20) * 0.223, y + 0.17 + Math.floor(i / 20) * 0.22], tone, size: 0.75, name })), { text: `${many}`, at: [0.4, y - 0.36], tone, name },
+  ]),
+  { arrow: [[1.9, 0.95], [1.9, 2.5]], tone: "blue", name: "lifted" }, { text: `${lifted}`, at: [1.5, 1.6], tone: "blue", name: "lifted" }, { arrow: [[3.4, 2.5], [3.4, 0.95]], tone: "orange", name: "pushed" }, { text: `${pushed}`, at: [3.8, 1.6], tone: "orange", name: "pushed" },
+] });
+// Places of equal size in rows and columns.
+const places = (columns: number, rows: number, tone: Tone, name: string): Part[] => Array.from({ length: columns * rows }, (_, i): Part => {
+  const x = i % columns, y = Math.floor(i / columns);
+  return { line: [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], closed: true, tone, weight: "thin", name };
+});
+
+export const LESSON = lesson("evaporation-and-reactions", "Rare events that matter", "Why do things go so much faster when they are a little hotter?", "Learn why evaporation, glowing wires, stars and chemistry all depend so sharply on temperature, and how the same bookkeeping leads to the laser.", 100, [
   read("The lucky few",
     "The molecules of a liquid pull on each other. To leave the water, a molecule must break free of its neighbors, and that costs much more energy than the average one has. So hardly any can. But a very few, by chance, are knocked much harder than the rest. Those get away.",
-    "That is the picture for this whole lesson. Something costs far more than most can pay, and everything depends on the lucky few. It is so when a puddle dries, when a hot wire gives off electrons, when atoms come apart in a star, and when a fire burns.",
+    "That is the picture for this whole lesson. Something costs far more than most can pay, and everything depends on the lucky few.",
+    { kind: "curves", x: [0, 6.4], y: [0, 0.55], names: ["energy", "how many have it"], curves: [{ of: "1.128 sqrt(x) exp(-x)", tone: "blue", name: "crowd" }], area: { from: 3.6, to: 6.4 }, also: [{ line: [[1.5, 0], [1.5, 0.308]], dash: true, tone: "quiet", name: "average" }, { line: [[3.6, 0], [3.6, 0.32]], tone: "purple", weight: "thick", name: "price" }, { text: "the price", at: [3.6, 0.36], tone: "purple", name: "price" }, { text: "the lucky few", at: [5.05, 0.13], tone: "gold", name: "lucky" }], marks: [{ x: 1.5, name: "average" }], ticks: { x: [[1.5, "average"]] }, rough: "The price is really much farther to the right.", alt: "A curve that shows how many molecules have each energy. It rises quickly, has its hump at small energies, and runs out in a long thin tail to the right. The average lies a little to the right of the hump. Far to the right an upright line marks the price of getting out. Only the thin end of the tail beyond that line is colored: the lucky few." },
+    "On the board most molecules are under the hump. Only the thin gold tail beyond the purple line can pay. It is so when a puddle dries, when a hot wire gives off electrons, when atoms come apart in a star, and when a fire burns.",
     "It also answers the question we began with. A little more heat raises the average only a little. But it makes the lucky few very many more. We want to see why, and by how much."),
   read("Traffic both ways",
     "Take a jar half full of water. Put a lid on the jar. Vapor gathers above the water. Its molecules fly about, and when one hits the surface it usually sticks. So there is traffic both ways.",
     "At first there is hardly any vapor, and hardly anything comes back. But the more vapor there is, the more of it hits the water. The leaving goes on as before, and the coming back catches up with it. In the end as many come back each second as leave.",
+    { kind: "pair", names: ["At first", "In the end"], alt: "The same closed jar twice, half full of water. At first four orange arrows lead out of the water and only one purple arrow leads back, and there are few molecules in the vapor. In the end there are many molecules in the vapor, and four arrows lead out and four lead back.", left: jar(4, 1, [[-0.9, 2.1], [0.7, 1.6], [1.4, 2.4]]), right: jar(4, 4, [[-1.6, 1.7], [-1.1, 2.4], [-0.6, 1.65], [-0.1, 2.2], [0.35, 1.7], [0.8, 2.45], [1.35, 1.8], [1.65, 2.4], [-1.65, 2.55], [0.2, 2.6]]) },
+    "The orange arrows, the leaving, are the same in both jars. The purple ones, the coming back, have caught up.",
     "Then the amount of vapor no longer changes, although no single molecule has come to rest. This is called equilibrium."),
-  work("How much vapor is there?", ["Boltzmann's law answers this. It says that a place which costs more is rarer, by the factor e^(−cost/(k T)). Here T is the absolute temperature and k is Boltzmann's constant.", "Let W be the energy it costs to take one molecule out of the liquid. We want n, the number of molecules in each cubic meter of vapor."], [
-    ["A molecule in the liquid has its own little space, of volume V", "For water that is 3 × 10⁻²⁹ cubic meters: the mass of a molecule, 3 × 10⁻²⁶ kg, divided by 1,000 kg for each cubic meter."],
-    ["So a cubic meter of liquid holds 1/V of them", "In the liquid every such little space is taken. That makes 3.3 × 10²⁸ molecules."],
-    ["A place in the vapor costs W more, so it is rarer by e^(−W/(k T))", "Think of the vapor as cut into little places of the same size V. Of these only the share e^(−W/(k T)) is taken, and the others are empty."],
-    ["n = (1/V) e^(−W/(k T))", "A cubic meter of vapor has 1/V places, times the share that is taken.", "How many places are there in a cubic meter, and what share of them is taken?"],
+  work("How much vapor is there?", ["Boltzmann's law answers this. It says that a place which costs more is rarer, by the factor e^(−cost/(k T)). Here T is the absolute temperature and k is Boltzmann's constant.", "Let W be the energy it costs to take one molecule out of the liquid. We want n, the number of molecules in each cubic meter of vapor.",
+    { kind: "free", shows: "Liquid below and vapor above, cut into places of the same size", alt: "Liquid below and vapor above, both cut into little places of the same size V. In the liquid there is a molecule in every place. In the vapor all places are empty but one. An arrow, marked W, leads up from the liquid into the vapor.", parts: [
+      { line: [[0, 0], [9, 0], [9, 2], [0, 2]], closed: true, fill: true, tone: "blue", weight: "none", name: "liquid" }, ...places(9, 2, "blue", "liquid"), ...Array.from({ length: 18 }, (_, i): Part => ({ dot: [(i % 9) + 0.5, Math.floor(i / 9) + 0.5], tone: "blue", size: 1.5, name: i ? "liquid" : "liquid, place" })),
+      ...places(9, 4, "quiet", "vapor").map((place) => "line" in place ? { ...place, line: (place.line as [number, number][]).map(([x, y]): [number, number] => [x, y + 2.35]) } : place),
+      { dot: [6.5, 4.85], tone: "orange", size: 1.5, name: "taken" }, { line: [[0, 0], [1, 0], [1, 1], [0, 1]], closed: true, tone: "gold", weight: "thick", name: "place" }, { text: "V", at: [0.5, -0.4], tone: "gold", name: "place" },
+      { arrow: [[9.5, 1], [9.5, 4.35]], tone: "orange", label: "W", side: "right", name: "W" }, { text: "vapor", at: [-1, 4.35], name: "vapor" }, { text: "liquid", at: [-1, 1], tone: "blue", name: "liquid" },
+    ], rough: "Far more of the places in the vapor are empty than the board can show." }], [
+    ["A molecule in the liquid has its own little space, of volume V", "For water that is 3 × 10⁻²⁹ cubic meters: the mass of a molecule, 3 × 10⁻²⁶ kg, divided by 1,000 kg for each cubic meter.", point("place")],
+    ["So a cubic meter of liquid holds 1/V of them", "In the liquid every such little space is taken. That makes 3.3 × 10²⁸ molecules.", point("liquid")],
+    ["A place in the vapor costs W more, so it is rarer by e^(−W/(k T))", "Think of the vapor as cut into little places of the same size V. Of these only the share e^(−W/(k T)) is taken, and the others are empty.", point("vapor", "taken", "W")],
+    ["n = (1/V) e^(−W/(k T))", "A cubic meter of vapor has 1/V places, times the share that is taken.", "How many places are there in a cubic meter, and what share of them is taken?", point("vapor", "taken")],
     ["Water at 20 °C: W/(k T) = 0.43 ÷ 0.0253 = 17", "Now numbers. To get one molecule out of water costs about 0.43 electronvolts, and kT is 0.0253 of them. (The first is measured, from the heat it takes to dry up a gram of water.) (One electronvolt, eV, is 1.6 × 10⁻¹⁹ joules.) So the price is 17 times the energy that heat has to give."],
     ["e⁻¹⁷ = 4 × 10⁻⁸", "Only one place in 24 million is taken."],
     ["n = 3.3 × 10²⁸ × 4 × 10⁻⁸ = 1.4 × 10²¹", "So many molecules should be in a cubic meter of vapor. What is really measured is 5.8 × 10²³."],
@@ -35,11 +74,22 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
   read("How fast does it dry?",
     "How many molecules leave each second? That looks hard. We would have to know how the surface kicks them out.",
     "Here is a trick. In equilibrium as many leave as arrive, and arrivals are easy to count. So put the lid on in your mind, wait for the balance, and count the molecules that come down on one square meter of the water."),
-  work("Count the arrivals", ["The vapor has n molecules in each cubic meter, with average speed v. How many hit each square meter each second?"], [
-    ["If all flew straight at the surface: n v", "In one second each covers v meters. So all that are in a column v meters high, on one square meter, would arrive. That column holds n times v of them."],
-    ["Half move toward the surface: n v/2", "The other half are on their way up."],
-    ["Most of these come in slanted", "One that comes in at a slant gets down more slowly. Only the downward part of its speed counts."],
-    ["On average the downward part is half of v", "Mark every direction by a point on half a ball of radius 1. The height of the point is the downward part, as a share of v. Now cut the ball into slices of equal thickness. Each slice has the same amount of skin: near the top the slices are smaller around, but their skin lies flatter and is wider. So all heights from 0 to 1 are equally common, and their average is ½.", "The downward part is anything from all of v to nothing. What is its average?"],
+  work("Count the arrivals", ["The vapor has n molecules in each cubic meter, with average speed v. How many hit each square meter each second?",
+    { kind: "pair", names: ["The column", "All ways down"], alt: "Two pictures. The column: a block of space, v high, stands on one square meter of the water. In it four molecules move down, some of them at a slant, and four move up. All ways down: half a ball hangs below its flat side and is cut into four slices of equal thickness. An arrow v leads from the middle to a point on the skin. How far down this point lies is the downward part. The skin of the highest slice is steep and short, that of the lowest is flat and wide.",
+      left: { kind: "free", shows: "A block of space, v high, on one square meter of water", parts: [
+        { ground: [[-1.9, 0], [1.9, 0]] }, { line: [[-1.3, 0], [-1.3, 4], [1.3, 4], [1.3, 0]], tone: "quiet", dash: true, name: "column" }, { line: [[-1.3, 0], [1.3, 0]], tone: "gold", weight: "thick", label: "1 m²", side: "below", name: "face" }, { span: [[-1.3, 0], [-1.3, 4]], away: 11, label: "v", name: "high" },
+        ...([[-0.95, 3.75, 0, -0.95], [1, 3.75, -0.55, -0.77], [-1, 2.25, 0.75, -0.58], [0.35, 1.6, 0.3, -0.9]] as const).flatMap(([x, y, dx, dy]): Part[] => [{ arrow: [[x, y], [x + dx, y + dy]], tone: "orange", weight: "thin", name: "down" }, { dot: [x, y], tone: "orange", name: "down" }]),
+        ...([[-0.3, 2.75, 0.45, 0.84], [0.05, 0.25, -0.1, 0.94], [-0.55, 0.3, -0.4, 0.86], [0.8, 1.6, 0.3, 0.9]] as const).flatMap(([x, y, dx, dy]): Part[] => [{ arrow: [[x, y], [x + dx, y + dy]], tone: "blue", weight: "thin", name: "up" }, { dot: [x, y], tone: "blue", name: "up" }]),
+      ] },
+      right: { kind: "free", shows: "Half a ball that hangs down, cut into four slices of equal thickness", parts: [
+        { circle: [0, 3], r: [1.95, 0.42], tone: "quiet", weight: "thin", name: "ball" }, ...[1, 2, 3].map((i): Part => ({ circle: [0, 3 - i * 0.4875], r: [Math.sqrt(1.95 ** 2 - (i * 0.4875) ** 2), 0.42 * Math.sqrt(1 - (i / 4) ** 2)], tone: "quiet", weight: "thin", name: "slices" })), { arc: [0, 3], r: 1.95, from: 180, to: 360, tone: "blue", name: "ball" },
+        ...[[180, 194.5], [345.5, 360], [228.6, 311.4]].map(([from, to]): Part => ({ arc: [0, 3], r: 1.95, from, to, tone: "purple", weight: "thick", name: "skin" })),
+        { arrow: [[0, 3], [1.434, 1.679]], tone: "orange", label: "v", side: "above", name: "way" }, { line: [[0, 1.679], [1.434, 1.679]], dash: true, tone: "quiet", name: "part" }, { arrow: [[0, 3], [0, 1.679]], tone: "gold", label: "down", side: "left", name: "part" },
+      ] } }], [
+    ["If all flew straight at the surface: n v", "In one second each covers v meters. So all that are in a column v meters high, on one square meter, would arrive. That column holds n times v of them.", point("left.column", "left.high", "left.face", "left.down", "left.up")],
+    ["Half move toward the surface: n v/2", "The other half are on their way up. They are the blue ones.", point("left.down")],
+    ["Most of these come in slanted", "One that comes in at a slant gets down more slowly. Only the downward part of its speed counts.", point("left.down", "+right")],
+    ["On average the downward part is half of v", "Mark every direction by a point on half a ball of radius 1, which hangs down from its flat side. How deep the point lies is the downward part, as a share of v. Now cut the ball into slices of equal thickness. Each slice has the same amount of skin: near the bottom the slices are smaller around, but their skin lies flatter and is wider, as the purple bows show. So all depths from 0 to 1 are equally common, and their average is ½.", "The downward part is anything from all of v to nothing. What is its average?", point("+right.ball", "+right.slices", "+right.skin", "right")],
     ["n v/4 of them hit each square meter each second", "A half for the direction, and another half for the slant."],
   ]),
   read("From arrivals to losses",
@@ -47,13 +97,19 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
     "(v/(4 V)) e^(−W/(k T))",
     "molecules a second. We never had to ask how the surface does it. The balance told us.",
     "And if no vapor is above the water? Take the lid off and blow the vapor away. The loss stays the same, because the liquid does not know whether there is vapor above it. What throws a molecule out is the jostling of its neighbors in the water. Without the vapor only the coming back stops."),
-  work("Look at the surface itself", ["That was a clever way around the question. Can we also meet it head on? Think of one molecule in the top layer. It rattles about in its own little space, of width D, at speed v."], [
-    ["It runs against the way out about v/D times a second", "To cross its space takes the time D/v."],
+  work("Look at the surface itself", ["That was a clever way around the question. Can we also meet it head on? Think of one molecule in the top layer. It rattles about in its own little space, of width D, at speed v.",
+    { kind: "free", shows: "One molecule of the top layer in its own space", alt: "Three little boxes side by side, the spaces of three molecules in the top layer of the water. In the middle one a molecule runs up and down. The box is D high, and its top is the area A. A dotted arrow shows the way out, straight up.", view: { turn: 28, lift: 26 }, parts: [
+      ...[-1, 1].flatMap((x): Part[] => [{ line: [[x, 0, 0], [x + 1, 0, 0], [x + 1, 0, 1], [x, 0, 1]], closed: true, tone: "quiet", weight: "thin", name: "others" }, { line: [[x, 0, 1], [x, 1, 1], [x + 1, 1, 1], [x + 1, 0, 1]], tone: "quiet", weight: "thin", name: "others" }, { dot: [x + 0.5, 0.5, 0.5], tone: "blue", size: 2.6, name: "others" }]),
+      { line: [[2, 0, 0], [2, 1, 0], [2, 1, 1]], tone: "quiet", weight: "thin", name: "others" },
+      { line: [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], closed: true, fill: true, tone: "gold", weight: "normal", name: "A" }, { text: "A", at: [0.3, 0.25, 1], tone: "gold", name: "A" }, { line: [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], closed: true, tone: "blue", name: "D" }, { span: [[1, 0, 0], [1, 0, 1]], away: -9, tone: "blue", label: "D", name: "D" },
+      { arrow: [[0.5, 0.5, 0.05], [0.5, 0.5, 0.95]], both: true, tone: "orange", weight: "thin", name: "tries" }, { dot: [0.5, 0.5, 0.45], tone: "orange", size: 2.6, name: "tries" }, { arrow: [[0.62, 0.6, 1.02], [0.62, 0.6, 2]], tone: "purple", dash: true, label: "out", side: "right", name: "out" },
+    ] }], [
+    ["It runs against the way out about v/D times a second", "To cross its space takes the time D/v.", point("tries", "D")],
     ["For water: 590 ÷ (3.1 × 10⁻¹⁰) = 2 × 10¹² times", "At 20 °C a water molecule has an average speed of 590 m/s. A cube of 3 × 10⁻²⁹ cubic meters has sides of 3.1 × 10⁻¹⁰ m."],
-    ["The share of tries with enough luck is e^(−W/(k T))", "Nearly always it falls back. It gets out only if it happens to have the energy W."],
-    ["There are 1/A of them on a square meter", "Each molecule covers an area A of the surface."],
+    ["The share of tries with enough luck is e^(−W/(k T))", "Nearly always it falls back. It gets out only if it happens to have the energy W.", point("tries", "out")],
+    ["There are 1/A of them on a square meter", "Each molecule covers an area A of the surface.", point("A", "others")],
     ["The loss is (v/(A D)) e^(−W/(k T))", "Molecules, times tries, times luck.", "Put the three together. What do you get?"],
-    ["A times D is V", "Area times width is the space of one molecule. So this is the same answer as before, except for the 4, which such a rough picture cannot give."],
+    ["A times D is V", "Area times width is the space of one molecule. So this is the same answer as before, except for the 4, which such a rough picture cannot give.", point("A", "D")],
   ], "Two quite different roads lead to the same place, and the exponential stands in both. It is the price of the way out, and no detail of the surface can remove it."),
   work("How much could leave?", ["Take water at 20 °C, with the amount of vapor that is really measured: n is 5.8 × 10²³ in each cubic meter, and v is 590 m/s."], [
     ["n v/4 = 5.8 × 10²³ × 590 ÷ 4 = 8.55 × 10²⁵", "So many molecules leave each square meter every second."],
@@ -63,8 +119,14 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
   ]),
   read("Why a puddle takes all day",
     "So why is the puddle not gone in a few seconds? Because nearly everything does come back. The air just above the water holds almost as much vapor as it would in a closed jar, and this vapor drifts off slowly.",
-    "How nearly everything? Say a puddle 2.5 mm deep takes all day to dry. That is 86,400 seconds, and not one second. So of every 86,400 molecules that leave, all but one come back.",
-    "Wind carries the vapor away. That is why you blow on wet paint, and why laundry likes a breeze."),
+    { kind: "free", shows: "A puddle in the open air", alt: "A puddle in the open air. Four orange arrows lead out of the water and four purple ones lead back in. Just above them the molecules of vapor lie close together. Farther up there are fewer, and a green arrow, the wind, carries a few of them off to the right.", parts: [
+      { ground: [[-4.6, 0], [4.6, 0]] }, { line: Array.from({ length: 41 }, (_, i): [number, number] => [3.7 * Math.sin((i - 20) * (Math.PI / 40)), 0.42 * Math.cos((i - 20) * (Math.PI / 40)) ** 0.5]), closed: true, fill: true, tone: "blue", name: "water" },
+      ...[-2.45, -1.05, 0.35, 1.75].flatMap((x): Part[] => [{ arrow: [[x, 0.45], [x, 1.45]], tone: "orange", name: "leave" }, { arrow: [[x + 0.7, 1.5], [x + 0.7, 0.5]], tone: "purple", name: "back" }]),
+      ...([[-2.3, 1.75], [-1.75, 2.1], [-1.2, 1.8], [-0.6, 2.05], [-0.05, 1.78], [0.5, 2.12], [1.05, 1.8], [1.6, 2.05], [2.2, 1.78], [2.8, 2], [-2.1, 2.55], [-0.9, 2.5], [0.15, 2.6], [1.2, 2.5], [2.3, 2.6], [-0.4, 3.1], [1.5, 3.15], [3.1, 2.95], [3.9, 3.35]] as const).map(([x, y]): Part => ({ dot: [x, y], tone: "ink", size: 0.7, name: "vapor" })),
+      { arrow: [[1.9, 3.75], [4.3, 3.75]], tone: "green", label: "wind", side: "above", name: "wind" }, { text: "vapor", at: [-3.7, 2.1], name: "vapor" },
+    ], rough: "Really all but one of 86,400 come back." },
+    "How nearly everything? Say a puddle 2.5 mm deep takes all day to dry. That is 86,400 seconds, and not one second. So of every 86,400 molecules that leave, all but one come back. That is why the board has as many purple arrows as orange ones.",
+    "Wind, the green arrow, carries the vapor away. That is why you blow on wet paint, and why laundry likes a breeze."),
   read("Why drying cools",
     "One more thing. The molecules that leave are the ones with the most energy. Those left behind have less on average, so they are cooler.",
     "Are those that got out hot, then? No. They paid W on the way. It is as with the air on the mountain: only the fast ones make the climb, and at the top they are no longer fast.",
@@ -79,11 +141,17 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
   read("Electrons boiling off a wire",
     "The electrons in a metal are held in much as molecules are held in a liquid. Inside they run about, but at the edge the metal pulls them back. To pull one out of tungsten costs about W = 4.5 eV.",
     "How large is that? (One electronvolt, eV, is 1.6 × 10⁻¹⁹ joules. At room temperature kT is only 1/40 of one eV.) So it is far more than heat has to give. Can an electron ever get out?"),
-  work("Cold wire, hot wire", ["The share of places outside that hold an electron is e^(−W/(k T)) once more. So we need the price in units of kT."], [
-    ["Room temperature: W/(k T) = 4.5 × 40 = 180", "There are 40 kT in one eV."],
+  work("Cold wire, hot wire", ["The share of places outside that hold an electron is e^(−W/(k T)) once more. So we need the price in units of kT. The board shows both to the same scale: the step that an electron must climb, and next to it, as a small orange bar, kT in a wire at 2,500 K.",
+    { kind: "free", shows: "The step at the edge of the metal, and kT beside it", alt: "The energy of an electron at the edge of a piece of metal. Inside it is low, and outside it is higher by W = 4.5 eV, a tall step. A few electrons lie at the foot of the step. Beside them stands a very small orange bar for kT in a wire at 2,500 K. The step is 21 times as high.", parts: [
+      { line: [[-5, -0.85], [-5, 0], [0, 0], [0, 4.5], [3.6, 4.5], [3.6, -0.85]], closed: true, fill: true, tone: "quiet", weight: "none", name: "ground" }, { line: [[-5, 0], [0, 0], [0, 4.5], [3.6, 4.5]], name: "ground" },
+      { text: "inside", at: [-2.7, -0.42], name: "ground" }, { text: "outside", at: [1.8, 4.95], name: "ground" },
+      ...[-2, -1.5, -1].map((x): Part => ({ dot: [x, 0.16], tone: "blue", size: 1.3, name: "electrons" })), { arrow: [[-0.35, 0.03], [-0.35, 4.5]], tone: "purple", label: "W = 4.5 eV", side: "left", name: "W" },
+      { line: [[-4.4, 0], [-4.4, 0.215], [-3.7, 0.215], [-3.7, 0]], closed: true, tone: "orange", fill: true, weight: "thin", name: "hot" }, { text: "k T, hot", at: [-3.95, 0.68], tone: "orange", name: "hot" },
+    ] }], [
+    ["Room temperature: W/(k T) = 4.5 × 40 = 180", "There are 40 kT in one eV. On the board this kT would be thinner than the line that it stands on.", point("W")],
     ["e⁻¹⁸⁰ is about 10⁻⁷⁸", "So at room temperature none get out. The whole Earth has only about 10⁵¹ electrons, and not one of them would have that much luck."],
-    ["At 2,500 K: k T = 0.215 eV", "2,500 K is 8.6 times room temperature, 290 K. And 8.6 ÷ 40 is 0.215."],
-    ["W/(k T) = 4.5 ÷ 0.215 = 21", "The price is the same, but now there is far more to pay it with."],
+    ["At 2,500 K: k T = 0.215 eV", "2,500 K is 8.6 times room temperature, 290 K. And 8.6 ÷ 40 is 0.215.", point("hot")],
+    ["W/(k T) = 4.5 ÷ 0.215 = 21", "The price is the same, but now there is far more to pay it with.", point("W", "hot")],
     ["e⁻²¹ is nearly 10⁻⁹", "One place in a billion. That does not sound like much. But a cubic meter has a great many places."],
   ], "So heat the wire to 2,500 K, and it is surrounded by a thin vapor of electrons."),
   work("The current from a hot wire", ["It is the same problem with the same answer. We only have to say what the letters mean now. V is the room that one electron takes up, and v is the average speed in the vapor."], [
@@ -96,7 +164,8 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
   ], "The old physics could not say how large V should be. Quantum mechanics can, as you will see shortly."),
   read("A one-way street for current",
     "Put a metal plate near the hot wire and give it a positive voltage. It sweeps the electrons across, and a current flows.",
-    "If the plate is negative, electrons must climb a further hill, of energy q times the voltage. It is the climb against gravity from two lessons ago once more. Only a share e^(−q × voltage/(k T)) of them gets to the top.",
+    "If the plate is negative, electrons must climb a further hill, the one on the right, of energy q times the voltage. It is the climb against gravity from two lessons ago once more. Only a share e^(−q × voltage/(k T)) of them gets to the top.",
+    { kind: "pair", names: ["Plate positive", "Plate negative"], alt: "Two slopes of energy between the wire on the left and the plate on the right. With a positive plate the ground falls from the wire to the plate, and the electron rolls down. With a negative plate the ground rises, and the electron must climb. The height of the climb is q times the voltage.", left: slope(3.1, -0.24), right: slope(0.7, 0.24) },
     "Try it for a wire at 2,500 K, where kT is 0.215 eV. One eV is just what an electron pays to climb one volt. So half a volt costs 0.5 ÷ 0.215 = 2.3 kT, and e^(−2.3) is 0.1. Half a volt lets a tenth through. The next half volt lets through a tenth of that tenth. So one volt lets through a hundredth.",
     "So current flows easily only one way. Radio tubes, old television sets and X-ray machines are all built on this."),
   ask("A hot wire gives off electrons, and a positive plate pulls them all across. You double the voltage on the plate, and the current hardly changes. Why?", 2, [["The electrons are already going at their top speed", "They do go faster with more voltage. But the current counts how many cross each second, not how fast each one goes."], ["The wire's resistance has doubled", "The wire is as hot as before, and its resistance is the same."], ["All the electrons that boil off are already being collected", "Right. The plate can only take what the wire gives. To get more current, heat the wire. (At very low voltage it is different. Then the cloud of electrons in between pushes new ones back, and more voltage does help.)"]]),
@@ -105,11 +174,15 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
     "When does this happen? You might guess: when kT is about 13.6 eV, or 160,000 degrees. But it happens at 10,000 degrees, where kT is less than 1 eV. Why so early?",
     "Think of evaporation again. An atom is a tiny drop holding one electron, and empty space is its vapor. A molecule that has left the jar without a lid seldom finds its way back. Neither does an electron.",
     "Let n₁ be the number of free electrons in each cubic meter, n₂ the number of ions, and n₃ the number of whole atoms. Let V be the room that one electron takes up. How do n₁, n₂ and n₃ hang together?"),
-  work("Places with an electron, places without", ["Cut all of space into places of the size V. In each place there is an electron or there is none. We ask the same question twice, out in the open and at an ion: for each empty place, how many hold an electron?"], [
-    ["Out in the open: only about n₁ V", "A cubic meter has 1/V places, and n₁ electrons are spread over them. n₁ divided by 1/V is n₁ V. It is a very small number, so nearly every place is empty."],
-    ["The place at an ion is cheaper by W", "There the electron is held, and it would cost W to pull it away."],
+  work("Places with an electron, places without", ["Cut all of space into places of the size V. In each place there is an electron or there is none. We ask the same question twice, out in the open and at an ion: for each empty place, how many hold an electron?",
+    { kind: "pair", names: ["In the open", "At the ions"], alt: "Two groups of places, all of the same size V. In the open there are 30 places, and only one of them holds an electron. At the ions there are four places, each with a plus charge in it. Three of them also hold an electron: those are whole atoms. The fourth holds none, and it is an ion.", left: { kind: "free", shows: "Thirty places in the open. One holds an electron", parts: [...places(5, 6, "quiet", "open"), { dot: [3.5, 3.5], sign: "−", size: 0.75, name: "electron" }] }, right: { kind: "free", shows: "Four places at ions. Three of them hold an electron", parts: [
+      ...([[0, 4.2, true], [2, 4.2, true], [0, 2.2, true], [2, 2.2, false]] as const).flatMap(([x, y, whole]): Part[] => [{ line: [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]], closed: true, tone: "gold", fill: true, weight: "thin", name: whole ? "atoms" : "ion" }, { dot: [x + 0.3, y + 0.5], sign: "+", size: 0.62, name: whole ? "atoms" : "ion" }, ...(whole ? [{ dot: [x + 0.73, y + 0.5], sign: "−", size: 0.54, name: "atoms" } as Part] : [])]),
+      { text: "atom", at: [0.5, 1.75], name: "atoms" }, { text: "ion", at: [2.5, 1.75], name: "ion" },
+    ] }, rough: "In the open really far more places are empty." }], [
+    ["Out in the open: only about n₁ V", "A cubic meter has 1/V places, and n₁ electrons are spread over them. n₁ divided by 1/V is n₁ V. It is a very small number, so nearly every place is empty.", point("left")],
+    ["The place at an ion is cheaper by W", "There the electron is held, and it would cost W to pull it away.", point("right")],
     ["So there the number is larger by the factor e^(W/(k T))", "That is Boltzmann's law. A higher price makes a place rarer, and a lower price makes it more common. So the minus sign goes away."],
-    ["An ion that holds an electron is just a whole atom", "There are n₃ of those. An ion that holds none is still an ion, and there are n₂ of those. So n₃/n₂ is the number we ask for.", "Which things are the ions with an electron, and which the ions without?"],
+    ["An ion that holds an electron is just a whole atom", "There are n₃ of those. An ion that holds none is still an ion, and there are n₂ of those. So n₃/n₂ is the number we ask for.", "Which things are the ions with an electron, and which the ions without?", point("right.atoms", "right.ion")],
     ["n₃/n₂ = n₁ V e^(W/(k T))", "The number out in the open, times the factor for the cheap place."],
     ["n₂/n₃ = (1/(n₁ V)) e^(−W/(k T))", "Turn it over. One divided by e to a power is e to minus that power."],
     ["n₁ n₂/n₃ = (1/V) e^(−W/(k T))", "Multiply both sides by n₁."],
@@ -126,12 +199,17 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
     ["In letters: p = √(3 m k T), so h/p = h/√(3 m k T)", "Multiply √(3 k T/m) by m. Under the root that is m², and one m cancels."],
     ["With 2 π in place of the 3: 1.1 × 10⁻⁹ ÷ 1.45 = 0.76 × 10⁻⁹ m", "The careful count over all speeds puts 2 π where we have 3. That is 2.1 times as much, and the root of 2.1 is 1.45. With less rounding it is the 0.75 from before.", "What does the exact formula change?"],
   ], "So one typical electron already gives nearly the right room. The average over all the speeds only makes the number exact."),
-  work("Lost in all that room", ["Now count. Take a gas with 10²⁰ atoms in a cubic meter, at 10,000 degrees. Is an electron bound, or is it free?"], [
+  work("Lost in all that room", ["Now count. Take a gas with 10²⁰ atoms in a cubic meter, at 10,000 degrees. Is an electron bound, or is it free? On the board the atom is a deep hole in a wide plain of places.",
+    { kind: "free", shows: "The place in the atom, deep down in a wide plain of places", alt: "A wide level plain with many little places side by side. In the middle a narrow hole goes down by W: the place in the atom, and an electron lies at its bottom. A dotted arrow shows how the electron gets out and wanders off over the plain.", rough: "There are really millions of places up there for each hole.", parts: [
+      { line: [[-5.2, 0], [-0.4, 0], [-0.4, -3.2], [0.4, -3.2], [0.4, 0], [5.2, 0], [5.2, -3.9], [-5.2, -3.9]], closed: true, fill: true, tone: "quiet", weight: "none", name: "hole" }, { line: [[-5.2, 0], [-0.4, 0], [-0.4, -3.2], [0.4, -3.2], [0.4, 0], [5.2, 0]], name: "hole" },
+      ...[-5.2, -4.4, -3.6, -2.8, -2, -1.2, 0.4, 1.2, 2, 2.8, 3.6, 4.4].map((x): Part => ({ line: [[x, 0], [x + 0.8, 0], [x + 0.8, 0.8], [x, 0.8]], closed: true, tone: "blue", weight: "thin", name: "places" })), { text: "places in the open", at: [-2.9, 1.35], tone: "blue", name: "places" },
+      { span: [[0.4, -3.2], [0.4, 0]], away: -12, tone: "purple", label: "W", side: "right", name: "W" }, { text: "atom", at: [-1.25, -2.8], name: "hole" }, { arrow: [[0, -2.7], [0, 1.7], [4.6, 1.7]], tone: "orange", dash: true, weight: "thin", name: "way" }, { dot: [0, -2.95], sign: "−", size: 0.75, name: "electron" },
+    ] }], [
     ["1/V = 2.4 × 10²⁷ places in a cubic meter", "1 divided by 4.2 × 10⁻²⁸."],
-    ["24 million places for each atom", "2.4 × 10²⁷ ÷ 10²⁰. So many places a freed electron finds, for each atom."],
-    ["W/(k T) = 13.6 ÷ 0.86 = 15.8", "At 10,000 degrees kT is 0.86 eV."],
+    ["24 million places for each atom", "2.4 × 10²⁷ ÷ 10²⁰. So many places a freed electron finds, for each atom.", point("places")],
+    ["W/(k T) = 13.6 ÷ 0.86 = 15.8", "At 10,000 degrees kT is 0.86 eV. So the hole of the atom is 15.8 kT deep.", point("W", "hole")],
     ["Being free is 7 million times less likely, for any one place", "e^(15.8) is about 7 million. Each single place outside is a very poor bet compared with the place in the atom."],
-    ["But there are 24 million places: 24 ÷ 7 = 3.4", "The many places win over the price.", "Seven million times less likely, but 24 million places. Which wins?"],
+    ["But there are 24 million places: 24 ÷ 7 = 3.4", "The many places win over the price.", "Seven million times less likely, but 24 million places. Which wins?", point("places", "way")],
   ], "So most atoms come apart. The electron is not rich enough to escape. It just gets lost in all that room."),
   work("How many come apart?", ["The formula tells us exactly how many. Call x the share of the atoms that have come apart, and n the number of atoms in a cubic meter to begin with, here 10²⁰."], [
     ["n₁ = x n and n₂ = x n", "Each atom that comes apart gives one free electron and one ion."],
@@ -149,13 +227,16 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
     "It was a riddle that some stars show strong lines of hydrogen and others hardly any. Are they made of different things?",
     "In 1920 Meghnad Saha wrote down the formula you have just seen. An atom that has lost an electron takes out other colors than a whole one. So with the formula you can tell from the lines how hot a star is."),
   read("Why hydrogen shows best near 10,000 degrees",
-    "Hydrogen shows its visible lines only if its electron has been lifted to a higher level, but not torn off. To lift it to the next level costs 10.2 eV.",
+    "Hydrogen shows its visible lines only if its electron has been lifted to a higher level, but not torn off. To lift it to the next level costs 10.2 eV, the left arrow on the board. To tear it off costs 13.6 eV, the right one.",
+    { kind: "levels", levels: [{ energy: 0, label: "lowest level" }, { energy: 10.2, label: "next level" }, { energy: 13.6, label: "torn off" }], jumps: [{ from: 0, to: 1, label: "10.2 eV" }, { from: 0, to: 2, label: "13.6 eV" }] },
     "In a cool star few are lifted. At 5,800 K, where kT is 0.50 eV, that price is 20.4 kT, and e^(−20.4) is 1.4 in a billion. At 10,000 K it is 11.8 kT, and e^(−11.8) is 7.5 in a million, some 5,000 times as many. (The higher level has four states for each one on the lowest, so both numbers are really four times as large. The comparison stays the same.) In a very hot star the electrons are lifted too, but nearly all are torn off altogether. In between, near 10,000 degrees, the lines are strongest.",
     "So the lines tell you about the temperature, more than about what the star is made of. In 1925 Cecilia Payne used this to show that nearly all stars are made of the same stuff, and that it is mostly hydrogen and helium. People did not believe her at first. She was right."),
   ask("A star shows only faint lines of hydrogen. What can you conclude?", 2, [["It contains little hydrogen", "That is what people thought for a long time. But the lines count only atoms whose electron has been lifted and not lost, and that depends on the heat."], ["It must be a cool star", "It could be. But a very hot star shows faint lines too, because there the electrons have been torn off."], ["It is much cooler or much hotter than about 10,000 degrees", "Right. In a cool star hardly any electron has been lifted, in a very hot one hardly any is left. You need the lines of other atoms to tell which it is. For that, too, you use the same formula."]]),
   read("Over the hill",
     "Let two kinds of molecules, X and Y, join to make XY and give out an energy W. If it gives out energy, why has it not all happened long ago? Paper and air lie next to each other for years.",
     "The reason is that before new bonds form, old ones must be stretched or broken. There is a hill to climb first. Call its height H, the activation energy. It is like a stone that lies in a dip on a mountainside. It would give out much energy by rolling down to the valley, but first somebody must lift it over the edge.",
+    { ...landscape({ ball: { x: 3.035 }, also: [{ line: [[3.035, 2.686], [8.9, 2.686]], dash: true, tone: "quiet", name: "level" }, { arrow: [[4.825, 2.686], [4.825, 4.36]], tone: "orange", name: "H" }, { text: "H", at: [4.45, 3.05], tone: "orange", name: "H" }, { arrow: [[8.2, 2.686], [8.2, 1.13]], tone: "blue", label: "W", side: "right", name: "W" }, { text: "X + Y", at: [2.7, 1.7], plain: true, name: "start" }, { text: "XY", at: [8.2, 0.5], name: "end" }] }), alt: "A mountainside, seen from the side, whose height is the energy. On the left is a dip marked X + Y, and a stone lies in it. To its right rises a hill of the height H. Behind the hill the ground falls to a valley marked XY, which lies lower than the dip by W." },
+    "On the board the orange arrow is the climb, H. The blue one is what comes out in the end, W.",
     "Once more only the lucky few can pay. How fast does it go?"),
   work("How fast does it go?", ["We want R, the number of pairs that join in each cubic meter each second. Let n₁ and n₂ be the numbers of X and Y in each cubic meter."], [
     ["X and Y must meet, and meetings go as n₁ n₂", "Twice as many X make twice as many meetings. If there are also three times as many Y, it is six times as many. So the numbers are multiplied."],
@@ -167,7 +248,8 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
   ], "(Many reactions go in several small steps, each with its own hill. Often one step is much slower than the rest, and it sets the pace.)"),
   read("What a match does",
     "A burning match lifts a few molecules over the hill. If each one that goes over gives out enough heat to lift the next ones, the fire spreads by itself.",
-    "If it gives out much more and nothing carries the heat away, it explodes. For a little heat makes the lucky ones many more, these make more heat, and so on, faster and faster."),
+    { kind: "chain", cycle: true, steps: ["it gets\nhotter", "more pairs get\nover the hill", "they give\nout heat"] },
+    "If it gives out much more and nothing carries the heat away, it explodes. For a little heat makes the lucky ones many more, these make more heat, and so on, around the circle on the board, faster and faster."),
   graph("Draw the hill", "Left is X and Y apart, right is XY. Change the height of the hill, the energy given out, and how much a helper lowers the hill.", "reactionhill", "The way back is a higher climb than the way there, by exactly the energy given out. Lower the hill by a little and the reaction speeds up enormously, by the same factor in both directions. The two ends do not move."),
   number("The hill from X + Y to XY is 0.7 eV high, and the reaction gives out 0.5 eV. How high is the hill for XY to come apart again, in eV?", 1.2, "eV", "The way back starts lower, by the energy that was given out.", "0.7 + 0.5 = 1.2 eV. So it hardly ever runs backward in the cold. Heat favors the higher climb more, which is why hot molecules fall to pieces."),
   ask("Milk keeps for a week in the refrigerator but spoils in a day on the table. Yet the absolute temperature differs by only 6 percent. How?", 2, [["Cold kills all bacteria", "Most of them survive. They only become slow."], ["The refrigerator is dark", "Darkness makes very little difference."], ["The reactions depend on rare energetic molecules, and there are far fewer of those", "Right. Small change in the average, big change in the tail."]]),
@@ -180,7 +262,9 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
   number("A reaction doubles its speed for every 10 °C. That is what a hill of about 0.5 eV does near room temperature. How many times faster is it at 60 °C than at 20 °C?", 16, "times", "How many steps of 10 degrees?", "Four doublings: 2 × 2 × 2 × 2 = 16. The real curve is a little less steep at the hot end, so with 0.5 eV the true number is nearer to 11."),
   read("Where it stops, and what a catalyst can do",
     "The reaction does not run until everything is XY. As XY piles up, the way back gets busier. It ends in a balance, as in the jar with the lid.",
-    "Look at the hill from the other side. XY lies lower than X and Y did, by the energy W that was given out. So the way back is a climb of H + W. Let n₃ be the number of XY in each cubic meter."),
+    "Look at the hill from the other side. XY lies lower than X and Y did, by the energy W that was given out. So the way back is a climb of H + W, the purple arrow on the board.",
+    { ...landscape({ ball: { x: 8.6 }, also: [{ line: [[2.6, 4.397], [8.2, 4.397]], dash: true, tone: "quiet", name: "top" }, { arrow: [[3.035, 2.72], [3.035, 4.37]], tone: "orange", label: "H", side: "left", name: "there" }, { arrow: [[7.5, 1.13], [7.5, 4.37]], tone: "purple", label: "H + W", side: "right", name: "back" }, { text: "X + Y", at: [2.7, 1.7], plain: true, name: "start" }, { text: "XY", at: [8.2, 0.5], name: "end" }] }), alt: "The same hill, and now the stone lies in the valley XY on the right. An orange arrow shows the climb from X + Y to the top, H. A purple arrow shows the climb from XY back to the top. It is longer by W, so it is H + W." },
+    "Let n₃ be the number of XY in each cubic meter."),
   work("Where the balance lies", ["In balance both rates are equal, the way there and the way back."], [
     ["There: a n₁ n₂ e^(−H/(k T))", "As before."],
     ["Back: a′ n₃ e^(−(H + W)/(k T))", "It needs only one XY and no meeting, so it goes as n₃. The number a′ (say “a prime”) is another slowly changing number. The climb is H + W."],
@@ -202,9 +286,15 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
   ask("A reaction has come to balance with half of the molecules joined. You now add a catalyst. What happens to that half?", 0, [["It stays at one half", "Right. The catalyst speeds up joining and splitting by the same factor. If it could move the balance, you could run an engine for nothing by putting it in and taking it out."], ["It goes up, since the reaction is now faster", "The way there is faster, but so is the way back, by the same factor."], ["It goes down, since the molecules stick to the catalyst", "A catalyst is needed only in small amounts, and it lets go of what it has made."]]),
   read("An atom in a bath of light",
     "One more balance, and it comes from Einstein, in 1916. Atoms have certain energy levels. Take two of them, a low one with N₁ atoms and a high one with N₂, a step ħ ω apart. (ħ is Planck's constant, ω the frequency of the light that fits the step.) Light of brightness I shines on them all. How many atoms go up each second, and how many come down?",
-    "Light lifts atoms at the rate N₁ B I. For the more atoms there are below and the brighter the light, the more get lifted. B is a number that belongs to the atom. (Take the simplest case: each level is one single state.)",
-    "A lifted atom can fall by itself and give out light, at the rate N₂ A. A is another number of the atom, the share that falls each second. No light is needed for it, so there is no I.",
-    "Einstein then allowed a third process. Light that is already there may also push a lifted atom down, at the rate N₂ B′ I. That is not so strange. Push a swing in step with its motion, and it gains energy. Push it just against its motion, and it loses energy to you."),
+    { kind: "free", shows: "A low level and a high level, and three arrows between them", alt: "Two levels, a low one with N₁ atoms and a high one with N₂. Three arrows lead between them. The first goes up, with a wave of light that comes in: N₁ B I. The second goes down, and a wave of light goes out: N₂ A. The third goes down while light comes in: N₂ B′ I.", parts: [
+      { line: [[0, 0], [9.4, 0]], weight: "thick", name: "low" }, { line: [[0, 3], [9.4, 3]], weight: "thick", name: "high" }, { text: "N₁", at: [-0.65, 0], name: "low" }, { text: "N₂", at: [-0.65, 3], name: "high" },
+      { wave: [[0.2, 1.5], [1.75, 1.5]], waves: 2.5, high: 0.2, tip: true, tone: "gold", name: "up" }, { arrow: [[2, 0.1], [2, 2.88]], tone: "blue", name: "up" }, { text: "N₁ B I", at: [1.7, 3.55], tone: "blue", name: "up" },
+      { arrow: [[3.7, 2.9], [3.7, 0.12]], tone: "purple", name: "falls" }, { wave: [[3.95, 1.5], [5.3, 1.5]], waves: 2.5, high: 0.2, tip: true, tone: "gold", name: "falls" }, { text: "N₂ A", at: [3.9, 3.55], tone: "purple", name: "falls" },
+      { wave: [[7, 1.5], [8.45, 1.5]], waves: 2.5, high: 0.2, tip: true, tone: "gold", name: "pushed" }, { arrow: [[8.7, 2.9], [8.7, 0.12]], tone: "orange", name: "pushed" }, { text: "N₂ B′ I", at: [8.4, 3.55], tone: "orange", name: "pushed" },
+    ] },
+    "The gold waves on the board are light. First the blue arrow. Light lifts atoms at the rate N₁ B I. For the more atoms there are below and the brighter the light, the more get lifted. B is a number that belongs to the atom. (Take the simplest case: each level is one single state.)",
+    "Then the purple one. A lifted atom can fall by itself and give out light, at the rate N₂ A. A is another number of the atom, the share that falls each second. No light is needed for it, so there is no I.",
+    "Einstein then allowed a third process, the orange arrow. Light that is already there may also push a lifted atom down, at the rate N₂ B′ I. That is not so strange. Push a swing in step with its motion, and it gains energy. Push it just against its motion, and it loses energy to you."),
   work("Solve for the light", ["The atoms and the light are in an oven at the temperature T. In balance the traffic up equals the traffic down. How bright is the light then?"], [
     ["N₁ B I = N₂ (A + B′ I)", "Up on the left, the two ways down on the right."],
     ["(N₁/N₂) B I = A + B′ I", "Divide by N₂."],
@@ -212,11 +302,12 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
     ["B e^(ħ ω/(k T)) I − B′ I = A", "Put it in, and bring B′ I to the left."],
     ["I = A/(B e^(ħ ω/(k T)) − B′)", "Take I out of both terms and divide.", "I stands in two terms. How do you get it alone?"],
   ], "This must hold at every temperature, with the same three numbers A, B and B′. That is a strong demand, and Einstein made use of it."),
-  work("How large is B′?", ["Make the oven hotter and hotter."], [
+  work("How large is B′?", ["Make the oven hotter and hotter, which means to the right on the board. What does the brightness do? The blue curve tries it with a B′ that is half as large as B.",
+    { kind: "curves", x: [0, 6], y: [0, 5.4], names: ["temperature", "brightness I"], curves: [{ of: "1 / (exp(1 / x) - 0.5)", from: 0.05, tone: "blue", name: "stuck" }, { of: "1 / (exp(1 / x) - 1)", from: 0.05, to: 5.8, tone: "orange", name: "free" }], levels: [{ y: 2, tone: "purple", name: "limit" }], also: [{ text: "A/(B − B′)", at: [1.05, 2.45], tone: "purple", name: "limit" }, { text: "B′ = ½ B", at: [4.7, 0.72], tone: "blue", name: "stuck" }, { text: "B′ = B", at: [4.1, 4.7], tone: "orange", name: "free" }], alt: "Two curves of the brightness I against the temperature. One is for B′ = ½ B. It rises at first and then bends over toward a level line, A divided by B minus B′. The other is for B′ = B. It rises on and on, nearly as a straight line." }], [
     ["The exponential goes to 1", "When kT gets very large, ħ ω/(k T) goes to zero, and e⁰ is 1."],
-    ["Then I goes to A/(B − B′)", "Put 1 for the exponential."],
+    ["Then I goes to A/(B − B′)", "Put 1 for the exponential. On the board that is the dotted level line. The blue curve bends over toward it and never gets above it.", point("stuck", "+limit")],
     ["But the light must grow without limit", "When a lump is small compared with kT, the light of an oven is ω² k T/(π² c²). That was the old law of the last lesson, and there it is right. Twice as hot, twice as bright, as far as you like."],
-    ["That only works if B′ = B", "If any difference were left at the bottom, the light would stop growing at A/(B − B′). So being pushed down is just as likely as being lifted.", "How can a fraction grow without limit, when its top is a fixed number?"],
+    ["That only works if B′ = B", "If any difference were left at the bottom, the light would stop growing at A/(B − B′). So being pushed down is just as likely as being lifted. That is the orange curve, and it goes on rising.", "How can a fraction grow without limit, when its top is a fixed number?", point("+free")],
     ["I = (A/B)/(e^(ħ ω/(k T)) − 1)", "Put B for B′, take B out at the bottom, and write it under the A."],
     ["A/B is ħ ω³/(π² c²)", "Then this is Planck's law from the last lesson, with c the speed of light. There it was ħ ω³/(π² c²), divided by e^(ħ ω/(k T)) − 1."],
   ], "Look where the −1 comes from. It is the third process. Without it Planck's law would not come out. Einstein found it on paper, long before anyone could use it."),
@@ -225,18 +316,29 @@ export const LESSON = lesson("evaporation-and-reactions", "Rare events that matt
     "It cannot tell how large A is for a given atom, that is, how long a lifted atom waits before it falls. For that you need the full quantum theory of light and atoms, which came some ten years later."),
   ask("Leave out the third process, so that light can lift atoms but never push them down. What goes wrong?", 0, [["However hot the oven gets, its light at this frequency could never grow past a certain brightness", "Right. With B′ = 0 the balance gives I = (A/B) e^(−ħ ω/(k T)), and that never gets above A/B. But a real oven glows brighter and brighter as it heats up."], ["All atoms would end up lifted, with no way down", "They still fall by themselves, at the rate A. So there would be a balance, but the wrong one."], ["Energy would be lost", "Each jump up takes in one lump of light, and each jump down gives one out. Energy is safe either way. It is the count of jumps that goes wrong."]]),
   read("Light that makes more light",
-    "When light pushes an atom down, it is called stimulated emission. (Falling by itself is spontaneous emission.) The new light joins the old: same frequency, same direction, in step. So one wave can grow by passing through atoms.",
+    "When light pushes an atom down, it is called stimulated emission. (Falling by itself is spontaneous emission.) The new light joins the old: same frequency, same direction, in step. On the board the crests of the two stand one above the other. So one wave can grow by passing through atoms.",
+    { kind: "free", shows: "One lump of light comes to a lifted atom, and two leave it", alt: "On the left one gold wave comes to an atom. The atom falls from its high level to its low one. On the right two waves leave side by side, a gold one and an orange one. They go the same way, and their crests stand exactly one above the other.", parts: [
+      { wave: [[-4.6, 0.45], [-1.35, 0.45]], waves: 4, high: 0.3, tip: true, tone: "gold", name: "old" }, { text: "one in", at: [-3.1, 1.3], tone: "gold", name: "old" },
+      { line: [[-1, 1.8], [1, 1.8]], weight: "thick", name: "atom" }, { line: [[-1, -1.8], [1, -1.8]], weight: "thick", name: "atom" }, { dot: [0, 1.8], tone: "blue", size: 1.8, name: "atom" }, { arrow: [[0, 1.5], [0, -1.7]], tone: "blue", name: "atom" }, { text: "atom", at: [0, -2.3], name: "atom" },
+      { wave: [[1.35, 0.45], [4.6, 0.45]], waves: 4, high: 0.3, tip: true, tone: "gold", name: "old" }, { wave: [[1.35, -0.45], [4.6, -0.45]], waves: 4, high: 0.3, tip: true, tone: "orange", name: "new" }, { text: "two out", at: [3, 1.3], tone: "orange", name: "new" },
+    ] },
     "Why don't we see this every day? Because light also lifts atoms, and with equal strength. Whether the beam grows is a matter of counting."),
-  work("Who wins?", ["A beam goes through 100 atoms. Say it moves one atom in ten, whether it is up or down, for B′ = B. First let 60 atoms be down and 40 up."], [
-    ["Of the 60 below, 6 are lifted", "Each takes one lump out of the beam."],
-    ["Of the 40 above, 4 are pushed down", "Each adds one lump to the beam."],
-    ["The beam has lost 2 lumps", "It gets weaker."],
-    ["Now 40 down and 60 up: the beam gains 2 lumps", "4 are lifted and 6 are pushed down. So the beam grows only if there are more atoms up than down.", "Turn it around. What happens to the beam?"],
+  work("Who wins?", ["A beam goes through 100 atoms. Say it moves one atom in ten, whether it is up or down, for B′ = B. First let 60 atoms be down and 40 up.",
+    { kind: "pair", names: ["More are down", "More are up"], alt: "Two pictures of 100 atoms on a low and a high level. On the left 60 are down and 40 are up. The beam lifts 6 and pushes 4 down. On the right 40 are down and 60 are up. The beam lifts 4 and pushes 6 down.", left: beam(40, 60, 6, 4), right: beam(60, 40, 4, 6) }], [
+    ["Of the 60 below, 6 are lifted", "Each takes one lump out of the beam.", point("left.down", "+left.lifted")],
+    ["Of the 40 above, 4 are pushed down", "Each adds one lump to the beam.", point("left.up", "+left.pushed")],
+    ["The beam has lost 2 lumps", "It gets weaker.", point("left")],
+    ["Now 40 down and 60 up: the beam gains 2 lumps", "4 are lifted and 6 are pushed down. So the beam grows only if there are more atoms up than down.", "Turn it around. What happens to the beam?", point("+right")],
     ["But N₂/N₁ = e^(−ħ ω/(k T)), which is always less than 1", "That is Boltzmann's law, at any temperature. So in matter with one temperature there are never more atoms up than down."],
     ["Visible light at room temperature: about e⁻⁸⁰", "A lump of visible light is about 2 eV, and that is 80 kT. So the share of lifted atoms is as good as none. Even in the hottest flame there are always fewer above than below."],
   ]),
   read("How to cheat",
-    "So you must cheat. Use a third level, higher up. Lift atoms there with a bright flash or an electric current. Let them drop quickly to a middle level where they stay for a while, and pile up. The flash cannot push them down from there, because it does not fit that step. Now more are up than down.",
+    "So you must cheat. Use a third level, higher up. Lift atoms there with a bright flash or an electric current. That is the purple arrow. Let them drop quickly to a middle level where they stay for a while, and pile up. The flash cannot push them down from there, because it does not fit that step. Now more are up than down.",
+    { kind: "free", shows: "Three levels, and the way of the atoms around them", alt: "Three levels. A long purple arrow, the flash, leads from the lowest to the highest. A short thin arrow leads from the highest down to the middle one, where nine atoms have piled up. Only three are left on the lowest level. An orange arrow leads from the middle level down to the lowest, and a wave of light goes out.", parts: [
+      { line: [[0, 0], [7, 0]], weight: "thick", name: "low" }, { line: [[2, 3], [7, 3]], weight: "thick", name: "middle" }, { line: [[0, 4.3], [4, 4.3]], weight: "thick", name: "high" },
+      ...Array.from({ length: 9 }, (_, i): Part => ({ dot: [2.8 + i * 0.45, 3.2], tone: "blue", size: 1.15, name: "atoms, middle" })), ...[2, 2.45, 2.9].map((x): Part => ({ dot: [x, 0.2], tone: "blue", size: 1.15, name: "atoms, low" })),
+      { arrow: [[1, 0.1], [1, 4.2]], tone: "purple", label: "flash", side: "left", name: "flash" }, { arrow: [[2.4, 4.2], [2.4, 3.12]], tone: "quiet", weight: "thin", name: "drop" }, { arrow: [[5, 2.9], [5, 0.12]], tone: "orange", name: "laser" }, { wave: [[5.3, 1.5], [8, 1.5]], waves: 4, high: 0.22, tip: true, tone: "orange", label: "laser light", side: "above", name: "laser" }, { text: "pile up here", at: [5.6, 3.75], name: "middle" },
+    ] },
     "The first one to fall by itself starts a wave, others join in, and with mirrors at both ends the light goes back and forth and grows. That is a laser: light amplification by stimulated emission of radiation.",
     "The first one, in 1960, was a rod of ruby. Six years before, the same trick had worked with microwaves, in a device called the maser, which has a lesson of its own in part 3."),
   graph("Grow or fade", "A beam goes through a material. Set what share of the atoms is in the upper level.", "lasergain", "Below one half the beam fades: more atoms take light than give it. At exactly one half the material is perfectly clear. Above one half the beam grows, and the farther it goes, the faster it grows."),

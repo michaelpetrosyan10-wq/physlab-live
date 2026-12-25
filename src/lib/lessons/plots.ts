@@ -1881,8 +1881,8 @@ export const PLOTS = {
     x: ["Distance from the sheet, m", -9, 9], y: ["Field, E and B drawn to different scales", -1.2, 1.2],
     sliders: [["t", "Time since switching on", 0, 30, 1, 10, "ns"], ["d", "The sheet runs for", 2, 20, 1, 15, "ns"]],
     curves: [
-      ["Electric", "heat", (x, p) => (p.t - abs(x) / 0.3 > 0 && p.t - abs(x) / 0.3 < p.d ? -1 : 0)],
-      ["Magnetic", "motion", (x, p) => (p.t - abs(x) / 0.3 > 0 && p.t - abs(x) / 0.3 < p.d ? (x > 0 ? -0.6 : 0.6) : 0)],
+      ["Electric", "motion", (x, p) => (p.t - abs(x) / 0.3 > 0 && p.t - abs(x) / 0.3 < p.d ? -1 : 0)],
+      ["Magnetic", "stored", (x, p) => (p.t - abs(x) / 0.3 > 0 && p.t - abs(x) / 0.3 < p.d ? (x > 0 ? -0.6 : 0.6) : 0)],
     ],
     readout: (p) => [["Front of the field", `${f(0.3 * p.t, 1)} m out`], ["Thickness of the slab", `${f(0.3 * Math.min(p.t, p.d), 1)} m`]],
   },
@@ -1935,7 +1935,7 @@ export const PLOTS = {
   twopulses: {
     x: ["Position, m", -6, 6], y: ["Field, one pulse alone = 1", -2.2, 2.2],
     sliders: [["t", "Time", 0, 27, 0.5, 0, "ns"], ["s", "Size of the second pulse", -1, 1, 0.1, 1, ""]],
-    curves: [["Electric", "heat", (x, p) => exp(-((x + 4 - 0.3 * p.t) ** 2)) + p.s * exp(-((x - 4 + 0.3 * p.t) ** 2))], ["Magnetic, scaled", "motion", (x, p) => exp(-((x + 4 - 0.3 * p.t) ** 2)) - p.s * exp(-((x - 4 + 0.3 * p.t) ** 2))]],
+    curves: [["Electric", "motion", (x, p) => exp(-((x + 4 - 0.3 * p.t) ** 2)) + p.s * exp(-((x - 4 + 0.3 * p.t) ** 2))], ["Magnetic, scaled", "stored", (x, p) => exp(-((x + 4 - 0.3 * p.t) ** 2)) - p.s * exp(-((x - 4 + 0.3 * p.t) ** 2))]],
   },
   roundwave: {
     x: ["Distance from the source, m", 0.5, 12], y: ["Wave, compared with 1 m", -1.2, 1.2],
@@ -1959,7 +1959,7 @@ export const PLOTS = {
   emwave: {
     x: ["Distance, meters", 0, 12], y: ["Field", -1.2, 1.2],
     sliders: [["m", "Frequency", 50, 200, 10, 100, "MHz"], ["t", "Time", 0, 20, 0.5, 0, "ns"]],
-    curves: [["Electric", "heat", (x, p) => sin(2 * PI * ((p.m * x) / 300 - (p.m * p.t) / 1000))], ["Magnetic, scaled", "motion", (x, p) => 0.6 * sin(2 * PI * ((p.m * x) / 300 - (p.m * p.t) / 1000))]],
+    curves: [["Electric", "motion", (x, p) => sin(2 * PI * ((p.m * x) / 300 - (p.m * p.t) / 1000))], ["Magnetic, scaled", "stored", (x, p) => 0.6 * sin(2 * PI * ((p.m * x) / 300 - (p.m * p.t) / 1000))]],
     readout: (p) => [["Wavelength", `${f(300 / p.m)} m`]],
   },
   acpower: {

@@ -23,15 +23,14 @@ const SCENES: { [K in Exclude<Single["kind"], "free">]: (p: Of<K>) => Scene } = 
 };
 export const KINDS = [...Object.keys(SCENES), "free", "pair"] as Sketch["kind"][];
 
-const nameSpot = (spot: Spot): string => (typeof spot === "string" ? (spot.includes("~") ? "a place between two others" : spot) : "a place");
-/** What a part adds to the description. */
-function partWords(part: Part, points: Record<string, Spot>): string {
+/** What a part adds to the description. `written` are the words in the picture: only places with one of these names can be spoken of. */
+function partWords(part: Part, points: Record<string, Spot>, written: Set<string | undefined>, rough = false): string {
   const called = part.label ? ` marked ${spoken(part.label)}` : "";
   const at = (spot: Spot): V | undefined => {
     const p = typeof spot === "string" ? points[spot] : spot;
     return p !== undefined && typeof p !== "string" && p.length === 2 ? p : undefined;
   };
-  const named = (spots: Spot[]) => (spots.every((spot) => typeof spot === "string" && !spot.includes("~")) ? ` from ${spots.join(" to ")}` : "");
+  const named = (spots: Spot[]) => (spots.every((spot) => typeof spot === "string" && written.has(spot)) ? ` from ${spots.join(" to ")}` : "");
   if ("line" in part) return part.label || part.name ? `${part.closed ? "a shape" : part.dash ? "a dotted line" : "a line"}${named(listOf(part.line))}${called}` : "";
   if ("arrow" in part) {
     const spots = listOf(part.arrow), [a, b] = [at(spots[0]), at(spots.at(-1)!)];
@@ -39,10 +38,13 @@ function partWords(part: Part, points: Record<string, Spot>): string {
   }
   if ("angle" in part) {
     const [a, b, c] = listOf(part.angle).map(at);
-    if (!a || !b || !c) return part.label ? `an angle${called}` : "";
+    const only = part.label ? `an angle${called}` : "";
+    if (!a || !b || !c) return only;
     const [u, v] = [sub(a, b), sub(c, b)];
     const open = Math.acos(Math.min(1, Math.max(-1, (u[0] * v[0] + u[1] * v[1]) / (dist(a, b) * dist(c, b) || 1)))) / RAD;
-    return Math.abs(open - 90) < 0.05 ? `a right angle at ${nameSpot(listOf(part.angle)[1])}` : `an angle of ${Math.round(open)} degrees${called}`;
+    if (Math.abs(open - 90) < 0.05) return `a right angle${named(listOf(part.angle).slice(1, 2)).replace("from", "at")}`;
+    // A picture that is not to scale has other degrees than the real thing.
+    return rough ? only : `an angle of ${Math.round(open)} degrees${called}`;
   }
   if ("circle" in part) return part.label || part.name ? `a circle${called}` : "";
   if ("dot" in part) return part.sign ? `${{ "+": "a plus charge", "−": "a minus charge", out: "an arrow toward you", into: "an arrow away from you" }[part.sign]}${called}` : part.label ? `a point${called}` : "";
@@ -51,11 +53,13 @@ function partWords(part: Part, points: Record<string, Spot>): string {
   if ("curve" in part) return `a curve${called}`;
   if ("wave" in part) return `a wave${called}`;
   if ("spring" in part) return `a spring${called}`;
-  if ("thing" in part) return `a ${part.thing.replace("-above", " seen from above")}${called}`;
+  if ("thing" in part) return `${part.thing === "eye" ? "an" : "a"} ${part.thing.replace("-above", " seen from above")}${called}`;
   if ("arc" in part) return part.label ? `a bow${called}` : "";
   return "";
 }
 
+/** "A line" or "an arrow, up" and nothing else tells no more than `shows` has said already. */
+const SAYS_NOTHING = /^(?:|a (?:dotted )?(?:line|shape|circle|curve|wave)|an arrow(?:, [a-z ]+)?)$/;
 const FALLBACK: Scene = { pieces: [], words: [""] };
 
 function sceneOf(p: Single): Scene {
@@ -66,7 +70,8 @@ function sceneOf(p: Single): Scene {
     return { ...FALLBACK, problems: [`it cannot be drawn: ${(error as Error).message}`] };
   }
   const points = { ...scene.points, ...p.points };
-  const more = [...(p.kind === "free" ? p.parts : []), ...(p.also ?? [])].map((part) => partWords(part, points)).filter(Boolean);
+  const written = new Set([...scene.pieces, ...(p.also ?? [])].map((part) => part.label ?? ("text" in part ? part.text : undefined)));
+  const more = [...new Set([...(p.kind === "free" ? p.parts : []), ...(p.also ?? [])].map((part) => partWords(part, points, written, !!p.rough)))].filter((text) => !SAYS_NOTHING.test(text));
   return {
     ...scene, points, pieces: [...scene.pieces, ...(p.also ?? [])],
     words: [...scene.words, ...(more.length ? [`${p.kind === "free" ? "Drawn are" : "Also drawn are"} ${more.join("; ")}.`] : [])],
@@ -84,7 +89,7 @@ function pair(p: PairSketch): Board {
   const draw = (side: Single, scale?: number) => drawScene(sceneOf(side), { rough: side.rough ?? p.rough, wide, high, scale });
   let [a, b] = [draw(p.left), draw(p.right)];
   // Two of a kind are drawn at one scale and on one level, or they could not be compared.
-  const alike = p.left.kind === p.right.kind && p.left.kind !== "curves" && p.left.kind !== "bars";
+  const alike = p.left.kind === "curves" && p.right.kind === "curves" ? String(p.left.y) === String(p.right.y) : p.left.kind === p.right.kind && p.left.kind !== "bars";
   if (alike && a.scale !== b.scale) [a, b] = a.scale > b.scale ? [draw(p.left, b.scale), b] : [a, draw(p.right, a.scale)];
   const [dropA, dropB] = alike && !p.stacked ? [Math.max(0, b.zero - a.zero), Math.max(0, a.zero - b.zero)] : [0, 0];
   const tall = p.stacked ? a.drawing.h + b.drawing.h + 2 * head + 6 : Math.max(a.drawing.h + dropA, b.drawing.h + dropB) + head;
@@ -120,7 +125,9 @@ export function sketchProblems(step: Step): string[] {
   if (step.kind !== "read" && step.kind !== "work") return [];
   const pointed = step.kind === "work" ? step.lines.flatMap(({ point }) => point?.map((name) => name.replace(/^\+/, "")) ?? []) : [];
   if (!step.sketch) return pointed.length ? ["a line points into a sketch, but there is none"] : [];
-  const { problems, names } = drawSketch(step.sketch);
+  const { problems, names, drawing } = drawSketch(step.sketch);
   const missing = pointed.filter((name) => !names.includes(name));
-  return [...problems, ...[...new Set(missing)].map((name) => `nothing in the sketch is called "${name}". There is: ${names.join(", ")}`)];
+  const waiting = step.kind === "work" ? step.lines.flatMap(({ point = [] }) => point.filter((name) => name.startsWith("+")).map((name) => name.slice(1))) : [];
+  const empty = [...drawing.marks, ...drawing.labels].every(({ n }) => n?.some((name) => waiting.includes(name)));
+  return [...problems, ...(empty && waiting.length ? ["the board is empty before the first line. Leave out a \"+\", or draw what the lines start from"] : []), ...[...new Set(missing)].map((name) => `nothing in the sketch is called "${name}". There is: ${names.join(", ")}`)];
 }

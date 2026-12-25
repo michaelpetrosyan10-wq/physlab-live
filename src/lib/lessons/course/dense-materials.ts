@@ -1,14 +1,28 @@
-import { ask, graph, lesson, number, read, work } from "../write";
+import type { Part } from "../sketch";
+import { ask, graph, lesson, number, point, read, work } from "../write";
 
-export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is metal shiny and glass clear?", "Learn how light moves through liquids, glass and metals: from steam to water, sugar in syrup, how deep waves go, and why metals turn clear.", 113, [
+export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is metal shiny and glass clear?", "Learn how light moves through liquids, glass and metals: from steam to water, sugar in syrup, how deep waves go, and why metals turn clear.", 115, [
   read("From steam to water",
     "Boil a pot of water away and it becomes a large cloud of steam, more than a thousand times thinner. The molecules are the same ones. So here is a challenge: measure how steam bends light, and from that work out how water bends it.",
     "How much a material bends light is told by its refractive index n. The crests of light run at the speed c/n inside, so an index of 1.33 means that they are 1.33 times slower than in empty space.",
     "For a gas we already know where n comes from. Light shakes the electrons, they send out waves of their own, and the sum runs late. But we cheated there. We let each electron feel only the light that comes in, and not its neighbors, which are all shaking too. In a gas they are far away. In water they are touching.",
+    { kind: "pair", names: ["Steam", "Water"], left: { kind: "free", shows: "A box with only three water molecules in it, far away from each other", parts: [
+      { line: [[-2, -2], [2, -2], [2, 2], [-2, 2]], closed: true, fill: true, tone: "blue", weight: "thin" },
+      { thing: "water", at: [-1.15, 1.05], size: 0.64, turn: 35 }, { thing: "water", at: [1.2, 0.3], size: 0.64, turn: 200 }, { thing: "water", at: [-0.45, -1.2], size: 0.64, turn: -70 },
+    ] }, right: { kind: "free", shows: "A box of the same size, full of water molecules that touch each other", parts: [
+      { line: [[-2, -2], [2, -2], [2, 2], [-2, 2]], closed: true, fill: true, tone: "blue", weight: "thin" },
+      ...[-1.4, -0.7, 0, 0.7, 1.4].flatMap((y, row): Part[] => [-1.4, -0.7, 0, 0.7, 1.4].map((x, column): Part => ({ thing: "water", at: [x + 0.07 * Math.sin(5 * row + 3 * column), y + 0.07 * Math.cos(4 * row + 7 * column)], size: 0.64, turn: (row * 137 + column * 83) % 360 }))),
+    ] }, rough: "In real steam they are much farther apart still." },
     "This time we do not cheat. We will find the index of liquids and glass, and then look at metals, where something quite different happens."),
   read("How an electron answers",
     "Think of an electron in an atom as a small weight on a spring. It has a natural frequency ω₀, omega, at which it would shake by itself, and some drag, γ, gamma, because it loses energy as it shakes.",
-    "Light pushes it back and forth with a field E that shakes at the rate ω, in radians each second. Keep the two apart: ω₀ belongs to the electron, and ω to the light.",
+    "Light pushes it back and forth with a field E that shakes at the rate ω, in radians each second. Keep the two apart: ω₀ belongs to the electron, and ω to the light, as in the sketch.",
+    { kind: "free", shows: "An electron hangs on a spring from the heavy core of its atom. ω₀ stands at the spring. Light comes in from the left as a wave, and ω stands at the wave. An arrow with two heads beside the electron shows that it swings up and down", points: { core: [2, 1.7], electron: [2, -0.4] }, parts: [
+      { wave: [[-3.4, -0.4], [1.35, -0.4]], waves: 4, high: 0.42, tip: true, tone: "gold", name: "light" }, { text: "light: ω", at: [-1.2, 0.5], tone: "gold", name: "light" },
+      { spring: [[2, 1.7], [2, -0.05]], turns: 6, tone: "blue", name: "spring" }, { text: "electron: ω₀", at: [3.65, 0.85], tone: "blue", name: "spring" },
+      { dot: "core", sign: "+", size: 1.7, name: "core" }, { dot: "electron", sign: "−", size: 1.3, name: "electron" },
+      { arrow: [[2.75, 0.1], [2.75, -0.9]], both: true, tone: "purple", label: "swing", side: "right" },
+    ] },
     "How far does the electron swing? We solved this in the lesson on resonance, for any weight on a spring. We only have to put in our own letters."),
   work("From the push to the dipole", ["An electron with the charge q and the mass m feels the field E. We want the dipole that it makes, charge times shift."], [
     ["x = (F/m) ÷ (ω₀² − ω² + i γ ω)", "This is the swing x of a weight on a spring, for a push F, from the lesson on resonance."],
@@ -29,8 +43,14 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   read("Shaking charge is a current",
     "Now we need Maxwell's equations inside the material. They are the same as ever. We only have to count all the charges and currents.",
     "When P changes, charge is moving, and moving charge is a current. How large is it?"),
-  work("How large is this current?", ["Each cubic meter has N charges q. At this moment they are all shifted by x and move at the speed v."], [
-    ["j = N q v", "This is the current through each square meter. In one second every charge moves on by v. So all the charges in a column of the length v pass through, and that column holds N v of them, each with the charge q."],
+  work("How large is this current?", ["Each cubic meter has N charges q. At this moment they are all shifted by x and move at the speed v.",
+    { kind: "free", shows: "A long column that lies level and ends at a gate of 1 square meter. It is as long as the way v that the charges make in one second. All the charges inside move toward the gate", view: { turn: 22, lift: 18 }, parts: [
+      { line: [[0, 0, 0], [3.4, 0, 0], [3.4, 0, 1.2], [0, 0, 1.2]], closed: true, fill: true, tone: "blue", weight: "thin", name: "column" }, { line: [[0, 0, 1.2], [3.4, 0, 1.2], [3.4, 1.2, 1.2], [0, 1.2, 1.2]], closed: true, fill: true, tone: "blue", weight: "thin", name: "column" },
+      { line: [[3.4, 0, 0], [3.4, 1.2, 0], [3.4, 1.2, 1.2], [3.4, 0, 1.2]], closed: true, fill: true, tone: "orange", weight: "thick", name: "gate" }, { line: [[3.4, 1.2, 1.2], [3.4, 1.2, 1.7]], tone: "orange", dash: true, label: "1 m²", side: "above", name: "gate" },
+      ...([[0.35, 0.85], [0.8, 0.3], [1.45, 0.7], [1.95, 0.25], [2.55, 0.8]] as const).flatMap(([x, z]): Part[] => [{ arrow: [[x, 0, z], [x + 0.6, 0, z]], tone: "ink", weight: "thin", name: "charges" }, { dot: [x, 0, z], tone: "gold", size: 1.5, name: "charges" }]),
+      { span: [[3.4, 0, -0.2], [0, 0, -0.2]], label: "v", side: "below" },
+    ] }], [
+    ["j = N q v", "This is the current through each square meter. In one second every charge moves on by v. So all the charges in a column of the length v pass through, and that column holds N v of them, each with the charge q.", point("v", "charges", "gate")],
     ["P = N q x", "The polarization is how many, times how much charge, times how far they have moved."],
     ["N q v is how fast N q x is changing", "The speed v is how fast x changes. N and q are fixed numbers and only stand in front.", "x changes at the rate v. At what rate does N q x change?"],
     ["j = the rate of change of P", "On the left is the current, on the right is P."],
@@ -38,7 +58,15 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   ask("Glass lets no current through from a battery. Yet we say that light makes a current in it. How can both be true?", 0, [["Its electrons are held in place, but light moves them back and forth, and any moving charge is a current", "Right. A battery only shifts them once and then nothing more happens. Light shifts them again and again, so the current never stops."], ["Light tears the electrons loose", "Then glass would conduct whenever the Sun shines on it. The electrons stay with their atoms."], ["Light brings its own charges along", "Light has no charge. It is a field, and it moves the charges that are already there."]]),
   read("Does charge pile up?",
     "What about charge piling up? Take a thin slice of material. If more charge is pushed out on its right side than comes in on its left, the slice is left with the opposite charge. So charge piles up only where P grows or shrinks along its own direction.",
-    "How is it in a light wave? In a plane wave P points sideways, square to the way the wave runs, and it changes only in the direction in which the wave runs. Go along P itself, and nothing changes. What is pushed out at one end of a slice comes in at the other.",
+    "How is it in a light wave? In a plane wave P points sideways, square to the way the wave runs, and it changes only in the direction in which the wave runs. Go along P itself, and nothing changes: up and down in the sketch all the arrows are alike. What is pushed out at one end of a slice comes in at the other.",
+    { kind: "free", shows: "Rows of arrows that show P in a wave that runs to the right. From left to right they shrink, turn over and grow again. Up and down, in each column, all arrows are alike. A small slice is marked in the first column", parts: [
+      { line: [[-0.42, 0.62], [0.42, 0.62], [0.42, 1.88], [-0.42, 1.88]], closed: true, fill: true, tone: "gold", weight: "thin", label: "slice", side: "left" },
+      ...[0, 1, 2, 3, 4, 5, 6, 7, 8].flatMap((x) => [0, 1.25, 2.5].map((y): Part => {
+        const high = 0.5 * Math.cos((x * Math.PI) / 4);
+        return Math.abs(high) < 0.01 ? { dot: [x, y], tone: "blue", size: 0.7 } : { arrow: [[x, y - high], [x, y + high]], tone: "blue" };
+      })),
+      { arrow: [[2.2, -1.15], [5.8, -1.15]], tone: "orange", weight: "thick", label: "the wave", side: "below" }, { text: "P", at: [2, 0.62], tone: "blue" },
+    ] },
     "So no charge piles up anywhere inside. All the light notices is the current."),
   work("P joins E", ["Where do currents stand in Maxwell's laws? Only in the law for B. It says how strongly B circles, which is called its curl."], [
     ["c² × (curl of B) = (rate of change of E) + j/ε₀", "The curl of B, times c², is the sum of two things: the rate of change of E, and the current divided by ε₀."],
@@ -47,7 +75,10 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
     ["c² × (curl of B) = the rate of change of (E + P/ε₀)", "Two rates of change, added. That is the rate of change of the sum.", "If one thing grows by 3 each second and another by 2, how fast does their sum grow?"],
   ], "So the two join. That is all the material does to Maxwell's laws for light: wherever the rate of change of E stood, there now stands the rate of change of (E + P/ε₀)."),
   read("The wave inside",
-    "In empty space, the wave equation says that the bend of the field from place to place equals 1/c² times its acceleration in time. Remember what the words mean. Draw E as a curve along the path. Its slope says how much E grows for each meter, and its bend says how much the slope itself grows. The acceleration is the same in time: the rate of change of the rate of change.",
+    "In empty space, the wave equation says that the bend of the field from place to place equals 1/c² times its acceleration in time. Remember what the words mean. Draw E as a curve along the path. Its slope says how much E grows for each meter, and its bend says how much the slope itself grows. In the sketch the slope goes from up to level to down, so over the crest it shrinks, and the bend is below zero. The acceleration is the same in time: the rate of change of the rate of change.",
+    { kind: "curves", x: [0, 6.28], y: [-1.15, 1.25], names: ["path", "E"], curves: [{ of: "sin(x)", tone: "blue" }], also: [
+      { line: [[-0.05, 0.03], [0.95, 0.95]], tone: "orange", weight: "thick", label: "up", side: "left" }, { line: [[1.1, 1], [2.04, 1]], tone: "orange", weight: "thick", label: "level", side: "above" }, { line: [[2.19, 0.95], [3.19, 0.03]], tone: "orange", weight: "thick", label: "down", side: "right" },
+    ] },
     "We found this equation by walking around two thin rectangles. One gave a rule for the slope of E, the other a rule for the slope of B. We do it again, now with P."),
   work("The wave equation with P in it", ["The wave runs along x, and E points across. These are the two rules from the lesson on waves in empty space, with one change."], [
     ["slope of E = −(rate of change of B)", "This rule knows nothing of charges and currents. So matter does not change it."],
@@ -57,7 +88,14 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   ], "The current adds one more term on the right, and that is all. P/ε₀ simply joins E."),
   read("A wave to try",
     "Now we need a wave to put in. Let it turn through k radians in each meter and ω radians in each second. We write it as a turning arrow, e^(i(ωt − kx)). Both E and P shake like this.",
-    "Why an arrow? Because then every rate of change is only a multiplication, as in the lesson on resonance. Each rate of change in time multiplies by i ω. Each slope along the path multiplies by −i k, with a minus, because along the path the arrow turns backward."),
+    "Why an arrow? Because then every rate of change is only a multiplication, as in the lesson on resonance. Each rate of change in time multiplies by i ω. Each slope along the path multiplies by −i k, with a minus, because along the path the arrow turns backward. The sketch shows it at one moment. The farther along the path, the more the arrow has turned to the right, as the hand of a clock does.",
+    { kind: "free", shows: "Seven dials in a row along the path of the wave, all at one moment. The arrow in the first points to the right. In each next dial it is turned by 60 degrees more with the clock, and in the last it points to the right again", parts: [
+      { arrow: [[-0.5, -0.85], [6.6, -0.85]], tone: "quiet", weight: "thin", label: "along the path", side: "below" },
+      ...[0, 1, 2, 3, 4, 5, 6].flatMap((i): Part[] => {
+        const turn = (-i * Math.PI) / 3;
+        return [{ circle: [i, 0], r: 0.45, tone: "quiet", weight: "thin" }, { arrow: [[i, 0], [i + 0.44 * Math.cos(turn), 0.44 * Math.sin(turn)]], tone: "orange" }];
+      }),
+    ] }),
   work("Put in a wave", ["We put this wave into the equation: bend of E = (1/c²) × acceleration of (E + P/ε₀). What does it say about the index?"], [
     ["acceleration = −ω² × (E + P/ε₀)", "Two rates of change in time. Twice i ω makes i² ω², and i² is −1."],
     ["bend = −k² E", "Two slopes along the path. Twice −i k makes −k²."],
@@ -74,7 +112,13 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
     "So when N α is tiny, the two are the same. Two very different roads, one answer. That is a good sign."),
   ask("When light shakes faster than the electrons' own rhythm, they swing against the push, so P points against E. What does n² = 1 + P/(ε₀ E) then say about the index?", 0, [["It is less than 1, so the crests run faster than c", "Right. P/(ε₀ E) is a negative number then, and it pulls n² below 1. We met this with X-rays in glass. A steady row of crests carries no message, so nothing is wrong. Remember this minus sign. Metals will make a lot of it."], ["It is more than 1, as in every material", "That is so when P points along E, as for light in glass or water. Here the second part is taken away, not added."], ["That cannot happen, since nothing is faster than light", "No message is. But the crests of a steady wave carry none, and X-rays really have an index just below 1 in glass."]]),
   read("Now the neighbors",
-    "In dense matter an atom does not feel just E. In the lesson on the inside of insulators we cut out a small round hole and found that the neighbors add P/(3 ε₀).",
+    "In dense matter an atom does not feel just E. In the lesson on the inside of insulators we cut out a small round hole and found that the neighbors add P/(3 ε₀). Where the material ends at the hole, its dipoles leave plus charge on one wall and minus charge on the other. Between them stands the purple arrow in the sketch, along with E.",
+    { kind: "free", shows: "A material with arrows P to the right, and a round hole in it with one atom in the middle. The left wall of the hole carries plus charge, the right wall minus charge. At the atom two arrows point to the right, the field E and the part of the neighbors", parts: [
+      { line: [[-3.2, -1.9], [3.2, -1.9], [3.2, 1.9], [-3.2, 1.9]], closed: true, fill: true, tone: "blue", weight: "none" }, { circle: [0, 0], r: 1.5, fill: true, tone: "gold", weight: "thin" },
+      ...[-1.4, 0, 1.4].flatMap((y): Part[] => [{ arrow: [[-3, y], [-2.1, y]], tone: "blue", weight: "thin" }, { arrow: [[2.1, y], [3, y]], tone: "blue", weight: "thin" }]), { text: "P", at: [-2.55, 0.42], tone: "blue" },
+      ...[150, 180, 210].map((a): Part => ({ dot: [1.5 * Math.cos((a * Math.PI) / 180), 1.5 * Math.sin((a * Math.PI) / 180)], sign: "+" })), ...[-30, 0, 30].map((a): Part => ({ dot: [1.5 * Math.cos((a * Math.PI) / 180), 1.5 * Math.sin((a * Math.PI) / 180)], sign: "−" })),
+      { arrow: [[-0.65, 0.45], [0.65, 0.45]], tone: "orange", label: "E", side: "above" }, { arrow: [[-0.4, -0.45], [0.4, -0.45]], tone: "purple", label: "P/(3 ε₀)", side: "below" }, { thing: "ball", at: [0, 0], size: 0.42, tone: "blue", name: "atom" }, { text: "atom", at: [-0.68, 0], small: true, name: "atom" },
+    ] },
     "That was for a steady field. For light it is the same, because atoms are thousands of times closer together than one wavelength. The field of the wave changes from crest to trough over a few hundred nanometers. The neighbors that count are a few tenths of a nanometer away. So an atom and all its neighbors are in the same part of the wave, and swing together as if the field were the same everywhere.",
     "So each atom feels E + P/(3 ε₀), and",
     "P = N α ε₀ (E + P/(3 ε₀))",
@@ -131,12 +175,15 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   read("An index with two parts",
     "So far we left the i in α alone. Because of it, n itself has two parts, and we write n = n₁ − i n₂. What does that mean for the wave?",
     "The wave travels as e^(i ω (t − n z/c)), where z is the depth. Read it like this. At the surface, z = 0, there is an arrow that turns with the time, e^(i ω t). At the depth z everything happens later, by the time n z/c that the crests need to get there. Now we put in the two parts of n."),
-  work("Split the wave in two", ["Put n = n₁ − i n₂ into e^(i ω (t − n z/c)) and sort. We only need to look at the power, for that is where n stands."], [
+  work("Split the wave in two", ["Put n = n₁ − i n₂ into e^(i ω (t − n z/c)) and sort. We only need to look at the power, for that is where n stands.",
+    { kind: "curves", x: [0, 6.4], y: [-1.45, 1.2], names: ["depth z", "field"], curves: [{ of: "exp(-0.3466 x) cos(6.283 x)", tone: "orange", name: "wave" }, { of: "exp(-0.3466 x)", tone: "blue", dash: true, name: "fade" }], marks: [{ x: 2, on: 1, label: "½", name: "fade" }, { x: 4, on: 1, label: "¼", name: "fade" }, { x: 6, on: 1, label: "⅛", name: "fade" }], also: [
+      ...[2, 4, 6].map((z): Part => ({ line: [[z, -1.4], [z, 0.15]], tone: "quiet", weight: "thin", name: "layers" })), ...[1, 2, 3].map((i): Part => ({ text: `layer ${i}`, at: [2 * i - 1, -1.25], small: true, tone: "quiet", name: "layers" })),
+    ] }], [
     ["The power: i ω (t − n₁ z/c) + i ω × i n₂ z/c", "Put in n and multiply out. The two minus signs in front of i n₂ make a plus."],
     ["= i ω (t − n₁ z/c) − ω n₂ z/c", "i times i is −1. So the second piece has no i left.", "The second piece holds i times i. What is that?"],
-    ["The wave: e^(i ω (t − n₁ z/c)) × e^(−ω n₂ z/c)", "A sum in the power is a product of two powers."],
-    ["field = (a wave with crests moving at c/n₁) × e^(−ω n₂ z/c)", "The first factor has an i in its power, so it turns. It is a wave like the one in clear glass, with n₁ in the place of n. The second has no i, but a minus sign. It gets smaller and smaller with the depth."],
-  ], "The first part of the index slows the wave. The second makes it fade: each equal layer takes the same share of what reaches it."),
+    ["The wave: e^(i ω (t − n₁ z/c)) × e^(−ω n₂ z/c)", "A sum in the power is a product of two powers.", point("wave", "fade")],
+    ["field = (a wave with crests moving at c/n₁) × e^(−ω n₂ z/c)", "The first factor has an i in its power, so it turns. It is a wave like the one in clear glass, with n₁ in the place of n. The second has no i, but a minus sign. It gets smaller and smaller with the depth, like the dotted line.", point("fade")],
+  ], "The first part of the index slows the wave. The second makes it fade: each equal layer takes the same share of what reaches it. In the sketch that share is one half."),
   read("How fast does the light fade?",
     "What we see is not the field but the brightness. Brightness goes as the field squared, and to square a power of e you double the power. So it fades twice as fast, as e^(−2 ω n₂ z/c).",
     "We would like to have the wavelength λ in it, for that is what we know about a color. In empty space, and so nearly in air, light turns by 2 π radians while it goes on by one wavelength. Turned around, that is ω/c for each meter. So ω/c is 2 π/λ, and",
@@ -172,7 +219,12 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
     "They do have drag: every so often one hits something and loses its way. (In quantum mechanics electrons are waves, and a wave slips through a perfect row of atoms. What they hit is any flaw in the order, most of all the shaking caused by heat.) Call the average time between hits τ, tau. In copper it is 2.4 × 10⁻¹⁴ seconds.",
     "How can anyone know such a short time? You can measure how well copper conducts, and work back from that. Let us see how."),
   read("From hits to a conductivity",
-    "Put a steady field E on a metal. It pushes each electron with q E, so the speed grows by q E/m each second, until the next hit. Then it starts again. On average the last hit was the time τ ago. So the electrons drift at v = q E τ/m, as we found in the lesson on diffusion.",
+    "Put a steady field E on a metal. It pushes each electron with q E, so the speed grows by q E/m each second, until the next hit. Then it starts again. On average the last hit was the time τ ago. So the electrons drift at v = q E τ/m, as we found in the lesson on diffusion. The sketch follows one electron. Each hit brings its gained speed back to zero, and the blue dotted line is the average.",
+    { kind: "free", shows: "The speed that one electron gains, against the time. It climbs evenly, drops to zero at each hit, and climbs again just as steeply. The times between hits are very uneven", parts: [
+      { arrow: [[0, 0], [8.6, 0]], tone: "ink", weight: "thin", label: "time", side: "below" }, { arrow: [[0, 0], [0, 3.6]], tone: "ink", weight: "thin", name: "speed" }, { text: "speed gained", at: [1.55, 3.35], name: "speed" },
+      ...[[0, 1.2], [1.2, 1.5], [1.5, 3.2], [3.2, 3.3], [3.3, 3.75], [3.75, 7.05], [7.05, 7.2], [7.2, 8]].flatMap(([from, to]): Part[] => [{ line: [[from, 0], [to, to - from]], tone: "orange", name: "climb" }, { line: [[to, to - from], [to, 0]], tone: "orange", weight: "thin", dash: true, name: "hit" }]),
+      { line: [[0, 1], [8.4, 1]], tone: "blue", dash: true, name: "drift" }, { text: "v = q E τ/m", at: [4.05, 2.35], tone: "blue", name: "drift" }, { arrow: [[4.05, 1.95], [4.25, 1.1]], tone: "blue", weight: "thin", name: "drift" }, { text: "hit", at: [7.45, 2.6], tone: "orange", name: "hit" },
+    ] },
     "The current through each square meter is N q v. Put in v, and it is (N q² τ/m) times E. We call the current σ E. So σ, sigma, the conductivity, is what stands in front of E:",
     "σ = N q² τ/m",
     "In words: many electrons and long times between hits make a good conductor. This also gives us τ, because σ is easy to measure. (The next step, “Going deeper”, does it for copper.)"),
@@ -198,7 +250,14 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
     "Now the wave, with its own ω. For radio and radar ω is far below 1/τ: an electron is hit many times during one swing. Call these slow.",
     "For visible light ω is 3 or 4 × 10¹⁵. It swings many times between two hits, so it is fast, but it is still below ω_p.",
     "For hard ultraviolet and X-rays ω is above even that.",
-    "Three kinds of waves, and we will see that the metal treats them in three different ways."),
+    { kind: "free", shows: "A line for ω in copper. Each small mark is ten times the one before. At 4 times 10 to the 13 stands the rate of hits, 1/τ, and at 1.6 times 10 to the 16 the plasma frequency. Radar lies far to the left of both, visible light between them, X-rays to the right of both", parts: [
+      { line: [[10, 0], [13.6, 0], [13.6, 1.1], [10, 1.1]], closed: true, fill: true, tone: "blue", weight: "none", name: "slow" }, { line: [[13.6, 0], [16.2, 0], [16.2, 1.1], [13.6, 1.1]], closed: true, fill: true, tone: "gold", weight: "none", name: "fast" }, { line: [[16.2, 0], [19.6, 0], [19.6, 1.1], [16.2, 1.1]], closed: true, fill: true, tone: "purple", weight: "none", name: "above" },
+      { text: "slow", at: [11.8, 0.58], tone: "blue", name: "slow" }, { text: "fast", at: [14.9, 0.58], tone: "gold", name: "fast" }, { text: "above ω_p", at: [17.9, 0.62], tone: "purple", name: "above" },
+      { arrow: [[10, 0], [20, 0]], label: "ω", side: "below" }, ...[11, 12, 13, 14, 15, 16, 17, 18, 19].map((at): Part => ({ line: [[at, -0.12], [at, 0.12]], weight: "thin" })),
+      { line: [[13.6, 1.3], [13.6, -0.35]], tone: "blue", weight: "thick", label: "1/τ", side: "below" }, { line: [[16.2, 1.3], [16.2, -0.35]], tone: "purple", weight: "thick", label: "ω_p", side: "below" },
+      { dot: [11, 1.35], tone: "ink", label: "radar", side: "above" }, { dot: [15.55, 1.35], tone: "ink", label: "visible", side: "above" }, { dot: [18.4, 1.35], tone: "ink", label: "X-rays", side: "above" },
+    ] },
+    "Three kinds of waves, and we will see that the metal treats them in three different ways. In the sketch each small mark on the line is ten times the one before."),
   ask("A hot stove plate sends infrared light with ω = 4 × 10¹⁴ radians each second onto a copper pan. Which kind of wave is that?", 2, [["A slow one, since infrared shakes more slowly than visible light", "It does. But that is not what counts. Compare it with the rate of hits, 4 × 10¹³: it is ten times faster."], ["Faster than ω_p", "For copper ω_p is 1.6 × 10¹⁶. This light is 40 times below it."], ["A fast one, but below ω_p", "Right. It swings more than once between two hits, so the hits matter little. And it is far below ω_p, just like visible light."]]),
   work("What counts for slow waves", ["When the wave shakes slowly compared with the hits, most of our formula n² = 1 + (N q²/(ε₀ m))/(−ω² + i ω/τ) can be dropped. Take a radio wave of a million hertz in copper. That is ω = 2 π × 10⁶ = 6.3 × 10⁶. How large is each piece?"], [
     ["−ω² can be dropped", "ω² is 4 × 10¹³. (That 1/τ is the same number is chance.) The other piece, ω/τ, is 6.3 × 10⁶ × 4 × 10¹³ = 2.5 × 10²⁰. That is 6 million times more.", "Below the line stand −ω² and i ω/τ, and 1/τ is 4 × 10¹³. Which of them can we forget?"],
@@ -209,7 +268,11 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   ], "So for slow waves the index depends on two things only, how well the metal conducts and how fast the wave shakes."),
   read("The square root of −i",
     "We have n², and want n. The size is no trouble. But what is the square root of −i?",
-    "Think of arrows. Multiplying by i turns an arrow a quarter turn to the left. Multiplying by −i turns it a quarter turn to the right, back by 90°. We look for a turn that makes −i when you do it twice. That is half of a quarter turn. So the root of −i turns an arrow back by 45°."),
+    "Think of arrows. Multiplying by i turns an arrow a quarter turn to the left. Multiplying by −i turns it a quarter turn to the right, back by 90°. We look for a turn that makes −i when you do it twice. That is half of a quarter turn. So the root of −i turns an arrow back by 45°, like the orange one in the sketch.",
+    { kind: "free", shows: "Arrows of length 1 from the middle of a circle. The arrow 1 points to the right, the arrow i up, and the arrow −i down. Halfway between 1 and −i lies the root of −i", points: { O: [0, 0], one: [1, 0], root: [0.7071, -0.7071], minus: [0, -1] }, parts: [
+      { circle: "O", r: 1, dash: true, tone: "quiet" }, { arrow: ["O", [0, 1]], tone: "quiet", weight: "thin", label: "i", side: "above" }, { arrow: "O one", tone: "gold", label: "1", side: "right" }, { arrow: "O minus", tone: "blue", label: "−i", side: "below" },
+      { arrow: "O root", tone: "orange", weight: "thick", name: "√(−i)" }, { text: "√(−i)", at: [1, -0.84], tone: "orange", name: "√(−i)" }, { angle: "one O root", is: 45 }, { angle: "root O minus", is: 45 }, { text: "45°", at: [0.49, -0.17] }, { text: "45°", at: [0.17, -0.5] },
+    ] }),
   work("Two equal parts", ["Now write this turn as a number, and find the two parts of n."], [
     ["√(−i) = (1 − i)/√2", "Take an arrow of length 1, turned back by 45°. It has equal parts, and by Pythagoras each is 1/√2. It points down, so the part with i has a minus."],
     ["((1 − i)/√2)² = (1 − 2 i − 1)/2 = −i", "Check it by squaring. The −1 in the bracket is i²."],
@@ -220,7 +283,10 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   read("A wave that crawls and dies",
     "What does an index of 700,000 do to a wave? The crests move at c/n₁. That is 3 × 10⁸ ÷ 700,000, or 430 meters each second. They crawl along not much faster than sound does in air.",
     "And the wave dies as it crawls. Down to the depth z it turns through ω n₁ z/c radians, and its field fades by e^(−ω n₂ z/c). But n₁ and n₂ are equal, so the same number stands in both places. Go in by one wavelength, counted inside the metal. There the wave has turned through 2 π radians. So it has faded by e^(−2π), and that is 1/535.",
-    "In one of its own wavelengths it falls to a five-hundredth."),
+    { kind: "curves", x: [0, 7], y: [-1.1, 1.25], names: ["", "field"], curves: [{ of: "cos(x)", tone: "quiet", dash: true, to: 6.2832, name: "clear" }, { of: "exp(-x) cos(x)", tone: "orange", name: "wave" }], also: [
+      { line: [[6.2832, -0.12], [6.2832, 0.12]], name: "end" }, { span: [[0, -1.28], [6.2832, -1.28]], label: "one wavelength", side: "below", name: "end" }, { text: "depth", at: [6.95, 0.28] }, { text: "in the metal", at: [3.25, 0.24], tone: "orange", name: "wave" }, { text: "without fading", at: [4.2, 0.95], tone: "quiet", name: "clear" },
+    ] },
+    "In one of its own wavelengths it falls to a five-hundredth. In the sketch there is nothing left to see long before that."),
   work("Slow waves: skin deep", ["How deep does the wave get? The depth at which the field is down to 37 percent is called the skin depth, δ (delta). 37 percent is 1/e, so there the power is −1."], [
     ["ω n₂ δ/c = 1", "The fading part is e^(−ω n₂ z/c). At z = δ the power must be −1."],
     ["δ = c/(ω n₂)", "Solve for δ."],
@@ -230,6 +296,11 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   ], "In words: better conductors and faster waves give a thinner skin. One skin leaves 37 percent of the field, two skins leave 14 percent, three leave 5."),
   read("What happens to the rest?",
     "Most of the wave never gets in. What happens to the rest? The moving electrons send out waves too. Going forward they cancel the wave, going back they are the reflection.",
+    { kind: "free", shows: "A block of metal with a thin skin on its left side. A wave comes in from the left, and nearly all of it goes back to the left. Only a very short piece reaches into the skin", parts: [
+      { line: [[0, -1.5], [3, -1.5], [3, 1.5], [0, 1.5]], closed: true, fill: true, tone: "quiet", weight: "none", name: "metal" }, { line: [[0, -1.5], [0.35, -1.5], [0.35, 1.5], [0, 1.5]], closed: true, fill: true, tone: "orange", weight: "none", name: "skin" }, { line: [[0, -1.5], [0, 1.5]], weight: "thick", name: "metal" },
+      { text: "metal", at: [1.75, 0], tone: "quiet", name: "metal" }, { line: [[0.17, 1.5], [0.17, 1.85]], tone: "orange", dash: true, label: "skin", side: "above", name: "skin" },
+      { wave: [[-3.6, 0.65], [-0.05, 0.65]], waves: 4, high: 0.24, tip: true, tone: "blue", label: "comes in" }, { wave: [[-0.05, -0.65], [-3.5, -0.65]], waves: 4, high: 0.23, tip: true, tone: "gold", label: "goes back" },
+    ] },
     "A small part does stay in the skin. There the electrons are pushed and hit, pushed and hit, and the metal gets a little warm. The better the metal conducts, the smaller that part is."),
   graph("How deep does it get?", "Change the frequency of a wave that hits copper.", "skin", "At mains frequency, 50 hertz, it goes in about a centimeter. So the middle of a very thick power cable would carry almost nothing, and such cables are built from many thin strands or left hollow. At 5,000 hertz it is ten times less: 100 times the frequency, a tenth of the depth."),
   work("Going deeper: check it at 50 hertz", ["Mains current shakes at 50 hertz. For copper σ is 5.8 × 10⁷. How thick is the skin?"], [
@@ -249,7 +320,12 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   read("Fast waves: going clear",
     "So for fast waves we have",
     "n² = 1 − ω_p²/ω² and ω_p² = N q²/(ε₀ m)",
-    "Here is ω_p again. It is the plasma frequency, the rate at which a cloud of electrons sloshes back and forth by itself when you push it aside. We met it in the lesson on finding fields.",
+    "Here is ω_p again. It is the plasma frequency, the rate at which a cloud of electrons sloshes back and forth by itself when you push it aside. We met it in the lesson on finding fields. In the sketch the blue cloud has been pushed a little to the right. On its left it leaves plus charge bare, and that pulls it back. It rushes past the middle, is pulled back again, and so it swings.",
+    { kind: "free", shows: "A block of metal whose cloud of electrons has been pushed a little to the right. On the left a strip of plus charge is left bare, on the right a strip of electrons sticks out. The cloud is pulled back to the left", parts: [
+      { line: [[-3, -1.3], [2.4, -1.3], [2.4, 1.3], [-3, 1.3]], closed: true, fill: true, tone: "orange", weight: "thin", name: "atoms" }, { line: [[-2.4, -1.3], [3, -1.3], [3, 1.3], [-2.4, 1.3]], closed: true, fill: true, tone: "blue", name: "cloud" }, { line: [[2.4, -1.3], [2.4, 1.3]], tone: "orange", dash: true, name: "atoms" },
+      ...[-0.85, 0, 0.85].flatMap((y): Part[] => [{ dot: [-2.7, y], sign: "+", size: 0.9, name: "bare" }, { dot: [2.7, y], sign: "−", size: 0.9, name: "cloud" }]),
+      { text: "cloud of electrons", at: [0.05, 0.72], tone: "blue", name: "cloud" }, { arrow: [[0.9, -0.35], [-0.9, -0.35]], tone: "purple", weight: "thick", label: "pulled back", side: "below", name: "pull" },
+    ], rough: "The shift is drawn much too large." },
     "Now everything depends on which is larger, ω or ω_p. If the light is slower than the electrons slosh, ω_p²/ω² is more than 1, and n² is negative. If it is faster, n² is positive. Let us try one of each."),
   work("Below the plasma frequency", ["Take light with half the plasma frequency, so ω_p/ω is 2."], [
     ["n² = 1 − 2² = −3", "The square of the index is negative."],
@@ -263,7 +339,15 @@ export const LESSON = lesson("dense-materials", "Light in dense matter", "Why is
   read("Above the plasma frequency",
     "Now take light with twice the plasma frequency, so ω_p/ω is ½. Then n² = 1 − ¼ = 0.75. The 1 is the larger one now, and n² is positive.",
     "So n is an ordinary number, 0.87, a bit less than 1. There is no i in it. So n₂ is 0, and there is no fading at all.",
-    "What has happened? The electrons are too slow to cancel the wave: the field turns around before they have got far. And the metal suddenly becomes clear like glass."),
+    "What has happened? The electrons are too slow to cancel the wave: the field turns around before they have got far. And the metal suddenly becomes clear like glass.",
+    { kind: "pair", stacked: true, names: ["Half the plasma frequency", "Twice the plasma frequency"], left: { kind: "free", shows: "A long wave that stands in front of a metal. Inside the metal its curve falls to nothing within a short way, without a single swing", parts: [
+      { line: [[0, -2.1], [7.5, -2.1], [7.5, 2.1], [0, 2.1]], closed: true, fill: true, tone: "quiet", weight: "none", name: "metal" }, { line: [[-7.5, 0], [7.5, 0]], tone: "quiet", weight: "thin" },
+      { curve: "2 cos(x + 1.0472)", from: -7.5, to: 0, tone: "blue" }, { curve: "exp(-1.7321 x)", from: 0, to: 7.5, tone: "orange" }, { text: "metal", at: [5.6, 1.3], tone: "quiet" },
+    ] }, right: { kind: "free", shows: "A wave of a quarter of that length. It runs on through the metal without getting weaker, and its crests lie a little farther apart there", parts: [
+      { line: [[0, -2.1], [7.5, -2.1], [7.5, 2.1], [0, 2.1]], closed: true, fill: true, tone: "quiet", weight: "none", name: "metal" }, { line: [[-7.5, 0], [7.5, 0]], tone: "quiet", weight: "thin" },
+      { curve: "1.072 cos(4 x)", from: -7.5, to: 0, tone: "blue" }, { curve: "1.072 cos(3.4641 x)", from: 0, to: 7.5, tone: "orange" }, { text: "metal", at: [5.6, 1.6], tone: "quiet" },
+    ] } },
+    "The sketch shows both lights at the same metal. The upper one, from the last steps, only reaches in a little. The lower one runs on, with its crests slightly farther apart than outside."),
   graph("Turn a metal clear", "The wave starts at strength 1 just inside the metal. How much is left at a certain depth? Violet light has a wavelength of 400 nm. Shorter waves, to the left, are ultraviolet.", "clearmetal", "Well to the right of the edge a hundred nanometers stop most of the wave. To the left of it nothing is stopped. With 2.5 × 10²⁸ free electrons in each cubic meter, as in sodium, the edge is at 211 nm. With more electrons it moves to shorter waves."),
   ask("You look into a silver mirror. Where does the light come from that reaches your eye?", 1, [["It bounced off the hard, smooth surface like a ball", "Glass is hard and smooth too, and it sends back only about 4 percent. Smoothness makes the picture sharp, but not bright."], ["From free electrons in a thin skin of the metal, which shake and send out light of their own", "Right. Going forward their waves cancel the light, going back they are the reflection. A few tens of nanometers of silver are enough for most of it."], ["It went deep into the metal, turned around there and came out again", "It never gets deep. A layer a ten-thousandth of a millimeter thick is already a good mirror."]]),
   work("Work one through: sodium", ["Where should sodium turn clear? Each atom gives one free electron, so we only have to count the atoms. The density is 970 kg in each cubic meter, and one atom weighs 3.82 × 10⁻²⁶ kg."], [
