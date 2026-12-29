@@ -59,7 +59,7 @@ export const LESSON = lesson("amplitudes", "Working with amplitudes", "How do yo
     "That's nearly everything, and it goes a remarkably long way. We'll try it on the two holes first, then on a lamp beside the holes, then on a crystal, and by then we'll be ready for the two nuclei."),
   read("What kind of arrow is it?",
     "This arrow doesn't point anywhere in the room. It's more like the hand of a clock drawn on a piece of paper. Its length tells you how strongly something may happen. And since amplitudes behave like waves, as you saw at the two holes, there's also an angle, which tells you where the wave is in its swing: at a crest, in a trough, or somewhere in between.",
-    drawn({ shows: "A dial with one arrow, like the hand of a clock. Its length says how strongly something may happen. Its angle, counted from a dotted level line, says where the wave is in its swing", points: { O: [0, 0], E: [2, 0], P: from([0, 0], 2, 50) }, parts: [
+    drawn({ shows: "A dial with one arrow, like the hand of a clock. Its length says how strongly something may happen. Its angle, counted from a dotted horizontal line, says where the wave is in its swing", points: { O: [0, 0], E: [2, 0], P: from([0, 0], 2, 50) }, parts: [
       { circle: "O", r: 2, tone: "quiet", weight: "thin" }, { line: "O E", dash: true, tone: "quiet" }, { arrow: "O P", tone: "orange", weight: "thick", name: "length" }, { angle: "E O P", tone: "blue", out: 0.8, name: "angle" }, { dot: "O", size: 1.2 },
       { text: "length:\nhow strongly", at: [-3.9, 1.1], tone: "orange", name: "length" }, { text: "angle: where\nin its swing", at: [4, 0.75], tone: "blue", name: "angle" },
     ] }),

@@ -82,7 +82,7 @@ export function curves(p: Of<"curves">): Scene {
   p.ticks?.y?.forEach(([y, label]) => pieces.push({ line: [[zero[0] - (x1 - x0) * 0.012, y], [zero[0] + (x1 - x0) * 0.012, y]], paint: { w: 2.2 }, name: tick(label) }, { hang: [zero[0], y], label, side: "left", away: 5, z: 0.86, name: tick(label) }));
   p.levels?.forEach(({ y, label, name, tone = "purple", from = x0, to = x1 }) => {
     pieces.push({ line: [[from, y], [to, y]], tone, dash: true, label, name: name ?? label ?? "level" });
-    said.push(`A level line${label ? `, ${spoken(label)},` : ""} runs at ${num(y, 2)}.`);
+    said.push(`A horizontal line${label ? `, ${spoken(label)},` : ""} runs at ${num(y, 2)}.`);
   });
   p.curves.forEach(({ of, from = x0, to = x1, label, dash }, i) => {
     pieces.push({ curve: of, from, to, label, dash, tone: toneOf(i), name: nameOf(i), cut: true });

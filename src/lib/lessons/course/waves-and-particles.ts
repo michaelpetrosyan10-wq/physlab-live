@@ -19,7 +19,7 @@ const trains = (long: number): Of<"free"> => ({ kind: "free", shows: `Two trains
   { curve: `0.5 sin(12.5664 x) step(x - ${7.8 - long}) + 0.75`, from: 7.8 - long, to: 7.8, tone: "blue", weight: "thin", name: "first" }, { curve: `0.5 sin(12.5664 x) - 0.75`, from: 4.8 - long, to: 4.8, tone: "orange", weight: "thin", name: "last" },
   { line: [[7.8, 1.5], [7.8, -1.75]], dash: true, tone: "quiet", name: "late" }, { line: [[4.8, 0], [4.8, -1.75]], dash: true, tone: "quiet", name: "late" }, { span: [[4.8, -1.75], [7.8, -1.75]], label: "m N λ", side: "below", name: "late" }, { arrow: [[8.1, 0], [9.1, 0]], weight: "thin", name: "way" }, { line: [[0.2, 0], [0.25, 0]], weight: "none" },
 ] });
-/** Arrows on a level line, one for each quarter or eighth of a wave. Each stands on its place and shows the angle there. */
+/** Arrows on a horizontal line, one for each quarter or eighth of a wave. Each stands on its place and shows the angle there. */
 const fan = (count: number, step: number, y: number, first: number, turn: number, tone: "orange" | "blue", name: (i: number) => string): Part[] => Array.from({ length: count }, (_, i): Part => {
   const a = ((first + i * turn) * Math.PI) / 180;
   return { arrow: [[i * step, y], [i * step + 0.85 * Math.cos(a), y + 0.85 * Math.sin(a)]], tone, name: name(i) };

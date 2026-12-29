@@ -37,7 +37,7 @@ const ONE_BEAT: Sketch = {
     { line: [[0, 29], [1, 29]], tone: "orange", dash: true, name: "average" }, { text: "average 29", at: [0.885, 22.6], tone: "orange", name: "average" },
     { text: "49", at: [0.075, 53], name: "loud" }, { text: "9", at: [0.5, 14.5], name: "quiet" }, { text: "29", at: [0.31, 34], name: "between" },
   ],
-  alt: "The energy during one beat. The curve begins at its highest point, where the two notes are in step. After a quarter of a turn it is halfway down, and it is lowest where they are opposite. Then it climbs back to its old height at the end of the beat. A dotted level line stands for the average.",
+  alt: "The energy during one beat. The curve begins at its highest point, where the two notes are in step. After a quarter of a turn it is halfway down, and it is lowest where they are opposite. Then it climbs back to its old height at the end of the beat. A dotted horizontal line stands for the average.",
 };
 /** u is 48 degrees and d is 27 degrees. */
 const MIRRORED: Sketch = {
@@ -62,7 +62,7 @@ const STRENGTH: Sketch = {
   curves: [{ of: "(1 + 0.5 cos(x)) cos(15 x)", tone: "blue", name: "wave" }, { of: "1", tone: "quiet", dash: true, name: "no sound" }, { of: "1 + 0.5 cos(x)", tone: "orange", name: "strength" }],
   also: [{ text: "1 + q cos S t", at: [3.14, 1.55], tone: "orange", name: "strength" }, { text: "time", at: [9.1, -1.75] }],
   rough: "The carrier is drawn much too slow, so that you can see its swings.",
-  alt: "A fast wave, the carrier. Its crests touch a slow curve, 1 + q cos St, which goes up to 1.5, down to 0.5 and up again. A dotted level line stands at 1, the strength without a sound.",
+  alt: "A fast wave, the carrier. Its crests touch a slow curve, 1 + q cos St, which goes up to 1.5, down to 0.5 and up again. A dotted horizontal line stands at 1, the strength without a sound.",
 };
 /** Two notes of 35 and 45 Hz, and an even mixture of all notes from 35 to 45 Hz. 1/10 of a second is 4.4 long. */
 const swells = (outline: string, y: number, name: string): Part[] => [
@@ -139,7 +139,7 @@ const LUMP: Sketch = {
 /** A triangle with the sides 4, 3 and 5. The step is 0.9, and the short side of the small triangle lies along the longer E. */
 const ENERGY_SIDE: Sketch = {
   kind: "free", shows: "A triangle with a right angle, and how its long side grows",
-  alt: "A triangle with a right angle. Its level side is p c, its upright side is m c², and its long side is E. The level side grows by a small step c dp, and so the long side grows by dE. The step and the growth are two sides of a small triangle at the corner, which has the shape of the large one.",
+  alt: "A triangle with a right angle. Its horizontal side is p c, its vertical side is m c², and its long side is E. The horizontal side grows by a small step c dp, and so the long side grows by dE. The step and the growth are two sides of a small triangle at the corner, which has the shape of the large one.",
   rough: "The step c dp is drawn much too large.",
   points: { O: [0, 0], M: [0, 3], P: [4, 0], Q: [4.9, 0], F: [4.9 - (0.9 * 4.9 * 4.9) / 33.01, (0.9 * 4.9 * 3) / 33.01] },
   parts: [

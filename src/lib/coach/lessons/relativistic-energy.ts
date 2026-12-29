@@ -7,163 +7,163 @@ import { an, capital, num, PEOPLE } from "../write";
 const mistakes: Mistake[] = [
   {
     id: "all-is-relative", habit: "limits", name: "Called every motion relative",
-    thinking: "\"Everything is relative\" is the one sentence people remember of Einstein. From there it is a short step to say that nothing about motion can be found out from inside, or that two travelers must always find the same.",
+    thinking: "\"Everything is relative\" is the one line everybody remembers from Einstein. If you take it at its word, you can't find out anything about motion from the inside, and two travelers always have to find the same thing.",
     why: [
-      "Sit on a swivel chair, shut your eyes and let a friend turn it. You know at once, and your arms are drawn outward. Nobody has to tell you what you are turning compared with. When a bus brakes hard, you know it blindfolded as well.",
-      "The principle speaks about one kind of motion only: steady, and in a straight line. Spinning, braking and turning back are not of this kind. They leave marks inside.",
+      "Sit on a swivel chair, shut your eyes and let a friend spin you. You know it right away, because your arms get pulled outward, and nobody has to tell you what you're spinning compared with. You'd notice a bus braking hard with a blindfold on, too.",
+      "The principle only talks about one kind of motion, steady and in a straight line. Spinning, braking and turning back aren't that kind, so you can detect them from the inside.",
     ],
-    fix: "Ask first what kind of motion it is. Only steady motion in a straight line hides from every experiment on board.",
-    always: "Steady and straight: hidden. Spinning, braking, turning back: it shows.",
+    fix: "First ask what kind of motion it is. Only steady motion in a straight line is hidden from every experiment on board.",
+    always: "Steady and straight is hidden. Spinning, braking and turning back aren't.",
   },
   {
-    id: "speed-can-be-felt", habit: "everyday", name: "Thought that speed shows from inside",
-    thinking: "In a car or a train you always know that you are moving. It hums and shakes, the wind blows, and trees go by. So speed itself seems to be something that you can feel.",
+    id: "speed-can-be-felt", habit: "everyday", name: "Thought you can detect speed from inside",
+    thinking: "In a car or a train you always know you're moving. It hums and shakes, the wind blows, and trees go by. So it seems that speed itself is something you can feel.",
     why: [
-      "Go through what you really notice. The shaking comes from the bumps in the road, the wind from an open window, and the trees are outside. Take these away one by one. On a smooth flight at night you pour water into a cup at 900 km/h, and it falls straight down as in your kitchen.",
-      "At this moment you are riding with the Earth around the Sun at 30 km every second. You have never felt it, and no instrument in a closed room has ever shown it.",
+      "Think about what you're really noticing. The shaking comes from bumps in the road, the wind comes in through an open window, and the trees are outside. On a smooth flight at night all of that is gone, and at 900 km/h you can pour water into a cup just as you do in your kitchen.",
+      "Right now you're riding with the Earth around the Sun at 30 km every second. You've never felt it, and no instrument in a closed room has ever detected it.",
     ],
-    fix: "Ask what would go differently inside. A bump, a curve or a stop does something. A steady speed does nothing at all.",
-    always: "What I feel is bumps and changes, never the speed itself.",
+    fix: "Ask what would happen differently inside. A bump, a curve or a stop does something, but a steady speed does nothing at all.",
+    always: "I feel bumps and changes, never the speed itself.",
   },
   {
-    id: "one-time-for-all", habit: "everyday", name: "Took one time for everybody",
-    thinking: "All your life clocks have agreed: yours, the one at the station, a friend's in another city. So time seems to run on by itself, the same for everyone, and one hour seems to be one hour wherever it is spent.",
+    id: "one-time-for-all", habit: "everyday", name: "Used one time for everybody",
+    thinking: "All your life clocks have agreed, whether it's yours, the one at the station, or a friend's in another city. So it's natural to think that time runs the same for everyone, and that an hour is an hour wherever you spend it.",
     why: [
-      "They agree because everything you meet is slow. The speed of an airliner holds a clock back by one second in about 90,000 years. Nobody could notice that at the gate.",
-      "Fast things show it. A muon at rest lasts about 2 millionths of a second. In a ring at 99.94% of light speed muons lasted 29 times longer by the clocks in the hall. Every laboratory with fast particles has to reckon with this, day after day.",
+      "They agree because everything around you is slow. At the speed of an airliner, a clock takes about 90,000 years to fall one second behind, so nobody is going to notice that at the gate.",
+      "With fast things you can't miss it. A muon at rest lasts about 2 millionths of a second, but in a ring at 99.94% of light speed muons lasted 29 times longer by the clocks in the hall. Every laboratory with fast particles has to take this into account.",
     ],
-    fix: "Say whose clock each time belongs to. Between a moving clock and yours stands the factor 1/√(1 − v²).",
-    always: "Write beside every time whose clock it is.",
+    fix: "For each time, say whose clock it's from. The factor between a moving clock and yours is 1/√(1 − v²).",
+    always: "Next to every time, write whose clock it is.",
   },
   {
     id: "news-is-late", habit: "viewpoint", name: "Forgot that the news takes time",
-    thinking: "In a room you see things at the moment when they happen, so seeing and happening feel like one and the same. You treated something far away as if it were seen at once.",
+    thinking: "In a room you see things the moment they happen, so seeing and happening feel like the same thing. Here you treated something far away as if you could see it right away, too.",
     why: [
-      "Stand far from someone who hammers a post. You see the hammer come down, and the knock comes later. Sound needs time, and light does too. It takes 8 minutes from the Sun, and 4 years for 4 light-years.",
-      "So the flashes of a ship that flies away come late, and each one comes later than the last, because it starts from farther away. We see such a ship turn around long after it has turned.",
+      "Watch someone far away hammering a post. You see the hammer come down, and you hear the knock later, because sound takes time. So does light. From the Sun it takes 8 minutes, and from 4 light-years away it takes 4 years.",
+      "So when a ship is flying away, its flashes reach us late, and each one is later still because it starts from farther out. And by the time we see the ship turn around, it turned long ago.",
     ],
-    fix: "Keep two times for every event: when it happens, and when its light arrives. The second is later by one year for each light-year.",
-    always: "Seen = happened + one year for every light-year.",
+    fix: "Give every event two times, when it happens and when its light gets here. The second one is a year later for every light-year of distance.",
+    always: "We see it one year late for every light-year.",
   },
   {
-    id: "plain-adding", habit: "limits", name: "Added the speeds plainly",
-    thinking: "Walk forward in a moving train, and your speed and the speed of the train add up. That has always worked, for trains, boats and moving walkways, so you did the same here.",
+    id: "plain-adding", habit: "limits", name: "Just added the speeds",
+    thinking: "When you walk forward in a moving train, your speed and the train's speed add up. That has always worked, with trains, boats and moving walkways, so you did the same thing here.",
     why: [
-      "Shine a lamp forward from a ship at half of light speed. Plain adding says 1.5 for its light. But the light from fast particles has been timed, and some of them were nearly as fast as light themselves. It always came at 1.",
-      "The plain rule takes for granted that rulers and clocks on board are the same as ours. They are not. For a walk in a train the mistake is one part in two thousand million million, so nobody could ever have noticed.",
+      "Shine a lamp forward from a ship at half of light speed. Just adding gives 1.5 for its light. But people have timed the light from particles that were themselves going nearly as fast as light, and it always came at 1.",
+      "Just adding assumes that rulers and clocks on board are the same as ours, and they aren't. For a walk in a train the error is about one part in two million billion, so nobody could ever have noticed.",
     ],
-    fix: "Add the two speeds, and then divide by 1 plus their product.",
-    always: "Fast speeds: add them, then divide by 1 plus their product.",
+    fix: "Add the two speeds, then divide by 1 plus their product.",
+    always: "For fast speeds, add them and divide by 1 plus their product.",
   },
   {
-    id: "wrong-way", habit: "direction", name: "Turned a direction around",
-    thinking: "You had the right pieces, and one of them went in the wrong way around: toward instead of away, or forward instead of backward. In words the two differ so little that a sign slips easily.",
+    id: "wrong-way", habit: "direction", name: "Got a direction backward",
+    thinking: "You had the right pieces, but one of them went in backward, away instead of toward, or forward instead of backward. In words the two look so much alike that a sign flips easily.",
     why: [
-      "Take an extreme. The crew fires a probe backward exactly as fast as the ship flies forward. For us it must stand still. If your sign makes it faster than the ship, the sign has turned over.",
-      "It is the same with flashes. From a thing that leaves, each flash has a longer way than the last, so they come in seldom. From a thing that comes at you, they come in thick and fast.",
+      "Try an extreme case. Suppose the crew fires a probe backward exactly as fast as the ship flies forward. For us it has to stand still. If your sign makes it faster than the ship, the sign is backward.",
+      "Flashes work the same way. When something is leaving, each flash has farther to go than the last, so they come in rarely. When it's coming toward you, they come in thick and fast.",
     ],
-    fix: "Choose which way counts as plus, and give every speed its sign before you put it into a rule.",
-    always: "A sign before every speed: forward plus, backward minus.",
+    fix: "Choose which direction is plus, and give every speed its sign before you put it into a formula.",
+    always: "Forward is plus, backward is minus, and every speed gets a sign.",
   },
   {
     id: "one-part-only", habit: "part", name: "Counted only one part",
-    thinking: "One piece of the story stands out, and you worked with that one. Another piece is just as real and easier to overlook: the way home, the ship's own motion, the second partner, or the momentum that has to go on.",
+    thinking: "One piece of the story caught your eye, and you worked with that. But another piece is just as real and easier to miss, like the trip home, the ship's own motion, the other particle, or the momentum that has to keep going.",
     why: [
-      "Throw a ball across a flying ship. It moves across, and it also goes along with the ship. If it did only the first, it would be left behind and hit the back wall at once.",
-      "In a crash it is the same. The energy, the momentum and both partners have to be in the books, before and after. Leave one out and the books do not balance. That is a handy test.",
+      "Throw a ball across a flying ship. It moves across, but it's also moving along with the ship. If it weren't, it would get left behind and hit the back wall right away.",
+      "It's the same in a crash. The energy, the momentum and both of the things that hit have to be counted, before and after. If you leave one out, the totals don't match, so that's a good way to check yourself.",
     ],
-    fix: "Before you calculate, write a list of everything that takes part. Then see to it that each item turns up in your sum.",
-    always: "List every piece first, and tick each one off at the end.",
+    fix: "Before you calculate, list everything that takes part. Then make sure each item shows up in your work.",
+    always: "List all the pieces first, and check each one off at the end.",
   },
   {
-    id: "speed-tells-all", habit: "limits", name: "Let the speed tell the whole story",
-    thinking: "With bicycles, balls and cars the speed tells you everything. More energy shows as more speed, and when the speed stays the same, nothing seems to grow. The old rules m v and ½ m v² say just that, and they were always good enough.",
+    id: "speed-tells-all", habit: "limits", name: "Went by the speed alone",
+    thinking: "With bicycles, balls and cars, speed tells you everything. More energy means more speed, and if the speed stays the same, nothing is growing. That's what the old formulas m v and ½ m v² say, and they've always been good enough.",
     why: [
-      "In the 1960s electrons were sped up with more and more volts and then timed. With 4.5 million volts Newton's rule promises more than 4 times the speed of light. They came in a hair below 1. But where they were stopped, they gave off all the heat that the 4.5 million volts had paid for.",
-      "So near light speed the speed hardly moves any more, while energy and momentum go on growing without limit. Nothing of the push is lost.",
+      "In the 1960s people sped up electrons with more and more volts and then timed them. For 4.5 million volts Newton's formula promises more than 4 times the speed of light. They came in just below 1. But when they were stopped, they gave off all the heat that the 4.5 million volts had paid for.",
+      "So near light speed the speed hardly changes anymore, while energy and momentum keep growing without limit. None of the push is lost.",
     ],
-    fix: "Count in energy and momentum, with the factor 1/√(1 − v²) in both. Work out the speed only at the very end.",
-    always: "Near light speed count energy and momentum. The speed hardly tells.",
+    fix: "Work with energy and momentum, which both have the factor 1/√(1 − v²) in them. Find the speed at the very end.",
+    always: "Near light speed, follow the energy and momentum, not the speed.",
   },
   {
     id: "rest-energy", habit: "names", name: "Mixed up two energies",
-    thinking: "A moving particle has two energies that go by nearly the same name: all that it has, and the part that comes from its motion. With a ball you only ever meet the second, so one easily lands in the place of the other.",
+    thinking: "A moving particle has a total energy and a kinetic energy, and the two are easy to confuse. With a ball the kinetic energy is the only one you ever talk about, so one easily ends up in the other's place.",
     why: [
-      "An electron at rest is not without energy. When it meets its partner and both vanish, 0.511 MeV of light come out for each of them, though neither was moving. That is the store m c².",
-      "So a particle with 1 m c² of motion has 2 m c² in all. If you take the 1 for everything it has, you find a particle at rest. In truth it flies at 87% of light speed.",
+      "An electron has energy even at rest. When it meets its antiparticle and both of them vanish, 0.511 MeV of light comes out for each one, even though neither was moving. That's the store m c².",
+      "So a particle with a kinetic energy of 1 m c² has a total of 2 m c². If you take the 1 for the total, you get a particle at rest, when it's really flying at 87% of light speed.",
     ],
-    fix: "Write one line: all the energy = m c² + the energy of motion. Mark the one you have and the one that is asked for.",
-    always: "Ask of every energy: with or without the m c² at rest?",
+    fix: "Write down: total energy = m c² + kinetic energy. Then mark the one you have and the one you're asked for.",
+    always: "For every energy, ask whether the m c² is in it.",
   },
   {
     id: "mass-is-stuff", habit: "everyday", name: "Took mass for an amount of stuff",
-    thinking: "One kilogram of clay and another kilogram of clay make two kilograms. In the kitchen and in the shop it is always so. So mass seems to count the stuff, and heat, motion and light seem to weigh nothing.",
+    thinking: "One kilogram of clay plus another kilogram of clay makes two kilograms. It always works in the kitchen and at the store. So mass seems to count the stuff, and heat, motion and light don't seem to weigh anything.",
     why: [
-      "Weigh one helium atom against the four hydrogen atoms that it can be made from. The helium is 0.7% lighter. This has been measured to many digits. If mass counted stuff, nothing could be missing.",
-      "Your scales cannot show it, because c² is so huge. All the heat in a full bathtub has less than a millionth of a gram.",
+      "Compare one helium atom with the four hydrogen atoms it can be made from. The helium is 0.7% lighter, and that's been measured very precisely. If mass counted stuff, nothing could be missing.",
+      "Your scale can't show you this, because c² is so huge. All the heat in a full bathtub weighs less than a millionth of a gram.",
     ],
-    fix: "Take mass as all the energy that a thing has while it sits still, divided by c². Heat, motion inside and wound springs all count.",
+    fix: "Think of mass as all the energy a thing has when it's at rest, divided by c². Heat, motion inside and wound-up springs all count.",
     always: "Mass counts all the energy inside, not the pieces.",
   },
   {
     id: "energy-from-nothing", habit: "cause", name: "Let energy appear or vanish",
-    thinking: "Something shines, or an effort leads to nothing, and no source and no goal is in sight. Then it feels as if the energy were made on the spot, or used up.",
+    thinking: "Something shines, or something loses energy, and you can't see where the energy comes from or where it goes. Then it feels as if it was made on the spot, or used up.",
     why: [
-      "People have counted energy for nearly two hundred years, and the books have always balanced. Around 1930 a little was missing when certain atoms decayed. It was not lost. A new particle carried it away, the neutrino.",
-      "So take a bright light as a question: what has become less? In the Sun it is the mass, by 4 million tonnes every second.",
+      "People have been keeping track of energy for nearly two hundred years, and it has always added up. Around 1930 a little seemed to be missing when certain atoms decayed. But it wasn't lost. A new particle, the neutrino, was carrying it away.",
+      "So when you see a bright light, ask what there's less of now. In the Sun it's mass, 4 million tonnes of it every second.",
     ],
-    fix: "Write down everything before and everything after, with m c² for every mass. Then look for what has changed.",
-    always: "Something gained energy? Ask what has lost it.",
+    fix: "Write down everything before and everything after, with m c² for every mass. Then look for what changed.",
+    always: "If something gained energy, ask what lost it.",
   },
   {
     id: "power-left-out", habit: "scaling", name: "Left out a square or a root",
-    thinking: "You knew what belongs into the formula. But one number had to be squared, or a root had to be taken, and that small sign got lost on the way. Most things in daily life go in step, so the plain number feels right.",
+    thinking: "You knew what goes into the formula, but a square or a root got lost along the way. In daily life most things grow in step with each other, so the plain number doesn't feel wrong.",
     why: [
-      "With c it makes a giant difference. c is 3 × 10⁸ and c² is 9 × 10¹⁶. Without the square a kilogram of anything would hold 300 million joules, and that is only what about ten liters of gasoline give.",
-      "With clocks, test half of light speed. Its square is 0.25, so 0.75 is left, and the root of that is 0.87. Such a clock loses 13%. Without the root it would lose 25%, and without the square as well it would be half.",
+      "With c it makes a gigantic difference. c is 3 × 10⁸, and c² is 9 × 10¹⁶. Without the square, a kilogram of anything would hold only 300 million joules, about what you get from ten liters of gasoline.",
+      "For clocks, try half of light speed. Its square is 0.25, which leaves 0.75, and the root of that is 0.87. So the clock loses 13%. Without the root it would lose 25%, and without the square too, it would lose half.",
     ],
-    fix: "Write the formula down with its squares and its root before you put in a number.",
+    fix: "Write down the formula with its squares and its root before you put in any numbers.",
     always: "Square first, then subtract, and take the root last.",
   },
   {
     id: "squares-not-sums", habit: "adding", name: "Added where squares belong",
-    thinking: "Two numbers belong together, so you added them, or took one from the other, as you would with prices. For energies of one kind that is right, and so it feels right here too.",
+    thinking: "You had two numbers that belong together, so you added or subtracted them the way you would with prices. For two energies of the same kind that's right, so it felt right here too.",
     why: [
-      "Walk 4 steps east and 3 steps north. You are 5 steps from where you began, not 7. Things that stand at a right angle go together by Pythagoras.",
-      "Rest energy and p c go together in the same way. With m c² = 3 and p c = 4 the energy is 5. If it were 7, every bit of momentum would bring a slow stone as much energy as it brings to light. But when you give a heavy stone a push, it hardly gets any.",
+      "Walk 4 steps east and then 3 steps north, and you're 5 steps from where you started, not 7. Things at a right angle combine by Pythagoras.",
+      "Rest energy and p c combine the same way. With m c² = 3 and p c = 4, the energy is 5. If it were 7, a bit of momentum would give a slow stone as much energy as it gives to light. But when you give a heavy stone a push, it gets hardly any.",
     ],
     fix: "Square both, add or subtract the squares, and take the root at the end.",
-    always: "Right angle, or m c² with p c: squares first, root last.",
+    always: "At a right angle, or for m c² and p c: squares first, root last.",
   },
   {
     id: "stopped-early", habit: "reading", name: "Stopped one step early",
-    thinking: "What you worked out is true, and you need it. But it lies in the middle of the way, and after some work any number begins to feel like the end.",
+    thinking: "What you worked out is true, and you do need it. But it's a number from halfway through, and after some work any number starts to feel like the answer.",
     why: [
-      "Take two lumps of clay that make one of 2.5 kg. Half a kilogram of it is heat. Both numbers are right, and each of them answers another question.",
-      "Or take a traveler at 0.6 of light speed. 1.25 is the factor between the clocks. It is not a number of years. Only together with the 10 years on Earth does it say something about her: 8 years.",
+      "Say two lumps of clay make one of 2.5 kg, and half a kilogram of that is heat. Both numbers are right, but they answer different questions.",
+      "Or take a traveler at 0.6 of light speed. The factor between the clocks is 1.25, but that isn't a number of years. You have to use it on the 10 years on Earth before it tells you something about her: she ages 8 years.",
     ],
-    fix: "Say in words what your number is, with its unit. Then hold it against the last sentence of the question.",
-    always: "Name your number, then read the last sentence once more.",
+    fix: "Say in words what your number is, with its unit. Then check that against the last sentence of the question.",
+    always: "Say what your number is, then read the last sentence again.",
   },
   {
-    id: "upside-down", habit: "sums", name: "Turned the fraction over",
-    thinking: "You had the right numbers, and you multiplied where you should divide, or put the fraction on its head. Nothing in a formula warns you when that happens.",
+    id: "upside-down", habit: "sums", name: "Flipped the fraction",
+    thinking: "You had the right numbers, but you multiplied where you should divide, or the fraction got flipped. Nothing in the formula warns you when that happens.",
     why: [
-      "Let the story warn you. A traveler's clock runs slow, so she must come home with fewer years than her brother, never with more. A factor that makes her the older one stands on its head.",
-      "Or take an extreme. Near light speed a traveler hardly ages at all, and the momentum of the ship grows without limit. The one must go toward zero and the other toward something huge.",
+      "So let the story warn you. A traveler's clock runs slow, so she has to come home with fewer years than her brother, never more. If your factor makes her the older one, it's upside down.",
+      "Or try an extreme. Near light speed a traveler hardly ages at all, while the ship's momentum grows without limit. So one answer has to go toward zero and the other has to get huge.",
     ],
-    fix: "Say first, in words, whether the answer must come out larger or smaller. Then choose between multiplying and dividing.",
-    always: "Larger or smaller? Decide that first, then calculate.",
+    fix: "First say in words whether the answer should come out larger or smaller. Then decide whether to multiply or divide.",
+    always: "Decide first if it's larger or smaller, then calculate.",
   },
   {
     id: "lost-units", habit: "units", name: "Lost a unit or some zeros",
-    thinking: "Your way was right, but a gram went in as a kilogram, a percent as a whole number, or a few zeros fell away. Nobody has a feeling for numbers like 9 × 10¹⁶, so nothing looked wrong.",
+    thinking: "Your method was right, but a unit slipped, or a percent went in as a whole number, or a few zeros got lost. Nobody has a feel for numbers like 9 × 10¹⁶, so nothing looked wrong.",
     why: [
-      "A gram that vanishes gives 9 × 10¹³ joules, enough for a large power plant for about a day. A kilogram keeps the same plant running for nearly three years. If both come out alike, a unit has been lost.",
-      "And a percent is one part in a hundred. 0.7% of a kilogram is 7 grams, and not 0.7 kilograms.",
+      "A gram of mass gives 9 × 10¹³ joules, which is about what a large power plant makes in a day. A kilogram would keep it running for nearly three years. If both come out the same, you've lost a unit.",
+      "And a percent is one part in a hundred. So 0.7% of a kilogram is 7 grams, not 0.7 kilograms.",
     ],
-    fix: "Turn everything into kilograms, meters, seconds and joules before you start, and keep the power of ten beside each number.",
-    always: "Kilograms and joules first. Count the zeros twice.",
+    fix: "Turn everything into kilograms, meters, seconds and joules before you start, and keep the power of ten next to each number.",
+    always: "Kilograms and joules first, and count the zeros twice.",
   },
 ];
 
@@ -202,133 +202,133 @@ const endsAsTyped = (made: Made): Made => {
 
 const ideas: Idea[] = [
   {
-    id: "from-inside", name: "What shows from inside", concept: true,
-    spot: "Somebody sits in a closed cabin, or two travelers compare themselves. The question is what can be found out without looking outside, or whether two people are alike.",
+    id: "from-inside", name: "What you can detect from inside", concept: true,
+    spot: "Someone sits in a closed cabin, or two travelers compare themselves. The question is what they can find out without looking outside, or whether the two are really alike.",
     teach: [
-      "Carry a full bowl of soup across the room. While you walk steadily, the soup stays level. Set off, and it climbs up at the back. Stop, and it climbs up in front. Walk around a corner, and it climbs on the outside. The soup is blind and knows nothing of the room, and still it shows every change of your motion.",
-      "What it never shows is how fast you walk. That is the principle. Take a clock, a magnet or a lamp in place of the soup: nothing in a closed cabin tells how fast it glides. \"How fast?\" has no answer until you say \"compared with what\".",
-      "This is not a play on words. One can well imagine a world with a built-in speedometer, and people have looked for it with finer and finer instruments. Our world has none. That was found by measuring.",
-      "So sort the motions. Steady and straight is hidden, and two people who move like that are alike in everything. Whoever spins, brakes or turns back can feel it, and need not find the same as someone who did not.",
+      "Carry a full bowl of soup across a room. While you walk steadily, the soup stays level. When you start, it climbs up the back of the bowl, when you stop it climbs up the front, and when you go around a corner it climbs up the outside. The soup can't see the room at all, and still it shows every change in your motion.",
+      "What it never shows is how fast you're walking. That's the principle of relativity. Trade the soup for a clock, a magnet or a lamp, and it's still true that nothing in a closed cabin can tell how fast it's gliding. \"How fast?\" doesn't even have an answer until you say compared with what.",
+      "This isn't a play on words. You can easily imagine a world with a built-in speedometer, and people have looked for one with better and better instruments. Our world doesn't have one, and we know that from measuring.",
+      "So sort the motions. If it's steady and straight, it's hidden, and two people who move like that are alike in every way. If you spin, brake or turn back, you can feel it, and you don't have to find the same thing as someone who didn't.",
     ],
     plan: [
-      "Is the motion steady and along a straight line all the time?",
-      "If yes, nothing inside can show it, and neither of two such travelers is special.",
-      "If it spins, curves, brakes or speeds up, look for what this does inside: a ball that drifts, a lamp that hangs at a slant.",
-      "If two people are compared, ask whether both had the same kind of motion.",
+      "Is the motion steady and in a straight line the whole time?",
+      "If it is, nothing inside can detect it, and neither of two such travelers is special.",
+      "If it spins, curves, brakes or speeds up, look for what that does inside, like a ball that drifts or a lamp that hangs at a slant.",
+      "If you're comparing two people, ask whether they both had the same kind of motion.",
     ],
     say: {
-      ask: "A friend says: \"Einstein showed that everything is relative, so everything is a matter of opinion.\" What do you answer?",
-      points: ["Only steady motion in a straight line cannot be found out from inside", "Spinning, braking and turning around do show", "Whoever compares clocks side by side gets one answer that everyone agrees on", "It was found by experiments and not by thinking alone"],
-      model: "He showed something much more exact. If you glide steadily and straight, no experiment on board tells you how fast. That is one kind of motion. If you spin or turn around, you can feel it, and nobody can argue it away. And when two travelers meet again and compare their clocks, everyone sees the same two numbers. It is no matter of opinion at all, and it had to be measured.",
+      ask: "A friend says: \"Einstein showed that everything is relative, so everything is a matter of opinion.\" What do you say?",
+      points: ["Only steady motion in a straight line can't be detected from inside", "Spinning, braking and turning around can be", "When clocks are compared side by side, everyone agrees on the result", "We know this from experiments, not from thinking alone"],
+      model: "What he showed is much more precise. If you glide steadily in a straight line, no experiment on board can tell you how fast. But that's only one kind of motion. If you spin or turn around you can feel it, and nobody can argue that away. And when two travelers meet again and compare their clocks, everyone sees the same two numbers. So it's not a matter of opinion at all, and we only know it because people measured it.",
     },
     step: "What the principle really says",
-    before: { lesson: "special-relativity", what: "the train with the blinds down, and the two rules that everything follows from" },
+    before: { lesson: "special-relativity", what: "the train with the blinds down, and the two rules that everything else comes from" },
     make: fromCases({
       1: [
         (r) => {
-          const [place, v, space] = r.pick([["an airplane that flies at 900 km/h", "900 km/h", false], ["a train with closed blinds that runs at 200 km/h", "200 km/h", false], ["a ship that drifts between the stars at 30 km a second", "30 km a second", true], ["a ship that glides between the stars at half the speed of light", "half the speed of light", true]] as const);
-          const test = r.pick(space ? ["throw a ball to a friend", "let a coin float beside you", "swing a weight on a spring", "listen to your own pulse"] : ["pour water into a cup", "drop a coin", "let a pendulum swing", "throw a ball straight up", "watch a candle burn"]);
+          const [place, v, space] = r.pick([["an airplane flying at 900 km/h", "900 km/h", false], ["a train going 200 km/h with the blinds down", "200 km/h", false], ["a ship drifting between the stars at 30 km a second", "30 km a second", true], ["a ship gliding between the stars at half the speed of light", "half the speed of light", true]] as const);
+          const test = r.pick(space ? ["throw a ball to a friend", "let a coin float next to you", "let a weight bounce on a spring", "listen to your own pulse"] : ["pour water into a cup", "drop a coin", "let a pendulum swing", "throw a ball straight up", "watch a candle burn"]);
           return {
-            question: `You are in ${place}, steadily and straight ahead, without the least shaking. You ${test}. How does it go, compared with the same cabin at rest?`,
-            right: ["Exactly the same", "Steady motion in a straight line changes nothing that happens inside."],
-            wrong: [["A little different, and with a good instrument you could read off the speed", `Everything in the cabin has the ${v} already, you included. So nothing is left behind, and there is nothing to measure.`, "speed-can-be-felt"], ["Different only if the cabin is very fast", "The principle has no limit of speed. Steady motion is hidden at any speed whatever.", "speed-can-be-felt"]],
-            solution: ["What kind of motion is it? Steady, and in a straight line.", "The principle says: this kind of motion shows in no experiment on board.", "So it goes just as in a cabin at rest, whatever you try."],
-            sense: "On a smooth flight you can play cards as at home. You notice only the start, the landing and the bumps.",
-            because: "The cabin has no speed of its own. Somebody who flies along beside it would call it at rest, and what happens inside cannot depend on who looks in.",
+            question: `You're in ${place}, moving steadily straight ahead without any shaking. You ${test}. How does that go, compared with the same cabin at rest?`,
+            right: ["Exactly the same", "Steady motion in a straight line doesn't change anything that happens inside."],
+            wrong: [["A little differently, and a good instrument could read the speed from it", `Everything in the cabin is already going at ${v}, and so are you. Nothing gets left behind, so there's nothing to measure.`, "speed-can-be-felt"], ["Differently, but only if the cabin is very fast", "The principle has no speed limit. Steady motion is hidden no matter how fast it is.", "speed-can-be-felt"]],
+            solution: ["First ask what kind of motion this is. It's steady and in a straight line.", "The principle says that no experiment on board can detect that kind of motion.", "So whatever you try, it goes just as it would in a cabin at rest."],
+            sense: "On a smooth flight you can play cards just like at home. You only notice the takeoff, the landing and the bumps.",
+            because: "The cabin has no speed of its own. Someone flying along next to it would say it's at rest, and what happens inside can't depend on who's looking in.",
           };
         },
         (r) => {
-          const [thing, sign] = r.pick([["the ship spins", "a ball that you let go drifts off to the wall"], ["the ship fires its engine", "a ball that you let go falls toward the tail"], ["the ship is flying around a curve with its engine on", "a ball that you let go drifts to one side"]] as const);
+          const [thing, sign] = r.pick([["the ship spins", "a ball you let go drifts over to the wall"], ["the ship fires its engine", "a ball you let go falls toward the tail"], ["the ship is flying around a curve with its engine on", "a ball you let go drifts to one side"]] as const);
           return {
-            question: "You wake up in a closed ship, far away from every star. You let go of a ball beside you and watch it. Which of these can it tell you?",
-            right: [`Whether ${thing}`, `Then ${sign}. This is no steady motion in a straight line, so it does show.`],
-            wrong: [["How many kilometers the ship makes in a second", "The ball has the same speed as the ship and stays beside your hand. A steady speed does not show.", "speed-can-be-felt"], ["Nothing about motion at all, because all motion is relative", `If ${thing}, then ${sign}. Only steady motion in a straight line is hidden.`, "all-is-relative"]],
-            solution: ["Go through the motions one by one.", "Steady gliding: the ball glides along and hangs beside you. That tells nothing.", `But if ${thing}, then ${sign}. That can be seen without a window.`],
-            sense: "Your own body is such a ball. That is why you feel a curve in the dark.",
-            because: "The ball flies straight on by itself. If it leaves its place beside you, it is the ship that has changed its motion.",
+            question: "You wake up in a closed ship, far away from every star. You let go of a ball next to you and watch it. Which of these can it tell you?",
+            right: [`Whether ${thing}`, `In that case ${sign}. That isn't steady motion in a straight line, so you can detect it.`],
+            wrong: [["How many kilometers the ship goes in a second", "The ball has the same speed as the ship, so it stays next to your hand. You can't detect a steady speed.", "speed-can-be-felt"], ["Nothing about motion at all, because all motion is relative", `That goes too far. If ${thing}, ${sign}. Only steady motion in a straight line is hidden.`, "all-is-relative"]],
+            solution: ["Go through the motions one at a time.", "If the ship glides steadily, the ball glides along with it and stays next to you, so you learn nothing.", `But if ${thing}, ${sign}, and you can see that without a window.`],
+            sense: "Your own body works like that ball, and that's why you can feel a curve in the dark.",
+            because: "On its own, the ball flies straight on. So if it leaves its place next to you, it's the ship that changed its motion.",
           };
         },
         (r) => {
           const who = r.pick(PEOPLE);
           return {
-            question: `${who} sums up the principle of relativity in one sentence. Which one gets it right?`,
-            right: [r.pick(["No experiment inside a closed cabin can show its steady motion in a straight line", "In a cabin that glides steadily and straight, everything goes as in a cabin at rest"]), "It is exact: one kind of motion, and every experiment there is."],
-            wrong: [[r.pick(["Everything is relative", "No motion of any kind can be found out from inside"]), "That claims too much. Spinning and braking are found out from inside with ease.", "all-is-relative"], [r.pick(["A steady speed can be found out from inside if the instruments are good enough", "Slow motion is hidden, but a really high speed shows itself"]), "Better and better instruments have been tried. No steady speed has ever shown up, not even the 30 km a second of the Earth.", "speed-can-be-felt"]],
-            solution: ["Test each sentence with a case. A spinning chair: you feel it with your eyes shut. So not every motion is hidden.", "A smooth flight: water pours as at home, at any speed. So steady speed is hidden.", "The right sentence must let the first show and hide the second."],
-            sense: "An exact rule can be tested, and this one has been. A slogan cannot.",
-            because: "It is the only one of the sentences that fits both the swivel chair and the smooth airplane.",
+            question: `${who} wants to sum up the principle of relativity in one sentence. Which one gets it right?`,
+            right: [r.pick(["No experiment inside a closed cabin can detect steady motion in a straight line", "In a cabin that glides steadily in a straight line, everything goes as it does at rest"]), "It's precise. It covers one kind of motion and every experiment there is."],
+            wrong: [[r.pick(["Everything is relative", "No motion of any kind can be detected from inside"]), "That claims too much. Spinning and braking are easy to detect from inside.", "all-is-relative"], [r.pick(["A steady speed can be detected from inside if your instruments are good enough", "Slow steady motion is hidden, but you can detect a really high speed from inside"]), "People have tried with better and better instruments, and nobody has ever detected a steady speed, not even the Earth's 30 km a second.", "speed-can-be-felt"]],
+            solution: ["Test each sentence on an example. You can feel a spinning chair with your eyes shut, so not every motion is hidden.", "On a smooth flight water pours just like at home, at any speed. So steady speed is hidden.", "The right sentence has to get both of these right."],
+            sense: "You can test a precise rule, and people have tested this one. You can't test a slogan.",
+            because: "It's the only one of these sentences that fits both the swivel chair and the smooth flight.",
           };
         },
         (r) => {
-          const [move, feel] = r.pick([["the train brakes", "Your body wants to go on at the old speed, and the seat holds you back"], ["the train takes a sharp curve", "Your body wants to go straight on, and the wall pushes you around the curve"], ["the train sets off", "Your body wants to stay, and the seat pushes you along"]] as const);
+          const [move, feel] = r.pick([["the train brakes", "Your body keeps going at the old speed, and something has to hold you back"], ["the train takes a sharp curve", "Your body keeps going straight, and the wall has to push you around the curve"], ["the train starts moving", "Your body stays where it is until the seat pushes you along"]] as const);
           return {
-            question: `You doze in a train with the blinds down. How can you know that ${move}?`,
-            right: ["You feel a push, because the velocity changes", `${feel}. A change of motion shows from inside.`],
-            wrong: [["You cannot know it, since motion is always relative", "Only steady motion in a straight line hides. This one is not steady and straight.", "all-is-relative"], ["You feel that the speed is different from before", "Each steady speed feels the same as any other. You notice the change while it lasts, and nothing after it.", "speed-can-be-felt"]],
-            solution: ["Before and after, the train may glide steadily, and then nothing shows.", `In between, ${move}, and that is a change of velocity.`, `${feel}. That is what you notice.`],
-            sense: "A cup of tea on the table notices it as well and spills over.",
-            because: "A lamp on a cord hangs straight down at every steady speed and swings to a slant only while the velocity changes.",
+            question: `You're dozing in a train with the blinds down. How can you tell that ${move}?`,
+            right: ["You feel a push, because the velocity is changing", `${feel}. You can detect a change of motion from inside.`],
+            wrong: [["You can't tell, because motion is always relative", "Only steady motion in a straight line is hidden, and this isn't that kind of motion.", "all-is-relative"], ["You can feel that the speed is different from before", "Every steady speed feels like every other. You notice the change while it's happening, and nothing afterward.", "speed-can-be-felt"]],
+            solution: ["Before and after, the train may be gliding steadily, and then you can't detect anything.", `In between, ${move}, and that's a change in velocity.`, `${feel}. That's what you notice.`],
+            sense: "A full cup of tea on the table notices it too, and spills.",
+            because: "A lamp on a cord hangs straight down at every steady speed. It only swings to a slant while the velocity is changing.",
           };
         },
       ],
       2: [
         (r) => {
-          const [place, what] = r.pick([["At the South Pole", "once around in a day"], ["In a tall hall in Paris", "around in about a day and a third"], ["In a museum in Chicago", "around in about a day and a half"]] as const);
+          const [place, what] = r.pick([["At the South Pole", "once around in a day"], ["In a tall hall in Paris", "once around in about a day and a third"], ["In a museum in Chicago", "once around in about a day and a half"]] as const);
           return {
-            question: `${place} a heavy ball swings on a very long wire. Nothing pushes it sideways. Yet the line of its swing slowly turns on the floor, ${what}. What does that show?`,
-            right: ["The floor turns under it, and so does the Earth", "The ball keeps its line, since nothing pushes it sideways. The floor is what turns."],
-            wrong: [["The ball is pushed around by some force that nobody has found", "Look first for the simple reason. The ball keeps its line, and the floor below it moves.", "one-part-only"], ["Nothing, since turning is only relative too", "Turning is not steady motion in a straight line. It shows in a closed hall, without a look at the stars.", "all-is-relative"], ["That the Earth flies fast through space", "That motion is steady, or nearly so, and it does nothing to the pendulum. Only the spin shows.", "speed-can-be-felt"]],
-            solution: ["Nothing pushes the ball to the side, so it keeps to its line of swing.", "Yet the line moves over the floor. So it must be the floor that moves.", "The floor is fixed to the Earth. So the Earth spins, and this can be seen in a closed hall."],
-            sense: "The first of these pendulums hung in Paris in 1851, and people came in crowds to see the Earth turn.",
-            because: "On the equator, where the floor is carried along but does not turn around under the ball, the line stays where it is.",
+            question: `${place} a heavy ball swings on a very long wire. Nothing pushes it sideways, and yet the line of its swing slowly turns over the floor, ${what}. What does that show?`,
+            right: ["The floor is turning under it, and so is the Earth", "Nothing pushes the ball sideways, so it has no reason to turn. It must be the floor."],
+            wrong: [["Some force that nobody has found is pushing the ball around", "You don't need a new force. You left out the floor, and it's turning along with the Earth.", "one-part-only"], ["Nothing, because turning is only relative too", "Turning isn't steady motion in a straight line, so you can detect it in a closed hall without looking at the stars.", "all-is-relative"], ["The Earth is flying fast through space", "That motion is very nearly steady, so it does nothing to the pendulum. What you're seeing is the spin.", "speed-can-be-felt"]],
+            solution: ["Nothing pushes the ball sideways, so its swing has no reason to turn.", "But the line does turn over the floor, so it must be the floor that's moving.", "The floor is attached to the Earth. So the Earth is spinning, and you can see it in a closed hall."],
+            sense: "The first of these pendulums hung in Paris in 1851, and crowds came to see the Earth turn.",
+            because: "At the equator the floor gets carried along but doesn't turn around under the ball, and there the line stays where it is.",
           };
         },
         (r) => {
           const [a, b] = r.some(PEOPLE, 2), v = r.pick(["0.3", "0.5", "0.6", "0.9"]);
           return {
-            question: `Two ships glide past each other between the stars, engines off, at ${v} of light speed. ${a} in the one says: "I am at rest and you are moving." ${b} in the other says the same. Who is right?`,
-            right: ["Both, each as seen from their own ship", "Both glide steadily and straight. No experiment can choose between them."],
-            wrong: [["Only one, and a good experiment on board would show who", "Each finds on board exactly what one finds at rest. There is no such experiment.", "speed-can-be-felt"], ["Neither, because nothing can be said about motion", "Quite a lot can be said. Each moves compared with the other, and both agree on how fast.", "all-is-relative"]],
-            solution: ["Both engines are off, so both motions are steady and straight.", "Such motion does not show from inside. Each may call their own ship at rest.", `What they share is the speed of the one compared with the other: ${v} of light speed for both.`],
-            sense: "Sit in a train at the station when the one beside it begins to move. For a moment you cannot tell which it is.",
-            because: "Exchange the two ships in the story, and not a single word of it changes. So nothing in it can tell them apart.",
+            question: `Two ships glide past each other between the stars, engines off, at ${v} of light speed. ${a} in one ship says, "I'm at rest and you're moving." ${b} in the other says the same thing. Who is right?`,
+            right: ["Both of them, each as seen from their own ship", "They're both gliding steadily in a straight line, and no experiment can choose between them."],
+            wrong: [["Only one of them, and a good experiment on board would show who", "There's no such experiment. Whatever they try on board comes out just as it would at rest.", "speed-can-be-felt"], ["Neither one, because you can't say anything about motion", "You can say quite a lot. Each one is moving compared with the other, and they agree on how fast.", "all-is-relative"]],
+            solution: ["Both engines are off, so both ships are moving steadily in a straight line.", "You can't detect that from inside, so each of them can say their own ship is at rest.", `What they agree on is how fast one ship moves compared with the other. Both say ${v} of light speed.`],
+            sense: "Maybe you've sat in a train at the station when the one next to it started to move. For a moment you can't tell which one it is.",
+            because: "Swap the two ships in the story, and not a word of it changes. So nothing in it can tell them apart.",
           };
         },
         (r) => {
-          const [who, sees] = r.pick([["a crew member lets go of an apple near the outer wall", "the apple curves off and lands on the wall"], ["a crew member throws a ball straight at a friend across the middle", "the ball misses and seems to bend to the side"]] as const);
+          const [who, sees] = r.pick([["a crew member lets go of an apple near the outer wall", "they see the apple curve away and land on the wall"], ["a crew member throws a ball straight at a friend across the middle", "they see the ball miss and curve off to the side"]] as const);
           return {
-            question: `A round space station spins, so that people can stand on the inside of its outer wall. In it ${who}, and on board ${sees}. What does someone outside see, who does not spin?`,
-            right: ["The thing flies in a straight line, and the station turns around it", "Nothing touches it, so it goes straight on. The walls are what turns."],
-            wrong: [["The same curve, because a path is a path", "The curve belongs to the view on board. From a cabin that turns, even a straight line looks bent.", "all-is-relative"], ["The thing at rest, because in space nothing falls", "It had the speed of the hand that held it, and keeps it. So it flies on, straight and steadily.", "one-part-only"]],
-            solution: ["After it leaves the hand nothing pushes or pulls the thing.", "So from outside it moves along a straight line at a steady speed.", "People on board turn with the station. Their own turning makes the straight line look curved, and in this way they can tell that they spin."],
-            sense: "Draw a line along a ruler on a turning sheet of paper. The pencil goes straight, and the line on the paper is bent.",
-            because: "If the thing really curved, something would have to pull it to the side, and there is nothing out there that could.",
+            question: `A round space station spins, so people can stand on the inside of its outer wall. In the station ${who}, and on board ${sees}. What does someone outside see, who isn't spinning?`,
+            right: ["It flies straight, while the station turns around it", "Nothing is touching it, so it goes straight. It's the walls that turn."],
+            wrong: [["It flies along the same curve, because a path is a path", "You only see the curve on board. From a cabin that's turning, even a straight line looks curved.", "all-is-relative"], ["It stays at rest, because in space nothing falls", "It had the speed of the hand that held it, and it keeps that speed. So it flies steadily on in a straight line.", "one-part-only"]],
+            solution: ["Once it leaves the hand, nothing pushes or pulls on it.", "So from outside it moves in a straight line at a steady speed.", "The people on board are turning with the station, and that makes the straight line look curved. It's also how they can tell they're spinning."],
+            sense: "Try drawing a straight line on a sheet of paper while the paper turns. Your pencil goes straight, but the line on the paper is curved.",
+            because: "If it really curved, something would have to pull it sideways, and once it's let go there's nothing that could.",
           };
         },
         (r) => {
           const who = r.pick(PEOPLE);
           return {
-            question: `${who} says: "That steady motion cannot be found out from inside is clear. You need no experiment for it, only logic." What is the answer to that?`,
-            right: ["Logic would also allow a world where it shows, so people had to test it", "One can think of a world with something at rest everywhere, against which every speed shows. People looked for it and found none."],
-            wrong: [["That is right, since motion always means motion compared with something", "That much is a matter of words. The principle claims more: that no experiment at all shows steady motion. That could have turned out false.", "all-is-relative"], ["It is wrong anyway, because very fast motion does show from inside", "No speed has ever shown from inside, however fast.", "speed-can-be-felt"]],
-            solution: ["Imagine space filled with something at rest, like still air. Then a ship could measure the wind, and would know how fast it goes.", "Such a world is not nonsense. People even expected it to be ours.", "They looked for the wind with light, very carefully, and found none. So we believe the principle because of the tests."],
-            sense: "The famous test of 1887 could have shown a wind of a quarter of the Earth's 30 km a second. There was nothing.",
-            because: "A statement that could not turn out false would need no test, and this one made people build instruments for decades.",
+            question: `${who} says, "Of course you can't detect steady motion from inside. You don't need an experiment for that, only logic." What's the best answer?`,
+            right: ["Logic also allows a world where you can detect it, so people had to test it", "Space could have been full of something at rest, and then you could measure every speed against it. People looked for it and found nothing."],
+            wrong: [["That's right, since motion always means motion compared with something", "That part is just what the word means. But the principle says no experiment at all can detect steady motion, and that could have turned out false.", "all-is-relative"], ["It's wrong anyway, because you can detect very fast motion from inside", "Nobody has ever detected a steady speed from inside, no matter how fast.", "speed-can-be-felt"]],
+            solution: ["Imagine that space is full of something at rest, like still air. Then a ship could measure the wind and know how fast it's going.", "There's nothing illogical about a world like that. People even expected ours to be one.", "They used light to look for the wind, very carefully, and there wasn't any. So we believe the principle because of the tests."],
+            sense: "The famous test of 1887 could have detected a wind of only a quarter of the Earth's 30 km a second, and it found nothing.",
+            because: "If the statement couldn't turn out false, there'd be nothing to test. But people spent decades building instruments to test this one.",
           };
         },
         (r) => {
           const [lean, happened, turned, cause] = r.pick([
-            ["toward the front", "The train braked", "The train gained speed", "The ceiling got slower, and the lamp wanted to go on ahead"],
-            ["toward the back", "The train gained speed", "The train braked", "The ceiling got faster and dragged the lamp along behind it"],
-            ["to the left", "The train went around a curve to the right", "The train went around a curve to the left", "The ceiling was turned to the right, and the lamp wanted to go straight on"],
+            ["toward the front", "The train braked", "The train gained speed", "The ceiling slowed down, and the lamp kept going ahead"],
+            ["toward the back", "The train gained speed", "The train braked", "The ceiling sped up, and the lamp got dragged along behind it"],
+            ["to the left", "The train went around a curve to the right", "The train went around a curve to the left", "The ceiling turned to the right, and the lamp kept going straight"],
           ] as const), secs = r.pick([10, 20, 30]);
           return {
-            question: `In a train with its blinds down a lamp hangs from the ceiling on a cord. For an hour it hangs straight down. Then it leans ${lean} for ${secs} seconds, and after that it hangs straight again. What happened?`,
-            right: [happened, `${cause}. A lamp shows changes of the motion, and nothing else.`],
-            wrong: [[`The train went faster than usual for ${secs} seconds`, "At any steady speed the lamp hangs straight. It leans only while the velocity changes.", "speed-can-be-felt"], ["That cannot be found out without looking outside", "It can. Only steady motion in a straight line is hidden, and this was not steady and straight.", "all-is-relative"], [turned, "That would make it lean the other way. The lamp lags behind the change.", "wrong-way"]],
-            solution: ["For an hour the lamp hangs straight, so for an hour the motion was steady and straight. How fast it was, the lamp does not tell.", `Then it leans ${lean}, so the velocity changed.`, `${cause}. So: ${happened.toLowerCase()}.`, "It hangs straight again, so the motion is steady once more, at a speed or in a direction that is new."],
-            sense: "Watch the handles that hang from the ceiling of a bus. They tell of braking, of curves and of setting off.",
-            because: "Try it with a key on a string while you walk: it hangs straight as long as you go steadily, and swings out whenever you change something.",
+            question: `In a train with the blinds down, a lamp hangs from the ceiling on a cord. For an hour it hangs straight down. Then it leans ${lean} for ${secs} seconds, and after that it hangs straight again. What happened?`,
+            right: [happened, `${cause}. The lamp shows changes in the motion, and nothing else.`],
+            wrong: [[`The train went faster than usual for ${secs} seconds`, "At any steady speed the lamp hangs straight. It only leans while the velocity is changing.", "speed-can-be-felt"], ["There's no way to tell without looking outside", "There is. Only steady motion in a straight line is hidden, and while the lamp was leaning, the motion wasn't like that.", "all-is-relative"], [turned, "Then it would lean the other way. The lamp always lags behind the change.", "wrong-way"]],
+            solution: ["The lamp hung straight for an hour, so for that hour the motion was steady and in a straight line. The lamp can't tell you how fast it was.", `Then it leaned ${lean}, so the velocity was changing.`, `${cause}. So ${happened.toLowerCase()}.`, "Now it hangs straight again, so the motion is steady once more, but with a new speed or a new direction."],
+            sense: "Watch the handles hanging from the ceiling of a bus. They swing when it brakes, turns or starts moving.",
+            because: "Try it with a key on a string while you walk. It hangs straight as long as you keep going steadily, and swings away whenever you change something.",
           };
         },
       ],
@@ -336,98 +336,98 @@ const ideas: Idea[] = [
         (r) => {
           const [a, b] = r.some(PEOPLE, 2);
           return {
-            question: `${a} flies to a star and back at high speed, and the twin ${b} stays at home. ${a} says: "For me the Earth flew away and came back. So ${b} must be the younger one." Where does this go wrong?`,
-            right: [`${a} turned around on the way and felt it, and ${b} did not`, "The principle makes only those people alike who move steadily and straight all the time."],
-            wrong: [["Nowhere. Each one is younger as the other one sees it", "While they glide, each does find the other's clock slow. But when they stand side by side, they cannot both be the younger one.", "all-is-relative"], ["Both end up equally old, because all motion is relative", "Then the motion would leave no trace. But clocks that were flown around the world did come home with another reading than those that stayed.", "all-is-relative"], [`${b} is younger, because the Earth is so much heavier than the ship`, "How heavy things are has no part in it. What counts is who changed the motion.", "one-part-only"]],
-            solution: ["For the principle to make them alike, both would have to move steadily and straight all the time.", `${b} did. ${a} had to stop and set off again for home, pressed into the seat.`, `So the two stories are not mirror images, and ${a} may be the younger one. ${a} is.`],
-            sense: "Clocks have been flown around the world and brought back beside those that stayed. The numbers differ as they should.",
-            because: "Count the yearly flashes that each receives from the other, and the traveler gets the rare ones for half of the trip, while the twin at home gets them for much more than half.",
+            question: `${a} flies to a star and back at high speed, while the other twin, ${b}, stays home. ${a} says, "For me it was the Earth that flew away and came back, so ${b} must be the younger one." What's wrong with that?`,
+            right: [`${a} turned around on the way and felt it, and ${b} didn't`, "The principle only makes two people alike if they both move steadily in a straight line the whole time."],
+            wrong: [["Nothing. Each twin is younger, as seen by the other one", "While they glide, each of them does find that the other's clock runs slow. But when they stand side by side, they can't both be the younger one.", "all-is-relative"], ["They both end up the same age, because all motion is relative", "Then the trip would leave no trace. But clocks that were flown around the world came home with a different reading from the ones that stayed.", "all-is-relative"], [`${b} is younger, because the Earth is so much heavier than the ship`, "It doesn't matter how heavy things are. What counts is who changed their motion.", "one-part-only"]],
+            solution: ["The principle makes them alike only if both move steadily in a straight line the whole time.", `${b} did. But ${a} had to stop and head back home, pressed into the seat.`, `So the two stories aren't mirror images, and ${a} is allowed to be younger. In fact, ${a} is.`],
+            sense: "People have flown clocks around the world and put them next to clocks that stayed. The readings differ by the amount they should.",
+            because: "Count the yearly flashes that each one gets from the other. The traveler gets the slow ones for half of the trip, while the twin at home gets them for much more than half.",
           };
         },
         (r) => {
           const v = r.pick(["0.6", "0.8", "0.9"]), [a, b] = r.some(PEOPLE, 2), T = r.pick([4, 6, 10]);
           return {
-            question: `The twins ${a} and ${b} fly off at the same moment in opposite directions, both at ${v} of light speed. After ${T} years by the clock on board each turns around and flies home as fast. Who is younger when they meet?`,
-            right: ["Neither, they are equally old", "The two trips are mirror images. Nothing tells them apart."],
-            wrong: [["Each finds that the other one is younger", "While they glide, each does find the other's clock slow. But side by side they read the same two clocks.", "all-is-relative"], [`${a}, because ${b} was moving away from ${a}`, `One can say the same words with the names exchanged. So they cannot decide it.`, "one-part-only"]],
-            solution: ["Look at them from the Earth. Both clocks run slow by the same factor, both ways.", "Both trips take equally long and are equally fast. So both clocks end up at the same reading.", "What makes a difference between twins is a difference between their trips, and here there is none."],
-            sense: "Both are younger than a third brother or sister who stayed at home.",
-            because: `By their own clocks each was away for 2 × ${T} = ${2 * T} years, so both have aged ${2 * T} years.`,
+            question: `The twins ${a} and ${b} fly off at the same moment in opposite directions, both at ${v} of light speed. After ${T} years by their own clock, each one turns around and flies home just as fast. Who is younger when they meet?`,
+            right: ["Neither one, they're the same age", "The two trips are mirror images, so nothing makes one twin different from the other."],
+            wrong: [["Each one finds that the other is younger", "While they glide, each of them does find that the other's clock runs slow. But when they're side by side, they're both reading the same two clocks.", "all-is-relative"], [`${a}, because ${b} was moving away from ${a}`, `You could say the same thing with the names swapped, so it can't decide anything.`, "one-part-only"]],
+            solution: ["Watch them from the Earth. Both clocks run slow by the same factor, on the way out and on the way back.", "Both trips are equally long and equally fast, so both clocks end up with the same reading.", "Twins only come out different when their trips are different, and here they aren't."],
+            sense: "They're both younger than a brother or sister who stayed home the whole time.",
+            because: `By their own clocks they were each away for 2 × ${T} = ${2 * T} years, so they've both aged ${2 * T} years.`,
           };
         },
         (r) => {
-          const way = r.pick(["walls, floor and ceiling are painted white, and there is no window", "the blinds are down and the engine is silent", "it is pitch dark"]);
+          const way = r.pick(["everything is painted white, and there's no window", "the blinds are down and the engine is silent", "it's pitch dark"]);
           const v = r.pick([10, 20, 50]);
           return {
-            question: `A cabin runs around a large circle at exactly ${v} m/s all the time. Inside ${way}. ${r.pick(PEOPLE)} says: "The speed is steady, so nobody can find out from inside that we move." Is that so?`,
-            right: ["No, on a circle the direction changes all the time, and that shows", "The principle needs a steady speed and a straight line. A ball let go in this cabin drifts outward."],
-            wrong: [["Yes, a steady speed never shows from inside", "That holds only along a straight line. On a circle the velocity changes though the speed does not.", "one-part-only"], ["Yes, no motion of any kind shows from inside", "Turning does show. You are pressed against the outer wall.", "all-is-relative"], [`Yes, because ${v} m/s is too slow to notice`, "How fast it goes is not the point. It is the bending of the path that shows.", "speed-can-be-felt"]],
-            solution: ["The principle has two conditions: steady, and in a straight line.", "The first one holds here, and the second does not. The velocity turns all the time.", "So let go of a ball. It flies straight on while the cabin turns away, and it lands at the outer wall."],
-            sense: "It is the feeling in a merry-go-round with your eyes shut.",
-            because: "Tie a ball to a string and swing it at a steady speed. Your hand has to pull all the time. In the same way the wall has to push on everyone in the cabin.",
+            question: `A cabin travels around a large circle at exactly ${v} m/s the whole time. Inside, ${way}. ${r.pick(PEOPLE)} says, "Our speed is steady, so nobody can tell from inside that we're moving." Is that right?`,
+            right: ["No, because you can detect the change in direction", "On a circle the direction keeps changing. The principle needs a steady speed and a straight line. If you let go of a ball in this cabin, it drifts outward."],
+            wrong: [["Yes, you can never detect a steady speed from inside", "That's only true along a straight line. On a circle the velocity changes even though the speed doesn't.", "one-part-only"], ["Yes, you can't detect any kind of motion from inside", "You can detect turning, because you get pressed against the outer wall.", "all-is-relative"], [`Yes, because ${v} m/s is too slow to notice`, "It isn't about how fast the cabin goes. What you can detect is that its path curves.", "speed-can-be-felt"]],
+            solution: ["The principle has two conditions. The motion has to be steady, and it has to be in a straight line.", "Here the speed is steady, but the line isn't straight, so the velocity keeps changing direction.", "So let go of a ball. It flies straight on while the cabin turns, and it ends up at the outer wall."],
+            sense: "It's how a merry-go-round feels with your eyes shut.",
+            because: "Tie a ball to a string and swing it around at a steady speed. Your hand has to pull the whole time. In the same way, the wall has to keep pushing on everyone in the cabin.",
           };
         },
         (r) => {
           const what = r.pick(["muons", "pions", "unstable nuclei"]);
           return {
-            question: `In a ring magnet ${what} race round and round, and they decay much later than others of their kind that lie still beside the ring. Somebody objects: "For the ones in the ring it is the others that move. So those should last longer." What is wrong with that?`,
-            right: ["Those in the ring are turned all the time, so the two groups are not alike", "Their motion is not steady and straight. They come back past the same spot like a traveler who has turned around."],
-            wrong: [["Nothing. For them it really is the other way around, and nobody can settle it", "It is settled. They come past the ones at rest again and again, and there one can count side by side how many are left.", "all-is-relative"], ["Such small things have no clock, so it says nothing about time", "How long they last on average is a very good clock. And it slows down by the same factor as every other.", "one-time-for-all"]],
-            solution: [`The ${what} beside the ring stay at rest all the time.`, "Those in the ring are bent by magnets at every moment. They are like the twin who turns around, only without a pause.", "So the principle does not make the two groups alike, and the ones in the ring are the ones who stay young."],
-            sense: "The muons at CERN did it at 99.94% of light speed and lasted about 29 times longer.",
-            because: "Count both groups each time the ring brings them together. Everyone in the hall reads off the same numbers, so there is only one answer.",
+            question: `Magnets keep ${what} racing around a ring, and they last much longer than others of their kind at rest next to the ring. Someone objects, "For the ones in the ring it's the others that move, so those should last longer." What's wrong with that?`,
+            right: ["The ones in the ring are always turning, so the two groups aren't alike", "They aren't moving in a straight line. They keep coming back to the same spot, like a traveler who has turned around."],
+            wrong: [["Nothing. For them it really is the other way around, and nobody can settle it", "It is settled. They pass the ones at rest again and again, and each time you can count side by side how many are left.", "all-is-relative"], ["Things that small have no clock, so this tells you nothing about time", "How long they last on average is a very good clock, and it slows down by the same factor as any other.", "one-time-for-all"]],
+            solution: [`The ${what} next to the ring are at rest the whole time.`, "The ones in the ring are being turned by magnets at every moment. They're like the twin who turns around, except that they never stop turning.", "So the principle doesn't make the two groups alike, and the ones in the ring are the ones that stay young."],
+            sense: "At CERN, muons did this at 99.94% of light speed and lasted about 29 times longer.",
+            because: "Count both groups each time they pass each other. Everyone in the hall reads off the same numbers, so there's only one answer.",
           };
         },
         (r) => {
-          const what = r.pick(["The line of a swinging pendulum at the North Pole", "The axis of a very good spinning top, hung so that nothing twists it,"]);
+          const what = r.pick(["The line of a swinging pendulum at the North Pole", "The axis of a very good spinning top, mounted so that nothing twists it,"]);
           return {
-            question: `${what} keeps its direction while the Earth turns below. What does it keep its direction compared with, and why just that?`,
-            right: ["The most distant galaxies, as well as anyone can measure, and nobody knows for certain why", "The measurement is clear. Whether the galaxies are the reason is an open question."],
-            wrong: [["Nothing, since a direction is relative and can mean anything", "The direction is a fact that can be measured, and it always comes out the same: at rest against the most distant galaxies.", "all-is-relative"], ["The Sun, because the Earth goes around it", "Against the Sun it slowly turns, once in a year. It is the far galaxies that it stays with.", "one-part-only"]],
-            solution: ["The ground is out: it turns below. The Sun is out as well, for the Earth goes around it in a year.", "Careful measurements show that a thing that does not spin keeps still against the most distant galaxies.", "Whether it does so because they are there, nobody can test. One would have to take the galaxies away."],
-            sense: "It is good to know where knowledge ends. This is such a place.",
-            because: "In 2004 the best spinning balls ever made were flown around the Earth and watched against a distant star. In a year they turned away from it by two thousandths of a degree, and Einstein's theory of gravity had foretold just that.",
+            question: `${what} keeps its direction while the Earth turns underneath. What does it stay lined up with, and why?`,
+            right: ["The most distant galaxies, and nobody knows for sure why", "That's as well as anyone can measure. Whether the galaxies are the reason is still an open question."],
+            wrong: [["Nothing, because a direction is relative and can mean anything", "You can measure the direction, and it always comes out the same way, lined up with the most distant galaxies.", "all-is-relative"], ["The Sun, because the Earth goes around it", "Compared with the Sun it slowly turns, once a year. It's the distant galaxies that it stays lined up with.", "one-part-only"]],
+            solution: ["It can't be the ground, which turns underneath. It can't be the Sun either, because the Earth orbits it once a year.", "Careful measurements show that something that isn't spinning stays lined up with the most distant galaxies.", "Is that because the galaxies are there? Nobody can test it, because you'd have to take them away."],
+            sense: "It's good to know where our knowledge ends, and this is one of those places.",
+            because: "In 2004 the best spinning balls ever made were sent into orbit around the Earth and watched against a distant star. In a year they turned away from it by two thousandths of a degree, which is what Einstein's theory of gravity had predicted.",
           };
         },
         (r) => {
           const v = r.pick(["0.5", "0.6", "0.9"]), who = r.pick(PEOPLE);
           return {
-            question: `${who} leaves the Earth at ${v} of light speed and never turns around. ${who} and a twin on the Earth never meet again. Who of them is younger "now"?`,
-            right: ["There is no answer that holds for both, since each finds the other's clock slow", "Both move steadily and straight, so they are alike. And they never stand side by side to compare."],
-            wrong: [[`${who}, because the one who travels is always younger`, `As long as ${who} only glides, both are alike, and ${who} may call the Earth the traveler. It takes a turn to make a difference.`, "speed-can-be-felt"], ["Both are equally old, because time runs the same everywhere", "Each measures that the other clock runs slow. Time does not run the same for the two.", "one-time-for-all"]],
-            solution: ["Both glide all the time, so neither is special.", "Each finds, by careful measurement, that the other's clock runs slow by the same factor.", "\"Now\" at a distant place means something else for each of them. Without a meeting there is no single fact to disagree about."],
-            sense: "As soon as one of them turns around and comes back, there is an answer, and it holds for everyone: the one who turned is younger.",
-            because: "Let the traveler turn around and come home, and the traveler is younger. Let the Earth fly after the ship instead, and it is the twin. So before that nothing can be settled.",
+            question: `${who} leaves the Earth at ${v} of light speed and never turns around, so ${who} and a twin on Earth never meet again. Which of them is younger "now"?`,
+            right: ["No single answer, because each finds the other's clock slow", "They're both moving steadily in a straight line, so they're alike. And they never stand side by side to compare."],
+            wrong: [[`${who}, because the one who travels is always the younger one`, `As long as ${who} just glides, the two are alike, and ${who} could say it's the Earth that's traveling. It takes a turn to make a difference.`, "speed-can-be-felt"], ["They're the same age, because time runs the same everywhere", "Each of them measures that the other clock runs slow, so time doesn't run the same for both.", "one-time-for-all"]],
+            solution: ["They both glide the whole time, so neither one is special.", "When they measure carefully, each one finds that the other's clock runs slow by the same factor.", "\"Now\" at a distant place means something different for each of them. If they never meet, there's no single fact to disagree about."],
+            sense: "As soon as one of them turns around and comes back, there is an answer, and it's the same for everyone. The one who turned is younger.",
+            because: "If the traveler turns around and comes home, the traveler is younger. If the Earth flies after the ship instead, it's the twin. So until one of those happens, nothing is settled.",
           };
         },
       ],
     }),
   },
   {
-    id: "traveling-twin", name: "The clock of a traveler",
-    spot: "Something travels fast for a certain time and comes back, or a fast particle lasts longer. Or two people count each other's flashes.",
+    id: "traveling-twin", name: "A traveler's clock",
+    spot: "Something travels fast for a certain time and comes back, or a fast particle lasts longer, or two people count each other's flashes.",
     teach: [
-      "Give each of the two a purse full of seconds. While a year goes by, the one at home spends a whole year. The one who travels spends less, because at 0.6 of light speed a clock takes only 8 ticks where ours take 10. The factor is the root √(1 − v²), and here it is √0.64 = 0.8.",
-      "What the traveler has spent is what the traveler has aged: hair, heart and watch alike. There and back make no difference to the root, because a square has no sign. So take the years at home times the root. From board to home, divide by it.",
-      "You can check it with flashes, one a year from each clock. While a ship leaves, each flash starts farther away than the last. The slow clock and the longer way work together, and they arrive seldom. While it comes back, each one has a shorter way, and they arrive in quick succession.",
-      "Add up the flashes that one twin has received at the meeting, and you have the birthdays of the other. No talk about \"now at the other place\" is needed.",
+      "Give each twin a purse full of seconds. While a year goes by at home, the twin who stayed spends a whole year. The traveler spends less, because at 0.6 of light speed a clock ticks only 8 times while ours tick 10. That comes from the root √(1 − v²), which here is √0.64 = 0.8.",
+      "Whatever the traveler has spent is how much the traveler has aged, hair, heart and watch alike. The root is the same out and back, because a square has no sign. So multiply the years at home by the root, and to go from board to home, divide by it.",
+      "You can check this with flashes, one a year from each clock. While a ship is leaving, each flash starts farther away than the last, and the slow clock adds to that, so the flashes arrive rarely. On the way back each one has a shorter trip, and they come in quickly.",
+      "When the twins meet, add up all the flashes one twin has received, and you have the number of birthdays the other one had. You never need to know what time it is \"now\" somewhere else.",
     ],
     see: {
       demo: { widget: "lightclock" },
-      guess: "Set the speed to 60% of light speed. When the still clock has made 10 ticks, how many has the moving one made? Guess before you count. Then try 95%.",
-      saw: "8 ticks at 60%, and only 3 at 95%. A traveler's heart slows down together with the moving clock. Someone who flies about like this for ten years of ours is 8 years older, or only about 3.",
+      guess: "Set the speed to 60% of light speed. When the clock at rest has ticked 10 times, how many times has the moving one ticked? Guess before you count, then try 95%.",
+      saw: "It's 8 ticks at 60%, and only 3 at 95%. A traveler's heart slows down right along with the moving clock. So if someone flies like this for ten of our years, they come back only 8 years older, or about 3.",
     },
     plan: [
-      "Which clock is the time in the question read from: home or board?",
+      "Whose clock is the time in the question from, the one at home or the one on board?",
       "Work out the root √(1 − v²): square, subtract from 1, take the root.",
-      "From home to board multiply by the root, from board to home divide by it. The traveler always has fewer years.",
-      "If distances are given, first find the time at home: the whole way, there and back, divided by the speed.",
-      "For flashes, ask for each one when it sets out and how long it is on its way.",
+      "From home to board, multiply by the root. From board to home, divide by it. The traveler always has fewer years.",
+      "If you're given a distance, first find the time at home. It's the whole trip, out and back, divided by the speed.",
+      "For flashes, ask when each one leaves and how long it takes to arrive.",
     ],
     say: {
-      ask: "Your friend asks: \"She flew for ten years at 0.8 of light speed and is only six years older. What happened to the other four?\"",
-      points: ["Her clock really counted only six years", "Everything on board went slow together, so she noticed nothing", "The times of two clocks that moved differently need not be equal", "Both agree on the numbers when they meet"],
-      model: "Nothing got lost. Between leaving and coming home, his clock ran through ten years and hers through six. She did not feel slowed down, for her pulse and her thoughts went along with her watch. She lived six full years and has six years of memories. When they stand side by side, both read the same two numbers off the two clocks. We are used to all clocks agreeing, but they do so only because we move so slowly.",
+      ask: "Your friend asks: \"She was gone for ten years at 0.8 of light speed, and she's only six years older. What happened to the other four?\"",
+      points: ["Her clock really counted only six years", "Everything on board slowed down together, so she noticed nothing", "Two clocks that moved differently don't have to show the same time", "Both of them agree on the numbers when they meet"],
+      model: "Nothing got lost. Between leaving and coming home, his clock counted ten years and hers counted six. She didn't feel slowed down, because her pulse and her thoughts slowed along with her watch. She lived six full years and has six years of memories. When they stand side by side, they both read the same two numbers off the two clocks. We're used to clocks agreeing, but that's only because we move so slowly.",
     },
     step: "The traveling twin",
     before: { lesson: "special-relativity", what: "the light clock, and where the factor 1/√(1 − v²/c²) comes from" },
@@ -440,46 +440,46 @@ const ideas: Idea[] = [
           const v = r.pick([0.8, 0.9, 0.95, 0.96, 0.98, 0.99, 0.995]), s = S(v);
           const [name, t, unit] = r.pick([["muon", 2.2, "millionths of a second"], ["charged pion", 26, "billionths of a second"], ["charged kaon", 12.4, "billionths of a second"], ["Lambda particle", 0.26, "billionths of a second"]] as const);
           return {
-            question: `At rest a ${name} lasts ${t} ${unit} on average. In a beam it flies at ${v} of light speed. How long does it last on average by the clocks of the laboratory?`,
-            right: { value: t / s, why: `Its own clock runs slow by the factor 1/${num(s, 4)} = ${num(1 / s)}. So for us it lasts that many times longer: ${num(t / s)}.` },
+            question: `At rest, a ${name} lasts ${t} ${unit} on average. In a beam it flies at ${v} of light speed. How long does it last on average by the laboratory's clocks?`,
+            right: { value: t / s, why: `Its own clock runs slow by the factor 1/${num(s, 4)} = ${num(1 / s)}. So for us it lasts that many times longer, and that makes ${num(t / s)}.` },
             wrong: [
-              { value: t * s, why: "You made it shorter. The clock of the particle runs slow, so by our clocks more time goes by before it is over.", mistake: "upside-down", work: [`${t} × ${num(s, 4)} = ${num(t * s)}`] },
-              { value: t, why: "That is its life by its own clock. Our clocks run faster than that one.", mistake: "one-time-for-all", work: [`${t} for the particle, ${t} for us`] },
-              { value: t / (s * s), why: `You divided by 1 − v². The root of it is still missing.`, mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${t} / ${num(s * s, 4)} = ${num(t / (s * s))}`] },
+              { value: t * s, why: "You made it shorter. But the particle's clock runs slow, so more time goes by on our clocks before it decays.", mistake: "upside-down", work: [`${t} × ${num(s, 4)} = ${num(t * s)}`] },
+              { value: t, why: "That's how long it lasts by its own clock. For us that clock runs slow, so more time goes by on ours.", mistake: "one-time-for-all", work: [`${t} for the particle, ${t} for us`] },
+              { value: t / (s * s), why: `You divided by 1 − v². You still need to take its root.`, mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${t} / ${num(s * s, 4)} = ${num(t / (s * s))}`] },
             ],
-            typed: { unit, hint: "Find the factor 1/√(1 − v²) first. Must the answer be longer or shorter than at rest?" },
-            solution: [rootLine(v), `So the particle's clock runs slow by the factor 1/${num(s, 4)} = ${num(1 / s)}.`, `While it counts its ${t}, our clocks count ${t} / ${num(s, 4)} = ${num(t / s)} ${unit}.`],
-            sense: `It lives ${num(1 / s, 2)} times longer for us. For itself it lasts as long as ever.`,
+            typed: { unit, hint: "Find the factor 1/√(1 − v²) first. Should the answer be longer or shorter than at rest?" },
+            solution: [rootLine(v), `So the particle's clock runs slow by a factor of 1/${num(s, 4)} = ${num(1 / s)}.`, `While it counts its ${t}, our clocks count ${t} / ${num(s, 4)} = ${num(t / s)} ${unit}.`],
+            sense: `For us it lasts ${num(1 / s, 2)} times longer. By its own clock it lasts as long as ever.`,
             proof: () => solve((lab) => agedOut(lab, v) - t, 0, 1000 * t),
           };
         }
         const v = r.pick([0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.96, 0.98]), s = S(v), T = r.pick([4, 5, 6, 8, 10, 12, 15, 20, 24, 25, 30, 40]), [a, b] = r.some(PEOPLE, 2);
         if (kind === 0) return {
-          question: `${a} and ${b} are twins. ${a} flies far out into space and back, always at ${v} of light speed, and is away for ${T} years by ${b}'s clock. How many years has ${a} aged on the trip?`,
-          right: { value: T * s, why: `The clock on board runs slow by the root √(1 − ${v}²) = ${num(s, 4)}. And ${T} × ${num(s, 4)} = ${of(T * s, "year")}.` },
+          question: `${a} and ${b} are twins. ${a} flies far out into space and back, always at ${v} of light speed, and is gone for ${T} years by ${b}'s clock. How many years does ${a} age on the trip?`,
+          right: { value: T * s, why: `The clock on board runs slow by the root √(1 − ${v}²) = ${num(s, 4)}, and ${T} × ${num(s, 4)} = ${of(T * s, "year")}.` },
           wrong: [
-            { value: T / s, why: `Then ${a} would come home older than ${b}. The clock that travels is the slow one, so it counts fewer years.`, mistake: "upside-down", work: [`${T} / ${num(s, 4)} = ${num(T / s)} years`] },
-            { value: T, why: `That is ${b}'s time. The clock on board does not keep up with it.`, mistake: "one-time-for-all", work: [`${T} years for both`] },
-            { value: T * s * s, why: `You used 1 − v² itself. Its root is still missing.`, mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${T} × ${num(s * s, 4)} = ${of(T * s * s, "year")}`] },
-            { value: T * (1 - v), why: "You took the share v away from the time. It is the square of v that is taken from 1, and then comes the root.", mistake: "power-left-out", work: [`1 − ${v} = ${num(1 - v)}`, `${T} × ${num(1 - v)} = ${of(T * (1 - v), "year")}`] },
+            { value: T / s, why: `Then ${a} would come home older than ${b}. The traveling clock is the slow one, so it counts fewer years.`, mistake: "upside-down", work: [`${T} / ${num(s, 4)} = ${num(T / s)} years`] },
+            { value: T, why: `That's the time on ${b}'s clock. The clock on board runs slower than that.`, mistake: "one-time-for-all", work: [`${T} years for both`] },
+            { value: T * s * s, why: `You used 1 − v² itself. You still need to take its root.`, mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${T} × ${num(s * s, 4)} = ${of(T * s * s, "year")}`] },
+            { value: T * (1 - v), why: "You took v itself away from 1. It's the square of v that you subtract, and then you take the root.", mistake: "power-left-out", work: [`1 − ${v} = ${num(1 - v)}`, `${T} × ${num(1 - v)} = ${of(T * (1 - v), "year")}`] },
           ],
-          typed: { unit: "years", hint: `Must it be more or less than ${T} years? Then work out √(1 − ${v}²).` },
-          solution: [`Find the factor between the two clocks. ${rootLine(v)}`, `So of each year at home the clock on board counts only ${num(s, 4)}.`, `${T} × ${num(s, 4)} = ${num(T * s)} years.`],
-          sense: `${a} comes home ${of(T - T * s, "year")} younger than ${b}, though they were born on the same day.`,
+          typed: { unit: "years", hint: `Should it be more or less than ${T} years? Then work out √(1 − ${v}²).` },
+          solution: [`First find how slow the clock on board is. ${rootLine(v)}`, `So for each year at home, the clock on board counts only ${num(s, 4)}.`, `${T} × ${num(s, 4)} = ${num(T * s)} years.`],
+          sense: `${a} comes home ${of(T - T * s, "year")} younger than ${b}, even though they were born on the same day.`,
           proof: () => 2 * agedOut(T / 2, v),
         };
         const crew = r.pick(["The crew of a ship", "An astronaut", "A robot on a probe"]);
         return {
-          question: `${crew} travels far out into space and back at ${v} of light speed. By the clock on board ${T} years go by between leaving the Earth and coming home. How many years have gone by on the Earth?`,
+          question: `${crew} travels far out into space and back at ${v} of light speed. By the clock on board, ${T} years go by between leaving the Earth and coming home. How many years go by on Earth?`,
           right: { value: T / s, why: `The clock on board runs slow, so more years go by at home: ${T} / ${num(s, 4)} = ${num(T / s)}.` },
           wrong: [
-            { value: T * s, why: "That would make the clocks on the Earth the slow ones. But it is the ship that turned around.", mistake: "upside-down", work: [`${T} × ${num(s, 4)} = ${num(T * s)} years`] },
-            { value: T, why: "That is the time on board. The Earth does not share it.", mistake: "one-time-for-all", work: [`${T} years for both`] },
-            { value: T / (s * s), why: "You divided by 1 − v². The root of it is still missing.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${T} / ${num(s * s, 4)} = ${num(T / (s * s))} years`] },
+            { value: T * s, why: "That would make the Earth's clocks the slow ones. But it's the ship that turned around.", mistake: "upside-down", work: [`${T} × ${num(s, 4)} = ${num(T * s)} years`] },
+            { value: T, why: "That's the time on board. More time than that goes by on Earth.", mistake: "one-time-for-all", work: [`${T} years for both`] },
+            { value: T / (s * s), why: "You divided by 1 − v². You still need to take its root.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${T} / ${num(s * s, 4)} = ${num(T / (s * s))} years`] },
           ],
-          typed: { unit: "years", hint: `Whose clock runs slow? So must it be more or less than ${T}?` },
-          solution: [`Find the factor between the clocks. ${rootLine(v)}`, `The clock on board counts only ${num(s, 4)} of each year at home. Here we go the other way, from board to home, so we divide.`, `${T} / ${num(s, 4)} = ${num(T / s)} years.`],
-          sense: `Whoever comes back finds that ${of(T / s - T, "year")} more ${num(T / s - T) === "1" ? "has" : "have"} gone by at home than on board.`,
+          typed: { unit: "years", hint: `Whose clock runs slow? So should the answer be more or less than ${T}?` },
+          solution: [`First find how slow the clock on board is. ${rootLine(v)}`, `For each year at home, the clock on board counts only ${num(s, 4)}. Here we're going from board to home, so we divide.`, `${T} / ${num(s, 4)} = ${num(T / s)} years.`],
+          sense: `When the ship comes back, the clocks at home are ${of(T / s - T, "year")} ahead of the one on board.`,
           proof: () => solve((home) => 2 * agedOut(home / 2, v) - T, 0, 100 * T),
         };
       }
@@ -491,54 +491,54 @@ const ideas: Idea[] = [
           const round = Math.round(tight * g * r.pick([1, 1.3, 1.7, 2.2, 3]));
           const way = 300 * t * g, value = way / round;
           return {
-            question: `At rest ${name} last ${t} millionths of a second on average. In a ring ${round} m around they fly so fast that their clocks run slow by a factor of ${g}. They are practically as fast as light, 300 m in a millionth of a second. How many times do they go around on average?`,
+            question: `At rest, ${name} last ${t} millionths of a second on average. In a ring ${round} m around, they fly so fast that their clocks run slow by a factor of ${g}. They're practically as fast as light, which goes 300 m in a millionth of a second. How many times do they go around on average?`,
             right: { value, why: `By our clocks they last ${t} × ${g} = ${num(t * g, 4)} millionths of a second. In that time they fly ${num(way, 4)} m, which is ${num(value)} times around.` },
             wrong: [
-              { value: (300 * t) / round, why: "You gave them only the time they last at rest. By the clocks in the hall they last much longer.", mistake: "one-time-for-all", work: [`300 × ${t} = ${num(300 * t)} m`, `${num(300 * t)} / ${round} = ${num((300 * t) / round)}`] },
-              { value: way, why: `That is how many meters they fly. Now see how many times ${round} m go into it.`, mistake: "stopped-early", work: [`300 × ${num(t * g, 4)} = ${num(way, 4)}`] },
-              { value: (300 * t) / g / round, why: "You divided by the factor. Their clock is slow, so for us they last longer, not shorter.", mistake: "upside-down", work: [`${t} / ${g} = ${num(t / g)}`, `300 × ${num(t / g)} / ${round} = ${num((300 * t) / g / round)}`] },
+              { value: (300 * t) / round, why: "You only gave them the time they last at rest. By the clocks in the hall they last much longer.", mistake: "one-time-for-all", work: [`300 × ${t} = ${num(300 * t)} m`, `${num(300 * t)} / ${round} = ${num((300 * t) / round)}`] },
+              { value: way, why: `That's how many meters they fly. You still need to see how many times ${round} m fits into it.`, mistake: "stopped-early", work: [`300 × ${num(t * g, 4)} = ${num(way, 4)}`] },
+              { value: (300 * t) / g / round, why: "You divided by the factor. Their clocks run slow, so for us they last longer, not shorter.", mistake: "upside-down", work: [`${t} / ${g} = ${num(t / g)}`, `300 × ${num(t / g)} / ${round} = ${num((300 * t) / g / round)}`] },
             ],
-            typed: { unit: "times around", hint: "How long do they last by our clocks? How far do they get in that time?" },
-            solution: [`Their own clock counts ${t} millionths of a second. Ours count ${g} times as much: ${t} × ${g} = ${num(t * g, 4)}.`, `In each millionth of a second they fly 300 m. Together that is 300 × ${num(t * g, 4)} = ${num(way, 4)} m.`, `One round is ${round} m, so they make ${num(way, 4)} / ${round} = ${num(value)} rounds.`],
-            sense: `Without the slow clocks it would be over after ${num((300 * t) / round, 2)} rounds.`,
+            typed: { unit: "times around", hint: "How long do they last by our clocks, and how far do they get in that time?" },
+            solution: [`Their own clocks count ${t} millionths of a second. Ours count ${g} times as much, ${t} × ${g} = ${num(t * g, 4)}.`, `In each millionth of a second they fly 300 m, so altogether they fly 300 × ${num(t * g, 4)} = ${num(way, 4)} m.`, `Once around is ${round} m, so they go around ${num(way, 4)} / ${round} = ${num(value)} times.`],
+            sense: `If their clocks didn't run slow, it would be over after ${num((300 * t) / round, 2)} times around.`,
             // In the view of the particle the ring is g times shorter, and it lasts only its usual time.
             proof: () => (300 * t) / (round / g),
           };
         }
         const [star, D] = r.pick([["Proxima Centauri", 4.2], ["Barnard's Star", 6], ["Sirius", 8.6], ["Epsilon Eridani", 10.5], ["Tau Ceti", 12], ["Altair", 16.7], ["Vega", 25]] as const), v = r.pick([0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.96]), s = S(v), home = (2 * D) / v, who = r.pick(PEOPLE);
         if (kind === 2) return {
-          question: `${star} is ${D} light-years away. ${who} flies there at ${v} of light speed and turns around at once. How many years after the start do we on the Earth see the ship turn around?`,
-          right: { value: D / v + D, why: `The ship gets there after ${D} / ${v} = ${num(D / v)} years. The light of the turning needs ${D} years more to reach us.` },
+          question: `${star} is ${D} light-years away. ${who} flies there at ${v} of light speed and turns around at once. How many years after the start do we see the ship turn around, here on Earth?`,
+          right: { value: D / v + D, why: `The ship gets there after ${D} / ${v} = ${num(D / v)} years. The light from there needs another ${D} years to reach us.` },
           wrong: [
-            { value: D / v, why: `That is when the ship turns around. The news of it is still ${D} light-years away from us.`, mistake: "news-is-late", work: [`${D} / ${v} = ${num(D / v)} years`] },
-            { value: (D / v) * s, why: "That is what the clock on board shows at the turn. We asked for our own clock, and for the moment when we see it.", mistake: "news-is-late", work: [`${num(D / v)} × ${num(s, 4)} = ${num((D / v) * s)} years`] },
-            { value: D, why: "Light needs that long for the way back. But first the ship has to get there.", mistake: "one-part-only", work: [`${D} light-years, ${D} years`] },
-            { value: D / v + D / v, why: "By then the ship is home itself. Its light travels faster than the ship.", mistake: "one-part-only", work: [`2 × ${num(D / v)} = ${num(home)} years`] },
+            { value: D / v, why: `That's when the ship turns around. But the news of it still has ${D} light-years to go.`, mistake: "news-is-late", work: [`${D} / ${v} = ${num(D / v)} years`] },
+            { value: (D / v) * s, why: "That's what the clock on board shows at the turn. The question is about our own clock, and about when we see it.", mistake: "news-is-late", work: [`${num(D / v)} × ${num(s, 4)} = ${num((D / v) * s)} years`] },
+            { value: D, why: "That's how long the light takes to get back. But first the ship has to get there.", mistake: "one-part-only", work: [`${D} light-years, ${D} years`] },
+            { value: D / v + D / v, why: "By then the ship itself is home. Its light goes faster than the ship, so we see the turn earlier.", mistake: "one-part-only", work: [`2 × ${num(D / v)} = ${num(home)} years`] },
           ],
-          typed: { unit: "years", hint: "Two times add up: the ship's way out, and the way of the light back to us." },
-          solution: [`The ship needs ${D} / ${v} = ${num(D / v)} years for the way out, by our clocks.`, `There it turns around. We see that only when the light of it reaches us.`, `Light needs ${D} years for ${D} light-years. So we see it after ${num(D / v)} + ${D} = ${num(D / v + D)} years.`],
-          sense: `The ship is home after ${num(home)} years. So we see the whole way back within the last ${num(D / v - D)} years.`,
+          typed: { unit: "years", hint: "Add two times: the ship's trip out, and the light's trip back to us." },
+          solution: [`By our clocks, the ship takes ${D} / ${v} = ${num(D / v)} years to get there.`, `That's when it turns around, but we don't see it until the light reaches us.`, `Light takes ${D} years to cover ${D} light-years. So we see it after ${num(D / v)} + ${D} = ${num(D / v + D)} years.`],
+          sense: `The ship is home after ${num(home)} years, so we see its whole trip back squeezed into the last ${num(D / v - D)} years.`,
           // The yearly flashes from the way out come in until that moment, `rare` times more seldom than they were sent.
           proof: () => (D / v) * s * rare(v),
         };
         const age = kind === 0, value = age ? home * s : home * (1 - s);
         return {
-          question: `${star} is ${D} light-years away. ${who} flies there at ${v} of light speed, turns around at once and comes back just as fast. ${age ? `How many years older is ${who} on coming home?` : `How many years younger than a twin on the Earth is ${who} afterward?`}`,
-          right: { value, why: `At home 2 × ${D} / ${v} = ${num(home)} years go by, and on board ${num(home)} × ${num(s, 4)} = ${num(home * s)}.${age ? "" : ` The difference is ${num(value)} years.`}` },
+          question: `${star} is ${D} light-years away. ${who} flies there at ${v} of light speed, turns around at once and comes back just as fast. ${age ? `How many years does ${who} age on the trip?` : `Afterward, how many years younger is ${who} than a twin who stayed on Earth?`}`,
+          right: { value, why: `At home 2 × ${D} / ${v} = ${num(home)} years go by, and on board it's ${num(home)} × ${num(s, 4)} = ${num(home * s)}.${age ? "" : ` The difference is ${num(value)} years.`}` },
           wrong: [
-            age ? { value: home, why: "That is the time on the Earth. The clock on board runs slow.", mistake: "one-time-for-all", work: [`${num(2 * D)} / ${v} = ${num(home)} years`] } : { value: home * s, why: `That is how much ${who} has aged. The question is how much less that is than on the Earth.`, mistake: "stopped-early", work: [`${num(home)} × ${num(s, 4)} = ${num(home * s)} years`] },
-            { value: value / 2, why: `That is only the way out. ${who} also has to come back.`, mistake: "one-part-only", work: [`${D} / ${v} = ${num(D / v)} years`, age ? `${num(D / v)} × ${num(s, 4)} = ${num(value / 2)} years` : `${num(D / v)} × (1 − ${num(s, 4)}) = ${num(value / 2)} years`] },
-            age ? { value: home / s, why: "You divided by the root. Then the traveler would be the older one.", mistake: "upside-down", work: [`${num(home)} / ${num(s, 4)} = ${num(home / s)} years`] } : { value: home / s - home, why: "You divided by the root. That gives the traveler more years than the twin, and it is the other way around.", mistake: "upside-down", work: [`${num(home)} / ${num(s, 4)} = ${num(home / s)}`, `${num(home / s, 5)} − ${num(home, 5)} = ${num(home / s - home)} years`] },
-            age ? { value: home * s * s, why: "You used 1 − v² and left out the root.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${num(home)} × ${num(s * s, 4)} = ${num(home * s * s)} years`] } : { value: home * v * v, why: "You used 1 − v² and left out the root.", mistake: "power-left-out", work: [`${num(home)} × ${num(s * s, 4)} = ${num(home * s * s)}`, `${num(home, 5)} − ${num(home * s * s, 5)} = ${num(home * v * v)} years`] },
+            age ? { value: home, why: "That's the time on Earth. The clock on board runs slow.", mistake: "one-time-for-all", work: [`${num(2 * D)} / ${v} = ${num(home)} years`] } : { value: home * s, why: `That's how much ${who} aged. The question is how much less that is than on Earth.`, mistake: "stopped-early", work: [`${num(home)} × ${num(s, 4)} = ${num(home * s)} years`] },
+            { value: value / 2, why: `That's only the trip out. ${who} also has to come back.`, mistake: "one-part-only", work: [`${D} / ${v} = ${num(D / v)} years`, age ? `${num(D / v)} × ${num(s, 4)} = ${num(value / 2)} years` : `${num(D / v)} × (1 − ${num(s, 4)}) = ${num(value / 2)} years`] },
+            age ? { value: home / s, why: "You divided by the root. That would make the traveler the older one.", mistake: "upside-down", work: [`${num(home)} / ${num(s, 4)} = ${num(home / s)} years`] } : { value: home / s - home, why: "You divided by the root. That gives the traveler more years than the twin, and it should be fewer.", mistake: "upside-down", work: [`${num(home)} / ${num(s, 4)} = ${num(home / s)}`, `${num(home / s, 5)} − ${num(home, 5)} = ${num(home / s - home)} years`] },
+            age ? { value: home * s * s, why: "You used 1 − v² itself and left out the root.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${num(home)} × ${num(s * s, 4)} = ${num(home * s * s)} years`] } : { value: home * v * v, why: "You used 1 − v² itself and left out the root.", mistake: "power-left-out", work: [`${num(home)} × ${num(s * s, 4)} = ${num(home * s * s)}`, `${num(home, 5)} − ${num(home * s * s, 5)} = ${num(home * v * v)} years`] },
           ],
-          typed: { unit: "years", hint: "First the time on the Earth for the whole way, there and back. Then the slow clock." },
+          typed: { unit: "years", hint: "First find the time on Earth for the whole trip, out and back. Then use the slow clock." },
           solution: [
-            `The whole way is 2 × ${D} = ${num(2 * D)} light-years. At ${v} of light speed that takes ${num(2 * D)} / ${v} = ${num(home)} years on the Earth.`,
-            `Now the clock on board. ${rootLine(v)}`,
-            `On board only ${num(home)} × ${num(s, 4)} = ${num(home * s)} years go by.`,
+            `The whole trip is 2 × ${D} = ${num(2 * D)} light-years. At ${v} of light speed that takes ${num(2 * D)} / ${v} = ${num(home)} years on Earth.`,
+            `The clock on board runs slow. ${rootLine(v)}`,
+            `So on board only ${num(home)} × ${num(s, 4)} = ${num(home * s)} years go by.`,
             ...(age ? [] : [`The difference is ${num(home, 5)} − ${num(home * s, 5)} = ${of(value, "year")}.`]),
           ],
-          sense: `Light itself needs ${num(2 * D)} years for the way there and back.${home * s < 2 * D ? ` By ${who}'s own clock it takes less, but nobody who watches ever sees a ship overtake light.` : ""}`,
+          sense: `Light itself takes ${num(2 * D)} years for the round trip.${home * s < 2 * D ? ` By ${who}'s own clock the trip is shorter than that, but no ship ever overtakes light.` : ""}`,
           proof: () => { const aged = 2 * agedOut(D / v, v); return age ? aged : home - aged; },
         };
       }
@@ -546,22 +546,22 @@ const ideas: Idea[] = [
       if (kind === 0) {
         const v = r.pick([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]), g = 1 / S(v), away = r.chance(0.5), sign = away ? 1 : -1, value = g * (1 + sign * v), n = r.pick([1, 2, 5, 10]);
         return {
-          question: `A ship flies straight ${away ? "away from" : "toward"} us at ${v} of light speed and sends out one flash every ${n === 1 ? "year" : `${n} years`} by its own clock. How many years apart do the flashes reach us?`,
-          right: { value: n * value, why: `Between two flashes our clocks count ${num(n * g)} years. In that time the ship gets ${num(n * g * v)} light-years ${away ? "farther away, which comes on top" : "nearer, which comes off"}.` },
+          question: `A ship flies straight ${away ? "away from" : "toward"} us at ${v} of light speed and sends out one flash every ${n === 1 ? "year" : `${n} years`} by its own clock. How many years apart do the flashes get to us?`,
+          right: { value: n * value, why: `Between two flashes our clocks count ${num(n * g)} years. In that time the ship gets ${num(n * g * v)} light-years ${away ? "farther away, so add that many years" : "closer, so subtract that many years"}.` },
           wrong: [
-            { value: n * g, why: `That is how far apart they are sent, by our clocks. But the second one starts from ${away ? "farther away" : "nearer to us"}.`, mistake: "news-is-late", work: [`${n} / ${num(S(v), 4)} = ${num(n * g)} years`] },
-            { value: n * g * (1 - sign * v), why: `The ship flies ${away ? "away" : "toward us"}, so the second flash has a ${away ? "longer" : "shorter"} way, not a ${away ? "shorter" : "longer"} one.`, mistake: "wrong-way", work: [`${num(n * g, 5)} ${away ? "−" : "+"} ${num(n * g * v, 5)} = ${of(n * g * (1 - sign * v), "year")}`] },
-            { value: n * (1 + sign * v), why: "The way is right. But the clock on board runs slow, so by our clocks more time passes between two flashes.", mistake: "one-time-for-all", work: [`${n} × (1 ${away ? "+" : "−"} ${v}) = ${of(n * (1 + sign * v), "year")}`] },
-            { value: n, why: "They are sent at that rate by the clock on board. For us that clock is slow, and besides, the way changes from flash to flash.", mistake: "one-time-for-all", work: [`Sent every ${of(n, "year")}, so received every ${of(n, "year")}`] },
+            { value: n * g, why: `That's the time between sending them, by our clocks. But the second one starts out ${away ? "farther away" : "closer to us"}.`, mistake: "news-is-late", work: [`${n} / ${num(S(v), 4)} = ${num(n * g)} years`] },
+            { value: n * g * (1 - sign * v), why: `The ship flies ${away ? "away" : "toward us"}, so the second flash has a ${away ? "longer" : "shorter"} trip, not a ${away ? "shorter" : "longer"} one.`, mistake: "wrong-way", work: [`${num(n * g, 5)} ${away ? "−" : "+"} ${num(n * g * v, 5)} = ${of(n * g * (1 - sign * v), "year")}`] },
+            { value: n * (1 + sign * v), why: "You got the distance right. But the clock on board runs slow, so more time passes between two flashes on our clocks.", mistake: "one-time-for-all", work: [`${n} × (1 ${away ? "+" : "−"} ${v}) = ${of(n * (1 + sign * v), "year")}`] },
+            { value: n, why: "That's how often they're sent by the clock on board. For us that clock runs slow, and the distance also changes from one flash to the next.", mistake: "one-time-for-all", work: [`Sent ${of(n, "year")} apart, so received ${of(n, "year")} apart`] },
           ],
-          typed: { unit: "years", hint: "Two questions: how long is it between two flashes by our clocks? And how much longer or shorter is the way of the second one?" },
+          typed: { unit: "years", hint: "How long is it between two flashes by our clocks? And how much longer or shorter is the second one's trip?" },
           solution: [
-            `First the slow clock. ${rootLine(v)} So ${n === 1 ? "one year" : `${n} years`} on board ${n === 1 ? "is" : "are"} ${n} / ${num(S(v), 4)} = ${num(n * g, 4)} years for us.`,
+            `Start with the slow clock. ${rootLine(v)} So ${n === 1 ? "one year" : `${n} years`} on board ${n === 1 ? "is" : "are"} ${n} / ${num(S(v), 4)} = ${num(n * g, 4)} years for us.`,
             `In that time the ship flies ${v} × ${num(n * g, 4)} = ${num(n * g * v, 4)} light-years.`,
-            `So the second flash has a ${away ? "longer" : "shorter"} way, and light needs ${num(n * g * v, 4)} years ${away ? "more" : "less"} for it.`,
-            `Together: ${num(n * g, 5)} ${away ? "+" : "−"} ${num(n * g * v, 5)} = ${of(n * value, "year")}.`,
+            `So the second flash has a ${away ? "longer" : "shorter"} trip, and it takes ${num(n * g * v, 4)} years ${away ? "more" : "less"} to get here.`,
+            `Put the two together: ${num(n * g, 5)} ${away ? "+" : "−"} ${num(n * g * v, 5)} = ${of(n * value, "year")}.`,
           ],
-          sense: away ? "They come in more seldom than they were sent, as with a siren that drives away and sounds lower." : "They come in more often than they were sent, as with a siren that comes at you and sounds higher.",
+          sense: away ? "They come in less often than they were sent, the way a siren sounds lower when it's driving away." : "They come in more often than they were sent, the way a siren sounds higher when it's coming toward you.",
           // Two flashes placed on the map of the ship, then turned into our places and times.
           proof: () => { const at = (T: number) => { const e = ours(sign * v, 0, 0, T); return e.t + e.x; }; return at(2 * n) - at(n); },
         };
@@ -569,16 +569,16 @@ const ideas: Idea[] = [
       if (kind === 3) {
         const M = r.pick([10, 20, 25, 30, 40, 50, 60]), N = Math.round(M * r.pick([0.3, 0.4, 0.5, 0.6, 0.7, 0.8])), q = N / M, value = Math.sqrt(1 - q * q);
         return {
-          question: `${a} wants to be back after ${M} years on the Earth and to have aged only ${N} years. At what steady speed must ${a} fly, there and back? Give it as a share of light speed.`,
-          right: { value, why: `The root √(1 − v²) must be ${N} / ${M} = ${num(q, 4)}. So v² = 1 − ${num(q * q, 4)}, and v = ${num(value)}.` },
+          question: `${a} wants to get back after ${M} years on Earth and be only ${N} years older. How fast does ${a} have to fly, out and back at a steady speed? Give it as a fraction of light speed.`,
+          right: { value, why: `The root √(1 − v²) has to be ${N} / ${M} = ${num(q, 4)}. So v² = 1 − ${num(q * q, 4)}, and v = ${num(value)}.` },
           wrong: [
-            { value: 1 - q, why: "The clock does not lose the same share as the speed. It goes by the square of the speed, and with a root.", mistake: "power-left-out", work: [`1 − ${num(q, 4)} = ${num(1 - q)}`] },
-            { value: q, why: `${num(q, 4)} is what the root √(1 − v²) must be. From it you still have to find v.`, mistake: "stopped-early", work: [`${N} / ${M} = ${num(q, 4)}`] },
-            { value: 1 - q * q, why: "That is v². The root is still missing.", mistake: "power-left-out", work: [`1 − ${num(q * q, 4)} = ${num(1 - q * q, 4)}`] },
+            { value: 1 - q, why: "You subtracted the fraction itself. The root is √(1 − v²), so you have to square it first and take a root at the end.", mistake: "power-left-out", work: [`1 − ${num(q, 4)} = ${num(1 - q)}`] },
+            { value: q, why: `${num(q, 4)} is what the root √(1 − v²) has to be. You still need to get v from it.`, mistake: "stopped-early", work: [`${N} / ${M} = ${num(q, 4)}`] },
+            { value: 1 - q * q, why: "That's v². You still need to take the root.", mistake: "power-left-out", work: [`1 − ${num(q * q, 4)} = ${num(1 - q * q, 4)}`] },
           ],
-          typed: { unit: "of light speed", hint: `Which value must the root √(1 − v²) have, so that ${M} years become ${N}?` },
-          solution: [`On board ${N} years go by while there are ${M} at home. So √(1 − v²) = ${N} / ${M} = ${num(q, 4)}.`, `Square both sides: 1 − v² = ${num(q * q, 4)}.`, `So v² = 1 − ${num(q * q, 4)} = ${num(1 - q * q, 4)}, and v = ${num(value)}.`],
-          sense: `To lose ${num(100 - 100 * q, 2)}% of the time you must fly at ${num(100 * value, 2)}% of light speed. That is why nobody notices it in daily life.`,
+          typed: { unit: "of light speed", hint: `What does the root √(1 − v²) have to be, to turn ${M} years into ${N}?` },
+          solution: [`On board ${N} years go by while ${M} go by at home. So √(1 − v²) = ${N} / ${M} = ${num(q, 4)}.`, `Square both sides: 1 − v² = ${num(q * q, 4)}.`, `So v² = 1 − ${num(q * q, 4)} = ${num(1 - q * q, 4)}, and v = ${num(value)}.`],
+          sense: `To lose ${num(100 - 100 * q, 2)}% of the time you have to fly at ${num(100 * value, 2)}% of light speed. No wonder nobody notices this in daily life.`,
           proof: () => solve((v) => -agedOut(M, v) + N, 0, 0.9999),
         };
       }
@@ -589,73 +589,73 @@ const ideas: Idea[] = [
         if (value < 2 || Math.abs(X - news) < 1e-9 || Math.abs(value - Math.round(value)) > 1e-9 || (!late && X < H && X * s < 3)) return null;
         const naive = X > H ? H / k + (X - H) * k : X * s;
         return {
-          question: `${a} flies away at ${say} of light speed, turns around after ${H} years and comes home after ${2 * H}, all by ${b}'s clock on the Earth. The ship sends out one flash a year by its own clock. How many flashes has ${b} received ${X} years after the start?`,
-          right: { value, why: late ? `The news of the turning arrives in year ${num(news)}. Until then ${out} flashes come in, ${seldom}, and in the ${of(X - news, "year")} after it ${often}.` : `The news of the turning arrives only in year ${num(news)}. Until then one flash comes in every ${k} years.` },
+          question: `${a} flies away at ${say} of light speed, turns around after ${H} years and gets home after ${2 * H}, all by ${b}'s clock on Earth. The ship sends out one flash a year by its own clock. How many flashes has ${b} received ${X} years after the start?`,
+          right: { value, why: late ? `News of the turn arrives in year ${num(news)}. Until then ${out} flashes come in, ${seldom}. In the ${of(X - news, "year")} after that, it's ${often}.` : `News of the turn doesn't arrive until year ${num(news)}. Before that, one flash comes in every ${k} years.` },
           wrong: [
-            { value: naive, why: X > H ? `You let the quick flashes begin in year ${H}, when the ship turns. ${b} sees it turn only in year ${num(news)}.` : "That many years have gone by on board, but the last flashes are still on their way.", mistake: "news-is-late", work: X > H ? [`${H} / ${k} = ${num(H / k)}`, `${of(X - H, "year")} with ${often}: ${num((X - H) * k)}`, `Together ${num(naive)}`] : [`${X} × ${num(s, 4)} = ${num(naive)}`] },
-            { value: X * s, why: "That is about how many have been sent. Some of them are still on their way.", mistake: "news-is-late", work: [`${X} × ${num(s, 4)} = ${num(X * s)}`] },
-            late ? { value: X / k, why: "That goes for a ship that never turns around. Since the news of the turning, they come in quickly.", mistake: "one-part-only", work: [`${X} / ${k} = ${num(X / k)}`] } : { value: X * k, why: "They come in that quickly only from a ship that flies toward us.", mistake: "wrong-way", work: [`${X} × ${k} = ${num(X * k)}`] },
-            { value: X, why: "One flash a year goes by the clock on board. That clock runs slow for us, and the ship is far away.", mistake: "one-time-for-all", work: ["One each year"] },
+            { value: naive, why: X > H ? `You started the quick flashes in year ${H}, when the ship turns. But ${b} doesn't see it turn until year ${num(news)}.` : "That's how many years have gone by on board, but the latest flashes are still on their way.", mistake: "news-is-late", work: X > H ? [`${H} / ${k} = ${num(H / k)}`, `${of(X - H, "year")} with ${often}: ${num((X - H) * k)}`, `Together ${num(naive)}`] : [`${X} × ${num(s, 4)} = ${num(naive)}`] },
+            { value: X * s, why: "That's about how many flashes have been sent, but some of them are still on their way.", mistake: "news-is-late", work: [`${X} × ${num(s, 4)} = ${num(X * s)}`] },
+            late ? { value: X / k, why: "That would be right if the ship never turned around. Once news of the turn arrives, they come in quickly.", mistake: "one-part-only", work: [`${X} / ${k} = ${num(X / k)}`] } : { value: X * k, why: "They only come in that quickly once the ship is seen coming back.", mistake: "wrong-way", work: [`${X} × ${k} = ${num(X * k)}`] },
+            { value: X, why: "One flash a year is what the clock on board says. For us that clock runs slow, and the ship is far away.", mistake: "one-time-for-all", work: ["One each year"] },
           ],
-          typed: { unit: "flashes", hint: `How often do flashes come in while ${b} sees the ship leaving? And in which year does ${b} see it turn around?` },
+          typed: { unit: "flashes", hint: `How often do flashes come in while ${b} sees the ship leaving? And what year is it when ${b} sees it turn around?` },
           solution: [
-            `While ${b} sees the ship leaving: the slow clock makes ${g} years out of each year on board, and the way gets longer by ${say} of that. ${g} × (1 + ${say}) = ${k}, so one flash arrives every ${k} years.`,
-            `The ship turns in year ${H}, ${num(H * v)} light-years away. ${b} sees it turn ${num(H * v)} years later, in year ${num(news)}.`,
-            ...(late ? [`Until year ${num(news)}: ${num(news)} / ${k} = ${out} flashes.`, `Now the ship is seen coming, and the flashes arrive ${k} times as often as they are sent: ${often}. In ${num(X - news)} more ${X - news === 1 ? "year" : "years"} that is ${num((X - news) * k)}.`, `Together: ${out} + ${num((X - news) * k)} = ${num(value)} flashes.`] : [`Year ${X} is ${X > H ? "after the turning, but still " : ""}before this news. So only slow flashes have come in: ${X} / ${k} = ${num(value)}.`]),
+            `Start with the ship leaving. Each year on board is ${g} years for ${b}, and in that time the ship gets ${say} × ${g} light-years farther away. ${g} × (1 + ${say}) = ${k}, so one flash arrives every ${k} years.`,
+            `The ship turns in year ${H}, ${num(H * v)} light-years away. So ${b} sees it turn ${num(H * v)} years later, in year ${num(news)}.`,
+            ...(late ? [`Until year ${num(news)}: ${num(news)} / ${k} = ${out} flashes.`, `Now ${b} sees the ship coming, and the flashes come in at ${often}. In ${num(X - news)} more ${X - news === 1 ? "year" : "years"} that makes ${num((X - news) * k)}.`, `Together: ${out} + ${num((X - news) * k)} = ${num(value)} flashes.`] : [`Year ${X} is ${X > H ? "after the turn, but still " : ""}before the news of it gets here. So only the slow flashes have come in: ${X} / ${k} = ${num(value)}.`]),
           ],
-          sense: `At the meeting ${b} has received ${2 * out} flashes, and ${a} is ${2 * out} years older.`,
+          sense: `By the time they meet, ${b} has received ${2 * out} flashes, and ${a} is ${2 * out} years older.`,
           proof: () => { let n = 0; for (let i = 1; i <= 2 * out; i++) { const t = i / s, x = t <= H ? v * t : v * (2 * H - t); if (t + x <= X + 1e-6) n++; } return n; },
         };
       }
       const Y = r.int(2, 2 * out - 1), back = Y > out, value = back ? out / k + (Y - out) * k : Y / k;
       if (value < 2 || Math.abs(value - Math.round(value)) > 1e-9) return null;
       return {
-        question: `${a} flies away at ${say} of light speed, turns around after ${out} years and comes home after ${2 * out}, all by the clock on board. At home ${b} sends out one flash a year by the clock on the Earth. How many flashes has ${a} received after ${Y} years of the trip, by the clock on board?`,
-        right: { value, why: back ? `On the way out one comes in every ${k} years, which makes ${num(out / k)}. From the turn on it is ${often}, for ${Y - out} ${Y - out === 1 ? "year" : "years"}.` : `On the way out one flash comes in every ${k} years, and ${Y} / ${k} = ${num(value)}.` },
+        question: `${a} flies away at ${say} of light speed, turns around after ${out} years and gets home after ${2 * out}, all by the clock on board. At home, ${b} sends out one flash a year by the Earth's clocks. How many flashes has ${a} received after ${Y} years on board?`,
+        right: { value, why: back ? `On the way out one comes in every ${k} years, which makes ${num(out / k)}. After the turn it's ${often}, for ${Y - out} ${Y - out === 1 ? "year" : "years"}.` : `On the way out one flash comes in every ${k} years, and ${Y} / ${k} = ${num(value)}.` },
         wrong: [
-          { value: Y * s, why: "You counted only the slow clock. The way of the flashes changes as well, because the ship flies on while they come after it.", mistake: "news-is-late", work: [`${Y} × ${num(s, 4)} = ${num(Y * s)}`] },
-          { value: Y / s, why: `That is what one would say if light needed no time. But the flashes have to catch up with the ship, or are met by it.`, mistake: "news-is-late", work: [`${Y} / ${num(s, 4)} = ${num(Y / s)}`] },
-          back ? { value: Y / k, why: "That goes for a ship that flies away all the time. From the turn on it flies toward the flashes.", mistake: "one-part-only", work: [`${Y} / ${k} = ${num(Y / k)}`] } : { value: Y * k, why: "They come in that quickly only on the way home, when the ship flies toward them.", mistake: "wrong-way", work: [`${Y} × ${k} = ${num(Y * k)}`] },
-          { value: Y, why: "They are sent once a year by the clock on the Earth. On board they come in at another rate.", mistake: "one-time-for-all", work: ["One each year"] },
+          { value: Y * s, why: "You only counted the slow clock. The distance changes too, because the ship keeps moving while the flashes are on their way.", mistake: "news-is-late", work: [`${Y} × ${num(s, 4)} = ${num(Y * s)}`] },
+          { value: Y / s, why: `That would be right if light took no time. But the flashes have to catch up with the ship on the way out, and it runs into them on the way back.`, mistake: "news-is-late", work: [`${Y} / ${num(s, 4)} = ${num(Y / s)}`] },
+          back ? { value: Y / k, why: "That would be right if the ship kept flying away. After the turn it's flying toward the flashes.", mistake: "one-part-only", work: [`${Y} / ${k} = ${num(Y / k)}`] } : { value: Y * k, why: "They only come in that quickly on the way home, when the ship is flying toward them.", mistake: "wrong-way", work: [`${Y} × ${k} = ${num(Y * k)}`] },
+          { value: Y, why: "They're sent once a year by the Earth's clocks. On board they come in at a different rate.", mistake: "one-time-for-all", work: ["One each year"] },
         ],
-        typed: { unit: "flashes", hint: "How often do they come in on the way out? When does that change for the one who turns the ship?" },
+        typed: { unit: "flashes", hint: "How often do they come in on the way out? And when does that change for the person who turns the ship?" },
         solution: [
-          `For ${a} it is the Earth that moves away at ${say}, with a slow clock and a growing distance: ${g} × (1 + ${say}) = ${k}. So on the way out one flash comes in every ${k} years.`,
-          back ? `The way out lasts ${out} years on board: ${out} / ${k} = ${of(out / k, "flash").replace("flashs", "flashes")}.` : `After ${Y} years the ship is still on its way out, which lasts ${out} years.`,
-          ...(back ? [`${a} turns the ship and meets the flashes at once ${k} times as often as they are sent, ${often}. There is no news to wait for.`, `${Y - out} ${Y - out === 1 ? "year" : "years"} of that make ${num((Y - out) * k)}. Together: ${num(out / k)} + ${num((Y - out) * k)} = ${num(value)} flashes.`] : [`So ${Y} / ${k} = ${num(value)} flashes have come in.`]),
+          `For ${a} it's the Earth that's moving away at ${say}. Its clocks run slow and its distance keeps growing, which gives ${g} × (1 + ${say}) = ${k}. So on the way out one flash comes in every ${k} years.`,
+          back ? `The trip out takes ${out} years on board, and that makes ${out} / ${k} = ${of(out / k, "flash").replace("flashs", "flashes")}.` : `After ${Y} years the ship is still on its way out, since that takes ${out} years.`,
+          ...(back ? [`As soon as ${a} turns the ship around, the flashes come in at ${often}. There's no news to wait for.`, `${Y - out} ${Y - out === 1 ? "year" : "years"} of that makes ${num((Y - out) * k)}. Together: ${num(out / k)} + ${num((Y - out) * k)} = ${num(value)} flashes.`] : [`So ${Y} / ${k} = ${num(value)} flashes have come in.`]),
         ],
-        sense: `At the meeting ${a} has received ${2 * H} flashes, so ${b} is ${2 * H} years older.`,
+        sense: `By the time they meet, ${a} has received ${2 * H} flashes, so ${b} is ${2 * H} years older.`,
         proof: () => { let n = 0; for (let i = 1; i <= 2 * H; i++) { const early = i / (1 - v), t = early <= H + 1e-9 ? early : (i + 2 * H * v) / (1 + v); if (t * s <= Y + 1e-6) n++; } return n; },
       };
     },
   },
   {
-    id: "adding-speeds", name: "Putting two speeds together",
-    spot: "One thing moves, and something else moves on it or away from it along the same line: a probe from a ship, two ships that meet, light in flowing water.",
+    id: "adding-speeds", name: "Adding speeds",
+    spot: "Something moves, and something else moves on it or away from it along the same line, like a probe fired from a ship, two ships that meet, or light in flowing water.",
     teach: [
-      "A speed is a distance divided by a time, and both are read off somebody's rulers and clocks. The crew says: 0.6 light-years in one year. But those are the crew's light-years and the crew's year. Before you may add anything, their numbers have to become ours.",
-      "Three things happen to them on the way. Their rulers are short for us, their clocks run slow, and the clocks along their ship are set differently for us. Each of the three lets the probe pull away from the ship more slowly than the crew say. The result is short: add the two speeds, and divide by 1 plus their product.",
-      "Look at what this division does. For slow things the product is as good as zero, you divide by 1, and plain adding stands. For 0.6 and 0.5 you divide by 1.3, which takes 1.1 down to 0.85. For light it takes off just enough: 1 + v on top, 1 + v below, and out comes 1.",
-      "Backward counts as minus, and the minus also goes into the product. That is all there is to remember.",
+      "A speed is a distance divided by a time, and both come from somebody's rulers and clocks. When the crew says 0.6 light-years in one year, those are the crew's light-years and the crew's year. Before you can add anything, their numbers have to be turned into ours.",
+      "Three things happen when you do that. For us their rulers are short, their clocks run slow, and clocks at different places along their ship are out of step. Each of these makes the probe pull ahead of the ship more slowly than the crew says. In the end it comes down to one short rule: add the two speeds, and divide by 1 plus their product.",
+      "Look at what the division does. For slow things the product is practically zero, so you're dividing by 1, and just adding works fine. For 0.6 and 0.5 you divide by 1.3, which brings 1.1 down to 0.85. And for light it takes off exactly enough: you get 1 + v on top and 1 + v on the bottom, and that's 1.",
+      "Backward counts as minus, and the minus goes into the product too. That's all you have to remember.",
     ],
     see: {
       demo: { plot: "addspeeds" },
-      guess: "Set the ship to 0.9. What do we measure for a probe that is fired forward at 0.9? And for light that is sent backward, so −1 on board? Guess both, then move the second slider.",
-      saw: "The probe comes to 0.994, a little faster than the ship. Plain adding would say 1.8. The light sent backward comes out at exactly −1. The ship's great speed takes nothing away from it.",
+      guess: "Set the ship to 0.9. What speed do we measure for a probe fired forward at 0.9? And for light sent backward, which is −1 on board? Guess both, then move the second slider.",
+      saw: "The probe goes at 0.994, just a little faster than the ship, where plain adding would give 1.8. The light sent backward comes out at exactly −1. Even a ship that fast takes nothing away from it.",
     },
     plan: [
-      "Whose measurement is each speed? The rule leads from the view on board to ours, or back.",
-      "Give each speed a sign: forward plus, backward minus.",
-      "Add them on top. Below comes 1 plus their product, with the same signs.",
-      "Check the ends: slow speeds must nearly add, and nothing may come out above 1.",
+      "Who measured each speed? The rule takes you from the crew's view to ours, or back.",
+      "Give each speed a sign. Forward is plus, backward is minus.",
+      "Add them on top. On the bottom, put 1 plus their product, with the same signs.",
+      "Check the extremes. Slow speeds should nearly add up, and nothing can come out above 1.",
     ],
     say: {
-      ask: "A child asks: \"If I run forward in a ship that is almost as fast as light, why am I not faster than light?\"",
-      points: ["Speed is distance divided by time, on somebody's clocks and rulers", "What the crew measures is not what we measure", "For us the clocks and rulers of the ship are different", "Our result is a little nearer to light speed, and never above it"],
-      model: "On board you run at, say, 5 meters a second, and nothing is strange about it. But those are the ship's meters and the ship's seconds. For us the seconds on board last much longer and the meters are shorter. So for us you hardly get ahead of the ship. You are a tiny bit faster than the ship, and a tiny bit closer to the speed of light, but still below it.",
+      ask: "A child asks: \"If I run forward in a ship that's almost as fast as light, why don't I go faster than light?\"",
+      points: ["Speed is distance divided by time, on somebody's clocks and rulers", "What the crew measures isn't what we measure", "For us the ship's clocks and rulers are different", "We get a result a little closer to light speed, but never above it"],
+      model: "On board you run at, say, 5 meters a second, and there's nothing strange about that. But those are the ship's meters and the ship's seconds. For us, the seconds on board last much longer and the meters are shorter. So the way we see it, you hardly get ahead of the ship at all. You're a tiny bit faster than the ship and a tiny bit closer to the speed of light, but still below it.",
     },
     step: "How fast is the probe for us?",
-    before: { lesson: "special-relativity", what: "the Lorentz rule, which turns the place and time of one observer into those of another" },
+    before: { lesson: "special-relativity", what: "the Lorentz transformation, which turns one observer's place and time into another's" },
     make: (r, level): Made | null => {
       /** Another way: flashes from the one to the other come in rarer by a factor, and factors multiply. */
       const byFlashes = (...speeds: number[]) => fromRare(speeds.reduce((k, v) => k * rare(v), 1));
@@ -664,23 +664,23 @@ const ideas: Idea[] = [
         const v = r.pick(NICE), w = r.pick(NICE), percent = r.chance(0.35), f = percent ? 100 : 1, say = (x: number) => (percent ? `${num(100 * x)}%` : num(x)), value = add(v, w), P = 1 + v * w;
         const [story, thing] = r.pick([
           [`A ship passes us at ${say(v)} of light speed. It fires a probe straight ahead at ${say(w)}, as measured on board`, "the probe"],
-          [`An unstable nucleus flies through a laboratory at ${say(v)} of light speed. It breaks up and sends an electron straight ahead, at ${say(w)} for somebody who rides along with the nucleus`, "the electron"],
-          [`The core of a galaxy throws out a cloud of gas at ${say(v)} of light speed. From the cloud a clump shoots out straight ahead, at ${say(w)} as measured from the cloud`, "the clump"],
+          [`An unstable nucleus flies through a laboratory at ${say(v)} of light speed. It breaks up and sends an electron straight ahead, at ${say(w)} for someone riding along with the nucleus`, "the electron"],
+          [`The core of a galaxy throws out a cloud of gas at ${say(v)} of light speed. A clump shoots straight ahead out of the cloud, at ${say(w)} as measured from the cloud`, "the clump"],
           [`A freighter leaves the Earth at ${say(v)} of light speed. It launches a small shuttle straight ahead, at ${say(w)} by its own instruments`, "the shuttle"],
         ] as const);
-        const seen = thing === "the electron" ? "in the laboratory" : thing === "the clump" ? "as seen from the core" : thing === "the shuttle" ? "as seen from the Earth" : "for us";
+        const seen = thing === "the electron" ? "in the laboratory" : thing === "the clump" ? "as seen from the core" : thing === "the shuttle" ? "as seen from Earth" : "for us";
         return {
-          question: `${story}. How fast is ${thing} ${seen}, ${percent ? "in percent" : "as a share"} of light speed?`,
-          right: { value: value * f, why: `Add the two: ${num(v + w)}. Divide by 1 plus their product, 1 + ${num(v * w, 4)}. That gives ${say(value)}.` },
+          question: `${story}. How fast is ${thing} ${seen}, ${percent ? "in percent" : "as a fraction"} of light speed?`,
+          right: { value: value * f, why: `The two add up to ${num(v + w)}. Divide that by 1 plus their product, 1 + ${num(v * w, 4)}, and you get ${say(value)}.` },
           wrong: [
-            { value: (v + w) * f, why: v + w > 1 ? "You added them plainly, and that is faster than light." : "You added them plainly. That is good only for slow things. Here the clocks and rulers on board are too different from ours.", mistake: "plain-adding", work: [`${num(v)} + ${num(w)} = ${num(v + w)}`] },
-            { value: w * f, why: `That is the speed on board. For us ${thing} also has the motion it was fired from.`, mistake: "one-part-only", work: [`${say(w)}, as measured there`] },
-            { value: (v + w) * P * f, why: "You multiplied by 1 plus the product. It has to be divided by it. That is what keeps the result below light speed.", mistake: "upside-down", work: [`${num(v + w)} × ${num(P, 4)} = ${num((v + w) * P)}`] },
-            { value: ((v + w) / (1 - v * w)) * f, why: "Below the line comes 1 plus the product when both speeds point the same way. You took the product off.", mistake: "wrong-way", work: [`${num(v + w)} / (1 − ${num(v * w, 4)}) = ${num((v + w) / (1 - v * w))}`] },
+            { value: (v + w) * f, why: v + w > 1 ? "You just added them, and that's faster than light." : "You just added them. That only works for slow things. At this speed, the moving clocks and rulers are too different from ours.", mistake: "plain-adding", work: [`${num(v)} + ${num(w)} = ${num(v + w)}`] },
+            { value: w * f, why: `That's the speed measured where it was launched. For us ${thing} is also carried along by what launched it.`, mistake: "one-part-only", work: [`${say(w)}, as measured there`] },
+            { value: (v + w) * P * f, why: "You multiplied by 1 plus the product, but you have to divide by it. That's what keeps the result below light speed.", mistake: "upside-down", work: [`${num(v + w)} × ${num(P, 4)} = ${num((v + w) * P)}`] },
+            { value: ((v + w) / (1 - v * w)) * f, why: "You subtracted the product on the bottom. When both speeds point the same way, it's 1 plus the product.", mistake: "wrong-way", work: [`${num(v + w)} / (1 − ${num(v * w, 4)}) = ${num((v + w) / (1 - v * w))}`] },
           ],
           typed: { unit: percent ? "%" : "of light speed", hint: "Add the two speeds. Then divide by 1 plus their product." },
-          solution: [`Both speeds point forward, so on top stands ${num(v)} + ${num(w)} = ${num(v + w)}.`, `Below stands 1 plus their product: 1 + ${num(v)} × ${num(w)} = ${num(P, 4)}.`, `${num(v + w)} / ${num(P, 4)} = ${num(value)}${percent ? `, or ${say(value)}` : ""} of light speed.`],
-          sense: `It is faster than either of the two, and still below light speed. Both must be so.`,
+          solution: [`Both speeds point forward, so the top is ${num(v)} + ${num(w)} = ${num(v + w)}.`, `The bottom is 1 plus their product: 1 + ${num(v)} × ${num(w)} = ${num(P, 4)}.`, `${num(v + w)} / ${num(P, 4)} = ${num(value)}${percent ? `, or ${say(value)}` : ""} of light speed.`],
+          sense: `It's faster than either one, but still below light speed, just as it should be.`,
           proof: () => byFlashes(v, w) * f,
         };
       }
@@ -691,33 +691,33 @@ const ideas: Idea[] = [
           const value = (a - b) / (1 - a * b), say = (x: number) => `${x > 0 ? "Forward" : "Backward"} at ${num(Math.abs(x))} of light speed`;
           const [who, what] = r.pick([["A ship passes us", "probe"], ["A fast freighter passes the Earth", "container"], ["A comet hunter flies by", "small lander"]] as const);
           return {
-            question: `${who} at ${a} of light speed and fires a ${what} straight backward at ${b}, as measured on board. How does the ${what} move for us?`,
-            right: { text: say(value), value, why: `Backward counts as minus: (${a} − ${b})/(1 − ${num(a * b, 4)}) = ${num(value)}. ${value > 0 ? "Plus means forward, along with the ship." : "Minus means backward, against the ship."}` },
+            question: `${who} at ${a} of light speed and fires a ${what} straight backward at ${b}, as measured on board. How do we see the ${what} move?`,
+            right: { text: say(value), value, why: `Backward counts as minus: (${a} − ${b})/(1 − ${num(a * b, 4)}) = ${num(value)}. ${value > 0 ? "Plus means forward, the same way as the ship." : "Minus means backward, the opposite way from the ship."}` },
             wrong: [
-              { text: say(a - b), value: a - b, why: "You took one from the other plainly. The product below is missing.", mistake: "plain-adding", work: [`${a} − ${b} = ${num(a - b)}`] },
-              { text: say((a - b) / (1 + a * b)), value: (a - b) / (1 + a * b), why: "The minus belongs into the product as well. Below stands 1 minus the product here.", mistake: "wrong-way", work: [`${num(a - b)} / (1 + ${num(a * b, 4)}) = ${num((a - b) / (1 + a * b))}`] },
-              { text: say(add(a, b)), value: add(a, b), why: `That is for a ${what} fired forward. This one goes against the ship's motion.`, mistake: "wrong-way", work: [`(${a} + ${b}) / (1 + ${num(a * b, 4)}) = ${num(add(a, b))}`] },
-              { text: say(-value), value: -value, why: `The size is right, but look at the sign. The ${a > b ? "ship is faster forward than the shot is backward" : "shot is faster backward than the ship is forward"}.`, mistake: "wrong-way", work: [`(${b} − ${a}) / (1 − ${num(a * b, 4)}) = ${num(-value)}`] },
+              { text: say(a - b), value: a - b, why: "You just subtracted one from the other. You still need to divide by 1 minus the product.", mistake: "plain-adding", work: [`${a} − ${b} = ${num(a - b)}`] },
+              { text: say((a - b) / (1 + a * b)), value: (a - b) / (1 + a * b), why: "The minus goes into the product too, so here the bottom is 1 minus the product.", mistake: "wrong-way", work: [`${num(a - b)} / (1 + ${num(a * b, 4)}) = ${num((a - b) / (1 + a * b))}`] },
+              { text: say(add(a, b)), value: add(a, b), why: `That's for a ${what} fired forward. This one is fired against the ship's motion.`, mistake: "wrong-way", work: [`(${a} + ${b}) / (1 + ${num(a * b, 4)}) = ${num(add(a, b))}`] },
+              { text: say(-value), value: -value, why: `The size is right, but look at the sign. ${a > b ? "The ship goes forward faster than the shot goes backward" : "The shot goes backward faster than the ship goes forward"}.`, mistake: "wrong-way", work: [`(${b} − ${a}) / (1 − ${num(a * b, 4)}) = ${num(-value)}`] },
             ],
-            solution: [`Take forward as plus. The ship has +${a}, and the shot has −${b} as measured on board.`, `On top: ${a} − ${b} = ${num(a - b)}.`, `Below: 1 plus the product, and the product is −${num(a * b, 4)}. So 1 − ${num(a * b, 4)} = ${num(1 - a * b, 4)}.`, `${num(a - b)} / ${num(1 - a * b, 4)} = ${num(value)}. ${value > 0 ? "Above zero, so it still flies forward for us, only more slowly." : "Below zero, so for us it flies backward."}`],
-            sense: "Fired backward just as fast as the ship flies forward, it would stand still for us. That case splits forward from backward.",
+            solution: [`Call forward plus. The ship has +${a}, and the shot has −${b} as measured on board.`, `The top is ${a} − ${b} = ${num(a - b)}.`, `The bottom is 1 plus the product. The product is −${num(a * b, 4)}, so that's 1 − ${num(a * b, 4)} = ${num(1 - a * b, 4)}.`, `${num(a - b)} / ${num(1 - a * b, 4)} = ${num(value)}. ${value > 0 ? "That's above zero, so for us it still flies forward, only more slowly than the ship." : "That's below zero, so for us it flies backward."}`],
+            sense: "Fired backward exactly as fast as the ship flies forward, it would stand still for us. If it's slower than that it moves forward, and if it's faster it moves backward.",
             proof: () => byFlashes(a, -b),
           };
         }
         if (kind === 1) {
           const value = add(a, b), [one, two] = r.pick([["a ship from the left", "a ship from the right"], ["a proton from the left", "a proton from the right"], ["a cloud of gas from the left", "a cloud of gas from the right"]] as const);
           return {
-            question: `Seen from a station, ${one} comes in at ${a} of light speed and ${two} at ${b}, straight at each other. How fast does the second come toward the first, as measured on the first, in shares of light speed?`,
-            right: { value, why: `On the first one everything at the station moves backward at ${a}, and the other comes on top of that: (${a} + ${b})/(1 + ${num(a * b, 4)}) = ${num(value)}.` },
+            question: `Seen from a station, ${one} comes in at ${a} of light speed and ${two} at ${b}, straight at each other. How fast is the second one approaching, as measured from the first? Give it as a fraction of light speed.`,
+            right: { value, why: `Seen from the first one, the station itself is coming closer at ${a}, and the second one is faster still: (${a} + ${b})/(1 + ${num(a * b, 4)}) = ${num(value)}.` },
             wrong: [
-              { value: a + b, why: `That is how fast the gap between them shrinks for the station. It is no speed that anybody measures for a thing.`, mistake: "plain-adding", work: [`${a} + ${b} = ${num(a + b)}`] },
-              { value: Math.abs(a - b) / (1 - a * b), why: "That is for two that fly the same way, one behind the other. These two meet head-on.", mistake: "wrong-way", work: [`(${Math.max(a, b)} − ${Math.min(a, b)}) / (1 − ${num(a * b, 4)}) = ${num(Math.abs(a - b) / (1 - a * b))}`] },
-              { value: b, why: "That is its speed for the station. The first one flies toward it as well.", mistake: "one-part-only", work: [`Only the ${b} of the second`] },
-              { value: (a + b) * (1 + a * b), why: "You multiplied by 1 plus the product. It has to be divided by it.", mistake: "upside-down", work: [`${num(a + b)} × ${num(1 + a * b, 4)} = ${num((a + b) * (1 + a * b))}`] },
+              { value: a + b, why: `That's how fast the gap between them shrinks for the station. But nobody measures that as the speed of any object.`, mistake: "plain-adding", work: [`${a} + ${b} = ${num(a + b)}`] },
+              { value: Math.abs(a - b) / (1 - a * b), why: "That's for two things flying the same way, one behind the other. These two meet head-on.", mistake: "wrong-way", work: [`(${Math.max(a, b)} − ${Math.min(a, b)}) / (1 − ${num(a * b, 4)}) = ${num(Math.abs(a - b) / (1 - a * b))}`] },
+              { value: b, why: "That's its speed for the station. But the first one is flying toward it, too.", mistake: "one-part-only", work: [`Only the ${b} of the second`] },
+              { value: (a + b) * (1 + a * b), why: "You multiplied by 1 plus the product, but you have to divide by it.", mistake: "upside-down", work: [`${num(a + b)} × ${num(1 + a * b, 4)} = ${num((a + b) * (1 + a * b))}`] },
             ],
-            typed: { unit: "of light speed", hint: "Sit on the first one. For you the station comes at you, and the second one is \"fired\" from the station toward you." },
-            solution: [`Change over to the first one. For it the station comes closer at ${a}.`, `From the station the second one comes at ${b}, in the same direction.`, `That is just the case of ship and probe: (${a} + ${b})/(1 + ${a} × ${b}).`, `${num(a + b)} / ${num(1 + a * b, 4)} = ${num(value)} of light speed.`],
-            sense: a + b > 1 ? `For the station the gap shrinks by ${num(a + b)} light-years a year. That breaks no rule, for no single thing moves that fast.` : "It is less than the plain sum, as always.",
+            typed: { unit: "of light speed", hint: "Imagine riding on the first one. The station is coming at you, and it's as if the second one had been fired at you from the station." },
+            solution: [`Ride along with the first one. From there, the station is coming closer at ${a}.`, `Compared with the station, the second one is coming at ${b}, in the same direction.`, `So this is the ship and the probe again: (${a} + ${b})/(1 + ${a} × ${b}).`, `${num(a + b)} / ${num(1 + a * b, 4)} = ${num(value)} of light speed.`],
+            sense: a + b > 1 ? `For the station the gap shrinks by ${num(a + b)} light-years a year. That doesn't break any rule, because no single object is moving that fast.` : "It's less than you'd get by just adding, as always.",
             proof: () => byFlashes(a, b),
           };
         }
@@ -725,17 +725,17 @@ const ideas: Idea[] = [
         if (fast - slow < 0.09) return null;
         const [ahead, hunter] = r.pick([["a ship", "police ship"], ["a cloud of gas", "faster cloud"], ["an old probe", "newer probe"], ["a freighter", "courier ship"]] as const), first = ahead.replace(/^an? /, "");
         return {
-          question: `For us ${ahead} flies off at ${slow} of light speed, and a ${hunter} runs after it in the same direction at ${fast}. How fast does the ${hunter} come up from behind, as measured from the ${first}, in shares of light speed?`,
-          right: { value, why: `Seen from the ${first} we move backward at ${slow}, so (${fast} − ${slow})/(1 − ${num(fast * slow, 4)}) = ${num(value)}.` },
+          question: `We see ${ahead} flying away at ${slow} of light speed, and a ${hunter} chasing it in the same direction at ${fast}. How fast is the ${hunter} catching up, as measured from the ${first}? Give it as a fraction of light speed.`,
+          right: { value, why: `Seen from the ${first}, we're moving backward at ${slow}, so it's (${fast} − ${slow})/(1 − ${num(fast * slow, 4)}) = ${num(value)}.` },
           wrong: [
-            { value: fast - slow, why: "That is how fast the gap shrinks for us. For those who are being followed other clocks and rulers count.", mistake: "plain-adding", work: [`${fast} − ${slow} = ${num(fast - slow)}`] },
-            { value: (fast - slow) / (1 + fast * slow), why: "The minus also goes into the product, so below stands 1 minus the product.", mistake: "wrong-way", work: [`${num(fast - slow)} / ${num(1 + fast * slow, 4)} = ${num((fast - slow) / (1 + fast * slow))}`] },
-            { value: add(fast, slow), why: "That is for two that fly at each other. Here one runs away from the other.", mistake: "wrong-way", work: [`(${fast} + ${slow}) / (1 + ${num(fast * slow, 4)}) = ${num(add(fast, slow))}`] },
-            { value: fast, why: "That is its speed for us. What it follows is running away from it.", mistake: "one-part-only", work: [`Only the ${fast} of the ${hunter}`] },
+            { value: fast - slow, why: "That's how fast the gap shrinks for us. But the one being chased has its own clocks and rulers.", mistake: "plain-adding", work: [`${fast} − ${slow} = ${num(fast - slow)}`] },
+            { value: (fast - slow) / (1 + fast * slow), why: "The minus goes into the product too, so the bottom is 1 minus the product.", mistake: "wrong-way", work: [`${num(fast - slow)} / ${num(1 + fast * slow, 4)} = ${num((fast - slow) / (1 + fast * slow))}`] },
+            { value: add(fast, slow), why: "That's for two things flying at each other. Here one is flying away from the other.", mistake: "wrong-way", work: [`(${fast} + ${slow}) / (1 + ${num(fast * slow, 4)}) = ${num(add(fast, slow))}`] },
+            { value: fast, why: "That's its speed for us. But the thing it's chasing is moving away from it.", mistake: "one-part-only", work: [`Only the ${fast} of the ${hunter}`] },
           ],
-          typed: { unit: "of light speed", hint: `Sit on the ${first}. For you we move backward, so our speed goes in with a minus.` },
-          solution: [`Change over to the ${first}. From there we are the ones who move, backward at ${slow}.`, `The ${hunter} has +${fast} for us. So on top stands ${fast} − ${slow} = ${num(fast - slow)}.`, `Below stands 1 plus the product of +${fast} and −${slow}: 1 − ${num(fast * slow, 4)} = ${num(1 - fast * slow, 4)}.`, `${num(fast - slow)} / ${num(1 - fast * slow, 4)} = ${num(value)} of light speed.`],
-          sense: `It is more than the plain ${num(fast - slow)}. Put it back into the rule with ${slow}, and you get ${fast} again.`,
+          typed: { unit: "of light speed", hint: `Imagine riding on the ${first}. From there we're moving backward, so our speed goes in with a minus.` },
+          solution: [`Ride along with the ${first}. From there, we're the ones moving, backward at ${slow}.`, `For us the ${hunter} has +${fast}, so the top is ${fast} − ${slow} = ${num(fast - slow)}.`, `The bottom is 1 plus the product of +${fast} and −${slow}: 1 − ${num(fast * slow, 4)} = ${num(1 - fast * slow, 4)}.`, `${num(fast - slow)} / ${num(1 - fast * slow, 4)} = ${num(value)} of light speed.`],
+          sense: `It's more than the ${num(fast - slow)} you get by just subtracting. To check it, combine it with ${slow}, and you get ${fast} back.`,
           proof: () => byFlashes(fast, -slow),
         };
       }
@@ -743,22 +743,22 @@ const ideas: Idea[] = [
       if (kind === 0) {
         const [stuff, w] = r.pick([["water", 0.75], ["alcohol", 0.73], ["glycerin", 0.68], ["sugar syrup", 0.67], ["carbon disulfide, a clear liquid,", 0.61]] as const), v = r.pick([2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20]), against = r.chance(0.4), gain = 1 - w * w, value = v * gain;
         return {
-          question: `In ${stuff} light goes at ${w} of its speed in empty space, as long as the liquid is at rest. Now it flows through a pipe at ${v} m/s, and light is sent through it ${against ? "against" : "along with"} the flow. By how many meters a second is this light ${against ? "slower" : "faster"} for us than in the liquid at rest?`,
-          right: { value, why: `Only the share 1 − ${w}² = ${num(gain, 4)} of the flow counts: ${num(gain, 4)} × ${v} = ${num(value)} m/s.` },
+          question: `In ${stuff} light goes at ${w} of its speed in empty space, as long as the liquid is at rest. Now the liquid flows through a pipe at ${v} m/s, and we send light through it ${against ? "against" : "along with"} the flow. By how many meters a second is this light ${against ? "slower" : "faster"} for us than in the liquid at rest?`,
+          right: { value, why: `Only a fraction 1 − ${w}² = ${num(gain, 4)} of the flow counts: ${num(gain, 4)} × ${v} = ${num(value)} m/s.` },
           wrong: [
-            { value: v, why: `That is plain adding, with the full ${v} m/s. But the light is so fast that the product in the rule cannot be left out.`, mistake: "plain-adding", work: [`The whole flow counts: ${v} m/s`] },
-            { value: v * w, why: "You took a share of the flow, but the wrong one. Multiply out the rule, and what is left is 1 minus the square.", mistake: "power-left-out", work: [`${w} × ${v} = ${num(v * w)} m/s`] },
-            { value: v * w * w, why: `${num(w * w, 4)} is the share that the division takes away. What remains is asked for.`, mistake: "stopped-early", work: [`${w}² × ${v} = ${num(v * w * w)} m/s`] },
-            { value: v * (1 - w), why: "The square is missing. Once the w stands on top, and once more in the product.", mistake: "power-left-out", work: [`(1 − ${w}) × ${v} = ${num(v * (1 - w))} m/s`] },
+            { value: v, why: `You used the full ${v} m/s, as if speeds just add up. But light is so fast that you can't leave out the product in the rule.`, mistake: "plain-adding", work: [`The whole flow counts: ${v} m/s`] },
+            { value: v * w, why: "You took a fraction of the flow, but not the right one. When you multiply out the rule, what's left is 1 minus the square.", mistake: "power-left-out", work: [`${w} × ${v} = ${num(v * w)} m/s`] },
+            { value: v * w * w, why: `${num(w * w, 4)} is the fraction the division takes away. The question is about what's left.`, mistake: "stopped-early", work: [`${w}² × ${v} = ${num(v * w * w)} m/s`] },
+            { value: v * (1 - w), why: "You left out the square. There's one w on top and another in the product, so you get w².", mistake: "power-left-out", work: [`(1 − ${w}) × ${v} = ${num(v * (1 - w))} m/s`] },
           ],
           typed: { unit: "m/s", hint: `The rule with w = ${w} and a tiny v is (${w} + v)/(1 + ${w} v). What does the division take away?` },
           solution: [
-            `The liquid is the ship and the light in it is the probe: (${w} ${against ? "−" : "+"} v)/(1 ${against ? "−" : "+"} ${w} v), with v as a share of light speed. That is tiny here.`,
-            `Dividing by 1 ${against ? "−" : "+"} ${w} v is as good as multiplying by 1 ${against ? "+" : "−"} ${w} v.`,
-            `Multiply out: ${w} ${against ? "−" : "+"} v ${against ? "+" : "−"} ${num(w * w, 4)} v, and a tiny piece with v² that does not count.`,
-            `So of the flow only 1 − ${num(w * w, 4)} = ${num(gain, 4)} is left. In meters a second: ${num(gain, 4)} × ${v} = ${num(value)}.`,
+            `The liquid is the ship and the light is the probe: (${w} ${against ? "−" : "+"} v)/(1 ${against ? "−" : "+"} ${w} v). Here v is the flow as a fraction of light speed, which is tiny.`,
+            `For a tiny v, dividing by 1 ${against ? "−" : "+"} ${w} v is nearly the same as multiplying by 1 ${against ? "+" : "−"} ${w} v.`,
+            `Multiply it out and you get ${w} ${against ? "−" : "+"} v ${against ? "+" : "−"} ${num(w * w, 4)} v, plus a piece with v² that's too tiny to matter.`,
+            `So only 1 − ${num(w * w, 4)} = ${num(gain, 4)} of the flow is left. In meters a second that's ${num(gain, 4)} × ${v} = ${num(value)}.`,
           ],
-          sense: "A few meters a second out of about 200 million. Fizeau could measure that in 1851, by letting two such beams meet again.",
+          sense: "Light in there goes about 200 million meters a second, so this is a tiny change. Fizeau managed to measure it with water in 1851, by letting two such beams meet again.",
           proof: () => { const s = 1e-6; return ((against ? -1 : 1) * (add(w, (against ? -1 : 1) * s) - w) * v) / s; },
         };
       }
@@ -766,17 +766,17 @@ const ideas: Idea[] = [
       if (kind === 1) {
         const a = r.pick(L3), b = r.pick(L3), c = r.pick(L3), two = add(a, b), value = add(two, c), [big, small] = r.pick([["ship", "capsule"], ["ship", "drone"], ["carrier rocket", "probe"]] as const);
         return {
-          question: `A ${big} leaves us at ${a} of light speed. It launches a boat straight ahead at ${b}, as measured on the ${big}. The boat launches a ${small} straight ahead at ${c}, as measured on the boat. How fast is the ${small} for us, as a share of light speed?`,
-          right: { value, why: `The boat has (${a} + ${b})/(1 + ${num(a * b, 4)}) = ${num(two, 4)} for us. The ${small} on top of that: (${num(two, 4)} + ${c})/(1 + ${num(two * c, 4)}) = ${num(value)}.` },
+          question: `A ${big} leaves us at ${a} of light speed. It launches a boat straight ahead at ${b}, as measured on the ${big}. The boat launches a ${small} straight ahead at ${c}, as measured on the boat. How fast is the ${small} for us, as a fraction of light speed?`,
+          right: { value, why: `For us the boat goes at (${a} + ${b})/(1 + ${num(a * b, 4)}) = ${num(two, 4)}. Then add the ${small}: (${num(two, 4)} + ${c})/(1 + ${num(two * c, 4)}) = ${num(value)}.` },
           wrong: [
-            { value: a + b + c, why: a + b + c > 1 ? "You added all three plainly, and that is faster than light." : "You added all three plainly. At such speeds each step needs the division.", mistake: "plain-adding", work: [`${a} + ${b} + ${c} = ${num(a + b + c)}`] },
-            { value: two, why: `That is the boat. The ${small} is faster still.`, mistake: "stopped-early", work: [`(${a} + ${b}) / (1 + ${num(a * b, 4)}) = ${num(two)}`] },
-            { value: (a + b + c) / (1 + a * b * c), why: "The rule is made for two speeds. With three you have to use it twice.", mistake: "one-part-only", work: [`${num(a + b + c)} / (1 + ${num(a * b * c, 4)}) = ${num((a + b + c) / (1 + a * b * c))}`] },
-            { value: two + c, why: "The first step is right. In the second you added plainly.", mistake: "plain-adding", work: [`${num(two, 4)} + ${c} = ${num(two + c)}`] },
+            { value: a + b + c, why: a + b + c > 1 ? "You just added all three, and that's faster than light." : "You just added all three. At speeds like these, every step needs the division.", mistake: "plain-adding", work: [`${a} + ${b} + ${c} = ${num(a + b + c)}`] },
+            { value: two, why: `That's the speed of the boat. The ${small} is faster still.`, mistake: "stopped-early", work: [`(${a} + ${b}) / (1 + ${num(a * b, 4)}) = ${num(two)}`] },
+            { value: (a + b + c) / (1 + a * b * c), why: "The rule only works for two speeds at a time, so with three you have to use it twice.", mistake: "one-part-only", work: [`${num(a + b + c)} / (1 + ${num(a * b * c, 4)}) = ${num((a + b + c) / (1 + a * b * c))}`] },
+            { value: two + c, why: "Your first step is right. But in the second one you just added.", mistake: "plain-adding", work: [`${num(two, 4)} + ${c} = ${num(two + c)}`] },
           ],
-          typed: { unit: "of light speed", hint: "Two steps. First how fast the boat is for us. Then the same rule once more, with that result." },
-          solution: [`First the boat, as we see it: (${a} + ${b})/(1 + ${a} × ${b}) = ${num(a + b)} / ${num(1 + a * b, 4)} = ${num(two, 4)}.`, `Now the boat is the "ship" and the ${small} is the "probe".`, `(${num(two, 4)} + ${c})/(1 + ${num(two, 4)} × ${c}) = ${num(two + c, 4)} / ${num(1 + two * c, 4)} = ${num(value)} of light speed.`],
-          sense: "However many stages you stack, each one only takes away a part of what is still missing to 1.",
+          typed: { unit: "of light speed", hint: "Take it in two steps. First find how fast the boat is for us, then use the same rule again with that result." },
+          solution: [`Start with the boat, as we see it: (${a} + ${b})/(1 + ${a} × ${b}) = ${num(a + b)} / ${num(1 + a * b, 4)} = ${num(two, 4)}.`, `Now use the same rule again, going from the boat to the ${small}.`, `(${num(two, 4)} + ${c})/(1 + ${num(two, 4)} × ${c}) = ${num(two + c, 4)} / ${num(1 + two * c, 4)} = ${num(value)} of light speed.`],
+          sense: "You can stack as many stages as you like, and each one only closes part of the gap that's left to 1.",
           proof: () => byFlashes(a, b, c),
         };
       }
@@ -784,49 +784,49 @@ const ideas: Idea[] = [
       if (u - v < 0.09) return null;
       const [ship, shot] = r.pick([["ship", "probe"], ["tanker", "rescue capsule"], ["comet hunter", "camera"]] as const);
       return {
-        question: `A ${ship} flies at ${v} of light speed for us. Its crew wants to launch a ${shot} straight ahead so that it flies at ${u} for us. At what share of light speed must they launch it, by their own instruments?`,
-        right: { value, why: `(${v} + w)/(1 + ${v} w) must be ${u}. Solved for w, that is (${u} − ${v})/(1 − ${num(u * v, 4)}) = ${num(value)}.` },
+        question: `We see a ${ship} flying at ${v} of light speed. Its crew wants to launch a ${shot} straight ahead so that it goes at ${u} for us. How fast do they have to launch it, by their own instruments? Give it as a fraction of light speed.`,
+        right: { value, why: `(${v} + w)/(1 + ${v} w) has to be ${u}. Solve that for w and you get (${u} − ${v})/(1 − ${num(u * v, 4)}) = ${num(value)}.` },
         wrong: [
-          { value: u - v, why: `That is the plain difference. Launched like this, the ${shot} would fly at only ${num(add(v, u - v))} for us, because of the division.`, mistake: "plain-adding", work: [`${u} − ${v} = ${num(u - v)}`] },
-          { value: (u - v) / (1 + u * v), why: "When you solve for w, the sign of the product turns around. Test your number in the rule.", mistake: "wrong-way", work: [`${num(u - v)} / (1 + ${num(u * v, 4)}) = ${num((u - v) / (1 + u * v))}`] },
-          { value: add(u, v), why: `You put the ${u} into the rule as if it were measured on board. But it is what we want to see in the end.`, mistake: "wrong-way", work: [`(${u} + ${v}) / (1 + ${num(u * v, 4)}) = ${num(add(u, v))}`] },
-          { value: u, why: `Then the ${shot} would do ${u} for the crew. For us it would be faster still.`, mistake: "one-part-only", work: [`${u} for both`] },
+          { value: u - v, why: `You just subtracted. If they launched it like that, the ${shot} would go at only ${num(add(v, u - v))} for us, because of the division.`, mistake: "plain-adding", work: [`${u} − ${v} = ${num(u - v)}`] },
+          { value: (u - v) / (1 + u * v), why: "When you solve for w, the sign of the product flips. Try your number in the rule and you'll see.", mistake: "wrong-way", work: [`${num(u - v)} / (1 + ${num(u * v, 4)}) = ${num((u - v) / (1 + u * v))}`] },
+          { value: add(u, v), why: `You put ${u} into the rule as if it were measured on board. But that's the speed we're supposed to see.`, mistake: "wrong-way", work: [`(${u} + ${v}) / (1 + ${num(u * v, 4)}) = ${num(add(u, v))}`] },
+          { value: u, why: `That would be ${u} for the crew. For us the ${shot} would go even faster.`, mistake: "one-part-only", work: [`${u} for both`] },
         ],
-        typed: { unit: "of light speed", hint: `Call the unknown speed w. Then (${v} + w)/(1 + ${v} w) must be ${u}. Solve for w.` },
-        solution: [`Call the unknown speed on board w. For us it gives (${v} + w)/(1 + ${v} w), and that must be ${u}.`, `Multiply by the bottom: ${v} + w = ${u} + ${num(u * v, 4)} w.`, `Collect the w on one side: w (1 − ${num(u * v, 4)}) = ${u} − ${v}.`, `w = ${num(u - v)} / ${num(1 - u * v, 4)} = ${num(value)} of light speed.`],
-        sense: `More than the plain ${num(u - v)}. The nearer to light speed, the more effort goes into each little gain.`,
+        typed: { unit: "of light speed", hint: `Call the unknown speed w. Then (${v} + w)/(1 + ${v} w) has to be ${u}. Solve for w.` },
+        solution: [`Call the unknown speed on board w. For us that gives (${v} + w)/(1 + ${v} w), and it has to be ${u}.`, `Multiply by the bottom: ${v} + w = ${u} + ${num(u * v, 4)} w.`, `Get the terms with w on one side: w (1 − ${num(u * v, 4)}) = ${u} − ${v}.`, `w = ${num(u - v)} / ${num(1 - u * v, 4)} = ${num(value)} of light speed.`],
+        sense: `That's more than the ${num(u - v)} you get by just subtracting. The closer you are to light speed, the harder every little gain gets.`,
         proof: () => byFlashes(u, -v),
       };
     },
   },
   {
-    id: "to-the-side", name: "Speeds across the flight",
-    spot: "On a fast ship something moves across, at a right angle to the flight, or at a slant. Asked is its speed, its time or its direction for us.",
+    id: "to-the-side", name: "Speeds to the side",
+    spot: "On a fast ship something moves straight across, at a right angle to the flight, or at a slant. You're asked for its speed, its time or its direction for us.",
     teach: [
-      "Picture a film of the inside of a fast ship. The picture is as high as ever, since widths to the side do not shrink. But the film runs slow. A ball that crosses the cabin covers the full width, only at a lazy pace. So its speed across is the crew's speed times the root √(1 − v²).",
-      "That is only one half of the motion. The whole cabin flies along with the ball in it. So for us the ball has a second speed, v, along the flight. The two stand at a right angle, and Pythagoras puts them together.",
-      "Try it on light. Across it does 0.8 on a ship at 0.6, and along it does 0.6. The squares are 0.64 and 0.36, and they add up to 1. Light stays at 1. It only slants, as rain does on the window of a moving car.",
-      "If the ball also moves along the ship on board, there is one thing more. Its place along the ship shifts our reading of the time, and both parts get divided by 1 + a v, where a is its speed along the ship for the crew.",
+      "Picture a movie of the inside of a fast ship. The cabin looks as wide as ever, because things don't shrink sideways. But the movie runs slow. A ball thrown across the cabin still covers the full width, it just takes longer. So its speed across is the crew's speed times the root √(1 − v²).",
+      "That's only half of the motion. The whole cabin is flying along with the ball in it, so for us the ball also has a second speed, v, along the flight. The two are at a right angle, and Pythagoras puts them together.",
+      "Try it on light, in a ship at 0.6. Across it goes at 0.8, and along the flight at 0.6. The squares are 0.64 and 0.36, and they add up to 1. So light stays at 1. It just goes at a slant, like rain on the window of a moving car.",
+      "If the ball also moves along the ship on board, there's one more thing. Clocks along the ship are out of step for us, so where the ball is changes the time we read. Because of that, both parts get divided by 1 + a v, where a is its speed along the ship for the crew.",
     ],
     see: {
       demo: { widget: "lightclock" },
       guess: "Set the speed to 80%. The light in both clocks is equally fast. In which clock does the dot climb faster from the lower mirror to the upper one, and why?",
-      saw: "In the moving clock it climbs at only 0.6 of the pace, because most of its speed goes into keeping up with the mirrors: 0.8 along and 0.6 across. The squares, 0.64 and 0.36, make 1. That is why this clock ticks more slowly.",
+      saw: "In the moving clock it climbs at only 0.6 of the pace, because most of its speed goes into keeping up with the mirrors. It's 0.8 along and 0.6 across, and the squares, 0.64 and 0.36, make 1. That's why this clock ticks more slowly.",
     },
     plan: [
-      "Split the motion on board into a part along the flight and a part across.",
-      "Across: the crew's speed times the root √(1 − v²). If there is a part a along, divide by 1 + a v as well.",
-      "Along: the rule for adding speeds. A thing that only goes across on board has v along for us.",
-      "For the whole speed square both parts, add, and take the root.",
-      "For light the whole must come out as 1. That is a good test.",
+      "Split the motion on board into a part along the flight and a part across it.",
+      "Across, take the crew's speed times the root √(1 − v²). If there's also a part a along the flight, divide by 1 + a v.",
+      "Along, use the rule for adding speeds. Something that only goes across on board moves at v along the flight for us.",
+      "For the total speed, square both parts, add them, and take the root.",
+      "For light the total has to come out as 1, which is a good way to check yourself.",
     ],
     say: {
-      ask: "Why do people on a fast ship seem to move in slow motion from side to side, though the width of their ship has not changed?",
-      points: ["We and the crew agree on distances across the flight", "The clocks on board run slow for us", "The same distance takes more of our time", "So the speed across is smaller by the root"],
-      model: "We and the crew agree on how wide the ship is, because lengths across the flight do not shrink. But the clocks on board run slow for us. If someone crosses the cabin in one second by the ship's clock, more than a second goes by on ours. The same distance in more time is a smaller speed. So everything that goes from side to side looks like a film that runs too slowly.",
+      ask: "Why do people on a fast ship seem to move from side to side in slow motion, when their ship hasn't gotten any wider or narrower?",
+      points: ["We and the crew agree on sideways distances", "The clocks on board run slow for us", "The same distance takes more of our time", "So the speed across is smaller by the root"],
+      model: "We agree with the crew on how wide the ship is, because moving things don't shrink sideways. But for us the clocks on board run slow. If someone crosses the cabin in one second by the ship's clock, more than a second goes by on ours. The same distance in more time means a lower speed. So everything that goes from side to side looks like a movie running in slow motion.",
     },
     step: "Speeds to the side",
-    before: { lesson: "special-relativity", what: "why widths do not shrink, and the slanted path of the light in the light clock" },
+    before: { lesson: "special-relativity", what: "why moving things don't shrink sideways, and the slanted path of the light in the light clock" },
     make: (r, level): Made | null => {
       const FAST = [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.96, 0.98] as const;
       /** The motion for us, from two moments of it placed on the ship's map and turned into our places and times. */
@@ -835,43 +835,43 @@ const ideas: Idea[] = [
         const v = r.pick(FAST), s = S(v), kind = r.int(0, 2);
         const [what, W, T] = r.pick([["throws a ball straight across the cabin", 6, 0.5], ["throws a ball straight across the cabin", 10, 2], ["pushes a crate straight across the hold", 12, 8], ["pushes a crate straight across the hold", 15, 10], ["floats straight across the hall", 20, 8], ["floats straight across the hall", 24, 12], ["sends a small cart straight across the deck", 30, 5], ["sends a small cart straight across the deck", 18, 4], ["throws a wrench straight across the workshop", 8, 1], ["throws a wrench straight across the workshop", 9, 2]] as const), w = W / T, who = r.pick(PEOPLE);
         if (kind === 0) return {
-          question: `On a ship that flies past us at ${v} of light speed ${who} ${what}, at a right angle to the flight. It covers ${W} m in ${T} ${T === 1 ? "second" : "seconds"} by the ship's clock. How fast does it go across for us, in m/s?`,
-          right: { value: w * s, why: `For the crew it is ${W} / ${T} = ${num(w)} m/s. For us the ${W} m stay, but the time is longer, so the speed across is ${num(w)} × ${num(s, 4)} = ${num(w * s)} m/s.` },
+          question: `On a ship that flies past us at ${v} of light speed, ${who} ${what}, at a right angle to the flight. By the ship's clock, crossing the ${W} m takes ${T} ${T === 1 ? "second" : "seconds"}. How fast is that crossing for us, in m/s?`,
+          right: { value: w * s, why: `For the crew it's ${W} / ${T} = ${num(w)} m/s. For us it's still ${W} m, but it takes longer, so the speed across is ${num(w)} × ${num(s, 4)} = ${num(w * s)} m/s.` },
           wrong: [
-            { value: w, why: "That is the speed for the crew. For us their seconds last longer.", mistake: "one-time-for-all", work: [`${W} / ${T} = ${num(w)} m/s`] },
-            { value: w / s, why: "You let it go faster for us. But the clock on board runs slow, so the crossing takes longer.", mistake: "upside-down", work: [`${num(w)} / ${num(s, 4)} = ${num(w / s)} m/s`] },
-            { value: w * s * s, why: "You used 1 − v². The root of it is missing. The width does not shrink either, so one root is all there is.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${num(w)} × ${num(s * s, 4)} = ${num(w * s * s)} m/s`] },
+            { value: w, why: "That's the speed for the crew. For us their seconds last longer.", mistake: "one-time-for-all", work: [`${W} / ${T} = ${num(w)} m/s`] },
+            { value: w / s, why: "You made it faster for us. But the clock on board runs slow, so for us the crossing takes longer.", mistake: "upside-down", work: [`${num(w)} / ${num(s, 4)} = ${num(w / s)} m/s`] },
+            { value: w * s * s, why: "You used 1 − v² itself and left out its root. The width doesn't shrink, so there's just one root, from the slow clock.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${num(w)} × ${num(s * s, 4)} = ${num(w * s * s)} m/s`] },
           ],
-          typed: { unit: "m/s", hint: "Does the width change for us? Does the time?" },
-          solution: [`On board: ${W} m in ${T} s, that is ${num(w)} m/s.`, `Distances across the flight are the same for us: ${W} m.`, `But the ship's clock runs slow. ${rootLine(v)} So for us the crossing takes ${T} / ${num(s, 4)} = ${num(T / s)} s.`, `${W} / ${num(T / s, 4)} = ${num(w * s)} m/s.`],
-          sense: "It looks like a film that runs too slowly.",
+          typed: { unit: "m/s", hint: "For us, is the width different? Is the time?" },
+          solution: [`On board it's ${W} m in ${T} s, or ${num(w)} m/s.`, `We agree on sideways distances, so for us it's also ${W} m.`, `But the ship's clock runs slow for us. ${rootLine(v)} So the crossing takes ${T} / ${num(s, 4)} = ${num(T / s)} s.`, `That makes ${W} / ${num(T / s, 4)} = ${num(w * s)} m/s.`],
+          sense: "It looks like a movie running in slow motion.",
           proof: () => track(v, 0, w).across,
         };
         if (kind === 1) return {
-          question: `On a ship that flies past us at ${v} of light speed ${who} ${what}, at a right angle to the flight. By the ship's clock it takes ${T} ${T === 1 ? "second" : "seconds"} to the other side, ${W} m away. How many seconds is that by our clocks?`,
+          question: `On a ship that flies past us at ${v} of light speed, ${who} ${what}, at a right angle to the flight. By the ship's clock it takes ${T} ${T === 1 ? "second" : "seconds"} to reach the other side, ${W} m away. How many seconds is that by our clocks?`,
           right: { value: T / s, why: `The clocks on board run slow for us, so more of our time goes by: ${T} / ${num(s, 4)} = ${num(T / s)} s.` },
           wrong: [
-            { value: T, why: "That is the time on board. Our clocks do not agree with it.", mistake: "one-time-for-all", work: [`${T} s for everyone`] },
-            { value: T * s, why: "That makes it shorter. The slow clock is the one on board, so we wait longer.", mistake: "upside-down", work: [`${T} × ${num(s, 4)} = ${num(T * s)} s`] },
-            { value: T / (s * s), why: "You divided by 1 − v² and left out the root.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${T} / ${num(s * s, 4)} = ${num(T / (s * s))} s`] },
+            { value: T, why: "That's the time on board, and our clocks don't agree with it.", mistake: "one-time-for-all", work: [`${T} s for everyone`] },
+            { value: T * s, why: "You made it shorter. But the clock on board is the slow one, so for us it takes longer.", mistake: "upside-down", work: [`${T} × ${num(s, 4)} = ${num(T * s)} s`] },
+            { value: T / (s * s), why: "You divided by 1 − v² itself and left out the root.", mistake: "power-left-out", work: [`1 − ${v}² = ${num(s * s, 4)}`, `${T} / ${num(s * s, 4)} = ${num(T / (s * s))} s`] },
           ],
-          typed: { unit: "s", hint: "Whose clock runs slow for us? So is our time longer or shorter?" },
-          solution: [rootLine(v), "The clock on board runs slow by this root. So between start and end more of our time goes by.", `${T} / ${num(s, 4)} = ${num(T / s)} s. The ${W} m across are the same for both.`],
-          sense: "Everything on board that goes from side to side takes its time, as we see it.",
+          typed: { unit: "s", hint: "For us, whose clock runs slow? So is our time longer or shorter?" },
+          solution: [rootLine(v), "The clock on board runs slow by this root, so more time goes by on ours during the crossing.", `${T} / ${num(s, 4)} = ${num(T / s)} s. We didn't need the ${W} m, which is the same for us and for the crew.`],
+          sense: "For us, everything on board that goes from side to side is in slow motion.",
           proof: () => { const y = track(v, 0, w).across; return W / y; },
         };
         const seen = w * s;
         return {
-          question: `A ship flies past us at ${v} of light speed. We see ${an(what.includes("ball") ? "ball" : what.includes("crate") ? "crate" : what.includes("cart") ? "cart" : what.includes("wrench") ? "wrench" : "crew member")} cross it from side to side, at a right angle to the flight, and measure ${num(seen)} m/s across. What do people on board measure?`,
-          right: { value: w, why: `For us their clocks run slow, so we see a slowed picture. On board it goes at ${num(seen)} / ${num(s, 4)} = ${num(w)} m/s.` },
+          question: `A ship flies past us at ${v} of light speed. We see ${an(what.includes("ball") ? "ball" : what.includes("crate") ? "crate" : what.includes("cart") ? "cart" : what.includes("wrench") ? "wrench" : "crew member")} cross it from side to side, at a right angle to the flight, and we measure ${num(seen)} m/s across. What speed do the people on board measure?`,
+          right: { value: w, why: `For us their clocks run slow, so we see it in slow motion. On board it goes at ${num(seen)} / ${num(s, 4)} = ${num(w)} m/s.` },
           wrong: [
-            { value: seen, why: "That is our speed. On board the same width takes less time.", mistake: "one-time-for-all", work: [`${num(seen)} m/s for both`] },
-            { value: seen * s, why: "You slowed it down once more. Our picture is the slow one already, so here you have to go back.", mistake: "upside-down", work: [`${num(seen)} × ${num(s, 4)} = ${num(seen * s)} m/s`] },
-            { value: seen / (s * s), why: "You divided by 1 − v². The root of it is missing.", mistake: "power-left-out", work: [`${num(seen)} / ${num(s * s, 4)} = ${num(seen / (s * s))} m/s`] },
+            { value: seen, why: "That's the speed we measure. On board, crossing the same width takes less time.", mistake: "one-time-for-all", work: [`${num(seen)} m/s for both`] },
+            { value: seen * s, why: "You slowed it down a second time. What we see is already in slow motion, so here you have to undo that.", mistake: "upside-down", work: [`${num(seen)} × ${num(s, 4)} = ${num(seen * s)} m/s`] },
+            { value: seen / (s * s), why: "You divided by 1 − v² itself. You still need to take its root.", mistake: "power-left-out", work: [`${num(seen)} / ${num(s * s, 4)} = ${num(seen / (s * s))} m/s`] },
           ],
-          typed: { unit: "m/s", hint: "We see the slowed film. How fast does it run on board?" },
-          solution: [`We and the crew agree on the width. ${rootLine(v)}`, `For us everything that goes across on board is slowed by this root.`, `So on board it is faster: ${num(seen)} / ${num(s, 4)} = ${num(w)} m/s.`],
-          sense: "On board everything goes at its usual pace. Only our view of it is slow.",
+          typed: { unit: "m/s", hint: "We're watching in slow motion. How fast does it really go on board?" },
+          solution: [`We and the crew agree on the width. ${rootLine(v)}`, `For us, everything that moves across on board is slowed down by this root.`, `So on board it's faster: ${num(seen)} / ${num(s, 4)} = ${num(w)} m/s.`],
+          sense: "On board everything goes at its usual pace. It's only for us that it's in slow motion.",
           proof: () => solve((x) => track(v, 0, x).across - seen, 0, 1000),
         };
       }
@@ -880,17 +880,17 @@ const ideas: Idea[] = [
         if (kind === 0) {
           const w = r.pick([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]), across = w * s, value = Math.hypot(v, across), what = r.pick(["fires a probe", "fires a small rocket", "shoots a beam of electrons", "shoots a beam of protons"]);
           return {
-            question: `A ship flies past us at ${v} of light speed. Its crew ${what} straight across the flight, at ${w} of light speed as measured on board. What whole speed do we measure for it, as a share of light speed?`,
-            right: { value, why: `Along the flight it keeps the ship's ${v}. Across it has ${w} × ${num(s, 4)} = ${num(across, 4)}. Together √(${v}² + ${num(across, 4)}²) = ${num(value)}.` },
+            question: `A ship flies past us at ${v} of light speed. Its crew ${what} straight across the flight, at ${w} of light speed as measured on board. What total speed do we measure for it, as a fraction of light speed?`,
+            right: { value, why: `Along the flight it keeps the ship's ${v}. Across it goes at ${w} × ${num(s, 4)} = ${num(across, 4)}. Together that's √(${v}² + ${num(across, 4)}²) = ${num(value)}.` },
             wrong: [
-              { value: Math.hypot(v, w), why: `You used ${w} for the part across. That is the crew's number. For us it goes across in slow motion.`, mistake: "one-time-for-all", work: [`√(${v}² + ${w}²) = ${num(Math.hypot(v, w))}`] },
-              { value: v + across, why: "Both parts are right. But they stand at a right angle, so they do not add up plainly.", mistake: "squares-not-sums", work: [`${v} + ${num(across, 4)} = ${num(v + across)}`] },
-              { value: across, why: "That is only the part across. It also flies along with the ship.", mistake: "one-part-only", work: [`${w} × ${num(s, 4)} = ${num(across)}`] },
-              { value: add(v, w), why: "That rule is for two speeds along one line. Here they stand at a right angle.", mistake: "squares-not-sums", work: [`(${v} + ${w}) / (1 + ${num(v * w, 4)}) = ${num(add(v, w))}`] },
+              { value: Math.hypot(v, w), why: `You used ${w} for the part across. That's the crew's number, and for us it crosses in slow motion.`, mistake: "one-time-for-all", work: [`√(${v}² + ${w}²) = ${num(Math.hypot(v, w))}`] },
+              { value: v + across, why: "You got both parts right. But they're at a right angle, so you can't just add them.", mistake: "squares-not-sums", work: [`${v} + ${num(across, 4)} = ${num(v + across)}`] },
+              { value: across, why: "That's only the part across. It's also flying along with the ship.", mistake: "one-part-only", work: [`${w} × ${num(s, 4)} = ${num(across)}`] },
+              { value: add(v, w), why: "That rule is for two speeds along the same line. These two are at a right angle.", mistake: "squares-not-sums", work: [`(${v} + ${w}) / (1 + ${num(v * w, 4)}) = ${num(add(v, w))}`] },
             ],
-            typed: { unit: "of light speed", hint: "Two parts at a right angle. Which speed does it have along the flight, and which across, for us?" },
-            solution: [`Along the flight it moves with the ship: ${v}.`, `Across it moves in slow motion for us. ${rootLine(v)} So ${w} × ${num(s, 4)} = ${num(across, 4)}.`, `The two parts stand at a right angle: ${num(v * v, 4)} + ${num(across * across, 4)} = ${num(value * value, 4)}.`, `The root is ${num(value)} of light speed.`],
-            sense: "It is more than either part and less than 1. Without the slow motion across, some such shots would come out faster than light.",
+            typed: { unit: "of light speed", hint: "There are two parts at a right angle. For us, how fast does it go along the flight, and how fast across?" },
+            solution: [`Along the flight it moves with the ship: ${v}.`, `Across, we see it in slow motion. ${rootLine(v)} So ${w} × ${num(s, 4)} = ${num(across, 4)}.`, `The two parts are at a right angle, so square and add: ${num(v * v, 4)} + ${num(across * across, 4)} = ${num(value * value, 4)}.`, `The root is ${num(value)} of light speed.`],
+            sense: "It's more than either part and less than 1. Without the slow motion across, some shots like this would come out faster than light.",
             // Both sides must agree on t² − x² − y² for one tick of the shot, so on √(1 − speed²) against √(1 − w²)·root.
             proof: () => { const e = ours(v, 0, w, 1); return Math.sqrt(1 - (1 - w * w) / (e.t * e.t)); },
           };
@@ -899,16 +899,16 @@ const ideas: Idea[] = [
         if (ways) {
           const angle = (Math.acos(v) * 180) / Math.PI;
           return {
-            question: `A ship flies past us at ${v} of light speed. Its crew shines a thin beam of light straight across, at 90° to the flight as seen on board. At what angle to the flight does the beam go for us, in degrees?`,
-            right: { value: angle, why: `Along the flight the light keeps up with the ship: ${v}. Its whole speed is 1. So the cosine of the angle is ${v}, and the angle is ${num(angle)}°.` },
+            question: `A ship flies past us at ${v} of light speed. Its crew shines a thin beam of light straight across, at 90° to the flight as seen on board. For us, what angle does the beam make with the flight, in degrees?`,
+            right: { value: angle, why: `Along the flight the light keeps up with the ship, at ${v}, and its total speed is 1. So the cosine of the angle is ${v}, and the angle is ${num(angle)}°.` },
             wrong: [
-              { value: 90, why: "Then the light would stay behind the ship. For the crew it goes straight across, so for us it must move along with the ship.", mistake: "one-part-only", work: ["Across is across: 90°"] },
-              { value: (Math.atan(1 / v) * 180) / Math.PI, why: "You took 1 for the part across. Then the light would be faster than light. The 1 is its whole speed for us.", mistake: "one-time-for-all", work: [`1 across, ${v} along`, `The angle is ${num((Math.atan(1 / v) * 180) / Math.PI)}°`] },
-              { value: 90 - angle, why: "That is the angle to the line straight across. The question asks for the angle to the flight.", mistake: "stopped-early", work: [`The sine of the angle is ${v}: ${num(90 - angle)}°`] },
+              { value: 90, why: "Then the ship would leave the light behind. For the crew it goes straight across, so for us it has to move along with the ship.", mistake: "one-part-only", work: ["Across is across: 90°"] },
+              { value: (Math.atan(1 / v) * 180) / Math.PI, why: "You used 1 for the part across, and that makes the total more than light speed. For us, 1 is the total speed.", mistake: "one-time-for-all", work: [`1 across, ${v} along`, `The angle is ${num((Math.atan(1 / v) * 180) / Math.PI)}°`] },
+              { value: 90 - angle, why: "That's the angle from the line straight across. The question asks for the angle from the flight.", mistake: "stopped-early", work: [`The sine of the angle is ${v}: ${num(90 - angle)}°`] },
             ],
-            typed: { unit: "degrees", hint: "The whole speed of the light is 1 for us as well. How much of it lies along the flight?" },
-            solution: [`For the crew the beam hits the wall straight across. The wall moves along with the ship, so for us the light has the speed ${v} along the flight.`, `Its whole speed is 1, for us as for everyone. That is the long side of the triangle.`, `The part along is the whole times the cosine of the angle. So the cosine is ${v}, and the angle is ${num(angle)}°.`, `Across there is √(1 − ${v}²) = ${num(s, 4)} left, as the slow motion says.`],
-            sense: "The faster the ship, the more its light leans forward. Very fast things throw nearly all their light ahead.",
+            typed: { unit: "degrees", hint: "The light's total speed is 1 for us too. How much of that is along the flight?" },
+            solution: [`For the crew the beam hits the wall straight across. That wall is moving along with the ship, so for us the light goes at ${v} along the flight.`, `Its total speed is 1, for us as for everyone, and that's the long side of the triangle.`, `The part along the flight is the total times the cosine of the angle. So the cosine is ${v}, and the angle is ${num(angle)}°.`, `That leaves √(1 − ${v}²) = ${num(s, 4)} for the part across, which is just what the slow motion gives.`],
+            sense: "The faster the ship, the more its light tilts forward. Very fast things send nearly all of their light ahead of them.",
             proof: () => { const m = track(v, 0, 1); return (Math.atan2(m.across, m.along) * 180) / Math.PI; },
           };
         }
@@ -916,17 +916,17 @@ const ideas: Idea[] = [
         if (across / s > 0.97) return null;
         const value = across / s, whole = Math.hypot(v, across);
         return {
-          question: `A ship flies past us at ${v} of light speed and shoots a probe straight across its flight. We measure ${across} of light speed for the part of its motion across the flight. At what speed did the crew shoot it, as measured on board, in shares of light speed?`,
-          right: { value, why: `We see the motion across slowed by the root ${num(s, 4)}. So on board it was ${across} / ${num(s, 4)} = ${num(value)}.` },
+          question: `A ship flies past us at ${v} of light speed and shoots a probe straight across its flight. We measure ${across} of light speed for the part of its motion across the flight. How fast did the crew shoot it, as measured on board? Give it as a fraction of light speed.`,
+          right: { value, why: `We see the motion across slowed down by the root ${num(s, 4)}, so on board it was ${across} / ${num(s, 4)} = ${num(value)}.` },
           wrong: [
-            { value: across, why: "That is our number. On board the probe crosses the same width in less time.", mistake: "one-time-for-all", work: [`${across} for both`] },
-            { value: across * s, why: "You slowed it once more. Our picture is the slowed one already.", mistake: "upside-down", work: [`${across} × ${num(s, 4)} = ${num(across * s)}`] },
-            { value: whole, why: "That is the whole speed for us, the flight of the ship included. The crew does not have that.", mistake: "stopped-early", work: [`√(${v}² + ${across}²) = ${num(whole)}`] },
-            { value: across / (s * s), why: "You divided by 1 − v². The root of it is missing.", mistake: "power-left-out", work: [`${across} / ${num(s * s, 4)} = ${num(across / (s * s))}`] },
+            { value: across, why: "That's what we measure. On board the probe covers the same distance across in less time.", mistake: "one-time-for-all", work: [`${across} for both`] },
+            { value: across * s, why: "You slowed it down a second time. What we see is already in slow motion.", mistake: "upside-down", work: [`${across} × ${num(s, 4)} = ${num(across * s)}`] },
+            { value: whole, why: "That's the total speed for us, with the ship's own motion in it. The crew doesn't see that part.", mistake: "stopped-early", work: [`√(${v}² + ${across}²) = ${num(whole)}`] },
+            { value: across / (s * s), why: "You divided by 1 − v² itself. You still need to take its root.", mistake: "power-left-out", work: [`${across} / ${num(s * s, 4)} = ${num(across / (s * s))}`] },
           ],
-          typed: { unit: "of light speed", hint: "The width is the same for both. Whose clock counts fewer seconds?" },
-          solution: [`Widths across the flight are the same for us and for the crew.`, `Our time is longer, by the slow clock. ${rootLine(v)}`, `So for us the speed across is the crew's speed times ${num(s, 4)}. Going back: ${across} / ${num(s, 4)} = ${num(value)} of light speed.`],
-          sense: `Our whole speed for the probe is √(${v}² + ${across}²) = ${num(whole)}, safely below 1.`,
+          typed: { unit: "of light speed", hint: "We agree with the crew on distances across. Whose clock counts fewer seconds?" },
+          solution: [`We and the crew agree on distances across the flight.`, `But their clock runs slow for us, so our time is longer. ${rootLine(v)}`, `So our speed across is the crew's speed times ${num(s, 4)}. To go back, divide: ${across} / ${num(s, 4)} = ${num(value)} of light speed.`],
+          sense: `For us the probe's total speed is √(${v}² + ${across}²) = ${num(whole)}, safely below 1.`,
           proof: () => solve((x) => track(v, 0, x).across - across, 0, 0.99999),
         };
       }
@@ -936,108 +936,108 @@ const ideas: Idea[] = [
       if (value < 0.05) return null;
       const plainAlong = a + v, plusMinus = a < 0 ? "−" : "+";
       return {
-        question: `A ship flies past us at ${v} of light speed. On board ${what} is sent off at a slant: ${num(Math.abs(a))} of light speed ${back ? "backward" : "forward"} along the ship and ${num(b)} across it, as the crew measures. ${ask === "across" ? "How large is the part across for us" : ask === "along" ? "How large is the part along the flight for us" : "How fast is it for us in all"}, as a share of light speed?${ask === "along" && back ? " Forward counts as plus." : ""}`,
-        right: { value, why: ask === "along" ? `(${num(a)} + ${v})/(1 ${plusMinus} ${num(Math.abs(a * v), 4)}) = ${num(along)}.` : ask === "across" ? `The slow clock gives ${num(b)} × ${num(s, 4)}, and the place along the ship divides by ${num(below, 4)}: ${num(across)}.` : `Along it has ${num(along, 4)} and across ${num(across, 4)}. Pythagoras makes ${num(whole)} of them.` },
+        question: `A ship flies past us at ${v} of light speed. On board ${what} is sent off at a slant: ${num(Math.abs(a))} of light speed ${back ? "backward" : "forward"} along the ship and ${num(b)} across it, as the crew measures it. ${ask === "across" ? "How fast does it go across the flight for us" : ask === "along" ? "How fast does it go along the flight for us" : "What is its total speed for us"}, as a fraction of light speed?${ask === "along" && back ? " Forward counts as plus." : ""}`,
+        right: { value, why: ask === "along" ? `(${num(a)} + ${v})/(1 ${plusMinus} ${num(Math.abs(a * v), 4)}) = ${num(along)}.` : ask === "across" ? `The slow clock gives ${num(b)} × ${num(s, 4)}, and because it also moves along the ship you divide by ${num(below, 4)}. That makes ${num(across)}.` : `It goes at ${num(along, 4)} along the flight and ${num(across, 4)} across. By Pythagoras that makes ${num(whole)}.` },
         wrong: ask === "across" ? [
-          { value: b * s, why: `That is for a shot straight across. This one also moves along the ship, and that shifts our reading of the time. Divide by ${num(below, 4)} too.`, mistake: "one-part-only", work: [`${num(b)} × ${num(s, 4)} = ${num(b * s)}`] },
-          { value: b, why: "That is the crew's number. For us their clocks are slow and set differently.", mistake: "one-time-for-all", work: [`${num(b)} for both`] },
-          { value: b / below, why: "The place along the ship is taken care of. The slow clock, the root, is missing.", mistake: "one-part-only", work: [`${num(b)} / ${num(below, 4)} = ${num(b / below)}`] },
-          { value: (b * s) / (1 - a * v), why: "The product below has the wrong sign. Forward along the ship is plus, backward is minus.", mistake: "wrong-way", work: [`${num(b * s)} / ${num(1 - a * v, 4)} = ${num((b * s) / (1 - a * v))}`] },
+          { value: b * s, why: `That's for a shot straight across. This one also moves along the ship, which changes the time we read. So divide by ${num(below, 4)} too.`, mistake: "one-part-only", work: [`${num(b)} × ${num(s, 4)} = ${num(b * s)}`] },
+          { value: b, why: "That's the crew's number. For us their clocks run slow and are out of step.", mistake: "one-time-for-all", work: [`${num(b)} for both`] },
+          { value: b / below, why: "You took care of the motion along the ship. But the root is missing, which comes from the slow clock.", mistake: "one-part-only", work: [`${num(b)} / ${num(below, 4)} = ${num(b / below)}`] },
+          { value: (b * s) / (1 - a * v), why: "The product on the bottom has the wrong sign. Forward along the ship is plus, and backward is minus.", mistake: "wrong-way", work: [`${num(b * s)} / ${num(1 - a * v, 4)} = ${num((b * s) / (1 - a * v))}`] },
         ] : ask === "along" ? [
-          { value: plainAlong, why: "You added plainly. It has to be divided by 1 plus the product.", mistake: "plain-adding", work: [`${num(a)} + ${v} = ${num(plainAlong)}`] },
-          { value: Math.abs(a), why: "That is the part along for the crew. For us the ship's motion comes in.", mistake: "one-part-only", work: [`${num(Math.abs(a))} for both`] },
-          { value: v, why: "That would be for light sent straight across. This beam also moves along the ship.", mistake: "one-part-only", work: ["Along with the ship, no more"] },
-          { value: (a + v) / (1 - a * v), why: "The product below has the wrong sign.", mistake: "wrong-way", work: [`${num(plainAlong)} / ${num(1 - a * v, 4)} = ${num((a + v) / (1 - a * v))}`] },
+          { value: plainAlong, why: "You just added. You still have to divide by 1 plus the product.", mistake: "plain-adding", work: [`${num(a)} + ${v} = ${num(plainAlong)}`] },
+          { value: Math.abs(a), why: "That's the part along the ship for the crew. For us the ship's own motion counts too.", mistake: "one-part-only", work: [`${num(Math.abs(a))} for both`] },
+          { value: v, why: "That's for light sent straight across. This light also moves along the ship.", mistake: "one-part-only", work: ["Along with the ship, no more"] },
+          { value: (a + v) / (1 - a * v), why: "The product on the bottom has the wrong sign.", mistake: "wrong-way", work: [`${num(plainAlong)} / ${num(1 - a * v, 4)} = ${num((a + v) / (1 - a * v))}`] },
         ] : [
-          { value: Math.hypot(plainAlong, b), why: "You added the ship's speed to the part along, plainly, and left the part across as it was. Both need the rules for fast ships.", mistake: "plain-adding", work: [`√(${num(Math.abs(plainAlong))}² + ${num(b)}²) = ${num(Math.hypot(plainAlong, b))}`] },
-          { value: Math.hypot(along, b), why: "The part along is right. The part across you left as the crew has it.", mistake: "one-time-for-all", work: [`√(${num(Math.abs(along), 4)}² + ${num(b)}²) = ${num(Math.hypot(along, b))}`] },
-          { value: Math.abs(along) + across, why: "Both parts are right, but they stand at a right angle.", mistake: "squares-not-sums", work: [`${num(Math.abs(along), 4)} + ${num(across, 4)} = ${num(Math.abs(along) + across)}`] },
-          { value: u, why: "That is its speed on board. For us the ship's motion comes in.", mistake: "one-part-only", work: [`√(${num(Math.abs(a))}² + ${num(b)}²) = ${num(u)}`] },
+          { value: Math.hypot(plainAlong, b), why: "You just added the ship's speed to the part along, and left the part across alone. At speeds like this both parts change.", mistake: "plain-adding", work: [`√(${num(Math.abs(plainAlong))}² + ${num(b)}²) = ${num(Math.hypot(plainAlong, b))}`] },
+          { value: Math.hypot(along, b), why: "You got the part along right. But you used the crew's number for the part across.", mistake: "one-time-for-all", work: [`√(${num(Math.abs(along), 4)}² + ${num(b)}²) = ${num(Math.hypot(along, b))}`] },
+          { value: Math.abs(along) + across, why: "You got both parts right, but they're at a right angle, so you can't just add them.", mistake: "squares-not-sums", work: [`${num(Math.abs(along), 4)} + ${num(across, 4)} = ${num(Math.abs(along) + across)}`] },
+          { value: u, why: "That's its speed on board. For us the ship's own motion counts too.", mistake: "one-part-only", work: [`√(${num(Math.abs(a))}² + ${num(b)}²) = ${num(u)}`] },
         ],
-        typed: { unit: "of light speed", hint: `Along: (a + v)/(1 + a v). Across: b √(1 − v²)/(1 + a v). ${back ? "Backward makes a minus." : "Here a is the part along the ship."}` },
+        typed: { unit: "of light speed", hint: `Along: (a + v)/(1 + a v). Across: b √(1 − v²)/(1 + a v). Here b is the part across the ship and a is the part along it${back ? ", which is minus here because it goes backward" : ""}.` },
         solution: [
-          `Take forward as plus: a = ${num(a)} along the ship, b = ${num(b)} across, v = ${v}. The bottom of both rules is 1 + ${A} × ${v} = ${num(below, 4)}.`,
-          ...(ask !== "across" ? [`Along: (${num(a)} + ${v}) / ${num(below, 4)} = ${num(along, 4)}.`] : [`Across the widths agree, but our time is longer. ${rootLine(v)}`]),
-          ...(ask !== "along" ? [`Across: ${num(b)} × ${num(s, 4)} / ${num(below, 4)} = ${num(across, 4)}.`] : ["The slow clocks are in there already: the roots above and below have canceled."]),
-          ...(ask === "whole" ? [`The two stand at a right angle: √(${num(Math.abs(along), 4)}² + ${num(across, 4)}²) = ${num(whole)} of light speed.`] : light ? [`Test with the other part, ${num(ask === "across" ? along : across, 4)}: the squares add up to ${num(along * along + across * across, 4)}, as they must for light.`] : [`Along it does ${num(along, 4)}, so in all √(${num(Math.abs(along), 4)}² + ${num(across, 4)}²) = ${num(whole)}. That is below 1.`]),
+          `Call forward plus. Then a = ${num(a)} along the ship, b = ${num(b)} across, and v = ${v}. Both rules have the same bottom, 1 + ${A} × ${v} = ${num(below, 4)}.`,
+          ...(ask !== "across" ? [`Along: (${num(a)} + ${v}) / ${num(below, 4)} = ${num(along, 4)}.`] : [`We agree with the crew on distances across, but our time is longer. ${rootLine(v)}`]),
+          ...(ask !== "along" ? [`Across: ${num(b)} × ${num(s, 4)} / ${num(below, 4)} = ${num(across, 4)}.`] : ["You don't need the root here. It was on the top and on the bottom, so it canceled."]),
+          ...(ask === "whole" ? [`The two are at a right angle, so the total is √(${num(Math.abs(along), 4)}² + ${num(across, 4)}²) = ${num(whole)} of light speed.`] : light ? [`To check, work out the other part too, ${num(ask === "across" ? along : across, 4)}. The two squares add up to ${num(along * along + across * across, 4)}, as they have to for light.`] : [`Along the flight it goes at ${num(along, 4)}, so the total is √(${num(Math.abs(along), 4)}² + ${num(across, 4)}²) = ${num(whole)}. That's below 1, as it should be.`]),
         ],
-        sense: light ? "Light is at 1 for the crew and at 1 for us. Only its direction differs." : `On board it does ${num(u)} in all, for us ${num(whole)}. ${back ? "It was sent backward, so the ship's motion works against it." : "The ship's motion helps, but never past 1."}`,
+        sense: light ? "Light goes at 1 for the crew and at 1 for us. Only its direction is different." : `On board its total speed is ${num(u)}, and for us it's ${num(whole)}. ${back ? "It was sent backward, so along the flight the two motions partly cancel." : "The ship's motion helps, but it can't get it past 1."}`,
         proof: () => { const m = track(v, a, b); return ask === "across" ? m.across : ask === "along" ? m.along : Math.hypot(m.along, m.across); },
       };
     },
   },
   {
-    id: "push-without-end", name: "Energy grows, speed does not",
-    spot: "Something is close to light speed, or gets a lot of energy. Asked is its speed, its momentum or its energy, or what more pushing does.",
+    id: "push-without-end", name: "Energy keeps growing, speed doesn't",
+    spot: "Something is close to light speed, or gets a lot of energy. You're asked for its speed, momentum or energy, or what happens if you keep pushing.",
     teach: [
-      "Imagine a road that ends at a wall, and a rule for walking: with each step you go half of what is left. You walk for ever and never touch the wall. Speed is like the place on that road. Energy and momentum are like the number of steps, and they have no end.",
-      "The factor 1/√(1 − v²) counts how far you have come. At rest it is 1. All the energy a thing has is m c² times this factor, and its momentum is m v times it. With an energy of 2 m c² the factor is 2 and the speed 0.866. With 10 m c² the speed is 0.995. With 20 it is 0.9987.",
-      "So go through the energy. Add what the push has paid for to the m c² that was there at rest, divide by m c², and you have the factor. From the factor you get the speed: v = √(1 − 1/factor²).",
-      "Near light speed there is a short way. The gap that is left to light speed is c divided by 2 × factor². Double the energy, and the gap is a quarter.",
+      "Imagine a road that ends at a wall, and with every step you cover half of the distance that's left. You can walk forever and never touch the wall. Speed is like your place on that road, and it can't get past the wall. Energy and momentum are like the number of steps, which has no limit.",
+      "The factor 1/√(1 − v²) tells you how far along you are. At rest it's 1. The total energy of a thing is m c² times this factor, and its momentum is m v times this factor. With an energy of 2 m c² the factor is 2 and the speed is 0.866. With 10 m c² the speed is 0.995, and with 20 it's 0.9987.",
+      "So work with the energy. Take the energy the push put in, add the m c² that was there at rest, and divide by m c². That's the factor, and it gives you the speed: v = √(1 − 1/factor²).",
+      "Near light speed there's a shortcut. The gap that's left to light speed is c divided by 2 × factor². So if you double the energy, the gap shrinks to a quarter.",
     ],
     see: {
       demo: { plot: "fastmomentum" },
-      guess: "Read off the measured momentum at 0.9 of light speed. The speed 0.99 is only a tenth faster. Is the momentum a tenth larger there? Guess, then look.",
-      saw: "At 0.9 it is 2.06 and at 0.99 it is 7.02, more than three times as much. Newton's line gets only from 0.90 to 0.99. Close to light speed a great deal of momentum goes into very little speed.",
+      guess: "Read off the measured momentum at 0.9 of light speed. A speed of 0.99 is only a tenth faster. Is the momentum only a tenth larger there? Guess, then look.",
+      saw: "It's 2.06 at 0.9 and 7.02 at 0.99, more than three times as much. Newton's line only goes from 0.90 to 0.99. Close to light speed, a lot of extra momentum gets you very little extra speed.",
     },
     plan: [
-      "Find the factor 1/√(1 − v²): from the speed, or from all the energy divided by m c².",
-      "All the energy = m c² + the energy of motion. If the energy of motion is given, add the m c² first.",
-      "Energy is factor × m c², and momentum is factor × m v.",
-      "The speed comes last: v = √(1 − 1/factor²).",
-      "Test the end: more push must give more energy, more momentum, and a speed still below 1.",
+      "Find the factor 1/√(1 − v²), either from the speed or from the total energy divided by m c².",
+      "Total energy = m c² + kinetic energy. If you're given the kinetic energy, add the m c² first.",
+      "The energy is factor × m c², and the momentum is factor × m v.",
+      "Find the speed last: v = √(1 − 1/factor²).",
+      "Check the result. A bigger push has to give more energy, more momentum, and a speed that's still below 1.",
     ],
     say: {
-      ask: "Why build larger and larger machines for protons, when they are at 99.99% of light speed already?",
-      points: ["The speed hardly grows any more", "The energy and the momentum still grow without limit", "New particles are made from energy and not from speed", "Newton's rule would have promised speeds above light"],
-      model: "It is not about speed any more. By Newton's rule they would long be faster than light, but from 99.99% on they gain hardly any speed. And yet every push still gives them its full energy and momentum, and there is no limit to these. When two protons hit, it is the energy that can turn into new particles. So a machine ten times as strong gives ten times the energy, though its protons are ahead by only a hair.",
+      ask: "Why do people build bigger and bigger machines for protons, when the protons are already at 99.99% of light speed?",
+      points: ["The speed hardly grows anymore", "The energy and the momentum keep growing without limit", "New particles are made from energy, not from speed", "By Newton's rule they would have passed light long ago"],
+      model: "It isn't about speed anymore. By Newton's rule the protons would have passed light long ago, but from 99.99% on they gain hardly any speed. Still, every push gives them its full energy and momentum, and there's no limit to those. When two protons collide, it's the energy that can turn into new particles. So a machine that's ten times as strong gives ten times the energy, even though its protons are only a hair faster.",
     },
     step: "Why you cannot catch light",
-    before: { lesson: "work", what: "a push does work, force times distance, and this becomes energy of motion" },
+    before: { lesson: "work", what: "a push does work, force times distance, and that work turns into kinetic energy" },
     make: (r, level): Made | null => {
       const SMALL = [["electron", 0.511], ["muon", 105.7], ["charged pion", 139.6], ["proton", 938.3]] as const;
       if (level === 1) {
         const kind = r.int(0, 3), v = r.pick([0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.92, 0.95, 0.96, 0.97, 0.98, 0.99]), s = S(v), g = 1 / s;
         const thing = r.pick(["An electron", "A proton", "A small probe", "A grain of dust from a jet", "A muon"]);
         if (kind === 0) return {
-          question: `${thing} flies at ${v} of light speed. How large is all of its energy, counted in units of its own m c²?`,
-          right: { value: g, why: `All the energy is m c²/√(1 − v²), and 1/${num(s, 4)} = ${num(g)}.` },
+          question: `${thing} flies at ${v} of light speed. What is its total energy, in units of its own m c²?`,
+          right: { value: g, why: `The total energy is m c²/√(1 − v²), and 1/${num(s, 4)} = ${num(g)}.` },
           wrong: [
-            { value: g - 1, why: "That is the energy of motion alone. The m c² that it has at rest belongs to all of its energy.", mistake: "rest-energy", work: [`${num(g)} − 1 = ${num(g - 1)}`] },
-            { value: 1 + (v * v) / 2, why: "You added Newton's ½ m v² to the m c². At such a speed it falls far short.", mistake: "speed-tells-all", work: [`1 + ½ × ${v}² = ${num(1 + (v * v) / 2)}`] },
-            { value: g * g, why: "You divided by 1 − v². The root of it is missing.", mistake: "power-left-out", work: [`1 / ${num(s * s, 4)} = ${num(g * g)}`] },
-            { value: s, why: "A moving thing has more energy than at rest, not less. Divide by the root.", mistake: "upside-down", work: [`√(1 − ${v}²) = ${num(s)}`] },
+            { value: g - 1, why: "That's only the kinetic energy. The total also includes the m c² it has at rest.", mistake: "rest-energy", work: [`${num(g)} − 1 = ${num(g - 1)}`] },
+            { value: 1 + (v * v) / 2, why: "You added Newton's ½ m v² to the m c². At a speed like this, that's not enough.", mistake: "speed-tells-all", work: [`1 + ½ × ${v}² = ${num(1 + (v * v) / 2)}`] },
+            { value: g * g, why: "You divided by 1 − v² itself. You still need to take its root.", mistake: "power-left-out", work: [`1 / ${num(s * s, 4)} = ${num(g * g)}`] },
+            { value: s, why: "A moving thing has more energy than it has at rest, not less. So divide by the root.", mistake: "upside-down", work: [`√(1 − ${v}²) = ${num(s)}`] },
           ],
-          typed: { unit: "× m c²", hint: "All the energy is m c² times the factor 1/√(1 − v²)." },
-          solution: [rootLine(v), `All the energy is m c² divided by this root: 1 / ${num(s, 4)} = ${num(g)} times m c².`],
-          sense: `Of this, 1 was there at rest, and ${num(g - 1)} has come by pushing.`,
+          typed: { unit: "× m c²", hint: "The total energy is m c² times the factor 1/√(1 − v²)." },
+          solution: [rootLine(v), `The total energy is m c² divided by this root: 1 / ${num(s, 4)} = ${num(g)} times m c².`],
+          sense: `It already had 1 of that at rest, and the other ${num(g - 1)} came from being pushed.`,
           proof: () => 1 + pushing(0, v / s),
         };
         if (kind === 1) return {
           question: `${thing} flies at ${v} of light speed. How many times larger is its momentum than Newton's m v?`,
-          right: { value: g, why: `The momentum is m v/√(1 − v²), so it is larger by 1/${num(s, 4)} = ${num(g)}.` },
+          right: { value: g, why: `The momentum is m v/√(1 − v²), so it's larger by a factor of 1/${num(s, 4)} = ${num(g)}.` },
           wrong: [
-            { value: 1, why: "That holds only for slow things. At this speed experiments show much more than m v.", mistake: "speed-tells-all", work: ["Momentum is m v, so the factor is 1"] },
-            { value: g * v, why: "That is the momentum in units of m c. Compared with m v, only the factor is asked for.", mistake: "stopped-early", work: [`${v} × ${num(g, 4)} = ${num(g * v)}`] },
-            { value: g * g, why: "You divided by 1 − v². The root of it is missing.", mistake: "power-left-out", work: [`1 / ${num(s * s, 4)} = ${num(g * g)}`] },
-            { value: s, why: "Then a fast thing would have less momentum than Newton says. It has more.", mistake: "upside-down", work: [`√(1 − ${v}²) = ${num(s)}`] },
+            { value: 1, why: "That's only true for slow things. At this speed, experiments find more than m v.", mistake: "speed-tells-all", work: ["Momentum is m v, so the factor is 1"] },
+            { value: g * v, why: "That's the momentum in units of m c. Here you're comparing it with m v, so you only need the factor.", mistake: "stopped-early", work: [`${v} × ${num(g, 4)} = ${num(g * v)}`] },
+            { value: g * g, why: "You divided by 1 − v² itself. You still need to take its root.", mistake: "power-left-out", work: [`1 / ${num(s * s, 4)} = ${num(g * g)}`] },
+            { value: s, why: "That gives a fast thing less momentum than Newton says, and it really has more.", mistake: "upside-down", work: [`√(1 − ${v}²) = ${num(s)}`] },
           ],
-          typed: { unit: "times", hint: "Compare p = m v/√(1 − v²) with m v. What is left over?" },
-          solution: [`The momentum is m v/√(1 − v²), so it is Newton's m v divided by the root.`, rootLine(v), `1 / ${num(s, 4)} = ${num(g)} times as large.`],
-          sense: "It must be more than 1, and it grows without limit as the speed comes near that of light.",
+          typed: { unit: "times", hint: "Divide p = m v/√(1 − v²) by m v. What's left?" },
+          solution: [`The momentum is m v/√(1 − v²), so it's Newton's m v divided by the root.`, rootLine(v), `1 / ${num(s, 4)} = ${num(g)}, so it's that many times as large.`],
+          sense: "It has to be more than 1, and it grows without limit as the speed gets close to light speed.",
           // The two equal balls that graze: what the slow one gains across, the fast one must lose, though it goes across in slow motion.
           proof: () => { const w = 1e-4, slowed = ours(v, 0, w, 1); return w / (slowed.y / slowed.t); },
         };
         if (kind === 2) {
           const p = g * v;
           return {
-            question: `${thing} flies at ${v} of light speed. How large is its momentum, in units of its own m c?`,
-            right: { value: p, why: `m v/√(1 − v²) with v = ${v} gives ${v} / ${num(s, 4)} = ${num(p)} times m c.` },
+            question: `${thing} flies at ${v} of light speed. What is its momentum, in units of its own m c?`,
+            right: { value: p, why: `The momentum is m v/√(1 − v²), and with v = ${v} that gives ${v} / ${num(s, 4)} = ${num(p)} times m c.` },
             wrong: [
-              { value: v, why: "That is Newton's m v. The factor 1/√(1 − v²) is missing.", mistake: "speed-tells-all", work: [`m v = ${v} m c`] },
-              { value: g, why: `${num(g)} is the factor alone. It still has to be multiplied by the speed.`, mistake: "stopped-early", work: [`1 / ${num(s, 4)} = ${num(g)}`] },
-              { value: v * s, why: "You multiplied by the root. The momentum must come out larger than m v, so divide.", mistake: "upside-down", work: [`${v} × ${num(s, 4)} = ${num(v * s)}`] },
-              { value: v * g * g, why: "You divided by 1 − v². The root of it is missing.", mistake: "power-left-out", work: [`${v} / ${num(s * s, 4)} = ${num(v * g * g)}`] },
+              { value: v, why: "That's Newton's m v. You left out the factor 1/√(1 − v²).", mistake: "speed-tells-all", work: [`m v = ${v} m c`] },
+              { value: g, why: `${num(g)} is just the factor. You still have to multiply it by the speed.`, mistake: "stopped-early", work: [`1 / ${num(s, 4)} = ${num(g)}`] },
+              { value: v * s, why: "You multiplied by the root. The momentum has to come out larger than m v, so divide.", mistake: "upside-down", work: [`${v} × ${num(s, 4)} = ${num(v * s)}`] },
+              { value: v * g * g, why: "You divided by 1 − v² itself. You still need to take its root.", mistake: "power-left-out", work: [`${v} / ${num(s * s, 4)} = ${num(v * g * g)}`] },
             ],
             typed: { unit: "× m c", hint: "The momentum is m v times the factor 1/√(1 − v²)." },
             solution: [rootLine(v), `The momentum is m v divided by this root: ${v} / ${num(s, 4)} = ${num(p)} times m c.`],
@@ -1047,16 +1047,16 @@ const ideas: Idea[] = [
         }
         const [name, m] = r.pick(SMALL), f = r.pick([1.5, 2, 2.5, 3, 4, 5, 8, 10, 20]);
         return {
-          question: `${capital(an(name))} has the rest energy ${m} MeV. It flies so fast that its factor 1/√(1 − v²) is ${f}. How much energy of motion does it have, in MeV?`,
-          right: { value: (f - 1) * m, why: `In all it has ${f} × ${m} MeV. One ${m} of it was there at rest, so ${num(f - 1)} × ${m} = ${num((f - 1) * m, 4)} MeV come from the motion.` },
+          question: `${capital(an(name))} has a rest energy of ${m} MeV. It flies so fast that its factor 1/√(1 − v²) is ${f}. What is its kinetic energy, in MeV?`,
+          right: { value: (f - 1) * m, why: `The total is ${f} × ${m} MeV. It had ${m} of that at rest, so the kinetic energy is ${num(f - 1)} × ${m} = ${num((f - 1) * m, 4)} MeV.` },
           wrong: [
-            { value: f * m, why: `That is all its energy. The ${m} MeV that it has at rest are in it.`, mistake: "rest-energy", work: [`${f} × ${m} = ${num(f * m, 4)} MeV`] },
-            { value: m, why: "That is what it has at rest, without any motion.", mistake: "rest-energy", work: [`m c² = ${m} MeV`] },
-            { value: (m * (1 - 1 / (f * f))) / 2, why: "That is Newton's ½ m v². It holds only for slow things.", mistake: "speed-tells-all", work: [`v² = 1 − 1/${f}² = ${num(1 - 1 / (f * f), 4)}`, `½ × ${m} × ${num(1 - 1 / (f * f), 4)} = ${num((m * (1 - 1 / (f * f))) / 2)} MeV`] },
+            { value: f * m, why: `That's its total energy, and the ${m} MeV it has at rest is still in there.`, mistake: "rest-energy", work: [`${f} × ${m} = ${num(f * m, 4)} MeV`] },
+            { value: m, why: "That's what it has at rest, without any motion.", mistake: "rest-energy", work: [`m c² = ${m} MeV`] },
+            { value: (m * (1 - 1 / (f * f))) / 2, why: "That's Newton's ½ m v², which only works for slow things.", mistake: "speed-tells-all", work: [`v² = 1 − 1/${f}² = ${num(1 - 1 / (f * f), 4)}`, `½ × ${m} × ${num(1 - 1 / (f * f), 4)} = ${num((m * (1 - 1 / (f * f))) / 2)} MeV`] },
           ],
-          typed: { unit: "MeV", hint: "First all the energy. Then take off what it has at rest." },
-          solution: [`All the energy is the factor times m c²: ${f} × ${m} = ${num(f * m, 5)} MeV.`, `At rest it already has ${m} MeV. The energy of motion is the rest: ${num(f * m, 5)} − ${m} = ${num((f - 1) * m, 4)} MeV.`],
-          sense: `So the pushing had to pay ${num(f - 1)} m c². ${f >= 2 ? "The motion now holds at least as much as the mass itself." : "That is still less than the mass itself holds."}`,
+          typed: { unit: "MeV", hint: "Find the total energy first, then subtract what it has at rest." },
+          solution: [`The total energy is the factor times m c²: ${f} × ${m} = ${num(f * m, 5)} MeV.`, `It has ${m} MeV of that even at rest. What's left is the kinetic energy: ${num(f * m, 5)} − ${m} = ${num((f - 1) * m, 4)} MeV.`],
+          sense: `So the push had to supply ${num(f - 1)} m c². ${f >= 2 ? "That's at least as much as the thing has at rest." : "That's still less than the thing has at rest."}`,
           proof: () => m * pushing(0, Math.sqrt(f * f - 1)),
         };
       }
@@ -1065,33 +1065,33 @@ const ideas: Idea[] = [
         if (r.chance(0.6)) {
           const newton = Math.sqrt((2 * K) / m);
           return {
-            question: `${capital(an(name))}, with m c² = ${m} MeV, is sped up from rest until it has ${num(K)} MeV of energy of motion. How fast is it then, as a share of light speed?`,
-            right: { value: v, why: `In all it has ${num(m + K, 4)} MeV, which is ${num(f, 4)} times m c². So √(1 − v²) = 1/${num(f, 4)}, and v = ${num(v)}.` },
+            question: `${capital(an(name))}, with m c² = ${m} MeV, is sped up from rest until its kinetic energy is ${num(K)} MeV. How fast is it going then, as a fraction of light speed?`,
+            right: { value: v, why: `Its total energy is ${num(m + K, 4)} MeV, which is ${num(f, 4)} times m c². So √(1 − v²) = 1/${num(f, 4)}, and v = ${num(v)}.` },
             wrong: [
-              { value: newton, why: newton > 1 ? "That is Newton's ½ m v², and it leads past the speed of light." : "That is Newton's ½ m v². At such a speed it gives too much.", mistake: "speed-tells-all", work: [`v² = 2 × ${num(K)} / ${m} = ${num((2 * K) / m)}`, `v = ${num(newton)}`] },
-              ...(K > 1.02 * m ? [{ value: Math.sqrt(1 - (m / K) ** 2), why: `You took the ${num(K)} MeV for all its energy. The ${m} MeV that it has at rest come on top.`, mistake: "rest-energy", work: [`${num(K)} / ${m} = ${num(K / m, 4)}`, `√(1 − 1/${num(K / m, 4)}²) = ${num(Math.sqrt(1 - (m / K) ** 2))}`] }] : []),
-              { value: v * v, why: "That is v². The root is still missing.", mistake: "power-left-out", work: [`1 − 1/${num(f, 4)}² = ${num(v * v)}`] },
-              { value: 1 / f, why: `That is the root √(1 − v²), not yet the speed.`, mistake: "stopped-early", work: [`${m} / ${num(m + K, 4)} = ${num(1 / f)}`] },
+              { value: newton, why: newton > 1 ? "That comes from Newton's ½ m v², and it's faster than light." : "That comes from Newton's ½ m v². At this energy it gives too much speed.", mistake: "speed-tells-all", work: [`v² = 2 × ${num(K)} / ${m} = ${num((2 * K) / m)}`, `v = ${num(newton)}`] },
+              ...(K > 1.02 * m ? [{ value: Math.sqrt(1 - (m / K) ** 2), why: `You used the ${num(K)} MeV as its total energy. You have to add the ${m} MeV it has at rest.`, mistake: "rest-energy", work: [`${num(K)} / ${m} = ${num(K / m, 4)}`, `√(1 − 1/${num(K / m, 4)}²) = ${num(Math.sqrt(1 - (m / K) ** 2))}`] }] : []),
+              { value: v * v, why: "That's v². You still need to take the root.", mistake: "power-left-out", work: [`1 − 1/${num(f, 4)}² = ${num(v * v)}`] },
+              { value: 1 / f, why: `That's the root √(1 − v²). You still need to get the speed from it.`, mistake: "stopped-early", work: [`${m} / ${num(m + K, 4)} = ${num(1 / f)}`] },
             ],
-            typed: { unit: "of light speed", hint: "How much energy does it have in all? How many times its m c² is that? This number is 1/√(1 − v²)." },
-            solution: [`All its energy: ${m} + ${num(K)} = ${num(m + K, 5)} MeV.`, `In units of m c² that is ${num(m + K, 5)} / ${m} = ${num(f, 4)}. So 1/√(1 − v²) = ${num(f, 4)}.`, `Turn it over and square: 1 − v² = 1/${num(f, 4)}² = ${num(1 / (f * f), 4)}.`, `v² = ${num(v * v, 4)}, and v = ${num(v)} of light speed.`],
-            sense: K < m / 3 ? `The energy of motion is well below m c², so Newton's ${num(newton)} is not far off.` : `Newton would say ${num(newton)}. The more energy, the farther he is off.`,
+            typed: { unit: "of light speed", hint: "What's its total energy, and how many times its m c² is that? That number is 1/√(1 − v²)." },
+            solution: [`The total energy is ${m} + ${num(K)} = ${num(m + K, 5)} MeV.`, `In units of m c² that's ${num(m + K, 5)} / ${m} = ${num(f, 4)}. So 1/√(1 − v²) = ${num(f, 4)}.`, `Flip it over and square it: 1 − v² = 1/${num(f, 4)}² = ${num(1 / (f * f), 4)}.`, `v² = ${num(v * v, 4)}, and v = ${num(v)} of light speed.`],
+            sense: K < m / 3 ? `The kinetic energy is well below m c², so Newton's ${num(newton)} isn't wildly off yet.` : `Newton would say ${num(newton)}. The more energy there is, the further off he gets.`,
             proof: () => { const p = solve((q) => m * pushing(0, q, 800) - K, 0, 50); return p / Math.hypot(1, p); },
           };
         }
         const u = r.pick([0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.98]), [what, M] = r.pick(SMALL), g = 1 / S(u), value = (g - 1) * M;
         return {
-          question: `How much energy does it take to bring ${an(what)}, with m c² = ${M} MeV, from rest to ${u} of light speed? Answer in MeV.`,
-          right: { value, why: `At ${u} the factor is ${num(g, 4)}. So it has ${num(g, 4)} × ${M} MeV in all, and ${num(g - 1, 4)} × ${M} = ${num(value)} MeV of that had to be brought in.` },
+          question: `How much energy does it take to get ${an(what)}, with m c² = ${M} MeV, from rest to ${u} of light speed? Answer in MeV.`,
+          right: { value, why: `At ${u} the factor is ${num(g, 4)}. So its total energy is ${num(g, 4)} × ${M} MeV, and ${num(g - 1, 4)} × ${M} = ${num(value)} MeV of that had to be put in.` },
           wrong: [
-            { value: g * M, why: `That is all it has in the end. The ${M} MeV of its rest energy were there from the beginning, and nobody has to pay for them.`, mistake: "rest-energy", work: [`${num(g, 4)} × ${M} = ${num(g * M)} MeV`] },
-            { value: (M * u * u) / 2, why: "That is Newton's ½ m v². It gives too little for fast things.", mistake: "speed-tells-all", work: [`½ × ${M} × ${u}² = ${num((M * u * u) / 2)} MeV`] },
-            { value: (g * g - 1) * M, why: "You divided by 1 − v² and left out the root.", mistake: "power-left-out", work: [`1 / ${num(1 - u * u, 4)} = ${num(g * g, 4)}`, `${num(g * g - 1, 4)} × ${M} = ${num((g * g - 1) * M)} MeV`] },
-            { value: g - 1, why: "That is the answer in units of m c². MeV were asked for.", mistake: "stopped-early", work: [`${num(g, 4)} − 1 = ${num(g - 1)}`] },
+            { value: g * M, why: `That's its total energy at the end. The ${M} MeV of rest energy was there from the start, so nobody has to pay for that part.`, mistake: "rest-energy", work: [`${num(g, 4)} × ${M} = ${num(g * M)} MeV`] },
+            { value: (M * u * u) / 2, why: "That's Newton's ½ m v², which gives too little for fast things.", mistake: "speed-tells-all", work: [`½ × ${M} × ${u}² = ${num((M * u * u) / 2)} MeV`] },
+            { value: (g * g - 1) * M, why: "You divided by 1 − v² itself and left out the root.", mistake: "power-left-out", work: [`1 / ${num(1 - u * u, 4)} = ${num(g * g, 4)}`, `${num(g * g - 1, 4)} × ${M} = ${num((g * g - 1) * M)} MeV`] },
+            { value: g - 1, why: "That's the answer in units of m c². The question asks for MeV.", mistake: "stopped-early", work: [`${num(g, 4)} − 1 = ${num(g - 1)}`] },
           ],
-          typed: { unit: "MeV", hint: "All the energy at the end, less what it had at the start. At the start it already had m c²." },
-          solution: [rootLine(u), `The factor is 1/${num(S(u), 4)} = ${num(g, 4)}, so at the end it has ${num(g, 4)} × ${M} = ${num(g * M, 4)} MeV in all.`, `At the start it had ${M} MeV.`, `The difference had to be brought in: ${num(g - 1, 4)} × ${M} = ${num(value)} MeV.`],
-          sense: `For the last stretch, up to light speed itself, no amount of energy would be enough.`,
+          typed: { unit: "MeV", hint: "Take the total energy at the end and subtract what it had at the start. It already had m c² then." },
+          solution: [rootLine(u), `The factor is 1/${num(S(u), 4)} = ${num(g, 4)}, so at the end its total energy is ${num(g, 4)} × ${M} = ${num(g * M, 4)} MeV.`, `At the start it had ${M} MeV.`, `The difference had to be put in: ${num(g - 1, 4)} × ${M} = ${num(value)} MeV.`],
+          sense: `To get it all the way to light speed, no amount of energy would be enough.`,
           proof: () => M * pushing(0, u * g),
         };
       }
@@ -1100,22 +1100,22 @@ const ideas: Idea[] = [
         const a = r.pick([5, 8, 10, 15, 20]), m = r.pick([200, 500, 1000, 2000, 5000]), T = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 4]), F = m * a, year = 3.15e7, q = (F * T * year) / (m * C), v = q / Math.hypot(1, q);
         if (q < 0.4 || q > 2.6) return null;
         return {
-          question: `${capital(an(m))} kg probe is pushed from rest with a steady ${num(F)} N for ${T === 0.5 ? "half a year" : T === 1 ? "a year" : `${num(T)} years`} by our clocks. How fast is it then, as a share of light speed? A year has 3.15 × 10⁷ s, and c = 3 × 10⁸ m/s.`,
+          question: `${capital(an(m))} kg probe is pushed from rest with a steady ${num(F)} N for ${T === 0.5 ? "half a year" : T === 1 ? "a year" : `${num(T)} years`} by our clocks. How fast is it going then, as a fraction of light speed? A year is 3.15 × 10⁷ s, and c = 3 × 10⁸ m/s.`,
           right: { value: v, why: `The momentum is ${num(q)} m c. So v/√(1 − v²) = ${num(q)}, and v = ${num(q)}/√(1 + ${num(q)}²) = ${num(v)}.` },
           wrong: [
-            { value: q, why: `That is what Newton's m v would give${q > 1 ? ", and it is faster than light" : ""}. The momentum is right, but part of it goes into the factor and not into speed.`, mistake: "speed-tells-all", work: [`${num(F)} × ${num(T * year)} / (${num(m)} × 3 × 10⁸) = ${num(q)}`] },
-            { value: 1 / Math.hypot(1, q), why: "That is the root √(1 − v²), not the speed.", mistake: "stopped-early", work: [`1/√(1 + ${num(q)}²) = ${num(1 / Math.hypot(1, q))}`] },
-            { value: q / (1 + q), why: "You divided by 1 plus the momentum. It is the squares that add up, with a root around them.", mistake: "squares-not-sums", work: [`${num(q)} / (1 + ${num(q)}) = ${num(q / (1 + q))}`] },
-            { value: (q * q) / (1 + q * q), why: "That is v². The root is missing.", mistake: "power-left-out", work: [`${num(q * q)} / ${num(1 + q * q)} = ${num((q * q) / (1 + q * q))}`] },
+            { value: q, why: `That's what Newton's m v gives${q > 1 ? ", and it's faster than light" : ""}. You got the momentum right, but part of it goes into the factor and not into the speed.`, mistake: "speed-tells-all", work: [`${num(F)} × ${num(T * year)} / (${num(m)} × 3 × 10⁸) = ${num(q)}`] },
+            { value: 1 / Math.hypot(1, q), why: "That's the root √(1 − v²), not the speed.", mistake: "stopped-early", work: [`1/√(1 + ${num(q)}²) = ${num(1 / Math.hypot(1, q))}`] },
+            { value: q / (1 + q), why: "You divided by 1 plus the momentum. But here it's the squares that add, and then you take the root.", mistake: "squares-not-sums", work: [`${num(q)} / (1 + ${num(q)}) = ${num(q / (1 + q))}`] },
+            { value: (q * q) / (1 + q * q), why: "That's v². You still need to take the root.", mistake: "power-left-out", work: [`${num(q * q)} / ${num(1 + q * q)} = ${num((q * q) / (1 + q * q))}`] },
           ],
-          typed: { unit: "of light speed", hint: "A steady force makes the momentum grow steadily: p = F × time. Compare it with m c. Then solve p = m v/√(1 − v²) for v." },
+          typed: { unit: "of light speed", hint: "With a steady force the momentum grows steadily, p = F × time. Compare that with m c, then solve p = m v/√(1 − v²) for v." },
           solution: [
-            `The force brings momentum steadily: p = ${num(F)} × ${num(T * year)} = ${num(F * T * year)} kg·m/s.`,
-            `Compare with m c = ${num(m)} × 3 × 10⁸ = ${num(m * C)}. So p = ${num(q, 4)} m c, or v/√(1 − v²) = ${num(q, 4)} with v as a share of light speed.`,
+            `A steady force adds momentum at a steady rate: p = ${num(F)} × ${num(T * year)} = ${num(F * T * year)} kg·m/s.`,
+            `Compare with m c = ${num(m)} × 3 × 10⁸ = ${num(m * C)}. So p = ${num(q, 4)} m c. With v as a fraction of light speed, that means v/√(1 − v²) = ${num(q, 4)}.`,
             `Square it: v² = ${num(q * q, 4)} (1 − v²), so v² (1 + ${num(q * q, 4)}) = ${num(q * q, 4)}.`,
             `v² = ${num(q * q, 4)} / ${num(1 + q * q, 4)} = ${num(v * v, 4)}, and v = ${num(v)} of light speed.`,
           ],
-          sense: `Newton would say ${num(q)}. Push twice as long, and the momentum doubles, but the speed only gets to ${num((2 * q) / Math.hypot(1, 2 * q))}.`,
+          sense: `Newton would say ${num(q)}. If you push twice as long the momentum doubles, but the speed only gets to ${num((2 * q) / Math.hypot(1, 2 * q))}.`,
           // The push gives less and less speed: each little bit counts only by the root cubed.
           proof: () => { let now = 0; const n = 4000, d = q / n; for (let i = 0; i < n; i++) { const half = now + (d / 2) * S(now) ** 3; now += d * S(half) ** 3; } return now; },
         };
@@ -1123,16 +1123,16 @@ const ideas: Idea[] = [
       if (kind === 1) {
         const gap = r.pick([3, 6, 12, 15, 30, 60]), n = r.pick([2, 3, 4, 5, 10]), v = 1 - (gap * 1000) / C, g = 1 / S(v), value = gap / (n * n), who = r.pick(["An electron", "A proton", "A muon"]);
         return {
-          question: `${who} is slower than light by only ${gap} km/s. Now a machine makes all its energy ${n === 2 ? "twice" : `${n} times`} as large as it was. By how many km/s is it slower than light then?`,
+          question: `${who} is only ${gap} km/s slower than light. Now a machine makes its total energy ${n === 2 ? "twice" : `${n} times`} as large. How many km/s slower than light is it then?`,
           right: { value, why: `Near light speed the gap goes with 1/energy². ${n} × ${n} = ${n * n}, so ${gap} / ${n * n} = ${num(value)} km/s.` },
           wrong: [
-            { value: gap / n, why: "You let the gap shrink in step with the energy. It shrinks with the square.", mistake: "power-left-out", work: [`${gap} / ${n} = ${num(gap / n)} km/s`] },
-            { value: gap * n, why: "More energy brings it closer to light speed, so the gap must get smaller.", mistake: "upside-down", work: [`${gap} × ${n} = ${num(gap * n)} km/s`] },
-            { value: gap, why: "The speed does change, though only by a little. And energy and momentum change by a lot.", mistake: "speed-tells-all", work: ["It cannot get any faster, so nothing changes"] },
+            { value: gap / n, why: "You made the gap shrink in step with the energy. But it goes with the square of the energy.", mistake: "power-left-out", work: [`${gap} / ${n} = ${num(gap / n)} km/s`] },
+            { value: gap * n, why: "More energy brings it closer to light speed, so the gap has to get smaller.", mistake: "upside-down", work: [`${gap} × ${n} = ${num(gap * n)} km/s`] },
+            { value: gap, why: "The speed does change, though only a little. The energy and the momentum change a lot.", mistake: "speed-tells-all", work: ["It can't get any faster, so nothing changes"] },
           ],
-          typed: { unit: "km/s", hint: "All the energy goes with 1/√(1 − v²). Close to light speed, 1 − v² is about twice the gap." },
-          solution: [`Let d be the gap as a share of light speed, so v = 1 − d. Then 1 − v² = 2 d − d², and since d is tiny, that is 2 d.`, `All the energy is m c²/√(2 d). To make it ${n} times as large, the root must become ${n} times smaller.`, `So d must become ${n} × ${n} = ${n * n} times smaller.`, `${gap} / ${n * n} = ${num(value)} km/s.`],
-          sense: `The speed goes up by only ${num(gap - value)} km/s out of 300,000. The energy went up ${n === 2 ? "to double" : `to ${n} times`} what it was.`,
+          typed: { unit: "km/s", hint: "The total energy goes with 1/√(1 − v²). Close to light speed, 1 − v² is about twice the gap." },
+          solution: [`Call the gap d, as a fraction of light speed, so v = 1 − d. Then 1 − v² = 2 d − d², and since d is tiny, that's practically 2 d.`, `So the total energy is m c²/√(2 d). To make it ${n} times as large, the root has to get ${n} times smaller.`, `For that, d has to get ${n} × ${n} = ${n * n} times smaller.`, `So the gap is ${gap} / ${n * n} = ${num(value)} km/s.`],
+          sense: `The speed only went up by ${num(gap - value)} km/s out of 300,000, while the energy went up to ${n === 2 ? "twice" : `${n} times`} what it was.`,
           proof: () => { const e = n * g, p = Math.sqrt(e * e - 1); return ((1 / (e * (e + p))) * C) / 1000; },
         };
       }
@@ -1140,84 +1140,84 @@ const ideas: Idea[] = [
         const [name, m, energies] = r.pick([["proton", 0.938, [50, 100, 200, 450, 1000, 3500, 6500, 6800, 7000]], ["electron", 0.000511, [0.1, 0.2, 0.5, 1, 2, 3, 5, 6, 8]]] as const), E = r.pick(energies), g = E / m, value = C / (2 * g * g), small = value < 0.9, f = small ? 100 : 1, unit = small ? "cm/s" : "m/s";
         const plain = (x: number) => num(x * f);
         return {
-          question: `In a large ring each ${name} is brought to ${num(E)} GeV in all. Its m c² is ${m === 0.938 ? "0.938" : "0.000511"} GeV. By how much is it slower than light, in ${unit}? Take c = 3 × 10⁸ m/s.`,
+          question: `In a large ring, each ${name} gets a total energy of ${num(E)} GeV. Its m c² is ${m === 0.938 ? "0.938" : "0.000511"} GeV. How much slower than light is it, in ${unit}? Use c = 3 × 10⁸ m/s.`,
           right: { value: value * f, why: `The factor is ${num(E)} / ${m} = ${num(g)}. The gap is c/(2 × ${num(g)}²) = ${plain(value)} ${unit}.` },
           wrong: [
-            { value: (C / (g * g)) * f, why: "That is c (1 − v²). For the gap of the speed itself take half of it, because v² falls behind twice as fast as v.", mistake: "power-left-out", work: [`c / ${num(g)}² = ${plain(C / (g * g))} ${unit}`] },
-            { value: (C / (2 * g)) * f, why: "The factor has to be squared. 1 − v² is 1/factor².", mistake: "power-left-out", work: [`c / (2 × ${num(g)}) = ${plain(C / (2 * g))} ${unit}`] },
-            { value: value * f * (small ? 0.01 : 100), why: small ? "That is in meters a second. It was asked in centimeters." : "That is in centimeters a second. It was asked in meters.", mistake: "lost-units", work: [`${num(value * (small ? 1 : 100))} ${small ? "m/s" : "cm/s"}`] },
+            { value: (C / (g * g)) * f, why: "That's c (1 − v²). The gap in the speed itself is half of that, because just below 1, v² drops twice as fast as v.", mistake: "power-left-out", work: [`c / ${num(g)}² = ${plain(C / (g * g))} ${unit}`] },
+            { value: (C / (2 * g)) * f, why: "You have to square the factor, because 1 − v² is 1/factor².", mistake: "power-left-out", work: [`c / (2 × ${num(g)}) = ${plain(C / (2 * g))} ${unit}`] },
+            { value: value * f * (small ? 0.01 : 100), why: small ? "That's in meters a second, and the question asks for centimeters." : "That's in centimeters a second, and the question asks for meters.", mistake: "lost-units", work: [`${num(value * (small ? 1 : 100))} ${small ? "m/s" : "cm/s"}`] },
           ],
-          typed: { unit, hint: "The factor is all the energy divided by m c². Then 1 − v² = 1/factor², and v itself falls behind by half of that." },
-          solution: [`The factor 1/√(1 − v²) is all the energy in units of m c²: ${num(E)} / ${m} = ${num(g, 4)}.`, `Turn it over and square: 1 − v² = 1/${num(g, 4)}² = ${num(1 / (g * g))}.`, `Close to 1, a square falls behind twice as fast as the number itself: 0.999² is 0.998. So 1 − v is half of that, ${num(1 / (2 * g * g))}.`, `Times c: ${num(1 / (2 * g * g))} × 3 × 10⁸ = ${num(value)} m/s${small ? `, or ${plain(value)} cm/s` : ""}.`],
-          sense: `Out of 300,000 km/s that is next to nothing. More energy can only eat into this rest.`,
+          typed: { unit, hint: "The factor is the total energy divided by m c². Then 1 − v² = 1/factor², and 1 − v is half of that." },
+          solution: [`The factor 1/√(1 − v²) is the total energy in units of m c²: ${num(E)} / ${m} = ${num(g, 4)}.`, `Flip it over and square it: 1 − v² = 1/${num(g, 4)}² = ${num(1 / (g * g))}.`, `Just below 1, squaring a number doubles its gap to 1. For example, 0.999² is 0.998. So 1 − v is half of what we just found, ${num(1 / (2 * g * g))}.`, `Multiply by c: ${num(1 / (2 * g * g))} × 3 × 10⁸ = ${num(value)} m/s${small ? `, or ${plain(value)} cm/s` : ""}.`],
+          sense: `Out of 300,000 km/s that's next to nothing, and it's all that's left to gain, however much energy you add.`,
           proof: () => { const p = Math.sqrt(g * g - 1); return (C / (g * (g + p))) * f; },
         };
       }
       const [lo, mid, hi] = r.pick([[0, 0.6, 0.8], [0, 0.5, 0.8], [0, 0.6, 0.96], [0, 0.8, 0.96], [0, 0.5, 0.9], [0, 0.4, 0.8], [0, 0.6, 0.9], [0.6, 0.8, 0.96], [0, 0.8, 0.98], [0.5, 0.7, 0.9], [0.8, 0.9, 0.99], [0.6, 0.9, 0.99]] as const), G = (v: number) => 1 / S(v), first = G(mid) - G(lo), second = G(hi) - G(mid), value = second / first, thing = r.pick(["probe", "proton", "electron", "bunch of protons"]);
       return {
-        question: `A machine brings ${an(thing)} from ${lo === 0 ? "rest" : lo} to ${mid} of light speed, and then from ${mid} to ${hi}. How many times as much energy does the second part take as the first?`,
-        right: { value, why: `The factor goes ${num(G(lo), 4)}, ${num(G(mid), 4)}, ${num(G(hi), 4)}. The steps are ${num(first, 4)} and ${num(second, 4)}, and ${num(second, 4)} / ${num(first, 4)} = ${num(value)}.` },
+        question: `A machine takes ${an(thing)} from ${lo === 0 ? "rest" : lo} to ${mid} of light speed, and then from ${mid} to ${hi}. How many times as much energy does the second part take as the first?`,
+        right: { value, why: `The factor goes from ${num(G(lo), 4)} to ${num(G(mid), 4)} to ${num(G(hi), 4)}. The steps are ${num(first, 4)} and ${num(second, 4)}, and ${num(second, 4)} / ${num(first, 4)} = ${num(value)}.` },
         wrong: [
-          { value: (hi * hi - mid * mid) / (mid * mid - lo * lo), why: "You compared the squares of the speeds, as in ½ m v². Near light speed that falls far short.", mistake: "speed-tells-all", work: [`${num(hi * hi - mid * mid, 4)} / ${num(mid * mid - lo * lo, 4)} = ${num((hi * hi - mid * mid) / (mid * mid - lo * lo))}`] },
-          { value: (hi - mid) / (mid - lo), why: "You compared the gains in speed. The same gain costs more and more, the closer to light speed.", mistake: "speed-tells-all", work: [`${num(hi - mid)} / ${num(mid - lo)} = ${num((hi - mid) / (mid - lo))}`] },
-          { value: G(hi) / G(mid), why: "You compared all the energy at the end of the two parts. What each part costs is the difference.", mistake: "rest-energy", work: [`${num(G(hi), 4)} / ${num(G(mid), 4)} = ${num(G(hi) / G(mid))}`] },
-          { value: first / second, why: "That is the first part compared with the second. It was asked the other way around.", mistake: "upside-down", work: [`${num(first, 4)} / ${num(second, 4)} = ${num(first / second)}`] },
+          { value: (hi * hi - mid * mid) / (mid * mid - lo * lo), why: "You compared the squares of the speeds, as in ½ m v². That isn't enough for speeds this high.", mistake: "speed-tells-all", work: [`${num(hi * hi - mid * mid, 4)} / ${num(mid * mid - lo * lo, 4)} = ${num((hi * hi - mid * mid) / (mid * mid - lo * lo))}`] },
+          { value: (hi - mid) / (mid - lo), why: "You compared the gains in speed. But the same gain costs more and more as you get closer to light speed.", mistake: "speed-tells-all", work: [`${num(hi - mid)} / ${num(mid - lo)} = ${num((hi - mid) / (mid - lo))}`] },
+          { value: G(hi) / G(mid), why: "You compared the total energies at the end of each part. What a part costs is the energy it adds.", mistake: "rest-energy", work: [`${num(G(hi), 4)} / ${num(G(mid), 4)} = ${num(G(hi) / G(mid))}`] },
+          { value: first / second, why: "That's the first part compared with the second. The question asks for the second compared with the first.", mistake: "upside-down", work: [`${num(first, 4)} / ${num(second, 4)} = ${num(first / second)}`] },
         ],
-        typed: { unit: "times", hint: "Work out all the energy in units of m c² at each of the three speeds. What does each part add?" },
+        typed: { unit: "times", hint: "Work out the total energy at each of the three speeds, in units of m c². How much does each part add?" },
         solution: [
-          `All the energy is m c² times 1/√(1 − v²). At ${lo === 0 ? "rest" : lo} the factor is ${num(G(lo), 4)}.`,
+          `The total energy is m c² times 1/√(1 − v²). At ${lo === 0 ? "rest" : lo} the factor is ${num(G(lo), 4)}.`,
           `At ${mid}: 1/√${num(1 - mid * mid, 4)} = ${num(G(mid), 4)}. The first part adds ${num(first, 4)} m c².`,
           `At ${hi}: 1/√${num(1 - hi * hi, 4)} = ${num(G(hi), 4)}. The second part adds ${num(second, 4)} m c².`,
-          `${num(second, 4)} / ${num(first, 4)} = ${num(value)} times as much.`,
+          `So the second part takes ${num(second, 4)} / ${num(first, 4)} = ${num(value)} times as much.`,
         ],
-        sense: `The speed grows by ${num(hi - mid)} in the second part and by ${num(mid - lo)} in the first. Close to light speed, speed is dear.`,
+        sense: `The speed goes up by ${num(hi - mid)} in the second part and by ${num(mid - lo)} in the first. Close to light speed, every bit of speed is expensive.`,
         proof: () => pushing(mid * G(mid), hi * G(hi)) / pushing(lo * G(lo), mid * G(mid)),
       };
     },
   },
   {
-    id: "heat-has-mass", name: "Energy inside has mass",
-    spot: "Something gets hotter, is wound up, charged, or crashes and sticks. How much mass does it have then?",
+    id: "heat-has-mass", name: "Energy inside a thing has mass",
+    spot: "Something gets hotter, gets wound up or charged, or crashes and sticks together. What's its mass then?",
     teach: [
-      "Take a closed box that is hard to push. Why is it hard? Because of everything that is in it. Put in a stone, and it gets harder. Now leave the stones out and let something race about inside, back and forth. It has energy, and this too makes the box harder to push. From outside you cannot tell the two apart. Both are called mass.",
-      "The exchange rate is c². One kilogram stands for 9 × 10¹⁶ joules. So a joule adds next to nothing, and nobody noticed for thousands of years. The charged battery of an electric car has a few millionths of a gram more than an empty one.",
-      "So when two things stick together, do not add their masses. Add their energies, all of them, the m c² at rest and the motion. If the lump stands still, that sum divided by c² is its mass.",
-      "If the lump is still moving, a part of the energy is its own flight. Then take out the momentum first, with squares: M² = E² − p², in units where c is 1.",
+      "Take a closed box that's hard to push. Why is it hard? Because of everything inside. Put in a stone, and it gets harder. Now take out the stone and let something race back and forth in there instead. It has energy, and that makes the box harder to push, too. From outside you can't tell the difference, and we call both of them mass.",
+      "The exchange rate is c². One kilogram stands for 9 × 10¹⁶ joules, so one joule adds almost nothing, and for thousands of years nobody noticed. When you charge the battery of an electric car, it gains a few millionths of a gram.",
+      "So when two things stick together, don't add their masses. Add their total energies, the m c² at rest and the kinetic energy too. If the lump ends up at rest, that sum divided by c² is its mass.",
+      "If the lump is still moving, part of the energy is its own motion. Then you have to take out the momentum first, using squares: M² = E² − p², in units where c is 1.",
     ],
     see: {
       demo: { module: "collision", params: { mass1: 2, mass2: 2, velocity1: 3, velocity2: -3, bounciness: 0 }, sliders: ["velocity1", "velocity2", "mass1", "mass2"] },
-      guess: "Two carts of 2 kg roll at each other at 3 m/s and stick. How much movement energy is there before the crash, and how much after it? And where has it gone?",
-      saw: "Before it is 18 J, and after it 0 J. The carts have become warmer by just these 18 J. So the pair has more mass than 4 kg: by 18 / (9 × 10¹⁶) = 2 × 10⁻¹⁶ kg. That is about as much as one very small bacterium.",
+      guess: "Two carts of 2 kg roll at each other at 3 m/s and stick together. How much kinetic energy is there before the crash, and how much after it? And where did it go?",
+      saw: "It's 18 J before and 0 J after. The carts got warmer by exactly those 18 J. So together they now have more mass than 4 kg, by 18 / (9 × 10¹⁶) = 2 × 10⁻¹⁶ kg. That's about as much as one very small bacterium.",
     },
     plan: [
-      "Write down the total energy before: for each piece its m c² times its factor 1/√(1 − v²).",
+      "Write down the total energy before. For each piece, that's its m c² times its factor 1/√(1 − v²).",
       "Write down the total momentum before, with signs. Is it zero?",
-      "If it is zero, the lump stands still, and M is the total energy divided by c².",
-      "If not, the lump flies on. Then M = √(E² − p²), with everything in kilograms.",
-      "What M has more than the pieces had at rest is the mass of the heat.",
+      "If it's zero, the lump is at rest, and M is the total energy divided by c².",
+      "If it isn't, the lump keeps moving. Then M = √(E² − p²), with everything in kilograms.",
+      "Whatever M has beyond the masses of the pieces at rest is the mass of the heat.",
     ],
     say: {
-      ask: "Does a hot potato really have more mass than the same potato cold?",
-      points: ["Yes, by the heat divided by c²", "Mass is all the energy a thing has while it sits still", "c² is so large that no scale can show it", "In nuclei and in the Sun the same effect is large enough to be weighed"],
-      model: "Yes. Mass is all the energy that a thing has when it sits still, and the heat is a part of that. So the hot potato is a little harder to push, and it is pulled a little harder by the Earth. But you have to divide the heat by c², which is 9 with sixteen zeros. What comes out is about two millionths of a millionth of the potato, and no scale can show that. In atomic nuclei the energies are so large that one can weigh the difference.",
+      ask: "Does a hot potato really have more mass than the same potato when it's cold?",
+      points: ["Yes, by the heat divided by c²", "Mass is all the energy a thing has when it's at rest", "c² is so large that no scale can show the difference", "In nuclei and in the Sun the same effect is big enough to measure"],
+      model: "Yes. Mass is all the energy a thing has when it's at rest, and heat is part of that. So the hot potato is a little harder to push, and the Earth pulls on it a little harder. But you have to divide the heat by c², which is 9 with sixteen zeros. What you get is about two millionths of a millionth of the potato, and no scale can show that. In atomic nuclei the energies are so large that people can measure the difference.",
     },
     step: "What was added?",
-    before: { lesson: "conservation-of-energy", what: "energy changes its form, and the total stays the same" },
+    before: { lesson: "conservation-of-energy", what: "energy changes form, and the total stays the same" },
     make: (r, level): Made | null => {
       if (level === 1) {
         if (r.chance(0.3)) {
           const n = r.pick([1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50]), what = r.pick(["the water of a swimming pool", "a large tank of water", "ten tonnes of iron", "the batteries of an electric ferry", "the storage batteries of a wind farm"]);
           return {
-            question: `How much energy must go into ${what} so that ${/batteries/.test(what) ? "their" : "its"} mass grows by ${n} millionths of a gram? Give it in units of 10⁷ J. One millionth of a gram is 10⁻⁹ kg.`,
+            question: `How much energy must go into ${what} so that ${/batteries/.test(what) ? "their" : "its"} mass grows by ${n} millionths of a gram? Answer in units of 10⁷ J. One millionth of a gram is 10⁻⁹ kg.`,
             right: { value: 9 * n, why: `${n} × 10⁻⁹ kg × 9 × 10¹⁶ = ${num(9 * n)} × 10⁷ J.` },
             wrong: [
-              { value: n * 0.3 / 1e7, why: "You used c and not c². The square makes it 300 million times larger.", mistake: "power-left-out", work: [`${n} × 10⁻⁹ × 3 × 10⁸ = ${num(0.3 * n)} J`] },
-              { value: 9 * n * 1000, why: "The millionths of a gram went in as if they were millionths of a kilogram.", mistake: "lost-units", work: [`${n} × 10⁻⁶ × 9 × 10¹⁶ = ${num(9 * n)} × 10¹⁰ J`] },
-              { value: 4.5 * n, why: "The ½ belongs to ½ m v². In E = m c² there is none.", mistake: "speed-tells-all", work: [`½ × ${n} × 10⁻⁹ × 9 × 10¹⁶ = ${num(4.5 * n)} × 10⁷ J`] },
+              { value: n * 0.3 / 1e7, why: "You used c instead of c². The square makes it 300 million times larger.", mistake: "power-left-out", work: [`${n} × 10⁻⁹ × 3 × 10⁸ = ${num(0.3 * n)} J`] },
+              { value: 9 * n * 1000, why: "You put in the millionths of a gram as if they were millionths of a kilogram.", mistake: "lost-units", work: [`${n} × 10⁻⁶ × 9 × 10¹⁶ = ${num(9 * n)} × 10¹⁰ J`] },
+              { value: 4.5 * n, why: "The ½ comes from ½ m v². There isn't one in E = m c².", mistake: "speed-tells-all", work: [`½ × ${n} × 10⁻⁹ × 9 × 10¹⁶ = ${num(4.5 * n)} × 10⁷ J`] },
             ],
             typed: { unit: "× 10⁷ J", hint: "Energy = extra mass × c², with c² = 9 × 10¹⁶." },
             solution: [`The extra mass is ${n} × 10⁻⁹ kg.`, `Each kilogram stands for c² = 9 × 10¹⁶ joules. So the energy is ${n} × 10⁻⁹ × 9 × 10¹⁶ = ${num(9 * n)} × 10⁷ J.`],
-            sense: `That is about what ${num((90 * n) / 32, 2)} liters of gasoline give. A lot of energy for a mass that nobody can feel.`,
+            sense: `You'd get about that much from ${num((90 * n) / 32, 2)} liters of gasoline. That's a lot of energy for a mass nobody could ever feel.`,
             proof: () => solve((e) => (e * 1e7) / 8.988e16 - n * 1e-9, 0, 1e4),
           };
         }
@@ -1225,23 +1225,23 @@ const ideas: Idea[] = [
         const [gain, loss, base, unit, kg] = r.pick([
           ["The battery of an electric car is charged with", "The battery of an electric car gives off", 1.44e8, "millionths of a gram", 1e-9],
           ["A tank of water is heated and takes in", "A tank of hot water cools and gives off", 3.6e7, "millionths of a gram", 1e-9],
-          ["The water of a swimming pool is warmed up and takes in", "The water of a swimming pool cools and gives off", 9e8, "millionths of a gram", 1e-9],
+          ["The water in a swimming pool warms up and takes in", "The water in a swimming pool cools and gives off", 9e8, "millionths of a gram", 1e-9],
           ["A block of steel is heated until it glows and takes in", "A glowing block of steel cools and gives off", 2.7e8, "millionths of a gram", 1e-9],
           ["A kettle of water is heated and takes in", "A kettle of boiling water cools and gives off", 3.6e5, "billionths of a gram", 1e-12],
           ["The battery of a laptop is charged with", "The battery of a laptop gives off", 1.8e5, "billionths of a gram", 1e-12],
-          ["The water of a lake is warmed by the summer and takes in", "The water of a lake cools in the fall and gives off", 1.8e14, "grams", 1e-3],
+          ["The water in a lake warms up over the summer and takes in", "The water in a lake cools in the fall and gives off", 1.8e14, "grams", 1e-3],
         ] as const), E = base * k, value = E / C2 / kg;
         return {
-          question: `${back ? loss : gain} ${num(E)} J. By how much does its mass ${back ? "shrink" : "grow"}, in ${unit}? ${unit === "grams" ? "" : `One of them is ${num(kg)} kg.`}`.trim(),
+          question: `${back ? loss : gain} ${num(E)} J. By how much does its mass ${back ? "shrink" : "grow"}, in ${unit}? ${unit === "grams" ? "" : `One of those is ${num(kg)} kg.`}`.trim(),
           right: { value, why: `Mass is energy divided by c²: ${num(E)} / (9 × 10¹⁶) = ${num(E / C2)} kg.` },
           wrong: [
-            { value: 0, why: "It is true that nothing has come or gone that you could touch. But the energy inside counts as mass, and it has changed.", mistake: "mass-is-stuff", work: ["The same atoms, so the same mass"] },
-            { value: E / C / kg, why: "You divided by c. It must be divided by c², or everybody would notice it.", mistake: "power-left-out", work: [`${num(E)} / (3 × 10⁸) = ${num(E / C)} kg`] },
-            { value: value * 1000, why: "That is a thousand times too much. A gram is a thousandth of a kilogram, so watch the zeros.", mistake: "lost-units", work: [`${num(E / C2)} kg read as ${num(value * 1000)} ${unit}`] },
+            { value: 0, why: "It's true that the atoms are all still there. But the energy inside counts as mass too, and that has changed.", mistake: "mass-is-stuff", work: ["The same atoms, so the same mass"] },
+            { value: E / C / kg, why: "You divided by c, and it has to be c². Otherwise everybody would notice.", mistake: "power-left-out", work: [`${num(E)} / (3 × 10⁸) = ${num(E / C)} kg`] },
+            { value: value * 1000, why: "That's a thousand times too much. A gram is a thousandth of a kilogram, so watch the zeros.", mistake: "lost-units", work: [`${num(E / C2)} kg read as ${num(value * 1000)} ${unit}`] },
           ],
-          typed: { unit, hint: "The mass that goes with an energy is E/c², with c² = 9 × 10¹⁶. That gives kilograms." },
-          solution: [`Every energy inside a thing counts as mass: E/c².`, `${num(E)} / (9 × 10¹⁶) = ${num(E / C2)} kg.`, `${unit === "grams" ? "A gram" : `One of the ${unit}`} is ${num(kg)} kg, so that is ${num(value)} ${unit}.`],
-          sense: unit === "grams" ? "A whole lake, and only this much. That is how large c² is." : "No scale in the world shows such a difference on something so heavy. That is why nobody noticed before Einstein.",
+          typed: { unit, hint: "An energy E has a mass of E/c², with c² = 9 × 10¹⁶. That gives you kilograms." },
+          solution: [`Any energy inside a thing counts as mass, and the mass is E/c².`, `${num(E)} / (9 × 10¹⁶) = ${num(E / C2)} kg.`, `${unit === "grams" ? "A gram" : `Each of those ${unit}`} is ${num(kg)} kg, so that's ${num(value)} ${unit}.`],
+          sense: unit === "grams" ? "That's all, for a whole lake. It shows you how large c² is." : "No scale in the world could show a difference that small on something that heavy. That's why nobody noticed before Einstein.",
           // Let the energy come in as two flashes of light from opposite sides. For someone who drifts past, both slant a little, and their momentum to the side must turn up in the thing.
           proof: () => { const c = 2.998e8, drift = 1e-3, flash = E / 2 / c; return (2 * flash * Math.sin(Math.asin(drift))) / (drift * c) / kg; },
         };
@@ -1252,43 +1252,43 @@ const ideas: Idea[] = [
         if (kind === 3) {
           const j = r.pick([0.9, 1.8, 2.7, 3.6, 4.5, 7.2, 9, 18]), e = (j * 1e16) / C2, M = 2 * m + 2 * e;
           return {
-            question: `Two lumps of ${num(m)} kg each fly at each other from opposite sides, equally fast. Each of them has ${num(j)} × 10¹⁶ J of energy of motion. They stick, and nothing escapes. What is the mass of the lump, in kg?`,
-            right: { value: M, why: `Each energy of motion counts as ${num(j)} × 10¹⁶ / (9 × 10¹⁶) = ${num(e)} kg. Two of them come on top of ${num(2 * m)} kg.` },
+            question: `Two lumps of ${num(m)} kg each fly at each other from opposite sides, equally fast. Each one has a kinetic energy of ${num(j)} × 10¹⁶ J. They stick together, and nothing escapes. What is the mass of the lump, in kg?`,
+            right: { value: M, why: `Each lump's kinetic energy counts as ${num(j)} × 10¹⁶ / (9 × 10¹⁶) = ${num(e)} kg. Add that twice to the ${num(2 * m)} kg of clay.` },
             wrong: [
-              { value: 2 * m, why: "That is the clay alone. The motion has become heat, and heat has mass.", mistake: "mass-is-stuff", work: [`${num(m)} + ${num(m)} = ${num(2 * m)} kg`] },
-              { value: 2 * m + e, why: "You counted the motion of one lump. Both came flying.", mistake: "one-part-only", work: [`${num(2 * m)} + ${num(e)} = ${num(2 * m + e)} kg`] },
-              { value: 2 * e, why: "That is what the heat adds. The clay itself is still missing.", mistake: "stopped-early", work: [`2 × ${num(e)} = ${num(2 * e)} kg`] },
+              { value: 2 * m, why: "That's only the clay. The kinetic energy turned into heat, and heat has mass.", mistake: "mass-is-stuff", work: [`${num(m)} + ${num(m)} = ${num(2 * m)} kg`] },
+              { value: 2 * m + e, why: "You counted the kinetic energy of one lump. But both of them were moving.", mistake: "one-part-only", work: [`${num(2 * m)} + ${num(e)} = ${num(2 * m + e)} kg`] },
+              { value: 2 * e, why: "That's what the heat adds. You still need to add the clay itself.", mistake: "stopped-early", work: [`2 × ${num(e)} = ${num(2 * e)} kg`] },
             ],
-            typed: { unit: "kg", hint: "How many kilograms does the energy of one lump stand for? Then put everything together." },
-            solution: [`They come from opposite sides, equally fast, so the big lump stands still. All the motion has become heat.`, `One lump brings ${num(j)} × 10¹⁶ J, and that stands for ${num(j)} / 9 = ${num(e)} kg.`, `The clay has 2 × ${num(m)} = ${num(2 * m)} kg, and the heat 2 × ${num(e)} = ${num(2 * e)} kg.`, `Together ${num(M)} kg.`],
-            sense: `The heat would be ${num(2 * j)} × 10¹⁶ J. A large power plant needs ${num((2 * j * 1e16) / 3.15e16, 2)} years to make that much.`,
+            typed: { unit: "kg", hint: "How many kilograms does one lump's kinetic energy stand for? Then put everything together." },
+            solution: [`They come from opposite sides, equally fast, so the big lump is at rest. All the kinetic energy turned into heat.`, `One lump brings ${num(j)} × 10¹⁶ J of it, and that stands for ${num(j)} / 9 = ${num(e)} kg.`, `The clay is 2 × ${num(m)} = ${num(2 * m)} kg, and the heat is 2 × ${num(e)} = ${num(2 * e)} kg.`, `Together that's ${num(M)} kg.`],
+            sense: `That's ${num(2 * j)} × 10¹⁶ J of heat. A large power plant takes ${num((2 * j * 1e16) / 3.15e16, 2)} years to make that much.`,
             proof: () => { const f = 1 + e / m, u = Math.sqrt(1 - 1 / (f * f)); return 2 * Math.hypot(1, u * f) * m; },
           };
         }
         const n = kind === 1 ? 4 : 2, clay = n * m, M = clay * g, heat = M - clay, askHeat = kind === 2;
         const scene = n === 4 ? `Four lumps of ${num(m)} kg each fly toward one point, from the north, the south, the east and the west, each` : r.pick([`Two lumps of ${num(m)} kg each meet head-on, each`, `Two equal balls of putty, ${num(m)} kg each, crash into each other head-on, each`]);
         return {
-          question: `${scene} at ${v} of light speed. They stick together, and not even heat escapes. ${askHeat ? "How many kilograms of the big lump are heat?" : "What is the mass of the big lump, in kg?"}`,
-          right: { value: askHeat ? heat : M, why: askHeat ? `The big lump has ${num(clay)} / ${num(S(v), 4)} = ${num(M)} kg. The clay alone has ${num(clay)} kg, so the heat makes up ${num(heat)} kg.` : `Each lump counts for ${num(m)} / ${num(S(v), 4)} = ${num(m * g)} kg, and there are ${n}.` },
+          question: `${scene} at ${v} of light speed. They stick together, and nothing escapes, not even heat. ${askHeat ? "How many kilograms of the big lump are heat?" : "What is the mass of the big lump, in kg?"}`,
+          right: { value: askHeat ? heat : M, why: askHeat ? `The big lump is ${num(clay)} / ${num(S(v), 4)} = ${num(M)} kg. The clay alone is ${num(clay)} kg, so ${num(heat)} kg is heat.` : `Each lump counts for ${num(m)} / ${num(S(v), 4)} = ${num(m * g)} kg, and there are ${n} of them.` },
           wrong: askHeat ? [
-            { value: M, why: "That is the whole lump, clay and heat together.", mistake: "stopped-early", work: [`${num(clay)} / ${num(S(v), 4)} = ${num(M)} kg`] },
-            { value: heat / 2, why: "That is the heat from one lump. The other one brings just as much.", mistake: "one-part-only", work: [`${num(m * g, 5)} − ${num(m)} = ${num(heat / 2)} kg`] },
-            { value: m * v * v, why: "You took Newton's ½ m v² for each lump. At this speed there is much more energy in the motion.", mistake: "speed-tells-all", work: [`2 × ½ × ${num(m)} × ${v}² = ${num(m * v * v)} kg`] },
-            { value: clay * (g * g - 1), why: "You divided by 1 − v² and left out the root.", mistake: "power-left-out", work: [`${num(clay)} / ${num(1 - v * v, 4)} = ${num(clay * g * g, 5)}`, `${num(clay * g * g, 5)} − ${num(clay)} = ${num(clay * (g * g - 1))} kg`] },
+            { value: M, why: "That's the whole lump, clay and heat together.", mistake: "stopped-early", work: [`${num(clay)} / ${num(S(v), 4)} = ${num(M)} kg`] },
+            { value: heat / 2, why: "That's the heat from one lump. The other one brings just as much.", mistake: "one-part-only", work: [`${num(m * g, 5)} − ${num(m)} = ${num(heat / 2)} kg`] },
+            { value: m * v * v, why: "You used Newton's ½ m v² for each lump. The real kinetic energy is larger than that.", mistake: "speed-tells-all", work: [`2 × ½ × ${num(m)} × ${v}² = ${num(m * v * v)} kg`] },
+            { value: clay * (g * g - 1), why: "You divided by 1 − v² itself and left out the root.", mistake: "power-left-out", work: [`${num(clay)} / ${num(1 - v * v, 4)} = ${num(clay * g * g, 5)}`, `${num(clay * g * g, 5)} − ${num(clay)} = ${num(clay * (g * g - 1))} kg`] },
           ] : [
-            { value: clay, why: "You counted the clay. But the motion has become heat, and heat has mass.", mistake: "mass-is-stuff", work: [`${n} × ${num(m)} = ${num(clay)} kg`] },
-            { value: heat, why: `That is what the heat adds. The clay itself, ${num(clay)} kg, is still there.`, mistake: "stopped-early", work: [`${num(M, 5)} − ${num(clay)} = ${num(heat)} kg`] },
-            { value: clay * S(v), why: "You multiplied by the root. The energy of the motion comes on top, so the lump must have more than the pieces.", mistake: "upside-down", work: [`${num(clay)} × ${num(S(v), 4)} = ${num(clay * S(v))} kg`] },
-            { value: clay * g * g, why: "You divided by 1 − v² and left out the root.", mistake: "power-left-out", work: [`${num(clay)} / ${num(1 - v * v, 4)} = ${num(clay * g * g)} kg`] },
+            { value: clay, why: "You only counted the clay. But the kinetic energy turned into heat, and heat has mass.", mistake: "mass-is-stuff", work: [`${n} × ${num(m)} = ${num(clay)} kg`] },
+            { value: heat, why: `That's what the heat adds. The ${num(clay)} kg of clay is still there too.`, mistake: "stopped-early", work: [`${num(M, 5)} − ${num(clay)} = ${num(heat)} kg`] },
+            { value: clay * S(v), why: "You multiplied by the root. But the kinetic energy adds mass, so the lump has to have more than the pieces.", mistake: "upside-down", work: [`${num(clay)} × ${num(S(v), 4)} = ${num(clay * S(v))} kg`] },
+            { value: clay * g * g, why: "You divided by 1 − v² itself and left out the root.", mistake: "power-left-out", work: [`${num(clay)} / ${num(1 - v * v, 4)} = ${num(clay * g * g)} kg`] },
           ],
-          typed: { unit: "kg", hint: `Each lump counts for m/√(1 − v²)${askHeat ? ". What was clay from the beginning is no heat" : ""}.` },
+          typed: { unit: "kg", hint: `Each lump counts for m/√(1 − v²)${askHeat ? ". Then subtract the clay that was there from the start" : ""}.` },
           solution: [
-            `The momenta cancel, so the big lump stands still. Then its mass is all the energy, divided by c².`,
+            `The momenta cancel, so the big lump is at rest. That means its mass is the total energy divided by c².`,
             rootLine(v),
-            `Each lump brings ${num(m)} / ${num(S(v), 4)} = ${num(m * g, 4)} kg, motion included. ${n === 2 ? "Both" : "All four"} together: ${num(M, 4)} kg.`,
-            ...(askHeat ? [`The clay alone has ${num(clay)} kg. So ${num(M, 5)} − ${num(clay)} = ${num(heat)} kg are heat.`] : []),
+            `Each lump brings ${num(m)} / ${num(S(v), 4)} = ${num(m * g, 4)} kg, with its kinetic energy included. ${n === 2 ? "Both" : "All four"} together make ${num(M, 4)} kg.`,
+            ...(askHeat ? [`The clay alone is ${num(clay)} kg, so ${num(M, 5)} − ${num(clay)} = ${num(heat)} kg is heat.`] : []),
           ],
-          sense: askHeat ? "Once the lump has cooled down completely, just this much mass has gone away with the heat." : `It has ${num(heat)} kg more than the clay. When all the heat has leaked out, only the clay is left, ${num(clay)} kg.`,
+          sense: askHeat ? "Once the lump has cooled down completely, exactly this much mass has left with the heat." : `That's ${num(heat)} kg more than the clay. Once all the heat has leaked out, you're back to ${num(clay)} kg.`,
           // Drift past slowly and compare the sideways momentum before and after.
           proof: () => { const s = 1e-4, e = ours(s, 0, v, 1), across = e.y / e.t, whole = Math.hypot(s, across); return (n * m * s) / S(whole) / s - (askHeat ? clay : 0); },
         };
@@ -1297,23 +1297,23 @@ const ideas: Idea[] = [
       if (kind === 0) {
         const v = r.pick([0.5, 0.6, 0.8, 0.9, 0.96]), g = 1 / S(v), m1 = r.pick([1, 2, 3, 4, 5]), m2 = r.pick([1, 2, 3, 4, 6]), E = g * m1 + m2, p = g * m1 * v, M = Math.sqrt(E * E - p * p);
         return {
-          question: `A lump of ${m1} kg flies at ${v} of light speed into a lump of ${m2} kg that is at rest. They stick, and no heat escapes. What is the mass of the big lump, in kg? Mind that it flies on.`,
-          right: { value: M, why: `In units of kg the energy is ${num(E, 4)} and the momentum ${num(p, 4)}. So M = √(${num(E, 4)}² − ${num(p, 4)}²) = ${num(M)} kg.` },
+          question: `A lump of ${m1} kg flies at ${v} of light speed into a lump of ${m2} kg that is at rest. They stick together, and no heat escapes. What is the mass of the big lump, in kg? Remember that it keeps moving.`,
+          right: { value: M, why: `In kilograms, the energy is ${num(E, 4)} and the momentum is ${num(p, 4)}. So M = √(${num(E, 4)}² − ${num(p, 4)}²) = ${num(M)} kg.` },
           wrong: [
-            { value: E, why: "That is all the energy, divided by c². But the lump flies on, and a part of the energy is its flight. Take out the momentum.", mistake: "one-part-only", work: [`${num(g * m1, 4)} + ${m2} = ${num(E)} kg`] },
-            { value: m1 + m2, why: "You counted the clay alone. A part of the motion has become heat, and heat has mass.", mistake: "mass-is-stuff", work: [`${m1} + ${m2} = ${m1 + m2} kg`] },
-            { value: E - p, why: "You took the momentum off plainly. Energy and momentum go together with their squares.", mistake: "squares-not-sums", work: [`${num(E, 4)} − ${num(p, 4)} = ${num(E - p)} kg`] },
-            { value: E * E - p * p, why: "That is M². The root is still missing.", mistake: "power-left-out", work: [`${num(E, 4)}² − ${num(p, 4)}² = ${num(E * E - p * p)}`] },
+            { value: E, why: "That's the total energy divided by c². But the lump keeps moving, and part of the energy is that motion. So you have to take out the momentum.", mistake: "one-part-only", work: [`${num(g * m1, 4)} + ${m2} = ${num(E)} kg`] },
+            { value: m1 + m2, why: "You only counted the clay. Part of the kinetic energy turned into heat, and heat has mass.", mistake: "mass-is-stuff", work: [`${m1} + ${m2} = ${m1 + m2} kg`] },
+            { value: E - p, why: "You just subtracted the momentum. Energy and momentum have to be squared first.", mistake: "squares-not-sums", work: [`${num(E, 4)} − ${num(p, 4)} = ${num(E - p)} kg`] },
+            { value: E * E - p * p, why: "That's M². You still need to take the root.", mistake: "power-left-out", work: [`${num(E, 4)}² − ${num(p, 4)}² = ${num(E * E - p * p)}`] },
           ],
-          typed: { unit: "kg", hint: "Find the total energy and the total momentum first, with c = 1. Then E² = p² + M² for the big lump." },
+          typed: { unit: "kg", hint: "First find the total energy and the total momentum, with c = 1. Then use E² = p² + M² for the big lump." },
           solution: [
-            `Set c = 1 and count everything in kilograms. The factor of the fast lump is 1/${num(S(v), 4)} = ${num(g, 4)}.`,
-            `Energy: ${num(g, 4)} × ${m1} + ${m2} = ${num(E, 4)}. The lump at rest brings its ${m2} as well.`,
-            `Momentum: ${num(g, 4)} × ${m1} × ${v} = ${num(p, 4)}. Both stay the same in the crash.`,
+            `Set c = 1 and measure everything in kilograms. The factor of the fast lump is 1/${num(S(v), 4)} = ${num(g, 4)}.`,
+            `The energy is ${num(g, 4)} × ${m1} + ${m2} = ${num(E, 4)}, because the lump at rest brings its ${m2} too.`,
+            `The momentum is ${num(g, 4)} × ${m1} × ${v} = ${num(p, 4)}. Both stay the same in the crash.`,
             `For the big lump E² = p² + M². So M² = ${num(E * E, 4)} − ${num(p * p, 4)} = ${num(M * M, 4)}.`,
-            `M = ${num(M)} kg.`,
+            `So M = ${num(M)} kg.`,
           ],
-          sense: `More than the ${m1 + m2} kg of clay, because of the heat, and less than ${num(E)}, because the lump flies on.`,
+          sense: `It's more than the ${m1 + m2} kg of clay because of the heat, and less than ${num(E)} because the lump keeps moving.`,
           // Ride along with the big lump: there the momenta cancel, and all the energy is its mass.
           proof: () => { const at = (V: number) => { const a = add(v, -V); return { p: (m1 * a) / S(a) - (m2 * V) / S(V), e: m1 / S(a) + m2 / S(V) }; }; return at(solve((V) => at(V).p, 0, v)).e; },
         };
@@ -1321,46 +1321,46 @@ const ideas: Idea[] = [
       if (kind === 1) {
         const m = r.pick([1, 1.5, 2, 3, 4, 5]), f = r.pick([1.1, 1.2, 1.25, 1.4, 1.5, 1.6, 1.8, 2, 2.5]), M = 2 * m * f, v = Math.sqrt(1 - 1 / (f * f));
         return {
-          question: `Two lumps of ${num(m)} kg each flew at each other, equally fast, and stuck. The big lump stands still and has ${num(M)} kg, with all its heat inside. How fast did each one come, as a share of light speed?`,
-          right: { value: v, why: `Each lump counted for ${num(M / 2)} kg instead of ${num(m)}, so its factor was ${num(f)}. And v = √(1 − 1/${num(f)}²) = ${num(v)}.` },
+          question: `Two lumps of ${num(m)} kg each flew at each other, equally fast, and stuck together. The big lump is at rest and has a mass of ${num(M)} kg, with all its heat still inside. How fast was each lump going, as a fraction of light speed?`,
+          right: { value: v, why: `Each lump counted for ${num(M / 2)} kg instead of ${num(m)}, so its factor was ${num(f)}, and v = √(1 − 1/${num(f)}²) = ${num(v)}.` },
           wrong: [
-            { value: Math.sqrt(2 * (f - 1)), why: "You used ½ m v² for the energy of motion. That is the rule for slow things.", mistake: "speed-tells-all", work: [`½ v² = ${num(f - 1)}`, `v = ${num(Math.sqrt(2 * (f - 1)))}`] },
-            { value: 1 / f, why: "That is the root √(1 − v²). From it you still have to find v.", mistake: "stopped-early", work: [`${num(2 * m)} / ${num(M)} = ${num(1 / f)}`] },
-            { value: v * v, why: "That is v². The root is missing.", mistake: "power-left-out", work: [`1 − ${num(1 / f, 4)}² = ${num(v * v)}`] },
+            { value: Math.sqrt(2 * (f - 1)), why: "You used ½ m v² for the kinetic energy, and that only works for slow things.", mistake: "speed-tells-all", work: [`½ v² = ${num(f - 1)}`, `v = ${num(Math.sqrt(2 * (f - 1)))}`] },
+            { value: 1 / f, why: "That's the root √(1 − v²). You still need to get v from it.", mistake: "stopped-early", work: [`${num(2 * m)} / ${num(M)} = ${num(1 / f)}`] },
+            { value: v * v, why: "That's v². You still need to take the root.", mistake: "power-left-out", work: [`1 − ${num(1 / f, 4)}² = ${num(v * v)}`] },
           ],
-          typed: { unit: "of light speed", hint: "How many kilograms did each lump count for? Compare that with its mass at rest. This is its factor 1/√(1 − v²)." },
-          solution: [`The big lump stands still, so ${num(M)} kg is all the energy, and each lump brought half of it: ${num(M / 2)} kg.`, `At rest each has ${num(m)} kg. So its factor was ${num(M / 2)} / ${num(m)} = ${num(f)}.`, `1/√(1 − v²) = ${num(f)}, so 1 − v² = 1/${num(f)}² = ${num(1 / (f * f), 4)}.`, `v² = ${num(v * v, 4)}, and v = ${num(v)} of light speed.`],
-          sense: `${num(M - 2 * m)} kg of the ${num(M)} kg are heat. At usual speeds of a few hundred meters a second, no scale would find a difference.`,
+          typed: { unit: "of light speed", hint: "How many kilograms did each lump count for? Divide that by its mass at rest, and you have its factor 1/√(1 − v²)." },
+          solution: [`The big lump is at rest, so its ${num(M)} kg is the total energy, and each lump brought half of that, ${num(M / 2)} kg.`, `At rest each one has ${num(m)} kg, so its factor was ${num(M / 2)} / ${num(m)} = ${num(f)}.`, `1/√(1 − v²) = ${num(f)}, so 1 − v² = 1/${num(f)}² = ${num(1 / (f * f), 4)}.`, `v² = ${num(v * v, 4)}, and v = ${num(v)} of light speed.`],
+          sense: `Of the ${num(M)} kg, ${num(M - 2 * m)} kg is heat. At a few hundred meters a second, no scale could find the difference.`,
           proof: () => { const p = solve((q) => m * (1 + pushing(0, q, 600)) - M / 2, 0, 20); return p / Math.hypot(1, p); },
         };
       }
       const [v1, say1, m1, v2, say2, m2] = r.pick([[0.6, "0.6", 16, 0.8, "0.8", 9], [5 / 13, "5/13", 9, 0.6, "0.6", 5], [5 / 13, "5/13", 16, 0.8, "0.8", 5], [0.6, "0.6", 16, 12 / 13, "12/13", 5], [0.8, "0.8", 9, 12 / 13, "12/13", 5], [0.6, "0.6", 32, 0.96, "0.96", 7], [0.8, "0.8", 18, 0.96, "0.96", 7]] as const), k = r.pick([0.1, 0.2, 0.25, 0.5, 1]), turn = r.chance(0.5);
       const [va, sa, a, vb, sb, b] = turn ? [v2, say2, m2 * k, v1, say1, m1 * k] : [v1, say1, m1 * k, v2, say2, m2 * k], E = a / S(va) + b / S(vb), q = (a * va) / S(va) / b;
       if (r.chance(0.5)) return {
-        question: `A lump of ${num(a)} kg at ${sa} of light speed and a lump of ${num(b)} kg at ${sb} of light speed meet head-on and stick. The big lump stands still, and no heat escapes. How many kilograms of it are heat?`,
-        right: { value: E - a - b, why: `The two bring ${num(a / S(va), 4)} and ${num(b / S(vb), 4)} kg, together ${num(E, 4)}. The clay has ${num(a + b)}, so ${num(E - a - b)} kg are heat.` },
+        question: `A lump of ${num(a)} kg at ${sa} of light speed and a lump of ${num(b)} kg at ${sb} of light speed meet head-on and stick together. The big lump is at rest, and no heat escapes. How many kilograms of it are heat?`,
+        right: { value: E - a - b, why: `The two bring ${num(a / S(va), 4)} kg and ${num(b / S(vb), 4)} kg, which makes ${num(E, 4)} kg. The clay is ${num(a + b)} kg, so ${num(E - a - b)} kg is heat.` },
         wrong: [
-          { value: E, why: "That is the whole lump, clay and heat together.", mistake: "stopped-early", work: [`${num(a / S(va), 4)} + ${num(b / S(vb), 4)} = ${num(E)} kg`] },
-          { value: (a * va * va + b * vb * vb) / 2, why: "You used Newton's ½ m v² for the energy of motion.", mistake: "speed-tells-all", work: [`½ × ${num(a)} × ${num(va * va)} + ½ × ${num(b)} × ${num(vb * vb)} = ${num((a * va * va + b * vb * vb) / 2)} kg`] },
-          { value: a / S(va) - a, why: `That is the heat from the first lump. The second one brings some as well.`, mistake: "one-part-only", work: [`${num(a / S(va), 5)} − ${num(a)} = ${num(a / S(va) - a)} kg`] },
+          { value: E, why: "That's the whole lump, clay and heat together.", mistake: "stopped-early", work: [`${num(a / S(va), 4)} + ${num(b / S(vb), 4)} = ${num(E)} kg`] },
+          { value: (a * va * va + b * vb * vb) / 2, why: "You used Newton's ½ m v² for the kinetic energy, and that only works for slow things.", mistake: "speed-tells-all", work: [`½ × ${num(a)} × ${num(va * va)} + ½ × ${num(b)} × ${num(vb * vb)} = ${num((a * va * va + b * vb * vb) / 2)} kg`] },
+          { value: a / S(va) - a, why: `That's the heat from the first lump. The second one brings some too.`, mistake: "one-part-only", work: [`${num(a / S(va), 5)} − ${num(a)} = ${num(a / S(va) - a)} kg`] },
         ],
-        typed: { unit: "kg", hint: "Each lump counts for m/√(1 − v²). Add the two, and take away the clay." },
-        solution: [`The big lump stands still, so its mass is all the energy divided by c².`, `First lump: the root is ${num(S(va), 4)}, so it brings ${num(a)} / ${num(S(va), 4)} = ${num(a / S(va), 4)} kg.`, `Second lump: the root is ${num(S(vb), 4)}, so it brings ${num(b)} / ${num(S(vb), 4)} = ${num(b / S(vb), 4)} kg.`, `Together ${num(E, 4)} kg. The clay has ${num(a)} + ${num(b)} = ${num(a + b)} kg.`, `${num(E, 5)} − ${num(a + b, 5)} = ${num(E - a - b)} kg are heat.`],
-        sense: "The lighter one had to come faster, or the big lump would not stand still.",
+        typed: { unit: "kg", hint: "Each lump counts for m/√(1 − v²). Add the two and subtract the clay." },
+        solution: [`The big lump is at rest, so its mass is the total energy divided by c².`, `For the first lump the root is ${num(S(va), 4)}, so it brings ${num(a)} / ${num(S(va), 4)} = ${num(a / S(va), 4)} kg.`, `For the second lump the root is ${num(S(vb), 4)}, so it brings ${num(b)} / ${num(S(vb), 4)} = ${num(b / S(vb), 4)} kg.`, `Together that's ${num(E, 4)} kg. The clay is ${num(a)} + ${num(b)} = ${num(a + b)} kg.`, `${num(E, 5)} − ${num(a + b, 5)} = ${num(E - a - b)} kg is heat.`],
+        sense: "The lighter one had to be faster, or the big lump wouldn't have ended up at rest.",
         proof: () => a * pushing(0, va / S(va)) + b * pushing(0, vb / S(vb)),
       };
       return {
-        question: `A lump of ${num(a)} kg flies at ${sa} of light speed. A lump of ${num(b)} kg meets it head-on, they stick, and the big lump stands still. How fast did the second one come, as a share of light speed?`,
-        right: { value: vb, why: `Their momenta were equally large. The first has ${num(a * va / S(va), 4)}, so the second has v/√(1 − v²) = ${num(q, 4)}, and that makes v = ${num(vb)}.` },
+        question: `A lump of ${num(a)} kg flies at ${sa} of light speed. A lump of ${num(b)} kg meets it head-on, they stick together, and the big lump is at rest. How fast was the second one going, as a fraction of light speed?`,
+        right: { value: vb, why: `Their momenta had to be equally large. The first one's is ${num(a * va / S(va), 4)}, so for the second v/√(1 − v²) = ${num(q, 4)}, and v = ${num(vb)}.` },
         wrong: [
-          { value: (a * va) / b, why: `You used Newton's m v for the momentum${(a * va) / b > 1 ? ", and that leads past light speed" : ""}. Both need the factor 1/√(1 − v²).`, mistake: "speed-tells-all", work: [`${num(a)} × ${sa} / ${num(b)} = ${num((a * va) / b)}`] },
-          { value: q, why: "That is v/√(1 − v²) of the second lump. From it you still have to find v.", mistake: "stopped-early", work: [`${num(a * va / S(va), 4)} / ${num(b)} = ${num(q)}`] },
-          { value: va, why: "Equal speeds would do for equal lumps. Here the masses differ, and it is the momenta that must match.", mistake: "one-part-only", work: ["Both equally fast"] },
-          { value: (q * q) / (1 + q * q), why: "That is v². The root is missing.", mistake: "power-left-out", work: [`${num(q * q, 4)} / ${num(1 + q * q, 4)} = ${num((q * q) / (1 + q * q))}`] },
+          { value: (a * va) / b, why: `You used Newton's m v for the momentum${(a * va) / b > 1 ? ", and that comes out faster than light" : ""}. Both need the factor 1/√(1 − v²).`, mistake: "speed-tells-all", work: [`${num(a)} × ${sa} / ${num(b)} = ${num((a * va) / b)}`] },
+          { value: q, why: "That's v/√(1 − v²) for the second lump. You still need to get v from it.", mistake: "stopped-early", work: [`${num(a * va / S(va), 4)} / ${num(b)} = ${num(q)}`] },
+          { value: va, why: "That works for equal lumps. Here the masses are different, and it's the momenta that have to match.", mistake: "one-part-only", work: ["Both equally fast"] },
+          { value: (q * q) / (1 + q * q), why: "That's v². You still need to take the root.", mistake: "power-left-out", work: [`${num(q * q, 4)} / ${num(1 + q * q, 4)} = ${num((q * q) / (1 + q * q))}`] },
         ],
-        typed: { unit: "of light speed", hint: "The big lump stands still, so the two momenta were equally large. Each is m v/√(1 − v²)." },
-        solution: [`The big lump has no momentum. So the two had equal momenta, one from each side.`, `First: ${num(a)} × ${sa} / ${num(S(va), 4)} = ${num((a * va) / S(va), 4)}, with c = 1.`, `Second: ${num(b)} × v/√(1 − v²) must be the same, so v/√(1 − v²) = ${num(q, 4)}.`, `Square it and solve: v² = ${num(q * q, 4)} / (1 + ${num(q * q, 4)}) = ${num(vb * vb, 4)}, so v = ${num(vb)}.`],
-        sense: a > b ? "It is the lighter one, so it had to come faster. It did." : "It is the heavier one, so a smaller speed was enough.",
+        typed: { unit: "of light speed", hint: "The big lump is at rest, so the two momenta were equally large. Each one is m v/√(1 − v²)." },
+        solution: [`The big lump has no momentum, so the two momenta were equal and opposite.`, `The first one's momentum is ${num(a)} × ${sa} / ${num(S(va), 4)} = ${num((a * va) / S(va), 4)}, with c = 1.`, `The second one's is ${num(b)} × v/√(1 − v²), and it has to be the same. So v/√(1 − v²) = ${num(q, 4)}.`, `Square it and solve: v² = ${num(q * q, 4)} / (1 + ${num(q * q, 4)}) = ${num(vb * vb, 4)}, so v = ${num(vb)}.`],
+        sense: a > b ? "It's the lighter one, so it had to be faster, and it was." : "It's the heavier one, so it didn't have to be as fast.",
         // Whoever drifts slowly past sees the whole energy drift too. Try speeds until the pushes on both sides are equal.
         proof: () => { const push = (m: number, v: number) => { const n = 2000; let p = 0; for (let i = 0; i < n; i++) p += (v / n) / S(((i + 0.5) * v) / n) ** 3; return m * p; }; return solve((v) => push(b, v) - push(a, va), 0.01, 0.995); },
       };
@@ -1368,26 +1368,26 @@ const ideas: Idea[] = [
   },
   {
     id: "weigh-first", name: "Energy from missing mass",
-    spot: "Mass vanishes and energy comes out, in the Sun, in a power plant or when nuclei join or split. Or it is asked how many joules a mass stands for.",
+    spot: "Mass disappears and energy comes out, in the Sun, in a power plant, or when nuclei join or split. Or you're asked how many joules a mass stands for.",
     teach: [
-      "Think of a shop that takes only two kinds of money. Joules are the pennies, and kilograms are banknotes, each worth 9 × 10¹⁶ pennies. When a tiny scrap is torn from a banknote, a truckload of pennies comes out. That is why so little mass gives so much energy.",
-      "How do you find out what a reaction gives? Weigh everything that goes in. Weigh everything that comes out. What is missing has left as energy, and you multiply it by c². You need to know nothing about what went on inside.",
-      "Most of the mass stays. When hydrogen turns into helium, 7 grams of each kilogram are missing. When uranium splits, it is a little less than 1 gram. In burning it is so little that no scale finds it. Only matter and antimatter turn into light completely.",
+      "Think of a store that takes two kinds of money. Joules are the pennies, and kilograms are bills worth 9 × 10¹⁶ pennies each. Tear a tiny scrap off one of those bills and you can trade it for truckloads of pennies. That's why such a small mass gives so much energy.",
+      "So how do you find out what a reaction gives? Weigh everything that goes in, and weigh everything that comes out. Whatever is missing has left as energy, and you multiply it by c². You don't need to know anything about what went on inside.",
+      "Most of the mass stays. When hydrogen turns into helium, 7 grams of each kilogram go missing. When uranium splits, it's a little less than 1 gram. In burning it's so little that no scale could find it. Only matter and antimatter can turn into light completely.",
     ],
     plan: [
-      "What is asked: joules from a mass, or a mass from joules?",
-      "Which mass has vanished? Usually it is only a small share of the fuel.",
-      "Turn it into kilograms. A percent is one part in a hundred.",
-      "Multiply by c² = 9 × 10¹⁶. From energy to mass, divide by it.",
-      "Compare with something known: one gram gives 9 × 10¹³ J, a large power plant for a day.",
+      "Which way are you going, from a mass to joules or from joules to a mass?",
+      "Which mass disappeared? Usually it's only a small fraction of the fuel.",
+      "Turn it into kilograms, and remember that a percent is one part in a hundred.",
+      "Multiply by c² = 9 × 10¹⁶. To go from energy to mass, divide by it.",
+      "Compare it with something you know. One gram gives 9 × 10¹³ J, which is about a day of a large power plant.",
     ],
     say: {
-      ask: "Someone says: \"In the Sun, hydrogen burns.\" What would you put right?",
-      points: ["There is no fire, for nothing joins with oxygen", "Hydrogen nuclei join and make helium", "The helium has 0.7% less mass than the hydrogen", "The missing mass, times c², is the energy that shines"],
-      model: "It is no fire. A fire joins fuel with oxygen, and such a Sun would have gone out long before there were any people. In the Sun, nuclei of hydrogen join and become helium. If you weigh both, the helium has 0.7% less mass. That missing part has become light and heat, 9 times ten to the 16 joules for each kilogram. So the Sun gets lighter as it shines.",
+      ask: "Someone says, \"The Sun is burning hydrogen.\" How would you correct that?",
+      points: ["There's no fire, because nothing is combining with oxygen", "Hydrogen nuclei join and make helium", "The helium has 0.7% less mass than the hydrogen", "The missing mass, times c², is the energy that shines"],
+      model: "It isn't a fire. In a fire, fuel combines with oxygen, and a Sun like that would have gone out long before there were any people. In the Sun, hydrogen nuclei join and become helium. If you weigh both, the helium has 0.7% less mass. That missing part turned into light and heat, 9 times ten to the 16 joules for every kilogram that's missing. So the Sun gets lighter as it shines.",
     },
     step: "Weigh first, understand later",
-    before: { lesson: "conservation-of-energy", what: "how to do the bookkeeping of energy, before and after" },
+    before: { lesson: "conservation-of-energy", what: "how to keep track of energy, before and after" },
     make: (r, level): Made | null => {
       /** Another way: count electrons. Each of them weighs 9.109 × 10⁻³¹ kg and gives 0.511 MeV when it vanishes. */
       const byCounting = (kg: number) => (kg / 9.109e-31) * 0.511e6 * 1.602e-19;
@@ -1397,44 +1397,44 @@ const ideas: Idea[] = [
         if (r.chance(0.5)) {
           const [what, g] = r.pick([["a raisin", 1], ["a paper clip", 0.5], ["a grain of rice", 0.02], ["a coin", 5], ["a letter", 20], ["a grain of sugar", 0.0006], ["a pencil", 4], ["an egg", 60], ["a small key", 10], ["a drop of water", 0.05], ["a bar of chocolate", 100], ["a tennis ball", 58], ["a feather", 0.01], ["a cup of tea", 200], ["a match", 0.1], ["a sheet of paper", 5]] as const), kg = g / 1000, E = kg * C2, [front, p] = split(E);
           return {
-            question: `How much energy is in the mass of ${what}, ${num(g)} ${g === 1 ? "gram" : "grams"}? Give it in units of ${ten(p)} J.`,
+            question: `How much energy is in the mass of ${what}, which is ${num(g)} ${g === 1 ? "gram" : "grams"}? Answer in units of ${ten(p)} J.`,
             right: { value: front, why: `${num(kg)} kg × 9 × 10¹⁶ = ${num(E)} J.` },
             wrong: [
-              { value: front * 1000, why: "The grams went in as kilograms. That makes it a thousand times too much.", mistake: "lost-units", work: [`${num(g)} × 9 × 10¹⁶ = ${num(g * C2)} J`] },
-              { value: front / 2, why: "The ½ belongs to ½ m v². In E = m c² there is none.", mistake: "speed-tells-all", work: [`½ × ${num(kg)} × 9 × 10¹⁶ = ${num(E / 2)} J`] },
-              { value: (kg * C) / 10 ** p, why: "You multiplied by c and not by c². The square is what makes the number so huge.", mistake: "power-left-out", work: [`${num(kg)} × 3 × 10⁸ = ${num(kg * C)} J`] },
+              { value: front * 1000, why: "You put in the grams as if they were kilograms. That makes it a thousand times too much.", mistake: "lost-units", work: [`${num(g)} × 9 × 10¹⁶ = ${num(g * C2)} J`] },
+              { value: front / 2, why: "The ½ comes from ½ m v². There isn't one in E = m c².", mistake: "speed-tells-all", work: [`½ × ${num(kg)} × 9 × 10¹⁶ = ${num(E / 2)} J`] },
+              { value: (kg * C) / 10 ** p, why: "You multiplied by c instead of c². The square is what makes the number so huge.", mistake: "power-left-out", work: [`${num(kg)} × 3 × 10⁸ = ${num(kg * C)} J`] },
             ],
-            typed: { unit: `× ${ten(p)} J`, hint: "First the mass in kilograms. Then E = m c², with c² = 9 × 10¹⁶." },
-            solution: [`${num(g)} ${g === 1 ? "gram is" : "grams are"} ${num(kg)} kg.`, `E = m c² = ${num(kg)} × 9 × 10¹⁶ = ${num(E)} J.`, `In units of ${ten(p)} J that is ${num(front)}.`],
-            sense: E > 1.7e14 ? `A large power plant would run for ${num(E / 1e9 / 86400, 2)} days on it, if one could get it all out.` : E > 4e12 ? `A large power plant would run for ${num(E / 1e9 / 3600, 2)} hours on it, if one could get it all out.` : `That is as much as ${num(E / 3.2e7, 2)} liters of gasoline give. Yet nobody knows a practical way to get it out.`,
+            typed: { unit: `× ${ten(p)} J`, hint: "First turn the mass into kilograms. Then use E = m c², with c² = 9 × 10¹⁶." },
+            solution: [`${num(g)} ${g === 1 ? "gram is" : "grams are"} ${num(kg)} kg.`, `E = m c² = ${num(kg)} × 9 × 10¹⁶ = ${num(E)} J.`, `In units of ${ten(p)} J that's ${num(front)}.`],
+            sense: E > 1.7e14 ? `A large power plant would run for ${num(E / 1e9 / 86400, 2)} days on that, if you could get it all out.` : E > 4e12 ? `A large power plant would run for ${num(E / 1e9 / 3600, 2)} hours on that, if you could get it all out.` : `That's as much as you'd get from ${num(E / 3.2e7, 2)} liters of gasoline. But nobody knows a practical way to get it out.`,
             proof: () => byCounting(kg) / 10 ** p,
           };
         }
-        const [what, E, when] = r.pick([["A summer thunderstorm sets free", 9e14, "within an hour"], ["A village uses", 3.6e13, "in a year"], ["A small town uses", 5.4e14, "in a year"], ["A city uses", 1.8e16, "in a year"], ["A large power plant makes", 9e13, "in a day"], ["A wind farm makes", 2.7e15, "in a year"], ["A big ship burns up", 1.8e14, "on its way around the world"], ["A large volcano gives off", 9e17, "in one eruption"]] as const), k = r.pick([1, 0.5, 2, 1.5, 0.8, 1.2]), e = E * k, kg = e / C2, grams = kg * 1000;
+        const [what, E, when] = r.pick([["A summer thunderstorm releases", 9e14, "within an hour"], ["A village uses", 3.6e13, "in a year"], ["A small town uses", 5.4e14, "in a year"], ["A city uses", 1.8e16, "in a year"], ["A large power plant makes", 9e13, "in a day"], ["A wind farm makes", 2.7e15, "in a year"], ["A big ship uses", 1.8e14, "on its way around the world"], ["A large volcano gives off", 9e17, "in one eruption"]] as const), k = r.pick([1, 0.5, 2, 1.5, 0.8, 1.2]), e = E * k, kg = e / C2, grams = kg * 1000;
         return {
-          question: `${what} ${num(e)} J ${when}. How many grams of mass does this energy stand for?`,
-          right: { value: grams, why: `${num(e)} / (9 × 10¹⁶) = ${num(kg)} kg, and that is ${of(grams, "gram")}.` },
+          question: `${what} ${num(e)} J ${when}. How many grams of mass does that energy stand for?`,
+          right: { value: grams, why: `${num(e)} / (9 × 10¹⁶) = ${num(kg)} kg, and that's ${of(grams, "gram")}.` },
           wrong: [
-            { value: kg, why: "That is the number of kilograms. The question asks for grams.", mistake: "lost-units", work: [`${num(e)} / (9 × 10¹⁶) = ${num(kg)}`] },
-            { value: (e / C) * 1000, why: "You divided by c. It must be c², which is 300 million times larger.", mistake: "power-left-out", work: [`${num(e)} / (3 × 10⁸) = ${num(e / C)} kg`] },
-            { value: grams * 2, why: "The ½ of ½ m v² has slipped in. In E = m c² there is none.", mistake: "speed-tells-all", work: [`m = 2 E/c² = ${num(2 * kg)} kg`] },
+            { value: kg, why: "That's in kilograms, and the question asks for grams.", mistake: "lost-units", work: [`${num(e)} / (9 × 10¹⁶) = ${num(kg)}`] },
+            { value: (e / C) * 1000, why: "You divided by c. It has to be c², which is 300 million times larger.", mistake: "power-left-out", work: [`${num(e)} / (3 × 10⁸) = ${num(e / C)} kg`] },
+            { value: grams * 2, why: "The ½ from ½ m v² slipped in. There isn't one in E = m c².", mistake: "speed-tells-all", work: [`m = 2 E/c² = ${num(2 * kg)} kg`] },
           ],
-          typed: { unit: "grams", hint: "Energy divided by c² gives kilograms." },
-          solution: [`E = m c², so m = E/c².`, `${num(e)} / (9 × 10¹⁶) = ${num(kg)} kg.`, `One kilogram has 1,000 grams, so that is ${of(grams, "gram")}.`],
-          sense: "It looks like nothing at all. That is how large c² is.",
+          typed: { unit: "grams", hint: "Divide the energy by c² and you get kilograms. How many grams is that?" },
+          solution: [`E = m c², so m = E/c².`, `${num(e)} / (9 × 10¹⁶) = ${num(kg)} kg.`, `One kilogram is 1,000 grams, so that's ${of(grams, "gram")}.`],
+          sense: "It's amazing how little mass that is, and it shows you how large c² is.",
           proof: () => solve((x) => byCounting(x / 1000) - e, 0, 1e6),
         };
       }
       const REACTIONS = [
-        [[["a nucleus of deuterium", 1875.61], ["one of tritium", 2808.92]], [["a helium nucleus", 3727.38], ["a neutron", 939.57]], "This is the reaction that people try to use in fusion power plants."],
-        [[["a nucleus of deuterium", 1875.61], ["another one", 1875.61]], [["a nucleus of light helium", 2808.39], ["a neutron", 939.57]], "Deuterium is found in every glass of water, in about one of 6,000 hydrogen atoms."],
-        [[["a nucleus of deuterium", 1875.61], ["another one", 1875.61]], [["a tritium nucleus", 2808.92], ["a proton", 938.27]], "The same two nuclei can end in more than one way. The masses decide what each way gives."],
+        [[["a nucleus of deuterium", 1875.61], ["one of tritium", 2808.92]], [["a helium nucleus", 3727.38], ["a neutron", 939.57]], "This is the reaction people are trying to use for fusion power plants."],
+        [[["a nucleus of deuterium", 1875.61], ["another one", 1875.61]], [["a nucleus of light helium", 2808.39], ["a neutron", 939.57]], "There's deuterium in every glass of water. About one in 6,000 hydrogen atoms has a nucleus like that."],
+        [[["a nucleus of deuterium", 1875.61], ["another one", 1875.61]], [["a tritium nucleus", 2808.92], ["a proton", 938.27]], "The same two nuclei can also react in another way, and the masses tell you how much energy each way gives."],
         [[["a nucleus of deuterium", 1875.61], ["one of light helium", 2808.39]], [["a helium nucleus", 3727.38], ["a proton", 938.27]], "It gives more than almost any other reaction of light nuclei."],
-        [[["a proton", 938.27], ["a neutron", 939.57]], [["a nucleus of deuterium", 1875.61]], "Just this much energy, as light, can break deuterium apart again."],
+        [[["a proton", 938.27], ["a neutron", 939.57]], [["a nucleus of deuterium", 1875.61]], "Light with just a little more than this much energy can break the deuterium apart again."],
         [[["a proton", 938.27], ["a nucleus of deuterium", 1875.61]], [["a nucleus of light helium", 2808.39]], "This is one of the steps in the core of the Sun."],
-        [[["a proton", 938.27], ["a lithium nucleus", 6533.83]], [["a helium nucleus", 3727.38], ["another one", 3727.38]], "In 1932 this was the first reaction in which people measured both the missing mass and the energy. The two agreed."],
+        [[["a proton", 938.27], ["a lithium nucleus", 6533.83]], [["a helium nucleus", 3727.38], ["another one", 3727.38]], "In 1932 this was the first reaction where people measured both the missing mass and the energy, and the two agreed."],
         [[["a neutron", 939.57], ["a light lithium nucleus", 5601.52]], [["a helium nucleus", 3727.38], ["a tritium nucleus", 2808.92]], "This is how tritium can be made."],
-        [[["a nucleus of light helium", 2808.39], ["another one", 2808.39]], [["a helium nucleus", 3727.38], ["two protons with", 1876.54]], "It is the last step of what goes on in the core of the Sun."],
+        [[["a nucleus of light helium", 2808.39], ["another one", 2808.39]], [["a helium nucleus", 3727.38], ["two protons with", 1876.54]], "In the core of the Sun this is the last step on the way to helium."],
       ] as const;
       const list = (side: readonly (readonly [string, number])[]) => side.map(([name, m]) => `${name}${name.endsWith("with") ? "" : ","} ${num(m, 6)} MeV${name.endsWith("with") ? " together" : ""}`).join(", and ");
       const sum = (side: readonly (readonly [string, number])[]) => side.reduce((t, [, m]) => t + m, 0);
@@ -1444,33 +1444,33 @@ const ideas: Idea[] = [
         if (kind === 0) {
           const [fuel, turn, into, share, text, g] = r.pick([["hydrogen", "turn", " into helium", 0.007, "0.7%", [1, 2, 5, 10, 50, 100, 1000]], ["uranium", "split", "", 0.0009, "0.09%", [1, 5, 10, 100, 500, 1000, 2000]], ["heavy hydrogen", "turn", " into helium and neutrons", 0.0038, "0.38%", [1, 2, 5, 10, 20, 100, 500]]] as const), grams = r.pick(g), kg = grams / 1000, lost = kg * share, E = lost * C2, [front, p] = split(E);
           return {
-            question: `${num(grams)} ${grams === 1 ? "gram" : "grams"} of ${fuel} ${turn}${grams === 1 ? "s" : ""}${into}. About ${text} of the mass is missing afterward. How much energy comes out, in units of ${ten(p)} J?`,
-            right: { value: front, why: `${text} of ${num(kg)} kg is ${num(lost)} kg. Times 9 × 10¹⁶ that is ${num(E)} J.` },
+            question: `${num(grams)} ${grams === 1 ? "gram" : "grams"} of ${fuel} ${turn}${grams === 1 ? "s" : ""}${into}. Afterward, about ${text} of the mass is missing. How much energy comes out, in units of ${ten(p)} J?`,
+            right: { value: front, why: `${text} of ${num(kg)} kg is ${num(lost)} kg. Multiply by 9 × 10¹⁶ and you get ${num(E)} J.` },
             wrong: [
-              { value: (kg * C2) / 10 ** p, why: "You turned the whole fuel into energy. Nearly all of it is still there afterward, as another kind of nucleus.", mistake: "one-part-only", work: [`${num(kg)} × 9 × 10¹⁶ = ${num(kg * C2)} J`] },
+              { value: (kg * C2) / 10 ** p, why: "You turned all of the fuel into energy. But nearly all of its mass is still there afterward, in other nuclei.", mistake: "one-part-only", work: [`${num(kg)} × 9 × 10¹⁶ = ${num(kg * C2)} J`] },
               { value: front * 100, why: `${text} is ${num(share)}, not ${num(share * 100)}. A percent is one part in a hundred.`, mistake: "lost-units", work: [`${num(kg)} × ${num(share * 100)} × 9 × 10¹⁶ = ${num(E * 100)} J`] },
-              { value: front * 1000, why: "The grams went in as kilograms.", mistake: "lost-units", work: [`${num(grams)} × ${num(share)} × 9 × 10¹⁶ = ${num(E * 1000)} J`] },
-              { value: (kg * (1 - share) * C2) / 10 ** p, why: "That is the part that stays. Only the missing part has become energy.", mistake: "one-part-only", work: [`${num(kg * (1 - share), 4)} × 9 × 10¹⁶ J`] },
+              { value: front * 1000, why: "You put in the grams as if they were kilograms.", mistake: "lost-units", work: [`${num(grams)} × ${num(share)} × 9 × 10¹⁶ = ${num(E * 1000)} J`] },
+              { value: (kg * (1 - share) * C2) / 10 ** p, why: "That's the part that stays. Only the missing part turned into energy.", mistake: "one-part-only", work: [`${num(kg * (1 - share), 4)} × 9 × 10¹⁶ J`] },
             ],
-            typed: { unit: `× ${ten(p)} J`, hint: "How many kilograms are missing? Only these count, times c²." },
-            solution: [`Only the missing mass becomes energy. ${text} means ${num(share)} of the whole.`, `${num(grams)} ${grams === 1 ? "gram is" : "grams are"} ${num(kg)} kg, and ${num(kg)} × ${num(share)} = ${num(lost)} kg are missing.`, `E = ${num(lost)} × 9 × 10¹⁶ = ${num(E)} J.`],
-            sense: `To get as much from coal, one would have to burn ${num(E / 3e10, 2)} tonnes of it.`,
+            typed: { unit: `× ${ten(p)} J`, hint: "How many kilograms are missing? Multiply only those by c²." },
+            solution: [`Only the missing mass turns into energy. As a fraction, ${text} is ${num(share)}.`, `${num(grams)} ${grams === 1 ? "gram is" : "grams are"} ${num(kg)} kg, so ${num(kg)} × ${num(share)} = ${num(lost)} kg is missing.`, `E = ${num(lost)} × 9 × 10¹⁶ = ${num(E)} J.`],
+            sense: `To get that much from coal, you'd have to burn ${num(E / 3e10, 2)} tonnes of it.`,
             proof: () => (byCounting(kg) - byCounting(kg * (1 - share))) / 10 ** p,
           };
         }
         if (kind === 1) {
           const g = r.pick([0.1, 0.2, 0.5, 1, 1.5, 2, 3, 4, 5, 8, 10]), [fuel, per] = r.pick([["coal", 3e7], ["dry wood", 1.5e7], ["natural gas", 5e7], ["fuel oil", 4.2e7]] as const), E = (g / 1000) * C2, tonnes = E / per / 1000;
           return {
-            question: `One kilogram of ${fuel} gives ${num(per)} J when it burns. How many tonnes of it give as much energy as ${num(g)} ${g === 1 ? "gram" : "grams"} of matter, if all its mass could be set free?`,
-            right: { value: tonnes, why: `The mass gives ${num(g / 1000)} × 9 × 10¹⁶ = ${num(E)} J. Divided by ${num(per)} J for each kilogram, that is ${num(E / per)} kg.` },
+            question: `One kilogram of ${fuel} gives ${num(per)} J when it burns. How many tonnes of it would give as much energy as ${num(g)} ${g === 1 ? "gram" : "grams"} of matter, if all of that mass could be turned into energy?`,
+            right: { value: tonnes, why: `The mass gives ${num(g / 1000)} × 9 × 10¹⁶ = ${num(E)} J. Divide that by ${num(per)} J for each kilogram of fuel, and you get ${num(E / per)} kg.` },
             wrong: [
-              { value: E / per, why: "That is in kilograms. A tonne is 1,000 of them.", mistake: "lost-units", work: [`${num(E)} / (${num(per)}) = ${num(E / per)}`] },
-              { value: tonnes / 2, why: "The ½ belongs to ½ m v². In E = m c² there is none.", mistake: "speed-tells-all", work: [`½ × ${num(g / 1000)} × 9 × 10¹⁶ = ${num(E / 2)} J`] },
-              { value: ((g / 1000) * C) / per / 1000, why: "You used c and not c². Without the square, a gram of anything would give less than a spoonful of fuel.", mistake: "power-left-out", work: [`${num(g / 1000)} × 3 × 10⁸ = ${num((g / 1000) * C)} J`] },
+              { value: E / per, why: "That's in kilograms. A tonne is 1,000 of them.", mistake: "lost-units", work: [`${num(E)} / (${num(per)}) = ${num(E / per)}`] },
+              { value: tonnes / 2, why: "The ½ comes from ½ m v². There isn't one in E = m c².", mistake: "speed-tells-all", work: [`½ × ${num(g / 1000)} × 9 × 10¹⁶ = ${num(E / 2)} J`] },
+              { value: ((g / 1000) * C) / per / 1000, why: "You used c instead of c². Without the square, a gram of anything would only give about as much as a spoonful of fuel.", mistake: "power-left-out", work: [`${num(g / 1000)} × 3 × 10⁸ = ${num((g / 1000) * C)} J`] },
             ],
-            typed: { unit: "tonnes", hint: "First the energy of the vanished mass in joules. Then see how many kilograms of fuel that takes." },
-            solution: [`${num(g)} ${g === 1 ? "gram is" : "grams are"} ${num(g / 1000)} kg, so E = ${num(g / 1000)} × 9 × 10¹⁶ = ${num(E)} J.`, `Each kilogram of ${fuel} gives ${num(per)} J. So ${num(E)} / (${num(per)}) = ${num(E / per)} kg are needed.`, `That is ${num(tonnes)} tonnes.`],
-            sense: `A freight train carries about 3,000 tonnes. So here ${num(g)} ${g === 1 ? "gram stands" : "grams stand"} against ${tonnes < 2500 ? "a part of a train" : tonnes < 3600 ? "a whole train" : `${num(tonnes / 3000, 2)} trains`} full of ${fuel}.`,
+            typed: { unit: "tonnes", hint: "First find the energy of the mass in joules. Then see how many kilograms of fuel give that much." },
+            solution: [`${num(g)} ${g === 1 ? "gram is" : "grams are"} ${num(g / 1000)} kg, so E = ${num(g / 1000)} × 9 × 10¹⁶ = ${num(E)} J.`, `Each kilogram of ${fuel} gives ${num(per)} J. So you need ${num(E)} / (${num(per)}) = ${num(E / per)} kg.`, `That's ${num(tonnes)} tonnes.`],
+            sense: `A freight train carries about 3,000 tonnes. So ${num(g)} ${g === 1 ? "gram could replace" : "grams could replace"} ${tonnes < 2500 ? "part of a train" : tonnes < 3600 ? "a whole train" : `${num(tonnes / 3000, 2)} trains`} full of ${fuel}.`,
             proof: () => byCounting(g / 1000) / per / 1000,
           };
         }
@@ -1478,30 +1478,30 @@ const ideas: Idea[] = [
         if (each) {
           const value = (100 * Q) / inn;
           return {
-            question: `Physicists give the masses of nuclei as energies, m c² in MeV. Two particles meet and react: ${list(before)}. Out ${after.length > 1 ? "come" : "comes"} ${list(after)}. What percent of the mass has become energy?`,
-            right: { value, why: `Missing are ${num(inn, 6)} − ${num(out, 6)} = ${num(Q, 4)} MeV, and ${num(Q, 4)} / ${num(inn, 6)} is ${num(value)}%.` },
+            question: `Physicists give the masses of nuclei as energies, m c² in MeV. Two particles meet and react: ${list(before)}. Out ${after.length > 1 ? "come" : "comes"} ${list(after)}. What percent of the mass turned into energy?`,
+            right: { value, why: `What's missing is ${num(inn, 6)} − ${num(out, 6)} = ${num(Q, 4)} MeV, and ${num(Q, 4)} / ${num(inn, 6)} is ${num(value)}%.` },
             wrong: [
-              { value: Q, why: "That is the missing energy in MeV. Now compare it with what went in.", mistake: "stopped-early", work: [`${num(inn, 6)} − ${num(out, 6)} = ${num(Q)}`] },
-              { value: value / 100, why: "That is the share as a plain number. In percent it is 100 times as large.", mistake: "lost-units", work: [`${num(Q, 4)} / ${num(inn, 6)} = ${num(value / 100)}`] },
-              { value: 100 - value, why: "That is what stays. The missing part was asked for.", mistake: "one-part-only", work: [`${num(out, 6)} / ${num(inn, 6)} = ${num(100 - value)}%`] },
+              { value: Q, why: "That's the missing energy in MeV. You still need to compare it with what went in.", mistake: "stopped-early", work: [`${num(inn, 6)} − ${num(out, 6)} = ${num(Q)}`] },
+              { value: value / 100, why: "That's the plain fraction. In percent it's 100 times as large.", mistake: "lost-units", work: [`${num(Q, 4)} / ${num(inn, 6)} = ${num(value / 100)}`] },
+              { value: 100 - value, why: "That's the part that stays. The question asks for the part that's missing.", mistake: "one-part-only", work: [`${num(out, 6)} / ${num(inn, 6)} = ${num(100 - value)}%`] },
             ],
-            typed: { unit: "%", hint: "What is missing between before and after? Compare that with everything before." },
-            solution: [`Before: ${terms(before)} = ${num(inn, 6)} MeV.`, `After: ${after.length > 1 ? `${terms(after)} = ` : ""}${num(out, 6)} MeV.`, `Missing: ${num(Q, 4)} MeV. That share is ${num(Q, 4)} / ${num(inn, 6)} = ${num(value / 100)}, or ${num(value)}%.`],
-            sense: `It looks like little. Burning coal changes the mass by only about 3 parts in ten thousand million.`,
+            typed: { unit: "%", hint: "How much is missing afterward? Compare that with everything that went in." },
+            solution: [`Before: ${terms(before)} = ${num(inn, 6)} MeV.`, `After: ${after.length > 1 ? `${terms(after)} = ` : ""}${num(out, 6)} MeV.`, `So ${num(Q, 4)} MeV is missing. As a fraction that's ${num(Q, 4)} / ${num(inn, 6)} = ${num(value / 100)}, or ${num(value)}%.`],
+            sense: `That may not look like much. But when coal burns, the mass only changes by about 3 parts in ten billion.`,
             proof: () => { const kg = (x: number) => (x * 1.602e-13) / 8.988e16; return 100 * (1 - kg(out) / kg(inn)); },
           };
         }
         return {
-          question: `Physicists give the masses of nuclei as energies, m c² in MeV. Two particles meet and react: ${list(before)}. Out ${after.length > 1 ? "come" : "comes"} ${list(after)}. How much energy is set free, in MeV?`,
-          right: { value: Q, why: `Before ${num(inn, 6)}, after ${num(out, 6)}. The missing ${num(Q, 4)} MeV have become energy.` },
+          question: `Physicists give the masses of nuclei as energies, m c² in MeV. Two particles meet and react: ${list(before)}. Out ${after.length > 1 ? "come" : "comes"} ${list(after)}. How much energy is released, in MeV?`,
+          right: { value: Q, why: `It's ${num(inn, 6)} MeV before and ${num(out, 6)} MeV after. The missing ${num(Q, 4)} MeV is released.` },
           wrong: [
-            ...(after.length > 1 ? [{ value: inn - after[0][1], why: `You left out the second piece that comes out. Its mass is still there, so it has not become energy.`, mistake: "one-part-only", work: [`${num(inn, 6)} − ${num(after[0][1], 6)} = ${num(inn - after[0][1], 6)}`] }] : []),
-            { value: inn, why: "That is everything that went in. Most of it is still there afterward as mass.", mistake: "one-part-only", work: [`${terms(before)} = ${num(inn, 6)}`] },
-            { value: Q * 9, why: "You multiplied by c² once more. The masses are given as m c² already, in MeV.", mistake: "lost-units", work: [`${num(Q, 4)} × 9 = ${num(Q * 9)}`] },
+            ...(after.length > 1 ? [{ value: inn - after[0][1], why: `You left out the second piece that comes out. Its mass is still there, so it wasn't released.`, mistake: "one-part-only", work: [`${num(inn, 6)} − ${num(after[0][1], 6)} = ${num(inn - after[0][1], 6)}`] }] : []),
+            { value: inn, why: "That's everything that went in. Most of it is still there afterward as mass.", mistake: "one-part-only", work: [`${terms(before)} = ${num(inn, 6)}`] },
+            { value: Q * 9, why: "You multiplied by c² again. But these masses are already given as m c², in MeV.", mistake: "lost-units", work: [`${num(Q, 4)} × 9 = ${num(Q * 9)}`] },
           ],
-          typed: { unit: "MeV", hint: "Add up what goes in, add up what comes out, and compare." },
-          solution: [`Before: ${terms(before)} = ${num(inn, 6)} MeV.`, `After: ${after.length > 1 ? `${terms(after)} = ` : ""}${num(out, 6)} MeV.`, `The difference is ${num(inn, 6)} − ${num(out, 6)} = ${num(Q, 4)} MeV. It cannot vanish, so it goes into motion and light.`],
-          sense: `${note} An atom in a fire gives only a few millionths of an MeV.`,
+          typed: { unit: "MeV", hint: "Add up what goes in and what comes out, and compare the two." },
+          solution: [`Before: ${terms(before)} = ${num(inn, 6)} MeV.`, `After: ${after.length > 1 ? `${terms(after)} = ` : ""}${num(out, 6)} MeV.`, `The difference is ${num(inn, 6)} − ${num(out, 6)} = ${num(Q, 4)} MeV. It can't just disappear, so it comes out as motion and light.`],
+          sense: `${note} An atom in a fire only gives a few millionths of an MeV.`,
           // Weigh in kilograms, and let the electrons say how much energy a kilogram is.
           proof: () => { const kg = (x: number) => (x / 0.511) * 9.109e-31; return byCounting(kg(inn) - kg(out)) / 1.602e-13; },
         };
@@ -1510,67 +1510,67 @@ const ideas: Idea[] = [
       if (kind === 0) {
         const [star, P] = r.pick([["The Sun", 3.8], ["Sirius", 97], ["Tau Ceti", 1.9], ["Epsilon Eridani", 1.3], ["Altair", 41], ["Procyon", 27], ["Vega", 180], ["Alpha Centauri A", 5.8]] as const), lost = (P * 1e26) / C2 / 1e9, fuel = lost / 0.007, askFuel = r.chance(0.6);
         return {
-          question: `${star} shines with ${num(P)} × 10²⁶ joules every second. It turns hydrogen into helium, and 0.7% of the mass goes missing on the way. ${askFuel ? "How many million tonnes of hydrogen does it use up every second?" : "By how many million tonnes does it get lighter every second?"} A million tonnes is 10⁹ kg.`,
-          right: { value: askFuel ? fuel : lost, why: askFuel ? `The light carries off ${num(P)} × 10²⁶ / (9 × 10¹⁶) kg, which is ${num(lost)} million tonnes. That is 0.7% of the hydrogen: ${num(lost)} / 0.007 = ${num(fuel)}.` : `${num(P)} × 10²⁶ / (9 × 10¹⁶) = ${num(lost * 1e9)} kg, and that is ${num(lost)} million tonnes.` },
+          question: `${star} shines with ${num(P)} × 10²⁶ joules every second. It turns hydrogen into helium, and 0.7% of the mass goes missing. ${askFuel ? "How many million tonnes of hydrogen does it use up every second?" : "How many million tonnes lighter does it get every second?"} A million tonnes is 10⁹ kg.`,
+          right: { value: askFuel ? fuel : lost, why: askFuel ? `The light carries off ${num(P)} × 10²⁶ / (9 × 10¹⁶) kg, which is ${num(lost)} million tonnes. That's 0.7% of the hydrogen, so it used ${num(lost)} / 0.007 = ${num(fuel)}.` : `${num(P)} × 10²⁶ / (9 × 10¹⁶) = ${num(lost * 1e9)} kg, and that's ${num(lost)} million tonnes.` },
           wrong: askFuel ? [
-            { value: lost, why: "That is the mass that has become light. It is only 0.7% of the hydrogen that was used.", mistake: "stopped-early", work: [`${num(P)} × 10²⁶ / (9 × 10¹⁶) = ${num(lost * 1e9)} kg`] },
-            { value: lost * 0.007, why: "You took 0.7% of the missing mass. It is the other way around: the missing mass is 0.7% of the fuel.", mistake: "upside-down", work: [`${num(lost)} × 0.007 = ${num(lost * 0.007)}`] },
-            { value: lost / 0.7, why: "0.7% is 0.007. You divided by 0.7.", mistake: "lost-units", work: [`${num(lost)} / 0.7 = ${num(lost / 0.7)}`] },
+            { value: lost, why: "That's the mass that turned into light. It's only 0.7% of the hydrogen that was used.", mistake: "stopped-early", work: [`${num(P)} × 10²⁶ / (9 × 10¹⁶) = ${num(lost * 1e9)} kg`] },
+            { value: lost * 0.007, why: "You took 0.7% of the missing mass. It's the other way around: the missing mass is 0.7% of the fuel.", mistake: "upside-down", work: [`${num(lost)} × 0.007 = ${num(lost * 0.007)}`] },
+            { value: lost / 0.7, why: "You divided by 0.7, but 0.7% is 0.007.", mistake: "lost-units", work: [`${num(lost)} / 0.7 = ${num(lost / 0.7)}`] },
           ] : [
-            { value: fuel, why: "That is the hydrogen that is used. Most of it stays in the star as helium.", mistake: "one-part-only", work: [`${num(lost)} / 0.007 = ${num(fuel)}`] },
-            { value: lost * 0.007, why: "The energy tells at once how much mass is gone. The 0.7% belongs to the question how much hydrogen that took.", mistake: "one-part-only", work: [`${num(lost)} × 0.007 = ${num(lost * 0.007)}`] },
-            { value: (P * 1e26) / C / 1e9, why: "You divided by c and not by c². Then the star would be gone in no time.", mistake: "power-left-out", work: [`${num(P)} × 10²⁶ / (3 × 10⁸) = ${num((P * 1e26) / C)} kg`] },
+            { value: fuel, why: "That's the hydrogen it uses. Most of that stays in the star as helium.", mistake: "one-part-only", work: [`${num(lost)} / 0.007 = ${num(fuel)}`] },
+            { value: lost * 0.007, why: "The energy already tells you how much mass is gone. You'd only need the 0.7% to find out how much hydrogen that took.", mistake: "one-part-only", work: [`${num(lost)} × 0.007 = ${num(lost * 0.007)}`] },
+            { value: (P * 1e26) / C / 1e9, why: "You divided by c instead of c². If that were right, the star would be gone in no time.", mistake: "power-left-out", work: [`${num(P)} × 10²⁶ / (3 × 10⁸) = ${num((P * 1e26) / C)} kg`] },
           ],
-          typed: { unit: "million tonnes", hint: askFuel ? "First the mass that goes off as light in a second. Of what is it 0.7%?" : "The light of one second, divided by c², is the mass that leaves." },
-          solution: [`In each second the star gives off ${num(P)} × 10²⁶ J. That energy stands for ${num(P)} × 10²⁶ / (9 × 10¹⁶) = ${num(lost * 1e9)} kg.`, `So it gets ${num(lost)} million tonnes lighter every second.`, askFuel ? `This is 0.7% of the hydrogen that takes part, so that was ${num(lost, 4)} / 0.007 = ${num(fuel)} million tonnes.` : `The hydrogen that takes part is much more, ${num(lost, 4)} / 0.007 = ${num(fuel)} million tonnes. Nearly all of it stays, as helium.`],
-          sense: "A star is so heavy that it can afford this for billions of years.",
+          typed: { unit: "million tonnes", hint: askFuel ? "First find the mass that leaves as light in a second. What is that 0.7% of?" : "Take the energy of one second's light and divide by c². That's the mass that leaves." },
+          solution: [`Every second the star gives off ${num(P)} × 10²⁶ J. That stands for ${num(P)} × 10²⁶ / (9 × 10¹⁶) = ${num(lost * 1e9)} kg.`, `So it gets ${num(lost)} million tonnes lighter every second.`, askFuel ? `That's 0.7% of the hydrogen that takes part, so the hydrogen is ${num(lost, 4)} / 0.007 = ${num(fuel)} million tonnes.` : `It uses much more hydrogen than that, ${num(lost, 4)} / 0.007 = ${num(fuel)} million tonnes. But nearly all of that stays, as helium.`],
+          sense: "A star has so much mass that it can keep this up for hundreds of millions of years, and many last for billions.",
           proof: () => { const used = solve((x) => byCounting(x * 1e9) - byCounting(x * 1e9 * 0.993) - P * 1e26, 0, 1e7); return askFuel ? used : used - 0.993 * used; },
         };
       }
       if (kind === 1) {
         const P = r.pick([0.5, 0.9, 1, 1.2, 1.4, 1.6]), part = r.pick([0.3, 0.33, 0.35, 0.36]), [span, T] = r.pick([["a year", 3.15e7], ["a month", 2.6e6], ["a week", 6.05e5]] as const), heat = (P * 1e9 * T) / part, grams = (heat / C2) * 1000;
         return {
-          question: `A nuclear power plant sends out ${num(P * 1e9)} joules of electric energy every second. Only ${num(part * 100)}% of the heat becomes electric energy. How many grams of mass vanish in its core in ${span}, which has ${num(T)} s?`,
-          right: { value: grams, why: `The core makes ${num(P * 1e9)} × ${num(T)} / ${part} = ${num(heat)} J of heat. Divided by 9 × 10¹⁶ that is ${num(grams / 1000)} kg.` },
+          question: `A nuclear power plant sends out ${num(P * 1e9)} joules of electric energy every second. Only ${num(part * 100)}% of its heat turns into electric energy. How many grams of mass disappear in its core in ${span}, which is ${num(T)} s?`,
+          right: { value: grams, why: `The core makes ${num(P * 1e9)} × ${num(T)} / ${part} = ${num(heat)} J of heat. Divide by 9 × 10¹⁶ and you get ${num(grams / 1000)} kg.` },
           wrong: [
-            { value: grams * part, why: `You left out the waste heat. For each joule that goes into the wires, the core has to make ${num(1 / part)}.`, mistake: "one-part-only", work: [`${num(P * 1e9)} × ${num(T)} / (9 × 10¹⁶) = ${num((grams * part) / 1000)} kg`] },
-            { value: grams / 1000, why: "That is in kilograms. Grams were asked for.", mistake: "lost-units", work: [`${num(heat)} / (9 × 10¹⁶) = ${num(grams / 1000)}`] },
-            { value: grams * part * part, why: `You multiplied by ${part}. The heat is more than the electric energy, so divide.`, mistake: "upside-down", work: [`${num(P * 1e9 * T)} × ${part} = ${num(P * 1e9 * T * part)} J`] },
+            { value: grams * part, why: `You left out the waste heat. For every joule that goes into the wires, the core has to make ${num(1 / part)} joules of heat.`, mistake: "one-part-only", work: [`${num(P * 1e9)} × ${num(T)} / (9 × 10¹⁶) = ${num((grams * part) / 1000)} kg`] },
+            { value: grams / 1000, why: "That's in kilograms, and the question asks for grams.", mistake: "lost-units", work: [`${num(heat)} / (9 × 10¹⁶) = ${num(grams / 1000)}`] },
+            { value: grams * part * part, why: `You multiplied by ${part}. There's more heat than electric energy, so divide.`, mistake: "upside-down", work: [`${num(P * 1e9 * T)} × ${part} = ${num(P * 1e9 * T * part)} J`] },
           ],
-          typed: { unit: "grams", hint: "How much electric energy in all? How much heat does that take? Then m = E/c²." },
-          solution: [`Electric energy in ${span}: ${num(P * 1e9)} × ${num(T)} = ${num(P * 1e9 * T)} J.`, `That is only ${num(part * 100)}% of the heat. So the core makes ${num(P * 1e9 * T, 4)} / ${part} = ${num(heat)} J.`, `m = ${num(heat, 4)} / (9 × 10¹⁶) = ${num(grams / 1000)} kg, or ${num(grams)} grams.`],
-          sense: `About a thousand times as much uranium has to split for that: roughly ${num(grams, 2)} kg. Nearly all of it is still there in the used fuel, as lighter atoms.`,
+          typed: { unit: "grams", hint: "How much electric energy is that altogether? How much heat does it take? Then use m = E/c²." },
+          solution: [`The electric energy in ${span} is ${num(P * 1e9)} × ${num(T)} = ${num(P * 1e9 * T)} J.`, `That's only ${num(part * 100)}% of the heat, so the core makes ${num(P * 1e9 * T, 4)} / ${part} = ${num(heat)} J.`, `m = ${num(heat, 4)} / (9 × 10¹⁶) = ${num(grams / 1000)} kg, or ${num(grams)} grams.`],
+          sense: `About a thousand times as much uranium has to split for that, roughly ${num(grams, 2)} kg. Nearly all of its mass is still there in the used fuel, as lighter atoms.`,
           proof: () => { let mass = 0; const n = 1000; for (let i = 0; i < n; i++) mass += solve((x) => part * byCounting(x) - (P * 1e9 * T) / n, 0, 100); return mass * 1000; },
         };
       }
       if (kind === 2) {
         const mg = r.pick([1, 2, 5, 10, 20, 50]), [what, P, unit, per] = r.pick([["a ship's engine of 3 × 10⁷ watts", 3e7, "hours", 3600], ["a town that uses 2 × 10⁷ watts", 2e7, "hours", 3600], ["a subway network that draws 10⁸ watts", 1e8, "minutes", 60], ["a fast train of 8 × 10⁶ watts", 8e6, "days", 86400]] as const), E = 2 * mg * 1e-6 * C2, value = E / P / per;
         return {
-          question: `${num(mg)} ${mg === 1 ? "milligram" : "milligrams"} of antimatter ${mg === 1 ? "meets" : "meet"} ordinary matter, and everything that can vanish does. For how many ${unit} could that energy run ${what}? A watt is one joule a second.`,
-          right: { value, why: `As much matter vanishes as antimatter, so 2 × ${num(mg)} mg. That is ${num(E)} J, and ${num(E)} / (${num(P)}) = ${num(E / P)} seconds.` },
+          question: `${num(mg)} ${mg === 1 ? "milligram" : "milligrams"} of antimatter ${mg === 1 ? "meets" : "meet"} ordinary matter, and all of it vanishes along with the matter it meets. For how many ${unit} could that energy run ${what}? A watt is one joule a second.`,
+          right: { value, why: `As much matter vanishes as antimatter, so that's 2 × ${num(mg)} mg. It gives ${num(E)} J, and ${num(E)} / (${num(P)}) = ${num(E / P)} seconds.` },
           wrong: [
-            { value: value / 2, why: "You counted the antimatter alone. Each piece of it takes an equal piece of ordinary matter with it.", mistake: "one-part-only", work: [`${num(mg)} × 10⁻⁶ × 9 × 10¹⁶ = ${num(E / 2)} J`] },
-            { value: E / P, why: `That is in seconds. The question asks for ${unit}.`, mistake: "lost-units", work: [`${num(E)} / (${num(P)}) = ${num(E / P)}`] },
+            { value: value / 2, why: "You only counted the antimatter. Every bit of it takes an equal amount of ordinary matter with it.", mistake: "one-part-only", work: [`${num(mg)} × 10⁻⁶ × 9 × 10¹⁶ = ${num(E / 2)} J`] },
+            { value: E / P, why: `That's in seconds, and the question asks for ${unit}.`, mistake: "lost-units", work: [`${num(E)} / (${num(P)}) = ${num(E / P)}`] },
             { value: value * 1000, why: "A milligram is a millionth of a kilogram, not a thousandth.", mistake: "lost-units", work: [`2 × ${num(mg)} × 10⁻³ × 9 × 10¹⁶ = ${num(E * 1000)} J`] },
           ],
-          typed: { unit, hint: "Who takes part when antimatter vanishes? A milligram is 10⁻⁶ kg." },
-          solution: [`Each antiparticle vanishes together with a particle of the same mass. So 2 × ${num(mg)} = ${num(2 * mg)} mg of mass are gone.`, `That is ${num(2 * mg)} × 10⁻⁶ kg, and E = ${num(2 * mg)} × 10⁻⁶ × 9 × 10¹⁶ = ${num(E)} J.`, `At ${num(P)} joules every second it lasts ${num(E)} / (${num(P)}) = ${num(E / P)} s.`, `In ${unit}: ${num(E / P, 4)} / ${num(per)} = ${num(value)}.`],
-          sense: "Do not hope for it as a fuel. To make antimatter takes far more energy than it gives back.",
+          typed: { unit, hint: "When antimatter vanishes, what vanishes along with it? A milligram is 10⁻⁶ kg." },
+          solution: [`Each antiparticle vanishes together with a particle of the same mass. So 2 × ${num(mg)} = ${num(2 * mg)} mg of mass is gone.`, `That's ${num(2 * mg)} × 10⁻⁶ kg, and E = ${num(2 * mg)} × 10⁻⁶ × 9 × 10¹⁶ = ${num(E)} J.`, `At ${num(P)} joules every second it lasts ${num(E)} / (${num(P)}) = ${num(E / P)} s.`, `In ${unit} that's ${num(E / P, 4)} / ${num(per)} = ${num(value)}.`],
+          sense: "Don't count on it as a fuel, though. Making antimatter takes far more energy than you get back.",
           proof: () => { const pairs = (mg * 1e-6) / 9.109e-31; return (pairs * 2 * 0.511e6 * 1.602e-19) / P / per; },
         };
       }
       const [before, after] = r.pick(REACTIONS), inn = sum(before), Q = inn - sum(after), share = Q / inn, grams = r.pick([1, 2, 5, 10, 50]), E = (share * grams * C2) / 1000, [front, p] = split(E);
       return {
-        question: `Two particles meet and react: ${list(before)}. Out ${after.length > 1 ? "come" : "comes"} ${list(after)}. The masses are given as m c². How much energy ${grams === 1 ? "does 1 gram" : `do ${num(grams)} grams`} of this fuel give, if all of it reacts? Answer in units of ${ten(p)} J.`,
-        right: { value: front, why: `Of ${num(inn, 6)} MeV ${num(Q, 4)} are missing, a share of ${num(share)}. Of ${num(grams / 1000)} kg that is ${num((share * grams) / 1000)} kg, and times 9 × 10¹⁶ it gives ${num(E)} J.` },
+        question: `Two particles meet and react: ${list(before)}. Out ${after.length > 1 ? "come" : "comes"} ${list(after)}. The masses are given as m c². How much energy ${grams === 1 ? "does 1 gram" : `do ${num(grams)} grams`} of this fuel give if all of it reacts? Answer in units of ${ten(p)} J.`,
+        right: { value: front, why: `Out of ${num(inn, 6)} MeV, ${num(Q, 4)} MeV is missing, which is a fraction of ${num(share)}. For ${num(grams / 1000)} kg that's ${num((share * grams) / 1000)} kg, and multiplying by 9 × 10¹⁶ gives ${num(E)} J.` },
         wrong: [
-          { value: ((grams / 1000) * C2) / 10 ** p, why: "That is the whole fuel turned into energy. Only the missing share becomes energy.", mistake: "one-part-only", work: [`${num(grams / 1000)} × 9 × 10¹⁶ = ${num((grams / 1000) * C2)} J`] },
-          { value: front * 1000, why: "The grams went in as kilograms.", mistake: "lost-units", work: [`${num(share)} × ${num(grams)} × 9 × 10¹⁶ = ${num(E * 1000)} J`] },
-          { value: front * 100, why: "You took the percent as a plain number.", mistake: "lost-units", work: [`The share is ${num(share * 100)}%, taken as ${num(share * 100)}`] },
+          { value: ((grams / 1000) * C2) / 10 ** p, why: "You turned all of the fuel into energy. Only the missing part turns into energy.", mistake: "one-part-only", work: [`${num(grams / 1000)} × 9 × 10¹⁶ = ${num((grams / 1000) * C2)} J`] },
+          { value: front * 1000, why: "You put in the grams as if they were kilograms.", mistake: "lost-units", work: [`${num(share)} × ${num(grams)} × 9 × 10¹⁶ = ${num(E * 1000)} J`] },
+          { value: front * 100, why: "You used the percent as if it were the plain fraction.", mistake: "lost-units", work: [`The missing part is ${num(share * 100)}%, used as ${num(share * 100)}`] },
         ],
-        typed: { unit: `× ${ten(p)} J`, hint: "Which share of the mass is missing after one reaction? The same share is missing of the whole fuel." },
-        solution: [`One reaction: before ${num(inn, 6)} MeV, after ${num(sum(after), 6)} MeV. Missing are ${num(Q, 4)} MeV.`, `As a share of the fuel: ${num(Q, 4)} / ${num(inn, 6)} = ${num(share, 4)}.`, `Every pair loses the same share, so of ${num(grams / 1000)} kg of fuel ${num((share * grams) / 1000)} kg are missing.`, `E = ${num((share * grams) / 1000)} × 9 × 10¹⁶ = ${num(E)} J.`],
-        sense: `That is as much as ${num(E / 3e10, 2)} tonnes of coal, from ${num(grams)} ${grams === 1 ? "gram" : "grams"}.`,
+        typed: { unit: `× ${ten(p)} J`, hint: "What fraction of the mass is missing after one reaction? The same fraction goes missing from all of the fuel." },
+        solution: [`In one reaction there's ${num(inn, 6)} MeV before and ${num(sum(after), 6)} MeV after, so ${num(Q, 4)} MeV is missing.`, `As a fraction of the fuel that's ${num(Q, 4)} / ${num(inn, 6)} = ${num(share, 4)}.`, `Every pair loses the same fraction, so ${num(grams / 1000)} kg of fuel loses ${num((share * grams) / 1000)} kg.`, `E = ${num((share * grams) / 1000)} × 9 × 10¹⁶ = ${num(E)} J.`],
+        sense: `That's as much as ${num(E / 3e10, 2)} tonnes of coal gives you, from ${num(grams)} ${grams === 1 ? "gram" : "grams"}.`,
         // Count the pairs of nuclei in the fuel, and let each of them give its share.
         proof: () => { const pair = (inn / 0.511) * 9.109e-31; return ((grams / 1000 / pair) * Q * 1.602e-13) / 10 ** p; },
       };
@@ -1578,47 +1578,47 @@ const ideas: Idea[] = [
   },
   {
     id: "one-line", name: "Energy, momentum and mass in one line",
-    spot: "A particle breaks up, two particles crash and make new ones, or something has no mass. Energies and masses are given in MeV or GeV.",
+    spot: "A particle breaks up, two particles crash and make new ones, or something has no mass. The energies and masses are given in MeV or GeV.",
     teach: [
-      "Draw a right triangle. One short side is what the particle has at rest, m c². The other short side is its momentum, p c. The long side is all its energy E. That is the whole of E² = (p c)² + (m c²)².",
-      "Lay the triangle down in your mind. With no momentum, the long side falls onto the mass: E = m c². With a huge momentum, the mass side is a tiny step at the end, and E is nearly p c. With no mass at all, both are the same line, and E = p c. The speed is p c divided by E, so it is always below 1, unless there is no mass.",
-      "For everything that breaks up or crashes there are two books, energy and momentum. Each must balance by itself. A thing at rest that breaks into two sends them off back to back with equal momentum. Equal twins then share the energy evenly. Unequal ones do not: the lighter one takes more of the motion.",
-      "When a crash is to make something heavy, only the energy that need not fly on is free for it. Head-on, with equal beams, that is everything. On a target at rest, most of it has to go on forward with the momentum.",
+      "Draw a right triangle. One short side is the energy the particle has at rest, m c². The other short side is its momentum times c, p c. The long side is its total energy E. That's all there is to E² = (p c)² + (m c²)².",
+      "Now change the shape of the triangle. With no momentum, the long side lies right on the mass side, so E = m c². With a huge momentum, the mass side hardly matters, and E is nearly p c. With no mass at all, the two are the same line, and E = p c. The speed is p c divided by E, so it's always below 1, unless there's no mass.",
+      "When something breaks up or crashes, energy and momentum are each conserved separately. If a thing at rest breaks in two, the pieces fly off back to back with equal momentum. If they're identical, they also share the energy evenly. If they aren't, the lighter one gets more of the kinetic energy.",
+      "If a crash is supposed to make something heavy, you can only use the energy that doesn't have to keep moving. With two equal beams head-on, that's all of it. With a target at rest, most of the energy has to keep going forward with the momentum.",
     ],
     see: {
       demo: { plot: "massshell" },
-      guess: "Set the mass to 3 and the momentum to 4. What will the energy be, and the speed? Then lower the mass to 0 at the same momentum. Does the particle get slower or faster?",
-      saw: "The energy is 5, as in a triangle with sides 3 and 4, and the speed is 4/5 = 0.8. With mass 0 the energy is 4, the same as the momentum, and the speed is 1. The less mass, the closer to light speed, and with none it is light speed itself.",
+      guess: "Set the mass to 3 and the momentum to 4. What will the energy be, and the speed? Then turn the mass down to 0 and leave the momentum alone. Does the particle get slower or faster?",
+      saw: "The energy is 5, just like in a triangle with sides 3 and 4, and the speed is 4/5 = 0.8. With mass 0 the energy is 4, the same as the momentum, and the speed is 1. The less mass there is, the closer it gets to light speed, and with no mass it's exactly there.",
     },
     plan: [
-      "Write down the energy before and the momentum before.",
-      "Write the same for afterward, with a letter for what you do not know. At rest before means equal and opposite momenta after.",
-      "Use E² = (p c)² + (m c²)² for each particle. It leads from any two of the three to the third.",
-      "Speed is p c divided by E. The energy of motion is E less m c².",
+      "Write down the energy and the momentum before.",
+      "Do the same for afterward, with a letter for whatever you don't know. If it was at rest before, the momenta afterward are equal and opposite.",
+      "Use E² = (p c)² + (m c²)² for each particle. If you know two of the three, it gives you the third.",
+      "The speed is p c divided by E. The kinetic energy is E minus m c².",
     ],
     say: {
-      ask: "How can a particle of light have momentum, if it has no mass?",
-      points: ["Momentum is not only mass times speed", "For everything, momentum is energy times speed, divided by c²", "Light has energy, so it has momentum, E/c", "Such a thing can only fly at c"],
-      model: "Mass times speed is only the rule for slow things. The rule that holds for everything says that momentum is energy times speed divided by c². Light has energy, and it flies at c, so its momentum is E divided by c. One can measure it: sunlight pushes a little on whatever it hits. A thing without mass has all its energy in its motion, and it can never be slower than light.",
+      ask: "How can a particle of light have momentum if it has no mass?",
+      points: ["Momentum isn't always mass times speed", "For everything, momentum is energy times speed, divided by c²", "Light has energy, so it has momentum, E/c", "A particle like that can only move at c"],
+      model: "Mass times speed is only the rule for slow things. The rule that works for everything says that momentum is energy times speed divided by c². Light has energy and it moves at c, so its momentum is E divided by c. You can even measure it, because sunlight pushes a little on whatever it hits. A particle without mass has nothing but the energy of its motion, and it can never go slower than light.",
     },
     step: "Two lines worth keeping",
-    before: { lesson: "momentum", what: "the total momentum stays the same in every crash and in every breakup" },
+    before: { lesson: "momentum", what: "the total momentum stays the same in every crash and every breakup" },
     make: (r, level): Made | null => {
       if (level === 1) {
         const kind = r.int(0, 4);
         if (kind === 4) {
-          const [who, shares, how] = r.pick([["A photon climbs away from a star that is small and very heavy, and loses", ["a tenth", "a fifth", "a quarter"], "of its energy on the way"], ["A photon from a far galaxy reaches us with", ["half", "a third", "a quarter", "a tenth"], "of the energy that it had at the start"], ["A photon bounces off an electron that was at rest, and keeps", ["half", "a third", "a quarter", "a tenth"], "of its energy"]] as const), f = r.pick<string>(shares);
-          const fast = "It is as fast as before, at the speed of light";
+          const [who, shares, how] = r.pick([["A photon climbs away from a small, very heavy star and loses", ["a tenth", "a fifth", "a quarter"], "of its energy on the way"], ["A photon from a distant galaxy reaches us with", ["half", "a third", "a quarter", "a tenth"], "of the energy it started with"], ["A photon bounces off an electron at rest and keeps", ["half", "a third", "a quarter", "a tenth"], "of its energy"]] as const), f = r.pick<string>(shares);
+          const fast = "It's as fast as before, at the speed of light";
           return {
-            question: `${who} ${f} ${how}. What about its speed?`,
-            right: { text: fast, value: fast, why: "Without mass E = p c, and the speed p c/E is 1 at every energy. What changes is the color." },
+            question: `${who} ${f} ${how}. What happens to its speed?`,
+            right: { text: fast, value: fast, why: "Without mass E = p c, and the speed p c/E is 1 at every energy. What changes is its color." },
             wrong: [
-              { text: "It is slower now, because it has less energy", value: "slower", why: "That is so for a ball. A photon has no mass, and then less energy only means a redder color.", mistake: "speed-tells-all", work: ["Less energy, less speed"] },
-              { text: "It is slower, by the root of what is left", value: "root", why: "That comes from ½ m v². There is no m here, and the rule does not hold for light.", mistake: "speed-tells-all", work: ["The energy goes with v², so v goes with the root"] },
-              { text: "It stands still, because it is used up", value: "still", why: "It has energy left, and a thing without mass can never stand still.", mistake: "energy-from-nothing" },
+              { text: "It's slower now, because it has less energy", value: "slower", why: "That's how it works for a ball. But a photon has no mass, so less energy only makes it redder.", mistake: "speed-tells-all", work: ["Less energy, less speed"] },
+              { text: "It's slower, by the root of what's left", value: "root", why: "That comes from ½ m v². A photon has no m, and that formula doesn't work for light.", mistake: "speed-tells-all", work: ["The energy goes with v², so v goes with the root"] },
+              { text: "It has stopped, because it's used up", value: "still", why: "It still has energy, and something without mass can never stop.", mistake: "energy-from-nothing" },
             ],
-            solution: ["A photon has no mass. So E² = (p c)² + 0, and E = p c.", "The speed of anything is p c/E in units of light speed. Here that is 1, whatever the energy is.", "With less energy its momentum is smaller and its color is redder. Its speed stays."],
-            sense: "In 2009 a flash of gamma rays reached us after seven billion years. Photons with a million times the energy of others came in within a second of them.",
+            solution: ["A photon has no mass. So E² = (p c)² + 0, and E = p c.", "The speed of anything is p c/E, as a fraction of light speed. Here that's 1, no matter what the energy is.", "With less energy it has less momentum and it's redder, but its speed stays the same."],
+            sense: "In 2009 a flash of gamma rays reached us after seven billion years. Some of its photons had a million times the energy of others, and they still came in within about a second of each other.",
             proof: () => (Math.abs(Math.hypot(0.5, 0) - 0.5) < 1e-12 && [1, 0.1, 0.3].every((E) => E / Math.hypot(E, 0) === 1) ? fast : "no"),
           };
         }
@@ -1626,74 +1626,74 @@ const ideas: Idea[] = [
         if (E > 1600) return null;
         const thing = r.pick(["A particle", "A piece of an atomic nucleus", "A particle from a crash", "A particle in a beam"]);
         if (kind === 0) return {
-          question: `${thing} has the rest energy m c² = ${num(rest)} MeV, and its momentum gives p c = ${num(pc)} MeV. How large is all of its energy, in MeV?`,
-          right: { value: E, why: `The two go together with their squares: √(${num(pc)}² + ${num(rest)}²) = ${num(E)} MeV.` },
+          question: `${thing} has a rest energy m c² of ${num(rest)} MeV, and its momentum gives p c = ${num(pc)} MeV. What is its total energy, in MeV?`,
+          right: { value: E, why: `The two are the short sides of a right triangle: √(${num(pc)}² + ${num(rest)}²) = ${num(E)} MeV.` },
           wrong: [
-            { value: rest + pc, why: "You added them plainly. They are the two short sides of a right triangle.", mistake: "squares-not-sums", work: [`${num(rest)} + ${num(pc)} = ${num(rest + pc)} MeV`] },
-            { value: E * E, why: "That is E². The root is still missing.", mistake: "power-left-out", work: [`${num(pc)}² + ${num(rest)}² = ${num(E * E)}`] },
-            { value: pc, why: "That would do for light, which has no mass. Here the rest energy belongs to it as well.", mistake: "rest-energy", work: [`E = p c = ${num(pc)} MeV`] },
+            { value: rest + pc, why: "You just added them. But they're the two short sides of a right triangle, so you have to use the squares.", mistake: "squares-not-sums", work: [`${num(rest)} + ${num(pc)} = ${num(rest + pc)} MeV`] },
+            { value: E * E, why: "That's E². You still need to take the root.", mistake: "power-left-out", work: [`${num(pc)}² + ${num(rest)}² = ${num(E * E)}`] },
+            { value: pc, why: "That works for light, which has no mass. This particle has rest energy too.", mistake: "rest-energy", work: [`E = p c = ${num(pc)} MeV`] },
           ],
           typed: { unit: "MeV", hint: "E² = (p c)² + (m c²)²." },
-          solution: [`E² = (p c)² + (m c²)² = ${num(pc * pc)} + ${num(rest * rest)} = ${num(E * E)}.`, `The root is ${num(E)} MeV.`],
-          sense: `More than ${num(Math.max(rest, pc))}, the longer of the two sides, and less than their sum.`,
+          solution: [`E² = (p c)² + (m c²)² = ${num(pc * pc)} + ${num(rest * rest)} = ${num(E * E)}.`, `Take the root, and E is ${num(E)} MeV.`],
+          sense: `It's more than ${num(Math.max(rest, pc))}, the longer of the two short sides, and less than their sum.`,
           proof: () => rest * (1 + pushing(0, pc / rest)),
         };
         if (kind === 1) return {
-          question: `${thing} has ${num(E)} MeV in all. Its rest energy m c² is ${num(rest)} MeV. How large is its momentum? Give p c in MeV.`,
+          question: `${thing} has a total energy of ${num(E)} MeV. Its rest energy m c² is ${num(rest)} MeV. What is its momentum? Give p c in MeV.`,
           right: { value: pc, why: `(p c)² = ${num(E)}² − ${num(rest)}² = ${num(pc * pc)}, and the root is ${num(pc)}.` },
           wrong: [
-            { value: E - rest, why: "That is its energy of motion. The momentum is found with the squares.", mistake: "squares-not-sums", work: [`${num(E)} − ${num(rest)} = ${num(E - rest)} MeV`] },
-            { value: Math.hypot(E, rest), why: "You added the squares. E is the long side of the triangle, so the square of the rest energy has to be taken off.", mistake: "wrong-way", work: [`√(${num(E)}² + ${num(rest)}²) = ${num(Math.hypot(E, rest))}`] },
-            { value: E, why: "That holds only for light. A part of this energy is the mass at rest, and it brings no momentum.", mistake: "rest-energy", work: [`p c = E = ${num(E)} MeV`] },
+            { value: E - rest, why: "That's its kinetic energy. To get the momentum you have to use the squares.", mistake: "squares-not-sums", work: [`${num(E)} − ${num(rest)} = ${num(E - rest)} MeV`] },
+            { value: Math.hypot(E, rest), why: "You added the squares. But E is the long side of the triangle, so you have to subtract the square of the rest energy.", mistake: "wrong-way", work: [`√(${num(E)}² + ${num(rest)}²) = ${num(Math.hypot(E, rest))}`] },
+            { value: E, why: "That only works for light. Part of this energy is rest energy, so p c has to be smaller than E.", mistake: "rest-energy", work: [`p c = E = ${num(E)} MeV`] },
           ],
-          typed: { unit: "MeV", hint: "E² = (p c)² + (m c²)². Which of the three is missing?" },
+          typed: { unit: "MeV", hint: "E² = (p c)² + (m c²)². Which of the three don't you know?" },
           solution: [`E² = (p c)² + (m c²)², so (p c)² = E² − (m c²)².`, `${num(E * E)} − ${num(rest * rest)} = ${num(pc * pc)}, and the root is ${num(pc)} MeV.`],
-          sense: `It is less than ${num(E)}, as a short side must be. Physicists would write p = ${num(pc)} MeV/c.`,
+          sense: `It's less than ${num(E)}, as a short side has to be. Physicists would write p = ${num(pc)} MeV/c.`,
           proof: () => solve((q) => rest * (1 + pushing(0, q / rest, 600)) - E, 0, 2 * E),
         };
         if (kind === 2) return {
-          question: `${thing} has ${num(E)} MeV in all, and its momentum gives p c = ${num(pc)} MeV. How fast is it, as a share of light speed?`,
-          right: { value: pc / E, why: `p = E v/c² says that v/c is p c divided by E: ${num(pc)} / ${num(E)} = ${num(pc / E)}.` },
+          question: `${thing} has a total energy of ${num(E)} MeV, and its momentum gives p c = ${num(pc)} MeV. How fast is it, as a fraction of light speed?`,
+          right: { value: pc / E, why: `From p = E v/c², v/c is p c divided by E: ${num(pc)} / ${num(E)} = ${num(pc / E)}.` },
           wrong: [
-            { value: E / pc, why: "The fraction is upside down. This would be faster than light.", mistake: "upside-down", work: [`${num(E)} / ${num(pc)} = ${num(E / pc)}`] },
-            { value: rest / E, why: "That is the root √(1 − v²), not the speed.", mistake: "stopped-early", work: [`m c² = ${num(rest)}`, `${num(rest)} / ${num(E)} = ${num(rest / E)}`] },
-            { value: (pc / E) ** 2, why: "You squared it. The speed is the plain ratio of the two.", mistake: "power-left-out", work: [`(${num(pc)} / ${num(E)})² = ${num((pc / E) ** 2)}`] },
+            { value: E / pc, why: "Your fraction is upside down. This would be faster than light.", mistake: "upside-down", work: [`${num(E)} / ${num(pc)} = ${num(E / pc)}`] },
+            { value: rest / E, why: "That's the root √(1 − v²), not the speed.", mistake: "stopped-early", work: [`m c² = ${num(rest)}`, `${num(rest)} / ${num(E)} = ${num(rest / E)}`] },
+            { value: (pc / E) ** 2, why: "You squared it. The speed is just p c divided by E.", mistake: "power-left-out", work: [`(${num(pc)} / ${num(E)})² = ${num((pc / E) ** 2)}`] },
           ],
-          typed: { unit: "of light speed", hint: "The second line, p = E v/c², solved for v/c." },
-          solution: ["p = E v/c². Multiply by c and divide by E: v/c = p c/E.", `${num(pc)} / ${num(E)} = ${num(pc / E)} of light speed.`],
-          sense: `Its mass is the third side of the triangle, ${num(rest)} MeV. With less mass and the same momentum it would be faster.`,
+          typed: { unit: "of light speed", hint: "Take p = E v/c² and solve it for v/c." },
+          solution: ["Start from p = E v/c². Multiply by c and divide by E, and you get v/c = p c/E.", `That's ${num(pc)} / ${num(E)} = ${num(pc / E)} of light speed.`],
+          sense: `The third side of the triangle is its rest energy, ${num(rest)} MeV. With less mass and the same momentum it would be faster.`,
           proof: () => solve((v) => rest / S(v) - E, 0, 0.99999),
         };
         const speed = pc / E;
         return {
-          question: `${thing} has ${num(E)} MeV in all and flies at ${num(speed, 4)} of light speed. How large is its rest energy m c², in MeV?`,
+          question: `${thing} has a total energy of ${num(E)} MeV and flies at ${num(speed, 4)} of light speed. What is its rest energy m c², in MeV?`,
           right: { value: rest, why: `p c = ${num(speed, 4)} × ${num(E)} = ${num(pc)} MeV. So m c² = √(${num(E)}² − ${num(pc)}²) = ${num(rest)} MeV.` },
           wrong: [
-            { value: E - pc, why: "You took the momentum off plainly. The two go together with their squares.", mistake: "squares-not-sums", work: [`${num(E)} − ${num(pc)} = ${num(E - pc)} MeV`] },
-            { value: pc, why: "That is p c. The rest energy is the other short side of the triangle.", mistake: "stopped-early", work: [`${num(speed, 4)} × ${num(E)} = ${num(pc)}`] },
-            { value: E / S(speed), why: "You divided by the root. At rest it has less energy than now, not more.", mistake: "upside-down", work: [`${num(E)} / ${num(S(speed), 4)} = ${num(E / S(speed))} MeV`] },
+            { value: E - pc, why: "You just subtracted p c. You have to square them first.", mistake: "squares-not-sums", work: [`${num(E)} − ${num(pc)} = ${num(E - pc)} MeV`] },
+            { value: pc, why: "That's p c. The rest energy is the other short side of the triangle.", mistake: "stopped-early", work: [`${num(speed, 4)} × ${num(E)} = ${num(pc)}`] },
+            { value: E / S(speed), why: "You divided by the root. At rest it has less energy than it has now, not more.", mistake: "upside-down", work: [`${num(E)} / ${num(S(speed), 4)} = ${num(E / S(speed))} MeV`] },
           ],
-          typed: { unit: "MeV", hint: "All the energy is m c²/√(1 − v²). Solve for m c²." },
-          solution: [`All the energy is m c² divided by √(1 − v²). So m c² is E times that root.`, `√(1 − ${num(speed, 4)}²) = ${num(S(speed), 4)}, and ${num(E)} × ${num(S(speed), 4)} = ${num(rest)} MeV.`],
-          sense: "This is how particles are recognized: measure the energy and the speed, and the mass tells which one it is.",
+          typed: { unit: "MeV", hint: "The total energy is m c²/√(1 − v²). Solve that for m c²." },
+          solution: [`The total energy is m c² divided by √(1 − v²), so m c² is E times that root.`, `√(1 − ${num(speed, 4)}²) = ${num(S(speed), 4)}, and ${num(E)} × ${num(S(speed), 4)} = ${num(rest)} MeV.`],
+          sense: "This is how physicists recognize particles. Measure the energy and the speed, and the mass tells you which particle it is.",
           proof: () => solve((m) => Math.hypot(m, pc) - E, 0, E),
         };
       }
-      const TWINS = [["neutral kaon", 498, "pions", 140], ["rho particle", 775, "pions", 140], ["phi particle", 1019, "charged kaons", 494], ["D particle", 1865, "charged kaons", 494], ["D particle", 1865, "pions", 140], ["J/psi particle", 3097, "muons", 106], ["J/psi particle", 3097, "protons, one of them an antiproton,", 938], ["neutral B particle", 5280, "protons, one of them an antiproton,", 938], ["Upsilon particle", 9460, "tau particles", 1777], ["heavy form of the J/psi", 3773, "D particles", 1865], ["heavy Upsilon particle", 10579, "B particles", 5280]] as const;
+      const TWINS = [["neutral kaon", 498, "pions", 140], ["rho particle", 775, "pions", 140], ["phi particle", 1019, "charged kaons", 494], ["D particle", 1865, "charged kaons", 494], ["D particle", 1865, "pions", 140], ["J/psi particle", 3097, "muons", 106], ["J/psi particle", 3097, "protons, one of them an antiproton,", 938], ["neutral B particle", 5280, "protons, one of them an antiproton,", 938], ["particle called the Upsilon", 9460, "tau particles", 1777], ["heavy form of the J/psi", 3773, "D particles", 1865], ["heavy Upsilon particle", 10579, "B particles", 5280]] as const;
       if (level === 2) {
         if (r.chance(0.2)) {
-          const [what, M] = r.pick([["neutral pion", 135], ["eta particle", 548], ["Higgs particle", 125000], ["particle made of an electron and its partner", 1.022]] as const);
+          const [what, M] = r.pick([["neutral pion", 135], ["eta particle", 548], ["Higgs particle", 125000], ["particle made of an electron and its antiparticle", 1.022]] as const);
           return {
-            question: `${capital(an(what))} at rest has ${num(M)} MeV. It breaks up into two photons, which have no mass. How large is the momentum of each photon? Give p c in MeV.`,
-            right: { value: M / 2, why: `They fly off back to back and share the energy: ${num(M / 2)} MeV each. Without mass p c is the same as E.` },
+            question: `${capital(an(what))} at rest has ${num(M)} MeV. It breaks up into two photons, which have no mass. What is the momentum of each photon? Give p c in MeV.`,
+            right: { value: M / 2, why: `They fly off back to back and share the energy, so each gets ${num(M / 2)} MeV. Without mass, p c is the same as E.` },
             wrong: [
-              { value: M, why: "That is the energy of both together. Each has half of it.", mistake: "one-part-only", work: [`${num(M)} MeV for each`] },
-              { value: 0, why: "A photon has no mass, but it does have momentum. It is E/c.", mistake: "speed-tells-all", work: ["No mass, so m v is 0"] },
-              { value: M / 4, why: "The ½ belongs to ½ m v². For light p c is E itself.", mistake: "speed-tells-all", work: [`½ × ${num(M / 2)} = ${num(M / 4)}`] },
+              { value: M, why: "That's the energy of both together. Each one has half of it.", mistake: "one-part-only", work: [`${num(M)} MeV for each`] },
+              { value: 0, why: "A photon has no mass, but it does have momentum, and it's E/c.", mistake: "speed-tells-all", work: ["No mass, so m v is 0"] },
+              { value: M / 4, why: "The ½ comes from ½ m v². For light, p c is just E.", mistake: "speed-tells-all", work: [`½ × ${num(M / 2)} = ${num(M / 4)}`] },
             ],
-            typed: { unit: "MeV", hint: "Momentum was zero before. What does this say about the two photons? And what is E² = (p c)² + (m c²)² for m = 0?" },
-            solution: [`Before there is no momentum, so the two fly off back to back with equal momenta.`, `Without mass E = p c. Equal momenta mean equal energies, so each has ${num(M)} / 2 = ${num(M / 2)} MeV.`, `And p c is the same number: ${num(M / 2)} MeV.`],
-            sense: `The mass has turned into light completely. ${M === 1.022 ? "Hospitals use just these photons to look into the body." : "From the two photons one can work back to the mass that they came from."}`,
+            typed: { unit: "MeV", hint: "The momentum was zero before. What does that tell you about the two photons? And what does E² = (p c)² + (m c²)² turn into when m = 0?" },
+            solution: [`There was no momentum before, so the two fly off back to back with equal momenta.`, `Without mass, E = p c. So equal momenta mean equal energies, and each one has ${num(M)} / 2 = ${num(M / 2)} MeV.`, `And p c is the same number: ${num(M / 2)} MeV.`],
+            sense: `All of the mass turned into light. ${M === 1.022 ? "Hospitals use exactly these photons to look inside the body." : "If you measure the two photons, you can work back to the mass they came from."}`,
             proof: () => solve((q) => 2 * Math.hypot(q, 0) - M, 0, 2 * M),
           };
         }
@@ -1701,44 +1701,44 @@ const ideas: Idea[] = [
           const [, whole, kids, m] = r.pick(TWINS), pc = Math.round(Math.sqrt((whole * whole) / 4 - m * m)), E = Math.hypot(pc, m), byMotion = r.chance(0.5), K = Math.round(E - m), one = byMotion ? m + K : E, M = 2 * one;
           if (K < 0.1 * m) return null;
           return {
-            question: `In a detector the tracks of two ${kids} start at one point and lead off in opposite directions. ${byMotion ? `Each has ${num(K)} MeV of energy of motion` : `For each of them p c is ${num(pc)} MeV`}, and each has a rest energy of ${num(m)} MeV. They come from one particle that was at rest. What was its mass, as M c² in MeV?`,
-            right: { value: M, why: byMotion ? `Each has ${num(m)} + ${num(K)} = ${num(one)} MeV in all. The particle at rest had the energy of both: ${num(M)} MeV.` : `Each has √(${num(pc)}² + ${num(m)}²) = ${num(one)} MeV. The particle at rest had the energy of both: ${num(M, 4)} MeV.` },
+            question: `In a detector, the tracks of two ${kids} start at the same point and go off in opposite directions. ${byMotion ? `Each one has a kinetic energy of ${num(K)} MeV` : `Each one has p c = ${num(pc)} MeV`} and a rest energy of ${num(m)} MeV. They came from one particle that was at rest. What was its mass, as M c² in MeV?`,
+            right: { value: M, why: byMotion ? `Each one has a total of ${num(m)} + ${num(K)} = ${num(one)} MeV. The particle at rest had the energy of both, ${num(M)} MeV.` : `Each one has √(${num(pc)}² + ${num(m)}²) = ${num(one)} MeV. The particle at rest had the energy of both, ${num(M, 4)} MeV.` },
             wrong: [
-              { value: 2 * m, why: "You added the masses at rest. But their motion was paid for by the particle as well.", mistake: "mass-is-stuff", work: [`2 × ${num(m)} = ${num(2 * m)} MeV`] },
-              { value: one, why: "That is what one of them carries. There are two.", mistake: "one-part-only", work: [`${num(one, 4)} MeV`] },
-              byMotion ? { value: 2 * K, why: "That is their motion. Their masses came out of the particle too.", mistake: "rest-energy", work: [`2 × ${num(K)} = ${num(2 * K)} MeV`] } : { value: 2 * (pc + m), why: "You added p c and m c² plainly. They go together with their squares.", mistake: "squares-not-sums", work: [`2 × (${num(pc)} + ${num(m)}) = ${num(2 * (pc + m))} MeV`] },
+              { value: 2 * m, why: "You only added their masses. But their kinetic energy came from the particle too.", mistake: "mass-is-stuff", work: [`2 × ${num(m)} = ${num(2 * m)} MeV`] },
+              { value: one, why: "That's what one of them carries, and there are two.", mistake: "one-part-only", work: [`${num(one, 4)} MeV`] },
+              byMotion ? { value: 2 * K, why: "That's their kinetic energy. But their masses came from the particle too.", mistake: "rest-energy", work: [`2 × ${num(K)} = ${num(2 * K)} MeV`] } : { value: 2 * (pc + m), why: "You just added p c and m c². You have to square them first.", mistake: "squares-not-sums", work: [`2 × (${num(pc)} + ${num(m)}) = ${num(2 * (pc + m))} MeV`] },
             ],
-            typed: { unit: "MeV", hint: "How much energy does each one carry in all? The particle had no motion, so all that energy was its mass." },
-            solution: [byMotion ? `Each carries its mass and its motion: ${num(m)} + ${num(K)} = ${num(one)} MeV.` : `Each carries E = √((p c)² + (m c²)²) = √(${num(pc)}² + ${num(m)}²) = ${num(one, 4)} MeV.`, `They fly off back to back with equal momenta, so the total momentum is zero, as it was before.`, `The particle at rest had all this energy as its mass: 2 × ${num(one, 4)} = ${num(M, 4)} MeV.`],
-            sense: "This is how short-lived particles are found. Nobody sees them, but what they leave behind tells their mass.",
+            typed: { unit: "MeV", hint: "What's the total energy of each one? The particle wasn't moving, so all of that energy was its mass." },
+            solution: [byMotion ? `Each one carries its rest energy and its kinetic energy: ${num(m)} + ${num(K)} = ${num(one)} MeV.` : `Each one carries E = √((p c)² + (m c²)²) = √(${num(pc)}² + ${num(m)}²) = ${num(one, 4)} MeV.`, `They fly off back to back with equal momenta, so the total momentum is zero, as it was before.`, `So the particle at rest had all of this energy as its mass: 2 × ${num(one, 4)} = ${num(M, 4)} MeV.`],
+            sense: "This is how short-lived particles are found. Nobody sees them, but whatever they leave behind tells you their mass.",
             proof: () => 2 * m * (1 + pushing(0, Math.sqrt((one / m) ** 2 - 1))),
           };
         }
         const [what, M, kids, m] = r.pick(TWINS), half = M / 2, K = half - m, pc = Math.sqrt(half * half - m * m), v = pc / half, ask = r.pick(v > 0.92 ? (["motion", "momentum"] as const) : (["motion", "momentum", "speed"] as const)), one = kids.replace(/s\b.*$/, "");
         const value = ask === "motion" ? K : ask === "momentum" ? pc : v;
         return {
-          question: `${capital(an(what))} at rest has ${num(M)} MeV. It breaks up into two ${kids} of ${num(m)} MeV each. ${ask === "motion" ? "How much energy of motion does each of them get, in MeV?" : ask === "momentum" ? "How large is the momentum of each? Give p c in MeV." : "How fast do they fly, as a share of light speed?"}`,
-          right: { value, why: ask === "motion" ? `Each gets half, ${num(half)} MeV, and ${num(m)} of that is its mass. ${num(K)} MeV are left for motion.` : ask === "momentum" ? `Each gets half, ${num(half)} MeV, and √(${num(half)}² − ${num(m)}²) = ${num(pc)}.` : `Each has ${num(half)} MeV and p c = ${num(pc, 4)} MeV. The speed is ${num(pc, 4)} / ${num(half)} = ${num(v)}.` },
+          question: `${capital(an(what))} at rest has ${num(M)} MeV. It breaks up into two ${kids} of ${num(m)} MeV each. ${ask === "motion" ? "What is the kinetic energy of each one, in MeV?" : ask === "momentum" ? "What is the momentum of each one? Give p c in MeV." : "How fast do they fly, as a fraction of light speed?"}`,
+          right: { value, why: ask === "motion" ? `Each one gets half, ${num(half)} MeV, and ${num(m)} of that is its mass. That leaves ${num(K)} MeV of kinetic energy.` : ask === "momentum" ? `Each one gets half, ${num(half)} MeV, and √(${num(half)}² − ${num(m)}²) = ${num(pc)}.` : `Each one has ${num(half)} MeV and p c = ${num(pc, 4)} MeV, so the speed is ${num(pc, 4)} / ${num(half)} = ${num(v)}.` },
           wrong: ask === "motion" ? [
-            { value: half, why: "That is all the energy of each. Its own mass is in it, and only the rest is motion.", mistake: "rest-energy", work: [`${num(M)} / 2 = ${num(half)} MeV`] },
-            { value: 2 * K, why: "That is for both together. Share it out.", mistake: "one-part-only", work: [`${num(M)} − 2 × ${num(m)} = ${num(2 * K)} MeV`] },
-            { value: M - m, why: "You took off only one mass, and you did not share.", mistake: "one-part-only", work: [`${num(M)} − ${num(m)} = ${num(M - m)} MeV`] },
+            { value: half, why: "That's the total energy of each one. Its mass is in there too, and only what's left is kinetic energy.", mistake: "rest-energy", work: [`${num(M)} / 2 = ${num(half)} MeV`] },
+            { value: 2 * K, why: "That's for both together. Each one gets half.", mistake: "one-part-only", work: [`${num(M)} − 2 × ${num(m)} = ${num(2 * K)} MeV`] },
+            { value: M - m, why: "You only subtracted one of the two masses, and you didn't share what's left.", mistake: "one-part-only", work: [`${num(M)} − ${num(m)} = ${num(M - m)} MeV`] },
           ] : ask === "momentum" ? [
-            { value: K, why: "That is the energy of motion. Momentum goes with the squares.", mistake: "squares-not-sums", work: [`${num(half)} − ${num(m)} = ${num(K)}`] },
-            { value: half, why: "That holds only for things without mass. A part of the energy is the mass of the particle.", mistake: "rest-energy", work: [`p c = E = ${num(half)}`] },
-            { value: Math.sqrt(M * M - m * m), why: `You gave all ${num(M)} MeV to one of them. Each gets half.`, mistake: "one-part-only", work: [`√(${num(M)}² − ${num(m)}²) = ${num(Math.sqrt(M * M - m * m))}`] },
+            { value: K, why: "That's the kinetic energy. To get the momentum you have to use the squares.", mistake: "squares-not-sums", work: [`${num(half)} − ${num(m)} = ${num(K)}`] },
+            { value: half, why: "That only works for things without mass. Part of this energy is the particle's mass.", mistake: "rest-energy", work: [`p c = E = ${num(half)}`] },
+            { value: Math.sqrt(M * M - m * m), why: `You gave all ${num(M)} MeV to one of them, but each one gets half.`, mistake: "one-part-only", work: [`√(${num(M)}² − ${num(m)}²) = ${num(Math.sqrt(M * M - m * m))}`] },
           ] : [
-            { value: Math.sqrt((2 * K) / m), why: `That is Newton's ½ m v²${(2 * K) / m > 1 ? ", and it leads past light speed" : ""}.`, mistake: "speed-tells-all", work: [`v² = 2 × ${num(K)} / ${num(m)} = ${num((2 * K) / m)}`, `v = ${num(Math.sqrt((2 * K) / m))}`] },
-            { value: m / half, why: "That is the root √(1 − v²), not the speed.", mistake: "stopped-early", work: [`${num(m)} / ${num(half)} = ${num(m / half)}`] },
-            { value: v * v, why: "That is v². The root is missing.", mistake: "power-left-out", work: [`1 − (${num(m)} / ${num(half)})² = ${num(v * v)}`] },
+            { value: Math.sqrt((2 * K) / m), why: `That comes from Newton's ½ m v²${(2 * K) / m > 1 ? ", and it's faster than light" : ", which only works for slow things"}.`, mistake: "speed-tells-all", work: [`v² = 2 × ${num(K)} / ${num(m)} = ${num((2 * K) / m)}`, `v = ${num(Math.sqrt((2 * K) / m))}`] },
+            { value: m / half, why: "That's the root √(1 − v²), not the speed.", mistake: "stopped-early", work: [`${num(m)} / ${num(half)} = ${num(m / half)}`] },
+            { value: v * v, why: "That's v². You still need to take the root.", mistake: "power-left-out", work: [`1 − (${num(m)} / ${num(half)})² = ${num(v * v)}`] },
           ],
-          typed: { unit: ask === "speed" ? "of light speed" : "MeV", hint: `Equal twins from something at rest: how much of the ${num(M)} MeV does each get? How much of that is its mass?` },
+          typed: { unit: ask === "speed" ? "of light speed" : "MeV", hint: `They're alike, and they came from something at rest. How much of the ${num(M)} MeV does each one get, and how much of that is its mass?` },
           solution: [
-            `Before there is no momentum. So the two fly off back to back, and as they are alike, each takes half of the energy: ${num(M)} / 2 = ${num(half)} MeV.`,
-            ...(ask === "motion" ? [`Of this, ${num(m)} MeV are the mass of the ${one}.`, `The rest is motion: ${num(half)} − ${num(m)} = ${num(K)} MeV.`] : [`(p c)² = E² − (m c²)² = ${num(half * half, 6)} − ${num(m * m, 6)} = ${num(pc * pc, 6)}.`, `The root is p c = ${num(pc, 4)} MeV.`]),
+            `There was no momentum before, so the two fly off back to back. They're alike, so each one gets half of the energy: ${num(M)} / 2 = ${num(half)} MeV.`,
+            ...(ask === "motion" ? [`Of that, ${num(m)} MeV is the mass of the ${one}.`, `What's left is kinetic energy: ${num(half)} − ${num(m)} = ${num(K)} MeV.`] : [`(p c)² = E² − (m c²)² = ${num(half * half, 6)} − ${num(m * m, 6)} = ${num(pc * pc, 6)}.`, `Take the root, and p c = ${num(pc, 4)} MeV.`]),
             ...(ask === "speed" ? [`v/c = p c/E = ${num(pc, 4)} / ${num(half)} = ${num(v)}.`] : []),
           ],
-          sense: ask === "motion" ? `Of the ${num(M)} MeV, ${num((100 * 2 * K) / M, 2)}% have turned from mass into motion.` : ask === "momentum" ? `A little check: √(${num(pc, 4)}² + ${num(m)}²) gives ${num(half)} again.` : v < 0.3 ? "The two are nearly as heavy as the thing they came from, so little is left for motion." : "It is below 1, as it must be for anything with mass.",
+          sense: ask === "motion" ? `So ${num((100 * 2 * K) / M, 2)}% of the ${num(M)} MeV turned from mass into motion.` : ask === "momentum" ? `To check: √(${num(pc, 4)}² + ${num(m)}²) gives ${num(half)} again.` : v < 0.3 ? "Together the two are nearly as heavy as the particle they came from, so there isn't much left for motion." : "It's below 1, as it has to be for anything with mass.",
           // Give both the same push until the energies add up to what was there.
           proof: () => { const q = solve((x) => 2 * m * (1 + pushing(0, x, 500)) - M, 0, 50); return ask === "motion" ? m * pushing(0, q) : ask === "momentum" ? q * m : q / Math.hypot(1, q); },
         };
@@ -1749,31 +1749,31 @@ const ideas: Idea[] = [
         const E1 = (M + (m1 * m1 - m2 * m2) / M) / 2, E2 = M - E1, pc = Math.sqrt(E1 * E1 - m1 * m1), first = r.chance(0.5) || m2 === 0, ask = r.pick(["energy", "motion", "momentum"] as const), E = first ? E1 : E2, m = first ? m1 : m2, name = (first ? one : two).replace(/^a /, "the "), diff = Math.abs(m1 * m1 - m2 * m2) / M, value = ask === "energy" ? E : ask === "motion" ? E - m : pc;
         if (value < 1) return null;
         return {
-          question: `${capital(an(what))} at rest has ${num(M, 5)} MeV. It breaks up into ${one}${m1 ? ` of ${num(m1, 5)} MeV` : ""} and ${two}, which has ${m2 ? `${num(m2, 5)} MeV` : two === "a photon" ? "no mass" : "as good as no mass"}. ${ask === "energy" ? `How much energy does ${name} carry in all, in MeV?` : ask === "motion" ? `How much energy of motion does ${name} get, in MeV?` : "How large is the momentum of each? Give p c in MeV."}`,
-          right: { value, why: `The two energies add up to ${num(M, 5)}, and because the momenta are equal, they differ by ${num(diff, 4)}. So ${name} has ${num(E, 5)} MeV${ask === "motion" ? `, and ${num(E - m, 4)} of that is motion` : ask === "momentum" ? `, and p c = ${num(pc, 4)}` : ""}.` },
+          question: `${capital(an(what))} at rest has ${num(M, 5)} MeV. It breaks up into ${one}${m1 ? ` of ${num(m1, 5)} MeV` : ""} and ${two}, which has ${m2 ? `${num(m2, 5)} MeV` : two === "a photon" ? "no mass" : "practically no mass"}. ${ask === "energy" ? `What is the total energy of ${name}, in MeV?` : ask === "motion" ? `What is the kinetic energy of ${name}, in MeV?` : "What is the momentum of each one? Give p c in MeV."}`,
+          right: { value, why: `The two energies add up to ${num(M, 5)}, and because the momenta are equal, they differ by ${num(diff, 4)}. So ${name} has ${num(E, 5)} MeV${ask === "motion" ? `, and ${num(E - m, 4)} of that is kinetic energy` : ask === "momentum" ? `, and p c = ${num(pc, 4)}` : ""}.` },
           wrong: ask === "energy" ? [
-            { value: M / 2, why: "Half each is right only for equal twins. Here equal momenta give the heavier one more energy.", mistake: "one-part-only", work: [`${num(M, 5)} / 2 = ${num(M / 2, 5)} MeV`] },
-            { value: E - m, why: "That is its energy of motion. Its mass comes on top.", mistake: "rest-energy", work: [`${num(E, 6)} − ${num(m, 5)} = ${num(E - m)}`] },
-            { value: m + (M - m1 - m2) / 2, why: "You shared the energy of motion evenly. Then the momenta would not be equal.", mistake: "one-part-only", work: [`(${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""}) / 2 = ${num((M - m1 - m2) / 2)}`, `${num(m, 5)} + ${num((M - m1 - m2) / 2)} = ${num(m + (M - m1 - m2) / 2, 4)} MeV`] },
-            { value: M - E, why: "That is what the other one carries.", mistake: "stopped-early", work: [`${num(M, 5)} − ${num(E, 5)} = ${num(M - E, 4)}`] },
+            { value: M / 2, why: "Half each only works when the two are alike. Here the momenta are equal, and that gives the heavier one more energy.", mistake: "one-part-only", work: [`${num(M, 5)} / 2 = ${num(M / 2, 5)} MeV`] },
+            { value: E - m, why: "That's its kinetic energy. You still need to add its mass.", mistake: "rest-energy", work: [`${num(E, 6)} − ${num(m, 5)} = ${num(E - m)}`] },
+            { value: m + (M - m1 - m2) / 2, why: "You shared the kinetic energy evenly. But then their momenta wouldn't be equal.", mistake: "one-part-only", work: [`(${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""}) / 2 = ${num((M - m1 - m2) / 2)}`, `${num(m, 5)} + ${num((M - m1 - m2) / 2)} = ${num(m + (M - m1 - m2) / 2, 4)} MeV`] },
+            { value: M - E, why: "That's what the other one carries.", mistake: "stopped-early", work: [`${num(M, 5)} − ${num(E, 5)} = ${num(M - E, 4)}`] },
           ] : ask === "motion" ? [
-            { value: (M - m1 - m2) / 2, why: "You shared it evenly. But the momenta must be equal, and then the lighter one gets more of the motion.", mistake: "one-part-only", work: [`(${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""}) / 2 = ${num((M - m1 - m2) / 2)} MeV`] },
-            { value: M - m1 - m2, why: "That is the motion of both together.", mistake: "one-part-only", work: [`${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""} = ${num(M - m1 - m2)} MeV`] },
-            { value: E, why: "That is all its energy, with the mass in it.", mistake: "rest-energy", work: [`${num(E, 5)} MeV in all`] },
+            { value: (M - m1 - m2) / 2, why: "You shared it evenly. But the momenta have to be equal, and that gives the lighter one more of the kinetic energy.", mistake: "one-part-only", work: [`(${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""}) / 2 = ${num((M - m1 - m2) / 2)} MeV`] },
+            { value: M - m1 - m2, why: "That's the kinetic energy of both together.", mistake: "one-part-only", work: [`${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""} = ${num(M - m1 - m2)} MeV`] },
+            { value: E, why: "That's its total energy, with its mass still in there.", mistake: "rest-energy", work: [`${num(E, 5)} MeV total`] },
           ] : [
-            { value: (M - m1 - m2) / 2, why: "That is half of the energy of motion. Momentum goes with squares.", mistake: "squares-not-sums", work: [`(${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""}) / 2 = ${num((M - m1 - m2) / 2)}`] },
-            { value: Math.sqrt(Math.max(0, (M * M) / 4 - m1 * m1)) || M / 2, why: "You gave each of them half of the energy. That is right only for equal twins.", mistake: "one-part-only", work: [`E = ${num(M / 2, 5)} MeV for each`] },
-            { value: E - m, why: "That is the energy of motion. Momentum goes with squares.", mistake: "squares-not-sums", work: [`${num(E, 6)} − ${num(m, 5)} = ${num(E - m)}`] },
-            { value: M - m1 - m2, why: "That is the energy of motion of both together. Momentum goes with squares.", mistake: "squares-not-sums", work: [`${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""} = ${num(M - m1 - m2)}`] },
+            { value: (M - m1 - m2) / 2, why: "That's half of the kinetic energy. To get the momentum you have to use the squares.", mistake: "squares-not-sums", work: [`(${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""}) / 2 = ${num((M - m1 - m2) / 2)}`] },
+            { value: Math.sqrt(Math.max(0, (M * M) / 4 - m1 * m1)) || M / 2, why: "You gave each of them half of the energy. That only works when the two are alike.", mistake: "one-part-only", work: [`E = ${num(M / 2, 5)} MeV for each`] },
+            { value: E - m, why: "That's the kinetic energy. To get the momentum you have to use the squares.", mistake: "squares-not-sums", work: [`${num(E, 6)} − ${num(m, 5)} = ${num(E - m)}`] },
+            { value: M - m1 - m2, why: "That's the kinetic energy of both together. To get the momentum you have to use the squares.", mistake: "squares-not-sums", work: [`${num(M, 5)} − ${num(m1, 5)}${m2 ? ` − ${num(m2, 5)}` : ""} = ${num(M - m1 - m2)}`] },
           ],
-          typed: { unit: "MeV", hint: "The momenta are equal, so E₁² − m₁² = E₂² − m₂². And E₁ + E₂ is known. Use E₁² − E₂² = (E₁ + E₂)(E₁ − E₂)." },
+          typed: { unit: "MeV", hint: "The momenta are equal, so E₁² − m₁² = E₂² − m₂². You also know E₁ + E₂. Use E₁² − E₂² = (E₁ + E₂)(E₁ − E₂)." },
           solution: [
-            `Leave out c. The momenta are equal and opposite, so E₁² − m₁² = E₂² − m₂². That means E₁² − E₂² = m₁² − m₂².`,
+            `Set c = 1. The momenta are equal and opposite, so E₁² − m₁² = E₂² − m₂², which means E₁² − E₂² = m₁² − m₂².`,
             `The left side is (E₁ + E₂)(E₁ − E₂), and E₁ + E₂ = ${num(M, 5)}. So the energies differ by ${m2 ? `(${num(m1, 5)}² − ${num(m2, 5)}²)` : `${num(m1, 5)}²`} / ${num(M, 5)} = ${num(diff, 5)} MeV, and the heavier one has more.`,
-            `Sum and difference are known. The heavier one has (${num(M, 5)} + ${num(diff, 5)}) / 2 = ${num(E1, 5)} MeV, and the lighter one ${num(E2, 5)}.`,
-            ...(ask === "motion" ? [`Of the ${num(E, 5)} MeV of ${name}, ${num(m, 5)} are its mass. ${num(E, 6)} − ${num(m, 5)} = ${num(E - m)} MeV are motion.`] : ask === "momentum" ? [`p c = √(${num(E1, 5)}² − ${num(m1, 5)}²) = ${num(pc)} MeV, for both alike.`] : []),
+            `Now you know the sum and the difference. The heavier one has (${num(M, 5)} + ${num(diff, 5)}) / 2 = ${num(E1, 5)} MeV, and the lighter one has ${num(E2, 5)} MeV.`,
+            ...(ask === "motion" ? [`For ${name}, ${num(m, 5)} of the ${num(E, 5)} MeV is its mass. That leaves ${num(E, 6)} − ${num(m, 5)} = ${num(E - m)} MeV of kinetic energy.`] : ask === "momentum" ? [`p c = √(${num(E1, 5)}² − ${num(m1, 5)}²) = ${num(pc)} MeV, the same for both.`] : []),
           ],
-          sense: ask === "energy" ? `The lighter one has less energy in all, but more of the motion.` : ask === "motion" ? `Of ${num(M - m1 - m2)} MeV of motion in all, the heavier one gets ${num(E1 - m1, 2)} and the lighter one ${num(E2 - m2)}.` : "Both have the same momentum, whatever their masses. Without that the total could not stay zero.",
+          sense: ask === "energy" ? `The lighter one has less total energy, but more of the kinetic energy.` : ask === "motion" ? `Of the ${num(M - m1 - m2)} MeV of kinetic energy, the heavier one gets ${num(E1 - m1, 2)} and the lighter one gets ${num(E2 - m2)}.` : "Both have the same momentum, whatever their masses are. Otherwise the total couldn't stay zero.",
           // Try momenta until the two energies add up to the mass that was there.
           proof: () => { const q = solve((x) => Math.hypot(x, m1) + Math.hypot(x, m2) - M, 0, M); return ask === "energy" ? Math.hypot(q, m) : ask === "motion" ? Math.hypot(q, m) - m : q; },
         };
@@ -1782,50 +1782,50 @@ const ideas: Idea[] = [
       if (kind === 1) {
         const E = r.pick([10, 12, 20, 25, 30, 50, 70, 100, 150, 200, 400, 450, 800, 1000, 7000]), free = Math.sqrt(2 * m * m + 2 * E * m), who = r.pick(["A proton", "An antiproton"]);
         return {
-          question: `${who} with ${num(E)} GeV in all hits a proton at rest. Each has m c² = 0.938 GeV. Suppose everything stuck together in one lump. How large would the mass of the lump be, as M c² in GeV? This is all that new particles can be made of.`,
-          right: { value: free, why: `All the energy is ${num(E + m, 6)} GeV, but the lump flies on with the whole momentum. M² = E² − p² gives √(2 × 0.938² + 2 × ${num(E)} × 0.938) = ${num(free)} GeV.` },
+          question: `${who} with a total energy of ${num(E)} GeV hits a proton at rest. Each one has m c² = 0.938 GeV. Suppose everything stuck together in one lump. What would the mass of the lump be, as M c² in GeV? That's all there is to make new particles from.`,
+          right: { value: free, why: `The total energy is ${num(E + m, 6)} GeV, but the lump keeps moving with all of the momentum. So M² = E² − p² gives √(2 × 0.938² + 2 × ${num(E)} × 0.938) = ${num(free)} GeV.` },
           wrong: [
-            { value: E + m, why: "That would be right if the lump stood still. But it must carry on the momentum, and most of the energy is tied up in its flight.", mistake: "one-part-only", work: [`${num(E)} + 0.938 = ${num(E + m, 4)} GeV`] },
-            { value: 2 * m, why: "That is only the mass of the two protons. The motion can turn into mass as well.", mistake: "mass-is-stuff", work: ["0.938 + 0.938 = 1.876 GeV"] },
-            { value: free * free, why: "That is M². The root is still missing.", mistake: "power-left-out", work: [`2 × 0.938² + 2 × ${num(E)} × 0.938 = ${num(free * free)}`] },
-            { value: 2 * E, why: "That is for two beams that meet head-on. Here one of the two is at rest.", mistake: "one-part-only", work: [`2 × ${num(E)} = ${num(2 * E)} GeV`] },
+            { value: E + m, why: "That would be right if the lump were at rest. But it has to carry the momentum, and that ties up a lot of the energy in its motion.", mistake: "one-part-only", work: [`${num(E)} + 0.938 = ${num(E + m, 4)} GeV`] },
+            { value: 2 * m, why: "That's only the mass of the two particles at rest. Part of the kinetic energy can turn into mass too.", mistake: "mass-is-stuff", work: ["0.938 + 0.938 = 1.876 GeV"] },
+            { value: free * free, why: "That's M². You still need to take the root.", mistake: "power-left-out", work: [`2 × 0.938² + 2 × ${num(E)} × 0.938 = ${num(free * free)}`] },
+            { value: 2 * E, why: "That's for two beams that meet head-on. Here one of the two is at rest.", mistake: "one-part-only", work: [`2 × ${num(E)} = ${num(2 * E)} GeV`] },
           ],
-          typed: { unit: "GeV", hint: "Total energy and total momentum are known. The lump has M² = E² − p², in units with c = 1. For the fast proton p² = E² − m²." },
+          typed: { unit: "GeV", hint: "You know the total energy and the total momentum. With c = 1, the lump has M² = E² − p², and the fast particle has p² = E² − m²." },
           solution: [
-            `Leave out c. Before the crash the energy is ${num(E)} + 0.938, and the momentum is that of the fast proton, p² = ${num(E)}² − 0.938².`,
-            `The lump has the same energy and the same momentum. So M² = (${num(E)} + 0.938)² − (${num(E)}² − 0.938²).`,
-            `Multiply out. The ${num(E)}² cancels: M² = 2 × ${num(E)} × 0.938 + 2 × 0.938² = ${num(free * free, 4)}.`,
-            `M = ${num(free)} GeV.`,
+            `Set c = 1. Before the crash the energy is ${num(E)} + 0.938, and all of the momentum is in the fast particle, so p² = ${num(E)}² − 0.938².`,
+            `The lump has the same energy and the same momentum, so M² = (${num(E)} + 0.938)² − (${num(E)}² − 0.938²).`,
+            `Multiply it out, and the ${num(E)}² cancels: M² = 2 × ${num(E)} × 0.938 + 2 × 0.938² = ${num(free * free, 4)}.`,
+            `Take the root, and M = ${num(free)} GeV.`,
           ],
-          sense: `Two beams of ${num(E)} GeV head-on would have ${num(2 * E)} GeV free. That is why colliders are built.`,
+          sense: `With two beams of ${num(E)} GeV head-on, all ${num(2 * E)} GeV would be available. That's why people build colliders.`,
           // Ride along with the point in the middle: there both come equally fast, and all their energy is free.
           proof: () => { const V = solve((u) => { const p = Math.sqrt(E * E - m * m); return (p - u * E) / S(u) - (m * u) / S(u); }, 0, 0.99999999); const p = Math.sqrt(E * E - m * m); return (E - V * p + m) / S(V); },
         };
       }
-      const [goal, M] = r.pick([["a pair of protons, one an antiproton, on top of the two that are there", 4 * m], ["something of 10 GeV in all", 10], ["a lump of 20 GeV", 20], ["a lump of 30 GeV", 30], ["the 91 GeV of a Z particle", 91], ["the 125 GeV of a Higgs particle", 125], ["a lump of 200 GeV", 200], ["the 346 GeV of two top quarks", 346], ["the 1,960 GeV of an older collider", 1960], ["the 13,600 GeV of the largest collider", 13600], ["something of 14 GeV in all", 14], ["a lump of 60 GeV", 60], ["a lump of 1,000 GeV", 1000], ["a lump of 5,000 GeV", 5000]] as const), mover = r.pick(["proton", "antiproton"]), E = (M * M - 2 * m * m) / (2 * m), collider = r.chance(0.5);
+      const [goal, M] = r.pick([["a new proton and antiproton, on top of the two particles that are already there", 4 * m], ["a lump of 10 GeV", 10], ["a lump of 20 GeV", 20], ["a lump of 30 GeV", 30], ["a Z particle of 91 GeV", 91], ["a Higgs particle of 125 GeV", 125], ["a lump of 200 GeV", 200], ["two top quarks with 346 GeV together", 346], ["a lump with the 1,960 GeV of an older collider", 1960], ["a lump with the 13,600 GeV of the largest collider", 13600], ["a lump of 14 GeV", 14], ["a lump of 60 GeV", 60], ["a lump of 1,000 GeV", 1000], ["a lump of 5,000 GeV", 5000]] as const), mover = r.pick(["proton", "antiproton"]), E = (M * M - 2 * m * m) / (2 * m), collider = r.chance(0.5);
       return collider ? {
-        question: `A ring lets protons and antiprotons meet head-on with equal energies, to have M c² = ${num(M, 4)} GeV free. Instead one could shoot one beam at protons at rest (0.938 GeV). How many times the energy of one of the two beams would its particles need?`,
-        right: { value: E / (M / 2), why: `Head-on ${num(M / 2, 4)} GeV for each are enough. On a target at rest it takes ${num(E, 4)} GeV, because the lump has to fly on. That is ${num(E / (M / 2))} times as much.` },
+        question: `In a ring, protons and antiprotons meet head-on with equal energies, so that M c² = ${num(M, 4)} GeV is available. Suppose you shot one beam at protons at rest instead (0.938 GeV each). How many times as much energy would each particle need as in one of the two beams?`,
+        right: { value: E / (M / 2), why: `Head-on, ${num(M / 2, 4)} GeV each is enough. With a target at rest it takes ${num(E, 4)} GeV, because the lump has to keep moving. That's ${num(E / (M / 2))} times as much.` },
         wrong: [
-          { value: 2, why: "One beam does have to bring the energy of two. But it also brings momentum, and to carry it on takes far more.", mistake: "one-part-only", work: [`${num(M, 4)} / ${num(M / 2, 4)} = 2`] },
-          { value: E, why: "That is the energy itself, in GeV. Compare it with one of the two beams.", mistake: "stopped-early", work: [`(${num(M, 4)}² − 2 × 0.938²) / (2 × 0.938) = ${num(E)}`] },
-          { value: E / M, why: "You compared with both beams together. One of them has only half of that.", mistake: "one-part-only", work: [`${num(E, 4)} / ${num(M, 4)} = ${num(E / M)}`] },
+          { value: 2, why: "One beam does have to do the work of two. But it also brings momentum, and to keep that going takes far more energy.", mistake: "one-part-only", work: [`${num(M, 4)} / ${num(M / 2, 4)} = 2`] },
+          { value: E, why: "That's the energy itself, in GeV. You still need to compare it with one of the two beams.", mistake: "stopped-early", work: [`(${num(M, 4)}² − 2 × 0.938²) / (2 × 0.938) = ${num(E)}`] },
+          { value: E / M, why: "You compared it with both beams together. One beam only has half of that.", mistake: "one-part-only", work: [`${num(E, 4)} / ${num(M, 4)} = ${num(E / M)}`] },
         ],
-        typed: { unit: "times", hint: "For the target at rest: M² = 2 E m + 2 m², with c = 1. Solve for E, then compare with one beam." },
-        solution: [`Head-on with equal beams the momenta cancel. All the energy is free, so each particle needs ${num(M, 4)} / 2 = ${num(M / 2, 4)} GeV.`, `On a target at rest: M² = (E + m)² − p², and p² = E² − m². So M² = 2 E m + 2 m².`, `E = (${num(M, 4)}² − 2 × 0.938²) / (2 × 0.938) = ${num(E, 4)} GeV.`, `Compared with one beam: ${num(E, 4)} / ${num(M / 2, 4)} = ${num(E / (M / 2))} times.`],
-        sense: "This number grows in step with the goal. For ten times the mass it is ten times as large, and that is why colliders are built.",
+        typed: { unit: "times", hint: "With a target at rest, M² = 2 E m + 2 m², where c = 1. Solve that for E, then compare it with one beam." },
+        solution: [`When equal beams meet head-on, the momenta cancel and all the energy is available. So each particle needs ${num(M, 4)} / 2 = ${num(M / 2, 4)} GeV.`, `With a target at rest, M² = (E + m)² − p², and p² = E² − m². That makes M² = 2 E m + 2 m².`, `So E = (${num(M, 4)}² − 2 × 0.938²) / (2 × 0.938) = ${num(E, 4)} GeV.`, `Compared with one beam, that's ${num(E, 4)} / ${num(M / 2, 4)} = ${num(E / (M / 2))} times as much.`],
+        sense: "This number grows in step with the goal. For ten times the mass it's about ten times as large, and that's why people build colliders.",
         proof: () => solve((e) => { const p = Math.sqrt(e * e - m * m), u = p / (e + m); return (e - u * p + m) / S(u) - M; }, m * 1.0001, 1e9) / (M / 2),
       } : {
-        question: `A beam of ${mover}s is shot at protons at rest, 0.938 GeV each. The crash is to make ${goal}, so M c² must be ${num(M, 4)} GeV. How much energy must each ${mover} in the beam have in all, in GeV?`,
+        question: `A beam of ${mover}s is shot at protons at rest. Each particle has m c² = 0.938 GeV. The crash is supposed to make ${goal}, so M c² has to be ${num(M, 4)} GeV. How much total energy does each ${mover} in the beam need, in GeV?`,
         right: { value: E, why: `M² = 2 E m + 2 m² with c = 1. So E = (${num(M, 4)}² − 2 × 0.938²) / (2 × 0.938) = ${num(E)} GeV.` },
         wrong: [
-          { value: M - m, why: "The energies do add up so. But then nothing is left for the flight, and the lump has to carry on the momentum.", mistake: "one-part-only", work: [`${num(M, 4)} − 0.938 = ${num(M - m, 4)} GeV`] },
-          { value: M / 2, why: "That is enough for two beams that meet head-on. Here one side is at rest.", mistake: "one-part-only", work: [`${num(M, 4)} / 2 = ${num(M / 2, 4)} GeV`] },
-          { value: (M * M) / m, why: "The 2 is missing. In (E + m)² the piece 2 E m comes up twice.", mistake: "power-left-out", work: [`${num(M, 4)}² / 0.938 = ${num((M * M) / m)} GeV`] },
+          { value: M - m, why: "That's enough if you only add up energies. But the lump also has to carry the momentum, and you've left no energy for that motion.", mistake: "one-part-only", work: [`${num(M, 4)} − 0.938 = ${num(M - m, 4)} GeV`] },
+          { value: M / 2, why: "That's enough for two beams that meet head-on. Here one side is at rest.", mistake: "one-part-only", work: [`${num(M, 4)} / 2 = ${num(M / 2, 4)} GeV`] },
+          { value: (M * M) / m, why: "You left out the 2. When you multiply out (E + m)², you get E m twice.", mistake: "power-left-out", work: [`${num(M, 4)}² / 0.938 = ${num((M * M) / m)} GeV`] },
         ],
-        typed: { unit: "GeV", hint: "The lump has M² = (E + m)² − p², with p² = E² − m² for the beam. Multiply out, and E² cancels." },
-        solution: [`The lump takes over all the energy, E + m, and all the momentum p of the beam.`, `So M² = (E + m)² − p². For the beam p² = E² − m².`, `Multiply out, and E² cancels: M² = 2 E m + 2 m².`, `E = (${num(M, 4)}² − 2 × 0.938²) / (2 × 0.938) = ${num(E)} GeV.`],
-        sense: M < 4 ? "A machine in Berkeley was built for just this, with a little over 6 GeV of motion for each proton. In 1955 it found the antiproton." : `Head-on, two beams of ${num(M / 2, 4)} GeV would do.`,
+        typed: { unit: "GeV", hint: "The lump has M² = (E + m)² − p², with p² = E² − m² for the beam. Multiply it out, and E² cancels." },
+        solution: [`The lump gets all the energy, E + m, and all the momentum p that the beam particle brings.`, `So M² = (E + m)² − p², and for the beam particle p² = E² − m².`, `Multiply it out, and E² cancels: M² = 2 E m + 2 m².`, `So E = (${num(M, 4)}² − 2 × 0.938²) / (2 × 0.938) = ${num(E)} GeV.`],
+        sense: M < 4 ? "A machine in Berkeley was built to do this, giving each proton a kinetic energy of a little over 6 GeV. In 1955 it found the antiproton." : `Head-on, two beams of ${num(M / 2, 4)} GeV would be enough.`,
         proof: () => solve((e) => { const p = Math.sqrt(e * e - m * m), u = p / (e + m); return (e - u * p + m) / S(u) - M; }, m * 1.0001, 1e9),
       };
     },
@@ -1838,93 +1838,93 @@ export const coach: LessonCoach = {
     // You wake up in a sealed ship far from any star.
     wkzm7t: {
       idea: "from-inside", level: 1, options: [{ mistake: "speed-can-be-felt" }, { mistake: "all-is-relative" }, null],
-      solution: ["Go through the motions. Gliding steadily and straight: a ball that you let go glides along beside you. Nothing shows, at any speed.", "Spinning: the ball flies straight on, and the ship turns around it. So it drifts away to the wall.", "The principle hides only the first kind. So the spin can be found out, and the speed cannot."],
-      sense: "You would feel it yourself. In a ship that spins, your feet are pressed against the outer wall.",
+      solution: ["Go through the motions one at a time. If the ship glides steadily in a straight line, a ball you let go glides along next to you. You can't detect anything, no matter how fast the ship is.", "If the ship spins, the ball flies straight on while the ship turns around it. So it drifts away to the wall.", "The principle only hides the first kind of motion. So you can find out about the spin, but not about the speed."],
+      sense: "You'd feel it yourself. In a spinning ship, your feet get pressed against the outer wall.",
     },
     // At 80% of light speed clocks run slow by 5/3. A trip takes 10 years by Earth clocks.
     cq2my7: {
       idea: "traveling-twin", level: 1,
       typed: [
-        { value: 50 / 3, why: "You multiplied by 5/3. Then the traveler would come home older than everyone else. The clock that travels is the slow one.", mistake: "upside-down", work: ["10 × 5/3 = 16.7 years"] },
-        { value: 10, why: "That is the time on the Earth. The clock on board does not keep up with it.", mistake: "one-time-for-all", work: ["10 years for both"] },
-        { value: 3.6, why: "You used 1 − 0.8² itself. The root of it is missing.", mistake: "power-left-out", work: ["1 − 0.64 = 0.36", "10 × 0.36 = 3.6 years"] },
-        { value: 2, why: "You took the 80% away from the time. It is the square of the speed that is taken from 1, and then comes the root.", mistake: "power-left-out", work: ["10 × (1 − 0.8) = 2 years"] },
+        { value: 50 / 3, why: "You multiplied by 5/3. That would make the traveler come home older than everyone else, but the traveling clock is the slow one.", mistake: "upside-down", work: ["10 × 5/3 = 16.7 years"] },
+        { value: 10, why: "That's the time on Earth. The clock on board runs slower than that.", mistake: "one-time-for-all", work: ["10 years for both"] },
+        { value: 3.6, why: "You used 1 − 0.8² itself. You still need to take its root.", mistake: "power-left-out", work: ["1 − 0.64 = 0.36", "10 × 0.36 = 3.6 years"] },
+        { value: 2, why: "You took the 80% straight off the time. It's the square of the speed that you subtract from 1, and then you take the root.", mistake: "power-left-out", work: ["10 × (1 − 0.8) = 2 years"] },
       ],
-      solution: ["Slow by 5/3 means: while the clocks at home count 5, the clock on board counts 3.", "So the years at home have to be divided by 5/3, and that is the same as times 3/5.", "10 × 3 / 5 = 6 years."],
-      sense: "It must be less than 10. The counting of the birthday flashes in the lesson gives 6 as well.",
+      solution: ["Slow by 5/3 means that while the clocks at home count 5, the clock on board counts 3.", "So divide the years at home by 5/3, which is the same as multiplying by 3/5.", "10 × 3 / 5 = 6 years."],
+      sense: "It has to be less than 10. And when you count the birthday flashes in the lesson, you get 6 too.",
     },
     // A ship passes us at 0.5 of light speed and fires a probe forward at 0.6.
     "11wrctb": {
       idea: "adding-speeds", level: 1,
       typed: [
-        { value: 1.1, why: "You added them plainly, and that is faster than light. The clocks and rulers on board are not ours.", mistake: "plain-adding", work: ["0.6 + 0.5 = 1.1"] },
-        { value: 0.6, why: "That is what the crew measures. For us the probe also has the ship's motion.", mistake: "one-part-only", work: ["0.6, as on board"] },
-        { value: 1.43, why: "You multiplied by 1.3. It has to be divided by it.", mistake: "upside-down", work: ["1.1 × 1.3 = 1.43"] },
-        { value: 0.143, why: "You took one from the other. That is for a probe fired backward.", mistake: "wrong-way", work: ["(0.6 − 0.5) / (1 − 0.3) = 0.143"] },
+        { value: 1.1, why: "You just added them, and that's faster than light. The clocks and rulers on board aren't the same as ours.", mistake: "plain-adding", work: ["0.6 + 0.5 = 1.1"] },
+        { value: 0.6, why: "That's what the crew measures. For us the probe is also carried along by the ship.", mistake: "one-part-only", work: ["0.6, as on board"] },
+        { value: 1.43, why: "You multiplied by 1.3, but you have to divide by it.", mistake: "upside-down", work: ["1.1 × 1.3 = 1.43"] },
+        { value: 0.143, why: "You subtracted one from the other. That's for a probe fired backward.", mistake: "wrong-way", work: ["(0.6 − 0.5) / (1 − 0.3) = 0.143"] },
       ],
-      solution: ["Both speeds point forward, so both are plus. On top stands 0.6 + 0.5 = 1.1.", "Below stands 1 plus their product: 1 + 0.6 × 0.5 = 1.3.", "1.1 / 1.3 = 0.846 of light speed."],
-      sense: "It is faster than the ship and faster than 0.6, and it stays below 1.",
+      solution: ["Both speeds point forward, so both are plus. The top is 0.6 + 0.5 = 1.1.", "The bottom is 1 plus their product: 1 + 0.6 × 0.5 = 1.3.", "1.1 / 1.3 = 0.846 of light speed."],
+      sense: "It's faster than the ship and faster than 0.6, and it stays below 1.",
     },
     // The ship flies at speed v, and the crew shines a light straight across it.
     iza1hz: {
-      idea: "to-the-side", level: 2, options: [{ mistake: "one-time-for-all", work: ["Across still 1, as on board", "Along v, so √(1 + v²) in all, more than 1"] }, { mistake: "one-part-only", work: ["Across √(1 − v²), and nothing else"] }, null],
-      solution: ["Split the motion of the light into two parts, as we see it.", "Along the flight it keeps up with the ship: v.", "Across, everything on board goes in slow motion for us: 1 × √(1 − v²).", "The two stand at a right angle, so square and add: v² + (1 − v²) = 1. The root of 1 is 1."],
-      sense: "It has to come out so, for light has one speed for everybody. Only the direction is another one for us.",
+      idea: "to-the-side", level: 2, options: [{ mistake: "one-time-for-all", work: ["Across still 1, as on board", "Along v, so the total is √(1 + v²), more than 1"] }, { mistake: "one-part-only", work: ["Across √(1 − v²), and nothing else"] }, null],
+      solution: ["Split the light's motion into two parts, as we see it.", "Along the flight it keeps up with the ship, at v.", "Across, everything on board is in slow motion for us, so that part is 1 × √(1 − v²).", "The two are at a right angle, so square and add: v² + (1 − v²) = 1. The root of 1 is 1."],
+      sense: "It has to come out that way, because light has the same speed for everyone. Only its direction is different for us.",
     },
     // An electron is already at 99.99% of light speed. You double its energy.
     "3d29lh": {
       idea: "push-without-end", level: 2, options: [{ mistake: "speed-tells-all" }, null, { mistake: "speed-tells-all" }],
-      solution: ["All the energy is m c²/√(1 − v²/c²). Double the energy means: the root becomes half as large.", "Half the root means a quarter of 1 − v²/c². And close to light speed this is about twice the gap that is left.", "So the gap shrinks to a quarter: from 0.01% to 0.0025%.", "The speed goes from 99.99% to 99.9975%. The momentum, meanwhile, has doubled."],
-      sense: "There was only 0.01% left to gain, so the speed could not have grown by more than that.",
+      solution: ["The total energy is m c²/√(1 − v²/c²). Doubling the energy means the root gets half as large.", "Half the root means a quarter of 1 − v²/c². And close to light speed, that's about twice the gap that's left.", "So the gap shrinks to a quarter, from 0.01% to 0.0025%.", "The speed goes from 99.99% to 99.9975%, while the momentum has about doubled."],
+      sense: "There was only 0.01% left to gain, so the speed couldn't have gone up by more than that.",
     },
     // Two lumps, 1 kg each, meet head-on, each at 0.6 of light speed.
     "3mvsil": {
       idea: "heat-has-mass", level: 2,
       typed: [
-        { value: 2, why: "You counted the clay. But their motion has become heat inside the lump, and heat has mass.", mistake: "mass-is-stuff", work: ["1 + 1 = 2 kg"] },
-        { value: 1.25, why: "That is what one lump brings. There are two of them.", mistake: "one-part-only", work: ["1 / 0.8 = 1.25 kg"] },
-        { value: 1.6, why: "You multiplied by the root. The energy of the motion comes on top, so the lump must have more than 2 kg.", mistake: "upside-down", work: ["2 × 0.8 = 1.6 kg"] },
-        { value: 0.5, why: "That is the mass of the heat alone. The two kilograms of clay are there as well.", mistake: "stopped-early", work: ["2.5 − 2 = 0.5 kg"] },
-        { value: 3.125, why: "You divided by 1 − v²/c², which is 0.64. It is the root, 0.8, that belongs there.", mistake: "power-left-out", work: ["2 / 0.64 = 3.125 kg"] },
+        { value: 2, why: "You only counted the clay. But the kinetic energy turned into heat inside the lump, and heat has mass.", mistake: "mass-is-stuff", work: ["1 + 1 = 2 kg"] },
+        { value: 1.25, why: "That's what one lump brings, and there are two of them.", mistake: "one-part-only", work: ["1 / 0.8 = 1.25 kg"] },
+        { value: 1.6, why: "You multiplied by the root. But the kinetic energy adds mass, so the lump has to have more than 2 kg.", mistake: "upside-down", work: ["2 × 0.8 = 1.6 kg"] },
+        { value: 0.5, why: "That's only the mass of the heat. The two kilograms of clay are still there too.", mistake: "stopped-early", work: ["2.5 − 2 = 0.5 kg"] },
+        { value: 3.125, why: "You divided by 1 − v²/c², which is 0.64. You need its root, 0.8.", mistake: "power-left-out", work: ["2 / 0.64 = 3.125 kg"] },
       ],
-      solution: ["They come from opposite sides, equally fast, so the momenta cancel, and the big lump stands still.", "Then its mass is all the energy that came in, divided by c².", "Each lump brings m/√(1 − v²/c²) = 1 / 0.8 = 1.25 kg, with its motion included.", "Two of them make 2.5 kg. Two kilograms are clay, and half a kilogram is heat."],
-      sense: "More than 2 kg, because nothing escaped. If the lump cools down, half a kilogram of heat leaves, and 2 kg stay.",
+      solution: ["They come from opposite sides, equally fast, so the momenta cancel and the big lump is at rest.", "That means its mass is all the energy that came in, divided by c².", "Each lump brings m/√(1 − v²/c²) = 1 / 0.8 = 1.25 kg, with its kinetic energy included.", "The two of them make 2.5 kg. Two kilograms is clay, and half a kilogram is heat."],
+      sense: "It's more than 2 kg because nothing escaped. If the lump cools down, half a kilogram of heat leaves and you're back to 2 kg.",
     },
     // How many joules are in 1 kg of matter?
     bo0212: {
       idea: "weigh-first", level: 1,
       typed: [
-        { value: 3, why: "You used c and forgot to square the 3. In 3 × 10⁸ both the 3 and the power of ten get squared.", mistake: "power-left-out", work: ["(3 × 10⁸)² taken as 3 × 10¹⁶"] },
-        { value: 4.5, why: "The ½ belongs to ½ m v², the energy of slow motion. In E = m c² there is none.", mistake: "speed-tells-all", work: ["½ × 1 × 9 × 10¹⁶"] },
-        { value: 9e16, why: "The size is right. But the 10¹⁶ is in the unit already, so only the number in front of it is asked for.", mistake: "lost-units", work: ["1 × (300,000,000)² = 9 × 10¹⁶"] },
-        { value: 6, why: "You doubled the 3. A square is the number times itself.", mistake: "power-left-out", work: ["3 × 2 = 6"] },
+        { value: 3, why: "You squared the power of ten but not the 3. When you square 3 × 10⁸, both of them get squared.", mistake: "power-left-out", work: ["(3 × 10⁸)² taken as 3 × 10¹⁶"] },
+        { value: 4.5, why: "The ½ comes from ½ m v², the kinetic energy of slow things. There isn't one in E = m c².", mistake: "speed-tells-all", work: ["½ × 1 × 9 × 10¹⁶"] },
+        { value: 9e16, why: "You have the right energy. But the 10¹⁶ is already in the unit, so you only need the number in front of it.", mistake: "lost-units", work: ["1 × (300,000,000)² = 9 × 10¹⁶"] },
+        { value: 6, why: "You doubled the 3. To square a number, multiply it by itself.", mistake: "power-left-out", work: ["3 × 2 = 6"] },
       ],
-      solution: ["E = m c². The mass is 1 kg.", "c² = 300,000,000 × 300,000,000. That is 3 × 3 = 9, with 8 + 8 = 16 zeros behind it.", "So E = 1 × 9 × 10¹⁶ J, and in units of 10¹⁶ J it is 9."],
-      sense: "All the gasoline of a car's whole life, some 20,000 liters, gives less than 10¹² J. That is about a hundred thousand times less.",
+      solution: ["Use E = m c², with a mass of 1 kg.", "c² = 300,000,000 × 300,000,000. That's 3 × 3 = 9, followed by 8 + 8 = 16 zeros.", "So E = 1 × 9 × 10¹⁶ J, and in units of 10¹⁶ J that's 9."],
+      sense: "All the gasoline a car burns in its whole life, some 20,000 liters, gives less than 10¹² J. That's about a hundred thousand times less.",
     },
     // The Sun shines by turning hydrogen into helium. Where does the light's energy come from?
     "31bhq7": {
       idea: "weigh-first", level: 1, options: [null, { mistake: "mass-is-stuff" }, { mistake: "energy-from-nothing" }],
-      solution: ["Something shines, so something else must have become less. Weigh what goes in, and weigh what comes out.", "Four hydrogen nuclei go in, and one helium nucleus comes out. The helium has about 0.7% less mass.", "That missing mass, times c², is the energy. It leaves as light and heat."],
-      sense: "A Sun that burned like coal would last only some thousands of years. With 0.7% of its hydrogen it can go on for billions.",
+      solution: ["If something shines, something else must have gotten smaller. So weigh what goes in, and weigh what comes out.", "Four hydrogen nuclei go in, and one helium nucleus comes out. The helium has about 0.7% less mass.", "That missing mass, times c², is the energy. It leaves as light and heat."],
+      sense: "A Sun that burned like coal would only last a few thousand years. By turning 0.7% of its hydrogen's mass into energy, it can keep going for billions.",
     },
     // A neutral kaon at rest has 498 MeV. It breaks into two pions of 140 MeV each.
     v825vn: {
       idea: "one-line", level: 2,
       typed: [
-        { value: 249, why: "That is all the energy of each pion. 140 of it are its own mass, and only the rest is motion.", mistake: "rest-energy", work: ["498 / 2 = 249 MeV"] },
-        { value: 218, why: "That is the energy of motion of both pions together. Each gets half.", mistake: "one-part-only", work: ["498 − 280 = 218 MeV"] },
-        { value: 140, why: "That is the energy that a pion has at rest. The question is what it gets on top of that.", mistake: "rest-energy", work: ["m c² = 140 MeV"] },
-        { value: 179, why: "You took off the mass of one pion only. Both have to be made from the 498.", mistake: "one-part-only", work: ["(498 − 140) / 2 = 179 MeV"] },
+        { value: 249, why: "That's the total energy of each pion. 140 of that is its mass, and only what's left is kinetic energy.", mistake: "rest-energy", work: ["498 / 2 = 249 MeV"] },
+        { value: 218, why: "That's the kinetic energy of both pions together. Each one gets half.", mistake: "one-part-only", work: ["498 − 280 = 218 MeV"] },
+        { value: 140, why: "That's the energy a pion has at rest. The question is how much it gets on top of that.", mistake: "rest-energy", work: ["m c² = 140 MeV"] },
+        { value: 179, why: "You only subtracted the mass of one pion. Both of them have to come out of the 498.", mistake: "one-part-only", work: ["(498 − 140) / 2 = 179 MeV"] },
       ],
-      solution: ["The kaon was at rest, so the pions fly off back to back with equal momenta. They are alike, so each takes half of the energy: 498 / 2 = 249 MeV.", "Of its 249 MeV each pion needs 140 for its own mass.", "The rest is motion: 249 − 140 = 109 MeV."],
-      sense: "Check the sum: 2 × 140 + 2 × 109 = 498. Nothing is missing.",
+      solution: ["The kaon was at rest, so the pions fly off back to back with equal momenta. They're alike, so each one gets half of the energy: 498 / 2 = 249 MeV.", "Of those 249 MeV, each pion needs 140 for its own mass.", "What's left is kinetic energy: 249 − 140 = 109 MeV."],
+      sense: "Check the total: 2 × 140 + 2 × 109 = 498. Nothing is missing.",
     },
     // To make new heavy particles, physicists smash two beams into each other head-on.
     "9m08wt": {
       idea: "one-line", level: 2, options: [null, { mistake: "plain-adding" }, { mistake: "energy-from-nothing" }],
-      solution: ["Look at the momentum before the crash. One beam on a block: there is a lot of it, all forward.", "Momentum stays. So everything after the crash must go on flying forward, and flying takes energy. That part cannot become mass.", "Two equal beams head-on: the momenta cancel. The new particle may stand still, and all of the energy is free to become its mass."],
-      sense: "It is like two cars that meet head-on and one that hits a parked car. In the first case everything stops, and in the second the wreck slides on.",
+      solution: ["Look at the momentum before the crash. One beam hitting a block has a lot of it, all pointing forward.", "Momentum is conserved. So whatever comes out of the crash has to keep moving forward, and that takes energy that can't become mass.", "With two equal beams head-on, the momenta cancel. The new particle can be at rest, and all of the energy is free to become its mass."],
+      sense: "Think of two cars that crash head-on, and one car that hits a parked one. In the first case everything stops, and in the second the wreck slides on.",
     },
   },
 };

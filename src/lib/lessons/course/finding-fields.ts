@@ -167,7 +167,7 @@ const AROUND: Sketch = {
 /** Two wires seen from their ends, and you. */
 const WIRES: Sketch = {
   kind: "free", shows: "Two wires and your distances from them",
-  alt: "Two wires seen from their ends: a minus wire at −b and a plus wire at b, on a level line. You are up on the right. The line r₁ leads to you from the wire at −b, the shorter line r₂ from the wire at b. You are y above the level line, and x + b to the right of the wire at −b.",
+  alt: "Two wires seen from their ends: a minus wire at −b and a plus wire at b, on a horizontal line. You are up on the right. The line r₁ leads to you from the wire at −b, the shorter line r₂ from the wire at b. You are y above the horizontal line, and x + b to the right of the wire at −b.",
   points: { L: [-1, 0], R: [1, 0], you: [1.75, 1.55], foot: [1.75, 0], O: [0, 0] },
   parts: [
     { line: [[-1.6, 0], [2.4, 0]], tone: "quiet", weight: "thin" }, { line: "foot you", dash: true, tone: "ink", label: "y", side: "right", name: "y" }, { angle: "L foot you", tone: "quiet", name: "y" }, { span: "L foot", away: -34, label: "x + b", side: "below", name: "x + b" },
@@ -203,7 +203,7 @@ const MIRROR: Sketch = {
 /** z and its square, for r = 1.4 and θ = 28°. */
 const POWER: Sketch = {
   kind: "free", shows: "The arrow z and a power of it",
-  alt: "Two arrows from one point. The arrow z has the length r and makes the angle θ with the level line. The arrow z to the power p is longer and makes the angle p θ, here twice as large. A dotted line leads from its tip straight down to the level line. Its length is W, how far up the arrow reaches.",
+  alt: "Two arrows from one point. The arrow z has the length r and makes the angle θ with the horizontal line. The arrow z to the power p is longer and makes the angle p θ, here twice as large. A dotted line leads from its tip straight down to the horizontal line. Its length is W, how far up the arrow reaches.",
   points: { O: [0, 0], z: polar(1.4, 28), p: polar(1.96, 56), foot: [polar(1.96, 56)[0], 0] },
   parts: [
     { line: [[-0.15, 0], [2, 0]], tone: "quiet", weight: "thin" }, { line: "foot p", tone: "green", dash: true, name: "W" }, { text: "W", at: [polar(1.96, 56)[0] + 0.14, 1.12], tone: "green", name: "W" },
@@ -320,7 +320,7 @@ const [SKIN_UP, ABOVE] = [0.05, "-ln(exp(pi x) - exp(-pi x))"];
 const STAND_OFF: Sketch = {
   kind: "curves", x: [0, 1.15], y: [-3.6, 1.7], names: ["", "U"], curves: [{ of: ABOVE, from: SKIN_UP, tone: "orange", label: "", name: "voltage" }, { of: "-pi x", tone: "blue", dash: true, label: "", name: "ramp" }],
   ticks: { x: [[1, "a"]] }, also: [{ text: "y", at: [1.24, 0] }, { line: [[SKIN_UP, 0], [SKIN_UP, 1.157]], tone: "purple", weight: "thick", name: "skin" }, { dot: [SKIN_UP, 1.157], tone: "orange", size: 1.4, name: "skin" }, { text: "skin of the wire", at: [0.34, 1.2], tone: "orange", name: "skin" }],
-  alt: "A graph of the voltage U against the height y above a wire of the fence. The curve starts high, at the skin of the wire. It falls steeply at first, and from half a spacing on it is a straight ramp. A dotted line carries this ramp on to y = 0. There it arrives at zero. An upright line at the skin shows how far above zero the curve begins.",
+  alt: "A graph of the voltage U against the height y above a wire of the fence. The curve starts high, at the skin of the wire. It falls steeply at first, and from half a spacing on it is a straight ramp. A dotted line carries this ramp on to y = 0. There it arrives at zero. A vertical line at the skin shows how far above zero the curve begins.",
 };
 
 /** How far the nearest wire is, from above a wire and from above a gap, at two heights. */

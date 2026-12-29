@@ -37,7 +37,7 @@ const VIEW = { turn: 25, lift: 20 };
 const FACING: InSpace = [Math.sin(VIEW.turn * RAD) * Math.cos(VIEW.lift * RAD), -Math.cos(VIEW.turn * RAD) * Math.cos(VIEW.lift * RAD), Math.sin(VIEW.lift * RAD)];
 const ON_THE_SPHERE: Sketch = {
   kind: "free", shows: "A sphere of radius 1 and one point on it. From the center one gets there by going x to the right, y forward and z up", view: VIEW,
-  alt: "A sphere of radius 1 with the charge in its center, and one point on it. From the center one gets there by going x to the right, then y forward, then z up. The line from the center straight to the point is 1 long. It makes the angle θ with the upright line.",
+  alt: "A sphere of radius 1 with the charge in its center, and one point on it. From the center one gets there by going x to the right, then y forward, then z up. The line from the center straight to the point is 1 long. It makes the angle θ with the vertical line.",
   points: { O: [0, 0, 0], X: [0.48, 0, 0], Y: [0.48, 0.6, 0], P: [0.48, 0.6, 0.64], up: [0, 0, 1] },
   parts: [
     { circle: "O", r: 1, around: FACING, tone: "quiet", name: "sphere" }, { circle: "O", r: 1, around: [0, 0, 1], ...HELP, name: "sphere" }, { line: "O up", ...HELP, name: "upright" },

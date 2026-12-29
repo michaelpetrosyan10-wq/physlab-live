@@ -247,7 +247,7 @@ export const LESSON: Lesson = {
     ] },
     { kind: "read", title: "How to read an energy curve", body: [
       "Once you have a graph of U, you can tell a lot about the motion without calculating anything. Think of a marble rolling in a bowl, where the curve is the shape of the bowl.",
-      "The total T + U doesn't change, so we can draw it as a level line, say at 8 J. At a place where U is 2 J, the other 6 J must be T. So the gap between the curve and the line shows you the kinetic energy, and where the curve is lowest, the marble is fastest.",
+      "The total T + U doesn't change, so we can draw it as a horizontal line, say at 8 J. At a place where U is 2 J, the other 6 J must be T. So the gap between the curve and the line shows you the kinetic energy, and where the curve is lowest, the marble is fastest.",
       "Now follow the marble up the side of the bowl. The gap shrinks, and at the two dots, where the curve meets the line, it's zero. The marble stops there. It can't go any farther, because U would have to be more than 8 J and T would have to be negative, and ½ m v² is never negative. So it turns around.",
       "The curve shows you the force as well, because the force is its slope. It's strongest high up on the sides, where the curve is steep, and it's zero at the bottom, where the curve is level.",
     ], sketch: {

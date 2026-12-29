@@ -643,7 +643,7 @@ export const LESSON = lesson("shock-waves", "Shock waves and water waves", "What
       left: { kind: "free", shows: "Three circles below each other, smaller and smaller on the way down", parts: [
         { circle: [0, 3], r: 0.705, tone: "blue", name: "top" }, { circle: [0, 1.5], r: 0.428, tone: "blue", name: "below" }, { circle: [0, 0], r: 0.259, tone: "blue", name: "below" }, { arrow: [[0, 3], [0.705, 3]], tone: "orange", label: "U", side: "right" }, { arrow: [[0, 3], [0, 3.705]], tone: "purple", label: "W", side: "above" },
       ] },
-      right: { kind: "free", shows: "Three ovals below each other. They get flatter on the way down, and at the bottom only a level line is left", parts: [
+      right: { kind: "free", shows: "Three ovals below each other. They get flatter on the way down, and at the bottom only a horizontal line is left", parts: [
         { circle: [0, 3], r: [0.926, 0.705], tone: "blue", name: "top" }, { circle: [0, 1.5], r: [0.677, 0.313], tone: "blue", name: "below" }, { line: [[-0.6, 0.06], [0.6, 0.06]], tone: "blue", weight: "thick", name: "bottom" }, { ground: [[-1.4, 0], [1.4, 0]] },
         { arrow: [[0, 3], [0.926, 3]], tone: "orange", label: "U", side: "right" }, { arrow: [[0, 3], [0, 3.705]], tone: "purple", label: "W", side: "above" },
       ] } }], [

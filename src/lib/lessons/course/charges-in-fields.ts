@@ -280,7 +280,7 @@ const stick = (up: 1 | -1, lean: number, pull: number, across: string): Of<"free
 const shakenStick: Sketch = { kind: "pair", names: ["Foot at the top", "Foot at the bottom"], rough: "The lean and the shaking are drawn larger than they are.", left: stick(1, 20, 622, "65"), right: stick(-1, 14, 642, "61") };
 
 /** A plus charge that starts at rest between a field E that points up and a field B that points toward you: x = t − sin t, y = 1 − cos t. */
-const arches: Of<"free"> = { kind: "free", shows: "A plus charge starts at rest. The field E points up, and B points toward you. It rises, bends to the right, comes down and stands still, again and again, in arches along a level line", parts: [
+const arches: Of<"free"> = { kind: "free", shows: "A plus charge starts at rest. The field E points up, and B points toward you. It rises, bends to the right, comes down and stands still, again and again, in arches along a horizontal line", parts: [
   ...through(count(4).map((i) => (i + 0.5) * Math.PI), [0.7, 2.85], "out"), { line: count(65).map((i): Place => { const t = (i * 4 * Math.PI) / 64; return [t - Math.sin(t), 1 - Math.cos(t)]; }), tone: "blue", weight: "thick", name: "path" }, ...[0, 2 * Math.PI].map((x): Part => ({ arrow: [[x + 2.9, 2], [x + 3.7, 2]], tone: "blue", weight: "thick", name: "path" })),
   { arrow: [[-1.1, 0], [-1.1, 2.2]], tone: "gold", label: "E", side: "left", name: "E" }, ...[0, 2 * Math.PI, 4 * Math.PI].map((x): Part => ({ dot: [x, 0], sign: "+", size: 0.9, name: "rest" })), { text: "at rest", at: [2 * Math.PI, -0.95], name: "rest" }, { text: "B", at: [2 * Math.PI, 2.85], tone: "quiet", name: "field" }, { arrow: [[8.3, -0.95], [10.6, -0.95]], tone: "purple", name: "drift" }, { text: "drift", at: [11.6, -0.95], tone: "purple", name: "drift" },
 ] };
@@ -425,7 +425,7 @@ export const LESSON = lesson("charges-in-fields", "Steering charges", "How do yo
     "We describe a glass lens by its focal length f, the distance behind the lens at which parallel rays meet. A strong lens has a short f, so a good measure of strength is 1/f. For a thin magnetic lens it turns out to be",
     "1/f = (q/(2 p))² × (sum of B² × length along the axis)",
     "To get the sum, you cut the axis into short pieces, multiply the square of the field in each piece by the length of the piece, and add them all up.",
-    "Most of this you could have guessed. We've just seen where B² comes from, and a longer field has more time to act. The momentum p is on the bottom, and it's squared too, because it counts twice. A particle with more momentum is harder to turn around the axis, and then it's also harder to push inward."),
+    "Most of this you could have guessed. We've just seen where B² comes from, and a longer field has more time to act. The momentum p is on the bottom, and it's squared too, because it counts twice. A particle with more momentum gets through the field sooner, so the push inward has less time to work. And the same push changes its direction by less, because there's more forward momentum to turn."),
   work("Put in numbers", ["In a typical microscope the electrons have gone through 200,000 volts. That takes them to 0.7 of the speed of light, so we need the relativistic momentum, which is 2.64 × 10⁻²² kg·m/s. Say the field is half a tesla over 5 mm of the axis. What's the focal length?"], [
     ["q/(2 p) = 1.6 × 10⁻¹⁹ ÷ (5.28 × 10⁻²²) = 303", "First we need the charge divided by twice the momentum."],
     ["303² = 91,800", "The formula uses its square."],

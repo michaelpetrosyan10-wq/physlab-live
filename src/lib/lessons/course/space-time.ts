@@ -118,7 +118,7 @@ export const LESSON: Lesson = {
       ],
     } },
     { kind: "read", title: "Which events are “now” on board?", body: [
-      "On your map, everything that happens at one moment lies on a level line, because it's all at the same height. The blue line in the drawing is your “now” at the moment the ship passes you. The crew has a “now” at that moment too, and we'd like to know which events on your map belong to it.",
+      "On your map, everything that happens at one moment lies on a horizontal line, because it's all at the same height. The blue line in the drawing is your “now” at the moment the ship passes you. The crew has a “now” at that moment too, and we'd like to know which events on your map belong to it.",
       "The clocks on board are at 0 then, so we need all the events with T = 0. In the rule T = (t − v x)/√(1 − v²), that happens when the top is zero, which means",
       "t = v x",
       "This is a line too, but it isn't level. For a ship at 0.5 it goes through t = 0.5 at place 1 and t = 1 at place 2, like the orange line in the drawing. So the farther ahead of the ship an event is, the later it is for you, even though the crew says that all of these events happen right now.",
@@ -315,7 +315,7 @@ export const LESSON: Lesson = {
       ],
     }, lines: [
       { do: "You ask at place 0 and time 0", why: "We'll start your clock when you ask the question.", point: ["ask"] },
-      { do: "Your friend hears it at place 4 and time 0", why: "Your telephone takes no time by your clocks, so on your map the question travels along a level line.", point: ["+question", "ship"] },
+      { do: "Your friend hears it at place 4 and time 0", why: "Your telephone takes no time by your clocks, so on your map the question travels along a horizontal line.", point: ["+question", "ship"] },
       { do: "Your friend's “now” drops by 0.6 for each step toward you", why: "Your friend answers right away, and that call takes no time by the ship's clocks. So it travels along the ship's “now”, which is tilted. It rises by v for each step ahead, so it falls by v for each step back.", ask: "Along which line on your map does the answer run?", point: ["+now", "+answer"] },
       { do: "4 × 0.6 = 2.4 years down", why: "The answer has to come 4 steps back to you.", point: ["answer", "+drop"] },
       { do: "The answer reaches you at time −2.4", why: "And that's 2.4 years before you asked.", point: ["+early", "drop", "ask"] },

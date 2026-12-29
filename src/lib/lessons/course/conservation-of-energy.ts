@@ -60,7 +60,7 @@ export const LESSON: Lesson = {
     { kind: "work", title: "The inventor and the saw", body: [
       "Now an inventor shows up and says his machine beats the perfect one. With the same four crates, he can lift the fifth half a meter higher than H. We won't argue with him. We'll take his machine, use the perfect one right after it, and see where that gets us.",
     ], sketch: {
-      kind: "free", shows: "Four crates on a ledge 1 meter up, and one crate on the ground. Level lines mark H and half a meter more. Arrows show the trips of the four and of the one",
+      kind: "free", shows: "Four crates on a ledge 1 meter up, and one crate on the ground. Horizontal lines mark H and half a meter more. Arrows show the trips of the four and of the one",
       rough: "We do not know H yet. Its height here is only a guess.",
       parts: [
         { ground: [[-0.3, 0], [6, 0]] }, { line: [[-0.3, 1.4], [2.1, 1.4]], weight: "thick", tone: "quiet" }, { span: [[-0.2, 0], [-0.2, 1.4]], label: "1 m", away: 14 },
@@ -188,7 +188,7 @@ export const LESSON: Lesson = {
         ],
       },
       right: {
-        kind: "free", shows: "A block with a slope of 13 meters and an upright side of 5 meters. 13 links lie on the slope and 5 hang",
+        kind: "free", shows: "A block with a slope of 13 meters and a vertical side of 5 meters. 13 links lie on the slope and 5 hang",
         parts: [
           { line: [[0, 0], [12, 5], [12, 0]], closed: true, fill: true, tone: "blue", weight: "thin", name: "block" }, { dot: [0.31, 0.55], tone: "orange", size: 1.1, name: "long" },
           { dot: [1.23, 0.94], tone: "orange", size: 1.1, name: "long" }, { dot: [2.16, 1.32], tone: "orange", size: 1.1, name: "long" },
@@ -283,7 +283,7 @@ export const LESSON: Lesson = {
       also: [
         { dot: [2, 0], label: "v / g", side: "below", name: "top" }, { text: "½ v", at: [-0.18, 9.8], tone: "purple", name: "average" },
       ],
-      alt: "A graph of speed against time. A straight line falls from v at the start to zero at the time v / g. A level line in the middle, at ½ v, is the average.",
+      alt: "A graph of speed against time. A straight line falls from v at the start to zero at the time v / g. A horizontal line in the middle, at ½ v, is the average.",
     }, lines: [
       { do: "Time to the top: v / g", why: "Just as before, we divide the whole speed by what gravity takes away each second.", point: ["+top", "speed"] },
       { do: "Average speed: ½ v", why: "The speed falls evenly from v to zero, so the average is halfway between them.", point: ["+average"] },

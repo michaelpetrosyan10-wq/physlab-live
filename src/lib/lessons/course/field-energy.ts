@@ -5,7 +5,7 @@ type Place = [number, number];
 type Space = [number, number, number];
 const { cos, sin, PI } = Math;
 const polar = (r: number, degrees: number): Place => [r * cos((degrees * PI) / 180), r * sin((degrees * PI) / 180)];
-/** So far from an upright axis and so high: 0 is to the right, 90 away from you, 270 toward you. */
+/** So far from a vertical axis and so high: 0 is to the right, 90 away from you, 270 toward you. */
 const about = (r: number, degrees: number, high = 0): Space => [...polar(r, degrees), high];
 /** How high the turns of a short coil lie. */
 const turns = [-1.05, -0.7, -0.35, 0, 0.35, 0.7, 1.05], longTurns = [-1.6, -1.2, -0.8, -0.4, 0, 0.4, 0.8, 1.2, 1.6];
@@ -20,7 +20,7 @@ const table = (x: number, label: string, cup: boolean): Part[] => [
   { line: [[x - 0.55, 0], [x + 0.55, 0]], weight: "thick", name: label }, { line: [[x - 0.4, 0], [x - 0.4, -0.7]], name: label }, { line: [[x + 0.4, 0], [x + 0.4, -0.7]], name: label }, { text: label, at: [x, -1.05], name: label },
   { line: [[x - 0.22, 0.52], [x + 0.22, 0.52], [x + 0.15, 0.1], [x - 0.15, 0.1]], closed: true, tone: "orange", ...(cup ? { fill: true } : { dash: true }), name: "cup" },
 ];
-/** Part of a level ring around the upright axis, with an arrowhead counterclockwise, as seen from above. */
+/** Part of a level ring around the vertical axis, with an arrowhead counterclockwise, as seen from above. */
 const ring = (r: number, high: number, from: number, to: number, tone: Tone, name: string, tip = true): Part => ({ arc: [0, 0, high], r, from, to, around: [0, 0, 1], tip, tone, ...(!tip && { weight: "thin" }), name });
 /** A battery that feeds a hot wire: the current runs up through the one and down through the other, and E points from plus to minus in both. */
 const supply: Part[] = [

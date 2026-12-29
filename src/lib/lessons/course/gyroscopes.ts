@@ -136,7 +136,7 @@ export const LESSON: Lesson = {
         { angle: "H O B", label: "θ", name: "angle" }, { arrow: ["B", [2.476, 0.609, 2.2]], tone: "orange", weight: "thick", label: "v", side: "above", name: "v" }, { dot: "B", tone: "ink", size: 1.7, name: "bit" },
         { dot: "O", tone: "ink" },
       ],
-      alt: "An upright axis with the spin arrow ω pointing up along it. The arrow r leads from a point on the axis up and out to a bit of the body, at the angle θ from the axis. The level line r sin θ is the distance of the bit from the axis. The bit goes around on a level circle, and its velocity v points along this circle, counterclockwise as seen from above.",
+      alt: "A vertical axis with the spin arrow ω pointing up along it. The arrow r leads from a point on the axis up and out to a bit of the body, at the angle θ from the axis. The horizontal line r sin θ is the distance of the bit from the axis. The bit goes around on a level circle, and its velocity v points along this circle, counterclockwise as seen from above.",
     }, lines: [
       { do: "distance from the axis = r sin θ", why: "The bit goes around in a circle, and what matters is how far it is from the axis. In the right triangle, that's the side across from θ.", point: ["r", "angle", "distance"] },
       { do: "speed = ω r sin θ", why: "As always for something that turns, the speed is ω times the distance from the axis.", point: ["spin", "distance"] },
@@ -416,7 +416,7 @@ export const LESSON: Lesson = {
         { line: "H C", dash: true, tone: "purple", name: "d sin θ" }, { text: "d sin θ", at: [-0.62, 1.61], tone: "purple", name: "d sin θ" },
         { arrow: ["C", [1.007, 0.15]], tone: "purple", label: "M g", side: "right", name: "weight" }, { angle: ["H", "O", "C"], label: "θ", name: "angle" },
       ],
-      alt: "A leaning top seen from the side. Its axle makes the angle θ with the upright line through its tip. The weight M g pulls down at the center of the top, and the arrow L runs on along the axle. The lower dotted line leads from the upright line to the center and is d sin θ long. The upper one leads to the tip of L and is L sin θ long.",
+      alt: "A leaning top seen from the side. Its axle makes the angle θ with the vertical line through its tip. The weight M g pulls down at the center of the top, and the arrow L runs on along the axle. The lower dotted line leads from the vertical line to the center and is d sin θ long. The upper one leads to the tip of L and is L sin θ long.",
     } },
     { kind: "work", title: "The propeller that lifts the nose", body: [
       "The same arrows work in the air. The propeller of a small plane turns clockwise as the pilot sees it, and the pilot steers to the left. What does the spinning propeller do to the plane? In the drawing we're behind the plane and a little above it, as it flies away from us.",
@@ -479,7 +479,7 @@ export const LESSON: Lesson = {
         { arrow: [[0, 0], [0, -1.6]], tone: "gold", weight: "thick", name: "weight" }, { text: "M g", at: [0.62, -1.15], tone: "gold", name: "weight" },
         { arrow: [[-2.6, 0], [-2.6, 1.6]], tone: "gold", weight: "thick", name: "weight" },
       ],
-      alt: "The wheel seen from its edge, as an upright line on a level axle that hangs on a string at its left end. The pushes on the rim point to the right above the axle and to the left below it. They grow evenly with the height z. The weight M g pulls down at the wheel, and the string pulls up equally hard at the other end. Both pairs twist the same way.",
+      alt: "The wheel seen from its edge, as a vertical line on a level axle that hangs on a string at its left end. The pushes on the rim point to the right above the axle and to the left below it. They grow evenly with the height z. The weight M g pulls down at the wheel, and the string pulls up equally hard at the other end. Both pairs twist the same way.",
     }, lines: [
       { do: "level speed = ω z", why: "First we need the level speed of the bit. In the lesson on rotation we found that on a wheel it's ω times the height above the axle. It's largest at the top, zero level with the axle, and backward below it.", point: ["z", "wheel"] },
       { do: "push = 2 m Ω ω z", why: "This is the push from the carousel, and it points along the axle. The bit also moves up and down, but that's along the line Ω points in, so it needs no such push. Going around with the axle takes an inward push as well, but that one is the same at the top and the bottom, so it doesn't twist anything.", point: ["pushes"] },
@@ -495,7 +495,7 @@ export const LESSON: Lesson = {
       "At a certain depth the circling is just fast enough to use up gravity's twist, and the axle could stay there. But it's still moving down, so it overshoots, like a ball rolling through the bottom of a bowl. Now it's circling too fast. Turning the arrow that quickly takes more twist than gravity has to give, so the axle climbs back up, stops, and dips again. This nodding is called nutation.",
     ], sketch: {
       kind: "free", after: 2,
-      shows: "A wheel seen from its edge, whose axle is held at the left end and has dipped a little below the level line. The spin arrow along it has a small part that points down. An equally long arrow at the support points up",
+      shows: "A wheel seen from its edge, whose axle is held at the left end and has dipped a little below the horizontal line. The spin arrow along it has a small part that points down. An equally long arrow at the support points up",
       parts: [
         { line: [[0, -2.4], [0, 0]], tone: "quiet", weight: "thick", name: "support" }, { line: [[0, 0], [5.2, 0]], dash: true, tone: "quiet", name: "level" },
         { line: [[0, 0], [2.329, -0.581]], tone: "ink", weight: "thick", name: "axle" },
@@ -548,7 +548,7 @@ export const LESSON: Lesson = {
         { text: "stands still", at: [6.283, 0.75], name: "stops" }, { line: [[3.142, 0], [3.142, -2]], tone: "purple", name: "deepest" }, { text: "2 δ₀", at: [3.142, -2.65], tone: "purple", name: "deepest" },
         { text: "δ₀", at: [13.9, -1], tone: "blue", name: "average" },
       ],
-      alt: "The path of the end of the axle, from left to right: two arches that hang down from a level line and meet it in sharp points. At these points the axle stands still. Each arch is 2 δ₀ deep in its middle, and a dotted line at δ₀ marks the average.",
+      alt: "The path of the end of the axle, from left to right: two arches that hang down from a horizontal line and meet it in sharp points. At these points the axle stands still. Each arch is 2 δ₀ deep in its middle, and a dotted line at δ₀ marks the average.",
     } },
     { kind: "work", title: "Going deeper: the nods of our wheel", body: [
       "Let's put in the numbers for our bicycle wheel, with L = 3.39 and τ = 3.92. How quick are the nods, and how deep?",
@@ -587,7 +587,7 @@ export const LESSON: Lesson = {
         { circle: [0, 0, 0], r: 2.05, around: [0, -0.375, 0.927], tone: "blue", weight: "thick", name: "inner ring" },
         { arrow: [[0, 0, 0], [0, -3.338, -1.349]], tone: "orange", weight: "thick", label: "spin", side: "below", name: "arrow" }, { text: "case", at: [1.62, 2.78], name: "case" },
       ],
-      alt: "A spinning wheel inside two rings. The wheel turns on an axle in the inner ring, and its arrow points along this axle. The inner ring swings about a level line in the outer ring. The outer ring swings about an upright line in the case.",
+      alt: "A spinning wheel inside two rings. The wheel turns on an axle in the inner ring, and its arrow points along this axle. The inner ring swings about a horizontal line in the outer ring. The outer ring swings about a vertical line in the case.",
     } },
     { kind: "read", title: "Using the shove", body: [
       "You can also use the shove you felt on the swivel chair. Some ships carry a heavy spinning wheel to keep them from rolling in the waves. When the wheel is tilted on purpose, it shoves sideways, and if you tilt it at the right moment, the shove works against the waves.",
@@ -703,7 +703,7 @@ export const LESSON: Lesson = {
         { arc: [0, -2.5, 0], r: 0.45, from: 60, to: 370, around: [0, 1, 0], tip: true, tone: "orange", name: "middle" }, { text: "clean", at: [0.9, 0, 1.75], tone: "blue", name: "upright" },
         { text: "clean", at: [-2.98, 0.12], tone: "gold", name: "long" }, { text: "tumbles", at: [1.1, -3, 0], tone: "orange", name: "middle" },
       ],
-      alt: "A book that lies flat, with three lines through its middle. Around the upright line and around the line along its long side it turns cleanly. Around the line along its shorter side it tumbles.",
+      alt: "A book that lies flat, with three lines through its middle. Around the vertical line and around the line along its long side it turns cleanly. Around the line along its shorter side it tumbles.",
     } },
     { kind: "read", title: "Going deeper: why the middle axis fails", body: [
       "Why should the middle axis be any different? After the toss nothing is twisting the book, because its weight pulls at the center of mass. So from the ground, L stays fixed while the book turns.",

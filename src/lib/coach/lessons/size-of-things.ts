@@ -7,162 +7,162 @@ import { an, capital, many, num, PEOPLE, raised, round } from "../write";
 const mistakes: Mistake[] = [
   {
     id: "narrower-is-sharper", habit: "everyday", name: "Narrower must mean sharper",
-    thinking: "Pinch a garden hose and the jet gets thin. A narrow funnel pours more exactly than a wide one. So a narrower gap should give a narrower beam, and close behind a wide gap that is even true.",
+    thinking: "Pinch a garden hose and you get a thin jet, and a narrow funnel pours more precisely than a wide one. So you'd expect a narrower gap to give a narrower beam, and while the gap is still wide, it does.",
     why: [
-      "Stand in a room with the door a hand's width open while people talk next door. Their voices do not come in as a thin beam. They fill your whole room, because a voice has waves about as long as the gap is wide, or longer.",
-      "Or build a pinhole camera from a shoe box. A hole of 3 mm gives a blurred picture, and one of a third of a millimeter a crisp one. Now try a hole of 0.05 mm. The picture is blurred again, for each point of light fans out behind the hole.",
+      "Stand in a room while people talk next door, with the door open a hand's width. Their voices don't come in as a thin beam. They fill the whole room, because most of the waves in a voice are longer than the gap is wide.",
+      "Or think of a pinhole camera made from a shoebox. A 3 mm hole gives a blurry picture, and a hole a third of a millimeter wide gives a crisp one. But at 0.05 mm the picture gets blurry again, because the light from each point fans out behind the hole.",
     ],
-    fix: "Count two things: the width of the gap itself, and the fan behind it, which is λ/w times the distance. When the gap shrinks, the fan grows.",
-    always: "Narrower gap, wider fan. Ask which of the two is larger here.",
+    fix: "Keep track of two things: the width of the gap, and the fan behind it, which is λ/w times the distance. When the gap shrinks, the fan grows.",
+    always: "Narrower gap, wider fan. Ask which of the two is bigger here.",
   },
   {
-    id: "wrong-way", habit: "scaling", name: "Let it go the wrong way",
-    thinking: "Most things grow together: more hours, more pay. Here one number goes down when another one goes up, and somewhere in your work it moved the wrong way. A fraction that stands on its head does the same.",
+    id: "wrong-way", habit: "scaling", name: "Went the wrong way",
+    thinking: "Most things grow together: work more hours and you get more pay. Here, though, one number goes down when the other goes up, and somewhere along the way yours moved in the wrong direction. Turning a fraction upside down does the same thing.",
     why: [
-      "Press down one end of a seesaw and the other end rises. The pairs of this lesson sit on such seesaws, because a product is fixed: the wavelength times the momentum is h, and the width of a slit times the angle of its fan is the wavelength.",
-      "Try it with small numbers. If a × b is always 12 and a goes from 2 to 4, then b goes from 6 to 3. Let b double as well, and a × b would be 48.",
+      "When one end of a seesaw goes down, the other end goes up. This lesson is full of pairs like that, because their product is fixed: wavelength times momentum is always h, and the width of a slit times the angle of its fan is always the wavelength.",
+      "You can see it with small numbers. If a × b is always 12 and a goes from 2 to 4, then b has to drop from 6 to 3. If b doubled too, a × b would be 48.",
     ],
-    fix: "Before you calculate, say which way the answer has to move. Then check that your number moved that way.",
-    always: "Make one number ten times larger and ask which way the answer goes.",
+    fix: "Before you calculate, say which way the answer should move. Then check that your number did.",
+    always: "Make one number ten times bigger and ask which way the answer goes.",
   },
   {
     id: "lost-square", habit: "scaling", name: "Lost or misplaced a square",
-    thinking: "There is a square in the rule, or a root on the way back, and it went missing or landed in the wrong place. In daily life twice as much of one thing nearly always means twice as much of another, so a factor without a square feels right.",
+    thinking: "There's a square in the rule, or a square root on the way back, and it got lost or ended up in the wrong place. In everyday life, twice as much of one thing usually means twice as much of another, so a factor without a square feels right.",
     why: [
-      "Throw a ball up twice as fast and it climbs four times as high. You can see it in any yard. The height goes with the energy, and the energy goes with the square.",
-      "It is the same here. Keep an electron in half the space and its momentum doubles. Its energy of motion goes with p², so that becomes four times as large. And the steps in a box stand at 1, 4 and 9, not at 1, 2 and 3.",
+      "Throw a ball up twice as fast and it goes four times as high. That's because the height depends on the energy, and the energy goes with the square of the speed.",
+      "It's the same here. If you keep an electron in half the space, its momentum doubles, but its energy of motion goes with p², so that becomes four times as big. And the steps in a box are at 1, 4 and 9, not at 1, 2 and 3.",
     ],
-    fix: "Write the rule down, put the factor in place of the letter, and square it together with the letter.",
-    always: "Put the factor into the formula in brackets, and square the whole bracket.",
+    fix: "Write down the rule, put your factor right next to the letter it belongs to, and square the two together.",
+    always: "Put the factor in parentheses in the formula, and square the whole thing.",
   },
   {
     id: "power-of-ten", habit: "units", name: "Lost a power of ten",
-    thinking: "The digits are right, and the size slipped. With nanometers, millimeters and a number like 10⁻³⁴ in the same line that happens to everybody who carries the powers along in the head.",
+    thinking: "Your digits are right, but the size is off. With nanometers, millimeters and numbers like 10⁻³⁴ all in one line, that happens to everyone who tries to keep track of the powers in their head.",
     why: [
-      "Think of a ruler. A million nanometers fit into one millimeter, and a thousand millimeters into one meter. One missed step of three zeros turns an atom into a grain of smoke.",
-      "The size of the answer gives it away. The waves of slow neutrons and of electrons in atoms are about as long as an atom is wide, 0.1 to 0.3 nm. An answer a thousand times off belongs to some other thing.",
+      "There are a million nanometers in a millimeter and a thousand millimeters in a meter. Lose just three zeros somewhere, and an atom turns into a speck of smoke.",
+      "The size of an answer can tell you that something went wrong. Slow neutrons, and electrons in atoms, have waves about as long as an atom is wide, 0.1 to 0.3 nm. If you're a thousand times off, you're describing something else entirely.",
     ],
-    fix: "Turn everything into meters, kilograms and seconds first. Then add up the powers of ten by themselves, apart from the digits.",
-    always: "Work out the digits in one line and the powers of ten in another.",
+    fix: "First turn everything into meters, kilograms and seconds. Then work out the powers of ten separately from the digits.",
+    always: "Do the digits on one line and the powers of ten on another.",
   },
   {
-    id: "not-the-momentum", habit: "names", name: "Took speed or energy for momentum",
-    thinking: "Speed, energy and momentum all rise together, so any of them seems good enough to find a wave. And light has an easy rule for its energy that is tempting to use for everything.",
+    id: "not-the-momentum", habit: "names", name: "Used speed or energy instead of momentum",
+    thinking: "Speed, energy and momentum all go up together, so any of them seems good enough for finding the wave. And light has such an easy rule for its energy that it's tempting to use it for everything.",
     why: [
-      "Let a tennis ball and a bowling ball roll toward your foot at the same speed. Your foot will tell you that something about them is not the same. That something is momentum, mass times speed, and it is what λ = h/p asks for.",
-      "A neutron is about 1,800 times heavier than an electron. At the same speed its wave is 1,800 times shorter. And light follows another rule altogether: its energy is the momentum times the speed of light, not p²/2m.",
+      "Imagine a tennis ball and a bowling ball rolling toward your foot at the same speed. You know they won't feel the same. The difference is momentum, mass times speed, and that's what λ = h/p asks for.",
+      "A neutron is about 1,800 times as heavy as an electron, so at the same speed its wave is 1,800 times shorter. And light follows a different rule: its energy is its momentum times the speed of light, not p²/2m.",
     ],
-    fix: "Work out m v for the thing that is flying. If you have its energy of motion, use E = p²/2m. Only then go on to the wavelength.",
+    fix: "Work out m v for the thing that's moving. If you have its energy of motion instead, get the momentum from E = p²/2m. Only then go on to the wavelength.",
     always: "First the momentum, with the mass in it. Then the wave.",
   },
   {
-    id: "h-or-hbar", habit: "names", name: "Mixed up h, ħ and half of ħ",
-    thinking: "The same constant comes in several sizes: h for a full turn, ħ for one radian, and ħ/2 as the lowest limit. They look alike, and nothing in a question says loudly which of them belongs there.",
+    id: "h-or-hbar", habit: "names", name: "Mixed up h, ħ and ħ/2",
+    thinking: "The same constant comes in three sizes: h for a full turn, ħ for one radian, and ħ/2 as the lowest limit. They look alike, and the question doesn't tell you which one you need.",
     why: [
-      "A full turn is 6.28 radians. So what a full turn is worth, h, is 6.28 times what one radian is worth, ħ. When you count whole waves or whole swings, h belongs there. When you count radians, ħ does.",
-      "The half is another matter. It comes out when you ask for the best of all lumps and count each spread as a typical distance from the middle. A bell reaches ħ/2, and nothing gets below.",
+      "A full turn is 6.28 radians, so what goes with a full turn, h, is 6.28 times what goes with one radian, ħ. When you count whole waves or whole swings, use h. When you count radians, use ħ.",
+      "The ½ comes from somewhere else. It shows up when you measure each spread as a typical distance from the middle and ask for the best possible lump. A bell curve gets down to ħ/2, and nothing gets below it.",
     ],
-    fix: "Ask what is being counted. Waves and swings go with h, radians go with ħ, and the smallest possible spread goes with ħ/2.",
+    fix: "Ask what you're counting. Whole waves and swings go with h, radians go with ħ, and the smallest possible spread goes with ħ/2.",
     always: "Waves with h, radians with ħ, the smallest spread with ħ/2.",
   },
   {
-    id: "crest-is-lump", habit: "names", name: "Took the crest for the thing",
-    thinking: "What you see moving in a wave are its crests, so their speed, ω/k, looks like the speed of the whole. For sound in air, and for light in empty space, the two are even the same.",
+    id: "crest-is-lump", habit: "names", name: "Followed a crest instead of the lump",
+    thinking: "When you watch a wave, what you see moving is its crests, so their speed, ω/k, looks like the speed of the whole thing. And for sound in air, or light in empty space, the two really are the same.",
     why: [
-      "Throw a stone into a pond and keep your eyes on one single crest of the ring. It appears at the back edge, runs forward through the ring and dies out at the front. The ring as a whole goes only about half as fast. So one wave has two speeds.",
-      "For a particle it is the other way around. The crests go at half the speed and fall behind. The particle is found where the arrows are long, and that is where the lump is.",
+      "Throw a stone into a pond and keep your eye on a single crest in the ring. It appears at the back, runs forward through the ring and dies out at the front, while the ring itself moves only about half as fast. So one wave can have two speeds.",
+      "With a particle it's the other way around. The crests move at half the speed and fall behind. But you find the particle where the arrows are long, and that's where the lump is.",
     ],
-    fix: "For the thing itself, divide the changes: Δω/Δk, or ΔE/Δp. Dividing ω by k gives you a crest.",
-    always: "The thing is where the lump is. Use Δω/Δk, not ω/k.",
+    fix: "To follow the thing itself, divide the changes: Δω/Δk, or ΔE/Δp. If you divide ω by k, you get the speed of a crest.",
+    always: "Follow the lump, not a crest: Δω/Δk, not ω/k.",
   },
   {
     id: "bad-tools", habit: "cause", name: "Blamed the tools",
-    thinking: "A blurred photo gets sharp with a better camera, and a rough hand can learn to be gentle. So when something stays vague or unseen, it seems that our instruments are to blame and that better ones will put it right.",
+    thinking: "A better camera gives you a sharper photo, and with practice you can learn a gentler touch. So when something is vague or can't be seen, it's natural to blame the instruments and expect better ones to fix it.",
     why: [
-      "Lay two combs with slightly different teeth on top of each other and hold them against the light. Bright patches appear where the teeth agree. How wide a patch is comes from the combs. A better magnifying glass does not change it.",
-      "A short lump of waves is like such a patch. It is built from very different waves, so it has no single momentum that a tool could find. The vagueness is in the thing, not in the looking.",
+      "Lay two combs with slightly different teeth on top of each other and hold them up to the light. You'll see bright patches where the teeth line up. How wide a patch is depends on the combs, and a better magnifying glass won't change it.",
+      "A short lump of waves is like one of those patches. It's made of very different waves, so it has no single momentum for any tool to find. The vagueness is in the thing itself, not in how we look at it.",
     ],
-    fix: "Ask whether there is a sharp value at all. The wave tells you. The tools come second.",
-    always: "Ask first what the wave has to show. Only then blame the tool.",
+    fix: "First ask whether there's a sharp value to find at all. The wave tells you that, so the tools come second.",
+    always: "First ask what the wave has to show. Only then blame the tool.",
   },
   {
     id: "past-is-future", habit: "limits", name: "Took a finished flight for a forecast",
-    thinking: "You know where it was and how fast it flew, so it seems that you know everything about it. Then either a law of nature has been broken, or the numbers must be good for the next moment as well.",
+    thinking: "You know where it was and how fast it flew, so it feels as if you know everything about it. Then either a law of nature has been broken, or the numbers must be good for the next moment too.",
     why: [
-      "When a bird has landed on the second tree, you can say exactly how fast it flew from the first one. That tells you nothing about where it flies next.",
-      "For a particle the second mark does even more. It presses the particle into a small place, and from then on its momentum is wide open. Send a hundred more in the same way and they strike in a hundred different places. The principle speaks about that: about what comes next.",
+      "Once a bird has flown from one tree to the next, you can say exactly how fast it flew. That doesn't tell you where it's going next.",
+      "With a particle it goes even further. Catching it puts it in a small place, and from then on its momentum is wide open. Send a hundred more in the same way, and they'll land in a hundred different spots. What comes next is what the principle is about.",
     ],
-    fix: "Ask which time each number speaks about. Numbers about the past may be as exact as you like. What cannot be had is a sharp place and a sharp momentum from now on.",
-    always: "Ask: does this number describe the past, or does it foretell something?",
+    fix: "Ask what time each number is about. Numbers about the past can be as exact as you like. What you can't have is a sharp position and a sharp momentum from now on.",
+    always: "Ask: does this number describe the past, or does it predict something?",
   },
   {
-    id: "daily-picture", habit: "picture", name: "Trusted a picture from daily life",
-    thinking: "You pictured something you know: small hard balls that push through, slow down, touch or lie still, or a wave that fills the room like sound. Everything we have ever held or heard behaves that way, so the picture comes by itself.",
+    id: "daily-picture", habit: "picture", name: "Trusted an everyday picture",
+    thinking: "You pictured something familiar: hard little balls that push through, slow down, touch or lie still, or a wave filling a room like sound. Everything we've ever held or heard behaves that way, so the picture comes by itself.",
     why: [
-      "A ball goes through one of two slits and makes no stripes. Electrons, neutrons and whole atoms do make stripes, and crystals throw them to the side only at certain angles. No ball knows about such angles.",
-      "And a picture with marbles explains nothing about hardness. It only passes the question on: why is a marble hard? In the end the answer has to be about something that is not a small marble.",
+      "If you throw balls at two slits, you don't get stripes. Electrons, neutrons and even whole atoms do make stripes, and crystals throw them out sideways only at certain angles. No ball cares about angles like that.",
+      "And a picture with marbles doesn't explain why things are hard. It just leaves you asking why a marble is hard. Sooner or later the answer has to involve something that isn't a little marble.",
     ],
-    fix: "Ask what its amplitude does: how long the wave is, how much room it has, and which ways agree.",
-    always: "When a picture from daily life answers at once, ask what the wave says.",
+    fix: "Ask what the amplitude does: how long the wave is, how much room it has, and where its parts agree.",
+    always: "When an everyday picture gives you an instant answer, ask what the wave says.",
   },
   {
     id: "only-half", habit: "part", name: "Counted one of two equal parts",
-    thinking: "Something here comes in two equal parts: a way down and up again, a band to the left and to the right, two half-waves in a whole one, two electrons on a step. You and the question counted it differently, one part where both belong or both where one belongs.",
+    thinking: "Something here comes in two equal parts: a trip down and back up, a bright band to the left and right, two half-waves in a whole one, or two electrons on a step. You counted one part where both belong, or both where only one does.",
     why: [
-      "Shout at a cliff that is 170 meters away. The echo is back after one second, not after half a second, because the sound goes there and back, 340 meters. The deeper layer of a crystal is such a cliff.",
-      "A swinging rope with a single arc holds only half a wave. A whole wave has a hill and a valley. So on a rope of 3 meters the lowest wave is 6 meters long.",
+      "Shout at a cliff 170 meters away and the echo comes back after a full second, not half a second, because the sound has to go there and back, 340 meters in all. The deeper layer of a crystal works just like that cliff.",
+      "Or take a jump rope swinging in a single arc. That's only half a wave, because a whole wave has a hill and a valley. So on a 3-meter rope, the lowest wave is 6 meters long.",
     ],
-    fix: "Make a small sketch and run your finger along the whole way. Count every piece that the finger passes.",
+    fix: "Make a quick sketch and trace the whole path with your finger. Count every piece you pass.",
     always: "There and back, left and right, hill and valley: count both.",
   },
   {
     id: "one-side", habit: "part", name: "Followed only one of them",
-    thinking: "More than one thing counts here. They work against each other, or they add up, and you followed one of them. It is usually the one that the question names first, while the others work quietly.",
+    thinking: "More than one thing matters here. They work against each other or add up, and you followed just one of them. That's usually the one the question mentions first, while the others work quietly in the background.",
     why: [
-      "A shop that takes in 500 dollars a day sounds rich, until you hear that its costs are 490. One number alone never says how the shop is doing.",
-      "In an atom the pull gains energy and the motion costs energy. With the pull alone every atom would shrink to a point. With the motion alone every atom would fly apart. Atoms do neither, so both must be in the sum.",
+      "A store that takes in 500 dollars a day sounds like a good business, until you hear that it costs 490 dollars a day to run. One number alone can't tell you how it's doing.",
+      "In an atom, the pull gains energy and the motion costs energy. With only the pull, every atom would shrink to a point, and with only the motion, every atom would fly apart. Atoms do neither, so both have to be in the sum.",
     ],
-    fix: "Write down side by side everything that counts, each with its sign, before you say anything about the total.",
-    always: "Write all of them side by side first, and only then decide.",
+    fix: "Before you say anything about the total, write down everything that counts, each with its sign.",
+    always: "Write them all down side by side, and only then decide.",
   },
   {
     id: "step-for-jump", habit: "change", name: "Took the step for the jump",
-    thinking: "The energy of a step is a number you worked out, so it looks like the energy of the light. But the electron does not fall to zero. It starts on one step and lands on another.",
+    thinking: "The steps are the numbers in front of you, so it's natural to take one of them, or a sum, for the light. But a photon carries only what lies between two steps, the one where the electron starts and the one where it ends up.",
     why: [
-      "Jump down from the third stair to the second, and your knees feel one stair, not three. How high the third stair is above the cellar makes no difference.",
+      "When you jump from the third stair down to the second, your knees feel one stair, not three. It doesn't matter how high the third stair is above the basement.",
       "Light is what the electron gives away. If it had 9 units and keeps 4, it gives away 5. If the photon took all 9, the electron would have nothing left on its new step.",
     ],
-    fix: "Write down both steps, the upper one and the lower one, and subtract.",
-    always: "A photon is a difference. Write two steps and subtract.",
+    fix: "Write down both steps, the upper and the lower, and subtract.",
+    always: "A photon is a difference. Write down two steps and subtract.",
   },
   {
-    id: "stopped-early", habit: "reading", name: "Stopped at a number on the way",
-    thinking: "What you worked out is right, and it is needed on the way. It took some work to get there, so it feels like the end. But the question asks for something else.",
+    id: "stopped-early", habit: "reading", name: "Stopped at a number along the way",
+    thinking: "What you worked out is right, and you do need it along the way. It took some work to get there, so it feels like the end. But the question is asking for something else.",
     why: [
-      "Say your number together with its unit, and you can hear it. An angle of 0.005 is not yet a distance on a wall. A momentum is not a wavelength.",
-      "On a long walk every corner looks like the last one. Read the final sentence of the question again there, and you notice that the door is one house farther on.",
+      "Say your number out loud with its unit and you'll hear it. An angle of 0.005 isn't a distance on a wall yet, and a momentum isn't a wavelength.",
+      "It's like getting off the bus a stop early because the street looks right. When you check the address again, you see that you have a little farther to go.",
     ],
     fix: "Say what your number is, with its unit, and compare that with the last sentence of the question.",
     always: "Name your number and its unit, then read the question once more.",
   },
   {
-    id: "unseen-is-unreal", habit: "cause", name: "What nobody sees is not there",
-    thinking: "Quantum physics is often told as if a person had to look before anything happens, and science as if it might speak only of what can be seen. Both sound strict and modern, so they are easy to believe.",
+    id: "unseen-is-unreal", habit: "cause", name: "Thought that what nobody sees isn't there",
+    thinking: "Quantum physics is often told as if nothing happens until someone looks, and science as if it may only talk about what can be seen. Both sound strict and modern, so they're easy to believe.",
     why: [
-      "Nobody has ever seen the wind. You see leaves and sails and a hat that flies away, and from them you know how hard it blows and from where. An idea is good when something follows from it that can be checked.",
-      "And marks do not wait for an audience. Ferns that died 300 million years ago left their prints in the rock, and no one was there. In an experiment, too, it is the mark that counts, in a film, a crystal or a grain of dust.",
+      "Nobody has ever seen the wind. You see leaves and sails and a hat flying off, and from those you know how hard it's blowing and from where. An idea is good when something follows from it that you can check.",
+      "And marks don't wait for an audience. Ferns that died 300 million years ago left their prints in rock when no one was around. It's the same in an experiment: what counts is the mark, in a film, a crystal or a grain of dust.",
     ],
-    fix: "Ask two things. Is a mark left somewhere? And does something follow from the idea that can be tested?",
-    always: "Ask for the mark and for the test, not for the spectator.",
+    fix: "Ask two things. Does it leave a mark somewhere? And does anything follow from the idea that we can test?",
+    always: "Look for the mark and the test, not for the spectator.",
   },
   {
     id: "push-from-outside", habit: "everyday", name: "Looked for one more force",
-    thinking: "When something keeps its size, holds together or resists, we look for a force that does it: gravity, a wall, two charges that repel. In daily life there nearly always is one, so you named it.",
+    thinking: "When something keeps its size, holds together or resists, we look for a force that does it: gravity, a wall, two charges that repel. In everyday life there almost always is one, so you named one.",
     why: [
-      "For a stone gravity is easy to test. Its parts attract each other so weakly that two stones side by side do not even begin to roll together. And a stone in a spaceship is as hard as one on the Earth.",
-      "In hydrogen there is only a pull. Nothing repels the electron. Still it does not fall in, because being kept in a small place costs energy of motion. That resistance needs no extra force.",
+      "With a stone, it's easy to test whether gravity does it. Gravity is so weak that two stones lying side by side don't even start rolling toward each other. And a stone in a spaceship is just as hard as one on Earth.",
+      "In hydrogen there's only a pull, and nothing repels the electron. It still doesn't fall in, because keeping it in a small space costs energy of motion. That resistance doesn't need any extra force.",
     ],
-    fix: "Ask what it would cost to press the electrons into less room. That cost is what pushes back.",
+    fix: "Ask what it would cost to squeeze the electrons into less room. That cost is what pushes back.",
     always: "Before you name a force, ask what less room would cost.",
   },
 ];
@@ -224,16 +224,16 @@ const turningArrows = (r: Random, level: Level): Made | null => {
     if (kind === 0) {
       const wave = r.pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.25, 1.5, 2, 2.5]), k = TAU / wave, thing = r.pick(["a free electron", "a neutron on its way", "a helium atom in a beam", "a proton in empty space"]);
       return {
-        question: `Walk along the wave of ${thing}. Its arrows have gone around once after every ${wave} nm. By how many radians do they turn in each nanometer? That is k.`,
-        right: { value: k, why: `One turn is 2π = 6.283 radians, and it takes ${wave} nm. So k = 6.283 / ${wave} = ${num(k)} radians in each nanometer.` },
+        question: `Walk along the wave of ${thing}. Its arrows make one full turn every ${wave} nm. How many radians do they turn per nanometer? That number is k.`,
+        right: { value: k, why: `One full turn is 2π = 6.283 radians, and it takes ${wave} nm. So k = 6.283 / ${wave} = ${num(k)} radians per nanometer.` },
         wrong: [
-          { value: 1 / wave, why: `${num(1 / wave)} is how many whole turns there are in a nanometer. Each of them is 6.283 radians.`, mistake: "h-or-hbar", work: [`1 / ${wave} = ${num(1 / wave)}`] },
-          { value: TAU * wave, why: "You multiplied by the wavelength. Then a longer wave would turn faster along the way, and it is the other way around.", mistake: "wrong-way", work: [`6.283 × ${wave} = ${num(TAU * wave)}`] },
-          { value: 360 / wave, why: "That is in degrees. k counts radians, and a full turn has 6.283 of them.", mistake: "h-or-hbar", work: [`360 / ${wave} = ${num(360 / wave)}`] },
+          { value: 1 / wave, why: `${num(1 / wave)} is the number of full turns per nanometer, and each of them is 6.283 radians.`, mistake: "h-or-hbar", work: [`1 / ${wave} = ${num(1 / wave)}`] },
+          { value: TAU * wave, why: "You multiplied by the wavelength. That would make a longer wave turn faster as you walk, and it's the other way around.", mistake: "wrong-way", work: [`6.283 × ${wave} = ${num(TAU * wave)}`] },
+          { value: 360 / wave, why: "That's in degrees. k counts radians, and a full turn has 6.283 of them.", mistake: "h-or-hbar", work: [`360 / ${wave} = ${num(360 / wave)}`] },
         ],
-        typed: { unit: "radians per nm", hint: "How many radians are there in one full turn? That turn is spread over one wavelength." },
-        solution: ["k says how many radians the arrows turn in each unit of length.", `Over one wavelength, ${wave} nm, they go around once. That is 2π = 6.283 radians.`, `Divide the turning by the length: 6.283 / ${wave} = ${num(k)} radians per nanometer.`],
-        sense: `In one nanometer there are ${num(1 / wave)} waves${wave > 1 ? ", so less than one full turn" : ""}. ${wave > 1 ? "The number has to be below 6.283." : "The number has to be above 6.283."}`,
+        typed: { unit: "radians per nm", hint: "How many radians are in one full turn? That turn is spread over one wavelength." },
+        solution: ["k tells you how many radians the arrows turn per unit of length.", `Over one wavelength, ${wave} nm, they make one full turn, which is 2π = 6.283 radians.`, `So divide the turn by the length: 6.283 / ${wave} = ${num(k)} radians per nanometer.`],
+        sense: `There are ${num(1 / wave)} waves in one nanometer${wave > 1 ? ", less than one full turn" : ""}. ${wave > 1 ? "So the number has to be below 6.283." : "So the number has to be above 6.283."}`,
         // A quarter of a wave from the start, the arrow stands straight up.
         proof: () => solve((q) => Math.cos((q * wave) / 4), 0, (3 * Math.PI) / wave),
       };
@@ -241,32 +241,32 @@ const turningArrows = (r: Random, level: Level): Made | null => {
     if (kind === 1) {
       const p = r.pick([0.5, 0.8, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 20]), wave = 0.663 / p, thing = r.pick(["An electron", "A neutron", "A proton", "A helium atom"]);
       return {
-        question: `${thing} flies with a momentum of ${p === 1 ? "" : `${p} × `}10⁻²⁴ kg·m/s. How long is its wave, in nanometers? (h = 6.63 × 10⁻³⁴ J s, and 1 nm is 10⁻⁹ m.)`,
+        question: `${thing} is moving with a momentum of ${p === 1 ? "" : `${p} × `}10⁻²⁴ kg·m/s. How long is its wave, in nanometers? (h = 6.63 × 10⁻³⁴ J s, and 1 nm is 10⁻⁹ m.)`,
         right: { value: wave, why: `λ = h/p. The digits give 6.63 / ${p} = ${num(6.63 / p)}, and 10⁻³⁴ divided by 10⁻²⁴ is 10⁻¹⁰. So λ is ${num(wave)} nm.` },
         wrong: [
-          { value: wave / TAU, why: "You divided ħ by the momentum. That is the length in which the arrow turns by one radian. The wavelength belongs to the full turn, and to h.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${p} × 10⁻²⁴) = ${num(wave / TAU)} × 10⁻⁹`] },
-          { value: wave * 10, why: "The digits are right, but 10⁻¹⁰ m is a tenth of a nanometer.", mistake: "power-of-ten", work: [`6.63 / ${p} = ${num(6.63 / p)}`, `taken as ${num(6.63 / p)} nm`] },
-          { value: 0.663 * p, why: "You multiplied by the momentum. But more momentum makes the wave shorter.", mistake: "wrong-way", work: [`6.63 × ${p} = ${num(6.63 * p)}, and then the powers of ten`] },
+          { value: wave / TAU, why: "You divided ħ by the momentum, which gives the distance over which the arrow turns by one radian. The wavelength is a full turn, so it goes with h.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${p} × 10⁻²⁴) = ${num(wave / TAU)} × 10⁻⁹`] },
+          { value: wave * 10, why: "Your digits are right, but 10⁻¹⁰ m is a tenth of a nanometer.", mistake: "power-of-ten", work: [`6.63 / ${p} = ${num(6.63 / p)}`, `taken as ${num(6.63 / p)} nm`] },
+          { value: 0.663 * p, why: "You multiplied by the momentum. But more momentum makes a wave shorter, not longer.", mistake: "wrong-way", work: [`6.63 × ${p} = ${num(6.63 * p)}, and then the powers of ten`] },
         ],
-        typed: { unit: "nm", hint: "Divide h by the momentum. Do the digits first and the powers of ten afterwards." },
-        solution: ["The momentum and the wavelength belong together: λ = h/p.", `Digits: 6.63 / ${p} = ${mid(6.63 / p)}. Powers of ten: 10⁻³⁴ / 10⁻²⁴ = 10⁻¹⁰.`, `So λ = ${mid(6.63 / p)} × 10⁻¹⁰ m. A nanometer is 10⁻⁹ m, so that is ${num(wave)} nm.`],
-        sense: `An atom is about 0.1 to 0.3 nm wide. ${wave < 0.08 ? "This wave is shorter than an atom." : wave < 0.4 ? "This wave is about as long as an atom is wide." : "This wave reaches over several atoms."}`,
+        typed: { unit: "nm", hint: "Divide h by the momentum. Do the digits first, then the powers of ten." },
+        solution: ["Momentum and wavelength are tied together by λ = h/p.", `Digits: 6.63 / ${p} = ${mid(6.63 / p)}. Powers of ten: 10⁻³⁴ / 10⁻²⁴ = 10⁻¹⁰.`, `So λ = ${mid(6.63 / p)} × 10⁻¹⁰ m. A nanometer is 10⁻⁹ m, which makes it ${num(wave)} nm.`],
+        sense: `An atom is about 0.1 to 0.3 nm wide. ${wave < 0.08 ? "This wave is shorter than that." : wave < 0.4 ? "This wave is about the same length." : "This wave stretches across several atoms."}`,
         // Walk along until the arrow, which turns by p/ħ in each meter, has gone around once.
         proof: () => { let x = 0, angle = 0; const step = wave / 3000; while (angle < TAU) { x += step; angle += (p * 1e-24 * step * 1e-9 * TAU) / h; } return x; },
       };
     }
     const f = r.pick([2, 2.5, 3, 4, 4.5, 5, 6, 8, 10, 12, 15, 20]), E = 0.414 * f, thing = r.pick(["a free electron", "an electron that flies through empty space", "a photon", "a slow electron in a vacuum tube"]);
     return {
-      question: `At one place the arrow of ${thing} goes around ${f} × 10¹⁴ times in each second. How large is the energy that belongs to it, in eV? (h = 4.14 × 10⁻¹⁵ eV s.)`,
-      right: { value: E, why: `Whole turns per second go with h: E = h f = 4.14 × 10⁻¹⁵ × ${f} × 10¹⁴ = ${num(E)} eV.` },
+      question: `At one place, the arrow of ${thing} makes ${f} × 10¹⁴ full turns per second. What energy goes with that, in eV? (h = 4.14 × 10⁻¹⁵ eV s.)`,
+      right: { value: E, why: `Full turns per second go with h: E = h f = 4.14 × 10⁻¹⁵ × ${f} × 10¹⁴ = ${num(E)} eV.` },
       wrong: [
-        { value: E / TAU, why: "You used ħ, but ħ goes with radians per second. Here whole turns are counted, and each is worth h.", mistake: "h-or-hbar", work: [`4.14 / 6.283 = ${num(4.14 / TAU)}`, `${num(0.414 / TAU)} × ${f} = ${num(E / TAU)}`] },
-        { value: E * TAU, why: "You turned the swings into radians and then still used h. Either h with turns, or ħ with radians.", mistake: "h-or-hbar", work: [`6.283 × ${f} = ${num(TAU * f)}`, `0.414 × ${num(TAU * f)} = ${num(E * TAU)}`] },
-        { value: E * 10, why: `10⁻¹⁵ times 10¹⁴ is 10⁻¹, a tenth. That tenth is missing.`, mistake: "power-of-ten", work: [`4.14 × ${f} = ${num(4.14 * f)}`] },
+        { value: E / TAU, why: "You used ħ, but that goes with radians per second. Here we're counting full turns, and those go with h.", mistake: "h-or-hbar", work: [`4.14 / 6.283 = ${num(4.14 / TAU)}`, `${num(0.414 / TAU)} × ${f} = ${num(E / TAU)}`] },
+        { value: E * TAU, why: "You changed the full turns into radians and then still used h. Use h with full turns, or ħ with radians.", mistake: "h-or-hbar", work: [`6.283 × ${f} = ${num(TAU * f)}`, `0.414 × ${num(TAU * f)} = ${num(E * TAU)}`] },
+        { value: E * 10, why: `10⁻¹⁵ times 10¹⁴ is 10⁻¹, which is a tenth. That tenth got lost.`, mistake: "power-of-ten", work: [`4.14 × ${f} = ${num(4.14 * f)}`] },
       ],
-      typed: { unit: "eV", hint: "Whole turns are counted here. Which constant goes with whole turns, h or ħ?" },
-      solution: ["The turning with time is the energy. Counted in whole turns per second it is E = h f.", `Digits: 4.14 × ${f} = ${mid(4.14 * f)}. Powers of ten: 10⁻¹⁵ × 10¹⁴ = 10⁻¹.`, `So E = ${num(E)} eV.`],
-      sense: `${E < 1.6 ? "For light that would be infrared, which nobody can see." : E < 3.2 ? "Photons of light that we can see carry between 1.6 and 3.2 eV, and this is one of them." : "Photons of light that we can see carry at most 3.2 eV. This is more, and belongs to ultraviolet light."}`,
+      typed: { unit: "eV", hint: "You're counting full turns. Which constant goes with those, h or ħ?" },
+      solution: ["Energy is how fast the arrow turns in time. With full turns per second, that's E = h f.", `Digits: 4.14 × ${f} = ${mid(4.14 * f)}. Powers of ten: 10⁻¹⁵ × 10¹⁴ = 10⁻¹.`, `So E = ${num(E)} eV.`],
+      sense: `${E < 1.6 ? "For light that would be infrared, which nobody can see." : E < 3.2 ? "Photons of visible light carry between 1.6 and 3.2 eV, so this is in that range." : "Photons of visible light carry at most 3.2 eV. This is more, so for light it would be ultraviolet."}`,
       proof: () => { const small = 1e-18, turn = TAU * f * 1e14 * small; return ((6.582e-16 * turn) / small); },
     };
   }
@@ -275,32 +275,32 @@ const turningArrows = (r: Random, level: Level): Made | null => {
     if (kind === 0) {
       const v = r.pick(speeds), p = m * v, meters = h / p, wave = meters * 1e9, front = Number(p.toExponential(3).split("e")[0]);
       return {
-        question: `${capital(an(name))} ${where} flies at ${num(v)} m/s. Its mass is ${mass} kg. How long is its wave, in nanometers? (h = 6.63 × 10⁻³⁴ J s.)`,
-        right: { value: wave, why: `The momentum is ${mass} × ${num(v)} = ${mid(p)} kg·m/s. Then 6.63 × 10⁻³⁴ / (${mid(p)}) = ${num(meters)} m, or ${num(wave)} nm.` },
+        question: `${capital(an(name))} ${where} is moving at ${num(v)} m/s. Its mass is ${mass} kg. How long is its wave, in nanometers? (h = 6.63 × 10⁻³⁴ J s.)`,
+        right: { value: wave, why: `The momentum is ${mass} × ${num(v)} = ${mid(p)} kg·m/s. Then 6.63 × 10⁻³⁴ / (${mid(p)}) = ${num(meters)} m, which is ${num(wave)} nm.` },
         wrong: [
-          { value: wave / TAU, why: "You divided ħ by the momentum. That gives the length for one radian. The wavelength is the length for a full turn, so h belongs there.", mistake: "h-or-hbar", work: [`p = ${mid(p)}`, `1.055 × 10⁻³⁴ / (${mid(p)}) = ${num(meters / TAU)} m`] },
-          { value: wave * 10, why: "The digits are right and the size is ten times too large. Look at the last step, from meters to nanometers.", mistake: "power-of-ten", work: [`λ = ${num(meters)} m`, `taken as ${num(wave * 10)} nm`] },
-          { value: front, why: "Those are the digits of the momentum. You need it, but the wavelength is h divided by it.", mistake: "stopped-early", work: [`${mass} × ${num(v)} = ${mid(p)}`] },
+          { value: wave / TAU, why: "You divided ħ by the momentum, which gives the distance for one radian. The wavelength is the distance for a full turn, so you need h.", mistake: "h-or-hbar", work: [`p = ${mid(p)}`, `1.055 × 10⁻³⁴ / (${mid(p)}) = ${num(meters / TAU)} m`] },
+          { value: wave * 10, why: "Your digits are right, but the answer is ten times too big. Check the last step, from meters to nanometers.", mistake: "power-of-ten", work: [`λ = ${num(meters)} m`, `taken as ${num(wave * 10)} nm`] },
+          { value: front, why: "Those are the digits of the momentum. You do need it, but the wavelength is h divided by it.", mistake: "stopped-early", work: [`${mass} × ${num(v)} = ${mid(p)}`] },
         ],
-        typed: { unit: "nm", hint: "First the momentum, mass times speed. Then divide h by it, and turn meters into nanometers." },
-        solution: ["The wavelength goes with the momentum, so find that first.", `p = m v = ${mass} × ${num(v)} = ${mid(p)} kg·m/s.`, `λ = h/p = 6.63 × 10⁻³⁴ / (${mid(p)}) = ${mid(meters)} m.`, `A nanometer is 10⁻⁹ m, so λ = ${num(wave)} nm.`],
-        sense: `Atoms in a solid sit about 0.2 to 0.3 nm apart. ${wave > 0.6 ? "This wave is so long that it does not notice single atoms." : wave > 0.15 ? "This wave is about as long, so rows of atoms turn it by large angles." : wave > 0.05 ? "This wave is a little shorter, and rows of atoms still turn it well." : "This wave is a good deal shorter, so rows of atoms turn it only by small angles."}`,
+        typed: { unit: "nm", hint: "Start with the momentum, mass times speed. Then divide h by it and turn the meters into nanometers." },
+        solution: ["The wavelength depends on the momentum, so we find that first.", `p = m v = ${mass} × ${num(v)} = ${mid(p)} kg·m/s.`, `λ = h/p = 6.63 × 10⁻³⁴ / (${mid(p)}) = ${mid(meters)} m.`, `A nanometer is 10⁻⁹ m, so λ = ${num(wave)} nm.`],
+        sense: `Atoms in a solid are about 0.2 to 0.3 nm apart. ${wave > 0.6 ? "This wave is so long that it doesn't notice single atoms." : wave > 0.15 ? "This wave is about that long, so rows of atoms can turn it by large angles." : wave > 0.05 ? "This wave is a bit shorter, and rows of atoms still turn it well." : "This wave is a lot shorter, so rows of atoms turn it only by small angles."}`,
         proof: () => waveByCrests(m, v) * 1e9,
       };
     }
     if (kind === 1) {
       const heavy = name === "sodium atom", light = name === "electron", wave = heavy ? r.pick([0.02, 0.025, 0.04, 0.05]) : r.pick([0.1, 0.12, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5]), v = h / (m * wave * 1e-9), unit = light ? "km/s" : "m/s", per = light ? 1000 : 1, p = h / (wave * 1e-9), asLight = Math.sqrt((2 * h * 2.998e8) / (wave * 1e-9 * m));
       return {
-        question: `For an experiment with ${heavy ? "a very fine grating" : "a crystal"} you want ${name}s with a wavelength of ${wave} nm. The mass of one is ${mass} kg. How fast must they fly, in ${unit}? (h = 6.63 × 10⁻³⁴ J s.)`,
-        right: { value: v / per, why: `The momentum must be h/λ = ${mid(p)} kg·m/s. Divided by the mass that is ${num(v)} m/s${light ? `, or ${num(v / 1000)} km/s` : ""}.` },
+        question: `For an experiment with ${heavy ? "a very fine grating" : "a crystal"}, you want ${name}s with a wavelength of ${wave} nm. Each one has a mass of ${mass} kg. How fast do they have to go, in ${unit}? (h = 6.63 × 10⁻³⁴ J s.)`,
+        right: { value: v / per, why: `The momentum has to be h/λ = ${mid(p)} kg·m/s. Divide that by the mass and you get ${num(v)} m/s${light ? `, or ${num(v / 1000)} km/s` : ""}.` },
         wrong: [
-          { value: v / per / TAU, why: "You used ħ in place of h. A whole wavelength is a full turn of the arrow, and that goes with h.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(wave * 1e-9)}) = ${mid(hbar / (wave * 1e-9))}`, `${mid(hbar / (wave * 1e-9))} / (${mass}) = ${num(hbar / (wave * 1e-9) / m)} m/s`] },
-          { value: asLight / per, why: "You took h c/λ for its energy. That is the rule for light. A particle with mass has its momentum from h/λ, and its speed is p/m.", mistake: "not-the-momentum", work: [`E = h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`, `v = √(2 E/m) = ${num(asLight)} m/s`] },
-          { value: v / per / 10, why: `The digits are right. ${wave} nm is ${mid(wave * 1e-9)} m, and one power of ten got lost there.`, mistake: "power-of-ten", work: [`${wave} nm taken as ${mid(wave * 1e-8)} m`] },
+          { value: v / per / TAU, why: "You used ħ instead of h. A whole wavelength is a full turn of the arrow, so it goes with h.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(wave * 1e-9)}) = ${mid(hbar / (wave * 1e-9))}`, `${mid(hbar / (wave * 1e-9))} / (${mass}) = ${num(hbar / (wave * 1e-9) / m)} m/s`] },
+          { value: asLight / per, why: "You took h c/λ as its energy, but that's the rule for light. For a particle with mass, h/λ gives the momentum, and p/m gives the speed.", mistake: "not-the-momentum", work: [`E = h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`, `v = √(2 E/m) = ${num(asLight)} m/s`] },
+          { value: v / per / 10, why: `Your digits are right, but ${wave} nm is ${mid(wave * 1e-9)} m, and a power of ten got lost there.`, mistake: "power-of-ten", work: [`${wave} nm taken as ${mid(wave * 1e-8)} m`] },
         ],
-        typed: { unit, hint: "Turn λ = h/p around to get the momentum. Then divide by the mass." },
-        solution: [`From λ = h/p follows p = h/λ. With λ = ${mid(wave * 1e-9)} m that is ${mid(p)} kg·m/s.`, "Momentum is mass times speed, so the speed is p/m.", `v = ${mid(p)} / (${mass}) = ${num(v)} m/s${light ? `, which is ${num(v / 1000)} km/s` : ""}.`],
-        sense: light ? "That sounds fast, and yet a push of about 150 volts or less is enough for it." : `At about ${num((m * v * v) / 3 / 1.381e-23, 2)} K this is the usual speed of ${name}s. A warm room has 293 K.`,
+        typed: { unit, hint: "Solve λ = h/p for the momentum. Then divide by the mass." },
+        solution: [`Solving λ = h/p for the momentum gives p = h/λ. With λ = ${mid(wave * 1e-9)} m, that's ${mid(p)} kg·m/s.`, "Momentum is mass times speed, so the speed is p/m.", `v = ${mid(p)} / (${mass}) = ${num(v)} m/s${light ? `, which is ${num(v / 1000)} km/s` : ""}.`],
+        sense: light ? "That sounds fast, but a push of about 150 volts or less is enough to get an electron there." : `This is a typical speed for ${name}s at about ${num((m * v * v) / 3 / 1.381e-23, 2)} K. A warm room is at 293 K.`,
         proof: () => solve((u) => waveByCrests(m, u) - wave * 1e-9, 1, 1e8) / per,
       };
     }
@@ -308,17 +308,17 @@ const turningArrows = (r: Random, level: Level): Made | null => {
     if (fast > 40000) return null; // Near the speed of light the momentum is more than m v.
     return {
       question: up
-        ? `${capital(an(other))} flies at ${slow} km/s. An electron is to have a wave of just the same length. ${capital(an(other))} is ${num(times)} times heavier than an electron. How fast must the electron fly, in km/s?`
-        : `An electron flies at ${num(fast)} km/s. ${capital(an(other))}, which is ${num(times)} times heavier, is to have a wave of just the same length. How fast must it fly, in km/s?`,
-      right: { value: right, why: `Equal waves mean equal momenta, m v. The ${up ? `electron has ${num(times)} times less mass, so it needs ${num(times)} times the speed` : `${other} has ${num(times)} times the mass, so ${num(times)} times less speed is enough`}.` },
+        ? `${capital(an(other))} is moving at ${slow} km/s, and you want an electron with a wave of exactly the same length. ${capital(an(other))} is ${num(times)} times as heavy as an electron. How fast does the electron have to go, in km/s?`
+        : `An electron is moving at ${num(fast)} km/s. ${capital(an(other))}, which is ${num(times)} times as heavy, should have a wave of exactly the same length. How fast does it have to go, in km/s?`,
+      right: { value: right, why: `Equal waves mean equal momenta, m v. The ${up ? `electron has 1/${num(times)} of the mass, so it needs ${num(times)} times the speed` : `${other} has ${num(times)} times the mass, so 1/${num(times)} of the speed is enough`}.` },
       wrong: [
-        { value: up ? slow : fast, why: `At the same speed the ${other} would have ${num(times)} times the momentum, and a wave ${num(times)} times shorter. The mass counts as well.`, mistake: "not-the-momentum", work: ["same wave, so same speed"] },
-        { value: up ? slow * Math.sqrt(times) : fast / Math.sqrt(times), why: "That speed gives both the same energy of motion. But the wavelength asks for the same momentum.", mistake: "not-the-momentum", work: [`√${num(times)} = ${num(Math.sqrt(times))}`, `${up ? `${slow} × ${num(Math.sqrt(times))}` : `${num(fast)} / ${num(Math.sqrt(times))}`} = ${num(up ? slow * Math.sqrt(times) : fast / Math.sqrt(times))}`] },
-        { value: up ? slow / times : fast * times, why: "The factor went the wrong way. The lighter one has to be the faster one.", mistake: "wrong-way", work: [up ? `${slow} / ${num(times)} = ${num(slow / times)}` : `${num(fast)} × ${num(times)} = ${num(fast * times)}`] },
+        { value: up ? slow : fast, why: `At the same speed, the ${other} would have ${num(times)} times the momentum and a wave ${num(times)} times shorter. The mass counts too.`, mistake: "not-the-momentum", work: ["same wave, so same speed"] },
+        { value: up ? slow * Math.sqrt(times) : fast / Math.sqrt(times), why: "At that speed they'd have the same energy of motion. But for equal waves they need the same momentum.", mistake: "not-the-momentum", work: [`√${num(times)} = ${num(Math.sqrt(times))}`, `${up ? `${slow} × ${num(Math.sqrt(times))}` : `${num(fast)} / ${num(Math.sqrt(times))}`} = ${num(up ? slow * Math.sqrt(times) : fast / Math.sqrt(times))}`] },
+        { value: up ? slow / times : fast * times, why: "Your factor went the wrong way. The lighter one has to be the faster one.", mistake: "wrong-way", work: [up ? `${slow} / ${num(times)} = ${num(slow / times)}` : `${num(fast)} × ${num(times)} = ${num(fast * times)}`] },
       ],
-      typed: { unit: "km/s", hint: "The wavelength is h/p. So which quantity must be the same for both?" },
-      solution: ["λ = h/p. If the two waves are equally long, the two momenta are equal.", `Momentum is mass times speed. The ${other} has ${num(times)} times the mass of the electron.`, `So its speed is ${num(times)} times smaller than the electron's.`, up ? `The electron flies at ${slow} × ${num(times)} = ${num(fast)} km/s.` : `The ${other} flies at ${num(fast)} / ${num(times)} = ${slow} km/s.`],
-      sense: "A heavy thing needs little speed for the same momentum. A truck that creeps can have as much of it as a bicycle that races.",
+      typed: { unit: "km/s", hint: "The wavelength is h/p. So what has to be the same for both?" },
+      solution: ["λ = h/p, so if the two waves are equally long, the two momenta are equal.", `Momentum is mass times speed, and the ${other} has ${num(times)} times the mass of the electron.`, `So its speed has to be ${num(times)} times smaller than the electron's.`, up ? `The electron moves at ${slow} × ${num(times)} = ${num(fast)} km/s.` : `The ${other} moves at ${num(fast)} / ${num(times)} = ${slow} km/s.`],
+      sense: "Something heavy needs very little speed to have the same momentum. A creeping truck can have as much of it as a racing bicycle.",
       proof: () => { const M = electron * times; return up ? solve((u) => waveByCrests(electron, u * 1000) - waveByCrests(M, slow * 1000), 0.01, 1e6) : solve((u) => waveByCrests(M, u * 1000) - waveByCrests(electron, fast * 1000), 0.001, 1e6); },
     };
   }
@@ -328,22 +328,22 @@ const turningArrows = (r: Random, level: Level): Made | null => {
     const rate = kind === 0 ? (k: number) => Math.sqrt(9.8 * k) : kind === 1 ? (k: number) => Math.sqrt(9.8 * k + 7.3e-5 * k ** 3) : (k: number) => 0.0579 * k * k;
     const k2 = round(k1 + dk, 6), w1 = round(rate(k1), 4), w2 = round(rate(k2), 4), dw = round(w2 - w1, 6), step = round(k2 - k1, 6), size = kind === 2 ? 1000 : 1, v = (dw / step) * size, crest = (w1 / k1) * size;
     const [story, unitK, unitW] = ([
-      ["A storm far out at sea sends a long group of swell toward the coast. It is built from many waves of nearly the same length", "radians per meter", "radians per second"],
-      ["An insect lands on a pond, and a small group of very fine ripples runs off. It is built from many ripples of nearly the same length", "radians per meter", "radians per second"],
-      ["An electron flies through empty space as a lump of waves. The lump is built from many waves of nearly the same length", "radians per nanometer", "radians per femtosecond"],
+      ["A storm far out at sea sends a long group of swell toward the coast, made up of many waves of nearly the same length", "radians per meter", "radians per second"],
+      ["An insect lands on a pond and sends out a small group of very fine ripples, all of nearly the same length", "radians per meter", "radians per second"],
+      ["An electron is flying through empty space as a lump made of many waves, all of nearly the same length", "radians per nanometer", "radians per femtosecond"],
     ] as const)[kind];
     const unit = kind === 2 ? "km/s" : "m/s";
     return {
-      question: `${story}. Those with k = ${num(k1)} ${unitK} turn at ω = ${num(w1, 5)} ${unitW}, and those with k = ${num(k2)} at ω = ${num(w2, 5)}. How fast does the ${kind === 2 ? "lump" : "whole group"} move, in ${unit}?${kind === 2 ? " (1 nm per femtosecond is 1,000 km/s.)" : ""}`,
-      right: { value: v, why: `The waves stay in step where Δk x = Δω t. That place moves at Δω/Δk = ${num(dw, 5)} / ${num(step)} = ${num(dw / step)}${kind === 2 ? ` nm per femtosecond, or ${num(v)} km/s` : " m/s"}.` },
+      question: `${story}. The ones with k = ${num(k1)} ${unitK} turn at ω = ${num(w1, 5)} ${unitW}, and the ones with k = ${num(k2)} at ω = ${num(w2, 5)}. How fast does the ${kind === 2 ? "lump" : "whole group"} move, in ${unit}?${kind === 2 ? " (1 nm per femtosecond is 1,000 km/s.)" : ""}`,
+      right: { value: v, why: `The waves stay in step where Δk x = Δω t, and that place moves at Δω/Δk = ${num(dw, 5)} / ${num(step)} = ${num(dw / step)}${kind === 2 ? ` nm per femtosecond, or ${num(v)} km/s` : " m/s"}.` },
       wrong: [
-        { value: crest, why: `That is ω/k, the speed of a single crest. ${kind === 0 ? "On deep water the crests run through the group, about twice as fast." : kind === 1 ? "In such fine ripples the crests are slower than the group." : "The crests of an electron go only half as fast as the electron."}`, mistake: "crest-is-lump", work: [`${num(w1, 5)} / ${num(k1)} = ${num(w1 / k1)}${kind === 2 ? ", times 1,000" : ""}`] },
-        { value: (step / dw) * size, why: "The fraction stands on its head. A speed is meters per second, so what is per meter must stand below.", mistake: "wrong-way", work: [`${num(step)} / ${num(dw, 5)} = ${num(step / dw)}${kind === 2 ? ", times 1,000" : ""}`] },
-        { value: ((w1 + w2) / (k1 + k2)) * size * (kind === 0 ? 2 : 0.5), why: `You took a crest and then ${kind === 0 ? "doubled" : "halved"} its speed. For ${kind === 0 ? "an electron" : "swell on deep water"} that would work, but the factor is not the same for every kind of wave. Divide the changes.`, mistake: "crest-is-lump", work: [`ω/k is about ${num(((w1 + w2) / (k1 + k2)) * size)}`, `${kind === 0 ? "twice" : "half"} of it is ${num(((w1 + w2) / (k1 + k2)) * size * (kind === 0 ? 2 : 0.5))}`] },
+        { value: crest, why: `That's ω/k, the speed of a single crest. ${kind === 0 ? "In deep water the crests run through the group about twice as fast." : kind === 1 ? "In ripples this fine, the crests are slower than the group." : "An electron's crests go only half as fast as the electron."}`, mistake: "crest-is-lump", work: [`${num(w1, 5)} / ${num(k1)} = ${num(w1 / k1)}${kind === 2 ? ", times 1,000" : ""}`] },
+        { value: (step / dw) * size, why: "Your fraction is upside down. Speed is meters per second, so whatever is per meter has to be on the bottom.", mistake: "wrong-way", work: [`${num(step)} / ${num(dw, 5)} = ${num(step / dw)}${kind === 2 ? ", times 1,000" : ""}`] },
+        { value: ((w1 + w2) / (k1 + k2)) * size * (kind === 0 ? 2 : 0.5), why: `You took the speed of a crest and ${kind === 0 ? "doubled" : "halved"} it. For ${kind === 0 ? "an electron" : "swell on deep water"} that would work, but the factor is different for different kinds of waves. Divide the changes instead.`, mistake: "crest-is-lump", work: [`ω/k is about ${num(((w1 + w2) / (k1 + k2)) * size)}`, `${kind === 0 ? "twice" : "half"} that is ${num(((w1 + w2) / (k1 + k2)) * size * (kind === 0 ? 2 : 0.5))}`] },
       ],
-      typed: { unit, hint: "Where are two such waves in step? Compare their angles, k x − ω t, and see how that place moves on." },
-      solution: ["The group is where its waves are in step. So compare two of them.", `Their angles k x − ω t differ by Δk x − Δω t, with Δk = ${num(step)} and Δω = ${num(dw, 5)}.`, "In step means no difference: Δk x = Δω t. So the place x moves at Δω/Δk.", `${num(dw, 5)} / ${num(step)} = ${num(dw / step)}${kind === 2 ? ` nm per femtosecond, which is ${num(v)} km/s` : " m/s"}.`, `A single crest goes at ω/k = ${num(w1, 5)} / ${num(k1)} = ${num(w1 / k1)}${kind === 2 ? `, or ${num(crest)} km/s` : " m/s"}, which is something else.`],
-      sense: kind === 0 ? "Surfers and sailors know it: a storm's swell arrives much later than the speed of its crests would tell." : kind === 1 ? "For very fine ripples the group is about one and a half times as fast as a crest." : "The lump is about twice as fast as a crest. The lump has the speed of the particle.",
+      typed: { unit, hint: "Where are two of these waves in step? Compare their angles, k x − ω t, and see how that place moves." },
+      solution: ["The group is where its waves are in step, so we compare two of them.", `Their angles k x − ω t differ by Δk x − Δω t, where Δk = ${num(step)} and Δω = ${num(dw, 5)}.`, "When they're in step the difference is zero, so Δk x = Δω t. That place moves at Δω/Δk.", `${num(dw, 5)} / ${num(step)} = ${num(dw / step)}${kind === 2 ? ` nm per femtosecond, which is ${num(v)} km/s` : " m/s"}.`, `A single crest moves at ω/k = ${num(w1, 5)} / ${num(k1)} = ${num(w1 / k1)}${kind === 2 ? `, or ${num(crest)} km/s` : " m/s"}, and that's a different speed.`],
+      sense: kind === 0 ? "Surfers and sailors know this: the swell from a storm arrives much later than the speed of its crests would suggest." : kind === 1 ? "For very fine ripples, the group moves about one and a half times as fast as a crest." : "The lump goes about twice as fast as a crest, and it's the lump that has the speed of the particle.",
       // Pile up eleven of the waves and look where the pile is highest a little later.
       proof: () => {
         const t = 1 / dw, height = (x: number) => { let c = 0, s = 0; for (let i = 0; i <= 10; i++) { const a = (k1 + (step * i) / 10) * x - (w1 + (dw * i) / 10) * t; c += Math.cos(a); s += Math.sin(a); } return -(c * c + s * s); };
@@ -354,20 +354,20 @@ const turningArrows = (r: Random, level: Level): Made | null => {
     };
   }
   const slow = r.chance(0.4), wave = slow ? r.pick([0.1, 0.12, 0.15, 0.18, 0.2, 0.25, 0.3, 0.4, 0.5]) : r.pick([0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2]), m = slow ? neutron : electron, per = slow ? 1e-3 : 1;
-  const p = h / (wave * 1e-9), joules = (p * p) / (2 * m), E = joules / eV / per, light = (h * 2.998e8) / (wave * 1e-9) / eV / per, what = r.pick(slow ? ["the layers of a crystal of ice", "the parts of a protein", "the hydrogen in a new material"] : ["single atoms on a thin film", "the atoms at the surface of a metal", "the edge of a virus very sharply"]);
+  const p = h / (wave * 1e-9), joules = (p * p) / (2 * m), E = joules / eV / per, light = (h * 2.998e8) / (wave * 1e-9) / eV / per, what = r.pick(slow ? ["the layers of an ice crystal", "the structure of a protein", "the hydrogen in a new material"] : ["single atoms on a thin film", "the atoms on the surface of a metal", "the edge of a virus very sharply"]);
   return {
     question: slow
-      ? `You want to study ${what} with neutrons whose waves are ${wave} nm long. How much energy of motion must each neutron have, in thousandths of an eV? (h = 6.63 × 10⁻³⁴ J s, the mass is 1.67 × 10⁻²⁷ kg, and 1 eV is 1.602 × 10⁻¹⁹ J.)`
-      : `To see ${what}, you want electrons whose waves are ${wave} nm long. Through how many volts must you send them? One volt gives an electron 1 eV. (h = 6.63 × 10⁻³⁴ J s, the mass is 9.11 × 10⁻³¹ kg, and 1 eV is 1.602 × 10⁻¹⁹ J.)`,
-    right: { value: E, why: `p = h/λ = ${mid(p)}, and p²/2m = ${mid(joules)} J. Divided by 1.602 × 10⁻¹⁹ that is ${num(E * per)} eV${slow ? `, or ${num(E)} thousandths` : ""}.` },
+      ? `You want to study ${what} with neutrons whose waves are ${wave} nm long. How much energy of motion does each neutron need, in thousandths of an eV? (h = 6.63 × 10⁻³⁴ J s, the mass is 1.67 × 10⁻²⁷ kg, and 1 eV is 1.602 × 10⁻¹⁹ J.)`
+      : `To see ${what}, you want electrons whose waves are ${wave} nm long. How many volts does it take to get them that fast? One volt gives an electron 1 eV. (h = 6.63 × 10⁻³⁴ J s, the mass is 9.11 × 10⁻³¹ kg, and 1 eV is 1.602 × 10⁻¹⁹ J.)`,
+    right: { value: E, why: `p = h/λ = ${mid(p)}, and p²/2m = ${mid(joules)} J. Divided by 1.602 × 10⁻¹⁹, that's ${num(E * per)} eV${slow ? `, or ${num(E)} thousandths` : ""}.` },
     wrong: [
-      { value: light, why: "That is h c/λ, the energy of a photon with this wavelength. A particle with mass has p²/2m.", mistake: "not-the-momentum", work: [`h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`, `that is ${num(light * per)} eV`] },
-      { value: E * 2, why: "You took p times v, or p²/m. The energy of motion is half of that.", mistake: "only-half", work: [`p²/m = ${mid(2 * joules)} J`, `that is ${num(2 * E * per)} eV`] },
-      { value: E / TAU ** 2, why: "You took ħ/λ for the momentum. A whole wave is a full turn, so it is h/λ.", mistake: "h-or-hbar", work: [`p = ${mid(p / TAU)}`, `p²/2m gives ${num((E * per) / TAU ** 2)} eV`] },
+      { value: light, why: "That's h c/λ, the energy of a photon with this wavelength. For a particle with mass it's p²/2m.", mistake: "not-the-momentum", work: [`h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`, `that is ${num(light * per)} eV`] },
+      { value: E * 2, why: "You took p times v, which is p²/m. The energy of motion is half of that.", mistake: "only-half", work: [`p²/m = ${mid(2 * joules)} J`, `that is ${num(2 * E * per)} eV`] },
+      { value: E / TAU ** 2, why: "You used ħ/λ for the momentum. A whole wave is a full turn, so it's h/λ.", mistake: "h-or-hbar", work: [`p = ${mid(p / TAU)}`, `p²/2m gives ${num((E * per) / TAU ** 2)} eV`] },
     ],
-    typed: { unit: slow ? "thousandths of an eV" : "volts", hint: "Go from the wave to the momentum, and from the momentum to the energy of motion, p²/2m." },
-    solution: [`The wave tells the momentum: p = h/λ = 6.63 × 10⁻³⁴ / (${mid(wave * 1e-9)}) = ${fine(p)} kg·m/s.`, `The energy of motion is p²/2m = (${fine(p)})² / (2 × ${slow ? "1.67 × 10⁻²⁷" : "9.11 × 10⁻³¹"}) = ${mid(joules)} J.`, `In electron volts: ${mid(joules)} / (1.602 × 10⁻¹⁹) = ${num(E * per)} eV.`, slow ? `That is ${num(E)} thousandths of an eV.` : `So you need ${num(E)} volts.`],
-    sense: slow ? `The warmth of a room gives a neutron about 25 thousandths of an eV. ${E < 15 ? "These have less, so they must first be cooled in something very cold, such as liquid hydrogen." : E < 40 ? "So the warm water in a reactor makes neutrons like these by itself." : "These have more. They are the faster ones that come out of the warm water in a reactor."}` : "Half the wavelength would need four times the voltage, because the momentum is squared. Real microscopes use far higher voltages, for reasons that lie in their lenses.",
+    typed: { unit: slow ? "thousandths of an eV" : "volts", hint: "Go from the wave to the momentum, and then to the energy of motion, p²/2m." },
+    solution: [`The wave tells us the momentum: p = h/λ = 6.63 × 10⁻³⁴ / (${mid(wave * 1e-9)}) = ${fine(p)} kg·m/s.`, `The energy of motion is p²/2m = (${fine(p)})² / (2 × ${slow ? "1.67 × 10⁻²⁷" : "9.11 × 10⁻³¹"}) = ${mid(joules)} J.`, `In electron volts: ${mid(joules)} / (1.602 × 10⁻¹⁹) = ${num(E * per)} eV.`, slow ? `That's ${num(E)} thousandths of an eV.` : `So you need ${num(E)} volts.`],
+    sense: slow ? `At room temperature, a neutron has about 25 thousandths of an eV. ${E < 15 ? "These have less, so they first have to be cooled in something very cold, like liquid hydrogen." : E < 40 ? "So the warm water in a reactor makes neutrons like these all by itself." : "These have more, so they're among the faster ones that come out of the warm water in a reactor."}` : "Half the wavelength would take four times the voltage, because the momentum gets squared. Real microscopes use much higher voltages, for reasons that have to do with their lenses.",
     proof: () => solve((e) => waveByCrests(m, Math.sqrt((2 * e * eV * per) / m)) - wave * 1e-9, light * 1e-6, light * 10),
   };
 };
@@ -396,18 +396,18 @@ const shortLump = (r: Random, level: Level): Made | null => {
     if (kind === 0) {
       const k1 = r.pick([8, 10, 12, 15, 20, 24, 30, 40]), dk = r.pick([0.2, 0.25, 0.4, 0.5, 0.8, 1.25, 2, 2.5, 4, 5]), k2 = round(k1 + dk, 5), opposite = r.chance(0.5), turn = opposite ? Math.PI : 1, x = turn / dk;
       return {
-        question: `Two waves of an electron point the same way at x = 0. One turns by ${k1} radians in each nanometer, the other by ${num(k2)}. After how many nanometers ${opposite ? "do their arrows point exactly opposite ways for the first time" : "is the one arrow ahead of the other by 1 radian"}?`,
-        right: { value: x, why: `They part by ${num(dk)} radians in each nanometer. ${opposite ? "Opposite means half a turn, 3.142 radians, and that" : "One radian"} is reached after ${opposite ? "3.142" : "1"} / ${num(dk)} = ${num(x)} nm.` },
+        question: `Two waves of an electron point the same way at x = 0. One turns by ${k1} radians per nanometer and the other by ${num(k2)}. After how many nanometers ${opposite ? "do their arrows first point in opposite directions" : "is one arrow 1 radian ahead of the other"}?`,
+        right: { value: x, why: `They drift apart by ${num(dk)} radians per nanometer. ${opposite ? "Pointing in opposite directions means half a turn, 3.142 radians, and that" : "One radian"} takes ${opposite ? "3.142" : "1"} / ${num(dk)} = ${num(x)} nm.` },
         wrong: [
-          { value: turn / k1, why: `That is how far one wave alone needs for it. What counts is how much faster the other one turns, ${num(dk)} radians in each nanometer.`, mistake: "one-side", work: [`${opposite ? "3.142" : "1"} / ${k1} = ${num(turn / k1)}`] },
+          { value: turn / k1, why: `That's the distance one wave alone needs. What counts is how much faster the other one turns, ${num(dk)} radians per nanometer.`, mistake: "one-side", work: [`${opposite ? "3.142" : "1"} / ${k1} = ${num(turn / k1)}`] },
           opposite
-            ? { value: 1 / dk, why: "Then they are 1 radian apart, about 57 degrees. For opposite arrows it takes half a turn, 3.142 radians.", mistake: "stopped-early", work: [`1 / ${num(dk)} = ${num(1 / dk)}`] }
-            : { value: dk, why: "You took the difference itself. But a larger difference makes them part sooner, so it must stand below.", mistake: "wrong-way", work: [`${num(k2)} − ${k1} = ${num(dk)}`] },
-          { value: TAU / dk, why: `After that way they have parted by a full turn${opposite ? ", so they point the same way again" : ". One radian is much less than a turn"}.`, mistake: opposite ? "only-half" : "h-or-hbar", work: [`6.283 / ${num(dk)} = ${num(TAU / dk)}`] },
+            ? { value: 1 / dk, why: "By then they're only 1 radian apart, about 57 degrees. To point in opposite directions they need half a turn, 3.142 radians.", mistake: "stopped-early", work: [`1 / ${num(dk)} = ${num(1 / dk)}`] }
+            : { value: dk, why: "You used the difference itself. But with a bigger difference they drift apart sooner, so it belongs on the bottom.", mistake: "wrong-way", work: [`${num(k2)} − ${k1} = ${num(dk)}`] },
+          { value: TAU / dk, why: `By then they've drifted a full turn apart${opposite ? ", so they point the same way again" : ". One radian is much less than that"}.`, mistake: opposite ? "only-half" : "h-or-hbar", work: [`6.283 / ${num(dk)} = ${num(TAU / dk)}`] },
         ],
-        typed: { unit: "nm", hint: "By how many radians do the two part in each nanometer?" },
-        solution: [`In each nanometer the second arrow turns by ${num(k2)} − ${k1} = ${num(dk)} radians more than the first.`, opposite ? "They point opposite ways when the difference has grown to half a turn, π = 3.142 radians." : "We look for the place where the difference has grown to 1 radian.", `That takes ${opposite ? "3.142" : "1"} / ${num(dk)} = ${num(x)} nm.`],
-        sense: `${opposite ? "At that place the two cancel each other." : "Up to about there the two still help each other."} The more they differ, the sooner it happens, and the shorter the lump.`,
+        typed: { unit: "nm", hint: "By how many radians do the two drift apart per nanometer?" },
+        solution: [`In each nanometer, the second arrow turns ${num(k2)} − ${k1} = ${num(dk)} radians more than the first.`, opposite ? "They point in opposite directions once the difference has grown to half a turn, π = 3.142 radians." : "We want the place where the difference has grown to 1 radian.", `That takes ${opposite ? "3.142" : "1"} / ${num(dk)} = ${num(x)} nm.`],
+        sense: `${opposite ? "That's where the two cancel each other." : "Up to about there, the two still help each other."} The more they differ, the sooner it happens and the shorter the lump.`,
         proof: () => { let at = 0, a = 0, b = 0; const s = 0.0002; while (b - a < turn) { at += s; a += k1 * s; b += k2 * s; } return at; },
       };
     }
@@ -416,31 +416,31 @@ const shortLump = (r: Random, level: Level): Made | null => {
       if (nm > 6 || (thing === "A proton" && nm >= 1.5)) return null;
       const p = hbar / (2 * nm * 1e-9), unit = p >= 1e-25 ? 1e-25 : 1e-26, tens = Math.round(Math.log10(unit)), where = r.pick(["in a tiny space", "between two walls of atoms", "in a trap"]);
       return {
-        question: `${thing} is held ${where}. The spread of its place is ${nm} nm. What is the smallest possible spread of its momentum, in units of 10${raised(tens)} kg·m/s? (ħ = 1.055 × 10⁻³⁴ J s.)`,
+        question: `${thing} is held ${where}. The spread in its position is ${nm} nm. What's the smallest possible spread in its momentum, in units of 10${raised(tens)} kg·m/s? (ħ = 1.055 × 10⁻³⁴ J s.)`,
         right: { value: p / unit, why: `At best Δx Δp = ħ/2. So Δp = 1.055 × 10⁻³⁴ / (2 × ${mid(nm * 1e-9)}) = ${num(p)} kg·m/s.` },
         wrong: [
-          { value: (2 * p) / unit, why: "You divided the whole ħ. When each spread is a typical distance from the middle, the best lump reaches half of ħ.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(nm * 1e-9)}) = ${num(2 * p)}`] },
-          { value: (TAU * p) / unit, why: "You put in h/2. The limit is ħ/2, and ħ is 6.283 times smaller than h.", mistake: "h-or-hbar", work: [`6.63 × 10⁻³⁴ / (2 × ${mid(nm * 1e-9)}) = ${num(TAU * p)}`] },
-          { value: ((hbar / 2) * 1e9 * nm) / unit, why: "You multiplied by the spread in place. But more room allows a smaller spread in momentum.", mistake: "wrong-way", work: [`1.055 / 2 × ${nm} = ${num((1.055 / 2) * nm)}, and then the powers of ten`] },
+          { value: (2 * p) / unit, why: "You used the whole ħ. When each spread is a typical distance from the middle, the best lump gets down to half of ħ.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(nm * 1e-9)}) = ${num(2 * p)}`] },
+          { value: (TAU * p) / unit, why: "You used h/2. The limit is ħ/2, and ħ is 6.283 times smaller than h.", mistake: "h-or-hbar", work: [`6.63 × 10⁻³⁴ / (2 × ${mid(nm * 1e-9)}) = ${num(TAU * p)}`] },
+          { value: ((hbar / 2) * 1e9 * nm) / unit, why: "You multiplied by the spread in position. But with more room, the spread in momentum can be smaller, not bigger.", mistake: "wrong-way", work: [`1.055 / 2 × ${nm} = ${num((1.055 / 2) * nm)}, and then the powers of ten`] },
         ],
-        typed: { unit: `× 10${raised(tens)} kg·m/s`, hint: "The product of the two spreads is never less than ħ/2." },
-        solution: ["Place and momentum are on a seesaw: Δx Δp is at least ħ/2.", `ħ/2 = 1.055 × 10⁻³⁴ / 2 = 5.275 × 10⁻³⁵ J s, and Δx = ${mid(nm * 1e-9)} m.`, `Δp = 5.275 × 10⁻³⁵ / (${mid(nm * 1e-9)}) = ${num(p)} kg·m/s.`],
-        sense: `The mass was not needed. For an electron this momentum is a speed of ${num(p / electron / 1000, 2)} km/s, for a proton only ${num(p / neutron, 2)} m/s.`,
+        typed: { unit: `× 10${raised(tens)} kg·m/s`, hint: "The product of the two spreads can never be less than ħ/2." },
+        solution: ["Position and momentum are on a seesaw: Δx Δp is at least ħ/2.", `ħ/2 = 1.055 × 10⁻³⁴ / 2 = 5.275 × 10⁻³⁵ J s, and Δx = ${mid(nm * 1e-9)} m.`, `Δp = 5.275 × 10⁻³⁵ / (${mid(nm * 1e-9)}) = ${num(p)} kg·m/s.`],
+        sense: `Notice that we didn't need the mass. For an electron this momentum means a speed of ${num(p / electron / 1000, 2)} km/s, and for a proton only ${num(p / neutron, 2)} m/s.`,
         proof: () => bellMomentum(nm * 1e-9) / unit,
       };
     }
     const v = r.pick([5, 10, 20, 50, 60, 100, 200, 500]), [wait, t] = r.pick(WAITS.slice(1, 5)), d = v * 1000 * t, [unit, per] = lengthUnit(d), shown = d / per;
     return {
-      question: `A free electron has just been found at a very exact place. Because of that, its speed is now uncertain by ${v} km/s. Nothing touches it. How far is its place spread after ${wait}, in ${unit === "m" ? "meters" : unit}?`,
-      right: { value: shown, why: `Each of its possible speeds carries it to another place. ${v} km/s are ${num(v * 1000)} m/s, and in ${wait} that is ${num(d)} m${unit === "m" ? "" : `, or ${num(shown)} ${unit}`}.` },
+      question: `You've just found a free electron at a very exact place, so its speed is now uncertain by ${v} km/s. Nothing touches it. How far has its position spread after ${wait}, in ${unit === "m" ? "meters" : unit}?`,
+      right: { value: shown, why: `Each of its possible speeds takes it to a different place. ${v} km/s is ${num(v * 1000)} m/s, and in ${wait} that makes ${num(d)} m${unit === "m" ? "" : `, or ${num(shown)} ${unit}`}.` },
       wrong: [
-        { value: shown / 1000, why: `You worked with ${v} in place of ${num(v * 1000)}. A kilometer has a thousand meters.`, mistake: "power-of-ten", work: [`${v} × ${num(t)} = ${num(v * t)} m`] },
-        { value: shown / 2, why: "The half belongs to ħ/2, and that has already been used to find the spread of the speed. From here on it is speed times time.", mistake: "h-or-hbar", work: [`${num(d)} / 2 = ${num(d / 2)} m`] },
-        ...(t === 1 ? [{ value: shown * 60, why: "You let it run for a minute. The question asks for one second.", mistake: "stopped-early", work: [`${num(d)} × 60 = ${num(d * 60)} m`] }] : [{ value: (v * 1000) / per, why: `That is how far it is spread after a whole second. It has only had ${wait}.`, mistake: "stopped-early", work: [`${num(v * 1000)} m in each second`] }]),
+        { value: shown / 1000, why: `You used ${v} instead of ${num(v * 1000)}. There are a thousand meters in a kilometer.`, mistake: "power-of-ten", work: [`${v} × ${num(t)} = ${num(v * t)} m`] },
+        { value: shown / 2, why: "The ½ belongs to ħ/2, and that was already used to find the spread in speed. From there it's just speed times time.", mistake: "h-or-hbar", work: [`${num(d)} / 2 = ${num(d / 2)} m`] },
+        ...(t === 1 ? [{ value: shown * 60, why: "You let it run for a whole minute, but the question asks about one second.", mistake: "stopped-early", work: [`${num(d)} × 60 = ${num(d * 60)} m`] }] : [{ value: (v * 1000) / per, why: `That's how far it spreads in a whole second. It has only had ${wait}.`, mistake: "stopped-early", work: [`${num(v * 1000)} m in each second`] }]),
       ],
-      typed: { unit, hint: "The spread in speed, times the time, is the spread in place." },
-      solution: ["It may be faster or slower than the average, by about the spread of its speed.", `${v} km/s = ${num(v * 1000)} m/s.`, `In ${t === 1 ? "one second" : `${wait}, ${num(t)} s,`} that makes ${num(v * 1000)} × ${num(t)} = ${num(d)} m${unit === "m" ? "" : `, which is ${num(shown)} ${unit}`}.`],
-      sense: "It is like a crowd of runners that starts from one line. What pulls it apart is not how fast they are but how different their speeds are.",
+      typed: { unit, hint: "The spread in position is the spread in speed times the time." },
+      solution: ["It may be faster or slower than average, by about the spread in its speed.", `${v} km/s = ${num(v * 1000)} m/s.`, `In ${t === 1 ? "one second" : `${wait}, ${num(t)} s,`} that makes ${num(v * 1000)} × ${num(t)} = ${num(d)} m${unit === "m" ? "" : `, which is ${num(shown)} ${unit}`}.`],
+      sense: "It's like a crowd of runners starting from one line. What spreads them out isn't how fast they are but how different their speeds are.",
       proof: () => { let sum = 0; for (let i = 0; i < 1000; i++) sum += (v * 1000 * t) / 1000; return sum / per; },
     };
   }
@@ -449,16 +449,16 @@ const shortLump = (r: Random, level: Level): Made | null => {
     if (kind === 0) {
       const [thing, m, mass, place, sizes, scale, sizeUnit, unit, per] = r.pick(HELD), size = r.pick(sizes), dx = size * scale, p = hbar / (2 * dx), v = p / m;
       return {
-        question: `${thing} sits ${place}. Its place is spread over about ${size} ${sizeUnit}, and its mass is ${mass} kg. What is the smallest possible spread of its speed, in ${unit.startsWith("×") ? `units of ${unit.slice(2)}` : unit}? (ħ = 1.055 × 10⁻³⁴ J s.)`,
-        right: { value: v / per, why: `Δp = ħ/(2 Δx) = ${mid(p)} kg·m/s. Divided by the mass that is ${num(v)} m/s.` },
+        question: `${thing} sits ${place}. Its position is spread over about ${size} ${sizeUnit}, and its mass is ${mass} kg. What's the smallest possible spread in its speed, in ${unit.startsWith("×") ? `units of ${unit.slice(2)}` : unit}? (ħ = 1.055 × 10⁻³⁴ J s.)`,
+        right: { value: v / per, why: `Δp = ħ/(2 Δx) = ${mid(p)} kg·m/s, and dividing by the mass gives ${num(v)} m/s.` },
         wrong: [
-          { value: (2 * v) / per, why: "You used the whole ħ. The lowest limit for the two spreads is ħ/2.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(dx)}) = ${mid(2 * p)}`, `divided by the mass: ${num(2 * v)} m/s`] },
-          { value: (TAU * v) / per, why: "You put h in the place of ħ. That makes the spread 6.283 times too large.", mistake: "h-or-hbar", work: [`6.63 × 10⁻³⁴ / (2 × ${mid(dx)}) = ${num(TAU * p)}`, `divided by the mass: ${num(TAU * v)} m/s`] },
-          { value: v / per / 1000, why: "The digits are right and three zeros are missing. Follow the powers of ten once more, step by step.", mistake: "power-of-ten", work: [`${num(v / per / 1000)} ${unit}`] },
+          { value: (2 * v) / per, why: "You used the whole ħ. The lower limit for the two spreads is ħ/2.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(dx)}) = ${mid(2 * p)}`, `divided by the mass: ${num(2 * v)} m/s`] },
+          { value: (TAU * v) / per, why: "You used h instead of ħ, which makes the spread 6.283 times too big.", mistake: "h-or-hbar", work: [`6.63 × 10⁻³⁴ / (2 × ${mid(dx)}) = ${num(TAU * p)}`, `divided by the mass: ${num(TAU * v)} m/s`] },
+          { value: v / per / 1000, why: "Your digits are right, but three zeros are missing. Go through the powers of ten once more, step by step.", mistake: "power-of-ten", work: [`${num(v / per / 1000)} ${unit}`] },
         ],
-        typed: { unit, hint: "First the spread of the momentum, ħ/(2 Δx). Then divide by the mass." },
-        solution: [`Δx = ${mid(dx)} m.`, `The momentum is spread by at least ħ/(2 Δx) = 1.055 × 10⁻³⁴ / (2 × ${mid(dx)}) = ${mid(p)} kg·m/s.`, `Speed is momentum divided by mass: ${mid(p)} / (${mass}) = ${num(v)} m/s.`, ...(per === 1 ? [] : [`In the unit that is asked: ${num(v / per)} ${unit}.`])],
-        sense: v > 1e6 ? "That is a large speed, thousands of kilometers in a second. In so small a space nothing can lie still." : v > 1 ? "So it can never lie still there. However cold it gets, some of this motion stays." : v > 1e-6 ? `That is ${num(v * 1000, 2)} mm in each second, about the pace of an ant. With atoms as cold as these such speeds are really measured.` : `In a whole year that adds up to ${num((v * 3.156e7) / 1e-6, 2)} thousandths of a millimeter. Nobody will ever notice it.`,
+        typed: { unit, hint: "First find the spread in momentum, ħ/(2 Δx). Then divide by the mass." },
+        solution: [`Δx = ${mid(dx)} m.`, `The momentum has a spread of at least ħ/(2 Δx) = 1.055 × 10⁻³⁴ / (2 × ${mid(dx)}) = ${mid(p)} kg·m/s.`, `Speed is momentum divided by mass: ${mid(p)} / (${mass}) = ${num(v)} m/s.`, ...(per === 1 ? [] : [`In the units of the question: ${num(v / per)} ${unit}.`])],
+        sense: v > 1e6 ? "That's thousands of kilometers per second. In a space this small, nothing can lie still." : v > 1 ? "So it can never lie still there. No matter how cold it gets, some of this motion remains." : v > 1e-6 ? `That's ${num(v * 1000, 2)} mm per second, about as fast as an ant walks. With atoms this cold, speeds like that have really been measured.` : `In a whole year that adds up to ${num((v * 3.156e7) / 1e-6, 2)} thousandths of a millimeter, so nobody will ever notice.`,
         proof: () => bellMomentum(dx) / m / per,
       };
     }
@@ -466,31 +466,31 @@ const shortLump = (r: Random, level: Level): Made | null => {
       const [name, m, mass] = r.pick(FREE), nm = r.pick([0.1, 0.5, 1, 2, 5, 10, 50, 100]), [wait, t] = r.pick(WAITS), dx = nm * 1e-9, v = hbar / (2 * m * dx), d = v * t, [unit, per] = lengthUnit(d);
       if (d < 300 * dx || d > 5e7) return null;
       return {
-        question: `Right now a free ${name} is known to be at one place, with a spread of only ${nm} nm. Nothing touches it. How far is its place spread at least after ${wait}, in ${unit === "m" ? "meters" : unit}? (ħ = 1.055 × 10⁻³⁴ J s, and the mass is ${mass} kg.)`,
-        right: { value: d / per, why: `Its speed is spread by at least ħ/(2 m Δx) = ${mid(v)} m/s. In ${wait} that grows to ${num(d)} m.` },
+        question: `You know where a free ${name} is right now, with a spread of only ${nm} nm. Nothing touches it. What's the smallest possible spread in its position after ${wait}, in ${unit === "m" ? "meters" : unit}? (ħ = 1.055 × 10⁻³⁴ J s, and the mass is ${mass} kg.)`,
+        right: { value: d / per, why: `Its speed has a spread of at least ħ/(2 m Δx) = ${mid(v)} m/s. In ${wait} that grows to ${num(d)} m.` },
         wrong: [
-          { value: (2 * d) / per, why: "You used the whole ħ. For the best lump there is, the two spreads make ħ/2.", mistake: "h-or-hbar", work: [`ħ/(m Δx) = ${mid(2 * v)} m/s`, `in ${wait}: ${num(2 * d)} m`] },
-          { value: dx / per, why: "That is how well its place was known at the start. A free particle does not keep that. Its speeds carry it apart.", mistake: "one-side", work: [`still ${nm} nm`] },
-          { value: (hbar / (2 * m * dx * 10) * t) / per, why: `A power of ten slipped away. ${nm} nm is ${mid(dx)} m.`, mistake: "power-of-ten", work: [`Δx taken as ${mid(dx * 10)} m`, `then ${num(v / 10)} m/s, and ${num(d / 10)} m`] },
-          ...(t === 1 ? [] : [{ value: v / per, why: `That is what one second would give. The question asks about ${wait}.`, mistake: "stopped-early", work: [`Δv = ${num(v)} m/s`] }]),
+          { value: (2 * d) / per, why: "You used the whole ħ. For the best possible lump, the two spreads multiply to ħ/2.", mistake: "h-or-hbar", work: [`ħ/(m Δx) = ${mid(2 * v)} m/s`, `in ${wait}: ${num(2 * d)} m`] },
+          { value: dx / per, why: "That's how well you knew its position at the start. A free particle doesn't stay that way, because its different speeds carry it apart.", mistake: "one-side", work: [`still ${nm} nm`] },
+          { value: (hbar / (2 * m * dx * 10) * t) / per, why: `A power of ten got lost. ${nm} nm is ${mid(dx)} m.`, mistake: "power-of-ten", work: [`Δx taken as ${mid(dx * 10)} m`, `then ${num(v / 10)} m/s, and ${num(d / 10)} m`] },
+          ...(t === 1 ? [] : [{ value: v / per, why: `That's what one second would give, but the question asks about ${wait}.`, mistake: "stopped-early", work: [`Δv = ${num(v)} m/s`] }]),
         ],
-        typed: { unit, hint: "How uncertain is its speed, because its place is so well known? Then let that speed run." },
-        solution: ["A sharp place costs a wide spread of momentum: Δp is at least ħ/(2 Δx).", `Divide by the mass: Δv = 1.055 × 10⁻³⁴ / (2 × ${mass} × ${mid(dx)}) = ${mid(v)} m/s.`, `In ${t === 1 ? "one second" : `${wait}, ${num(t)} s,`} this carries it apart by ${mid(v)} × ${num(t)} = ${num(d)} m.`, `The ${nm} nm of the start are nothing beside that.`],
-        sense: `Had you been content with ${num(nm * 10)} nm at the start, it would be only a tenth of that. The sharper the start, the vaguer the end.`,
+        typed: { unit, hint: "You know its position very well. How uncertain does that make its speed? Then let that speed run." },
+        solution: ["A sharp position costs a wide spread in momentum: Δp is at least ħ/(2 Δx).", `Divide by the mass: Δv = 1.055 × 10⁻³⁴ / (2 × ${mass} × ${mid(dx)}) = ${mid(v)} m/s.`, `In ${t === 1 ? "one second" : `${wait}, ${num(t)} s,`} that spreads it out by ${mid(v)} × ${num(t)} = ${num(d)} m.`, `Next to that, the spread of ${nm} nm at the start doesn't matter.`],
+        sense: `If you'd settled for ${num(nm * 10)} nm at the start, it would be only a tenth of that. The sharper the start, the blurrier the end.`,
         proof: () => runners(dx, m, t) / per,
       };
     }
     const k = r.pick([2, 3, 4, 5, 8, 10]), who = r.some(PEOPLE, 2), name = r.pick(["electron", "neutron", "helium atom"]), start = r.pick([1, 2, 5]), larger = `${who[0]}'s, ${k} times wider`;
     return {
-      question: `${who[0]} finds a free ${name} and knows its place to ${start} nm. ${who[1]} finds another one and knows its place only to ${start * k} nm. Both let theirs fly on, and nothing touches them. A good while later, when both places have spread far more than that, whose is spread wider?`,
-      right: { text: larger, value: larger, why: `${who[0]}'s start was ${k} times sharper, so the spread of speeds is ${k} times as large. After a while only the speeds matter.` },
+      question: `${who[0]} finds a free ${name} and knows its position to within ${start} nm. ${who[1]} finds another one and knows its position only to within ${start * k} nm. Nothing touches either of them. Much later, both positions have spread out far more than that. Whose is wider now?`,
+      right: { text: larger, value: larger, why: `${who[0]}'s start was ${k} times sharper, so the spread in speed is ${k} times as big. After a while only the speeds matter.` },
       wrong: [
-        { text: `${who[1]}'s, ${k} times wider`, value: `${who[1]}'s, ${k} times wider`, why: "That was so at the start. But a wider start needs fewer different speeds, so it stays together longer.", mistake: "one-side", work: [`${start * k} nm / ${start} nm = ${k}`] },
-        { text: `${who[0]}'s, ${k * k} times wider`, value: `${who[0]}'s, ${k * k} times wider`, why: "The spread of speed goes with 1 over the spread of place, without a square. The square comes in only with energies.", mistake: "lost-square", work: [`${k}² = ${k * k}`] },
-        { text: "Both are equally wide", value: "Both are equally wide", why: "They would be if both had the same spread of speeds. But the sharper start costs a wider spread.", mistake: "one-side" },
+        { text: `${who[1]}'s, ${k} times wider`, value: `${who[1]}'s, ${k} times wider`, why: "That was true at the start. But a wider start comes with a smaller range of speeds, so it stays together longer.", mistake: "one-side", work: [`${start * k} nm / ${start} nm = ${k}`] },
+        { text: `${who[0]}'s, ${k * k} times wider`, value: `${who[0]}'s, ${k * k} times wider`, why: "The spread in speed goes with 1 over the spread in position, without a square. Squares only come in with energies.", mistake: "lost-square", work: [`${k}² = ${k * k}`] },
+        { text: "Both are equally wide", value: "Both are equally wide", why: "They would be if both had the same spread in speed. But the sharper start comes with a wider one.", mistake: "one-side" },
       ],
-      solution: [`At the start ${who[0]}'s place is ${k} times sharper.`, `Δv is at least ħ/(2 m Δx), so ${who[0]}'s spread of speeds is ${k} times as large.`, "Later the places are spread by about Δv times the time, for both the same time.", `So ${who[0]}'s is now ${k} times wider.`],
-      sense: "In the graph “Let it run” you can see one overtake the other. The narrow one always wins in the end.",
+      solution: [`At the start, ${who[0]}'s position is ${k} times sharper.`, `Δv is at least ħ/(2 m Δx), so ${who[0]}'s spread in speed is ${k} times as big.`, "Later, each position is spread by about Δv times the time, and the time is the same for both.", `So ${who[0]}'s is now ${k} times wider.`],
+      sense: "In the graph “Let it run” you can watch one overtake the other. In the end, the one that started out narrow is always the wider one.",
       proof: () => { const ratio = runners(start * 1e-9, electron, 1) / runners(start * k * 1e-9, electron, 1); return ratio > 1 ? `${who[0]}'s, ${Math.round(ratio)} times wider` : `${who[1]}'s, ${Math.round(1 / ratio)} times wider`; },
     };
   }
@@ -500,16 +500,16 @@ const shortLump = (r: Random, level: Level): Made | null => {
     const square = (hbar * t) / (2 * m), w = Math.sqrt(square), end = r.chance(0.35), right = (end ? Math.SQRT2 : 1) * w;
     const total = (s: number) => Math.hypot(s, (hbar * t) / (2 * m * s));
     return {
-      question: `You let ${an(name)} fly freely and want to know as well as possible where it is ${many(t, "second")} later. You may choose how sharp its place is at the start. The spread at the end is √(Δx² + (Δv t)²), with Δv = ħ/(2 m Δx). ${end ? "How small can the spread at the end be" : "Which Δx at the start is the best choice"}, in thousandths of a millimeter? (ħ = 1.055 × 10⁻³⁴ J s, m = ${mass} kg.)`,
-      right: { value: right / 1e-6, why: `The end is best when both parts are equal: Δx = ħ t/(2 m Δx). So Δx = √(ħ t/2m) = ${num(w)} m${end ? `, and the spread at the end is √2 times that, ${num(right)} m` : ""}.` },
+      question: `You let ${an(name)} fly freely, and you want to know as precisely as possible where it will be ${many(t, "second")} later. You get to choose how sharp its position is at the start. The spread at the end is √(Δx² + (Δv t)²), with Δv = ħ/(2 m Δx). ${end ? "How small can the spread at the end be" : "What's the best Δx to start with"}, in thousandths of a millimeter? (ħ = 1.055 × 10⁻³⁴ J s, m = ${mass} kg.)`,
+      right: { value: right / 1e-6, why: `The spread at the end is smallest when both parts are equal: Δx = ħ t/(2 m Δx). So Δx = √(ħ t/2m) = ${num(w)} m${end ? `, and the spread at the end is √2 times that, ${num(right)} m` : ""}.` },
       wrong: [
-        { value: (end ? w : Math.SQRT2 * w) / 1e-6, why: end ? "That is the best spread at the start. By the end the speeds have added just as much to it." : "The 2 in ħ/(2 m Δx) got lost on the way. With it the place comes out smaller.", mistake: end ? "one-side" : "h-or-hbar", work: [`√(ħ t/${end ? "2" : ""}m) = ${num(end ? w : Math.SQRT2 * w)} m`] },
-        { value: square / 1e-12, why: "That is Δx², in square units. The root is still missing.", mistake: "lost-square", work: [`ħ t/(2 m) = ${num(square)} m²`] },
-        ...(end ? [{ value: (2 * w) / 1e-6, why: "You added the two parts plainly. They are independent of each other, so they add as squares under the root.", mistake: "lost-square", work: [`${num(w)} + ${num(w)} = ${num(2 * w)} m`] }] : [{ value: (Math.sqrt(TAU) * w) / 1e-6, why: "You used h. In the spreads it is ħ, which is 6.283 times smaller.", mistake: "h-or-hbar", work: [`√(h t/2m) = ${num(Math.sqrt(TAU) * w)} m`] }]),
+        { value: (end ? w : Math.SQRT2 * w) / 1e-6, why: end ? "That's the best spread at the start. By the end, the speeds have added just as much to it." : "The 2 in ħ/(2 m Δx) got lost along the way. With it, the spread comes out smaller.", mistake: end ? "one-side" : "h-or-hbar", work: [`√(ħ t/${end ? "2" : ""}m) = ${num(end ? w : Math.SQRT2 * w)} m`] },
+        { value: square / 1e-12, why: "That's Δx², in square units. You still have to take the square root.", mistake: "lost-square", work: [`ħ t/(2 m) = ${num(square)} m²`] },
+        ...(end ? [{ value: (2 * w) / 1e-6, why: "You just added the two parts. They're independent of each other, so they add as squares under the root.", mistake: "lost-square", work: [`${num(w)} + ${num(w)} = ${num(2 * w)} m`] }] : [{ value: (Math.sqrt(TAU) * w) / 1e-6, why: "You used h. These spreads go with ħ, which is 6.283 times smaller.", mistake: "h-or-hbar", work: [`√(h t/2m) = ${num(Math.sqrt(TAU) * w)} m`] }]),
       ],
-      typed: { unit: "thousandths of a mm", hint: "Too sharp a start gives wild speeds, too wide a start is wide already. In between both parts are equal." },
-      solution: ["Two things make the end vague: the spread at the start, and what the speeds add to it.", `Their product, Δx × Δv t = ħ t/2m = ${mid(square)} m², does not depend on Δx. Make one smaller, and the other grows.`, "With a fixed product, the sum of two squares is lowest when both are equal. (Try it with 4 × 4, 2 × 8 and 1 × 16.)", `So Δx² = ${mid(square)} m², and Δx = ${mid(w)} m.`, end ? `Both parts are now that large: √2 × ${mid(w)} = ${num(right)} m, which is ${num(right / 1e-6)} thousandths of a millimeter.` : `That is ${num(w / 1e-6)} thousandths of a millimeter.`],
-      sense: `Start ten times sharper, and at the end it is spread about ${num(total(w / 10) / total(w), 2)} times wider than at best. Nature punishes greed.`,
+      typed: { unit: "thousandths of a mm", hint: "A start that's too sharp gives wild speeds, and one that's too wide is wide already. The best is in between, where both parts are equal." },
+      solution: ["Two things blur the end: the spread at the start, and what the speeds add to it.", `Their product, Δx × Δv t = ħ t/2m = ${mid(square)} m², doesn't depend on Δx. If you make one smaller, the other gets bigger.`, "When the product is fixed, the sum of the squares is lowest when both are equal. (Try it with 4 × 4, 2 × 8 and 1 × 16.)", `So Δx² = ${mid(square)} m², and Δx = ${mid(w)} m.`, end ? `Both parts are now that big, so the end is √2 × ${mid(w)} = ${num(right)} m, which is ${num(right / 1e-6)} thousandths of a millimeter.` : `That's ${num(w / 1e-6)} thousandths of a millimeter.`],
+      sense: `If you start ten times sharper, the spread at the end is about ${num(total(w / 10) / total(w), 2)} times wider than the best you can do. It doesn't pay to be greedy.`,
       proof: () => { const best = lowest(total, w / 50, w * 30); return (end ? total(best) : best) / 1e-6; },
     };
   }
@@ -518,32 +518,32 @@ const shortLump = (r: Random, level: Level): Made | null => {
     const v = hbar / (2 * m * micro * 1e-6), seconds = (far * 1e-6) / v, long = seconds > 6e7, short = seconds < 2e5, [unit, per] = long ? ["years", 3.156e7] : short ? ["hours", 3600] : ["days", 86400], energy = hbar ** 2 / (8 * m * (micro * 1e-6) ** 2);
     if (seconds < 7200) return null;
     return {
-      question: `${thing} of ${mass} kg floats in empty space. Its place is known to ${micros(micro, "millimeter")}. How long does it take until its place is spread over ${micros(far, "millimeter")}, only because of the uncertainty principle? Answer in ${unit}. (ħ = 1.055 × 10⁻³⁴ J s${long ? ", and a year has 3.156 × 10⁷ s" : ""}.)`,
-      right: { value: seconds / per, why: `Its speed is spread by ħ/(2 m Δx) = ${mid(v)} m/s. For ${mid(far * 1e-6)} m it needs ${mid(seconds)} s, and that is ${num(seconds / per)} ${unit}.` },
+      question: `${thing} with a mass of ${mass} kg is floating in empty space. You know its position to within ${micros(micro, "millimeter")}. How long does it take until its position is spread over ${micros(far, "millimeter")}, just because of the uncertainty principle? Answer in ${unit}. (ħ = 1.055 × 10⁻³⁴ J s${long ? ", and a year has 3.156 × 10⁷ s" : ""}.)`,
+      right: { value: seconds / per, why: `Its speed has a spread of ħ/(2 m Δx) = ${mid(v)} m/s. At that speed, ${mid(far * 1e-6)} m takes ${mid(seconds)} s, which is ${num(seconds / per)} ${unit}.` },
       wrong: [
-        { value: seconds / per / 2, why: "You used the whole ħ, and so twice the spread of speed. The best lump has ħ/2.", mistake: "h-or-hbar", work: [`Δv = ${mid(2 * v)} m/s`, `${mid(far * 1e-6)} / (${mid(2 * v)}) = ${mid(seconds / 2)} s`] },
-        { value: seconds, why: `That is in seconds. The question asks for ${unit}.`, mistake: "stopped-early", work: [`${mid(far * 1e-6)} / (${mid(v)}) = ${num(seconds)} s`] },
-        { value: seconds / per / TAU, why: "You used h in the place of ħ. That makes the speeds 6.283 times too large and the time too short.", mistake: "h-or-hbar", work: [`Δv = ${mid(TAU * v)} m/s`] },
+        { value: seconds / per / 2, why: "You used the whole ħ, which gives twice the spread in speed. The best lump has ħ/2.", mistake: "h-or-hbar", work: [`Δv = ${mid(2 * v)} m/s`, `${mid(far * 1e-6)} / (${mid(2 * v)}) = ${mid(seconds / 2)} s`] },
+        { value: seconds, why: `That's in seconds, but the question asks for ${unit}.`, mistake: "stopped-early", work: [`${mid(far * 1e-6)} / (${mid(v)}) = ${num(seconds)} s`] },
+        { value: seconds / per / TAU, why: "You used h instead of ħ. That makes the speeds 6.283 times too big and the time too short.", mistake: "h-or-hbar", work: [`Δv = ${mid(TAU * v)} m/s`] },
       ],
-      typed: { unit, hint: "Find the spread of its speed first. Then ask how long that speed needs for the distance." },
-      solution: [`Δx = ${mid(micro * 1e-6)} m. So Δv = 1.055 × 10⁻³⁴ / (2 × ${mass} × ${mid(micro * 1e-6)}) = ${mid(v)} m/s.`, `Compared with the end the start is small, so the spread is about Δv times the time.`, `Time = ${mid(far * 1e-6)} / (${mid(v)}) = ${mid(seconds)} s.`, `Divide by ${long ? "3.156 × 10⁷" : num(per)} s in ${long ? "a year" : short ? "an hour" : "a day"}: ${num(seconds / per)} ${unit}.`],
-      sense: long ? "So for things that we can see or touch the principle holds as well, and nobody will ever notice." : "Long before that, a single molecule of air or a ray of light would have pushed it farther. That is why nobody notices.",
+      typed: { unit, hint: "First find the spread in its speed. Then ask how long that speed takes to cover the distance." },
+      solution: [`Δx = ${mid(micro * 1e-6)} m. So Δv = 1.055 × 10⁻³⁴ / (2 × ${mass} × ${mid(micro * 1e-6)}) = ${mid(v)} m/s.`, `The spread at the start is small compared with the one at the end, so we just need Δv times the time.`, `Time = ${mid(far * 1e-6)} / (${mid(v)}) = ${mid(seconds)} s.`, `Divide by ${long ? "3.156 × 10⁷" : num(per)} s in ${long ? "a year" : short ? "an hour" : "a day"}: ${num(seconds / per)} ${unit}.`],
+      sense: long ? "So the principle holds for things we can see or touch too, but nobody will ever notice." : "Long before that, a single air molecule or a ray of light would have pushed it farther, and that's why nobody notices.",
       proof: () => { const speed = Math.sqrt((2 * energy) / m); return solve((q) => speed * q * per - far * 1e-6, 0, (1000 * seconds) / per); },
     };
   }
   const [a, b] = r.pick([[0.5, 1.5], [0.5, 2], [0.5, 2.5], [0.5, 3], [0.6, 1], [0.6, 1.5], [0.6, 2], [0.6, 2.5], [0.8, 1.5], [0.8, 2], [0.8, 2.5], [0.8, 3], [1, 1.5], [1, 2], [1, 2.5], [1, 3], [1.2, 2], [1.2, 2.5], [1.5, 2]] as const), t = 2 * a * b, who = r.some(PEOPLE, 2);
   const wide = (w: number, s: number) => Math.hypot(w, s / (2 * w));
   return {
-    question: `In the units of the graph “Let it run” the spread of speed is 1/(2w), where w is the width at the start. The width later is √(w² + (t/2w)²). ${who[0]} starts a packet with w = ${a}, and ${who[1]} one with w = ${b}. At what time t are the two equally wide?`,
-    right: { value: t, why: `Set the squares equal: ${a}² + (t/${num(2 * a)})² = ${b}² + (t/${num(2 * b)})². It works out at t = 2 × ${a} × ${b} = ${num(t)}.` },
+    question: `In the units of the graph “Let it run,” the spread in speed is 1/(2w), where w is the width at the start. Later the width is √(w² + (t/2w)²). ${who[0]} starts a packet with w = ${a}, and ${who[1]} starts one with w = ${b}. At what time t are the two equally wide?`,
+    right: { value: t, why: `Set the squares equal: ${a}² + (t/${num(2 * a)})² = ${b}² + (t/${num(2 * b)})². That gives t = 2 × ${a} × ${b} = ${num(t)}.` },
     wrong: [
-      { value: t / 2, why: `That is ${a} × ${b}. The 2 from the spread of speed, 1/(2w), is missing.`, mistake: "h-or-hbar", work: [`${a} × ${b} = ${num(t / 2)}`] },
-      { value: 2 * a * a, why: `At that time ${who[0]}'s packet has as much from its speeds as from its start. The other packet has to come in as well.`, mistake: "one-side", work: [`2 × ${a}² = ${num(2 * a * a)}`] },
-      { value: 2 * a * Math.sqrt(b * b - a * a), why: `You let only ${who[0]}'s packet grow until it is ${b} wide. But the wide one grows too, only more slowly.`, mistake: "one-side", work: [`${a}² + (t/${num(2 * a)})² = ${b}²`, `t = ${num(2 * a * Math.sqrt(b * b - a * a))}`] },
+      { value: t / 2, why: `That's ${a} × ${b}. The 2 from the spread in speed, 1/(2w), is missing.`, mistake: "h-or-hbar", work: [`${a} × ${b} = ${num(t / 2)}`] },
+      { value: 2 * a * a, why: `At that time, ${who[0]}'s packet has gotten as much from its speeds as from its start. But the other packet has to come in too.`, mistake: "one-side", work: [`2 × ${a}² = ${num(2 * a * a)}`] },
+      { value: 2 * a * Math.sqrt(b * b - a * a), why: `You let only ${who[0]}'s packet grow until it's ${b} wide. But the wide one grows too, just more slowly.`, mistake: "one-side", work: [`${a}² + (t/${num(2 * a)})² = ${b}²`, `t = ${num(2 * a * Math.sqrt(b * b - a * a))}`] },
     ],
-    typed: { unit: "units of time", hint: "Set the squares of the two widths equal, and collect what has t² in it on one side." },
-    solution: [`Equal widths mean equal squares: ${a}² + (t/${num(2 * a)})² = ${b}² + (t/${num(2 * b)})².`, `Collect: t² × (1/${num(round(4 * a * a, 5))} − 1/${num(round(4 * b * b, 5))}) = ${num(b * b)} − ${num(a * a)} = ${num(round(b * b - a * a, 5))}.`, `The bracket is ${mid(1 / (4 * a * a) - 1 / (4 * b * b))}, so t² = ${mid(t * t)}.`, `t = ${num(t)}. In letters: t = 2 × ${a} × ${b}, twice the product of the two widths.`],
-    sense: `Both are ${num(wide(a, t))} wide then. Before that time ${who[1]}'s is wider, and after it ${who[0]}'s. You can check it in the graph.`,
+    typed: { unit: "units of time", hint: "Set the squares of the two widths equal, and collect everything with t² on one side." },
+    solution: [`If the widths are equal, so are their squares: ${a}² + (t/${num(2 * a)})² = ${b}² + (t/${num(2 * b)})².`, `Collect: t² × (1/${num(round(4 * a * a, 5))} − 1/${num(round(4 * b * b, 5))}) = ${num(b * b)} − ${num(a * a)} = ${num(round(b * b - a * a, 5))}.`, `The parentheses come to ${mid(1 / (4 * a * a) - 1 / (4 * b * b))}, so t² = ${mid(t * t)}.`, `That gives t = ${num(t)}, which is 2 × ${a} × ${b}, twice the product of the two widths.`],
+    sense: `Both are ${num(wide(a, t))} wide at that moment. Before it ${who[1]}'s is wider, and after it ${who[0]}'s. You can check this in the graph.`,
     proof: () => solve((s) => wide(a, s) - wide(b, s), 0.01, 60),
   };
 };
@@ -557,68 +557,68 @@ const oneSlit = (r: Random, level: Level): Made | null => {
     if (r.chance(0.5)) {
       const n = r.pick([20, 25, 40, 50, 80, 100, 200, 400]), L = r.pick([1, 1.5, 2, 3, 4, 5, 8]), x = (100 * L) / n, what = r.pick(["A beam of light", "A beam of electrons", "A beam of slow neutrons", "A beam of helium atoms"]);
       return {
-        question: `${what} goes straight at a slit that is ${n} wavelengths wide. A screen stands ${L === 1 ? "1 meter" : `${L} meters`} behind it. How far from the middle of the bright band is the first place where nothing arrives, in cm?`,
-        right: { value: x, why: `The first dark direction is at θ = λ/w = 1/${n} = ${num(1 / n)}. On a screen at ${L} m that is ${num(1 / n)} × ${num(L * 100)} cm = ${num(x)} cm.` },
+        question: `${what} hits a slit head-on. The slit is ${n} wavelengths wide, and a screen stands ${L === 1 ? "1 meter" : `${L} meters`} behind it. How far from the middle of the bright band is the first place where nothing arrives, in cm?`,
+        right: { value: x, why: `The first dark direction is at θ = λ/w = 1/${n} = ${num(1 / n)}. On a screen ${L} m away, that's ${num(1 / n)} × ${num(L * 100)} cm = ${num(x)} cm.` },
         wrong: [
-          { value: 2 * x, why: "That is the whole width of the bright band, from the dark place on the left to the one on the right. The question counts from the middle.", mistake: "only-half", work: [`2 × ${num(x)} = ${num(2 * x)} cm`] },
-          { value: n / L, why: "That would grow with the width of the slit. But a wider slit makes a smaller fan.", mistake: "wrong-way", work: [`${n} / ${L} = ${num(n / L)}`] },
-          { value: x / 100, why: "That is in meters. The question asks for centimeters.", mistake: "power-of-ten", work: [`${num(1 / n)} × ${L} = ${num(L / n)}`] },
+          { value: 2 * x, why: "That's the full width of the bright band, from the dark place on the left to the one on the right. The question asks for the distance from the middle.", mistake: "only-half", work: [`2 × ${num(x)} = ${num(2 * x)} cm`] },
+          { value: n / L, why: "That would grow when you widen the slit. But a wider slit makes a smaller fan.", mistake: "wrong-way", work: [`${n} / ${L} = ${num(n / L)}`] },
+          { value: x / 100, why: "That's in meters, but the question asks for centimeters.", mistake: "power-of-ten", work: [`${num(1 / n)} × ${L} = ${num(L / n)}`] },
         ],
-        typed: { unit: "cm", hint: "The angle, in radians, is one wavelength divided by the width of the slit. Then multiply by the distance." },
-        solution: [`The slit is ${n} wavelengths wide, so λ/w = 1/${n} = ${num(1 / n)}. That is the angle to the first dark direction, in radians.`, `A small angle times the distance is the way to the side: ${num(1 / n)} × ${L} m = ${num(L / n)} m.`, `That is ${num(x)} cm.`],
-        sense: `${num(1 / n)} radians are ${num(57.3 / n, 2)} degrees. ${n >= 100 ? "So the beam hardly spreads. That is why light seems to go in straight lines." : "So most of the beam still goes nearly straight on."}`,
+        typed: { unit: "cm", hint: "The angle, in radians, is the wavelength divided by the width of the slit. Then multiply by the distance." },
+        solution: [`The slit is ${n} wavelengths wide, so λ/w = 1/${n} = ${num(1 / n)}. That's the angle of the first dark direction, in radians.`, `Multiply that angle by the distance to the screen to find how far to the side it is: ${num(1 / n)} × ${L} m = ${num(L / n)} m.`, `That's ${num(x)} cm.`],
+        sense: `${num(1 / n)} radians is ${num(57.3 / n, 2)} degrees. ${n >= 100 ? "So the beam hardly spreads, and that's why light seems to travel in straight lines." : "So most of the beam still goes nearly straight ahead."}`,
         proof: () => 100 * L * firstDark(1, n),
       };
     }
     const x = r.pick([2, 3, 4, 5, 6, 8, 12, 15]), k = r.pick([2, 3, 4, 5]), kind = r.int(0, 3);
     const [change, factor, reason] = ([
-      [`the slit is made ${k} times narrower`, k, `θ is λ/w. With a slit ${k} times narrower it is ${k} times larger`],
-      [`the slit is made ${k} times wider`, 1 / k, `θ is λ/w. With a slit ${k} times wider it is ${k} times smaller`],
-      [`the particles are made ${k} times as fast`, 1 / k, `${k} times the speed is ${k} times the momentum, so the wave is ${k} times shorter, and so is the angle λ/w`],
-      [`the screen is moved ${k} times as far away`, k, `The angle stays as it is, and the way to the side grows with the distance`],
+      [`you make the slit ${k} times narrower`, k, `θ is λ/w, so a slit ${k} times narrower makes it ${k} times bigger`],
+      [`you make the slit ${k} times wider`, 1 / k, `θ is λ/w, so a slit ${k} times wider makes it ${k} times smaller`],
+      [`you make the particles ${k} times as fast`, 1 / k, `${k} times the speed is ${k} times the momentum, so λ is ${k} times smaller, and so is the angle λ/w`],
+      [`you move the screen ${k} times as far away`, k, `The angle stays the same, but the distance to the side grows along with the distance to the screen`],
     ] as const)[kind], right = x * factor, what = r.pick(["electrons", "neutrons", "helium atoms"]);
     return {
-      question: `A beam of ${what} goes through a narrow slit. On a screen far behind it, the first dark place is ${x} mm from the middle of the bright band. Now ${change}, and nothing else changes. How far from the middle is the first dark place now, in mm?`,
-      right: { value: right, why: `${reason}. So ${x} mm become ${num(right)} mm.` },
+      question: `A beam of ${what} goes through a narrow slit. On a screen far behind it, the first dark line is ${x} mm from the middle of the bright band. Now ${change}, and nothing else changes. How far from the middle is the first dark line now, in mm?`,
+      right: { value: right, why: `${reason}. So ${x} mm becomes ${num(right)} mm.` },
       wrong: [
-        { value: x / factor, why: `The factor ${k} is right, but it goes the other way here. ${reason}.`, mistake: kind < 2 ? "narrower-is-sharper" : "wrong-way", work: [`${x} ${factor > 1 ? "/" : "×"} ${k} = ${num(x / factor)}`] },
-        { value: x * factor * factor, why: `You used the factor twice. In θ = λ/w nothing is squared.`, mistake: "lost-square", work: [`${k} × ${k} = ${k * k}`, `${x} ${factor > 1 ? "×" : "/"} ${k * k} = ${num(x * factor * factor)}`] },
-        { value: right * 2, why: "That is the whole width of the bright band, counted from dark to dark. The question counts from the middle.", mistake: "only-half", work: [`2 × ${num(right)} = ${num(2 * right)}`] },
+        { value: x / factor, why: `Your factor of ${k} is right, but it goes the other way. ${reason}.`, mistake: kind < 2 ? "narrower-is-sharper" : "wrong-way", work: [`${x} ${factor > 1 ? "/" : "×"} ${k} = ${num(x / factor)}`] },
+        { value: x * factor * factor, why: `You used the factor twice. There's no square in θ = λ/w.`, mistake: "lost-square", work: [`${k} × ${k} = ${k * k}`, `${x} ${factor > 1 ? "×" : "/"} ${k * k} = ${num(x * factor * factor)}`] },
+        { value: right * 2, why: "That's the full width of the bright band, from dark line to dark line. The question asks for the distance from the middle.", mistake: "only-half", work: [`2 × ${num(right)} = ${num(2 * right)}`] },
       ],
-      typed: { unit: "mm", hint: "The way to the side is λ/w times the distance. Which of the three changes, and which way?" },
-      solution: ["The first dark place lies at the angle λ/w, and to the side by λ/w times the distance.", `${reason}.`, `${x} mm ${factor > 1 ? "×" : "/"} ${k} = ${num(right)} mm.`],
-      sense: ["A narrower slit gives a wider fan. It feels wrong, and it is the heart of this lesson.", "A wider slit lets the beam go straighter.", "Faster particles have shorter waves, so they behave more like bullets.", "A fan gets wider the farther you go, like the light of a flashlight."][kind],
+      typed: { unit: "mm", hint: "The distance to the side is λ/w times the distance to the screen. Which of the three changes, and which way?" },
+      solution: ["The first dark line is at the angle λ/w. Multiply that by the distance to the screen, and you know how far to the side it is.", `${reason}.`, `${x} mm ${factor > 1 ? "×" : "/"} ${k} = ${num(right)} mm.`],
+      sense: ["A narrower slit gives a wider fan. It feels wrong, but it's the heart of this lesson.", "With a wider slit, the beam goes straighter.", "Faster particles have shorter waves, so they act more like bullets.", "The fan gets wider the farther you go, like the beam of a flashlight."][kind],
       proof: () => { const w = kind === 0 ? 100 / k : kind === 1 ? 100 * k : 100, wave = kind === 2 ? 1 / k : 1, far = kind === 3 ? k : 1; return (x * far * firstDark(wave, w)) / firstDark(1, 100); },
     };
   }
   if (level === 2) {
     const kind = r.int(0, 2), [color, wave] = r.pick(COLORS), w = r.pick([0.05, 0.08, 0.1, 0.15, 0.2, 0.25, 0.4]), L = r.pick([1, 1.5, 2, 3, 4, 5]), x = (wave * 1e-6 * L * 1000) / w;
     if (kind === 0) return {
-      question: `A ${color} laser with a wavelength of ${wave} nm shines straight at a slit ${w} mm wide. A wall stands ${L} m behind it. How far from the middle is the first dark line, in mm?`,
-      right: { value: x, why: `The angle is λ/w = ${num(wave * 1e-6)} mm / ${w} mm = ${mid((wave * 1e-6) / w)}. Times ${num(L * 1000)} mm that is ${num(x)} mm.` },
+      question: `A ${color} laser with a wavelength of ${wave} nm shines straight at a slit ${w} mm wide. The wall behind it is ${L} m away. How far from the middle is the first dark line, in mm?`,
+      right: { value: x, why: `The angle is λ/w = ${num(wave * 1e-6)} mm / ${w} mm = ${mid((wave * 1e-6) / w)}. Times ${num(L * 1000)} mm, that's ${num(x)} mm.` },
       wrong: [
-        { value: 2 * x, why: "That is the width of the whole bright band, from the dark line on the left to the one on the right. From the middle it is half of it.", mistake: "only-half", work: [`2 × ${mid(x)} = ${num(round(2 * x, 3))} mm`] },
-        { value: x / 10, why: `${wave} nm are ${num(wave * 1e-6)} mm. One zero too many came in there.`, mistake: "power-of-ten", work: [`${wave} nm taken as ${num(wave * 1e-7)} mm`] },
-        { value: (wave * 1e-6) / w, why: "That is the angle, in radians. The question asks how far to the side that is on the wall.", mistake: "stopped-early", work: [`${num(wave * 1e-6)} / ${w} = ${num((wave * 1e-6) / w)}`] },
+        { value: 2 * x, why: "That's the full width of the bright band, from the dark line on the left to the one on the right. From the middle it's half as far.", mistake: "only-half", work: [`2 × ${mid(x)} = ${num(round(2 * x, 3))} mm`] },
+        { value: x / 10, why: `${wave} nm is ${num(wave * 1e-6)} mm. An extra zero slipped in there.`, mistake: "power-of-ten", work: [`${wave} nm taken as ${num(wave * 1e-7)} mm`] },
+        { value: (wave * 1e-6) / w, why: "That's the angle, in radians. The question asks how far to the side that is on the wall.", mistake: "stopped-early", work: [`${num(wave * 1e-6)} / ${w} = ${num((wave * 1e-6) / w)}`] },
       ],
-      typed: { unit: "mm", hint: "Put the wavelength and the slit into the same unit. Their ratio is the angle. Then use the distance." },
-      solution: [`Put all lengths into mm: λ = ${num(wave * 1e-6)} mm, w = ${w} mm, and the wall is ${num(L * 1000)} mm away.`, `The first dark direction is at λ/w = ${mid((wave * 1e-6) / w)} radians.`, `On the wall that is ${mid((wave * 1e-6) / w)} × ${num(L * 1000)} mm = ${num(x)} mm to the side.`],
-      sense: `The slit itself is only ${w} mm wide, and the band behind it is ${num(2 * x)} mm. So the light has spread a great deal.`,
+      typed: { unit: "mm", hint: "Put the wavelength and the slit in the same unit. Their ratio is the angle. Then use the distance." },
+      solution: [`Put every length in mm: λ = ${num(wave * 1e-6)} mm, w = ${w} mm, and the wall is ${num(L * 1000)} mm away.`, `The first dark direction is at λ/w = ${mid((wave * 1e-6) / w)} radians.`, `On the wall, that's ${mid((wave * 1e-6) / w)} × ${num(L * 1000)} mm = ${num(x)} mm to the side.`],
+      sense: `The slit is only ${w} mm wide, and the band behind it is ${num(2 * x)} mm. That's how much the light has spread.`,
       proof: () => 1000 * L * firstDark(wave * 1e-6, w),
     };
     if (kind === 1) {
       const [thing, sizes] = r.pick([["a hair", [0.05, 0.06, 0.07, 0.08, 0.1]], ["a fiber of wool", [0.02, 0.025, 0.03]], ["a thread of spider silk", [0.004, 0.005, 0.006]], ["a fine copper wire", [0.05, 0.1, 0.15, 0.2]]] as const), size = r.pick(sizes), from = round((2 * wave * 1e-6 * L * 1000) / size, 3), found = (2 * wave * 1e-6 * L * 1000) / from;
       return {
-        question: `You hold ${thing} into the beam of a ${color} laser, ${wave} nm. On a wall ${L} m behind it, the first dark spot on the left and the first on the right are ${num(from)} mm apart. The dark spots are the same as for a slit of that width. How thick is it, in thousandths of a mm?`,
-        right: { value: found * 1000, why: `From the middle to one dark spot it is ${num(from / 2)} mm, so the angle is ${fine(from / 2 / (L * 1000))}. The width is λ divided by that, ${num(round(found, 3))} mm.` },
+        question: `You hold ${thing} in the beam of a ${color} laser, ${wave} nm. On a wall ${L} m behind it, the first dark spots on the left and right are ${num(from)} mm apart. They're in the same places as for a slit of the same width. How thick is it, in thousandths of a mm?`,
+        right: { value: found * 1000, why: `From the middle to one dark spot is ${num(from / 2)} mm, so the angle is ${fine(from / 2 / (L * 1000))}. The width is λ divided by that, ${num(round(found, 3))} mm.` },
         wrong: [
-          { value: found * 500, why: `You used the full ${num(from)} mm. The angle λ/w goes from the middle to one dark spot, and that is half of it.`, mistake: "only-half", work: [`${num(from)} / ${num(L * 1000)} = ${fine(from / (L * 1000))}`, `${num(wave * 1e-6)} / ${fine(from / (L * 1000))} = ${num(round(found / 2, 3))} mm`] },
-          { value: from / 2 / (L * 1000) / (wave * 1e-6), why: "The fraction stands on its head. Then a thicker thread would spread the dark spots farther, and it is the other way around.", mistake: "wrong-way", work: [`${mid(from / 2 / (L * 1000))} / ${under(wave * 1e-6)} = ${num(from / 2 / (L * 1000) / (wave * 1e-6))}`] },
-          { value: found * 100, why: "A power of ten got lost when the nanometers became millimeters. A nanometer is a millionth of a millimeter.", mistake: "power-of-ten", work: [`${num(found / 10)} mm`] },
+          { value: found * 500, why: `You used the full ${num(from)} mm. The angle λ/w goes from the middle to one dark spot, which is half of that.`, mistake: "only-half", work: [`${num(from)} / ${num(L * 1000)} = ${fine(from / (L * 1000))}`, `${num(wave * 1e-6)} / ${fine(from / (L * 1000))} = ${num(round(found / 2, 3))} mm`] },
+          { value: from / 2 / (L * 1000) / (wave * 1e-6), why: "Your fraction is upside down. That would make a thicker thread spread the dark spots farther, and it's the other way around.", mistake: "wrong-way", work: [`${mid(from / 2 / (L * 1000))} / ${under(wave * 1e-6)} = ${num(from / 2 / (L * 1000) / (wave * 1e-6))}`] },
+          { value: found * 100, why: "A power of ten got lost between nanometers and millimeters. A nanometer is a millionth of a millimeter.", mistake: "power-of-ten", work: [`${num(found / 10)} mm`] },
         ],
-        typed: { unit: "thousandths of a mm", hint: "The angle to one dark spot is half their distance, divided by the distance of the wall. And that angle is λ/w." },
-        solution: [`From the middle to one dark spot it is ${num(from)} / 2 = ${num(from / 2)} mm.`, `The angle is ${num(from / 2)} / ${num(L * 1000)} = ${fine(from / 2 / (L * 1000))} radians.`, `θ = λ/w, so w = λ/θ = ${num(wave * 1e-6)} mm / ${fine(from / 2 / (L * 1000))} = ${num(round(found, 3))} mm.`, `That is ${num(round(found * 1000, 3))} thousandths of a millimeter.`],
-        sense: "You can do this at home with a laser pointer and one of your own hairs, as long as nobody looks into the beam. A hair is 50 to 100 thousandths of a millimeter thick.",
+        typed: { unit: "thousandths of a mm", hint: "The angle to one dark spot is half the distance between them, divided by the distance to the wall. And that angle is λ/w." },
+        solution: [`From the middle to one dark spot is ${num(from)} / 2 = ${num(from / 2)} mm.`, `The angle is ${num(from / 2)} / ${num(L * 1000)} = ${fine(from / 2 / (L * 1000))} radians.`, `θ = λ/w, so w = λ/θ = ${num(wave * 1e-6)} mm / ${fine(from / 2 / (L * 1000))} = ${num(round(found, 3))} mm.`, `That's ${num(round(found * 1000, 3))} thousandths of a millimeter.`],
+        sense: "You can try this at home with a laser pointer and one of your own hairs, as long as nobody looks into the beam. A hair is 50 to 100 thousandths of a millimeter thick.",
         proof: () => 1000 * solve((q) => firstDark(wave * 1e-6, q) * L * 2000 - from, found / 3, found * 3),
       };
     }
@@ -627,15 +627,15 @@ const oneSlit = (r: Random, level: Level): Made | null => {
     const choices = ["It gets wider", "It gets narrower", "It stays the same"] as const, right = ratio > 1 ? choices[0] : choices[1], other = ratio > 1 ? choices[1] : choices[0];
     return {
       question: `${capital(color)} light of ${wave} nm goes through a slit ${slit} mm wide and makes a bright spot on a wall ${far} m away. The spot is about as wide as the slit plus the fan on both sides, w + 2 λ L/w. Now you make the slit half as wide. What happens to the spot?`,
-      right: { text: right, value: right, why: `Before, it was ${num(slit)} + ${num(fan(slit))} = ${num(before)} mm wide. Afterwards it is ${num(half)} + ${num(fan(half))} = ${num(after)} mm.` },
+      right: { text: right, value: right, why: `It was ${num(slit)} + ${num(fan(slit))} = ${num(before)} mm wide before, and now it's ${num(half)} + ${num(fan(half))} = ${num(after)} mm.` },
       wrong: [
         ratio > 1
-          ? { text: other, value: other, why: "The part from the slit does get narrower. But the fan becomes twice as wide, and here the fan gains more than the slit loses.", mistake: "narrower-is-sharper", work: [`${num(slit)} mm becomes ${num(half)} mm`] }
-          : { text: other, value: other, why: "The fan does become twice as wide. But for so wide a slit the fan is small, and it gains less than the slit loses.", mistake: "one-side", work: [`${num(fan(slit))} mm becomes ${num(fan(half))} mm`] },
-        { text: choices[2], value: choices[2], why: "Both parts change by a factor of 2, but they are not equally large, so the changes do not cancel.", mistake: "one-side" },
+          ? { text: other, value: other, why: "The part from the slit does get narrower. But the fan gets twice as wide, and here it gains more than the slit loses.", mistake: "narrower-is-sharper", work: [`${num(slit)} mm becomes ${num(half)} mm`] }
+          : { text: other, value: other, why: "The fan does get twice as wide. But with a slit this wide the fan is small, so it gains less than the slit loses.", mistake: "one-side", work: [`${num(fan(slit))} mm becomes ${num(fan(half))} mm`] },
+        { text: choices[2], value: choices[2], why: "Both parts change by a factor of 2, but they aren't equally big, so the changes don't cancel.", mistake: "one-side" },
       ],
-      solution: [`The wavelength is ${num(wave * 1e-6)} mm and the wall is ${num(far * 1000)} mm away.`, `With w = ${num(slit)} mm: the fan adds 2 × ${num(wave * 1e-6)} × ${num(far * 1000)} / ${num(slit)} = ${num(fan(slit))} mm. In all ${num(before)} mm.`, `With w = ${num(half)} mm the fan adds twice as much, ${num(fan(half))} mm. In all ${num(after)} mm.`, `So the spot goes from ${num(before)} to ${num(after)} mm.`],
-      sense: `The turning point is where slit and fan are equal, here at a slit of ${num(Math.sqrt(2 * wave * 1e-6 * far * 1000))} mm. Below that, every squeeze makes the spot wider.`,
+      solution: [`The wavelength is ${num(wave * 1e-6)} mm and the wall is ${num(far * 1000)} mm away.`, `With w = ${num(slit)} mm, the fan adds 2 × ${num(wave * 1e-6)} × ${num(far * 1000)} / ${num(slit)} = ${num(fan(slit))} mm, so it's ${num(before)} mm in all.`, `With w = ${num(half)} mm, the fan adds twice as much, ${num(fan(half))} mm, so it's ${num(after)} mm in all.`, `So the spot goes from ${num(before)} to ${num(after)} mm.`],
+      sense: `The turning point is where the slit and the fan are equal, here at a slit of ${num(Math.sqrt(2 * wave * 1e-6 * far * 1000))} mm. Below that, every squeeze makes the spot wider.`,
       proof: () => { const spot = (s: number) => s + 2000 * far * firstDark(wave * 1e-6, s); return spot(half) > spot(slit) ? choices[0] : choices[1]; },
     };
   }
@@ -648,61 +648,61 @@ const oneSlit = (r: Random, level: Level): Made | null => {
       ["molecules of 60 carbon atoms", 1.2e-24, "1.2 × 10⁻²⁴", [100, 150, 200], [0.05, 0.1], [1, 1.25, 2]],
     ] as const), v = r.pick(speeds), w = r.pick(slits), L = r.pick(lengths), p = m * v, wave = h / p, x = (wave * L) / (w * 1e-6);
     return {
-      question: `A beam of ${name} flies at ${num(v)} m/s through a slit ${micros(w)} wide. The mass of each is ${mass} kg. On a screen ${L} m behind the slit, how far from the middle is the first place where none arrive, in thousandths of a mm? (h = 6.63 × 10⁻³⁴ J s.)`,
-      right: { value: x / 1e-6, why: `λ = h/(m v) = ${mid(wave)} m, the angle is λ/w = ${mid(wave / (w * 1e-6))}, and times ${L} m that is ${num(x)} m.` },
+      question: `A beam of ${name} flies at ${num(v)} m/s through a slit ${micros(w)} wide. Each one has a mass of ${mass} kg. On a screen ${L} m behind the slit, how far from the middle is the first place where none of them arrive, in thousandths of a mm? (h = 6.63 × 10⁻³⁴ J s.)`,
+      right: { value: x / 1e-6, why: `λ = h/(m v) = ${mid(wave)} m, the angle is λ/w = ${mid(wave / (w * 1e-6))}, and times ${L} m that's ${num(x)} m.` },
       wrong: [
-        { value: x / 1e-6 / TAU, why: "You used ħ to find the wavelength. A whole wave is a full turn, so h belongs there.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(p)}) = ${num(wave / TAU)} m`, `then to the side ${num(x / TAU)} m`] },
-        { value: (2 * x) / 1e-6, why: "That is the whole band, from one dark place to the other. From the middle it is half as far.", mistake: "only-half", work: [`2 × ${mid(x)} = ${num(round(2 * x, 3))} m`] },
-        { value: x / 1e-6 / 1000, why: "The digits are right. A thousandth of a millimeter is 10⁻⁶ m, and three zeros got lost.", mistake: "power-of-ten", work: [`${num(x)} m taken as ${num(x / 1e-3)} thousandths of a mm`] },
+        { value: x / 1e-6 / TAU, why: "You used ħ to find the wavelength. A whole wave is a full turn, so you need h.", mistake: "h-or-hbar", work: [`1.055 × 10⁻³⁴ / (${mid(p)}) = ${num(wave / TAU)} m`, `then to the side ${num(x / TAU)} m`] },
+        { value: (2 * x) / 1e-6, why: "That's the whole band, from one dark place to the other. From the middle it's half as far.", mistake: "only-half", work: [`2 × ${mid(x)} = ${num(round(2 * x, 3))} m`] },
+        { value: x / 1e-6 / 1000, why: "Your digits are right. But a thousandth of a millimeter is 10⁻⁶ m, and three zeros got lost.", mistake: "power-of-ten", work: [`${num(x)} m taken as ${num(x / 1e-3)} thousandths of a mm`] },
       ],
-      typed: { unit: "thousandths of a mm", hint: "Three steps: from the speed to the wave, from the wave to the angle, from the angle to the place." },
-      solution: [`First the wave. p = ${mass} × ${num(v)} = ${mid(p)} kg·m/s, so λ = 6.63 × 10⁻³⁴ / (${mid(p)}) = ${mid(wave)} m.`, `Then the angle. The slit is ${mid(w * 1e-6)} m wide, so θ = λ/w = ${mid(wave / (w * 1e-6))} radians.`, `Last the place on the screen: ${mid(wave / (w * 1e-6))} × ${L} m = ${num(x)} m.`, `That is ${num(x / 1e-6)} thousandths of a millimeter.`],
-      sense: name.startsWith("mol") ? "This has really been done, with football-shaped molecules of carbon, in Vienna in 1999. Even they fan out like waves." : `The slit is ${num((w * 1e-6) / wave, 2)} wavelengths wide, so the angle is small, as we assumed.`,
+      typed: { unit: "thousandths of a mm", hint: "Take three steps: from the speed to the wave, from the wave to the angle, and from the angle to the place on the screen." },
+      solution: [`First the wave: p = ${mass} × ${num(v)} = ${mid(p)} kg·m/s, so λ = 6.63 × 10⁻³⁴ / (${mid(p)}) = ${mid(wave)} m.`, `Then the angle: the slit is ${mid(w * 1e-6)} m wide, so θ = λ/w = ${mid(wave / (w * 1e-6))} radians.`, `And last, the place on the screen: ${mid(wave / (w * 1e-6))} × ${L} m = ${num(x)} m.`, `That's ${num(x / 1e-6)} thousandths of a millimeter.`],
+      sense: name.startsWith("mol") ? "This was really done in Vienna in 1999, with carbon molecules shaped like soccer balls. Even they fan out like waves." : `The slit is ${num((w * 1e-6) / wave, 2)} wavelengths wide, so the angle is small, just as we assumed.`,
       proof: () => (L * firstDark(waveByCrests(m, v), w * 1e-6)) / 1e-6,
     };
   }
   if (kind === 1) {
     const [story, goal, wave, waveText, lengths, unit, per] = r.pick([
       ...COLORS.map(([color, nm]) => [`You shine ${color} laser light of ${nm} nm through a slit`, "the wall", nm * 1e-9, `${num(nm * 1e-6)} mm`, [1, 2, 5, 10, 20], "mm", 1e-3] as const),
-      ["You build a camera without a lens, with only a small opening in the front, and point it at a distant street lamp. Take 550 nm for the waves", "the film", 550e-9, "0.00055 mm", [0.1, 0.15, 0.2, 0.3], "mm", 1e-3],
+      ["You build a camera with no lens, just a small opening in the front, and point it at a distant street lamp. Use 550 nm for the wavelength", "the film", 550e-9, "0.00055 mm", [0.1, 0.15, 0.2, 0.3], "mm", 1e-3],
       ["A radar station sends waves of 3 cm through an opening", "the target", 0.03, "0.03 m", [200, 500, 1000, 3000], "m", 1],
     ] as const), L = r.pick(lengths), w = Math.sqrt(2 * wave * L), both = r.chance(0.3), right = both ? 2 * w : w, D = L / per, l = wave / per;
     return {
-      question: `${story}. From the opening to ${goal} it is ${num(L)} m. The spot there is about as wide as the opening plus the fan on both sides, w + 2 λ L/w. ${both ? "How wide is the smallest spot that you can get that way" : "Which width w gives the smallest spot"}, in ${unit === "m" ? "meters" : unit}?`,
-      right: { value: right / per, why: `The spot is smallest when both parts are equal: w = 2 λ L/w, so w = √(2 λ L) = ${num(w / per)} ${unit}.${both ? ` Then the spot is twice that, ${num(right / per)} ${unit}.` : ""}` },
+      question: `${story}. From the opening to ${goal} is ${num(L)} m. The spot there is about as wide as the opening plus the fan on both sides, w + 2 λ L/w. ${both ? "How wide is the smallest spot you can get" : "Which width w gives the smallest spot"}, in ${unit === "m" ? "meters" : unit}?`,
+      right: { value: right / per, why: `The spot is smallest when both parts are equal: w = 2 λ L/w, so w = √(2 λ L) = ${num(w / per)} ${unit}.${both ? ` The spot is then twice that, ${num(right / per)} ${unit}.` : ""}` },
       wrong: [
         both
-          ? { value: w / per, why: "That is the best width of the opening. The fan adds just as much again.", mistake: "one-side", work: [`√(2 × ${waveText} × ${num(D)} ${unit}) = ${num(w / per)} ${unit}`] }
-          : { value: (2 * w) / per, why: "That is the width of the spot, the opening and the fan together. The question asks for the opening.", mistake: "stopped-early", work: [`${num(w / per)} + ${num(w / per)} = ${num((2 * w) / per)}`] },
-        { value: (both ? 2 : 1) * Math.sqrt(l * D), why: "You counted the fan on one side only. It spreads to the left and to the right.", mistake: "only-half", work: [`√(λ L) = ${num(Math.sqrt(l * D))}`, ...(both ? [`twice that is ${num(2 * Math.sqrt(l * D))}`] : [])] },
-        { value: 2 * l * D, why: "That is w², in square units. The root is still missing.", mistake: "lost-square", work: [`2 × ${num(l)} × ${num(D)} = ${num(2 * l * D)}`] },
+          ? { value: w / per, why: "That's the best width for the opening. The fan adds just as much again.", mistake: "one-side", work: [`√(2 × ${waveText} × ${num(D)} ${unit}) = ${num(w / per)} ${unit}`] }
+          : { value: (2 * w) / per, why: "That's the width of the spot, the opening and the fan together. The question asks for the opening alone.", mistake: "stopped-early", work: [`${num(w / per)} + ${num(w / per)} = ${num((2 * w) / per)}`] },
+        { value: (both ? 2 : 1) * Math.sqrt(l * D), why: "You counted the fan on one side only, but it spreads to the left and to the right.", mistake: "only-half", work: [`√(λ L) = ${num(Math.sqrt(l * D))}`, ...(both ? [`twice that is ${num(2 * Math.sqrt(l * D))}`] : [])] },
+        { value: 2 * l * D, why: "That's w², in square units. You still have to take the square root.", mistake: "lost-square", work: [`2 × ${num(l)} × ${num(D)} = ${num(2 * l * D)}`] },
       ],
-      typed: { unit, hint: "One part grows with w, the other shrinks. Where is their sum lowest? Think of a small change of w that changes nothing." },
-      solution: [`Two parts: w itself, and the fan 2 λ L/w. A wide opening makes the first large, a narrow one the second.`, "Make w a little larger, by dw. The first part grows by dw, and the second shrinks by 2 λ L/w² times dw.", "At the lowest point these are equal: 2 λ L/w² = 1, so w² = 2 λ L.", `With λ = ${num(l)} ${unit} and L = ${num(D)} ${unit}: w² = ${mid(2 * l * D)}, and w = ${num(w / per)} ${unit}.`, both ? `Both parts are now ${num(w / per)} ${unit}, so the spot is ${num(right / per)} ${unit} wide.` : `The spot is then ${num((2 * w) / per)} ${unit} wide, half from the opening and half from the fan.`],
-      sense: unit === "m" ? "That is why a radar that must aim well needs a large dish." : goal === "the film" ? "Builders of pinhole cameras really use holes of about this size. Smaller ones make the picture blurred again." : "Any other slit, narrower or wider, makes a larger spot there. That is the first question of this lesson, with numbers.",
+      typed: { unit, hint: "One part grows with w and the other shrinks. Where is their sum lowest? Look for the place where a small change in w changes nothing." },
+      solution: [`There are two parts: w itself, and the fan, 2 λ L/w. A wide opening makes the first one big, and a narrow one makes the second one big.`, "Make w a little bigger, by dw. The first part grows by dw, and the second shrinks by 2 λ L/w² times dw.", "At the lowest point those two changes are equal: 2 λ L/w² = 1, so w² = 2 λ L.", `With λ = ${num(l)} ${unit} and L = ${num(D)} ${unit}: w² = ${mid(2 * l * D)}, and w = ${num(w / per)} ${unit}.`, both ? `Both parts are now ${num(w / per)} ${unit}, so the spot is ${num(right / per)} ${unit} wide.` : `The spot is then ${num((2 * w) / per)} ${unit} wide, half from the opening and half from the fan.`],
+      sense: unit === "m" ? "That's why a radar that has to aim well needs a big dish." : goal === "the film" ? "People who build pinhole cameras really do use holes about this size. With smaller ones, the picture gets blurry again." : "Any other slit, narrower or wider, makes a bigger spot. That's the first question of this lesson, now with numbers.",
       proof: () => { const spot = (s: number) => s + (2 * l * D) / s, best = lowest(spot, w / per / 40, (w / per) * 40); return both ? spot(best) : best; },
     };
   }
-  const [lamp, one, two] = r.pick([["A lamp with ordinary and heavy hydrogen sends out two red lines", 656.1, 656.28], ["A mercury lamp sends out two yellow lines", 577, 579.1], ["A sodium lamp sends out two yellow lines", 589, 589.6], ["A potassium flame sends out two deep red lines", 766.5, 769.9], ["A zinc lamp sends out two blue lines", 472.2, 481.1]] as const), order = r.pick([1, 2, 3]), middle = (one + two) / 2, part = middle / round(two - one, 4), lines = Math.round(part / order), train = part * middle * 1e-6, length = r.chance(0.5), sayPart = num(part, 4);
+  const [lamp, one, two] = r.pick([["A lamp with ordinary and heavy hydrogen gives off two red lines", 656.1, 656.28], ["A mercury lamp gives off two yellow lines", 577, 579.1], ["A sodium lamp gives off two yellow lines", 589, 589.6], ["A potassium flame gives off two deep red lines", 766.5, 769.9], ["A zinc lamp gives off two blue lines", 472.2, 481.1]] as const), order = r.pick([1, 2, 3]), middle = (one + two) / 2, part = middle / round(two - one, 4), lines = Math.round(part / order), train = part * middle * 1e-6, length = r.chance(0.5), sayPart = num(part, 4);
   if (lines < 30) return null;
   return {
     question: length
-      ? `${lamp}, at ${one} and ${two} nm. A grating is to show them as two, by comparing each wave with itself. About how long must the wave trains be at least, in mm? Take ${num(middle, 5)} nm for the wavelength.`
-      : `${lamp}, at ${one} and ${two} nm. You look at the beam in which each line of a grating runs ${many(order, "wavelength")} behind its neighbor. About how many lines must the grating have, so that you can tell the two apart?`,
-    right: { value: length ? train : lines, why: `They differ by one part in ${num(middle, 5)} / ${num(two - one)} = ${sayPart}. ${length ? `So the train must be ${sayPart} waves long: ${num(train)} mm.` : `So the last line must run ${sayPart} waves behind the first, and that takes ${num(lines)} lines.`}` },
+      ? `${lamp}, at ${one} and ${two} nm, and you want a grating to show them as two. About how long do the wave trains have to be for that, in mm? Use ${num(middle, 5)} nm for the wavelength.`
+      : `${lamp}, at ${one} and ${two} nm. You look at the beam where each line of a grating runs ${many(order, "wavelength")} behind its neighbor. About how many lines does the grating need so that you can tell the two apart?`,
+    right: { value: length ? train : lines, why: `They differ by one part in ${num(middle, 5)} / ${num(two - one)} = ${sayPart}. ${length ? `So the train has to be ${sayPart} waves long, which is ${num(train)} mm.` : `So the last line has to run ${sayPart} waves behind the first, and that takes ${num(lines)} lines.`}` },
     wrong: length
       ? [
-        { value: part, why: `${sayPart} is the number of waves. The question asks how long they are together.`, mistake: "stopped-early", work: [`${num(middle, 5)} / ${num(two - one)} = ${sayPart}`] },
-        { value: middle / part, why: "You divided by the number of waves. But the train is made of all of them, one after the other.", mistake: "wrong-way", work: [`${num(middle, 5)} / ${sayPart} = ${num(middle / part)}`] },
-        { value: train / 2, why: "Half as long is not enough. Then the arrows go only half around, and they do not cancel yet.", mistake: "only-half", work: [`${mid(train)} / 2 = ${num(train / 2)}`] },
+        { value: part, why: `${sayPart} is the number of waves. The question asks how long they are all together.`, mistake: "stopped-early", work: [`${num(middle, 5)} / ${num(two - one)} = ${sayPart}`] },
+        { value: middle / part, why: "You divided by the number of waves. But the train is made of all of them, one after another.", mistake: "wrong-way", work: [`${num(middle, 5)} / ${sayPart} = ${num(middle / part)}`] },
+        { value: train / 2, why: "Half as long isn't enough. The arrows would go only halfway around, so they wouldn't cancel yet.", mistake: "only-half", work: [`${mid(train)} / 2 = ${num(train / 2)}`] },
       ]
       : [
-        { value: order === 1 ? part / 2 : part, why: order === 1 ? "With half as many the last line is half a wave ahead or behind. Only a full wave makes the arrows close into a ring." : `That is how many wavelengths the last line must run behind the first. Each line gives ${order} of them, so fewer lines are enough.`, mistake: order === 1 ? "only-half" : "one-side", work: [order === 1 ? `${sayPart} / 2 = ${num(part / 2)}` : `${num(middle, 5)} / ${num(two - one)} = ${sayPart}`] },
-        { value: order === 1 ? part * 2 : part * order, why: order === 1 ? "Twice as many would work as well, but it is not needed. One full wave of difference is enough." : `You multiplied by ${order}. But the farther each line runs behind, the fewer lines are needed.`, mistake: order === 1 ? "only-half" : "wrong-way", work: [`${sayPart} × ${order === 1 ? 2 : order} = ${num(order === 1 ? part * 2 : part * order)}`] },
+        { value: order === 1 ? part / 2 : part, why: order === 1 ? "With half as many lines, the arrows slip by only half a turn. It takes a full turn for them to close into a ring." : `That's how many wavelengths the last line has to run behind the first. Each line gives you ${order} of them, so you need fewer lines.`, mistake: order === 1 ? "only-half" : "one-side", work: [order === 1 ? `${sayPart} / 2 = ${num(part / 2)}` : `${num(middle, 5)} / ${num(two - one)} = ${sayPart}`] },
+        { value: order === 1 ? part * 2 : part * order, why: order === 1 ? "Twice as many would work too, but you don't need them. A slip of one full wave is enough." : `You multiplied by ${order}. But the farther each line runs behind, the fewer lines you need.`, mistake: order === 1 ? "only-half" : "wrong-way", work: [`${sayPart} × ${order === 1 ? 2 : order} = ${num(order === 1 ? part * 2 : part * order)}`] },
       ],
-    typed: { unit: length ? "mm" : "lines", hint: "By one part in how many do the two wavelengths differ? So many waves have to be compared." },
-    solution: [`The two differ by ${num(round(two - one, 4))} nm out of ${num(middle, 5)} nm. That is one part in ${sayPart}.`, `Along ${sayPart} waves of the one, the other gets out of step by just one wave. Then it cancels where the first one shines.`, length ? `So the grating has to compare waves that are ${sayPart} wavelengths apart, and the train must be that long.` : `Each line runs ${many(order, "wavelength")} behind its neighbor, so N lines give ${order === 1 ? "N" : `${order} N`} wavelengths.`, length ? `${sayPart} × ${num(middle * 1e-6, 5)} mm = ${num(train)} mm.` : `${order === 1 ? "So N is" : `${order} N = ${sayPart}, so N is`} about ${num(lines)}.`],
-    sense: length ? "Such a train has a rather exact momentum, and somewhere along its length is the photon. More cannot be said about its place." : "A good grating has a thousand lines or more in each millimeter, so this is no problem in the laboratory.",
+    typed: { unit: length ? "mm" : "lines", hint: "The two wavelengths differ by one part in how many? That's how many waves you have to compare." },
+    solution: [`The two differ by ${num(round(two - one, 4))} nm out of ${num(middle, 5)} nm, which is one part in ${sayPart}.`, `After ${sayPart} waves of one, the other has slipped by just one wave. Then it cancels where the first one shines.`, length ? `So the grating has to compare waves that are ${sayPart} wavelengths apart, and the train has to be that long.` : `Each line runs ${many(order, "wavelength")} behind its neighbor, so N lines give ${order === 1 ? "N" : `${order} N`} wavelengths.`, length ? `${sayPart} × ${num(middle * 1e-6, 5)} mm = ${num(train)} mm.` : `${order === 1 ? "So N is" : `${order} N = ${sayPart}, so N is`} about ${num(lines)}.`],
+    sense: length ? "A train like that has a fairly exact momentum, and the photon is somewhere along it. That's all you can say about its position." : "A good grating has a thousand lines or more per millimeter, so this is no problem in a lab.",
     // Lay the arrows of the second wave tip to tail, one for each line, until they close into a ring.
     proof: () => { const slip = (TAU * order * round(two - one, 4)) / middle; let n = 0, turned = 0; while (turned < TAU) { turned += slip; n++; } return length ? n * order * middle * 1e-6 : turned > 0 ? (n * TAU) / turned : 0; },
   };
@@ -722,33 +722,33 @@ const layers = (r: Random, level: Level): Made | null => {
     const kind = r.int(0, 2);
     if (kind === 0) {
       const steps = r.pick([0.25, 0.3, 0.35, 0.4]), shell = r.pick([150, 160, 180, 200, 210]), longest = r.chance(0.5);
-      const [story, d, unit] = r.pick([...CRYSTALS.map(([name, size]) => [`X-rays fall straight down on a crystal of ${name}, whose layers are ${size} nm apart`, size as number, "nm"] as const), [`Someone claps in front of a long flight of stone steps, each ${steps} m deep, and the sound comes straight at them`, steps, "m"], [`Light falls straight on the shell of a beetle, whose thin layers are ${shell} nm apart`, shell, "nm"]] as const), one = unit === "m" ? "step" : "layer";
+      const [story, d, unit] = r.pick([...CRYSTALS.map(([name, size]) => [`X-rays fall straight down on a crystal of ${name} whose layers are ${size} nm apart`, size as number, "nm"] as const), [`You clap in front of a long flight of stone steps, each ${steps} m deep, and the sound hits them head-on`, steps, "m"], [`Light falls straight on the shell of a beetle, whose thin layers are ${shell} nm apart`, shell, "nm"]] as const), one = unit === "m" ? "step" : "layer";
       return {
-        question: `${story}. ${longest ? `What is the longest wave for which the echoes from all the ${one}s agree, in ${unit === "m" ? "meters" : unit}?` : `How much farther does the wave from the second ${one} have to go than the wave from the first, in ${unit === "m" ? "meters" : unit}?`}`,
-        right: { value: 2 * d, why: `The wave has to go on to the next ${one} and back again: 2 × ${d} = ${num(2 * d)} ${unit}.${longest ? " All agree when that is one whole wave, so the longest wave is just as long." : ""}` },
+        question: `${story}. ${longest ? `What's the longest wave for which the echoes from all the ${one}s agree, in ${unit === "m" ? "meters" : unit}?` : `How much farther does the wave from the second ${one} travel than the wave from the first, in ${unit === "m" ? "meters" : unit}?`}`,
+        right: { value: 2 * d, why: `The wave has to go to the next ${one} and back: 2 × ${d} = ${num(2 * d)} ${unit}.${longest ? " They all agree when that's one whole wave, so that's also the longest wave." : ""}` },
         wrong: [
-          { value: d, why: "That is the way there. The wave also has to come back.", mistake: "only-half", work: [`${longest ? "λ = " : ""}${d} ${unit}`] },
-          { value: d / 2, why: longest ? "The rule is 2 d = λ. You divided by 2 where you have to multiply." : "The extra way is twice the distance, not half of it.", mistake: "wrong-way", work: [`${d} / 2 = ${num(d / 2)}`] },
-          { value: 4 * d, why: longest ? "A wave of that length comes back half a wave late, and then two neighbors cancel each other." : "You counted the way there and back twice. The wave goes there once and back once.", mistake: "only-half", work: [`4 × ${d} = ${num(4 * d)}`] },
+          { value: d, why: "That's the distance there. The wave also has to come back.", mistake: "only-half", work: [`${longest ? "λ = " : ""}${d} ${unit}`] },
+          { value: d / 2, why: longest ? "The rule is 2 d = λ, so you have to multiply by 2, not divide." : "The extra distance is twice the spacing, not half of it.", mistake: "wrong-way", work: [`${d} / 2 = ${num(d / 2)}`] },
+          { value: 4 * d, why: longest ? "A wave that long comes back half a wave late, so neighbors cancel each other." : "You counted the round trip twice. The wave goes there once and comes back once.", mistake: "only-half", work: [`4 × ${d} = ${num(4 * d)}`] },
         ],
-        typed: { unit, hint: `Follow the wave with your finger: to the next ${one}, and back again.` },
-        solution: ["Compare two neighbors. Up to the first one, both waves have the same way.", `Then the second wave goes ${d} ${unit} farther, and the same way back: 2 × ${d} = ${num(2 * d)} ${unit}.`, ...(longest ? ["They agree when this extra way is 1, 2, 3 or more whole waves. The longest wave is the one that fits just once.", `So it is ${num(2 * d)} ${unit} long.`] : [])],
-        sense: unit === "m" ? `That is a tone of about ${num(343 / (2 * d), 2)} swings in a second. At some old temples with long stairs you can hear such an echo.` : story.includes("beetle") ? `That counts inside the shell. In air the same light has waves about one and a half times as long${longest ? `, near ${num(3 * d, 2)} nm` : ""}. So a beetle can shine in one color without any paint.` : "A wave longer than this can never bring all the layers into step. For such a wave the crystal is like clear glass.",
+        typed: { unit, hint: `Follow the wave with your finger, to the next ${one} and back.` },
+        solution: ["Compare two neighbors. Up to the first one, both waves travel the same distance.", `Then the second wave goes ${d} ${unit} farther and the same distance back: 2 × ${d} = ${num(2 * d)} ${unit}.`, ...(longest ? ["They agree when this extra distance is 1, 2, 3 or more whole waves. The longest wave is the one that fits in just once.", `So it is ${num(2 * d)} ${unit} long.`] : [])],
+        sense: unit === "m" ? `That's a tone of about ${num(343 / (2 * d), 2)} swings per second. At some old temples with long stairs, you can really hear an echo like that.` : story.includes("beetle") ? `That's inside the shell. In air, the same light has waves about one and a half times as long${longest ? `, near ${num(3 * d, 2)} nm` : ""}. That's how a beetle can shine in color without any paint.` : "If a wave is longer than this, the layers can never get into step, and the crystal is like clear glass to it.",
         proof: () => extraWay(d, Math.PI / 2),
       };
     }
     const [stuff, d] = r.pick(CRYSTALS), s = r.pick([0.15, 0.2, 0.25, 0.3, 0.342, 0.4, 0.5]), angle = degrees(s), wave = 2 * d * s, way = kind === 1;
     return {
-      question: `The layers in a crystal of ${stuff} are ${d} nm apart. A beam meets them at an angle of ${angle}° to the layers (sin ${angle}° = ${s}). ${way ? "How much farther does the wave from the second layer go than the wave from the first, in nm?" : "This is the smallest angle with a strong beam. How long are the waves, in nm?"}`,
-      right: { value: wave, why: `The extra way is 2 d sin θ = 2 × ${d} × ${s} = ${num(wave)} nm.${way ? "" : " At the first strong beam that is just one wave."}` },
+      question: `The layers in a crystal of ${stuff} are ${d} nm apart. A beam meets them at an angle of ${angle}° to the layers (sin ${angle}° = ${s}). ${way ? "How much farther does the wave from the second layer travel than the wave from the first, in nm?" : "This is the smallest angle that gives a strong beam. How long are the waves, in nm?"}`,
+      right: { value: wave, why: `The extra distance is 2 d sin θ = 2 × ${d} × ${s} = ${num(wave)} nm.${way ? "" : " At the first strong beam, that's exactly one wave."}` },
       wrong: [
-        { value: wave / 2, why: "That is the way down only. The wave from the deeper layer also has to come up again.", mistake: "only-half", work: [`${d} × ${s} = ${num(wave / 2)}`] },
-        { value: 2 * d, why: "That would be right for a beam that comes straight down. This one comes in at a slant, and then the extra way is shorter.", mistake: "one-side", work: [`2 × ${d} = ${num(2 * d)}`] },
-        { value: (2 * d) / s, why: "You divided by the sine. Then a flat beam would have the longest extra way, and in truth it has hardly any.", mistake: "wrong-way", work: [`2 × ${d} / ${s} = ${num((2 * d) / s)}`] },
+        { value: wave / 2, why: "That's only the way down. The wave from the deeper layer also has to come back up.", mistake: "only-half", work: [`${d} × ${s} = ${num(wave / 2)}`] },
+        { value: 2 * d, why: "That would be right for a beam coming straight down. This one comes in at a slant, so the extra distance is shorter.", mistake: "one-side", work: [`2 × ${d} = ${num(2 * d)}`] },
+        { value: (2 * d) / s, why: "You divided by the sine. That would give a nearly flat beam the longest extra distance, when really it has hardly any.", mistake: "wrong-way", work: [`2 × ${d} / ${s} = ${num((2 * d) / s)}`] },
       ],
-      typed: { unit: "nm", hint: "The way down is d sin θ. What about the way up?" },
-      solution: ["The wave from the second layer goes farther, once on the way down and once on the way up.", `Each of the two is d sin θ = ${d} × ${s} = ${mid(d * s)} nm.`, `Together that is ${num(wave)} nm.`, ...(way ? [] : ["At the first strong beam the deeper wave comes just one wavelength later. So λ is the same number."])],
-      sense: `It has to be less than 2 d = ${num(2 * d)} nm, the extra way for a beam that comes straight down.`,
+      typed: { unit: "nm", hint: "The extra piece on the way down is d sin θ. What about the way up?" },
+      solution: ["The wave from the second layer travels farther, once on the way down and once on the way up.", `Each of those pieces is d sin θ = ${d} × ${s} = ${mid(d * s)} nm.`, `Together that's ${num(wave)} nm.`, ...(way ? [] : ["At the first strong beam, the deeper wave is exactly one wavelength behind. So that's λ."])],
+      sense: `It has to be less than 2 d = ${num(2 * d)} nm, the extra distance for a beam coming straight down.`,
       proof: () => extraWay(d, Math.asin(s)),
     };
   }
@@ -759,16 +759,16 @@ const layers = (r: Random, level: Level): Made | null => {
       if (s > 0.9 || s < 0.1) return null;
       const angle = degrees(s), found = (n * wave) / (2 * s), nth = ["", "first", "second", "third"][n];
       return {
-        question: `${capital(rays)} with a wavelength of ${wave} nm fall on an unknown crystal. You turn it slowly, beginning with the layers along the ray. The ${nth} strong beam comes when the layers are at ${angle}° to the ray (sin ${angle}° = ${s}). How far apart are the layers, in nm?`,
+        question: `${capital(rays)} with a wavelength of ${wave} nm hit an unknown crystal. You turn it slowly, starting with the layers parallel to the rays. The ${nth} strong beam comes when the layers are at ${angle}° to the rays (sin ${angle}° = ${s}). How far apart are the layers, in nm?`,
         right: { value: found, why: `2 d sin θ = ${n === 1 ? "λ" : `${n} λ`}, so d = ${n === 1 ? "" : `${n} × `}${wave} / (2 × ${s}) = ${num(found)} nm.` },
         wrong: [
-          { value: 2 * found, why: "The extra way is there and back, 2 d sin θ. You counted only one of the two.", mistake: "only-half", work: [`${n === 1 ? "" : `${n} × `}${wave} / ${s} = ${num(2 * found)}`] },
-          ...(n > 1 ? [{ value: found / n, why: `For the ${nth} beam the extra way is ${n} waves, not one.`, mistake: "one-side", work: [`${wave} / (2 × ${s}) = ${num(found / n)}`] }] : [{ value: wave / 2, why: "You left out the angle. That would be right for a beam that comes straight down on the layers.", mistake: "one-side", work: [`${wave} / 2 = ${num(wave / 2)}`] }]),
-          { value: (n * wave * s) / 2, why: "You multiplied by the sine. In 2 d sin θ = n λ a smaller angle belongs to a larger distance, so the sine must stand below.", mistake: "wrong-way", work: [`${n === 1 ? "" : `${n} × `}${wave} × ${s} / 2 = ${num((n * wave * s) / 2)}`] },
+          { value: 2 * found, why: "The extra distance is there and back, 2 d sin θ. You counted only one of the two.", mistake: "only-half", work: [`${n === 1 ? "" : `${n} × `}${wave} / ${s} = ${num(2 * found)}`] },
+          ...(n > 1 ? [{ value: found / n, why: `For the ${nth} strong beam the extra distance is ${n} waves, not one.`, mistake: "one-side", work: [`${wave} / (2 × ${s}) = ${num(found / n)}`] }] : [{ value: wave / 2, why: "You left out the angle. That would be right for a beam coming straight down on the layers.", mistake: "one-side", work: [`${wave} / 2 = ${num(wave / 2)}`] }]),
+          { value: (n * wave * s) / 2, why: "You multiplied by the sine. In 2 d sin θ = n λ, a smaller angle goes with a bigger spacing, so the sine belongs on the bottom.", mistake: "wrong-way", work: [`${n === 1 ? "" : `${n} × `}${wave} × ${s} / 2 = ${num((n * wave * s) / 2)}`] },
         ],
-        typed: { unit: "nm", hint: `How many waves is the extra way at the ${nth} strong beam? Then solve 2 d sin θ = n λ for d.` },
-        solution: ["The deeper wave has an extra way of 2 d sin θ.", `At the ${nth} strong beam this is ${n === 1 ? "one wavelength" : `${n} wavelengths`}: 2 d sin θ = ${n === 1 ? wave : `${n} × ${wave} = ${num(n * wave)}`} nm.`, `Divide by 2 and by the sine: d = ${num(n * wave)} / (2 × ${s}) = ${num(found)} nm.`],
-        sense: `That is the distance of some layers in ${stuff}. In tables of crystals you could look it up and say what lies before you.`,
+        typed: { unit: "nm", hint: `How many waves long is the extra distance at the ${nth} strong beam? Then solve 2 d sin θ = n λ for d.` },
+        solution: ["The deeper wave travels an extra distance of 2 d sin θ.", `At the ${nth} strong beam, that's ${n === 1 ? "one wavelength" : `${n} wavelengths`}: 2 d sin θ = ${n === 1 ? wave : `${n} × ${wave} = ${num(n * wave)}`} nm.`, `Divide by 2 and by the sine: d = ${num(n * wave)} / (2 × ${s}) = ${num(found)} nm.`],
+        sense: `Some of the layers in ${stuff} are this far apart. So you could look it up in a table of crystals and say what you have.`,
         proof: () => solve((q) => extraWay(q, Math.asin(s)) - n * wave, 0.001, 20),
       };
     }
@@ -776,34 +776,34 @@ const layers = (r: Random, level: Level): Made | null => {
       const k = Math.floor((2 * d) / wave + 1e-9), room = (2 * d) / wave;
       if (k < 1 || Math.abs(room - Math.round(room)) < 0.03) return null;
       return {
-        question: `The layers in ${stuff} are ${d} nm apart. A beam of ${rays} with a wavelength of ${wave} nm falls on them. You turn the crystal from 0° up to 90° between ray and layers. How many strong beams do these layers give on the way?`,
-        right: { value: k, why: `sin θ = n λ/(2 d) = n × ${num(wave / (2 * d))}. It must not be more than 1, so n can go up to ${k}.` },
+        question: `The layers in ${stuff} are ${d} nm apart. A beam of ${rays} with a wavelength of ${wave} nm hits them. You turn the crystal from 0° up to 90° between the beam and the layers. How many strong beams do these layers give along the way?`,
+        right: { value: k, why: `sin θ = n λ/(2 d) = n × ${num(wave / (2 * d))}. A sine can't be more than 1, so n can go up to ${k}.` },
         wrong: [
-          { value: Math.floor(d / wave), why: "You compared the wave with d. But the extra way grows up to 2 d, there and back.", mistake: "only-half", work: [`${d} / ${wave} = ${num(d / wave)}`] },
-          { value: k + 1, why: `For n = ${k + 1} the sine would have to be ${num((wave / (2 * d)) * (k + 1))}. No angle has a sine above 1.`, mistake: "one-side", work: [`2 × ${d} / ${wave} = ${num(room)}, rounded up`] },
-          { value: 2 * k, why: "You counted each beam twice. From 0° to 90° each n comes just once.", mistake: "only-half", work: [`2 × ${k} = ${2 * k}`] },
-          ...(k > 1 ? [{ value: 1, why: "The first is there, with n = 1. But an extra way of two or more whole waves works as well.", mistake: "one-side", work: ["2 d sin θ = λ has one answer"] }] : [{ value: 3, why: "Then the extra way would have to be three waves long. It is at most 2 d, and that is not enough for it.", mistake: "one-side" }]),
+          { value: Math.floor(d / wave), why: "You compared the wave with d. But the extra distance can grow to 2 d, there and back.", mistake: "only-half", work: [`${d} / ${wave} = ${num(d / wave)}`] },
+          { value: k + 1, why: `For n = ${k + 1}, the sine would have to be ${num((wave / (2 * d)) * (k + 1))}, and no angle has a sine above 1.`, mistake: "one-side", work: [`2 × ${d} / ${wave} = ${num(room)}, rounded up`] },
+          { value: 2 * k, why: "You counted each beam twice. Between 0° and 90°, each n comes up just once.", mistake: "only-half", work: [`2 × ${k} = ${2 * k}`] },
+          ...(k > 1 ? [{ value: 1, why: "The one with n = 1 is there. But an extra distance of two or more whole waves works too.", mistake: "one-side", work: ["2 d sin θ = λ has one answer"] }] : [{ value: 3, why: "For that, the extra distance would have to be three waves long. It's at most 2 d, which isn't enough.", mistake: "one-side" }]),
         ],
-        typed: { unit: "", hint: "How long is the longest extra way there is? How many whole waves fit into it?" },
-        solution: ["A strong beam comes whenever the extra way 2 d sin θ is a whole number of waves.", `As you turn the crystal, the extra way grows from 0 to 2 d = ${num(2 * d)} nm.`, `Into ${num(2 * d)} nm the wave of ${wave} nm fits ${num(room)} times. So only n = ${k === 1 ? "1 is" : `1 to ${k} are`} possible: ${many(k, "beam")}.`],
-        sense: "Shorter waves give more beams. A wave longer than 2 d gives none at all.",
+        typed: { unit: "", hint: "How long can the extra distance get? How many whole waves fit into that?" },
+        solution: ["You get a strong beam whenever the extra distance 2 d sin θ is a whole number of waves.", `As you turn the crystal, the extra distance grows from 0 to 2 d = ${num(2 * d)} nm.`, `Into ${num(2 * d)} nm, a wave of ${wave} nm fits ${num(room)} times. So only n = ${k === 1 ? "1 is" : `1 to ${k} are`} possible: ${many(k, "beam")}.`],
+        sense: "Shorter waves give more beams, and a wave longer than 2 d gives none at all.",
         // Turn the crystal in small steps and count each time another whole wave has come into the extra way.
         proof: () => { let count = 0; for (let i = 0; i < 9000; i++) if (Math.floor(extraWay(d, (i * Math.PI) / 18000) / wave) < Math.floor(extraWay(d, ((i + 1) * Math.PI) / 18000) / wave)) count++; return count; },
       };
     }
     const [block, widest] = r.pick([["graphite", 0.335], ["beryllium", 0.198], ["iron", 0.203], ["lead", 0.286], ["bismuth", 0.395]] as const), between = round(widest * r.pick([1.2, 1.4, 1.6, 1.8]), 2), above = round(widest * r.pick([2.2, 2.5, 3]), 2), swap = r.chance(0.5);
     const show = (first: number, second: number, what: string) => (swap ? what.replace("A", String(second)).replace("B", String(first)) : what.replace("A", String(first)).replace("B", String(second)));
-    const right = `Only those of ${above} nm`, fast = `Only those of ${between} nm`, both = "Both kinds", none = "Neither kind";
+    const right = `Only the ${above} nm waves`, fast = `Only the ${between} nm waves`, both = "Both kinds", none = "Neither kind";
     return {
-      question: `A long block is made of countless tiny crystals of ${block}, turned every way. The layers that lie farthest apart in it are ${widest} nm apart. Neutrons with waves of ${show(between, above, "A nm and others with waves of B nm")} fly into it. Which of them come out straight ahead at the far end?`,
-      right: { text: right, value: right, why: `A wave can be thrown aside only if it is shorter than 2 d = ${num(2 * widest)} nm. ${above} nm is longer, so these neutrons go straight through.` },
+      question: `A long block is made of countless tiny crystals of ${block}, turned every which way. The widest spacing between its layers is ${widest} nm. Neutrons with waves of ${show(between, above, "A nm and others with waves of B nm")} fly into it. Which of them come out straight ahead at the far end?`,
+      right: { text: right, value: right, why: `The block can throw a wave out sideways only if it's shorter than 2 d = ${num(2 * widest)} nm. ${above} nm is longer, so those neutrons go straight through.` },
       wrong: [
-        { text: fast, value: fast, why: `These are the faster ones, but pushing hard does not help. Their waves are shorter than ${num(2 * widest)} nm, and somewhere a grain lies at the right angle and throws them aside.`, mistake: "daily-picture" },
-        { text: both, value: both, why: `Both waves are longer than ${widest} nm, that is true. But the limit is 2 d, down and up again, and that is ${num(2 * widest)} nm.`, mistake: "only-half", work: [`${between} and ${above} are both more than ${widest}`] },
-        { text: none, value: none, why: "To a neutron a solid is mostly empty space. Only many layers together can turn it aside, and they agree only for waves that are short enough.", mistake: "daily-picture" },
+        { text: fast, value: fast, why: `These are the faster ones, but pushing hard doesn't help. Their waves are shorter than ${num(2 * widest)} nm, so somewhere there's a grain at the right angle to throw them out sideways.`, mistake: "daily-picture" },
+        { text: both, value: both, why: `It's true that both waves are longer than ${widest} nm. But the limit is 2 d, down and back up, and that's ${num(2 * widest)} nm.`, mistake: "only-half", work: [`${between} and ${above} are both more than ${widest}`] },
+        { text: none, value: none, why: "To a neutron, a solid is mostly empty space. It takes many layers together to turn it aside, and they can agree only if the wave is short enough.", mistake: "daily-picture" },
       ],
-      solution: ["A layer throws a wave aside when 2 d sin θ = n λ. The sine is at most 1.", `So the longest wave that any layers here can throw aside is 2 × ${widest} = ${num(2 * widest)} nm.`, `Waves of ${between} nm are shorter. Among so many grains one always lies at the right angle, and they are lost to the side.`, `Waves of ${above} nm are longer. No grain can turn them, so they come out in front.`],
-      sense: "Reactors use such blocks as filters to get slow, cold neutrons.",
+      solution: ["Layers throw a wave out when 2 d sin θ = n λ, and the sine is at most 1.", `So the longest wave any layers here can throw out is 2 × ${widest} = ${num(2 * widest)} nm.`, `Waves of ${between} nm are shorter. With so many grains, there's always one at the right angle, so they get lost to the side.`, `Waves of ${above} nm are longer. No grain can turn them, so they come out the far end.`],
+      sense: "Reactors use blocks like this as filters to get slow, cold neutrons.",
       proof: () => { const thrown = (wave: number) => { for (let i = 1; i <= 900; i++) if (extraWay(widest, (i * Math.PI) / 1800) >= wave) return true; return false; }; return thrown(between) ? (thrown(above) ? none : right) : thrown(above) ? fast : both; },
     };
   }
@@ -811,18 +811,18 @@ const layers = (r: Random, level: Level): Made | null => {
   if (kind === 0) {
     const [block, d] = r.pick([["graphite", 0.335], ["beryllium", 0.198], ["iron", 0.203], ["lead", 0.286], ["bismuth", 0.395], ["magnesium oxide", 0.243], ["silicon", 0.314]] as const), speed = r.chance(0.5), wave = 2 * d, p = h / (wave * 1e-9), v = p / neutron, E = (p * p) / (2 * neutron) / eV / 1e-3, right = speed ? v : E;
     return {
-      question: `You need slow neutrons and send a mixed beam into a block of tiny crystals of ${block}. Its widest layers are ${d} nm apart. Only neutrons that no layer can throw aside come straight through. ${speed ? "What is the highest speed they can have, in m/s?" : "What is the highest energy of motion they can have, in thousandths of an eV?"} (h = 6.63 × 10⁻³⁴ J s, the mass is 1.67 × 10⁻²⁷ kg${speed ? "" : ", 1 eV = 1.602 × 10⁻¹⁹ J"}.)`,
-      right: { value: right, why: `The wave must be longer than 2 d = ${num(wave)} nm, so the momentum must be below h/(2 d) = ${mid(p)}. ${speed ? `Divided by the mass that is ${num(v)} m/s` : `Then p²/2m is ${num(E)} thousandths of an eV`}.` },
+      question: `You need slow neutrons, so you send a mixed beam into a block of tiny crystals of ${block}. The widest spacing between its layers is ${d} nm. Only neutrons that no layers can throw out come straight through. ${speed ? "What's the highest speed they can have, in m/s?" : "What's the highest energy of motion they can have, in thousandths of an eV?"} (h = 6.63 × 10⁻³⁴ J s, the mass is 1.67 × 10⁻²⁷ kg${speed ? "" : ", 1 eV = 1.602 × 10⁻¹⁹ J"}.)`,
+      right: { value: right, why: `The wave has to be longer than 2 d = ${num(wave)} nm, so the momentum has to be below h/(2 d) = ${mid(p)} kg·m/s. ${speed ? `Divided by the mass, that's ${num(v)} m/s` : `Then p²/2m is ${num(E)} thousandths of an eV`}.` },
       wrong: [
-        { value: speed ? 2 * v : 4 * E, why: "You took d as the longest wave that is thrown aside. It is 2 d, because the wave goes down and up again.", mistake: "only-half", work: [`λ = ${d} nm`, speed ? `v = h/(m λ) = ${num(2 * v)} m/s` : `p²/2m = ${num(4 * E)} thousandths of an eV`] },
+        { value: speed ? 2 * v : 4 * E, why: "You took d as the longest wave that gets thrown out. It's 2 d, because the wave goes down and back up.", mistake: "only-half", work: [`λ = ${d} nm`, speed ? `v = h/(m λ) = ${num(2 * v)} m/s` : `p²/2m = ${num(4 * E)} thousandths of an eV`] },
         { value: speed ? v / TAU : E / TAU ** 2, why: "You used ħ with a whole wavelength. A whole wave goes with h.", mistake: "h-or-hbar", work: [`p = 1.055 × 10⁻³⁴ / (${mid(wave * 1e-9)}) = ${num(p / TAU)}`] },
         speed
-          ? { value: Math.sqrt((2 * h * 2.998e8) / (wave * 1e-9 * neutron)), why: "You took h c/λ for the energy. That is the rule for light, not for neutrons.", mistake: "not-the-momentum", work: [`E = h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`, "v = √(2 E/m)"] }
-          : { value: (h * 2.998e8) / (wave * 1e-9) / eV / 1e-3, why: "That is h c/λ, the energy of light with this wavelength. A neutron has p²/2m.", mistake: "not-the-momentum", work: [`h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`] },
+          ? { value: Math.sqrt((2 * h * 2.998e8) / (wave * 1e-9 * neutron)), why: "You used h c/λ for the energy. That's the rule for light, not for neutrons.", mistake: "not-the-momentum", work: [`E = h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`, "v = √(2 E/m)"] }
+          : { value: (h * 2.998e8) / (wave * 1e-9) / eV / 1e-3, why: "That's h c/λ, the energy of light with this wavelength. For a neutron it's p²/2m.", mistake: "not-the-momentum", work: [`h c/λ = ${num((h * 2.998e8) / (wave * 1e-9))} J`] },
       ],
       typed: { unit: speed ? "m/s" : "thousandths of an eV", hint: "Which wavelength is just too long for every layer? Then go from the wave to the momentum." },
-      solution: [`The sine is at most 1, so the longest wave that is thrown aside is 2 d = 2 × ${d} = ${num(wave)} nm.`, "What comes through has a longer wave, so a smaller momentum.", `At the limit p = h/λ = 6.63 × 10⁻³⁴ / (${mid(wave * 1e-9)}) = ${fine(p)} kg·m/s.`, speed ? `v = p/m = ${fine(p)} / (1.67 × 10⁻²⁷) = ${num(v)} m/s.` : `E = p²/2m = (${fine(p)})² / (2 × 1.67 × 10⁻²⁷) = ${mid((p * p) / (2 * neutron))} J.`, ...(speed ? [] : [`In electron volts that is ${mid(E * 1e-3)}, or ${num(E)} thousandths.`])],
-      sense: speed ? "Neutrons with the warmth of a room fly at about 2,200 m/s. So these are cold ones." : "Neutrons with the warmth of a room have about 25 thousandths of an eV. So these are cold ones.",
+      solution: [`The sine is at most 1, so the longest wave that gets thrown out is 2 d = 2 × ${d} = ${num(wave)} nm.`, "Whatever comes through has a longer wave than that, so it has less momentum.", `At the limit p = h/λ = 6.63 × 10⁻³⁴ / (${mid(wave * 1e-9)}) = ${fine(p)} kg·m/s.`, speed ? `v = p/m = ${fine(p)} / (1.67 × 10⁻²⁷) = ${num(v)} m/s.` : `E = p²/2m = (${fine(p)})² / (2 × 1.67 × 10⁻²⁷) = ${mid((p * p) / (2 * neutron))} J.`, ...(speed ? [] : [`In electron volts that's ${mid(E * 1e-3)}, or ${num(E)} thousandths.`])],
+      sense: speed ? "At room temperature, neutrons fly at about 2,200 m/s, so these are cold ones." : "At room temperature, neutrons have about 25 thousandths of an eV, so these are cold ones.",
       proof: () => { const test = (u: number) => waveByCrests(neutron, u) * 1e9 - extraWay(d, Math.PI / 2), u = solve(test, 10, 1e5); return speed ? u : (0.5 * neutron * u * u) / eV / 1e-3; },
     };
   }
@@ -830,16 +830,16 @@ const layers = (r: Random, level: Level): Made | null => {
     const [stuff, d] = r.pick([["graphite", 0.213], ["graphite", 0.123], ["aluminum", 0.234], ["aluminum", 0.202], ["gold", 0.235], ["gold", 0.204], ["silver", 0.236], ["table salt", 0.282], ["ice", 0.39]] as const), wave = r.pick([0.0037, 0.005, 0.0087, 0.01, 0.0122, 0.0137, 0.0173]), L = r.pick([0.135, 0.14, 0.2, 0.3, 0.5]), R = round((wave * L * 1000) / d, 3), found = (wave * L * 1000) / R;
     if (R < 3 || R / (L * 1000) > 0.1) return null;
     return {
-      question: `Fast electrons with waves of ${wave} nm pass through a thin film of powder. Straight ahead, ${num(L * 1000)} mm behind it, is a screen, and on it a bright ring with a radius of ${num(R)} mm. It is the first beam of one set of layers. The angles are small, so sin θ is as good as θ. How far apart are the layers, in nm?`,
-      right: { value: found, why: `The ray is turned by ${num(R)} / ${num(L * 1000)} = ${fine(R / (L * 1000))} radians, and that is 2 θ. So 2 d θ = λ gives d = ${wave} / ${fine(R / (L * 1000))} = ${num(round(found, 3))} nm.` },
+      question: `Fast electrons with waves of ${wave} nm go through a thin film of powder. On a screen ${num(L * 1000)} mm straight behind it, you see a bright ring with a radius of ${num(R)} mm. It's the first strong beam from one set of layers. The angles are small, so you can use θ in place of sin θ. How far apart are the layers, in nm?`,
+      right: { value: found, why: `The ray is turned by ${num(R)} / ${num(L * 1000)} = ${fine(R / (L * 1000))} radians, and that's 2 θ. So 2 d θ = λ gives d = ${wave} / ${fine(R / (L * 1000))} = ${num(round(found, 3))} nm.` },
       wrong: [
-        { value: found / 2, why: "You took the angle on the screen for θ. But the ray meets the layer at θ and leaves it at θ, so it is turned by 2 θ.", mistake: "only-half", work: [`θ = ${fine(R / (L * 1000))}`, `d = ${wave} / (2 × ${fine(R / (L * 1000))}) = ${num(round(found / 2, 3))}`] },
-        { value: 2 * found, why: `You halved the angle, which is right, and then left out the 2 in 2 d sin θ = λ.`, mistake: "only-half", work: [`θ = ${fine(R / (L * 2000))}`, `d = ${wave} / ${fine(R / (L * 2000))} = ${num(round(2 * found, 3))}`] },
-        { value: (wave * R) / (L * 1000), why: "You multiplied where you should divide. A larger ring belongs to layers that are closer together.", mistake: "wrong-way", work: [`${wave} × ${fine(R / (L * 1000))} = ${num(round((wave * R) / (L * 1000), 3))}`] },
+        { value: found / 2, why: "You took the angle on the screen for θ. But the ray meets the layers at θ and leaves them at θ, so it turns by 2 θ in all.", mistake: "only-half", work: [`θ = ${fine(R / (L * 1000))}`, `d = ${wave} / (2 × ${fine(R / (L * 1000))}) = ${num(round(found / 2, 3))}`] },
+        { value: 2 * found, why: `You halved the angle, which is right, but then you left out the 2 in 2 d sin θ = λ.`, mistake: "only-half", work: [`θ = ${fine(R / (L * 2000))}`, `d = ${wave} / ${fine(R / (L * 2000))} = ${num(round(2 * found, 3))}`] },
+        { value: (wave * R) / (L * 1000), why: "You multiplied instead of dividing. A bigger ring comes from layers that are closer together.", mistake: "wrong-way", work: [`${wave} × ${fine(R / (L * 1000))} = ${num(round((wave * R) / (L * 1000), 3))}`] },
       ],
-      typed: { unit: "nm", hint: "By which angle is the ray turned away from straight ahead? How is that angle related to θ?" },
-      solution: [`The ray goes ${num(R)} mm to the side on ${num(L * 1000)} mm. So it is turned by ${fine(R / (L * 1000))} radians.`, `It meets the layers at θ and leaves them at θ on the other side. Together it is turned by 2 θ, so θ = ${fine(R / (L * 2000))}.`, `Bragg's law for the first beam: 2 d θ = λ.`, `d = ${wave} / (2 × ${fine(R / (L * 2000))}) = ${num(round(found, 3))} nm.`],
-      sense: `Among the layers in ${stuff} there are some at this distance. The ring comes about because the powder has grains turned every way.`,
+      typed: { unit: "nm", hint: "By what angle is the ray turned away from straight ahead? And how is that related to θ?" },
+      solution: [`The ray goes ${num(R)} mm to the side over a distance of ${num(L * 1000)} mm, so it's turned by ${fine(R / (L * 1000))} radians.`, `It meets the layers at θ and leaves them at θ on the other side. That's a turn of 2 θ, so θ = ${fine(R / (L * 2000))}.`, `Bragg's law for the first beam: 2 d θ = λ.`, `d = ${wave} / (2 × ${fine(R / (L * 2000))}) = ${num(round(found, 3))} nm.`],
+      sense: `Some of the layers in ${stuff} are this far apart. You get a whole ring because the powder has grains turned every which way.`,
       proof: () => solve((q) => extraWay(q, Math.atan(R / (L * 1000)) / 2) - wave, 0.001, 50),
     };
   }
@@ -847,15 +847,15 @@ const layers = (r: Random, level: Level): Made | null => {
   if (wave / (2 * d) > 0.9) return null;
   const s = wave / (2 * d), angle = degrees(s), part = round(wave / n, 4), right = `Waves of ${num(part)} nm`, longer = `Waves of ${num(wave * n)} nm`, half = `Waves of ${num(wave * (n - 0.5) / n)} nm`, none = "No others";
   return {
-    question: `Out of a beam of neutrons with all speeds you want only those with waves of ${wave} nm. You use a crystal of ${stuff}, with layers ${d} nm apart, and turn it to ${angle}°, where 2 d sin θ is just ${wave} nm. Which unwanted neutrons come out in the same direction?`,
-    right: { text: right, value: right, why: `The extra way of ${wave} nm is one wave of ${wave} nm, and it is also just ${n} waves of ${num(part)} nm. So these agree as well.` },
+    question: `From a beam of neutrons with all kinds of speeds, you want only the ones with waves of ${wave} nm. You take a crystal of ${stuff} with layers ${d} nm apart and turn it to ${angle}°, where 2 d sin θ is exactly ${wave} nm. Which unwanted neutrons come out in the same direction?`,
+    right: { text: right, value: right, why: `An extra distance of ${wave} nm is one wave of ${wave} nm, but it's also exactly ${n} waves of ${num(part)} nm. So those agree too.` },
     wrong: [
-      { text: longer, value: longer, why: `An extra way of ${wave} nm is only ${n === 2 ? "half" : "a third"} of such a wave. The layers do not agree then.`, mistake: "wrong-way", work: [`${n} × ${wave} = ${num(wave * n)}`] },
-      { text: none, value: none, why: "You used the rule with n = 1 only. The extra way may be any whole number of waves, so shorter ones fit too.", mistake: "one-side", work: ["2 d sin θ = λ, and nothing else"] },
-      { text: half, value: half, why: `Into ${wave} nm such a wave does not fit a whole number of times, so the many layers cancel it.`, mistake: "one-side", work: [`${wave} / ${num(wave * (n - 0.5) / n)} = ${num(n / (n - 0.5))}`] },
+      { text: longer, value: longer, why: `An extra distance of ${wave} nm is only ${n === 2 ? "half" : "a third"} of a wave like that, so the layers don't agree.`, mistake: "wrong-way", work: [`${n} × ${wave} = ${num(wave * n)}`] },
+      { text: none, value: none, why: "You used the rule only with n = 1. The extra distance can be any whole number of waves, so shorter ones fit too.", mistake: "one-side", work: ["2 d sin θ = λ, and nothing else"] },
+      { text: half, value: half, why: `A wave like that doesn't fit into ${wave} nm a whole number of times, so all those layers cancel it.`, mistake: "one-side", work: [`${wave} / ${num(wave * (n - 0.5) / n)} = ${num(n / (n - 0.5))}`] },
     ],
-    solution: [`At this angle the wave from each deeper layer has ${wave} nm farther to go.`, "All waves that fit into this a whole number of times arrive in step: 2 d sin θ = n λ.", `n = 1 gives ${wave} nm, the wanted ones. n = ${n} gives ${wave} / ${n} = ${num(part)} nm.`, `So neutrons that are ${n === 2 ? "twice" : "three times"} as fast come out as well, in the very same direction.`],
-    sense: "Laboratories know this trouble well. They put a filter in front, such as a block of graphite, or they sort the neutrons by speed first.",
+    solution: [`At this angle, the wave from each deeper layer travels ${wave} nm farther.`, "Every wave that fits into that a whole number of times arrives in step: 2 d sin θ = n λ.", `n = 1 gives ${wave} nm, the ones you want. n = ${n} gives ${wave} / ${n} = ${num(part)} nm.`, `So neutrons ${n === 2 ? "twice" : "three times"} as fast come out too, in exactly the same direction.`],
+    sense: "Labs know this problem well. They put a filter in front, like a block of graphite, or they sort the neutrons by speed first.",
     proof: () => { const way = extraWay(d, Math.asin(s)), agree = (w: number) => { let c = 0, q = 0; for (let i = 0; i < 40; i++) { c += Math.cos((TAU * way * i) / w); q += Math.sin((TAU * way * i) / w); } return Math.hypot(c, q) > 30; }; return agree(wave * n) ? longer : agree(wave * (n - 0.5) / n) ? half : agree(part) ? right : none; },
   };
 };
@@ -872,44 +872,44 @@ const atomBargain = (r: Random, level: Level): Made | null => {
       const a = r.pick([0.02, 0.03, 0.04, 0.06, 0.07, 0.08, 0.12, 0.15, 0.2, 0.25, 0.3, 0.4]), price = PRICE / a ** 2, gain = GAIN / a, E = price - gain, want = r.pick(["all", "all", "price", "gain"] as const);
       const right = want === "all" ? E : want === "price" ? price : -gain;
       return {
-        question: `Suppose an electron keeps within ${a} nm of a proton. In eV and nanometers its energy is about 0.0381/a² − 1.44/a. ${want === "all" ? "How large is it in all" : want === "price" ? "How large is its energy of motion, the price of being held in so little room" : "How large is its electric energy, the part that comes from the pull, with its sign"}, in eV?`,
-        right: { value: right, why: want === "all" ? `The price is 0.0381 / ${plain(a * a)} = ${mid(price)}, the gain is 1.44 / ${a} = ${num(gain)}. Together ${mid(price)} − ${num(gain)} = ${num(E)} eV.` : want === "price" ? `The first part is the price: 0.0381 / ${a}² = 0.0381 / ${plain(a * a)} = ${mid(price)} eV.` : `The second part is the pull: −1.44 / ${a} = ${num(-gain)} eV.` },
+        question: `Suppose an electron stays within ${a} nm of a proton. In eV and nanometers, its energy is about 0.0381/a² − 1.44/a. ${want === "all" ? "What's its total energy" : want === "price" ? "What's its energy of motion, the price of being squeezed into so little room" : "What's its electric energy, the part that comes from the pull, with its sign"}, in eV?`,
+        right: { value: right, why: want === "all" ? `The price is 0.0381 / ${plain(a * a)} = ${mid(price)}, and the gain is 1.44 / ${a} = ${num(gain)}. Together that's ${mid(price)} − ${num(gain)} = ${num(E)} eV.` : want === "price" ? `The first part is the price: 0.0381 / ${a}² = 0.0381 / ${plain(a * a)} = ${mid(price)} eV.` : `The second part is the pull: −1.44 / ${a} = ${num(-gain)} eV.` },
         wrong: want === "all"
           ? [
-            { value: -gain, why: "That is only the gain from the pull. Being held in so little room costs energy of motion as well.", mistake: "one-side", work: [`−1.44 / ${a} = ${num(-gain)}`] },
-            { value: PRICE / a - gain, why: "You divided 0.0381 by a, and not by a². The price goes with the square.", mistake: "lost-square", work: [`0.0381 / ${a} = ${num(PRICE / a)}`, `${num(PRICE / a)} − ${num(gain)} = ${num(PRICE / a - gain)}`] },
-            { value: price + gain, why: "The pull lowers the energy, so its part has to be taken away. You added it.", mistake: "wrong-way", work: [`${mid(price)} + ${num(gain)} = ${num(price + gain)}`] },
+            { value: -gain, why: "That's only the gain from the pull. Being squeezed into so little room also costs energy of motion.", mistake: "one-side", work: [`−1.44 / ${a} = ${num(-gain)}`] },
+            { value: PRICE / a - gain, why: "You divided 0.0381 by a instead of a². The price goes with the square.", mistake: "lost-square", work: [`0.0381 / ${a} = ${num(PRICE / a)}`, `${num(PRICE / a)} − ${num(gain)} = ${num(PRICE / a - gain)}`] },
+            { value: price + gain, why: "The pull lowers the energy, so its part has to be subtracted. You added it.", mistake: "wrong-way", work: [`${mid(price)} + ${num(gain)} = ${num(price + gain)}`] },
           ]
           : want === "price"
             ? [
-              { value: PRICE / a, why: "You divided by a only once. The momentum goes with 1/a, and the energy of motion with its square.", mistake: "lost-square", work: [`0.0381 / ${a} = ${num(PRICE / a)}`] },
-              { value: gain, why: "That is the size of the gain from the pull. The price is the first part.", mistake: "stopped-early", work: [`1.44 / ${a} = ${num(gain)}`] },
-              { value: PRICE * a * a, why: "You multiplied by a². But less room costs more, so a² must stand below.", mistake: "wrong-way", work: [`0.0381 × ${plain(a * a)} = ${num(PRICE * a * a)}`] },
+              { value: PRICE / a, why: "You divided by a only once. The momentum goes with 1/a, but the energy of motion goes with its square.", mistake: "lost-square", work: [`0.0381 / ${a} = ${num(PRICE / a)}`] },
+              { value: gain, why: "That's the size of the gain from the pull. The price is the first part.", mistake: "stopped-early", work: [`1.44 / ${a} = ${num(gain)}`] },
+              { value: PRICE * a * a, why: "You multiplied by a². But less room costs more, so a² belongs on the bottom.", mistake: "wrong-way", work: [`0.0381 × ${plain(a * a)} = ${num(PRICE * a * a)}`] },
             ]
             : [
-              { value: gain, why: "The size is right. The pull lowers the energy, so it needs a minus sign.", mistake: "wrong-way", work: [`1.44 / ${a} = ${num(gain)}`] },
+              { value: gain, why: "You have the right size. But the pull lowers the energy, so it needs a minus sign.", mistake: "wrong-way", work: [`1.44 / ${a} = ${num(gain)}`] },
               { value: -GAIN / a ** 2, why: "The square belongs to the energy of motion. The electric energy goes with 1/a.", mistake: "lost-square", work: [`−1.44 / ${plain(a * a)} = ${num(-GAIN / a ** 2)}`] },
-              { value: E, why: "That is both parts together. The question asks for the pull alone.", mistake: "stopped-early", work: [`${mid(price)} − ${num(gain)} = ${num(E)}`] },
+              { value: E, why: "That's both parts together. The question asks for the pull alone.", mistake: "stopped-early", work: [`${mid(price)} − ${num(gain)} = ${num(E)}`] },
             ],
-        typed: { unit: "eV", hint: "The first part, with a², is the price of being held in little room. The second part is the gain from the pull." },
-        solution: [`The price: 0.0381/a² = 0.0381 / ${plain(a * a)} = ${mid(price)} eV. It is the energy of motion.`, `The gain: −1.44/a = −1.44 / ${a} = ${num(-gain)} eV. It is the energy of the pull.`, ...(want === "all" ? [`Together: ${mid(price)} − ${num(gain)} = ${num(E)} eV.`] : [`The question asks for the ${want === "price" ? "first" : "second"} one: ${num(right)} eV.`])],
-        sense: want !== "all" ? `Together with the other part it makes ${num(E)} eV. The lowest that is possible is −13.6 eV, at 0.053 nm.` : E > 0 ? "In all it is above zero. The electron would not stay there by itself. It would spring back." : a < 0.045 ? "That is higher than the −13.6 eV at the best size. The atom would spring back if you let go." : a < 0.065 ? "That is very near the lowest value there is, −13.6 eV." : "That is higher than the −13.6 eV at the best size. Left alone, the atom would draw together.",
+        typed: { unit: "eV", hint: "The first part, with a², is the price of having little room. The second part is the gain from the pull." },
+        solution: [`The price: 0.0381/a² = 0.0381 / ${plain(a * a)} = ${mid(price)} eV. That's the energy of motion.`, `The gain: −1.44/a = −1.44 / ${a} = ${num(-gain)} eV. That's the electric energy.`, ...(want === "all" ? [`Together: ${mid(price)} − ${num(gain)} = ${num(E)} eV.`] : [`The question asks for the ${want === "price" ? "first" : "second"} one: ${num(right)} eV.`])],
+        sense: want !== "all" ? `Together with the other part, that makes ${num(E)} eV. The lowest possible is −13.6 eV, at 0.053 nm.` : E > 0 ? "The total is above zero, so the electron wouldn't stay there by itself. It would spring back." : a < 0.045 ? "That's higher than the −13.6 eV at the best size. If you let go, the atom would spring back." : a < 0.065 ? "That's very close to the lowest possible value, −13.6 eV." : "That's higher than the −13.6 eV at the best size. Left alone, the atom would shrink.",
         // The same with momentum and force: energy of motion from ħ/a in kilograms and meters, and the pull added up from far away.
         proof: () => { const p = hbar / (a * 1e-9), motion = (p * p) / (2 * electron) / eV, pull = area(() => 2.307e-28 / eV, 0, 1 / (a * 1e-9), 10); return want === "all" ? motion - pull : want === "price" ? motion : -pull; },
       };
     }
     const [who, times] = r.pick(HEAVIER), energy = r.chance(0.5), heavy = r.chance(0.5) ? times : r.pick([2, 3, 4, 5, 8, 10]), known = heavy === times, right = energy ? 13.6 * heavy : 53 / heavy, unit = energy ? "eV" : "thousandths of a nm";
     return {
-      question: `${known ? `${capital(who)} is like a heavy electron, with ${num(times)} times the mass. Suppose it takes the electron's place near a proton` : `Suppose electrons were ${heavy === 2 ? "twice" : `${heavy} times`} as heavy as they are, and everything else stayed the same`}. The best size is a = ħ²/(m e²), and the energy there is −e²/(2 a). For hydrogen that is 53 thousandths of a nm and −13.6 eV. ${energy ? "How much energy would it take to pull this atom apart, in eV?" : "How large would this atom be, in thousandths of a nm?"}`,
-      right: { value: right, why: energy ? `The mass stands below in a, so the atom is ${num(heavy)} times smaller. At a distance ${num(heavy)} times smaller the energy is ${num(heavy)} times larger: ${num(heavy)} × 13.6 = ${num(right)} eV.` : `The mass stands below: ${num(heavy)} times the mass makes the atom ${num(heavy)} times smaller. 53 / ${num(heavy)} = ${num(right)}.` },
+      question: `${known ? `${capital(who)} is like a heavy electron, with ${num(times)} times the mass. Suppose it takes an electron's place near a proton` : `Suppose electrons were ${heavy === 2 ? "twice" : `${heavy} times`} as heavy as they are and everything else stayed the same`}. The best size is a = ħ²/(m e²), and the energy there is −e²/(2 a). For hydrogen, that's 53 thousandths of a nm and −13.6 eV. ${energy ? "How much energy would it take to pull this atom apart, in eV?" : "How big would this atom be, in thousandths of a nm?"}`,
+      right: { value: right, why: energy ? `The mass is on the bottom in a, so the atom is ${num(heavy)} times smaller. At a distance ${num(heavy)} times smaller, the energy is ${num(heavy)} times bigger: ${num(heavy)} × 13.6 = ${num(right)} eV.` : `The mass is on the bottom, so ${num(heavy)} times the mass makes the atom ${num(heavy)} times smaller. 53 / ${num(heavy)} = ${num(right)}.` },
       wrong: [
-        { value: energy ? 13.6 / heavy : 53 * heavy, why: energy ? "You divided. But a heavier particle comes closer to the nucleus, and there it is held more strongly." : "You multiplied. But m stands below in a = ħ²/(m e²). A heavy particle pays less for little room, so it comes closer.", mistake: "wrong-way", work: [energy ? `13.6 / ${num(heavy)} = ${num(13.6 / heavy)}` : `53 × ${num(heavy)} = ${num(53 * heavy)}`] },
-        { value: energy ? 13.6 * heavy * heavy : 53 / heavy ** 2, why: `You squared the ${num(heavy)}. In a = ħ²/(m e²) the mass stands without a square.`, mistake: "lost-square", work: [`${num(heavy)}² = ${num(heavy * heavy)}`] },
-        { value: energy ? 13.6 : 53, why: "That would be so if the mass did not matter. The pull is the same, but the price of motion, p²/2m, is not.", mistake: "one-side", work: ["same charge, so the same atom"] },
+        { value: energy ? 13.6 / heavy : 53 * heavy, why: energy ? "You divided. But a heavier particle gets closer to the nucleus, and there it's held more tightly." : "You multiplied. But m is on the bottom in a = ħ²/(m e²). A heavy particle pays less for little room, so it gets closer.", mistake: "wrong-way", work: [energy ? `13.6 / ${num(heavy)} = ${num(13.6 / heavy)}` : `53 × ${num(heavy)} = ${num(53 * heavy)}`] },
+        { value: energy ? 13.6 * heavy * heavy : 53 / heavy ** 2, why: `You squared the ${num(heavy)}. In a = ħ²/(m e²), the mass isn't squared.`, mistake: "lost-square", work: [`${num(heavy)}² = ${num(heavy * heavy)}`] },
+        { value: energy ? 13.6 : 53, why: "That would be true if the mass didn't matter. The pull is the same, but the price of motion, p²/2m, isn't.", mistake: "one-side", work: ["same charge, so the same atom"] },
       ],
-      typed: { unit, hint: "Where does the mass stand in a = ħ²/(m e²), above or below?" },
-      solution: ["The same momentum costs a heavy particle less energy of motion, because the price is p²/2m.", `So it can come closer: a = ħ²/(m e²) is ${num(heavy)} times smaller, 53 / ${num(heavy)} = ${num(53 / heavy)} thousandths of a nm.`, ...(energy ? [`The energy is −e²/(2 a). With a ${num(heavy)} times smaller it is ${num(heavy)} times as large: ${num(heavy)} × 13.6 = ${num(right)} eV.`] : [])],
-      sense: known ? `Such atoms can be made for a moment. (We kept the proton still. In truth it moves as well, and that makes the real atom about ${num(1 + times / 1836, 2)} times as large as this sum says.)` : "So the whole size of our world hangs on the mass of the electron.",
+      typed: { unit, hint: "Where is the mass in a = ħ²/(m e²), on the top or on the bottom?" },
+      solution: ["With the same momentum, a heavy particle has less energy of motion, because the price is p²/2m.", `So it can get closer: a = ħ²/(m e²) is ${num(heavy)} times smaller, 53 / ${num(heavy)} = ${num(53 / heavy)} thousandths of a nm.`, ...(energy ? [`The energy is −e²/(2 a). When a is ${num(heavy)} times smaller, it's ${num(heavy)} times as big: ${num(heavy)} × 13.6 = ${num(right)} eV.`] : [])],
+      sense: known ? `Atoms like that can be made for a moment. (We kept the proton still. Really it moves too, and that makes the actual atom about ${num(1 + times / 1836, 2)} times as big as we calculated.)` : "So the size of everything around us depends on the mass of the electron.",
       proof: () => { const best = lowest((a) => total(a, 1, 1 / heavy), 0.01 / heavy, 0.5 / heavy); return energy ? -total(best, 1, 1 / heavy) : best * 1000; },
     };
   }
@@ -918,55 +918,55 @@ const atomBargain = (r: Random, level: Level): Made | null => {
     if (kind === 0) {
       const [z, name] = r.pick(IONS.slice(1)), want = r.pick(["energy", "size", "motion"] as const), E = 13.6 * z * z, right = want === "size" ? 53 / z : E;
       return {
-        question: `${capital(name)} nucleus has ${z} positive charges. Suppose it has kept only a single electron. In the formula the pull is then −${z} e²/a, and for hydrogen the best size is 53 thousandths of a nm, with −13.6 eV. ${want === "energy" ? "How much energy does it take to pull this last electron away, in eV?" : want === "size" ? "How large is this ion, in thousandths of a nm?" : "How large is the electron's energy of motion there, in eV? (In hydrogen it is 13.6 eV.)"}`,
-        right: { value: right, why: want === "size" ? `The pull is ${z} times as strong, and e² stands below in a = ħ²/(m e²). So the ion is ${z} times smaller: 53 / ${z} = ${num(right)}.` : want === "motion" ? `The ion is ${z} times smaller, and the energy of motion goes with 1/a². So it is ${z}² = ${z * z} times as large: ${num(E, 6)} eV.` : `The pull is ${z} times as strong and acts at 1/${z} of the distance. So everything is ${z}² = ${z * z} times as large: ${num(E, 6)} eV.` },
+        question: `${capital(name)} nucleus has ${z} positive charges. Suppose it has only one electron left. The pull in the formula is then −${z} e²/a. For hydrogen, the best size is 53 thousandths of a nm, with −13.6 eV. ${want === "energy" ? "How much energy does it take to pull this last electron away, in eV?" : want === "size" ? "How big is this ion, in thousandths of a nm?" : "What's the electron's energy of motion there, in eV? (In hydrogen it's 13.6 eV.)"}`,
+        right: { value: right, why: want === "size" ? `The pull is ${z} times as strong, and e² is on the bottom in a = ħ²/(m e²). So the ion is ${z} times smaller: 53 / ${z} = ${num(right)}.` : want === "motion" ? `The ion is ${z} times smaller, and the energy of motion goes with 1/a². So it's ${z}² = ${z * z} times as big: ${num(E, 6)} eV.` : `The pull is ${z} times as strong and acts at 1/${z} of the distance. So everything is ${z}² = ${z * z} times as big: ${num(E, 6)} eV.` },
         wrong: want === "size"
           ? [
-            { value: 53 * z, why: "A stronger pull draws the electron closer. The size must go down.", mistake: "wrong-way", work: [`53 × ${z} = ${num(53 * z)}`] },
-            { value: 53 / z ** 2, why: `The energy goes with the square of the charge. The size goes with ${z}, without a square.`, mistake: "lost-square", work: [`53 / ${z * z} = ${num(53 / z ** 2)}`] },
-            { value: 53, why: "That is the size of hydrogen. The pull is stronger here, so the best place moves inward.", mistake: "one-side", work: ["one electron, so the same size"] },
+            { value: 53 * z, why: "A stronger pull brings the electron closer, so the size has to go down.", mistake: "wrong-way", work: [`53 × ${z} = ${num(53 * z)}`] },
+            { value: 53 / z ** 2, why: `The energy goes with the square of the charge. The size is just ${z} times smaller, without a square.`, mistake: "lost-square", work: [`53 / ${z * z} = ${num(53 / z ** 2)}`] },
+            { value: 53, why: "That's the size of hydrogen. The pull is stronger here, so the best size is smaller.", mistake: "one-side", work: ["one electron, so the same size"] },
           ]
           : [
-            { value: 13.6 * z, why: want === "motion" ? `The room is ${z} times smaller. That makes the momentum ${z} times as large, and the energy goes with its square.` : `You counted the stronger pull, but not that the ion is smaller too. Both give a factor of ${z}.`, mistake: "lost-square", work: [`${z} × 13.6 = ${num(13.6 * z)}`] },
-            { value: 2 * E, why: want === "motion" ? "That is the size of the electric energy. The energy of motion is half of it." : "That is the gain from the pull alone. Half of it goes into the energy of motion.", mistake: "one-side", work: [`${z * z} × 27.2 = ${num(2 * E, 6)}`] },
-            { value: 13.6 / z, why: "You divided. But a stronger pull holds the electron closer and more tightly.", mistake: "wrong-way", work: [`13.6 / ${z} = ${num(13.6 / z)}`] },
+            { value: 13.6 * z, why: want === "motion" ? `The electron has ${z} times less room. That makes its momentum ${z} times as big, and the energy goes with the square.` : `You counted the stronger pull, but not that the ion is smaller too. Each of those gives a factor of ${z}.`, mistake: "lost-square", work: [`${z} × 13.6 = ${num(13.6 * z)}`] },
+            { value: 2 * E, why: want === "motion" ? "That's the size of the electric energy. The energy of motion is half of that." : "That's the gain from the pull alone. Half of it goes into the energy of motion.", mistake: "one-side", work: [`${z * z} × 27.2 = ${num(2 * E, 6)}`] },
+            { value: 13.6 / z, why: "You divided. But a stronger pull holds the electron closer and tighter.", mistake: "wrong-way", work: [`13.6 / ${z} = ${num(13.6 / z)}`] },
           ],
-        typed: { unit: want === "size" ? "thousandths of a nm" : "eV", hint: want === "size" ? "Put the stronger pull in the place of e² in a = ħ²/(m e²)." : "How much smaller is the ion? And what do the pull and the motion become at that size?" },
-        solution: [`The pull is ${z} times as strong. Put ${z} e² in the place of e²: a = ħ²/(${z} m e²), so the ion is ${z} times smaller, ${num(53 / z)} thousandths of a nm.`, `Energy of motion goes with 1/a²: ${z * z} times as large, ${z * z} × 13.6 = ${num(E, 6)} eV.`, `The pull goes with ${z}/a: ${z} × ${z} = ${z * z} times as large as well, −${num(2 * E, 6)} eV.`, want === "size" ? "Both have grown by the same factor, so this is again the best size." : `Together ${num(E, 6)} − ${num(2 * E, 6)} = ${num(-E, 6)} eV.${want === "energy" ? ` So it takes ${num(E, 6)} eV to pull the electron away.` : " The question asks for the energy of motion alone."}`],
-        sense: z < 11 ? "In very hot gas, as around the Sun, such ions really exist, and the rule fits them well." : "Energies like that belong to X-rays. When an inner electron of a heavy atom is replaced, X-rays come out.",
+        typed: { unit: want === "size" ? "thousandths of a nm" : "eV", hint: want === "size" ? "Put the stronger pull in place of e² in a = ħ²/(m e²)." : "How much smaller is the ion? And what happens to the pull and the motion at that size?" },
+        solution: [`The pull is ${z} times as strong. With ${z} e² in place of e², we get a = ħ²/(${z} m e²), so the ion is ${z} times smaller, ${num(53 / z)} thousandths of a nm.`, `The energy of motion goes with 1/a², so it's ${z * z} times as big: ${z * z} × 13.6 = ${num(E, 6)} eV.`, `The pull goes with ${z}/a, so it's also ${z} × ${z} = ${z * z} times as big: −${num(2 * E, 6)} eV.`, want === "size" ? "Both have grown by the same factor, so this is the best size again." : `Together ${num(E, 6)} − ${num(2 * E, 6)} = ${num(-E, 6)} eV.${want === "energy" ? ` So it takes ${num(E, 6)} eV to pull the electron away.` : " The question asks for the energy of motion alone."}`],
+        sense: z < 11 ? "Ions like this really exist in very hot gas, like the gas around the Sun, and the rule fits them well." : "Energies like that belong to X-rays. When an electron drops into an empty place deep inside a heavy atom, X-rays come out.",
         proof: () => { const best = lowest((a) => total(a, z), 0.005 / z, 0.6 / z); return want === "size" ? best * 1000 : want === "motion" ? PRICE / best ** 2 : -total(best, z); },
       };
     }
     if (kind === 1) {
       const [z, name] = r.pick(IONS), E = 13.6 * z * z;
       return {
-        question: `In the hot gas around a star there are atoms that have lost all their electrons but one. For one kind you find that it takes ${num(E)} eV to pull this last electron away. How many positive charges does the nucleus have? (For hydrogen it is 13.6 eV.)`,
+        question: `In the hot gas around a star, some atoms have lost all but one of their electrons. For one kind, it takes ${num(E)} eV to pull that last electron away. How many positive charges does the nucleus have? (For hydrogen it takes 13.6 eV.)`,
         right: { value: z, why: `The energy goes with the square of the charge. ${num(E)} / 13.6 = ${z * z}, and √${z * z} = ${z}.` },
         wrong: [
-          { value: z * z, why: "That is how many times larger the energy is. It goes with the square of the charge, so take the root.", mistake: "lost-square", work: [`${num(E)} / 13.6 = ${z * z}`] },
-          { value: (z * z) / 2, why: "You halved it. The two factors, stronger pull and smaller size, multiply, so it is a root and not a half.", mistake: "lost-square", work: [`${z * z} / 2 = ${num((z * z) / 2)}`] },
-          { value: z / Math.SQRT2, why: "You compared with 27.2 eV. That is the pull alone in hydrogen, and half of it is paid back as energy of motion. It takes 13.6 eV to pull the electron away.", mistake: "one-side", work: [`${num(E)} / 27.2 = ${num((z * z) / 2)}`, `√${num((z * z) / 2)} = ${num(z / Math.SQRT2)}`] },
+          { value: z * z, why: "That's how many times bigger the energy is. It goes with the square of the charge, so take the square root.", mistake: "lost-square", work: [`${num(E)} / 13.6 = ${z * z}`] },
+          { value: (z * z) / 2, why: "You cut it in half. But the stronger pull and the smaller size are two factors that multiply, so you need a square root.", mistake: "lost-square", work: [`${z * z} / 2 = ${num((z * z) / 2)}`] },
+          { value: z / Math.SQRT2, why: "You compared it with 27.2 eV. That's the pull alone in hydrogen, and half of it goes into the motion. Pulling the electron away takes 13.6 eV.", mistake: "one-side", work: [`${num(E)} / 27.2 = ${num((z * z) / 2)}`, `√${num((z * z) / 2)} = ${num(z / Math.SQRT2)}`] },
         ],
-        typed: { unit: "charges", hint: "How many times as large as in hydrogen is it? And how does the energy grow with the charge?" },
-        solution: [`Compare with hydrogen: ${num(E)} / 13.6 = ${z * z}.`, "With Z charges the pull is Z times as strong, and the size is Z times smaller. So the energy is Z² times as large.", `Z² = ${z * z}, so Z = ${z}. That is ${name} nucleus.`],
-        sense: "Astronomers find out in this way which atoms there are in a star, and how hot it is.",
+        typed: { unit: "charges", hint: "How many times as big is it as in hydrogen? And how does the energy grow with the charge?" },
+        solution: [`Compare it with hydrogen: ${num(E)} / 13.6 = ${z * z}.`, "With Z charges, the pull is Z times as strong and the size is Z times smaller, so the energy is Z² times as big.", `Z² = ${z * z}, so Z = ${z}. That's ${name} nucleus.`],
+        sense: "This is how astronomers find out which atoms are in a star and how hot it is.",
         proof: () => solve((q) => -total(lowest((a) => total(a, q), 0.002 / q, 0.6 / q), q) - E, 0.5, 60),
       };
     }
-    const k = r.pick([0.4, 0.5, 0.6, 0.7, 0.75, 1.5, 2, 2.5, 3, 4]), motion = 13.6 / k ** 2, pull = 27.2 / k, E = motion - pull, cost = E + 13.6, tight = k < 1, who = r.pick(["A hydrogen atom", "The atom in the graph “Find the best size”", "An atom of heavy hydrogen, which has the same size as the ordinary one,"]);
+    const k = r.pick([0.4, 0.5, 0.6, 0.7, 0.75, 1.5, 2, 2.5, 3, 4]), motion = 13.6 / k ** 2, pull = 27.2 / k, E = motion - pull, cost = E + 13.6, tight = k < 1, who = r.pick(["A hydrogen atom", "The atom in the graph “Find the best size”", "An atom of heavy hydrogen, which is the same size as the ordinary kind,"]);
     return {
-      question: `${who} has an energy of motion of 13.6 eV and an electric energy of −27.2 eV. How much energy must you supply to ${tight ? "squeeze" : "stretch"} it to ${k} times its natural size, in eV?`,
-      right: { value: cost, why: `At ${k} times the size the motion costs 13.6 / ${num(round(k * k, 5))} = ${fine(motion)} eV and the pull gives −27.2 / ${k} = ${fine(-pull)} eV. In all ${num(E)} eV, and from −13.6 eV up to there it is ${num(cost)} eV.` },
+      question: `${who} has an energy of motion of 13.6 eV and an electric energy of −27.2 eV. How much energy does it take to ${tight ? "squeeze" : "stretch"} it to ${k} times its natural size, in eV?`,
+      right: { value: cost, why: `At ${k} times the size, the motion costs 13.6 / ${num(round(k * k, 5))} = ${fine(motion)} eV and the pull gives −27.2 / ${k} = ${fine(-pull)} eV. That's ${num(E)} eV in all, and getting there from −13.6 eV takes ${num(cost)} eV.` },
       wrong: [
-        { value: E, why: "That is the energy it has afterwards. You must supply the difference to the −13.6 eV before.", mistake: "stopped-early", work: [`${fine(motion)} − ${fine(pull)} = ${num(E)}`] },
+        { value: E, why: "That's the energy it ends up with. You have to supply the difference from the −13.6 eV it had before.", mistake: "stopped-early", work: [`${fine(motion)} − ${fine(pull)} = ${num(E)}`] },
         tight
-          ? { value: motion - 13.6, why: "You counted only the price of the smaller room. The electron also comes closer to the nucleus, and the pull gives something back.", mistake: "one-side", work: [`${fine(motion)} − 13.6 = ${num(motion - 13.6)}`] }
-          : { value: 27.2 - pull, why: "You counted only what it costs to pull the electron away from the nucleus. With more room its motion costs less, and that gives something back.", mistake: "one-side", work: [`27.2 − ${fine(pull)} = ${num(27.2 - pull)}`] },
-        { value: 13.6 - 13.6 / k, why: "You let the energy of motion go with 1/a. It goes with 1/a², because the momentum is squared.", mistake: "lost-square", work: [`13.6 / ${k} − 27.2 / ${k} = ${num(-13.6 / k)}`, `from −13.6 up to there: ${num(13.6 - 13.6 / k)}`] },
+          ? { value: motion - 13.6, why: "You counted only the price of the smaller room. But the electron also gets closer to the nucleus, and the pull gives you something back.", mistake: "one-side", work: [`${fine(motion)} − 13.6 = ${num(motion - 13.6)}`] }
+          : { value: 27.2 - pull, why: "You counted only what it costs to pull the electron away from the nucleus. But with more room its motion costs less, and that gives you something back.", mistake: "one-side", work: [`27.2 − ${fine(pull)} = ${num(27.2 - pull)}`] },
+        { value: 13.6 - 13.6 / k, why: "You let the energy of motion go with 1/a. It goes with 1/a², because the momentum gets squared.", mistake: "lost-square", work: [`13.6 / ${k} − 27.2 / ${k} = ${num(-13.6 / k)}`, `from −13.6 up to there: ${num(13.6 - 13.6 / k)}`] },
       ],
       typed: { unit: "eV", hint: "Find both parts at the new size. The energy of motion goes with 1/a², the electric energy with 1/a." },
-      solution: [`Energy of motion: it goes with 1/a². 13.6 / ${k}² = 13.6 / ${num(round(k * k, 5))} = ${fine(motion)} eV.`, `Electric energy: it goes with 1/a. −27.2 / ${k} = ${fine(-pull)} eV.`, `Together ${fine(motion)} − ${fine(pull)} = ${num(E)} eV.`, `Before, it was −13.6 eV. So you supply ${num(E)} − (−13.6) = ${num(cost)} eV.`],
-      sense: "You have to pay whichever way you change the size. That is what it means that the natural size is the best one.",
+      solution: [`The energy of motion goes with 1/a²: 13.6 / ${k}² = 13.6 / ${num(round(k * k, 5))} = ${fine(motion)} eV.`, `The electric energy goes with 1/a: −27.2 / ${k} = ${fine(-pull)} eV.`, `Together that's ${fine(motion)} − ${fine(pull)} = ${num(E)} eV.`, `It was −13.6 eV before, so you have to supply ${num(E)} − (−13.6) = ${num(cost)} eV.`],
+      sense: "You have to pay whether you stretch the atom or squeeze it. That's what makes the natural size the best one.",
       proof: () => { const best = lowest((a) => total(a), 0.01, 0.4), steps = 4000; let work = 0; for (let i = 0; i < steps; i++) { const a = best * (1 + ((k - 1) * (i + 0.5)) / steps); work += ((-2 * PRICE) / a ** 3 + GAIN / a ** 2) * ((best * (k - 1)) / steps); } return work; },
     };
   }
@@ -975,52 +975,52 @@ const atomBargain = (r: Random, level: Level): Made | null => {
     const [name, m, mass] = r.pick([["neutron", neutron, "1.67 × 10⁻²⁷"], ["hydrogen atom", 1.67e-27, "1.67 × 10⁻²⁷"], ["helium atom", 6.65e-27, "6.65 × 10⁻²⁷"], ["lithium atom", 1.15e-26, "1.15 × 10⁻²⁶"], ["sodium atom", 3.82e-26, "3.82 × 10⁻²⁶"], ["rubidium atom", 1.44e-25, "1.44 × 10⁻²⁵"]] as const), [place, g] = r.pick([["on the Earth", 9.8], ["on the Moon", 1.62], ["on Mars", 3.71], ["on Titan, a moon of Saturn", 1.35], ["on Venus", 8.87]] as const);
     const cube = (hbar * hbar) / (m * m * g), z = Math.cbrt(cube), unit = 1e-6;
     return {
-      question: `${capital(place)}, ${an(name)} is above a perfect mirror that throws it back every time. Gravity pulls it down, with g = ${g} m/s². Lying on the mirror would mean an exact place, and that costs energy of motion. If it keeps within a height z, its energy is about ħ²/(2 m z²) + m g z. Which z is best, in thousandths of a mm? (ħ = 1.055 × 10⁻³⁴ J s, m = ${mass} kg.)`,
-      right: { value: z / unit, why: `At the lowest point the two slopes cancel: ħ²/(m z³) = m g. So z³ = ħ²/(m² g) = ${num(cube)} m³, and z = ${num(z)} m.` },
+      question: `${capital(place)}, ${an(name)} is above a perfect mirror that always bounces it back. Gravity pulls it down, with g = ${g} m/s². Lying on the mirror would mean an exact position, and that costs energy of motion. If it stays within a height z, its energy is about ħ²/(2 m z²) + m g z. Which z is best, in thousandths of a mm? (ħ = 1.055 × 10⁻³⁴ J s, m = ${mass} kg.)`,
+      right: { value: z / unit, why: `At the lowest point, the two slopes cancel: ħ²/(m z³) = m g. So z³ = ħ²/(m² g) = ${num(cube)} m³, and z = ${num(z)} m.` },
       wrong: [
-        { value: Math.cbrt(cube / 2) / unit, why: "The slope of 1/z² is −2/z³. That 2 cancels the 2 in ħ²/2m, and in your line it stayed.", mistake: "lost-square", work: [`z³ = ħ²/(2 m² g) = ${num(cube / 2)} m³`, `z = ${num(Math.cbrt(cube / 2))} m`] },
-        { value: (Math.cbrt(TAU * TAU) * z) / unit, why: "You used h. A place known to z goes with a momentum of about ħ/z.", mistake: "h-or-hbar", work: [`z³ = h²/(m² g) = ${num(cube * TAU * TAU)} m³`] },
+        { value: Math.cbrt(cube / 2) / unit, why: "The slope of 1/z² is −2/z³. That 2 cancels the 2 in ħ²/2m, but in your work it stayed.", mistake: "lost-square", work: [`z³ = ħ²/(2 m² g) = ${num(cube / 2)} m³`, `z = ${num(Math.cbrt(cube / 2))} m`] },
+        { value: (Math.cbrt(TAU * TAU) * z) / unit, why: "You used h. Staying within a height z goes with a momentum of about ħ/z.", mistake: "h-or-hbar", work: [`z³ = h²/(m² g) = ${num(cube * TAU * TAU)} m³`] },
       ],
-      typed: { unit: "thousandths of a mm", hint: "Do what the lesson does with the atom: find where a small change of z changes nothing. The slope of 1/z² is −2/z³." },
-      solution: ["Two things pull in opposite ways: little height costs energy of motion, and much height costs energy of height.", "The slope of ħ²/(2 m z²) is −ħ²/(m z³). The slope of m g z is m g.", "At the best height they cancel: ħ²/(m z³) = m g, so z³ = ħ²/(m² g).", `z³ = (1.055 × 10⁻³⁴)² / ((${mass})² × ${g}) = ${mid(cube)} m³.`, `The cube root is ${mid(z)} m, which is ${num(z / unit)} thousandths of a millimeter.`],
-      sense: name === "neutron" ? "This has been measured. Very slow neutrons over a mirror do keep a height of about a hundredth of a millimeter, and none are found much lower." : "It is the size of an atom once more, only that gravity takes the place of the electric pull. And gravity is so weak that this “atom” is thousands of times larger.",
+      typed: { unit: "thousandths of a mm", hint: "Do what the lesson does with the atom, and find where the two slopes balance. The slope of 1/z² is −2/z³." },
+      solution: ["Two things compete here: staying low costs energy of motion, and going high costs energy of height.", "The slope of ħ²/(2 m z²) is −ħ²/(m z³). The slope of m g z is m g.", "At the best height they cancel, so ħ²/(m z³) = m g, and z³ = ħ²/(m² g).", `z³ = (1.055 × 10⁻³⁴)² / ((${mass})² × ${g}) = ${mid(cube)} m³.`, `The cube root is ${mid(z)} m, which is ${num(z / unit)} thousandths of a millimeter.`],
+      sense: name === "neutron" ? "This has been measured. Very slow neutrons above a mirror do stay at a height of about a hundredth of a millimeter, and none are found much lower." : "It's the size of an atom all over again, with gravity in place of the electric pull. And gravity is so weak that this “atom” is thousands of times bigger.",
       proof: () => lowest((q) => ((hbar / 1e-6) ** 2 / (2 * m * q * q) + m * g * q * 1e-6) * 1e30, z / unit / 30, (z / unit) * 30),
     };
   }
   if (kind === 2) {
     const [stuff, weak, light] = r.pick([["silicon", 11.7, 0.26], ["germanium", 16, 0.12], ["gallium arsenide", 12.9, 0.067], ["indium phosphide", 12.5, 0.08], ["zinc oxide", 8.5, 0.24], ["cadmium sulfide", 8.9, 0.2], ["cadmium selenide", 9.5, 0.13]] as const), size = r.chance(0.5), a = (0.053 * weak) / light, E = (13600 * light) / weak ** 2;
     return {
-      question: `In a crystal of ${stuff} a foreign atom with one electron too many holds this electron only loosely. The crystal between the atom and the electron makes the pull ${weak} times weaker, and the electron moves through it as if it had only ${light} of its mass. Use a = ħ²/(m e²) and E = −e²/(2 a), where hydrogen has 0.053 nm and 13.6 eV. ${size ? "How far does this electron reach out, in nm?" : "How much energy frees it, in thousandths of an eV?"}`,
-      right: { value: size ? a : E, why: size ? `e² is ${weak} times smaller and m is ${light} of what it was. Both stand below: 0.053 × ${weak} / ${light} = ${num(a)} nm.` : `In e²/(2 a) the pull e² is ${weak} times smaller, and a is ${weak}/${light} times larger. So 13.6 × ${light} / ${weak}² = ${num(E / 1000)} eV.` },
+      question: `In a crystal of ${stuff}, a foreign atom with one electron too many holds on to it only loosely. The crystal in between makes the pull ${weak} times weaker, and the electron moves as if it had only ${light} of its mass. Use a = ħ²/(m e²) and E = −e²/(2 a), where hydrogen has 0.053 nm and 13.6 eV. ${size ? "How far out does this electron reach, in nm?" : "How much energy does it take to free it, in thousandths of an eV?"}`,
+      right: { value: size ? a : E, why: size ? `e² is ${weak} times smaller, and m is ${light} of what it was. Both are on the bottom: 0.053 × ${weak} / ${light} = ${num(a)} nm.` : `In e²/(2 a), the pull e² is ${weak} times smaller and a is ${weak}/${light} times bigger. So it's 13.6 × ${light} / ${weak}² = ${num(E / 1000)} eV.` },
       wrong: size
         ? [
           { value: 0.053 * weak, why: "You used the weaker pull but left out the smaller mass. A light electron pays more for little room, so it stays farther out.", mistake: "one-side", work: [`0.053 × ${weak} = ${num(0.053 * weak)}`] },
-          { value: 0.053 * weak * light, why: "The mass went the wrong way. m stands below, so less mass makes a larger size.", mistake: "wrong-way", work: [`0.053 × ${weak} × ${light} = ${num(0.053 * weak * light)}`] },
-          { value: (0.053 * weak ** 2) / light, why: "The square of the pull belongs to the energy. In the size e² stands once.", mistake: "lost-square", work: [`0.053 × ${weak}² / ${light} = ${num((0.053 * weak ** 2) / light)}`] },
+          { value: 0.053 * weak * light, why: "The mass went the wrong way. m is on the bottom, so less mass makes the size bigger.", mistake: "wrong-way", work: [`0.053 × ${weak} × ${light} = ${num(0.053 * weak * light)}`] },
+          { value: (0.053 * weak ** 2) / light, why: "The square of the pull belongs in the energy. In the size, e² isn't squared.", mistake: "lost-square", work: [`0.053 × ${weak}² / ${light} = ${num((0.053 * weak ** 2) / light)}`] },
         ]
         : [
-          { value: 13600 / weak ** 2, why: "You left out the smaller mass. It makes the atom larger, and the electron easier to free.", mistake: "one-side", work: [`13.6 / ${weak}² = ${num(13.6 / weak ** 2)} eV`] },
-          { value: (13600 * light) / weak, why: `You used the weaker pull once. But it comes in twice: directly, and because the size has grown.`, mistake: "lost-square", work: [`13.6 × ${light} / ${weak} = ${num((13.6 * light) / weak)} eV`] },
-          { value: 13600 / weak ** 2 / light, why: "The mass went the wrong way. Less mass means a larger size, and a weaker hold.", mistake: "wrong-way", work: [`13.6 / (${weak}² × ${light}) = ${num(13.6 / weak ** 2 / light)} eV`] },
+          { value: 13600 / weak ** 2, why: "You left out the smaller mass. It makes the atom bigger and the electron easier to free.", mistake: "one-side", work: [`13.6 / ${weak}² = ${num(13.6 / weak ** 2)} eV`] },
+          { value: (13600 * light) / weak, why: `You used the weaker pull only once. But it counts twice: directly, and because it makes the atom bigger.`, mistake: "lost-square", work: [`13.6 × ${light} / ${weak} = ${num((13.6 * light) / weak)} eV`] },
+          { value: 13600 / weak ** 2 / light, why: "The mass went the wrong way. Less mass means a bigger atom and a weaker hold.", mistake: "wrong-way", work: [`13.6 / (${weak}² × ${light}) = ${num(13.6 / weak ** 2 / light)} eV`] },
         ],
-      typed: { unit: size ? "nm" : "thousandths of an eV", hint: "Put the new pull and the new mass into a = ħ²/(m e²). By what factor does each of them change the size?" },
-      solution: [`Start from a = ħ²/(m e²). The pull e² is ${weak} times weaker, and it stands below, so a grows ${weak} times.`, `The mass is ${light} of the usual one, and it stands below too, so a grows by another 1/${light} = ${num(1 / light)}.`, `a = 0.053 × ${weak} / ${light} = ${num(a)} nm.`, ...(size ? [] : [`E = e²/(2 a): e² is ${weak} times smaller, and a is ${weak}/${light} times larger. So ${weak} comes in twice.`, `13.6 × ${light} / ${weak}² = ${num(E / 1000)} eV, which is ${num(E)} thousandths.`])],
-      sense: size ? `The atoms of the crystal are about 0.25 nm apart, so this electron spreads out over a great many of them.` : "The warmth of a room is about 25 thousandths of an eV for each particle. So most of these electrons are free, and that is how a transistor gets its charges.",
+      typed: { unit: size ? "nm" : "thousandths of an eV", hint: "Put the new pull and the new mass into a = ħ²/(m e²). By what factor does each one change the size?" },
+      solution: [`Start with a = ħ²/(m e²). The pull e² is ${weak} times weaker, and it's on the bottom, so a grows ${weak} times.`, `The mass is ${light} of the usual one and it's on the bottom too, so a grows by another factor of 1/${light} = ${num(1 / light)}.`, `a = 0.053 × ${weak} / ${light} = ${num(a)} nm.`, ...(size ? [] : [`In E = e²/(2 a), e² is ${weak} times smaller and a is ${weak}/${light} times bigger. So the ${weak} comes in twice.`, `13.6 × ${light} / ${weak}² = ${num(E / 1000)} eV, which is ${num(E)} thousandths.`])],
+      sense: size ? `The atoms in the crystal are about 0.25 nm apart, so this electron is spread over a great many of them.` : "At room temperature, each particle has about 25 thousandths of an eV, so most of these electrons are free. That's how a transistor gets its charges.",
       proof: () => { const best = lowest((q) => total(q, 1 / weak, 1 / light), (0.053 * weak) / 10, 0.053 * weak * 100); return size ? best : -total(best, 1 / weak, 1 / light) * 1000; },
     };
   }
   const [pair, times] = r.pick([["An electron and its opposite, a positron,", 1], ["A muon and its opposite, both 207 times as heavy as an electron,", 207], ["A proton and an antiproton, both 1,836 times as heavy as an electron,", 1836], ["A pion and its opposite, both 273 times as heavy as an electron,", 273]] as const), size = r.chance(0.5), nm = (2 * 53) / times, E = (6.8 * times) / (times > 1 ? 1000 : 1), right = size ? nm : E, unit = size ? "thousandths of a nm" : times > 1 ? "thousands of eV" : "eV";
   return {
-    question: `${pair} can circle each other for a moment, like a tiny atom. Both are equally heavy, so both move, and each has a momentum of about ħ/a, where a is their distance. ${size ? "What is the best distance, in thousandths of a nm?" : `How much energy does it take to pull them apart, in ${unit}?`} (Hydrogen, where only the electron moves, has 53 thousandths of a nm and 13.6 eV.)`,
-    right: { value: right, why: `The price is paid twice, once for each: ħ²/(m a²) in place of ħ²/(2 m a²). That doubles the best distance and halves the energy.${times > 1 ? ` The larger mass then changes both by the factor ${num(times)}.` : ""}` },
+    question: `${pair} can circle each other for a moment, like a tiny atom. They're equally heavy, so both of them move, and each has a momentum of about ħ/a, where a is the distance between them. ${size ? "What's the best distance, in thousandths of a nm?" : `How much energy does it take to pull them apart, in ${unit}?`} (Hydrogen, where only the electron moves, has 53 thousandths of a nm and 13.6 eV.)`,
+    right: { value: right, why: `The price gets paid twice, once for each: ħ²/(m a²) instead of ħ²/(2 m a²). That doubles the best distance and halves the energy.${times > 1 ? ` The bigger mass then changes each of them by a factor of ${num(times)}.` : ""}` },
     wrong: [
-      { value: size ? 53 / times : 2 * E, why: "You let only one of them move. Here both are equally heavy, so both pay for the little room.", mistake: "one-side", work: [`${times === 1 ? "just as in hydrogen" : size ? `53 / ${num(times)}` : `13.6 × ${num(times)}`}: ${num(size ? 53 / times : 13.6 * times)}${size ? "" : " eV"}`] },
-      { value: size ? 53 / 2 / times : 4 * E, why: "Two moving partners make the price higher, not the pull. A higher price keeps them farther apart.", mistake: "wrong-way", work: [size ? `53 / ${times === 1 ? "2" : `(2 × ${num(times)})`} = ${num(53 / 2 / times)}` : `2 × 13.6${times === 1 ? "" : ` × ${num(times)}`} = ${num(27.2 * times)} eV`] },
-      { value: size ? (4 * 53) / times : E / 2, why: "The price has doubled, and in the best size the price stands without a square. So the factor is 2, not 4.", mistake: "lost-square", work: [size ? `4 × 53${times === 1 ? "" : ` / ${num(times)}`} = ${num((4 * 53) / times)}` : `13.6${times === 1 ? "" : ` × ${num(times)}`} / 4 = ${num(3.4 * times)} eV`] },
+      { value: size ? 53 / times : 2 * E, why: "You let only one of them move. Here both are equally heavy, so both have to pay for the little room.", mistake: "one-side", work: [`${times === 1 ? "just as in hydrogen" : size ? `53 / ${num(times)}` : `13.6 × ${num(times)}`}: ${num(size ? 53 / times : 13.6 * times)}${size ? "" : " eV"}`] },
+      { value: size ? 53 / 2 / times : 4 * E, why: "With two partners moving, the price goes up, not the pull. A higher price keeps them farther apart.", mistake: "wrong-way", work: [size ? `53 / ${times === 1 ? "2" : `(2 × ${num(times)})`} = ${num(53 / 2 / times)}` : `2 × 13.6${times === 1 ? "" : ` × ${num(times)}`} = ${num(27.2 * times)} eV`] },
+      { value: size ? (4 * 53) / times : E / 2, why: "The price has doubled, and in the best size it isn't squared. So the factor is 2, not 4.", mistake: "lost-square", work: [size ? `4 × 53${times === 1 ? "" : ` / ${num(times)}`} = ${num((4 * 53) / times)}` : `13.6${times === 1 ? "" : ` × ${num(times)}`} / 4 = ${num(3.4 * times)} eV`] },
     ],
-    typed: { unit, hint: "Write the energy as in the lesson, but let both of them pay p²/2m. What has changed in the formula?" },
-    solution: ["Each of the two has the momentum ħ/a, so each pays ħ²/(2 m a²). Together that is ħ²/(m a²).", "The gain is −e²/a, as before.", "That is the energy of hydrogen with a price twice as high, as if m were half as large. So the best distance is a = 2 ħ²/(m e²), twice as large.", `Distance: 2 × 53${times > 1 ? ` / ${num(times)}` : ""} = ${num(nm)} thousandths of a nm.`, `Energy: −e²/(2 a) is half that of hydrogen${times > 1 ? `, times ${num(times)} for the mass` : ""}: ${num(6.8 * times)} eV.`],
-    sense: times === 1 ? "This atom exists. It is called positronium, and it lives for less than a millionth of a second before the two destroy each other." : "The heavy partners are close together, and it takes X-rays or more to part them.",
+    typed: { unit, hint: "Write the energy as in the lesson, but let both of them pay p²/2m. What changes in the formula?" },
+    solution: ["Each of the two has a momentum of ħ/a, so each pays ħ²/(2 m a²). Together that's ħ²/(m a²).", "The gain is −e²/a, as before.", "That's the energy of hydrogen with twice the price, as if m were half as big. So the best distance is a = 2 ħ²/(m e²), twice as big.", `Distance: 2 × 53${times > 1 ? ` / ${num(times)}` : ""} = ${num(nm)} thousandths of a nm.`, `Energy: −e²/(2 a) is half that of hydrogen${times > 1 ? `, times ${num(times)} for the mass` : ""}: ${num(6.8 * times)} eV.`],
+    sense: times === 1 ? "This atom really exists. It's called positronium, and it lasts less than a millionth of a second before the two destroy each other." : "Heavy partners sit close together, so it takes X-rays or more to pull them apart.",
     proof: () => { const f = (a: number) => (2 * PRICE) / (times * a * a) - GAIN / a, best = lowest(f, 0.02 / times, 1 / times); return size ? best * 1000 : -f(best) / (times > 1 ? 1000 : 1); },
   };
 };
@@ -1035,48 +1035,48 @@ const boxSteps = (r: Random, level: Level): Made | null => {
     if (kind === 0) {
       const e = r.pick([0.2, 0.25, 0.3, 0.376, 0.5, 0.6, 0.8, 1.2, 1.5, 2]), n = r.pick([2, 3, 4, 5, 6]);
       return {
-        question: `An electron is shut in a small box. On its lowest step it has an energy of ${e} eV. How much does it have on the ${nth(n)} step, in eV?`,
-        right: { value: n * n * e, why: `${n} half-waves fit into the box in place of one. So the momentum is ${n} times as large, and the energy ${n}² = ${n * n} times: ${n * n} × ${e} = ${num(n * n * e)} eV.` },
+        question: `An electron is trapped in a small box. On the lowest step it has an energy of ${e} eV. How much does it have on the ${nth(n)} step, in eV?`,
+        right: { value: n * n * e, why: `${n} half-waves fit into the box instead of one. So the momentum is ${n} times as big, and the energy is ${n}² = ${n * n} times as big: ${n * n} × ${e} = ${num(n * n * e)} eV.` },
         wrong: [
-          { value: n * e, why: `The momentum is ${n} times as large. The energy of motion goes with its square.`, mistake: "lost-square", work: [`${n} × ${e} = ${num(n * e)}`] },
-          { value: (n * n - 1) * e, why: `That is what it takes to lift the electron from the lowest step to this one. The question asks for the energy of the step itself.`, mistake: "step-for-jump", work: [`(${n * n} − 1) × ${e} = ${num((n * n - 1) * e)}`] },
-          { value: 2 ** (n - 1) * e, why: "You doubled the energy from each step to the next. The steps go as 1, 4, 9, 16, the squares of the numbers.", mistake: "lost-square", work: [`2${raised(n - 1)} × ${e} = ${num(2 ** (n - 1) * e)}`] },
+          { value: n * e, why: `The momentum is ${n} times as big, but the energy of motion goes with its square.`, mistake: "lost-square", work: [`${n} × ${e} = ${num(n * e)}`] },
+          { value: (n * n - 1) * e, why: `That's what it takes to lift the electron up from the lowest step. The question asks for the energy of the step itself.`, mistake: "step-for-jump", work: [`(${n * n} − 1) × ${e} = ${num((n * n - 1) * e)}`] },
+          { value: 2 ** (n - 1) * e, why: "You doubled the energy from each step to the next. The steps go 1, 4, 9, 16, the squares of the numbers.", mistake: "lost-square", work: [`2${raised(n - 1)} × ${e} = ${num(2 ** (n - 1) * e)}`] },
         ],
-        typed: { unit: "eV", hint: "How many half-waves are there in the box? What does that do to the momentum, and then to the energy?" },
+        typed: { unit: "eV", hint: "How many half-waves are in the box? What does that do to the momentum, and then to the energy?" },
         solution: [`On step ${n} there are ${n} half-waves in the box, so the wave is ${n} times shorter than on the lowest step.`, `A wave ${n} times shorter means ${n} times the momentum, and ${n * n} times the energy p²/2m.`, `${n * n} × ${e} = ${num(n * n * e)} eV.`],
-        sense: "The steps of a box get farther and farther apart as you climb: 1, 4, 9, 16, 25.",
+        sense: "The steps in a box get farther and farther apart as you climb: 1, 4, 9, 16, 25.",
         proof: () => { const L = Math.sqrt((PRICE * Math.PI ** 2) / e); return boxEnergy(n, L); },
       };
     }
     if (kind === 1) {
       const L = r.pick([0.5, 0.8, 1, 1.2, 1.5, 2, 2.4, 3, 5]), n = r.pick([1, 2, 3, 4, 5]), wave = (2 * L) / n;
       return {
-        question: `An electron is shut in a box ${L} nm long. Its wave is zero at both walls. On the ${nth(n)} step there ${n === 1 ? "is 1 half-wave" : `are ${n} half-waves`} in the box. How long is a whole wave, in nm?`,
-        right: { value: wave, why: `${n === 1 ? "Half a wave fills" : `${n} half-waves fill`} ${L} nm, so one half-wave is ${num(L / n)} nm long, and a whole one ${num(wave)} nm.` },
+        question: `An electron is trapped in a box ${L} nm long, and its wave is zero at both walls. On the ${nth(n)} step there ${n === 1 ? "is 1 half-wave" : `are ${n} half-waves`} in the box. How long is a whole wave, in nm?`,
+        right: { value: wave, why: `${n === 1 ? "Half a wave fills" : `${n} half-waves fill`} ${L} nm, so one half-wave is ${num(L / n)} nm long, and a whole wave is ${num(wave)} nm.` },
         wrong: [
-          { value: L / n, why: "That is one half-wave. A whole wave has a hill and a valley and is twice as long.", mistake: "only-half", work: [n === 1 ? `the box is ${L} nm long` : `${L} / ${n} = ${num(L / n)}`] },
-          { value: L * n * 2, why: "You multiplied by the number of half-waves. The more of them fit in, the shorter each one is.", mistake: "wrong-way", work: [`2 × ${L} × ${n} = ${num(2 * L * n)}`] },
-          { value: L / (2 * n), why: "You halved once more. From a half-wave to a whole one it is twice as much.", mistake: "only-half", work: [`${L} / ${2 * n} = ${num(L / (2 * n))}`] },
+          { value: L / n, why: "That's one half-wave. A whole wave has a hill and a valley, so it's twice as long.", mistake: "only-half", work: [n === 1 ? `the box is ${L} nm long` : `${L} / ${n} = ${num(L / n)}`] },
+          { value: L * n * 2, why: "You multiplied by the number of half-waves. But the more of them fit in, the shorter each one is.", mistake: "wrong-way", work: [`2 × ${L} × ${n} = ${num(2 * L * n)}`] },
+          { value: L / (2 * n), why: "You cut it in half once more. A whole wave is two half-waves, so you have to double it.", mistake: "only-half", work: [`${L} / ${2 * n} = ${num(L / (2 * n))}`] },
         ],
         typed: { unit: "nm", hint: "How long is one half-wave? How many of those make a whole wave?" },
-        solution: [`The wave must be zero at both walls, so whole half-waves fit in. Here ${n === 1 ? "it is one" : `there are ${n}`}.`, `One half-wave is ${L} / ${n} = ${num(L / n)} nm long.`, `A whole wave is twice that: ${num(wave)} nm.`],
-        sense: n === 1 ? "The lowest wave is longer than the box itself. Only half of it is inside." : `Check it: ${n} times ${num(wave / 2)} nm makes ${L} nm again.`,
+        solution: [`The wave has to be zero at both walls, so only whole half-waves fit in. Here ${n === 1 ? "it's one" : `there are ${n}`}.`, `One half-wave is ${L} / ${n} = ${num(L / n)} nm long.`, `A whole wave is twice that: ${num(wave)} nm.`],
+        sense: n === 1 ? "The lowest wave is longer than the box itself, and only half of it is inside." : `To check, ${n} times ${num(wave / 2)} nm makes ${L} nm again.`,
         // Walk through the box and count zeros: the wave whose next zeros fall on the wall after n arcs.
         proof: () => { const crossings = (w: number) => { let count = 0; for (let i = 1; i <= 4000; i++) if (Math.sin((TAU * L * (i - 0.5)) / 4000 / w) * Math.sin((TAU * L * (i + 0.5)) / 4000 / w) <= 0) count++; return count; }; let [a, b] = [L / (n + 1), 2 * L * 1.3]; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (crossings(m) >= n) a = m; else b = m; } return a; },
       };
     }
     const steps = r.pick([["a hydrogen atom", [-13.6, -3.4, -1.51, -0.85, -0.54]], ["a helium ion", [-54.4, -13.6, -6.04, -3.4]], ["a mercury atom", [-10.4, -5.5, -3.7, -1.6]], ["a sodium atom", [-5.1, -3.0, -1.9, -1.5]]] as const), [atom, list] = steps, low = r.int(0, list.length - 2), up = r.int(low + 1, list.length - 1), takes = r.chance(0.4), E = round(list[up] - list[low], 5);
     return {
-      question: `In ${atom} one step lies at ${num(list[up])} eV and a lower one at ${num(list[low])} eV. ${takes ? "The electron is on the lower step, and light lifts it to the upper one. How much energy did the photon bring, in eV?" : "The electron falls from the upper to the lower one. How much energy does the photon carry away, in eV?"}`,
-      right: { value: E, why: `The photon is the difference of the two steps: ${num(list[up])} − (${num(list[low])}) = ${num(E)} eV.` },
+      question: `In ${atom}, one step is at ${num(list[up])} eV and a lower one is at ${num(list[low])} eV. ${takes ? "The electron is on the lower step, and light lifts it to the upper one. How much energy did the photon have, in eV?" : "The electron drops from the upper step to the lower one. How much energy does the photon carry away, in eV?"}`,
+      right: { value: E, why: `The photon is the difference between the two steps: ${num(list[up])} − (${num(list[low])}) = ${num(E)} eV.` },
       wrong: [
-        { value: -list[low], why: `That is how far the lower step lies below zero. The electron ${takes ? "does not go up to zero, it stops at" : "does not come from zero, it starts at"} ${num(list[up])} eV.`, mistake: "step-for-jump", work: [`0 − (${num(list[low])}) = ${num(-list[low])}`] },
-        { value: round(-list[up] - list[low], 5), why: "You added the two. Both lie below zero, and the way between them is their difference.", mistake: "step-for-jump", work: [`${num(-list[up])} + ${num(-list[low])} = ${num(round(-list[up] - list[low], 5))}`] },
-        { value: -list[up], why: "That is how far the upper step lies below zero. A photon tells you nothing about a single step, only about the way between two.", mistake: "step-for-jump", work: [`0 − (${num(list[up])}) = ${num(-list[up])}`] },
+        { value: -list[low], why: `That's how far the lower step is below zero. The electron ${takes ? "doesn't go all the way up to zero, it stops at" : "doesn't come from zero, it starts at"} ${num(list[up])} eV.`, mistake: "step-for-jump", work: [`0 − (${num(list[low])}) = ${num(-list[low])}`] },
+        { value: round(-list[up] - list[low], 5), why: "You added the two. Both are below zero, so the distance between them is their difference.", mistake: "step-for-jump", work: [`${num(-list[up])} + ${num(-list[low])} = ${num(round(-list[up] - list[low], 5))}`] },
+        { value: -list[up], why: "That's how far the upper step is below zero. A photon never tells you about one step, only about the difference between two.", mistake: "step-for-jump", work: [`0 − (${num(list[up])}) = ${num(-list[up])}`] },
       ],
-      typed: { unit: "eV", hint: "How far is it from the one step to the other?" },
-      solution: ["Energy does not get lost. What the electron gives away, the light has, and the other way around.", `From ${num(list[low])} to ${num(list[up])} eV it is ${num(-list[low])} − ${num(-list[up])} = ${num(E)} eV.`],
-      sense: `${E > 3.2 ? "That is ultraviolet light. No eye can see it." : E < 1.6 ? "That is infrared light. No eye can see it." : "That is light that you can see."}`,
+      typed: { unit: "eV", hint: "How far is it from one step to the other?" },
+      solution: ["Energy doesn't get lost. What the electron gives away, the light carries off, and it works the other way around too.", `From ${num(list[low])} to ${num(list[up])} eV is ${num(-list[low])} − ${num(-list[up])} = ${num(E)} eV.`],
+      sense: `${E > 3.2 ? "That's ultraviolet light, which no human eye can see." : E < 1.6 ? "That's infrared light, which no human eye can see." : "That's light you can see."}`,
       proof: () => { let climbed = 0, at: number = list[low]; const s = E / 1000; while (at < list[up] - s / 2) { at += s; climbed += s; } return climbed; },
     };
   }
@@ -1085,32 +1085,32 @@ const boxSteps = (r: Random, level: Level): Made | null => {
     if (kind === 0) {
       const L = r.pick([0.8, 1, 1.5, 2, 2.5, 3]), e = round(LOWEST / L ** 2, 3), low = r.pick([1, 1, 2, 2, 3]), up = low + r.pick([1, 1, 2, 3]), takes = r.chance(0.4), units = up * up - low * low, E = units * e;
       return {
-        question: `An electron is shut in a box ${L} nm long. Its lowest energy is ${num(e)} eV, and step n has n² times as much. ${takes ? `Light lifts it from step ${low} to step ${up}` : `It falls from step ${up} to step ${low}`}. How many eV ${takes ? "did the photon bring" : "does the photon carry"}?`,
-        right: { value: E, why: `Step ${up} has ${up * up} units and step ${low} has ${low * low}. The difference is ${units} units, and ${units} × ${num(e)} = ${num(E)} eV.` },
+        question: `An electron is trapped in a box ${L} nm long. Its lowest energy is ${num(e)} eV, and step n has n² times as much. ${takes ? `Light lifts it from step ${low} to step ${up}` : `It drops from step ${up} to step ${low}`}. How many eV ${takes ? "did the photon have" : "does the photon carry"}?`,
+        right: { value: E, why: `Step ${up} is at ${up * up} units and step ${low} is at ${low * low}. The difference is ${units} units, and ${units} × ${num(e)} = ${num(E)} eV.` },
         wrong: [
-          { value: up * up * e, why: `That is the whole energy of step ${up}. But the electron has something on step ${low} as well, ${low * low === 1 ? "one unit" : `${low * low} units`}.`, mistake: "step-for-jump", work: [`${up * up} × ${num(e)} = ${num(up * up * e)}`] },
-          { value: (up - low) ** 2 * e, why: `You subtracted first and squared afterwards. The energies are the squares, so square first: ${up * up} − ${low * low}.`, mistake: "lost-square", work: [`(${up} − ${low})² × ${num(e)} = ${num((up - low) ** 2 * e)}`] },
-          { value: (up + low) * e === E ? (up * up + low * low) * e : (up - low) * e, why: (up + low) * e === E ? "You added the two steps. The light carries only the difference." : `You counted steps as if they were equally high. They stand at 1, 4, 9 and 16 units.`, mistake: (up + low) * e === E ? "step-for-jump" : "lost-square", work: [(up + low) * e === E ? `(${up * up} + ${low * low}) × ${num(e)} = ${num((up * up + low * low) * e)}` : `(${up} − ${low}) × ${num(e)} = ${num((up - low) * e)}`] },
+          { value: up * up * e, why: `That's the whole energy of step ${up}. But the light carries only the difference, and there's already ${low * low === 1 ? "one unit" : `an energy of ${low * low} units`} on step ${low}.`, mistake: "step-for-jump", work: [`${up * up} × ${num(e)} = ${num(up * up * e)}`] },
+          { value: (up - low) ** 2 * e, why: `You subtracted first and squared afterward. The energies are the squares, so square first: ${up * up} − ${low * low}.`, mistake: "lost-square", work: [`(${up} − ${low})² × ${num(e)} = ${num((up - low) ** 2 * e)}`] },
+          { value: (up + low) * e === E ? (up * up + low * low) * e : (up - low) * e, why: (up + low) * e === E ? "You added the two steps, but the light carries only the difference." : `You counted the steps as if they were evenly spaced. They're at 1, 4, 9 and 16 units.`, mistake: (up + low) * e === E ? "step-for-jump" : "lost-square", work: [(up + low) * e === E ? `(${up * up} + ${low * low}) × ${num(e)} = ${num((up * up + low * low) * e)}` : `(${up} − ${low}) × ${num(e)} = ${num((up - low) * e)}`] },
         ],
-        typed: { unit: "eV", hint: `Count in units of the lowest energy. How many units has step ${up}, and how many has step ${low}?` },
-        solution: [`Count in units of the lowest energy, ${num(e)} eV.`, `Step ${up} stands at ${up}² = ${up * up}, step ${low} at ${low}² = ${low * low}.`, `The jump is ${up * up} − ${low * low} = ${units} units.`, `${units} × ${num(e)} = ${num(E)} eV.`],
-        sense: `${E >= 1.6 && E <= 3.2 ? "That is light which you can see." : E > 3.2 ? "That is ultraviolet light." : "That is infrared light."} In a smaller box the same jump would give bluer light.`,
+        typed: { unit: "eV", hint: `Count in units of the lowest energy. How many units is step ${up}, and how many is step ${low}?` },
+        solution: [`Count in units of the lowest energy, ${num(e)} eV.`, `Step ${up} is at ${up}² = ${up * up}, and step ${low} is at ${low}² = ${low * low}.`, `The jump is ${up * up} − ${low * low} = ${units} units.`, `${units} × ${num(e)} = ${num(E)} eV.`],
+        sense: `${E >= 1.6 && E <= 3.2 ? "That's light you can see." : E > 3.2 ? "That's ultraviolet light." : "That's infrared light."} In a smaller box, the same jump would give bluer light.`,
         proof: () => boxEnergy(up, L) - boxEnergy(low, L),
       };
     }
     if (kind === 1) {
       const L = r.pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.5, 2, 2.5, 3, 4, 5]), e = LOWEST / L ** 2;
       return {
-        question: `In a box 1 nm long the lowest energy of an electron is 0.376 eV. How much is it in a box ${L} nm long, in eV?`,
-        right: { value: e, why: `The energy goes with 1/L². So it is 0.376 / ${L}² = 0.376 / ${num(round(L * L, 5))} = ${num(e)} eV.` },
+        question: `In a box 1 nm long, the lowest energy of an electron is 0.376 eV. What is it in a box ${L} nm long, in eV?`,
+        right: { value: e, why: `The energy goes with 1/L², so it's 0.376 / ${L}² = 0.376 / ${num(round(L * L, 5))} = ${num(e)} eV.` },
         wrong: [
-          { value: LOWEST / L, why: "You divided by the length only once. The momentum goes with 1/L, and the energy with its square.", mistake: "lost-square", work: [`0.376 / ${L} = ${num(LOWEST / L)}`] },
-          { value: LOWEST * L * L, why: "You multiplied. But in a smaller box the wave is shorter, and the energy is larger.", mistake: "wrong-way", work: [`0.376 × ${num(round(L * L, 5))} = ${num(LOWEST * L * L)}`] },
-          { value: LOWEST * L, why: "A larger box does not mean more energy. It means a longer wave, less momentum and less energy.", mistake: "wrong-way", work: [`0.376 × ${L} = ${num(LOWEST * L)}`] },
+          { value: LOWEST / L, why: "You divided by the length only once. The momentum goes with 1/L, but the energy goes with its square.", mistake: "lost-square", work: [`0.376 / ${L} = ${num(LOWEST / L)}`] },
+          { value: LOWEST * L * L, why: "You multiplied. But in a smaller box the wave is shorter and the energy is higher.", mistake: "wrong-way", work: [`0.376 × ${num(round(L * L, 5))} = ${num(LOWEST * L * L)}`] },
+          { value: LOWEST * L, why: "A bigger box doesn't mean more energy. It means a longer wave, so less momentum and less energy.", mistake: "wrong-way", work: [`0.376 × ${L} = ${num(LOWEST * L)}`] },
         ],
-        typed: { unit: "eV", hint: "How does the wavelength change with the box? Then the momentum, then the energy." },
-        solution: [`The box is ${L < 1 ? "shorter" : "longer"}: ${L} times 1 nm. The longest wave that fits is also ${L} times as long.`, `The momentum h/λ is then 1/${L} of what it was, and the energy p²/2m is 1/${L}² of it.`, `0.376 / ${num(round(L * L, 5))} = ${num(e)} eV.`],
-        sense: L < 1 ? "Less room, more energy. It is the same price that keeps atoms from shrinking." : "More room, less energy. In a box as large as a room the steps would be so close that nobody could tell them apart.",
+        typed: { unit: "eV", hint: "How does the wavelength change with the box? And what does that do to the momentum, and then to the energy?" },
+        solution: [`The box is ${L < 1 ? "shorter" : "longer"}, ${L} nm instead of 1 nm. So the longest wave that fits is also ${L} times as long.`, `The momentum h/λ is then 1/${L} of what it was, and the energy p²/2m is 1/${L}² of what it was.`, `0.376 / ${num(round(L * L, 5))} = ${num(e)} eV.`],
+        sense: L < 1 ? "Less room, more energy. It's the same price that keeps atoms from shrinking." : "More room, less energy. In a box the size of a room, the steps would be so close together that nobody could tell them apart.",
         proof: () => boxEnergy(1, L),
       };
     }
@@ -1118,38 +1118,38 @@ const boxSteps = (r: Random, level: Level): Made | null => {
       const [gas, a, b, unit] = r.pick([["hydrogen", 457, 2467, "THz"], ["a strange new material", 300, 420, "THz"], ["a dye", 390, 510, "THz"], ["an unknown element", 240, 560, "THz"], ["helium that has lost one electron", 1828, 9868, "THz"], ["a hot vapor", 350, 610, "THz"], ["a glowing crystal", 180, 430, "THz"]] as const), direct = r.chance(0.6), right = direct ? a + b : b;
       return {
         question: direct
-          ? `In the light of ${gas} there is a line at ${num(a)} ${unit} from the fall from step 3 to step 2, and one at ${num(b)} ${unit} from step 2 to step 1. Which frequency has the light of a direct fall from step 3 to step 1, in ${unit}?`
-          : `In the light of ${gas} there is a line at ${num(a + b)} ${unit} from the fall from step 3 to step 1, and one at ${num(a)} ${unit} from step 3 to step 2. Which frequency has the light of the fall from step 2 to step 1, in ${unit}?`,
-        right: { value: right, why: direct ? `The energies add up: E₃ − E₂ and E₂ − E₁ make E₃ − E₁. And energy is h times frequency, so ${num(a)} + ${num(b)} = ${num(a + b)}.` : `The long fall is the two short ones together. So what is missing is ${num(a + b)} − ${num(a)} = ${num(b)}.` },
+          ? `In the light from ${gas}, there's a line at ${num(a)} ${unit} from the drop from step 3 to step 2, and one at ${num(b)} ${unit} from step 2 to step 1. What frequency does the light have for a drop straight from step 3 to step 1, in ${unit}?`
+          : `In the light from ${gas}, there's a line at ${num(a + b)} ${unit} from the drop from step 3 to step 1, and one at ${num(a)} ${unit} from step 3 to step 2. What frequency does the light have for the drop from step 2 to step 1, in ${unit}?`,
+        right: { value: right, why: direct ? `The energies add up: E₃ − E₂ and E₂ − E₁ together make E₃ − E₁. And energy is h times frequency, so ${num(a)} + ${num(b)} = ${num(a + b)}.` : `The long drop is the two short ones together, so the missing one is ${num(a + b)} − ${num(a)} = ${num(b)}.` },
         wrong: direct
           ? [
-            { value: Math.abs(b - a), why: "You took the difference. But the direct fall is deeper than each of the two parts, so its light has the highest frequency.", mistake: "step-for-jump", work: [`${num(Math.max(a, b))} − ${num(Math.min(a, b))} = ${num(Math.abs(b - a))}`] },
-            { value: (a + b) / 2, why: "That is the average. The two falls come one after the other, so their energies add up.", mistake: "only-half", work: [`(${num(a)} + ${num(b)}) / 2 = ${num((a + b) / 2)}`] },
-            { value: b, why: "That is only the second part of the way. The fall from 3 to 2 belongs to it as well.", mistake: "one-side", work: [`from 2 to 1: ${num(b)}`] },
+            { value: Math.abs(b - a), why: "You took the difference. But the direct drop is bigger than either of its two parts, so its light has the highest frequency.", mistake: "step-for-jump", work: [`${num(Math.max(a, b))} − ${num(Math.min(a, b))} = ${num(Math.abs(b - a))}`] },
+            { value: (a + b) / 2, why: "That's the average. The two drops come one after the other, so their energies add up.", mistake: "only-half", work: [`(${num(a)} + ${num(b)}) / 2 = ${num((a + b) / 2)}`] },
+            { value: b, why: "That's only the second part. The drop from 3 to 2 belongs to it too.", mistake: "one-side", work: [`from 2 to 1: ${num(b)}`] },
           ]
           : [
-            { value: 2 * a + b, why: "You added the two. But the fall from 2 to 1 is a part of the long one, so it must give less than the long one.", mistake: "step-for-jump", work: [`${num(a + b)} + ${num(a)} = ${num(2 * a + b)}`] },
-            { value: a + b, why: "That is the whole fall from 3 to 1. The question asks for its second part.", mistake: "stopped-early", work: [`from 3 to 1: ${num(a + b)}`] },
-            { value: a, why: "That is the first part of the way. The second part need not be equally large.", mistake: "one-side", work: [`from 3 to 2: ${num(a)}`] },
+            { value: 2 * a + b, why: "You added the two. But the drop from 2 to 1 is part of the long one, so it has to give less than the long one.", mistake: "step-for-jump", work: [`${num(a + b)} + ${num(a)} = ${num(2 * a + b)}`] },
+            { value: a + b, why: "That's the whole drop from 3 to 1. The question asks for its second part.", mistake: "stopped-early", work: [`from 3 to 1: ${num(a + b)}`] },
+            { value: a, why: "That's the first part. The second part doesn't have to be the same size.", mistake: "one-side", work: [`from 3 to 2: ${num(a)}`] },
           ],
-        typed: { unit, hint: "Think of stairs. Two falls, one after the other, end where the direct fall ends." },
-        solution: ["Each photon carries the difference of two steps, h f.", "(E₃ − E₂) + (E₂ − E₁) = E₃ − E₁, for E₂ drops out.", direct ? `So the frequencies add up as well: ${num(a)} + ${num(b)} = ${num(a + b)} ${unit}.` : `So the missing one is the difference: ${num(a + b)} − ${num(a)} = ${num(b)} ${unit}.`],
-        sense: "People found such sums in the light of many gases long before anybody knew about steps.",
+        typed: { unit, hint: "Think of stairs. Two drops, one after the other, end up where the direct drop does." },
+        solution: ["Each photon carries the difference between two steps, h f.", "(E₃ − E₂) + (E₂ − E₁) = E₃ − E₁, because E₂ cancels.", direct ? `So the frequencies add up as well: ${num(a)} + ${num(b)} = ${num(a + b)} ${unit}.` : `So the missing one is the difference: ${num(a + b)} − ${num(a)} = ${num(b)} ${unit}.`],
+        sense: "People noticed sums like this in the light of many gases long before anyone knew about the steps.",
         proof: () => { const ground = -7000, two = ground + b, three = two + a; return direct ? three - ground : two - ground; },
       };
     }
-    const [name, t, words] = r.pick([["An excited atom", 1e-8, "10⁻⁸ seconds"], ["The upper step of a hydrogen atom", 1.6e-9, "1.6 × 10⁻⁹ seconds"], ["The upper step of a sodium atom", 1.6e-8, "1.6 × 10⁻⁸ seconds"], ["An excited molecule of a dye", 4e-9, "4 × 10⁻⁹ seconds"], ["An atom that is struck again and again by others", 2e-11, "2 × 10⁻¹¹ seconds"], ["A state inside an excited atom", 5e-15, "5 × 10⁻¹⁵ seconds"], ["An excited electron in a grain of glowing paint", 2e-8, "2 × 10⁻⁸ seconds"], ["An excited nucleus", 1.4e-7, "1.4 × 10⁻⁷ seconds"], ["A short-lived step of an atom", 3e-12, "3 × 10⁻¹² seconds"]] as const), E = 6.58e-16 / t, tens = Math.floor(Math.log10(E) + 1e-9), unit = 10 ** tens;
+    const [name, t, words] = r.pick([["An excited atom", 1e-8, "10⁻⁸ seconds"], ["The upper step of a hydrogen atom", 1.6e-9, "1.6 × 10⁻⁹ seconds"], ["The upper step of a sodium atom", 1.6e-8, "1.6 × 10⁻⁸ seconds"], ["An excited molecule of a dye", 4e-9, "4 × 10⁻⁹ seconds"], ["An excited atom that keeps getting hit by others", 2e-11, "2 × 10⁻¹¹ seconds"], ["A state inside an excited atom", 5e-15, "5 × 10⁻¹⁵ seconds"], ["An excited electron in a grain of glowing paint", 2e-8, "2 × 10⁻⁸ seconds"], ["An excited nucleus", 1.4e-7, "1.4 × 10⁻⁷ seconds"], ["A short-lived step of an atom", 3e-12, "3 × 10⁻¹² seconds"]] as const), E = 6.58e-16 / t, tens = Math.floor(Math.log10(E) + 1e-9), unit = 10 ** tens;
     return {
-      question: `${name} lasts only about ${words}. By about how much is the energy of this step blurred, in units of 10${raised(tens)} eV? (ħ = 6.58 × 10⁻¹⁶ eV s.)`,
+      question: `${name} lasts only about ${words}. By about how much is its energy blurred, in units of 10${raised(tens)} eV? (ħ = 6.58 × 10⁻¹⁶ eV s.)`,
       right: { value: E / unit, why: `The blur is about ħ/Δt = 6.58 × 10⁻¹⁶ / (${words.replace(" seconds", "")}) = ${num(E)} eV.` },
       wrong: [
-        { value: (TAU * E) / unit, why: "You used h. As long as the arrows are less than about one radian apart, nobody can tell the energies apart, and one radian goes with ħ.", mistake: "h-or-hbar", work: [`4.14 × 10⁻¹⁵ / Δt = ${num(TAU * E)} eV`] },
-        { value: (6.58e-16 * t) / 10 ** Math.floor(Math.log10(6.58e-16 * t) + 1e-9), why: "You multiplied by the time. Then a step that lasts forever would be the most blurred one, and in truth it is perfectly sharp.", mistake: "wrong-way", work: [`6.58 × 10⁻¹⁶ × ${words.replace(" seconds", "")} = ${num(6.58e-16 * t)}`] },
-        { value: E / unit / 10, why: "The digits are right, but a power of ten got lost in the division.", mistake: "power-of-ten", work: [`taken as ${num(E / 10)} eV`] },
+        { value: (TAU * E) / unit, why: "You used h. You can't tell two energies apart as long as their arrows are less than about one radian apart, and one radian goes with ħ.", mistake: "h-or-hbar", work: [`4.14 × 10⁻¹⁵ / Δt = ${num(TAU * E)} eV`] },
+        { value: (6.58e-16 * t) / 10 ** Math.floor(Math.log10(6.58e-16 * t) + 1e-9), why: "You multiplied by the time. Then a step that lasts forever would be the blurriest, when really it's perfectly sharp.", mistake: "wrong-way", work: [`6.58 × 10⁻¹⁶ × ${words.replace(" seconds", "")} = ${num(6.58e-16 * t)}`] },
+        { value: E / unit / 10, why: "Your digits are right, but a power of ten got lost in the division.", mistake: "power-of-ten", work: [`taken as ${num(E / 10)} eV`] },
       ],
-      typed: { unit: `× 10${raised(tens)} eV`, hint: "It is the argument of the short lump, with time in place of length and energy in place of momentum." },
-      solution: ["An energy is a rate of turning, ħ ω. To know a rate well, you have to watch for a long time.", `After Δt, two arrows whose rates differ by Δω are Δω Δt radians apart. Below about 1 radian nobody can tell them apart, so ω is blurred by about 1/Δt.`, `The energy is ħ ω, so it is blurred by about ħ/Δt = 6.58 × 10⁻¹⁶ / (${words.replace(" seconds", "")}) = ${num(E)} eV.`],
-      sense: `The light itself carries ${name.includes("nucleus") ? "thousands of" : name.includes("inside") ? "hundreds of" : "a few"} eV, so the blur is small beside it.`,
+      typed: { unit: `× 10${raised(tens)} eV`, hint: "It's the argument about the short lump again, with time instead of distance and energy instead of momentum." },
+      solution: ["Energy is a rate of turning, ħ ω. To know a rate well, you have to watch it for a long time.", `After Δt, two arrows whose rates differ by Δω are Δω Δt radians apart. Below about 1 radian you can't tell them apart, so ω is blurred by about 1/Δt.`, `The energy is ħ ω, so it's blurred by about ħ/Δt = 6.58 × 10⁻¹⁶ / (${words.replace(" seconds", "")}) = ${num(E)} eV.`],
+      sense: `The light itself carries ${name.includes("nucleus") ? "thousands of" : name.includes("inside") ? "hundreds of" : "a few"} eV, so the blur is small next to that.`,
       proof: () => solve((e) => (e / 6.58e-16) * t - 1, E / 100, E * 100) / unit,
     };
   }
@@ -1157,63 +1157,63 @@ const boxSteps = (r: Random, level: Level): Made | null => {
   if (kind === 0) {
     const [look, E] = r.pick([["red", 1.9], ["orange", 2.05], ["yellow", 2.12], ["green", 2.35], ["blue-green", 2.5], ["blue", 2.7], ["infrared", 0.8], ["infrared", 1.2]] as const), [up, low] = r.pick([[2, 1], [2, 1], [3, 2], [3, 1]] as const), units = up * up - low * low, L = Math.sqrt((units * LOWEST) / E);
     return {
-      question: `Tiny grains of one and the same material glow in different colors, according to their size. Treat a grain as a box for one electron: 1 nm long, its lowest energy would be 0.376 eV. How long is the box if the fall from step ${up} to step ${low} gives ${look} light of ${E} eV? Answer in nm.`,
-      right: { value: L, why: `The jump is ${up * up} − ${low * low} = ${units} units, so the unit is ${E} / ${units} = ${num(E / units)} eV. That is 0.376/L², so L = √(0.376 / ${num(E / units)}) = ${num(L)} nm.` },
+      question: `Tiny grains of a single material glow in different colors, depending on their size. Treat a grain as a box for one electron. If the box were 1 nm long, the lowest energy would be 0.376 eV. How long is the box if the drop from step ${up} to step ${low} gives ${look} light of ${E} eV? Answer in nm.`,
+      right: { value: L, why: `The jump is ${up * up} − ${low * low} = ${units} units, so one unit is ${E} / ${units} = ${num(E / units)} eV. That's 0.376/L², so L = √(0.376 / ${num(E / units)}) = ${num(L)} nm.` },
       wrong: [
-        { value: Math.sqrt((up * up * LOWEST) / E), why: `You took the whole energy of step ${up} for the light. The electron keeps ${low * low === 1 ? "one unit" : `${low * low} units`} on step ${low}.`, mistake: "step-for-jump", work: [`L = √(${up * up} × 0.376 / ${E}) = ${num(Math.sqrt((up * up * LOWEST) / E))}`] },
-        { value: L * L, why: "That is L². The energy goes with 1/L², so take the root at the end.", mistake: "lost-square", work: [`${units} × 0.376 / ${E} = ${num(L * L)}`] },
-        { value: 1 / L, why: "The fraction stands on its head. A larger energy belongs to a smaller box.", mistake: "wrong-way", work: [`√(${E} / (${units} × 0.376)) = ${num(1 / L)}`] },
+        { value: Math.sqrt((up * up * LOWEST) / E), why: `You took the whole energy of step ${up} for the light. But the electron keeps ${low * low === 1 ? "one unit" : `${low * low} units`} on step ${low}.`, mistake: "step-for-jump", work: [`L = √(${up * up} × 0.376 / ${E}) = ${num(Math.sqrt((up * up * LOWEST) / E))}`] },
+        { value: L * L, why: "That's L². The energy goes with 1/L², so take the square root at the end.", mistake: "lost-square", work: [`${units} × 0.376 / ${E} = ${num(L * L)}`] },
+        { value: 1 / L, why: "Your fraction is upside down. A higher energy goes with a smaller box.", mistake: "wrong-way", work: [`√(${E} / (${units} × 0.376)) = ${num(1 / L)}`] },
       ],
-      typed: { unit: "nm", hint: "How many units is the jump? From that you get the lowest energy in this box, and then its length." },
-      solution: [`In units of the lowest energy the jump is ${up}² − ${low}² = ${units}.`, `So the lowest energy in this box is ${E} / ${units} = ${mid(E / units)} eV.`, "It is 0.376 eV in a box of 1 nm and goes with 1/L².", `L² = 0.376 / ${mid(E / units)} = ${mid(L * L)}, and L = ${num(L)} nm.`],
-      sense: `${E > 2.3 ? "Bluer light, smaller box." : "Redder light, larger box."} Real grains are a few nanometers wide, for in them the electron moves as if it were lighter, and the material has a gap of its own.`,
+      typed: { unit: "nm", hint: "How many units is the jump? That gives you the lowest energy in this box, and then its length." },
+      solution: [`In units of the lowest energy the jump is ${up}² − ${low}² = ${units}.`, `So the lowest energy in this box is ${E} / ${units} = ${mid(E / units)} eV.`, "In a box of 1 nm it would be 0.376 eV, and it goes with 1/L².", `L² = 0.376 / ${mid(E / units)} = ${mid(L * L)}, and L = ${num(L)} nm.`],
+      sense: `${E > 2.3 ? "Bluer light, smaller box." : "Redder light, larger box."} Real grains are a few nanometers wide, because the electron in them moves as if it were lighter, and because the material adds some energy of its own.`,
       proof: () => solve((q) => boxEnergy(up, q) - boxEnergy(low, q) - E, 0.1, 10),
     };
   }
   if (kind === 1) {
     const N = r.pick([4, 6, 8, 10, 12]), L = round(0.14 * (N + 1) + r.pick([0, 0.05, 0.1]), 2), e = LOWEST / L ** 2, half = N / 2, E = (N + 1) * e, wave = 1240 / E, color = r.chance(0.5);
     return {
-      question: `In a long dye molecule ${N} electrons run freely along a chain of atoms, as in a box ${L} nm long. Each step has room for two of them, one for each direction of the spin. The molecule is at its lowest energy. ${color ? "What is the smallest photon energy that can lift an electron to a free step, in eV?" : "Light of which wavelength, in nm, just lifts one of them to a free step?"} (One electron alone in a box of 1 nm has at least 0.376 eV${color ? "" : ", and λ = 1,240/E in nm and eV"}.)`,
-      right: { value: color ? E : wave, why: `Two on each step fill ${half} steps. The shortest way up is from step ${half} to step ${half + 1}: ${(half + 1) ** 2} − ${half ** 2} = ${N + 1} units of ${mid(e)} eV, or ${num(E)} eV.${color ? "" : ` That is light of ${num(wave)} nm.`}` },
+      question: `In a long dye molecule, ${N} electrons move freely along a chain of atoms, as if in a box ${L} nm long. Each step has room for two of them, one for each direction of spin. The molecule is at its lowest energy. ${color ? "What's the smallest photon energy that can lift an electron to a free step, in eV?" : "What wavelength of light, in nm, is just enough to lift one of them to a free step?"} (One electron alone in a box of 1 nm has at least 0.376 eV${color ? "" : ", and λ = 1,240/E in nm and eV"}.)`,
+      right: { value: color ? E : wave, why: `With two on each step, ${half} steps are full. The shortest way up is from step ${half} to step ${half + 1}: ${(half + 1) ** 2} − ${half ** 2} = ${N + 1} units of ${mid(e)} eV, or ${num(E)} eV.${color ? "" : ` That's light of ${num(wave)} nm.`}` },
       wrong: ([
-        [3 * e, "You lifted an electron from step 1 to step 2. But step 2 is full, and the third one of a kind has no room there.", "one-side", `(4 − 1) × ${mid(e)} = ${num(3 * e)} eV`],
-        [(2 * N + 1) * e, `You gave each electron a step of its own. With two directions of spin there is room for two, so only ${half} steps are full.`, "only-half", `${(N + 1) ** 2} − ${N * N} = ${2 * N + 1} units`],
-        [(half + 1) ** 2 * e, `That is the whole energy of step ${half + 1}. The electron had ${half ** 2} units already, on step ${half}.`, "step-for-jump", `${(half + 1) ** 2} × ${mid(e)} = ${num(round((half + 1) ** 2 * e, 3))} eV`],
+        [3 * e, "You lifted an electron from step 1 to step 2. But step 2 is full, so there's no room for another one.", "one-side", `(4 − 1) × ${mid(e)} = ${num(3 * e)} eV`],
+        [(2 * N + 1) * e, `You gave each electron its own step. With two directions of spin there's room for two, so only ${half} steps are full.`, "only-half", `${(N + 1) ** 2} − ${N * N} = ${2 * N + 1} units`],
+        [(half + 1) ** 2 * e, `That's the whole energy of step ${half + 1}. The electron already had ${half ** 2} units on step ${half}.`, "step-for-jump", `${(half + 1) ** 2} × ${mid(e)} = ${num(round((half + 1) ** 2 * e, 3))} eV`],
       ] as const).map(([v, why, mistake, line]) => ({ value: color ? v : 1240 / v, why, mistake, work: [line, ...(color ? [] : [`1,240 / ${mid(v)} = ${num(round(1240 / v, 3))} nm`])] })),
-      typed: { unit: color ? "eV" : "nm", hint: "Fill the steps from below, two electrons on each. Which one is the highest full step?" },
-      solution: [`A box of ${L} nm has a lowest energy of 0.376 / ${L}² = ${mid(e)} eV. The steps stand at 1, 4, 9 and so on times that.`, `Fill them from below with two on each step: ${N} electrons fill ${half} steps.`, `The nearest free step is number ${half + 1}. The jump is ${(half + 1) ** 2} − ${half ** 2} = ${N + 1} units.`, `${N + 1} × ${mid(e)} = ${mid(E)} eV.`, ...(color ? [] : [`λ = 1,240 / ${mid(E)} = ${num(round(wave, 3))} nm.`])],
-      sense: wave > 387 && wave < 775 ? "That is light which we can see. The dye takes it out of white light, and so it looks colored. Longer molecules take redder light." : wave >= 775 ? "That is infrared. A shorter molecule would take visible light, and then we would see a color." : "That is ultraviolet, so this one looks colorless. Longer molecules reach visible light, and those are the dyes.",
+      typed: { unit: color ? "eV" : "nm", hint: "Fill the steps from the bottom, two electrons on each. Which is the highest full step?" },
+      solution: [`In a box of ${L} nm, the lowest energy is 0.376 / ${L}² = ${mid(e)} eV. The steps are at 1, 4, 9 and so on times that.`, `Fill them from the bottom, two on each step: ${N} electrons fill ${half} steps.`, `The nearest free step is number ${half + 1}. The jump is ${(half + 1) ** 2} − ${half ** 2} = ${N + 1} units.`, `${N + 1} × ${mid(e)} = ${mid(E)} eV.`, ...(color ? [] : [`λ = 1,240 / ${mid(E)} = ${num(round(wave, 3))} nm.`])],
+      sense: wave > 387 && wave < 775 ? "That's light we can see. The dye takes it out of white light, and that's why it looks colored. Longer molecules absorb redder light." : wave >= 775 ? "That's infrared. A shorter molecule would absorb visible light, and then we'd see a color." : "That's ultraviolet, so this one looks colorless. Longer molecules absorb visible light, and those are the dyes.",
       proof: () => { const places: number[] = []; for (let n = 1; n <= N + 3; n++) places.push(boxEnergy(n, L), boxEnergy(n, L)); const jump = Math.min(...places.slice(N).map((q) => q - places[N - 1])); return color ? jump : 1240 / jump; },
     };
   }
   if (kind === 2) {
-    const [who, times, L, unitText, unit] = r.pick([["a proton in a nucleus, 1,836 times as heavy as an electron,", 1836, r.pick([5, 6, 8, 10, 12]) * 1e-6, "million eV", 1e6], ["a neutron in a nucleus, 1,839 times as heavy as an electron,", 1839, r.pick([5, 7, 9, 10]) * 1e-6, "million eV", 1e6], ["a hydrogen atom in a tiny cage of a crystal, 1,837 times as heavy as an electron,", 1837, r.pick([0.05, 0.08, 0.1, 0.15]), "thousandths of an eV", 1e-3], ["a helium atom in a tiny cage of a crystal, 7,300 times as heavy as an electron,", 7300, r.pick([0.05, 0.08, 0.1]), "thousandths of an eV", 1e-3]] as const), E = LOWEST / times / L ** 2, jump = r.chance(0.4), right = ((jump ? 3 : 1) * E) / unit;
+    const [who, times, L, unitText, unit] = r.pick([["a proton in a nucleus, 1,836 times as heavy as an electron,", 1836, r.pick([5, 6, 8, 10, 12]) * 1e-6, "million eV", 1e6], ["a neutron in a nucleus, 1,839 times as heavy as an electron,", 1839, r.pick([5, 7, 9, 10]) * 1e-6, "million eV", 1e6], ["a hydrogen atom in a tiny cage in a crystal, 1,837 times as heavy as an electron,", 1837, r.pick([0.05, 0.08, 0.1, 0.15]), "thousandths of an eV", 1e-3], ["a helium atom in a tiny cage in a crystal, 7,300 times as heavy as an electron,", 7300, r.pick([0.05, 0.08, 0.1]), "thousandths of an eV", 1e-3]] as const), E = LOWEST / times / L ** 2, jump = r.chance(0.4), right = ((jump ? 3 : 1) * E) / unit;
     return {
-      question: `An electron in a box of 1 nm has a lowest energy of 0.376 eV. Now think of ${who} shut in a box ${num(L)} nm long. ${jump ? "How much energy lifts it from the first to the second step" : "What is its lowest energy"}, in ${unitText}? (The energy is n² h²/(8 m L²).)`,
-      right: { value: right, why: `The mass makes it ${num(times)} times smaller, and the box makes it 1/(${num(L)})² = ${num(1 / L ** 2)} times ${L < 1 ? "larger" : "smaller"}. ${jump ? "The jump from 1 to 2 is 3 units. " : ""}In all ${num(right * unit)} eV.` },
+      question: `An electron in a box of 1 nm has a lowest energy of 0.376 eV. Now think of ${who} trapped in a box ${num(L)} nm long. ${jump ? "How much energy does it take to lift it from the first step to the second" : "What's its lowest energy"}, in ${unitText}? (The energy is n² h²/(8 m L²).)`,
+      right: { value: right, why: `The mass makes the energy ${num(times)} times smaller, and the box makes it 1/(${num(L)})² = ${num(1 / L ** 2)} times ${L < 1 ? "larger" : "smaller"}. ${jump ? "The jump from 1 to 2 is 3 units. " : ""}That's ${num(right * unit)} eV in all.` },
       wrong: [
-        { value: right * times, why: "You left out the mass. A heavy particle pays less for little room, for m stands below.", mistake: "one-side", work: [`0.376 / (${num(L)})² = ${num(LOWEST / L ** 2)} eV`] },
+        { value: right * times, why: "You left out the mass. It's on the bottom, so a heavy particle pays less for little room.", mistake: "one-side", work: [`0.376 / (${num(L)})² = ${num(LOWEST / L ** 2)} eV`] },
         { value: right * L, why: "You divided by the length only once. The energy goes with 1/L².", mistake: "lost-square", work: [`0.376 / (${num(times)} × ${num(L)}) = ${num(LOWEST / times / L)} eV`] },
-        { value: jump ? right / 3 : right * 4, why: jump ? "That is the lowest step. From there to the second step it is 4 − 1 = 3 units." : "That is the second step. The question asks for the lowest one, with n = 1.", mistake: "stopped-early", work: [`${jump ? "1 unit" : "4 units"}: ${num(((jump ? right / 3 : right * 4) * unit))} eV`] },
+        { value: jump ? right / 3 : right * 4, why: jump ? "That's the lowest step. From there to the second step is 4 − 1 = 3 units." : "That's the second step. The question asks for the lowest one, with n = 1.", mistake: "stopped-early", work: [`${jump ? "1 unit" : "4 units"}: ${num(((jump ? right / 3 : right * 4) * unit))} eV`] },
       ],
-      typed: { unit: unitText, hint: "Two things differ from the electron: the mass and the length. Which way, and with which power, does each of them change the energy?" },
-      solution: ["In n² h²/(8 m L²) both the mass and L² stand below.", `The mass is ${num(times)} times as large: 0.376 / ${num(times)} = ${mid(LOWEST / times)} eV, if the box were 1 nm.`, `The box is ${num(L)} nm long: divide by (${num(L)})² = ${num(L * L)}. That gives ${mid(E)} eV.`, ...(jump ? [`From the first to the second step it is 4 − 1 = 3 units: ${num(3 * E)} eV.`] : []), `That is ${num(right)} ${unitText}.`],
-      sense: unit === 1e6 ? "Millions of eV, where atoms have only a few. That is why nuclei send out gamma rays, and why nuclear reactions give so much more energy than fire." : `The warmth of a room gives about 25 thousandths of an eV. ${3 * E > 0.05 ? "The first jump, 3 units, is more than that, so even in a warm room the atom is mostly on its lowest step." : "The first jump, 3 units, is not much more or even less than that, so these steps show clearly only in the cold."}`,
+      typed: { unit: unitText, hint: "Two things are different from the electron: the mass and the length. Which way does each one change the energy, and is it squared?" },
+      solution: ["In n² h²/(8 m L²), both the mass and L² are on the bottom.", `The mass is ${num(times)} times as big, so in a box of 1 nm we'd have 0.376 / ${num(times)} = ${mid(LOWEST / times)} eV.`, `The box is ${num(L)} nm long, so divide by (${num(L)})² = ${num(L * L)}. That gives ${mid(E)} eV.`, ...(jump ? [`From the first step to the second is 4 − 1 = 3 units: ${num(3 * E)} eV.`] : []), `That's ${num(right)} ${unitText}.`],
+      sense: unit === 1e6 ? "That's millions of eV, when electrons in atoms have only a few. It's why nuclei give off gamma rays, and why nuclear reactions release so much more energy than fire." : `At room temperature, a particle has about 25 thousandths of an eV. ${3 * E > 0.05 ? "The first jump, 3 units, is more than that, so even in a warm room the atom is mostly on its lowest step." : "The first jump, 3 units, isn't much more than that, or even less, so these steps show up clearly only in the cold."}`,
       proof: () => { const E1 = (6.626e-34 / (2 * L * 1e-9)) ** 2 / (2 * times * 9.109e-31) / eV; return ((jump ? 3 : 1) * E1) / unit; },
     };
   }
   const [gas, a, b] = r.pick([["hydrogen", 656, 122], ["a glowing gas", 600, 400], ["a glowing gas", 700, 300], ["a glowing vapor", 580, 420], ["a glowing vapor", 1200, 400], ["an unknown element", 500, 250], ["an unknown element", 800, 200], ["a new material", 650, 450]] as const), wave = 1 / (1 / a + 1 / b);
   return {
-    question: `When atoms of ${gas} fall from step 3 to step 2, they send out light with waves of ${num(a)} nm, and from step 2 to step 1 waves of ${b} nm. How long are the waves when an atom falls from step 3 straight to step 1, in nm? (A photon with waves of λ nm carries 1,240/λ eV.)`,
-    right: { value: wave, why: `The energies add, not the wavelengths: 1,240/${num(a)} + 1,240/${b} = ${mid(1240 / a)} + ${mid(1240 / b)} = ${mid(1240 / wave)} eV. And 1,240 / ${mid(1240 / wave)} = ${num(wave)} nm.` },
+    question: `When atoms of ${gas} drop from step 3 to step 2, they give off light with a wavelength of ${num(a)} nm, and from step 2 to step 1 it's ${b} nm. What's the wavelength when an atom drops straight from step 3 to step 1, in nm? (A photon with a wavelength of λ nm carries 1,240/λ eV.)`,
+    right: { value: wave, why: `You add the energies, not the wavelengths: 1,240/${num(a)} + 1,240/${b} = ${mid(1240 / a)} + ${mid(1240 / b)} = ${mid(1240 / wave)} eV. And 1,240 / ${mid(1240 / wave)} = ${num(wave)} nm.` },
     wrong: [
-      { value: a + b, why: "You added the wavelengths. But the direct fall frees the most energy, and more energy means shorter waves, not longer ones.", mistake: "wrong-way", work: [`${num(a)} + ${b} = ${num(a + b)}`] },
-      { value: a - b, why: "Wavelengths do not subtract either. The energies are what fits together like stairs, and a long wave stands for a small energy.", mistake: "wrong-way", work: [`${num(a)} − ${b} = ${a - b}`] },
-      { value: 1 / (1 / b - 1 / a), why: "You took the difference of the two energies. But the direct fall is both falls together.", mistake: "step-for-jump", work: [`${mid(1240 / b)} − ${mid(1240 / a)} = ${num(1240 / b - 1240 / a)} eV`, `1,240 / ${num(1240 / b - 1240 / a)} = ${num(round(1 / (1 / b - 1 / a), 3))} nm`] },
+      { value: a + b, why: "You added the wavelengths. But the direct drop releases the most energy, and more energy means a shorter wave, not a longer one.", mistake: "wrong-way", work: [`${num(a)} + ${b} = ${num(a + b)}`] },
+      { value: a - b, why: "Wavelengths don't subtract either. It's the energies that add up like stairs, and a long wave means a small energy.", mistake: "wrong-way", work: [`${num(a)} − ${b} = ${a - b}`] },
+      { value: 1 / (1 / b - 1 / a), why: "You took the difference between the two energies. But the direct drop is both drops together.", mistake: "step-for-jump", work: [`${mid(1240 / b)} − ${mid(1240 / a)} = ${num(1240 / b - 1240 / a)} eV`, `1,240 / ${num(1240 / b - 1240 / a)} = ${num(round(1 / (1 / b - 1 / a), 3))} nm`] },
     ],
-    typed: { unit: "nm", hint: "What fits together like stairs, the wavelengths or the energies?" },
-    solution: ["Falls add up like stairs, and what adds up is the energy.", `From 3 to 2: 1,240 / ${num(a)} = ${mid(1240 / a)} eV. From 2 to 1: 1,240 / ${b} = ${mid(1240 / b)} eV.`, `From 3 to 1: ${mid(1240 / a)} + ${mid(1240 / b)} = ${mid(1240 / wave)} eV.`, `Back to a wavelength: 1,240 / ${mid(1240 / wave)} = ${num(wave)} nm.`],
-    sense: `It is shorter than both, ${num(a)} and ${b} nm, as it must be for the deepest fall.`,
+    typed: { unit: "nm", hint: "What adds up like stairs, the wavelengths or the energies?" },
+    solution: ["Drops add up like stairs, and what adds up is the energy.", `From 3 to 2: 1,240 / ${num(a)} = ${mid(1240 / a)} eV. From 2 to 1: 1,240 / ${b} = ${mid(1240 / b)} eV.`, `From 3 to 1: ${mid(1240 / a)} + ${mid(1240 / b)} = ${mid(1240 / wave)} eV.`, `Back to a wavelength: 1,240 / ${mid(1240 / wave)} = ${num(wave)} nm.`],
+    sense: `It's shorter than both ${num(a)} and ${b} nm, as it has to be for the biggest drop.`,
     proof: () => { const swings = 2.998e17 / a + 2.998e17 / b; return 2.998e17 / swings; },
   };
 };
@@ -1229,67 +1229,67 @@ const forbidden: Cases = {
       const thing = r.pick(PARTICLES);
       return {
         question: `Which of these does the uncertainty principle forbid for ${thing}?`,
-        right: ["That its place and its momentum are both sharp from now on", "A sharp place needs very different waves, and different waves are different momenta. No preparation can give both."],
+        right: ["Having a sharp position and a sharp momentum from now on", "A sharp position takes very different waves, and different waves are different momenta. Nothing you do can give you both."],
         wrong: [
-          ["That you measure its place as exactly as you like", "That is allowed. The price is that its momentum is wide open afterwards.", "one-side"],
-          ["That you work out afterwards how fast it flew between two marks", "That is allowed, and as exactly as you like. Such a number describes a flight that is over.", "past-is-future"],
+          ["Measuring its position as exactly as you like", "That's allowed. The price is that its momentum is wide open afterward.", "one-side"],
+          ["Working out afterward how fast it flew between two marks", "That's allowed, and as exactly as you like. A number like that describes a flight that's over.", "past-is-future"],
         ],
-        solution: ["The principle joins two spreads: Δx Δp is at least ħ/2.", "One of them alone may be as small as you like, if the other one is large.", "It speaks about what comes next. A flight that is over is no forecast.", "So only one thing is forbidden: both sharp, from now on."],
-        sense: "A crystal can sort out neutrons with a very exact momentum. Nobody can say where along the beam each of them is.",
-        because: "A lump that is short and has only one wavelength does not exist, just as no clap of the hands has an exact pitch.",
+        solution: ["The principle ties two spreads together: Δx Δp is at least ħ/2.", "Either one can be as small as you like, as long as the other one is big.", "And it's about what comes next. A flight that's over isn't a prediction.", "So only one thing is forbidden: having both sharp from now on."],
+        sense: "A crystal can pick out neutrons with a very exact momentum. But then nobody can say where along the beam each one is.",
+        because: "You can't have a lump that's short and has only one wavelength, just as a hand clap can't have an exact pitch.",
       };
     },
     (r) => {
-      const [trace, when] = r.pick([["A piece of mica holds a track that a bit of a splitting uranium atom scratched into it 80 million years ago", "80 million years ago"], ["A meteorite carries the tiny track of a particle that crossed it a billion years ago, far from any planet", "a billion years ago"], ["A forgotten photographic plate from 1930 is developed today and shows a dark line", "in 1930"]] as const);
+      const [trace, when] = r.pick([["A piece of mica holds a track that a fragment of a splitting uranium atom made 80 million years ago", "80 million years ago"], ["A meteorite has a tiny track from a particle that crossed it a billion years ago, far from any planet", "a billion years ago"], ["A forgotten photographic plate from 1930 is developed today and shows a dark line", "in 1930"]] as const);
       return {
-        question: `${trace}. Nobody has seen it until now. When did it happen that the particle was there?`,
-        right: [capital(when), "The particle left its mark at that moment. A mark needs no spectator."],
+        question: `${trace}. Nobody has seen it until now. When did the particle really pass through?`,
+        right: [capital(when), "The particle left its mark at that moment, and a mark doesn't need a spectator."],
         wrong: [
-          ["Today, when somebody looked at it for the first time", "The one who looks finds a mark that was made long ago. The rules for the chances never mention a person.", "unseen-is-unreal"],
-          ["At no time, for what nobody sees has not really happened", "The mark is there, and it was there yesterday. Craters on the far side of the Moon are just as real.", "unseen-is-unreal"],
+          ["Today, when somebody looked at it for the first time", "Whoever looks finds a mark that was made long ago. The rules for calculating a chance never mention a person.", "unseen-is-unreal"],
+          ["Never, because what nobody sees hasn't really happened", "The mark is there, and it was there yesterday. Craters on the far side of the Moon are just as real.", "unseen-is-unreal"],
         ],
-        solution: ["Ask for the mark: when was it made?", `The particle changed the material ${when}, and the change has stayed.`, "Quantum mechanics cares about such marks, not about minds."],
-        sense: "Geologists even use such tracks to find out how old a stone is. They could not, if tracks came about by looking.",
-        because: "Two people who look on different days find the same track, so it cannot have been made by either of them.",
+        solution: ["Ask about the mark: when was it made?", `The particle changed the material ${when}, and the change has lasted.`, "Quantum mechanics cares about marks like that, not about minds."],
+        sense: "Geologists even use tracks like these to find out how old a rock is. That couldn't work if looking made the tracks.",
+        because: "Two people who look on different days find the same track, so neither of them can have made it.",
       };
     },
     (r) => {
       const [thing, shows] = r.pick([["an amplitude", "the size of atoms and the colors of their light"], ["an electric field", "how charges are pushed"], ["the energy of a hot stone", "how much water it can warm up"], ["a wave of matter", "at which angles a crystal throws a beam"]] as const);
       return {
-        question: `Nobody has ever seen ${thing}. What makes it a good idea in physics all the same?`,
-        right: ["Things follow from it that can be checked", `From it you can work out ${shows}, and compare that with what is measured.`],
+        question: `Nobody has ever seen ${thing}. Why is it a good idea in physics anyway?`,
+        right: ["It leads to things that can be checked", `From it you can work out ${shows}, and compare that with what's measured.`],
         wrong: [
-          ["Some day a better microscope will show it", "It is not a matter of size or of tools. What can be seen are only its consequences.", "bad-tools"],
-          ["Nothing does, for science may speak only of what can be seen", "Then the wind would have to go as well, and most of physics with it. An idea may be invisible if what follows from it is not.", "unseen-is-unreal"],
+          ["Someday a better microscope will show it", "It's not a question of size or tools. All we can ever see is what follows from it.", "bad-tools"],
+          ["It isn't, because science may only talk about what can be seen", "Then the wind would have to go too, and most of physics with it. It's fine for an idea to be invisible, as long as what follows from it isn't.", "unseen-is-unreal"],
         ],
-        solution: ["Ideas are free. Nobody has to be able to see them.", `What counts is that something follows. Here it is ${shows}.`, "That can be compared with experiments. If it were wrong, we would find out."],
-        sense: "An idea from which nothing follows could never turn out wrong. Such an idea does not help anybody.",
-        because: "Suppose it were thrown out. Then all those predictions, which come true again and again, would hang in the air without a reason.",
+        solution: ["You're free to use any idea you like, even if nobody can see it.", `What counts is that something follows from it. Here that's ${shows}.`, "We can compare that with experiments. If the idea were wrong, we'd find out."],
+        sense: "If nothing followed from an idea, it could never turn out to be wrong. But it wouldn't help anyone either.",
+        because: "Suppose we threw it out. Then all those predictions that keep coming true would have no reason behind them.",
       };
     },
     {
-      question: "In the old physics, too, one disturbs a thing a little by measuring it. What is new in quantum mechanics?",
-      right: ["The disturbance has a smallest size, and no skill gets below it", "Before, one thought that a gentler hand could make it as small as one liked."],
+      question: "Even in the old physics, measuring something disturbs it a little. What's new in quantum mechanics?",
+      right: ["The disturbance has a smallest size, and no skill gets below it", "People used to think that with a gentle enough touch, you could make it as small as you liked."],
       wrong: [
-        ["Nothing is new, for a good enough tool disturbs as little as you like", "Just that has turned out to be wrong. There is a limit that does not depend on the tool.", "bad-tools"],
-        ["Only that somebody has to be watching", "A grain of dust or a crystal disturbs just as much as a person with an instrument.", "unseen-is-unreal"],
+        ["Nothing, because a good enough tool disturbs as little as you like", "That's exactly what turned out to be wrong. There's a limit that doesn't depend on the tool.", "bad-tools"],
+        ["Only that somebody has to be watching", "A grain of dust or a crystal disturbs things just as much as a person with an instrument.", "unseen-is-unreal"],
       ],
-      solution: ["A thermometer cools the soup a little. That was always known.", "The old idea was: with a smaller thermometer the effect gets as small as you like.", "The new thing is a floor, set by ħ. Below that, no tool and no trick can get."],
-      sense: "For soup the floor is so low that no cook will ever notice it. For an electron it is everything.",
-      because: "If the disturbance could be made as small as one liked, one could follow an electron through two slits and still have stripes. Every attempt has failed.",
+      solution: ["A thermometer cools the soup a little. People always knew that.", "They thought that with a smaller thermometer, you could make the effect as small as you like.", "What's new is that there's a floor, set by ħ. No tool and no trick gets below it."],
+      sense: "For soup the floor is so low that no cook will ever notice. For an electron it changes everything.",
+      because: "If you could make the disturbance as small as you liked, you could follow an electron through two slits and still get stripes. Every attempt has failed.",
     },
     (r) => {
-      const who = r.pick(PEOPLE), what = r.pick(["the place", "the momentum"]), other = what === "the place" ? "the momentum" : "the place";
+      const who = r.pick(PEOPLE), what = r.pick(["the position", "the momentum"]), other = what === "the position" ? "the momentum" : "the position";
       return {
-        question: `${who} wants to know only ${what} of an electron, but very exactly, and does not care about ${other}. Is that allowed?`,
-        right: [`Yes, and then ${other} is very uncertain`, "The limit is for the product of the two spreads. One may be tiny if the other is large."],
+        question: `${who} wants to know only ${what} of an electron, but very exactly, and doesn't care about ${other}. Is that allowed?`,
+        right: [`Yes, and then ${other} is very uncertain`, "The limit is on the product of the two spreads. One can be tiny if the other is big."],
         wrong: [
-          [`No, ${what} alone can never be sharper than ħ/2`, "ħ/2 is the limit for the two spreads multiplied. One of them alone has no limit.", "one-side"],
-          [`Yes, and ${other} is not touched by that`, "The two hang together. The sharper the one, the wider the other must be.", "one-side"],
+          [`No, ${what} alone can never be sharper than ħ/2`, "ħ/2 is the limit for the two spreads multiplied together. One of them alone has no limit.", "one-side"],
+          [`Yes, and it makes no difference to ${other}`, "The two are tied together. The sharper one is, the wider the other has to be.", "one-side"],
         ],
-        solution: ["Δx Δp is at least ħ/2. That is a rule for the product.", `Make the spread of ${what} as small as you like.`, `Then the spread of ${other} must be large enough to keep the product above ħ/2.`],
-        sense: "It is like a seesaw: you may push down one end as far as you like, and the other end goes up.",
-        because: what === "the place" ? "A very short lump of waves can be built. It only takes waves with a wide range of wavelengths." : "A very long train of even waves can be built. It has nearly one wavelength, and it is spread out over a long stretch.",
+        solution: ["Δx Δp is at least ħ/2, and that's a rule about the product.", `So you can make the spread of ${what} as small as you like.`, `Then the spread of ${other} has to be big enough that the product doesn't drop below ħ/2.`],
+        sense: "It's like a seesaw. You can push one end down as far as you like, and the other end goes up.",
+        because: what === "the position" ? "You can build a very short lump of waves. It just takes a wide range of wavelengths." : "You can build a very long train of even waves. It has nearly a single wavelength, but it's spread over a long stretch.",
       };
     },
   ],
@@ -1297,71 +1297,71 @@ const forbidden: Cases = {
     (r) => {
       const who = r.pick(PEOPLE), thing = r.pick(["A neutron", "An electron", "A helium atom"]), far = r.pick([5, 20, 50, 200]);
       return {
-        question: `${thing} passes a tiny hole and is caught by a small detector ${far} m away. From the way and the time ${who} works out its momentum to one part in a million. "Now I know its place and its momentum", says ${who}. What can be said about the next second?`,
-        right: ["Hardly anything, for the detector has made its momentum uncertain again", "The number is right, but it belongs to a flight that is over. Being caught in a small place costs a wide spread of momentum."],
+        question: `${thing} goes through a tiny hole and is caught by a small detector ${far} m away. From the distance and the time, ${who} works out its momentum to one part in a million. "Now I know its position and its momentum," says ${who}. What does that tell us about the next second?`,
+        right: ["Very little, because the detector blurred its momentum", "The number is good, but it belongs to a flight that's over. Being caught in a small place costs a wide spread in momentum."],
         wrong: [
-          ["It will go on with exactly the momentum that was worked out", "That momentum was the one before the detector. Since then something has happened: it was caught in a small place.", "past-is-future"],
-          ["Nothing, because the clock and the ruler were not exact enough", "They may be perfect. The numbers are good, but they are about the past.", "bad-tools"],
+          ["It will go on with exactly the momentum that was worked out", "That was its momentum before the detector. Since then it has been caught in a small place, and that changes things.", "past-is-future"],
+          ["Nothing, because the clock and the ruler weren't exact enough", "They could be perfect. The numbers are good, but they're about the past.", "bad-tools"],
         ],
-        solution: ["Two marks and a time give the momentum on the way between them. There is no limit to that.", "But the second mark has ended that flight. It pressed the particle into a small place.", "From then on its place is sharp, so its momentum is wide open."],
-        sense: "Knowing exactly how fast a guest came to your door does not tell you when the guest will leave.",
-        because: "Do it again with many particles. After the detector they fly off in all directions, though each had an exactly known momentum before it.",
+        solution: ["Two marks and a time give you the momentum in between, as exactly as you like.", "But the second mark ended that flight. It put the particle in a small place.", "From then on its position is sharp, so its momentum is wide open."],
+        sense: "Knowing exactly when a guest got to your door doesn't tell you when they'll leave.",
+        because: "Do it with many particles. After the detector they fly off in all directions, even though each had an exactly known momentum before.",
       };
     },
     (r) => {
-      const [event, mark] = r.pick([["Lightning strikes on the night side of Jupiter, and no spacecraft is near", "a changed patch of gas"], ["A million years ago a stone hit the far side of the Moon", "a crater"], ["Deep in the sea a hot spring bursts open, where no one has ever been", "a new chimney of stone"], ["An atom decays inside a rock, two miles under the ground", "a tiny flaw in the crystal"]] as const);
+      const [event, mark] = r.pick([["Lightning strikes on the night side of Jupiter, with no spacecraft around", "a changed patch of gas"], ["A million years ago, a rock hit the far side of the Moon", "a crater"], ["Deep in the ocean, where nobody has ever been, a hot spring bursts open", "a new chimney of stone"], ["An atom decays inside a rock two miles underground", "a tiny flaw in the crystal"]] as const);
       return {
-        question: `${event}. Somebody claims: "According to quantum mechanics it is not decided whether it happened, as long as nobody looks." What is the best answer?`,
-        right: ["It leaves a mark, and marks do not wait for people", `There is ${mark}. The rules for working out a chance ask about marks, and never about a person.`],
+        question: `${event}. Somebody says, "According to quantum mechanics, it isn't decided whether that happened until somebody looks." What's the best answer?`,
+        right: ["It leaves a mark, and marks don't wait for people", `There's ${mark}. The rules for calculating a chance ask about marks, never about a person.`],
         wrong: [
-          ["That is right, for only a person can make it real", "The world got along without people for billions of years. The rules of quantum mechanics do not mention them.", "unseen-is-unreal"],
-          ["It is undecided until a good enough instrument is pointed at it", "The instrument would find a mark that was already there. What happened does not depend on our tools.", "bad-tools"],
+          ["That's right, because only a person can make it real", "The world got along without people for billions of years, and the rules of quantum mechanics don't mention them.", "unseen-is-unreal"],
+          ["It's undecided until a good enough instrument is pointed at it", "The instrument would find a mark that was already there. What happened doesn't depend on our tools.", "bad-tools"],
         ],
-        solution: ["Ask what is left behind.", `Here it is ${mark}, whether or not anybody ever finds it.`, "Two ways can add up like waves only as long as nothing at all tells them apart. A mark tells them apart."],
-        sense: "People still argue about how one definite mark comes out of many possible ones. But nobody finds a place for a spectator in the calculations.",
-        because: "Put a camera in place of a person, or a stone in place of a camera: the chances come out the same.",
+        solution: ["Ask what it left behind.", `Here it's ${mark}, whether or not anybody ever finds it.`, "Two ways can add up like waves only if nothing at all tells them apart, and a mark does tell them apart."],
+        sense: "People still argue about how one definite mark comes out of many possible ones. But there's no place for a spectator in the calculations.",
+        because: "Put a camera in place of the person, or a rock in place of the camera, and the chances come out the same.",
       };
     },
     (r) => {
       const [n, two] = r.pick([[100, "10,000"], [50, "2,500"], [200, "40,000"], [1000, "1,000,000"], [20, "400"]] as const), what = r.pick(["electrons in a box", "helium atoms in a trap", "particles in a room"]), plain = n === 1000 ? "2,000" : String(2 * n);
       return {
-        question: `You mark ${num(n)} places. For one particle there is one arrow at each place, so ${num(n)} arrows. How many arrows describe two ${what} together?`,
-        right: [`${two}, one for each pair of places`, `There is an arrow for "the first here and the second there". For each of ${num(n)} places of the first there are ${num(n)} for the second.`],
+        question: `You mark ${num(n)} places. One particle has one arrow at each place, so ${num(n)} arrows. How many arrows does it take to describe two ${what} together?`,
+        right: [`${two}, one for each pair of places`, `There's an arrow for "the first is here and the second is there." For each of ${num(n)} places for the first, there are ${num(n)} for the second.`],
         wrong: [
-          [`${plain}, one at each place for each particle`, "That would be two separate waves in the room. But the arrow depends on both places at once, so there are far more.", "daily-picture"],
-          [`${num(n)}, one at each place for both together`, "That would be one wave filling the room, like sound. Then it could not say where the second one is when the first one is here.", "daily-picture"],
+          [`${plain}, one at each place for each particle`, "That would be two separate waves in the room. But each arrow depends on both places at once, so there are far more.", "daily-picture"],
+          [`${num(n)}, one at each place for both together`, "That would be a single wave filling the room, like sound. It couldn't say where the second one is when the first one is here.", "daily-picture"],
         ],
-        solution: ["The question an arrow answers is: how likely is it to find the first one here and the second one there?", `For the first there are ${num(n)} places. For each of these there are ${num(n)} places for the second.`, `${num(n)} × ${num(n)} = ${two} arrows.`],
-        sense: `With three particles there would be ${num(n)} times as many again. This is why even large computers can follow only a few electrons exactly.`,
-        because: "Two particles may be linked: whenever the first is on the left, the second is on the right. A single wave in the room has no way to say that.",
+        solution: ["Each arrow answers one question: how likely are you to find the first one here and the second one there?", `There are ${num(n)} places for the first, and for each of those there are ${num(n)} places for the second.`, `${num(n)} × ${num(n)} = ${two} arrows.`],
+        sense: `With three particles there would be ${num(n)} times as many again. That's why even big computers can follow only a few electrons exactly.`,
+        because: "Two particles can be linked, so that whenever the first is on the left, the second is on the right. A single wave in the room has no way to say that.",
       };
     },
     (r) => {
       const [ball, m] = r.pick([["a football", "half a kilogram"], ["a marble", "5 grams"], ["a car", "a ton"], ["a flying bee", "a tenth of a gram"]] as const);
       return {
-        question: `Why does nobody notice the uncertainty principle on ${ball}?`,
-        right: ["It holds there too, but the spread is far too small to notice", `The spread of speed is ħ/(2 m Δx). With ${m} in the place of an electron's mass, it is a tiny fraction of anything one could measure.`],
+        question: `Why does nobody notice the uncertainty principle with ${ball}?`,
+        right: ["It holds there too, but the spread is far too small", `The spread in speed is ħ/(2 m Δx). With ${m} in place of an electron's mass, it's a tiny fraction of anything you could measure.`],
         wrong: [
-          ["It holds only for very small things such as electrons and atoms", "There is no border line. The same rule holds for everything, but ħ is small and the mass is large.", "daily-picture"],
-          ["Because people look at such things all the time", "Looking has nothing to do with it. In the dark it is just as small.", "unseen-is-unreal"],
+          ["It holds only for very small things like electrons and atoms", "There's no borderline. The same rule holds for everything, but ħ is small and the mass is big.", "daily-picture"],
+          ["Because people look at things like that all the time", "Looking has nothing to do with it. In the dark, the spread is just as small.", "unseen-is-unreal"],
         ],
-        solution: ["The rule Δx Δp ≥ ħ/2 holds for everything.", "For the speed you divide by the mass, and that is huge compared with an electron's.", "What is left is far below anything that shaking air or light does to it."],
-        sense: "For a speck of dust it comes to 5 × 10⁻²⁰ m/s. In the whole age of the universe that would add up to about two centimeters.",
-        because: "Make the thing lighter, step by step, and the effect grows evenly, from dust over viruses to atoms. Nowhere does a new rule begin.",
+        solution: ["The rule Δx Δp ≥ ħ/2 holds for everything.", "To get the speed you divide by the mass, and that's huge compared with an electron's.", "What's left is far less than what moving air or even light does to it."],
+        sense: "For a speck of dust it comes to 5 × 10⁻²⁰ m/s. In the whole age of the universe, that would add up to about two centimeters.",
+        because: "Make the thing lighter step by step, and the effect grows smoothly, from dust to viruses to atoms. There's no point where a new rule kicks in.",
       };
     },
     (r) => {
       const game = r.pick(["the balls in a lottery drum", "a pair of dice in a cup", "a ball on a pinball table"]);
       return {
-        question: `Think of ${game}. Suppose Newton's laws were exactly right and there were no quantum mechanics. Could the outcome be worked out beforehand?`,
-        right: ["In principle yes, in practice never, for tiny errors grow", "An error the size of an atom becomes ten times larger at each knock. After nine or ten knocks it is as large as the ball."],
+        question: `Think of ${game}. Suppose Newton's laws were exactly right and there were no quantum mechanics. Could you work out the result ahead of time?`,
+        right: ["In principle yes, in practice no, because tiny errors grow", "An error the size of an atom gets about ten times bigger with each knock. After nine or ten knocks it's at least as big as your hand."],
         wrong: [
-          ["Yes, one would need only a good computer", "The computer would have to know the start better than the size of an atom. No measurement of a ball can give it that.", "bad-tools"],
-          ["Yes, as soon as every ball is measured with a good microscope", "Ten times better at the start buys you just one more knock. That race cannot be won.", "bad-tools"],
+          ["Yes, all you'd need is a good enough computer", "The computer would have to know the start to better than the size of an atom, and no measurement can give it that.", "bad-tools"],
+          ["Yes, as soon as everything is measured with a good microscope", "Ten times better at the start buys you just one more knock. You can't win that race.", "bad-tools"],
         ],
-        solution: ["In the old laws the same start leads to the same end.", "But two starts that are almost the same soon lead to different ends, for each knock makes the difference about ten times larger.", "After about ten knocks nothing is left of the forecast. So chance ruled there long before quantum mechanics."],
-        sense: "What quantum mechanics has added: now even perfect knowledge of the start gives only odds.",
-        because: "The same drum has been filled and watched for decades, and nobody has ever been able to foretell a draw.",
+        solution: ["In the old laws, the same start leads to the same end.", "But two starts that are almost the same soon lead to different ends, because each knock makes the difference about ten times bigger.", "After about ten knocks, there's nothing left of the prediction. So in practice, chance was there long before quantum mechanics."],
+        sense: "What quantum mechanics adds is that even perfect knowledge of the start gives you only odds.",
+        because: "People have been betting on games like this for ages, and nobody has ever managed to calculate the result ahead of time.",
       };
     },
   ],
@@ -1369,68 +1369,68 @@ const forbidden: Cases = {
     (r) => {
       const n = r.pick([200, 500, 1000]), thing = r.pick(["electrons", "neutrons", "helium atoms"]);
       return {
-        question: `One after the other, ${num(n)} ${thing} go through the same pinhole and hit a plate far away. From the marks and the times the sideways momentum of each one on its way is worked out, very exactly. What does the list of ${num(n)} numbers look like?`,
-        right: ["Each number is exact, but they differ widely", "The pinhole fixes the place, so the momenta after it are spread, at least as widely as the principle asks. Each flight tells which one it was in this case."],
+        question: `One after another, ${num(n)} ${thing} go through the same pinhole and hit a plate far away. From the marks and the times, you work out each one's sideways momentum very exactly. What does your list of ${num(n)} numbers look like?`,
+        right: ["Each number is exact, but they're very different", "The pinhole pins down the position, so the momenta behind it are spread at least as widely as the principle says. Each flight tells you which one it was that time."],
         wrong: [
-          ["All the numbers are the same, because each one is exact", "Exact does not mean equal. Each flight is known afterwards, and no one could have foretold it.", "past-is-future"],
-          ["They differ only because the hole and the plate shake a little", "You may bolt everything down. The spread stays, and it is the larger the smaller the hole is.", "bad-tools"],
+          ["All the numbers are the same, because each one is exact", "Exact doesn't mean equal. You know each flight afterward, but nobody could have predicted it.", "past-is-future"],
+          ["They differ only because the hole and the plate shake a little", "You can bolt everything down and the spread stays. The smaller the hole, the bigger it gets.", "bad-tools"],
         ],
-        solution: ["In the pinhole the sideways place is known to the width w of the hole.", "So the sideways momentum behind it is spread by about h/w, much more than ħ/2 divided by w.", "Each single flight is over when it reaches the plate, and may be known exactly.", "The spread shows itself when you compare many flights that were prepared in the same way."],
-        sense: "That is how the principle is tested in a laboratory: not with one particle, but with the list of many.",
-        because: "The marks on the plate form a wide band. If all the momenta were equal, they would lie on one point.",
+        solution: ["In the pinhole, the sideways position is known to within the width w of the hole.", "So behind it the sideways momentum is spread by about h/w, much more than ħ/2 divided by w.", "Each flight is over when it reaches the plate, so you can know it exactly.", "The spread shows up when you compare many flights that were prepared the same way."],
+        sense: "That's how you test the principle in a lab: not with one particle, but with a long list of them.",
+        because: "The marks on the plate form a wide band. If all the momenta were equal, they'd all be at one point.",
       };
     },
     (r) => {
       const who = r.pick(PEOPLE), thing = r.pick(["neutrons", "electrons"]);
       return {
-        question: `${who} has a clever plan. First a perfect crystal picks out ${thing} with a very exact momentum. Then they go through a tiny pinhole, which fixes their place. "So behind the pinhole I have both", says ${who}. What is wrong?`,
-        right: ["The pinhole gives them a new spread of momentum", "Fixing the place changes the wave, so the old value no longer holds. What the crystal had prepared is gone behind the hole."],
+        question: `${who} has a clever plan. First a perfect crystal picks out ${thing} with a very exact momentum. Then they go through a tiny pinhole, which fixes their position. "So behind the pinhole I have both," says ${who}. What's wrong with that?`,
+        right: ["The pinhole gives them a new spread in momentum", "Fixing the position changes the wave, so the old momentum no longer holds. What the crystal prepared is gone behind the hole."],
         wrong: [
-          ["Nothing, the crystal gives the momentum and the hole gives the place", "The momentum was exact before the hole. It is a number about the past once the wave has been squeezed through.", "past-is-future"],
-          ["Only that pinholes and crystals are never perfect", "Take perfect ones. The narrower the hole, the wider the fan behind it, and that is the wave's own doing.", "bad-tools"],
+          ["Nothing, the crystal gives the momentum and the hole gives the position", "The momentum was exact before the hole. Once the wave has been squeezed through, that number is about the past.", "past-is-future"],
+          ["Only that pinholes and crystals are never perfect", "Even with perfect ones, the narrower the hole, the wider the fan behind it. The wave does that all by itself.", "bad-tools"],
         ],
-        solution: ["Behind the crystal the waves are long and even. The momentum is sharp, and the place is wide open.", "The pinhole cuts a small piece out of this long wave.", "A small piece of a wave is a lump, and it has many wavelengths. So the momentum is spread again.", "Turn the order around, and it is the same: the crystal would then spoil the place."],
-        sense: "You would see it on a screen. Behind the hole the beam opens into a fan, and it did not do so before.",
-        because: "If the plan worked, the beam behind a tiny hole would stay as thin as the hole. It has been tried with light, electrons, neutrons and whole molecules, and it always fans out.",
+        solution: ["Behind the crystal the waves are long and even, so the momentum is sharp and the position is wide open.", "The pinhole cuts a small piece out of that long wave.", "A small piece of a wave is a lump, and a lump has many wavelengths. So the momentum is spread out again.", "Switch the order and it's the same problem: then the crystal would spoil the position."],
+        sense: "You'd see it on a screen. Behind the hole the beam opens into a fan, and it didn't do that before.",
+        because: "If the plan worked, the beam behind a tiny hole would stay as thin as the hole. People have tried it with light, electrons, neutrons and whole molecules, and the beam always fans out.",
       };
     },
     (r) => {
-      const [detail, person] = r.pick([["the screen that should show its result is unplugged", "nobody in the building knows about it"], ["the notebook in which it writes is burnt unread", "nobody ever learns what it found"], ["the laboratory is empty over the weekend", "nobody hears it click"]] as const);
+      const [detail, person] = r.pick([["the screen that should show its result is unplugged", "nobody in the building knows about it"], ["the notebook with its results is burned unread", "nobody ever learns what it found"], ["the lab is empty over the weekend", "nobody hears it click"]] as const);
       return {
-        question: `Electrons go one by one through two slits. A detector at the slits marks each one that passes, but ${detail}, and ${person}. Are there stripes on the wall?`,
-        right: ["No, for the marks tell the ways apart", "What counts is that the way has left a trace somewhere, in an atom, a wire or a grain of dust. Whether anyone reads it makes no difference."],
+        question: `Electrons go one by one through two slits. A detector at the slits records which way each one goes, but ${detail}, and ${person}. Are there stripes on the wall?`,
+        right: ["No, because the marks tell the ways apart", "What counts is that each way left a trace somewhere, in an atom, a wire or a grain of dust. It makes no difference whether anyone reads it."],
         wrong: [
-          ["Yes, because nobody knows which way they went", "Knowing is not the point. The detector has changed, and that makes the two ways different endings.", "unseen-is-unreal"],
-          ["Only as long as nobody looks at the wall", "The pattern is in the dots on the wall. It does not wait for an audience either.", "unseen-is-unreal"],
+          ["Yes, because nobody knows which way they went", "Knowing isn't the point. The detector has changed, and that makes the two ways different endings.", "unseen-is-unreal"],
+          ["Only as long as nobody looks at the wall", "The pattern is in the dots on the wall, and they don't wait for an audience either.", "unseen-is-unreal"],
         ],
-        solution: ["Two ways can interfere only if nothing in the world tells them apart.", "Here the detector was left in a different state for each way. That tells them apart.", "So each way gives its own chance, and the chances add up without stripes. A reader makes no difference."],
-        sense: "Even a single molecule of air, struck by the electron at one of the slits, is enough to wash out the stripes.",
-        because: "The detector could be read next week or never. The dots on the wall are there today, and they cannot depend on what someone will do next week.",
+        solution: ["Two ways can interfere only if nothing in the world tells them apart.", "Here the detector ends up in a different state for each way, so it tells them apart.", "So each way gives its own chance, and the chances add up without stripes. It makes no difference whether anyone reads the detector."],
+        sense: "Even a single air molecule, hit by the electron at one of the slits, is enough to wash out the stripes.",
+        because: "Somebody might read the detector next week or never. The dots are on the wall today, and they can't depend on what someone does next week.",
       };
     },
     {
-      question: "Neither of these two can be seen: an amplitude, and an electron that has an exact place and an exact momentum at the same time. Physics keeps one of these ideas and has dropped the other. Which one was dropped, and why?",
-      right: ["Exact place and momentum, for they do not fit what we find", "A thing that cannot be measured may be dropped when the idea does not fit. The amplitude fits, and predictions follow from it."],
+      question: "You can't see either of these: an amplitude, or an electron with an exact position and an exact momentum at the same time. Physics kept one of these ideas and dropped the other. Which one was dropped, and why?",
+      right: ["Exact position and momentum, because they don't fit what we find", "If something can't be measured and the idea doesn't fit, you're allowed to drop it. The amplitude does fit, and it leads to predictions."],
       wrong: [
-        ["Both should go, for neither can be seen", "Being invisible is not enough to throw an idea out. The amplitude tells the size of atoms, and that can be checked.", "unseen-is-unreal"],
-        ["Neither was, for better instruments will show both of them one day", "An amplitude would not show itself in any instrument, and a lump of waves has no single momentum that one could find.", "bad-tools"],
+        ["Both should have been dropped, because neither can be seen", "Being invisible isn't enough to throw an idea out. The amplitude gives us the size of atoms, and that can be checked.", "unseen-is-unreal"],
+        ["Neither was, because better instruments will show both of them one day", "No instrument would ever show an amplitude, and a lump of waves has no single momentum to find.", "bad-tools"],
       ],
-      solution: ["That nobody can see a thing is no reason to drop it. The question is what follows from it.", "From amplitudes follow sizes, colors and angles, and they come out right.", "From an exact place together with an exact momentum follows, for example, that a narrow beam stays narrow behind a slit. That comes out wrong.", "So the second idea goes, and the first one stays."],
-      sense: "Physics has dropped other ideas in the same way, such as a stuff that fills all of space and carries the light.",
-      because: "An idea that contradicts the fan behind a slit cannot be saved by saying that nobody looked closely enough. The fan is there for everyone to see.",
+      solution: ["Not being able to see something is no reason to drop it. The question is what follows from it.", "Amplitudes lead to sizes, colors and angles, and those come out right.", "An exact position together with an exact momentum would mean, for example, that a narrow beam stays narrow behind a slit. That comes out wrong.", "So the second idea goes and the first one stays."],
+      sense: "Physics has dropped other ideas the same way, like a substance filling all of space that was supposed to carry light.",
+      because: "If an idea contradicts the fan behind a slit, you can't save it by saying that nobody looked closely enough. The fan is there for everyone to see.",
     },
     (r) => {
       const k = r.pick([10, 100]), who = r.some(PEOPLE, 2);
       return {
-        question: `${who[0]} and ${who[1]} each have an electron that flies freely, and nothing touches it. ${who[0]} measures the place of the one ${k} times more exactly than ${who[1]} does with the other. Who can say better, an hour later, where that electron is then?`,
-        right: [`${who[1]}, who measured more roughly`, `A place ${k} times sharper means a range of speeds ${k} times wider. After an hour the speeds decide.`],
+        question: `${who[0]} and ${who[1]} each have a free electron, and nothing touches either one. ${who[0]} measures the position ${k} times more exactly than ${who[1]} does. An hour later, who has the better idea of where their electron is?`,
+        right: [`${who[1]}, who measured more roughly`, `A position ${k} times sharper means a range of speeds ${k} times wider. After an hour, the speeds decide.`],
         wrong: [
-          [`${who[0]}, who measured more exactly`, "That is true for the first moment. But the exact place was paid for with very different speeds, and they carry it far apart.", "one-side"],
-          ["Both equally well, for nature sets the limit for everybody", "The limit is for the product of the two spreads. How it is shared between place and momentum is up to the one who measures.", "one-side"],
+          [`${who[0]}, who measured more exactly`, "That's true at first. But the exact position was paid for with very different speeds, and after an hour those matter far more.", "one-side"],
+          ["Both the same, because nature sets the same limit for everyone", "The limit is on the product of the two spreads. How it's split between position and momentum is up to whoever measures.", "one-side"],
         ],
-        solution: [`${who[0]}'s spread of place is ${k} times smaller, so the spread of speed is ${k} times larger.`, "During an hour the place spreads by about the spread of speed times the time.", `For an electron that is far more than the small error at the start. So ${who[0]}'s forecast is about ${k} times worse.`],
-        sense: "With a ball it is the other way around. There the speeds matter so little that the more exact measurement wins.",
-        because: "In the graph “Let it run” the packet that starts narrow is the wider one in the end.",
+        solution: [`${who[0]}'s spread in position is ${k} times smaller, so the spread in speed is ${k} times bigger.`, "In an hour, the position spreads by about the spread in speed times the time.", `For an electron that's far more than the small error at the start. So ${who[0]}'s prediction is about ${k} times worse.`],
+        sense: "With a ball it's the other way around. There the speeds matter so little that the more exact measurement wins.",
+        because: "In the graph “Let it run,” the packet that starts out narrow is the wider one in the end.",
       };
     },
   ],
@@ -1441,72 +1441,72 @@ const solid: Cases = {
     (r) => {
       const [thing, action] = r.pick([["a table", "lean on"], ["a stone wall", "push against"], ["the floor", "stand on"], ["a steel door", "press against"], ["a block of ice", "sit on"]] as const);
       return {
-        question: `You ${action} ${thing}, and it does not give way. What pushes back, when you look closely enough?`,
-        right: ["Its electrons, which resist being squeezed into less room", "Less room means shorter waves, more momentum and more energy. You would have to supply that energy, and you feel it as a push."],
+        question: `You ${action} ${thing}, and it doesn't give way. What is pushing back, when you look closely enough?`,
+        right: ["Its electrons, which resist being squeezed into less room", "Less room means shorter waves, more momentum and more energy. You'd have to supply that energy, and you feel that as a push."],
         wrong: [
-          ["Its atoms, which touch each other like hard little marbles", "Then you would have to ask why marbles are hard. An atom has no hard skin, only electrons that need room.", "daily-picture"],
-          ["Gravity, which holds all its parts together in one piece", "Gravity between the parts of such a small thing is far too weak. In a spaceship it would be just as hard.", "push-from-outside"],
+          ["Its atoms, which touch each other like hard little marbles", "Then you'd have to ask why marbles are hard. An atom has no hard skin, only electrons that need room.", "daily-picture"],
+          ["Gravity, which holds all its parts together in one piece", "Gravity between the parts of something this small is far too weak. In a spaceship it would be just as hard.", "push-from-outside"],
         ],
-        solution: ["Where your body and the thing meet, atoms come closer together.", "Their electrons have less room now, so they must move faster. That costs energy.", "Something that costs energy when you push is something that pushes back."],
-        sense: "The resistance is so strong that each layer gives way by far less than the width of an atom. That is why you do not notice it.",
-        because: "The harder you press, the closer the atoms come and the higher the price climbs, so at some depth your push and the resistance are always equal.",
+        solution: ["Where your body meets it, atoms get pushed closer together.", "Their electrons have less room now, so they have to move faster, and that costs energy.", "If pushing something costs you energy, then it's pushing back."],
+        sense: "The resistance is so strong that each layer gives way by much less than the width of an atom, so you don't notice it.",
+        because: "The harder you press, the closer the atoms get and the higher the price climbs. So at some point your push and the resistance are equal.",
       };
     },
     (r) => {
       const k = r.pick([2, 3, 4, 5, 10]), what = r.pick(["An electron", "An electron in a metal", "An electron between two atoms"]);
       return {
-        question: `${what} is given less room, ${k === 2 ? "half as much" : `${k} times less`} in every direction. What happens to its energy of motion?`,
-        right: [`It becomes about ${k * k} times as large`, `The spread of momentum becomes ${k} times as large, and the energy goes with its square.`],
+        question: `${what} gets less room, ${k === 2 ? "half as much" : `${k} times less`} in every direction. What happens to its energy of motion?`,
+        right: [`It becomes about ${k * k} times as big`, `The spread in momentum becomes ${k} times as big, and the energy goes with its square.`],
         wrong: [
-          [`It becomes about ${k} times as large`, "That is true for the momentum. The energy of motion is p²/2m, with a square.", "lost-square"],
-          ["It gets smaller, because the electron can hardly move any more", "A smaller room does not calm it down. A short wave has more momentum, not less.", "wrong-way"],
-          ["It stays the same, because nothing has touched it", "Nothing has to touch it. The wave that fits into the smaller room is shorter, and that is enough.", "one-side"],
+          [`It becomes about ${k} times as big`, "That's true for the momentum. The energy of motion is p²/2m, with a square.", "lost-square"],
+          ["It goes down, because the electron can hardly move anymore", "A smaller room doesn't calm it down. A shorter wave has more momentum, not less.", "wrong-way"],
+          ["It stays the same, because nothing touched it", "Nothing has to touch it. The wave that fits into the smaller room is shorter, and that's enough.", "one-side"],
         ],
-        solution: [`The room is ${k} times smaller, so the waves that fit are ${k} times shorter.`, `The momentum goes with 1 over the wavelength: ${k} times as large.`, `The energy of motion is p²/2m: ${k} × ${k} = ${k * k} times as large.`],
-        sense: "This is why solids resist more and more, the farther you squeeze them.",
-        because: `In a box the lowest energy goes with 1 over the square of the length, and with ${k} in the place of the length factor you get ${k * k}.`,
+        solution: [`Its room is ${k} times shorter in every direction, so the waves that fit are ${k} times shorter too.`, `The momentum goes with 1 over the wavelength, so it's ${k} times as big.`, `The energy of motion is p²/2m, so it's ${k} × ${k} = ${k * k} times as big.`],
+        sense: "That's why solids resist more and more the further you squeeze them.",
+        because: `In a box, the lowest energy goes with 1 over the square of the length, so a box ${k} times shorter gives ${k * k} times the energy.`,
       };
     },
     (r) => {
       const [name, count] = r.pick([["lithium", 3], ["beryllium", 4], ["sodium", 11]] as const);
       return {
-        question: `An atom of ${name} has ${count} electrons. Two of them fill the lowest state, one for each direction of the spin. Where does the next one go?`,
-        right: ["Into a higher state, farther out", "No two electrons may be in the same state, so it has to take the next free one, and that one costs more energy."],
+        question: `An atom of ${name} has ${count} electrons. Two of them fill the lowest wave, one for each direction of spin. Where does the next one go?`,
+        right: ["Into a higher state, farther out", "No two electrons can be in the same state, so it has to take the next free one, and that costs more energy."],
         wrong: [
-          ["It joins the other two in the lowest state", "That would be cheapest, and a rule of nature forbids it. Each electron needs its own state.", "one-side"],
-          ["The nucleus pushes it away", "The nucleus pulls it, and with all its charges. What keeps it out is that the low state is full.", "push-from-outside"],
+          ["It joins the other two in the lowest wave", "That would be cheapest, but a rule of nature forbids it. Each electron needs its own state.", "one-side"],
+          ["The nucleus pushes it away", "The nucleus pulls on it with all its charges. What keeps it out is that the lowest states are full.", "push-from-outside"],
         ],
-        solution: ["A state is one of the waves an electron can have, together with a direction of its spin.", "Each state has room for one electron. The lowest wave has two states, one for each direction of the spin.", "Both are taken. So the next electron needs another wave, and that one reaches farther out."],
-        sense: "Without that rule all atoms would be small and alike, and there would be no chemistry.",
-        because: "It is seen in what it takes to remove an electron: 24.6 eV for helium, whose lowest state is full, and only 5.4 eV for the outermost electron of lithium.",
+        solution: ["A state is one of the waves an electron can have, together with the direction of its spin.", "Each state has room for one electron. The lowest wave gives two states, one for each direction of spin.", "Both are taken, so the next electron needs another wave, and that one reaches farther out."],
+        sense: "Without that rule, all atoms would be small and alike, and there'd be no chemistry.",
+        because: "You can see it in what it takes to remove an electron: 24.6 eV for helium, where both electrons are in the lowest wave, and only 5.4 eV for the outermost electron of lithium.",
       };
     },
     (r) => {
       const atom = r.pick(["iron", "carbon", "gold", "silicon"]);
       return {
-        question: `In an atom of ${atom}: where is nearly all the weight, and what takes up nearly all the room?`,
-        right: ["The weight is in the nucleus, and the electrons take up the room", "The nucleus is tens of thousands of times smaller across than the atom. The rest belongs to a few very light electrons."],
+        question: `In an atom of ${atom}, where is nearly all the weight, and what takes up nearly all the room?`,
+        right: ["The nucleus has the weight, and the electrons take the room", "The nucleus is tens of thousands of times smaller across than the atom. The rest belongs to the electrons, and they're very light."],
         wrong: [
-          ["Both weight and room belong to the nucleus", "The nucleus has the weight, but it is tiny. If the atom were a stadium, it would be a pea in the middle.", "one-side"],
-          ["Both are spread evenly, as in a small ball", "Then fast particles would pass every part of the atom alike. In truth a few of them bounce straight back from a tiny heavy center.", "daily-picture"],
+          ["The nucleus has the weight and takes up most of the room too", "The nucleus has the weight, but it's tiny. If the atom were a stadium, the nucleus would be a pea in the middle.", "one-side"],
+          ["Both are spread evenly, like in a small ball", "Then fast particles would pass through every part of the atom the same way. Really, a few of them bounce straight back from a tiny, heavy center.", "daily-picture"],
         ],
-        solution: ["A proton is about 1,800 times heavier than an electron, so the weight sits in the nucleus.", "The nucleus is held together in a tiny space.", "The electrons are light. Being kept in little room costs them much energy, so they take a lot of room."],
-        sense: "That is why a solid can be mostly empty for a neutron and yet hard for your hand.",
-        because: "In a = ħ²/(m e²) the mass stands below, so the light electron needs room and a heavy particle does not.",
+        solution: ["A proton is about 1,800 times as heavy as an electron, so the weight is in the nucleus.", "The nucleus is held together in a tiny space.", "The electrons are light, so being squeezed costs them a lot of energy, and they take up a lot of room."],
+        sense: "That's why a solid can be mostly empty to a neutron and still hard to your hand.",
+        because: "In a = ħ²/(m e²), the mass is on the bottom, so a light electron needs a lot of room and a heavy particle doesn't.",
       };
     },
     (r) => {
       const who = r.pick(PEOPLE);
       return {
-        question: `${who} says: "An atom is nearly empty, so it should be easy to press a stone together." What has been left out?`,
-        right: ["The electrons need that room, and giving them less costs energy", "Empty is the wrong word. Wherever the electron's wave reaches, the electron can be, and a shorter wave costs more."],
+        question: `${who} says, "An atom is nearly empty, so it should be easy to squeeze a stone together." What's missing here?`,
+        right: ["The electrons need that room, and less of it costs energy", "“Empty” is the wrong word. The electron can be anywhere its wave reaches, and a shorter wave costs more."],
         wrong: [
-          ["Nothing, with a strong enough hand it would work", "It would take enormous forces. Even at the center of the Earth, iron is less than twice as dense as here.", "daily-picture"],
-          ["That gravity already holds the stone as tight as it goes", "Gravity between the parts of a stone is far too weak to do anything at all to its size.", "push-from-outside"],
+          ["Nothing, with a strong enough hand it would work", "It would take enormous forces. Even at the center of the Earth, iron is less than twice as dense as it is here.", "daily-picture"],
+          ["That gravity already holds the stone as tightly as it can", "Gravity between the parts of a stone is far too weak to affect its size at all.", "push-from-outside"],
         ],
-        solution: ["It is true that the nucleus is tiny and the electrons weigh little.", "But each electron is a wave that fills the atom. Pressed into less room, it gets shorter.", "Shorter waves mean more energy, and you have to pay it with force. So the “empty” room pushes back."],
-        sense: "In dead stars gravity is strong enough to press matter into a millionth of its room. No hand and no machine can.",
-        because: "If the empty room cost nothing, the atom would have shrunk by itself long ago, for the pull of the nucleus would gain energy by it.",
+        solution: ["It's true that the nucleus is tiny and the electrons weigh very little.", "But each electron is a wave that fills the atom. Squeeze it into less room, and the wave gets shorter.", "Shorter waves mean more energy, and you have to pay for that by pushing. So the “empty” room pushes back."],
+        sense: "In dead stars, gravity is strong enough to squeeze matter into a millionth of its room. No hand or machine can do that.",
+        because: "If the empty room cost nothing, the atom would have shrunk by itself long ago, because getting closer to the nucleus gains energy.",
       };
     },
   ],
@@ -1515,133 +1515,133 @@ const solid: Cases = {
       const [thing, place] = r.pick([["A pebble", "in a spacecraft on its way to Mars"], ["A diamond", "in a space station"], ["A hammer", "far away from every star"], ["A small rock", "between the planets"]] as const);
       return {
         question: `${thing} floats ${place}, where nothing weighs anything. How hard is it there?`,
-        right: ["Just as hard as on the Earth", "Its hardness comes from its electrons, which need room. Weight has no part in it."],
+        right: ["Just as hard as on Earth", "It's hard because of its electrons, which need room. Weight has nothing to do with it."],
         wrong: [
-          ["Softer, because no weight presses it together", "On the Earth its own weight presses it together only a tiny bit. That is not what makes it hard.", "push-from-outside"],
-          ["It would fall apart, for gravity no longer holds it", "What holds its atoms together is electric attraction, and that goes along on the trip.", "push-from-outside"],
+          ["Softer, because no weight presses it together", "On Earth its own weight presses it together only a tiny bit. That's not what makes it hard.", "push-from-outside"],
+          ["It would fall apart, because gravity no longer holds it", "What holds its atoms together is electric attraction, and that comes along on the trip.", "push-from-outside"],
         ],
-        solution: ["Ask what makes it hard: squeezing its electrons costs energy.", "That depends on ħ, on the electron's mass and charge, and on the kind of atoms.", "None of these changes on the way to space. So it is as hard as ever."],
-        sense: "Meteorites that have never been on a planet are as hard as any stone from the garden.",
-        because: "Lay a stone on its side, and its weight presses in another direction. Yet it is equally hard from every side.",
+        solution: ["Ask what makes it hard: it costs energy to squeeze its electrons.", "That depends on ħ, on the electron's mass and charge, and on what kind of atoms it has.", "None of those change on the way into space, so it's as hard as ever."],
+        sense: "Meteorites spend billions of years in space, and they're as hard as any rock in your backyard.",
+        because: "Lay a stone on its side, and its weight presses in a different direction. But it's just as hard from every side.",
       };
     },
     (r) => {
       const [gas, liquid] = r.pick([["air", "water"], ["nitrogen gas", "oil"], ["oxygen gas", "alcohol"], ["air", "syrup"]] as const);
       return {
-        question: `With a bicycle pump you can press ${gas} into half of its room. With ${liquid} you do not get anywhere. Why?`,
-        right: [`Between the molecules of ${gas} there is free room, in ${liquid} hardly any`, "In a gas you only take away empty space. In a liquid the electrons of neighbors already share little room, and every bit of it has to be paid for with energy."],
+        question: `With a bicycle pump you can squeeze ${gas} into half the space. With ${liquid} you don't get anywhere. Why?`,
+        right: [`There's free room between the molecules of ${gas}, but hardly any in ${liquid}`, "In a gas you only take away empty space. In a liquid, neighboring electrons already have little room, and taking away more of it costs energy."],
         wrong: [
-          [`The atoms of ${liquid} are harder marbles than those of ${gas}`, "The hardness is not a property of small balls. Whether something gives way depends on how much room its electrons have left.", "daily-picture"],
-          [`${capital(liquid)} is heavier, so gravity has already pressed it together as far as it goes`, "In a glass the weight presses hardly at all. The molecules sit close because they attract each other.", "push-from-outside"],
+          [`The atoms of ${liquid} are harder little marbles than the atoms of ${gas}`, "Hardness isn't a property of little balls. Whether something gives way depends on how much room its electrons have left.", "daily-picture"],
+          [`${capital(liquid)} is heavier, so gravity has already pressed it together as far as it will go`, "In a glass, its weight hardly presses at all. The molecules sit close together because they attract each other.", "push-from-outside"],
         ],
-        solution: ["Ask how much free room there is between the molecules.", `In ${gas} there is plenty, so pressing it only brings the molecules closer, and that costs little.`, `In ${liquid} the molecules already touch: their electrons are at the edge of each other's room.`, "To press further, the electrons must be squeezed, and that costs a lot."],
-        sense: "Even at the bottom of the sea, under a thousand times the pressure of air, water is only about 5 percent denser.",
-        because: "Press the gas a thousand times harder, and its molecules sit close together as well. Then it resists nearly like a liquid. So it is not the kind of stuff that matters, but the room that is left.",
+        solution: ["Ask how much free room there is between the molecules.", `In ${gas} there's plenty, so squeezing it only brings the molecules closer together, and that costs little.`, `In ${liquid} the molecules already touch: their electrons are right at the edge of each other's room.`, "To go any further you have to squeeze the electrons, and that costs a lot."],
+        sense: "Even at the bottom of the ocean, under a thousand times the pressure of the air, water is only about 5 percent denser.",
+        because: "Squeeze the gas a thousand times harder, and its molecules sit close together too. Then it resists nearly like a liquid. So what matters is how much room is left, not what kind of stuff it is.",
       };
     },
     {
-      question: "Suppose ħ were zero, and charges and masses were as they are. What would happen to atoms?",
-      right: ["They would shrink to nothing, for little room would cost no energy", "The price of little room is ħ²/(2 m a²). Without it only the pull is left, and it always gains by coming closer."],
+      question: "Suppose ħ were zero, but charges and masses stayed the same. What would happen to atoms?",
+      right: ["They'd shrink to nothing, because little room would cost no energy", "The price of little room is ħ²/(2 m a²). Without it only the pull is left, and getting closer always gains energy."],
       wrong: [
-        ["Nothing, for the charges keep the electrons away from the nucleus", "The electron and the nucleus attract. No charge keeps them apart. Only the price of little room does.", "push-from-outside"],
-        ["They would get larger and larger, since nothing would hold the electrons", "The pull holds them, and it does not contain ħ. What would be missing is the resistance against it.", "wrong-way"],
+        ["Nothing, because the charges keep the electrons away from the nucleus", "The electron and the nucleus attract each other. No charge keeps them apart, only the price of little room.", "push-from-outside"],
+        ["They'd get bigger and bigger, because nothing would hold the electrons", "The pull holds them, and there's no ħ in it. What would be missing is the resistance.", "wrong-way"],
       ],
-      solution: ["Write the energy again: ħ²/(2 m a²) − e²/a.", "With ħ = 0 the first part is gone.", "Then every step inward gains energy, and nothing stops the electron.", "In the formula a = ħ²/(m e²) the size becomes zero."],
-      sense: "So the world has a size only because ħ is not zero. In the old physics, where nobody knew ħ, solid matter was a riddle.",
-      because: "Let ħ shrink step by step in the formula for a. At a tenth of ħ the atom is a hundred times smaller, and it goes on like that without an end.",
+      solution: ["Write down the energy again: ħ²/(2 m a²) − e²/a.", "With ħ = 0, the first part is gone.", "Then every step inward gains energy, and nothing stops the electron.", "And in the formula a = ħ²/(m e²), the size becomes zero."],
+      sense: "So things have a size only because ħ isn't zero. In the old physics, before anyone knew about ħ, solid matter was a mystery.",
+      because: "Let ħ shrink step by step in the formula for a. At a tenth of ħ the atom is a hundred times smaller, and it just keeps going.",
     },
     (r) => {
       const what = r.pick(["a stone", "a piece of copper", "a planet's crust", "a wooden beam"]);
       return {
-        question: `Suppose the rule that each electron needs its own state were switched off, while everything else stayed as it is. What would become of ${what}?`,
-        right: ["It would shrink, for all electrons would crowd into the low states", "The price of little room would still be there. But without the rule many electrons could share the cheapest place."],
+        question: `Suppose you could switch off the rule that each electron needs its own state, while everything else stayed the same. What would happen to ${what}?`,
+        right: ["It would shrink, with all its electrons crowded into low states", "Little room would still have its price. But without the rule, many electrons could share the cheapest place."],
         wrong: [
-          ["Nothing, for the uncertainty principle alone keeps matter as large as it is", "It keeps a single atom from collapsing. For a big piece of matter both are needed.", "one-side"],
-          ["It would fly apart, since nothing would hold the electrons together", "The rule does not hold anything together. It keeps electrons out of each other's state, so without it they come closer.", "wrong-way"],
+          ["Nothing, because the uncertainty principle alone keeps matter this big", "It keeps a single atom from collapsing. For a big piece of matter, you need both.", "one-side"],
+          ["It would fly apart, because nothing would hold the electrons together", "The rule doesn't hold anything together. It keeps electrons out of each other's states, so without it they'd come closer.", "wrong-way"],
         ],
-        solution: ["Two things give matter its room: little room costs energy, and each electron needs its own state.", "Without the second, every electron could go down into the lowest state.", "Atoms would be smaller, and they would sink into each other. Big pieces of matter would shrink together."],
-        sense: "Helium shows what a full state does. Its two electrons fill the lowest one, and so helium atoms leave each other alone.",
-        because: "With the rule, twice as many electrons need about twice as much room. Without it, more electrons and nuclei would only bring more pull, and everything would move closer.",
+        solution: ["Two things give matter its size: little room costs energy, and each electron needs its own state.", "Without the second, every electron could drop into the lowest state.", "Atoms would be smaller and would sink into each other, and big pieces of matter would shrink."],
+        sense: "Helium shows what the rule does. Its two electrons fill the lowest wave, and that's why helium atoms leave each other alone.",
+        because: "With the rule, twice as many electrons need about twice as much room. Without it, more electrons and nuclei would only add more pull, and everything would move closer.",
       };
     },
     (r) => {
       const [heavy, z1, light, z2] = r.pick([["lead", 82, "lithium", 3], ["gold", 79, "magnesium", 12], ["uranium", 92, "sodium", 11]] as const);
       return {
-        question: `An atom of ${heavy} has ${z1} electrons, an atom of ${light} only ${z2}. Yet the two are nearly equally large. How can that be?`,
-        right: [`The ${z1} charges of the nucleus pull the inner electrons much closer`, "That makes room for the others. More electrons need more states, and a stronger pull makes every state smaller. The two nearly balance."],
+        question: `An atom of ${heavy} has ${z1} electrons, and an atom of ${light} has only ${z2}. Yet the two are nearly the same size. How can that be?`,
+        right: [`The ${z1} charges of the nucleus pull the inner electrons much closer`, "That leaves room for the others. More electrons need more states, but a stronger pull makes every state smaller, and the two nearly balance."],
         wrong: [
-          [`All ${z1} electrons sit in the same low state, so they need no more room than ${z2}`, "Then the atom would be tiny. Each electron needs a state of its own.", "one-side"],
-          [`The electrons of ${heavy} are packed as closely as marbles can be`, "Electrons are not marbles with a size. Each of them is a wave, and its room depends on the pull.", "daily-picture"],
+          [`All ${z1} electrons sit in the same low state, so they need no more room than ${z2}`, "Then the atom would be tiny. Each electron needs its own state.", "one-side"],
+          [`The electrons of ${heavy} are packed as closely as marbles can be`, "Electrons aren't marbles with a fixed size. Each one is a wave, and its room depends on the pull.", "daily-picture"],
         ],
-        solution: [`Take the first electron near a nucleus with ${z1} charges. Its room is about ${z1} times smaller than in hydrogen.`, "The next ones have to take higher states, and these reach farther out.", "The outermost ones feel only a small charge, since the inner electrons hide most of the nucleus.", `So the outside of ${heavy} looks much like the outside of a light atom.`],
+        solution: [`The first electron near a nucleus with ${z1} charges has about ${z1} times less room than in hydrogen.`, "The next ones have to take higher states, and those reach farther out.", "The outermost ones feel only a small charge, because the inner electrons hide most of the nucleus.", `So from the outside, ${heavy} looks a lot like a light atom.`],
         sense: "All atoms are between about 0.1 and 0.5 nm wide, from the lightest to the heaviest.",
-        because: "It shows in how densely they weigh. A piece of lead has about as many atoms as an equally large piece of a light metal, but each of them is much heavier.",
+        because: "It shows in how much things weigh. A piece of lead has about as many atoms as a piece of a light metal the same size, but each of them is much heavier.",
       };
     },
   ],
   3: [
     (r) => {
-      const star = r.pick(["Our Sun will one day burn out, shrink to the size of the Earth", "The small companion of the star Sirius has burnt out and is about as large as the Earth", "A white dwarf is a burnt-out star, about as heavy as the Sun and as small as the Earth"]);
+      const star = r.pick(["Our Sun will one day burn out, shrink to the size of the Earth", "The small companion of the star Sirius has burned out and is about as big as the Earth", "A white dwarf is a burned-out star, about as heavy as the Sun and as small as the Earth"]);
       return {
-        question: `${star}${star.startsWith("Our") ? ", and then shrink no more" : ". Its fire is out, and gravity presses on it enormously"}. What stops it from shrinking further?`,
-        right: ["Its electrons, which would need more energy in less room", "It is the same resistance that you feel in a table. Each electron needs its own state, and less room makes every state more expensive."],
+        question: `${star}${star.startsWith("Our") ? ", and then stop shrinking" : ". Its fire is out, and gravity is pressing on it enormously hard"}. What stops it from shrinking further?`,
+        right: ["Its electrons, which would need more energy in less room", "It's the same resistance you feel in a table. Each electron needs its own state, and less room makes every state more expensive."],
         wrong: [
-          ["Its atoms, which touch each other like marbles in a full box", "At such a pressure there are no whole atoms any more. The matter is a million times denser than a stone.", "daily-picture"],
-          ["The heat of its fire, which still pushes from the inside", "That holds up a star like the Sun as long as it burns. Here the fire is out, and even stone cold it would not shrink.", "push-from-outside"],
+          ["Its atoms, which touch each other like marbles in a full box", "At a pressure like that, there are no whole atoms anymore. The matter is about a million times denser than a stone.", "daily-picture"],
+          ["The heat of its fire, which is still pushing from the inside", "That holds up a star like the Sun as long as it burns. Here the fire is out, and even stone cold it wouldn't shrink.", "push-from-outside"],
         ],
-        solution: ["Gravity gains energy when the star shrinks.", "But the electrons get less room. Their momentum grows, and with it their energy of motion.", "At some size the price for shrinking further is as high as the gain. There the star stays.", "It is the bargain of the atom once more, with gravity in the place of the electric pull."],
-        sense: "A spoonful of such a star would weigh tons here. The electrons hold even that.",
-        because: "Such a star keeps its size for billions of years while it cools. A support that came from heat would fade with the heat, and this one does not.",
+        solution: ["Gravity gains energy when the star shrinks.", "But the electrons get less room, so their momentum grows, and so does their energy of motion.", "At some size, shrinking further would cost as much as it gains. That's where the star stays.", "It's the bargain of the atom all over again, with gravity in place of the electric pull."],
+        sense: "A spoonful of a star like that would weigh tons here on Earth, and the electrons still hold it up.",
+        because: "A star like that keeps its size for billions of years while it cools. If heat were holding it up, the support would fade along with the heat.",
       };
     },
     {
-      question: "White dwarfs are dead stars that are held up by their electrons against gravity. Take one with a little more matter than another. Which of the two is larger?",
-      right: ["The lighter one, because the heavier one is pressed together more", "More matter means more gravity. The electrons must be squeezed further before they push back hard enough."],
+      question: "White dwarfs are dead stars, held up against gravity by their electrons. Suppose one has a little more matter than another. Which of the two is bigger?",
+      right: ["The lighter one, because the heavier one is squeezed more", "More matter means more gravity, so the electrons have to be squeezed further before they push back hard enough."],
       wrong: [
-        ["The heavier one, because more matter needs more room", "So it is with stones, where gravity does not count. Here gravity does the pressing, and it grows with the matter.", "daily-picture"],
-        ["Both are equally large, because electrons cannot be squeezed at all", "They can, it only costs energy. That is just how they push back: the more they are squeezed, the harder.", "daily-picture"],
+        ["The heavier one, because more matter needs more room", "That's how it is with stones, where gravity doesn't matter. Here gravity does the squeezing, and it grows with the matter.", "daily-picture"],
+        ["Both are the same size, because electrons can't be squeezed at all", "They can be, it just costs energy. That's how they push back, and the more they're squeezed, the harder they push.", "daily-picture"],
       ],
-      solution: ["Two things meet: gravity presses, and the squeezed electrons resist.", "With more matter gravity is stronger.", "The electrons push harder only when they have less room.", "So the balance is reached at a smaller size."],
-      sense: "It has been measured: heavier white dwarfs are smaller. Above about 1.4 times the mass of the Sun the electrons lose altogether.",
-      because: "Pour matter onto such a star in your mind. Each new layer adds weight on all the layers below, and every one of them gives way a little.",
+      solution: ["Two things compete: gravity squeezes, and the electrons resist.", "With more matter, gravity is stronger.", "The electrons push harder only when they have less room.", "So the balance comes at a smaller size."],
+      sense: "This has been measured: heavier white dwarfs are smaller. Above about 1.4 times the mass of the Sun, the electrons lose altogether.",
+      because: "Imagine pouring matter onto a star like that. Each new layer presses on all the layers below it, and every one of them gives way a little.",
     },
     {
-      question: "Every other substance freezes when it gets cold enough. Helium stays liquid down to the very lowest temperatures, unless you press on it hard. Helium atoms are light and attract each other only weakly. Why does helium not freeze?",
-      right: ["A fixed place would cost more energy of motion than the weak pull gains", "A fixed place means a small room, and for a light atom that is expensive. The pull between helium atoms cannot pay for it."],
+      question: "Every other substance freezes when it gets cold enough. Helium stays liquid all the way down to the lowest temperatures, unless you squeeze it hard. Its atoms are light and attract each other only weakly. Why doesn't helium freeze?",
+      right: ["A fixed place would cost more energy than the weak pull gains", "A fixed place means little room, and for a light atom that's expensive. The pull between helium atoms can't pay for it."],
       wrong: [
-        ["Nobody has made it cold enough yet, for at the lowest temperature everything stands still", "Nothing that has a definite place stands perfectly still. Some motion is always left, and in helium it is enough to keep it liquid.", "daily-picture"],
-        ["A repelling force keeps its atoms apart", "They attract each other a little. No extra force is needed. The price of a small room is enough.", "push-from-outside"],
+        ["It hasn't been made cold enough yet, because in the end everything stands still", "Nothing with a definite place stands perfectly still. Some motion is always left, and in helium it's enough to keep it liquid.", "daily-picture"],
+        ["A repelling force keeps its atoms apart", "They actually attract each other a little. It doesn't take an extra force, because the price of little room is enough.", "push-from-outside"],
       ],
-      solution: ["To freeze means that every atom gets a place of its own and stays there.", "A place kept within Δx costs a momentum of at least ħ/(2 Δx), and so energy of motion, p²/2m.", "Helium atoms are light, so this price is high. And their pull on each other is weak, so the gain is low.", "The bargain does not pay, and the liquid is cheaper."],
-      sense: "Neon atoms are five times as heavy and attract each other more strongly. Neon freezes at 25 K, as one would expect.",
-      because: "Press on it with about 25 times the pressure of air, and helium does freeze. Then the atoms have so little room anyway that a fixed place costs hardly anything more.",
+      solution: ["Freezing means that every atom gets its own place and stays there.", "Staying within Δx costs a momentum of at least ħ/(2 Δx), and so energy of motion, p²/2m.", "Helium atoms are light, so that price is high. And they attract each other only weakly, so the gain is small.", "The bargain doesn't pay, so helium stays liquid."],
+      sense: "Neon atoms are five times as heavy and attract each other more strongly, and neon freezes at 25 K, just as you'd expect.",
+      because: "Squeeze it with about 25 times the pressure of the air, and helium does freeze. Then the atoms have so little room anyway that a fixed place costs hardly anything extra.",
     },
     (r) => {
       const [name, times, size, dense] = r.pick([["muons, which are 207 times as heavy", 207, "about 200 times", "millions of times"], ["particles 10 times as heavy", 10, "10 times", "about 1,000 times"], ["particles 100 times as heavy", 100, "100 times", "about a million times"]] as const);
       return {
-        question: `Suppose all the electrons in a stone were replaced by ${name}, with the same charge and the same rules. What would become of the stone?`,
-        right: [`It would shrink to a size ${size} smaller, and be ${dense} as dense`, `The mass stands below in a = ħ²/(m e²), so every atom is ${times} times smaller, in all three directions.`],
+        question: `Suppose you replaced all the electrons in a stone with ${name}, with the same charge and the same rules. What would happen to the stone?`,
+        right: [`It would get ${size} smaller and ${dense} as dense`, `The mass is on the bottom in a = ħ²/(m e²), so every atom is ${times} times smaller in all three directions.`],
         wrong: [
-          [`It would swell to a size ${size} larger, and be ${dense} thinner`, "A heavier particle pays less for a small room, since the price is p²/2m. So it comes closer to the nucleus, not farther out.", "wrong-way"],
-          ["Its size would stay the same, since all the charges are the same", "The pull is the same. But the price of little room contains the mass, and the size comes from both.", "one-side"],
+          [`It would get ${size} bigger and ${dense} thinner`, "A heavier particle pays less for little room, because the price is p²/2m. So it gets closer to the nucleus, not farther away.", "wrong-way"],
+          ["It would stay the same size, because all the charges are the same", "The pull is the same. But the price of little room depends on the mass, and the size comes from both.", "one-side"],
         ],
-        solution: ["The size of an atom is a bargain between the pull and the price of little room.", `The price is ħ²/(2 m a²). With ${times} times the mass it is ${times} times lower.`, `So the best size is ${times} times smaller: a = ħ²/(m e²).`, `Smaller in three directions means less room by ${times} × ${times} × ${times}, while the weight hardly changes.`],
-        sense: "Single atoms with a muon have really been made. They are so small that two nuclei can come close enough to join.",
-        because: "Shrink the picture of an ordinary atom as a whole, and the pull energy grows like 1/a and the motion like 1/(m a²). Both fit again when a and m change by opposite factors.",
+        solution: ["The size of an atom is a bargain between the pull and the price of little room.", `The price is ħ²/(2 m a²), so with ${times} times the mass it's ${times} times lower.`, `So the best size is ${times} times smaller: a = ħ²/(m e²).`, `Smaller in three directions means ${times} × ${times} × ${times} times less room, while the weight hardly changes.`],
+        sense: "Single atoms with a muon have really been made. They're so small that two nuclei can get close enough to join.",
+        because: "If you shrink an atom, the energy of the pull grows like 1/a and the energy of motion like 1/(m a²). The two stay in balance if m grows by the same factor that a shrinks.",
       };
     },
     (r) => {
-      const story = r.pick(["In a laser countless photons swing in one and the same wave, and the light may still get brighter", "A radio station puts countless photons into one and the same wave, and it can always add more", "In a microwave oven countless photons share one and the same wave between the walls, and there is always room for more"]);
+      const story = r.pick(["In a laser, countless photons share one and the same wave, and the light can still get brighter", "A radio station puts countless photons into one and the same wave, and it can always add more", "In a microwave oven, countless photons share one and the same wave between the walls, and there's always room for more"]);
       return {
-        question: `${story}. With electrons that would be impossible. What does it tell us about photons?`,
-        right: ["They do not follow the rule that each needs a state of its own", "Any number of photons may be in the same state. Electrons may not, and that is one of the two reasons why matter takes up room."],
+        question: `${story}. Electrons could never do that. What does this tell us about photons?`,
+        right: ["They don't each need their own state, the way electrons do", "Any number of photons can be in the same state. Electrons can't, and that's one of the two reasons why matter takes up room."],
         wrong: [
-          ["They are so small that a great many fit side by side", "Size is not the point. One wave is one state for each direction of the spin, and a full state takes no further electron, however small electrons may be.", "daily-picture"],
-          ["They have no charge, so there is nothing that could push them apart", "Neutrons have no charge either, and yet no two of them may share a state.", "push-from-outside"],
+          ["They're so small that a great many of them fit side by side", "Size isn't the point. One wave is one state for each direction of spin, and a full state takes no more electrons, no matter how small they are.", "daily-picture"],
+          ["They have no charge, so there's nothing to push them apart", "Neutrons have no charge either, and still no two of them can share a state.", "push-from-outside"],
         ],
-        solution: ["One wave, together with one direction of the spin, is one state.", "Each electron needs a state of its own. So a wave is full with two electrons, one for each direction of the spin.", "Here countless photons are in one and the same wave. So that rule does not hold for them."],
-        sense: "That is why a beam of light may be as bright as you like, and why nobody can build a wall out of light.",
-        because: "Make the beam a thousand times brighter, and its waves are just as long and as wide as before. So the new photons did not need any new states.",
+        solution: ["One wave, together with one direction of spin, is one state.", "Each electron needs its own state, so a wave is full with two electrons, one for each direction of spin.", "Here countless photons are in the same wave, so that rule doesn't hold for them."],
+        sense: "That's why a beam of light can be as bright as you like, and why nobody can build a wall out of light.",
+        because: "Put in a thousand times as many photons, and the wave is just as long and as wide as before. So the new ones didn't need any new states.",
       };
     },
   ],
@@ -1650,87 +1650,87 @@ const solid: Cases = {
 const ideas: Idea[] = [
   {
     id: "turning-arrows", name: "Momentum is how fast the arrows turn",
-    spot: "A free particle and its wave: the wavelength from mass and speed, the numbers k and ω, or how fast a lump and its crests move.",
+    spot: "A free particle and its wave: finding the wavelength from mass and speed, the numbers k and ω, or how fast a lump and its crests move.",
     teach: [
-      "Picture a long straight road with a clock on every fence post. All the clocks run equally fast, but each was set a little behind the one before it. Drive along, and from post to post the hands stand farther and farther back. Stop and wait beside one post, and its hand goes around as well. So there are two kinds of turning: from place to place, and from moment to moment.",
-      "A free particle is such a road. By how many radians the hands differ from one meter to the next is k, and that is the momentum: p = ħ k. By how many radians each hand turns in a second is ω, and that is the energy: E = ħ ω. One full turn along the road is one wavelength, so k = 2π/λ, and p = h/λ.",
-      "Now small numbers. If the hands go around once in 0.5 nm, they go around twice in a nanometer, and k is 2 × 6.28 = 12.6 radians. Make the particle twice as fast, and they go around once in 0.25 nm. More momentum, shorter wave.",
-      "One trap is left. If you follow a hand that points up, from post to post, you follow a crest, at the speed ω/k. But the particle is where the hands are long, in the lump, and that place moves at Δω/Δk. For an electron the lump goes at v, and a crest only at v/2.",
+      "Picture a long straight road with a clock on every fence post. All the clocks run at the same rate, but each one was set a little behind the one before it. If you drive along, the hands are farther and farther back from post to post. If you stop beside one post and wait, its hand goes around too. So there are two kinds of turning: from place to place, and from moment to moment.",
+      "A free particle is like that road. The number of radians the hands differ by from one meter to the next is k, and that's the momentum: p = ħ k. The number of radians each hand turns per second is ω, and that's the energy: E = ħ ω. One full turn along the road is one wavelength, so k = 2π/λ and p = h/λ.",
+      "Let's try small numbers. If the hands go around once in 0.5 nm, they go around twice in a nanometer, so k is 2 × 6.28 = 12.6 radians per nanometer. Make the particle twice as fast, and they go around once in 0.25 nm. More momentum, shorter wave.",
+      "There's one trap. If you follow a hand that points straight up, from post to post, you're following a crest, and that moves at ω/k. But the particle is where the hands are long, in the lump, and that place moves at Δω/Δk. For an electron the lump moves at v, and a crest at only v/2.",
     ],
     see: {
       demo: { plot: "wavegroup" },
       guess: "In this graph you can set both speeds yourself. Give the lump 2 m/s and the ripples 1 m/s, which is how it goes for an electron. Keep your eye on the crest in the middle and let the time run to 5 seconds. Will that crest be ahead of the middle of the lump or behind it, and by how far?",
-      saw: "The lump has come to 10 m, and your crest only to 5 m. It has fallen 5 m behind, and it is only a fifth as high as at the start. New crests have come up at the front. The crest told you nothing about where the particle is.",
+      saw: "The lump has reached 10 m, but your crest is only at 5 m. It has fallen 5 m behind, and it's only a fifth as high as it was at the start. New crests have appeared at the front. So the crest told you nothing about where the particle is.",
     },
     plan: [
-      "Find the momentum first: mass times speed, or √(2 m E) from an energy of motion.",
+      "First find the momentum: mass times speed, or √(2 m E) if you have the energy of motion.",
       "Turn it into a wave: λ = h/p for whole waves, k = p/ħ for radians.",
-      "From a wave back to a speed: p = h/λ, then divide by the mass.",
-      "For the speed of the thing itself divide changes, Δω/Δk. Dividing ω by k gives a crest.",
+      "To go from a wave back to a speed, use p = h/λ and divide by the mass.",
+      "For the speed of the thing itself, divide the changes, Δω/Δk. If you divide ω by k, you get a crest.",
     ],
     say: {
       ask: "What does it mean that an electron has a wavelength? Is something in it wiggling?",
-      points: ["Nothing you could touch is wiggling", "There is an arrow for every place, and the arrows turn from place to place", "The wavelength is the way for one full turn", "The faster they turn along the way, the larger the momentum"],
-      model: "Nothing in the electron wiggles. For every place there is an arrow, and it tells how likely the electron is to be found there. Along the way these arrows turn, like clocks that are each set a little behind the one before. The wavelength is the stretch in which they go around once. If they go around quickly, in a short stretch, the electron has a large momentum. That is all that λ = h/p says.",
+      points: ["Nothing you could touch is wiggling", "There's an arrow at every place, and the arrows turn from place to place", "The wavelength is the distance for one full turn", "The faster they turn as you walk along, the bigger the momentum"],
+      model: "Nothing in the electron wiggles. At every place there's an arrow that tells you how likely you are to find the electron there. As you walk along, these arrows turn, like clocks that are each set a little behind the one before. The wavelength is the distance over which they go around once. If that takes only a short distance, the electron has a lot of momentum. That's all λ = h/p says.",
     },
     step: "Momentum and energy are rates of turning",
-    before: { lesson: "the-only-mystery", what: "arrows for the ways of an electron, and one full turn for each wavelength" },
+    before: { lesson: "the-only-mystery", what: "arrows for the ways an electron can go, with one full turn for each wavelength" },
     make: turningArrows,
   },
   {
     id: "short-lump", name: "A short lump, and what becomes of it",
-    spot: "Something is known to be in a small place, and you are asked for its momentum or speed, or for where it may be later.",
+    spot: "You know something is in a small place, and you're asked about its momentum or speed, or where it might be later.",
     teach: [
-      "Lay two combs on top of each other, one with slightly finer teeth. At one spot the teeth line up. A little farther on they are out of step. The more the combs differ, the shorter the stretch where they agree. In the same way, a short lump can be built only from waves that differ a lot. And different waves are different momenta.",
-      "In numbers: two waves that differ by Δk radians in each nanometer are 1 radian apart after 1/Δk nanometers. Half the stretch takes twice the difference. For the best of all lumps the two spreads make Δx Δp = ħ/2, and nothing gets below that.",
-      "Now let time run. Put a thousand runners on one starting line. If all are nearly equally fast, they are still a bunch after an hour. If some walk and some sprint, they are strung out over many kilometers. An electron with a very sharp place is like the second crowd: its possible speeds differ widely. It is only one electron, and what gets strung out is the chance of finding it.",
-      "So the sharper the start, the vaguer the end. For heavy things all of this is there too, but you divide by the mass, and then nothing noticeable is left.",
+      "Lay two combs on top of each other, one with slightly finer teeth. At one spot the teeth line up, and a little farther on they're out of step. The more the combs differ, the shorter the stretch where they agree. In the same way, you can build a short lump only from waves that are very different, and different waves are different momenta.",
+      "In numbers, two waves that differ by Δk radians per nanometer are 1 radian apart after 1/Δk nanometers. So for half the distance, you need twice the difference. For the best possible lump, the two spreads multiply to Δx Δp = ħ/2, and nothing gets below that.",
+      "Now let time run. Put a thousand runners on one starting line. If they're all nearly equally fast, they're still in a bunch after an hour. If some walk and some sprint, they're strung out over many kilometers. An electron with a very sharp position is like the second crowd, because its possible speeds are very different. There's only one electron, though. What gets strung out is the chance of finding it.",
+      "So the sharper the start, the blurrier the end. The same is true for heavy things, but there you divide by the mass, and nothing noticeable is left.",
     ],
     see: {
       demo: { plot: "packetrun" },
-      guess: "Start a packet with a width of 0.5 and read off how wide it is at the times 3 and 6. Then do the same with a start width of 3, six times as wide. Which of the two is wider at time 3? And at time 6?",
-      saw: "At time 3 both are 3.0 wide, though one began six times narrower. At time 6 the narrow one has grown to 6.0 and the wide one only to 3.2. Below the graph you see why: the spread in speed is 1.00 for the narrow one and 0.17 for the wide one.",
+      guess: "Start a packet with a width of 0.5 and read off how wide it is at times 3 and 6. Then do the same with a starting width of 3, six times as wide. Which of the two is wider at time 3? And at time 6?",
+      saw: "At time 3 both are 3.0 wide, even though one started out six times narrower. At time 6 the narrow one has grown to 6.0, and the wide one only to 3.2. Below the graph you can see why: the spread in speed is 1.00 for the narrow one and 0.17 for the wide one.",
     },
     plan: [
-      "Write down the spread of the place, Δx, in meters.",
-      "The smallest spread of the momentum is Δp = ħ/(2 Δx). Half the place, twice this.",
-      "For a speed divide by the mass: Δv = Δp/m.",
-      "For later: the speeds carry it apart by Δv times the time. If that is much more than the start, the start no longer matters.",
+      "Write down the spread in position, Δx, in meters.",
+      "The smallest spread in momentum is Δp = ħ/(2 Δx). Cut Δx in half, and this doubles.",
+      "For a speed, divide by the mass: Δv = Δp/m.",
+      "For later, multiply Δv by the time. If that's much more than the spread at the start, the start no longer matters.",
     ],
     say: {
-      ask: "Why can nobody build an electron that sits at one exact place and stays there?",
-      points: ["An exact place needs a very short lump", "A short lump is made of very different waves", "Different waves mean different momenta, and so different speeds", "The speeds carry it apart at once"],
-      model: "To have it at an exact place, its wave must be a very short lump. Such a lump can only be made from waves that differ a lot, and each of them stands for another momentum. So the electron has no single speed but a wide range of them. A moment later that range has carried it to very different places. The sharper I make the start, the faster it spreads.",
+      ask: "Why can't anybody build an electron that sits at one exact place and stays there?",
+      points: ["An exact position takes a very short lump", "A short lump is made of very different waves", "Different waves mean different momenta, and so different speeds", "Those speeds carry it apart right away"],
+      model: "For the electron to be at an exact place, its wave has to be a very short lump. You can make a lump like that only from waves that are very different, and each of them is a different momentum. So the electron doesn't have one speed but a wide range of them, and a moment later that range has spread it over very different places. The sharper I make the start, the faster it spreads.",
     },
     step: "Where is it, then?",
-    before: { lesson: "beats", what: "how two waves of slightly different length get in and out of step" },
+    before: { lesson: "beats", what: "how two waves of slightly different lengths get in and out of step" },
     make: shortLump,
   },
   {
     id: "one-slit", name: "The fan behind a slit",
-    spot: "Waves of any kind go through one narrow opening and spread out behind it, or a grating is to tell two wavelengths apart.",
+    spot: "Waves of any kind go through one narrow opening and spread out behind it, or a grating has to tell two wavelengths apart.",
     teach: [
-      "Somebody plays music in the next room, and the door is open by a hand's width. The deep notes fill your room, wherever you stand. The sharp hiss of the cymbals you hear well only in line with the gap. The deep notes have waves of 3 meters, much longer than the gap is wide. The hiss has waves of 3 centimeters, shorter than the gap. What counts is how many waves fit across the opening.",
-      "The rule: an opening N wavelengths wide makes a fan of about one part in N to each side, θ = λ/w. Ten wavelengths wide, and on a wall 10 m away that is about 1 m to each side.",
-      "Why just there? Look in the direction in which the waves from the two edges differ by a whole wavelength. Then a point at one edge and a point in the middle differ by half a wavelength, and they cancel. So does every other point with its partner half an opening farther on. In that direction nothing is left.",
-      "So a slit costs something. As it gets narrower, the fan gets wider. On a far wall the spot is about the slit plus the fan on both sides, and below a certain width every squeeze makes it larger. For a particle this says: the place is known to w, and the sideways momentum is spread by about h/w.",
+      "Somebody is playing music in the next room, and the door is open a hand's width. The deep notes fill your room no matter where you stand, but you hear the sharp hiss of the cymbals well only when you're in line with the gap. The deep notes have waves of 3 meters, much longer than the gap is wide, and the hiss has waves of 3 centimeters, shorter than the gap. What counts is how many waves fit across the opening.",
+      "The rule is that an opening N wavelengths wide makes a fan of about one part in N to each side, θ = λ/w. If it's ten wavelengths wide, that's about 1 m to each side on a wall 10 m away.",
+      "Why right there? Look in the direction where the waves from the two edges differ by a whole wavelength. Then a point at one edge and a point in the middle differ by half a wavelength, so they cancel. So does every other point with its partner half an opening farther along. In that direction, nothing is left.",
+      "So a narrow slit has its price. As it gets narrower, the fan gets wider. On a far wall, the spot is about as wide as the slit plus the fan on both sides, and below a certain width every squeeze makes it bigger. For a particle, this means that its position is known to within w, and its sideways momentum is spread by about h/w.",
     ],
     see: {
       demo: { plot: "opening" },
-      guess: "Set the opening to 10 wavelengths and read off where the first darkness is. Then guess where it will be at 5, at 2 and at 1 wavelength, and try each of them.",
-      saw: "It is at 5.7°, and then at 11.5°, about twice as much. That is θ = λ/w. At 2 wavelengths it is at 30° and at 1 it is at 90°. For large angles the exact rule is sin θ = λ/w. At 1 wavelength there is no dark direction left in front of you, and the light goes everywhere.",
+      guess: "Set the opening to 10 wavelengths and read off where the first dark direction is. Then guess where it will be at 5, at 2 and at 1 wavelength, and try each one.",
+      saw: "At 10 wavelengths it's at 5.7°, and at 5 it's at 11.5°, about twice as much, as θ = λ/w says. At 2 wavelengths it's at 30°, and at 1 it's at 90°. For large angles, the exact rule is sin θ = λ/w. At 1 wavelength there's no dark direction left in front of you, and the light goes everywhere.",
     },
     plan: [
-      "Is it a particle? Then find its wavelength first, λ = h/(m v).",
-      "Put wavelength and slit into the same unit. The angle, in radians, is λ/w.",
-      "Multiply by the distance of the wall: that is from the middle to the first dark place.",
-      "Is the whole band asked for? Then take it twice, left and right.",
-      "Check the direction: narrower slit or longer wave, wider fan.",
+      "Is it a particle? Then first find its wavelength, λ = h/(m v).",
+      "Put the wavelength and the slit in the same unit. The angle, in radians, is λ/w.",
+      "Multiply by the distance to the wall. That takes you from the middle to the first dark line.",
+      "Does the question ask for the whole band? Then double it, left and right.",
+      "Check the direction: a narrower slit or a longer wave means a wider fan.",
     ],
     say: {
       ask: "Why can you hear someone around a corner but not see them?",
-      points: ["Sound and light are both waves and both spread behind an opening", "What counts is the wavelength compared with the opening", "Voices have waves about as long as a door is wide, so they fan out", "Light has waves thousands of times shorter than any gap in a wall, so it goes nearly straight"],
-      model: "Both are waves, and behind an opening every wave spreads out by about its wavelength divided by the width of the opening. The waves of a voice are about as long as a door is wide, so the sound fans out into the whole hall. Light has waves of half a thousandth of a millimeter. For light the door is more than a million wavelengths wide, so the fan is far too narrow to notice, and the light goes straight on.",
+      points: ["Sound and light are both waves, and both spread out behind an opening", "What counts is the wavelength compared with the opening", "Voices have waves about as long as a door is wide, so they fan out", "Light has waves thousands of times shorter than any gap in a wall, so it goes nearly straight"],
+      model: "Both are waves, and every wave spreads out behind an opening by about its wavelength divided by the width of the opening. The waves of a voice are about as long as a door is wide, so the sound fans out into the whole hallway. Light has waves of half a thousandth of a millimeter, so a door is more than a million wavelengths wide. The fan is far too narrow to notice, and the light goes straight on.",
     },
     step: "Put it to the test with a slit",
     before: { lesson: "diffraction", what: "how many small waves from one opening add up and cancel" },
@@ -1738,28 +1738,28 @@ const ideas: Idea[] = [
   },
   {
     id: "what-is-forbidden", name: "What is forbidden, and what is not", concept: true,
-    spot: "The question asks what can be known, whether somebody has to look, or whether a thing that nobody can see belongs in physics.",
+    spot: "The question is about what can be known, whether somebody has to look, or whether something nobody can see belongs in physics.",
     teach: [
-      "Compare a diary with a weather forecast. The diary may say to the minute when the rain began. There is no magic in it, for that rain is over. A forecast for next week is another matter. The uncertainty principle is a rule about forecasts. It says: nothing can be prepared so that its place and its momentum are both sharp from now on. What you write into the diary afterwards may be as exact as you like.",
-      "It is also not about clumsy hands. A finer ruler and a gentler touch help with many things. Here they do not, because a lump of waves has no sharp value of both. What is new is that the disturbance has a smallest size, and no skill gets below it.",
-      "Nor is it about people. What counts is whether something has been left with a mark: a dark grain in a film, a scratch, a changed atom. The mark does its work whether or not anybody ever reads it.",
-      "And amplitudes? Nobody can see one. But they tell how large an atom is, which colors it sends out, and at which angle a crystal throws a beam. All of that is checked. An idea may be invisible, if what follows from it is not.",
+      "Compare a diary with a weather forecast. The diary can say to the minute when the rain started. There's no magic in that, because the rain is over. A forecast for next week is a different matter, and the uncertainty principle is a rule about forecasts. It says that you can't prepare anything so that its position and its momentum are both sharp from now on. What you write in the diary afterward can be as exact as you like.",
+      "It's not about clumsy hands either. A finer ruler and a gentler touch help with many things, but not here, because a lump of waves doesn't have sharp values of both. What's new is that the disturbance has a smallest size, and no skill gets below it.",
+      "And it's not about people. What counts is whether something has been left with a mark: a dark grain in a film, a scratch, a changed atom. The mark does its work whether or not anybody ever reads it.",
+      "What about amplitudes? Nobody can see one. But they tell us how big an atom is, which colors it gives off, and at what angle a crystal throws a beam, and all of that has been checked. It's fine for an idea to be invisible, as long as what follows from it isn't.",
     ],
     see: {
       demo: { plot: "whichhole" },
-      guess: "Here a lamp at the two holes can catch electrons on their way. Nobody sits beside it. Look at the dark stripe next to the middle with the lamp off, at 0 percent. What will become of it when the lamp catches every electron?",
-      saw: "With the lamp off hardly anything arrives there, 0.01. With the lamp at 100 percent it is 1.78, and the stripes are gone. The light has left a mark that tells the holes apart. That is enough. No person is needed.",
+      guess: "Here a lamp at the two holes can catch electrons on their way through. Nobody is sitting beside it. Look at the dark stripe next to the middle with the lamp off, at 0 percent. What will happen to it when the lamp catches every electron?",
+      saw: "With the lamp off, hardly anything arrives there, 0.01. With the lamp at 100 percent it's 1.78, and the stripes are gone. The light has left a mark that tells the two holes apart, and that's enough. It doesn't take a person.",
     },
     plan: [
-      "Which time does the statement speak about, a flight that is over or what comes next?",
-      "One spread alone, or both? Only both sharp together, from now on, is forbidden.",
-      "Is something said about people who look? Ask instead for the mark that is left.",
-      "Is something invisible? Ask what follows from it, and whether that can be checked.",
+      "What time is the statement about, a flight that's over or what comes next?",
+      "Is it about one spread or both? Only having both sharp from now on is forbidden.",
+      "Does it talk about people looking? Ask instead what mark was left.",
+      "Is something invisible? Ask what follows from it, and whether you can check that.",
     ],
     say: {
-      ask: "A friend says: \"Uncertainty only means that our instruments disturb the electron too much.\" What do you answer?",
-      points: ["Better instruments do not help", "A sharp place needs a short lump, and that has no single wavelength", "So there is no pair of sharp values that the tools could spoil", "The limit is about what comes next, not about flights that are over"],
-      model: "It is true that every measurement disturbs. But that is not the heart of it. An electron at a sharp place is a short lump of waves, and a short lump has no single wavelength. So it has no single momentum that our tools could spoil. Even perfect tools cannot find what is not there. And the rule speaks only about what comes next. Of a flight that is over I may know both very well.",
+      ask: "A friend says, \"Uncertainty only means that our instruments disturb the electron too much.\" What do you answer?",
+      points: ["Better instruments don't help", "A sharp position needs a short lump, and that has no single wavelength", "So there's no pair of sharp values for the tools to spoil", "The limit is about what comes next, not about flights that are over"],
+      model: "It's true that every measurement disturbs things, but that's not the heart of it. An electron at a sharp position is a short lump of waves, and a short lump has no single wavelength. So it has no single momentum for our tools to spoil, and even perfect tools can't find what isn't there. The rule is also only about what comes next. Once a flight is over, I can know both very well.",
     },
     step: "What is forbidden, and what is not",
     before: { lesson: "the-only-mystery", what: "why a mark at one of the two slits takes the stripes away" },
@@ -1767,120 +1767,120 @@ const ideas: Idea[] = [
   },
   {
     id: "layers", name: "Layers that answer together",
-    spot: "Waves meet a crystal or something else made of equal layers, and the question is about an angle, a wavelength or the distance of the layers.",
+    spot: "Waves hit a crystal or something else made of equal layers, and you're asked about an angle, a wavelength or the distance between the layers.",
     teach: [
-      "Stand in front of a long flight of stone steps and clap once. What comes back is not a clap but a short chirp, nearly a note. Each step sends back a small echo. The next one comes a moment later, because the sound has to go one step farther and back again. With steps 30 cm deep that is 60 cm of extra way each time. Echoes that follow each other every 60 cm make a note with waves 60 cm long.",
-      "A crystal is such a staircase, made of atoms. If the extra way to the next layer is a whole number of wavelengths, all the echoes add up. If not, they cancel each other. For a wave that comes straight at the layers the extra way is 2 d. At a slant it is shorter, 2 d sin θ, with the angle θ counted from the layers. So: 2 d sin θ = n λ.",
-      "The sine is never more than 1. So the longest wave that a crystal can throw back is 2 d. A longer one finds no angle that suits it and goes through as if the crystal were clear glass. That is how a block of graphite lets only slow neutrons pass.",
-      "Watch out for a second angle. The beam meets the layers at θ and leaves them at θ on the other side. So on a screen you see it turned by 2 θ from straight ahead.",
+      "Stand in front of a long flight of stone steps and clap once. What comes back isn't a clap but a short chirp, almost a note. Each step sends back a small echo, and each one comes a moment after the last, because the sound has to go one step farther and back again. With steps 30 cm deep, that's 60 cm of extra distance each time. And echoes that follow each other every 60 cm make a note with waves 60 cm long.",
+      "A crystal is a staircase like that, made of atoms. If the extra distance to the next layer and back is a whole number of wavelengths, all the echoes add up. If not, they cancel each other. For a wave coming straight at the layers, the extra distance is 2 d. At a slant it's shorter, 2 d sin θ, where θ is measured from the layers. So we get 2 d sin θ = n λ.",
+      "The sine is never more than 1, so the longest wave a crystal can throw back is 2 d. A longer one never finds an angle that works, and it goes through as if the crystal were clear glass. That's how a block of graphite lets only slow neutrons through.",
+      "Watch out for a second angle. The beam meets the layers at θ and leaves them at θ on the other side, so on a screen you see it turned by 2 θ from straight ahead.",
     ],
     see: {
       demo: { plot: "bragg" },
-      guess: "Set 20 layers, and start with a wavelength of 1, as long as the distance between the layers. The first strong beam is at 30.0°, and there are 2 strong beams. Now halve the wavelength to 0.5. Where will the first beam be, and how many will there be? Then try a wavelength of 2.2.",
-      saw: "At 0.5 the first beam is at 14.5°, and there are 4. Half the wave needs half the sine, and twice as many fit into the longest extra way, 2 d. At 2.2 there is no beam at all. The wave is longer than 2 d.",
+      guess: "Set 20 layers, and start with a wavelength of 1, the same as the distance between the layers. The first strong beam is at 30.0°, and there are 2 strong beams. Now cut the wavelength in half, to 0.5. Where will the first beam be, and how many will there be? Then try a wavelength of 2.2.",
+      saw: "At 0.5 the first beam is at 14.5°, and there are 4 of them. Half the wavelength needs half the sine, and twice as many waves fit into the longest extra distance, 2 d. At 2.2 there's no beam at all, because the wave is longer than 2 d.",
     },
     plan: [
-      "Follow the second wave with your finger, there and back: the extra way is 2 d sin θ.",
+      "Follow the second wave with your finger, there and back. The extra distance is 2 d sin θ.",
       "Set it equal to n λ, with n = 1 for the first strong beam.",
-      "Solve for what is asked. A sine above 1 means that there is no such beam.",
-      "Is the angle counted from the layers? The turn away from straight ahead is 2 θ.",
+      "Solve for what you need. If a sine comes out above 1, there's no such beam.",
+      "Is the angle measured from the layers? The turn away from straight ahead is 2 θ.",
     ],
     say: {
-      ask: "How can you measure the distance between atoms, which is far smaller than anything a microscope with light can show?",
-      points: ["Use waves about as long as that distance, such as X-rays or neutrons", "Each layer of atoms sends back a little of the wave", "All agree only when the extra way is a whole number of waves", "From the angle of the strong beam and the wavelength you work out the distance"],
-      model: "I send waves about as long as the distance itself, X-rays or neutrons, at a crystal. Each layer of atoms throws back a little. The wave from a deeper layer has farther to go, and only at certain angles is that extra way a whole number of wavelengths. There all the layers add up to a strong beam. I measure the angle, I know the wavelength, and 2 d sin θ = λ gives me the distance of the layers.",
+      ask: "How can you measure the distance between atoms, when it's far smaller than anything an ordinary microscope can show?",
+      points: ["Use waves about as long as that distance, like X-rays or neutrons", "Each layer of atoms sends back a little of the wave", "They all agree only when the extra distance is a whole number of waves", "From the angle of the strong beam and the wavelength, you work out the distance"],
+      model: "I send waves about as long as the distance itself, X-rays or neutrons, at a crystal. Each layer of atoms throws back a little. The wave from a deeper layer has farther to go, and only at certain angles is that extra distance a whole number of wavelengths. Then all the layers add up to a strong beam. I measure the angle, I know the wavelength, and 2 d sin θ = λ gives me the distance between the layers.",
     },
     step: "Bragg's law",
-    before: { lesson: "interference", what: "when waves that have gone different ways help each other and when they cancel" },
+    before: { lesson: "interference", what: "when waves that have traveled different distances help each other and when they cancel" },
     make: layers,
   },
   {
     id: "atom-bargain", name: "The bargain that sets the size of an atom",
-    spot: "The question is about how large an atom is or how tightly it holds, or something is squeezed, or a heavier particle or a stronger pull is put in.",
+    spot: "You're asked how big an atom is or how tightly it holds on, or something gets squeezed, or you put in a heavier particle or a stronger pull.",
     teach: [
-      "Put a balloon into a net of rubber bands. The bands pull it together. The balloon pushes back, the harder the smaller it gets. At some size the two are equal, and there it stays. An atom is like that. The attraction of the charges pulls the electron in. The electron's wave is the balloon: less room means a shorter wave, more momentum and more energy of motion.",
-      "The price of little room goes as 1/a², and the gain from the pull as 1/a. In eV and nanometers the sum is 0.0381/a² − 1.44/a. At the best size, 0.053 nm, it is 13.6 − 27.2 = −13.6 eV. At half that size the gain doubles to 54.4, but the price goes up four times, to 54.4 as well. Nothing is left. At twice the size the price is only 3.4, but the gain is only 13.6, and that leaves −10.2 eV. Both ways the atom is worse off.",
-      "Where a small change of a changes nothing, there is the best size: a = ħ²/(m e²). The mass and the pull stand below. A heavier particle makes a smaller atom, and so does a stronger pull. With two charges in the nucleus the size is half and the energy four times as large, because the pull is doubled and acts at half the distance.",
-      "This way of thinking works for everything that is a wave and is held by something. Write down the price of little room, write down the gain, and look for the lowest sum.",
+      "Put a balloon in a net of rubber bands. The bands pull it together, and the smaller the balloon gets, the harder it pushes back. At some size the two are equal, and that's where it stays. An atom is like that. The attraction between the charges pulls the electron in, and the electron's wave is the balloon: less room means a shorter wave, more momentum and more energy of motion.",
+      "The price of little room goes as 1/a², and the gain from the pull as 1/a. In eV and nanometers, the total is 0.0381/a² − 1.44/a. At the best size, 0.053 nm, that's 13.6 − 27.2 = −13.6 eV. At half that size the gain doubles to 54.4, but the price goes up four times, to 54.4 as well, so nothing is left. At twice the size the price is only 3.4, but the gain is only 13.6, and that leaves −10.2 eV. Either way, the atom is worse off.",
+      "The best size is where a small change in a changes nothing: a = ħ²/(m e²). The mass and the pull are on the bottom, so a heavier particle makes a smaller atom, and so does a stronger pull. With two charges in the nucleus, the size is half and the energy is four times as big, because the pull is doubled and acts at half the distance.",
+      "This works for anything that's a wave and is held by something. Write down the price of little room, write down the gain, and look for the lowest total.",
     ],
     see: {
       demo: { plot: "atomsize" },
-      guess: "At 0.053 nm the energy of motion is 13.6 eV and the electric energy −27.2 eV. Now double the size, to 0.106 nm. What becomes of each of the two, and does the total go up or down?",
-      saw: "The energy of motion has fallen to a quarter, 3.4 eV, and the electric energy to a half, −13.6 eV. The total has gone up, from −13.6 to −10.2 eV. So stretching an atom costs energy too, not only squeezing it.",
+      guess: "At 0.053 nm the energy of motion is 13.6 eV and the electric energy is −27.2 eV. Now double the size, to 0.106 nm. What happens to each of the two, and does the total go up or down?",
+      saw: "The energy of motion has dropped to a quarter, 3.4 eV, and the electric energy to half, −13.6 eV. The total has gone up, from −13.6 to −10.2 eV. So it costs energy to stretch an atom too, not just to squeeze it.",
     },
     plan: [
-      "Write down both parts: the energy of motion with 1/a² and the pull with 1/a.",
+      "Write down both parts: the energy of motion, which goes with 1/a², and the pull, which goes with 1/a.",
       "What has changed, the mass, the pull or the size? Put the factor where it belongs.",
-      "For the best size use a = ħ²/(m e²), or find where a small change of a changes nothing.",
-      "Then both parts again at the new size, and the sum.",
-      "Check at the best size: the energy of motion is half as large as the pull, so the total is half of the pull, as in hydrogen.",
+      "For the best size, use a = ħ²/(m e²), or find where a small change in a changes nothing.",
+      "Then work out both parts at the new size and add them.",
+      "To check: at the best size the energy of motion is half as big as the pull, so the total is half of the pull, as in hydrogen.",
     ],
     say: {
-      ask: "The electron is attracted by the nucleus. Why does it not fall in?",
-      points: ["Closer means more electric energy gained", "But less room means a shorter wave and more momentum", "The price goes up four times when the gain only doubles", "So there is a size where the sum is lowest, and the atom stays there"],
-      model: "Falling closer does gain electric energy. But the electron is a wave, and in less room its wave is shorter, so it has more momentum and more energy of motion. At half the distance the gain doubles, and this price goes up four times. So below a certain size it no longer pays. At 0.053 nm the sum is lowest, and there the electron has nothing to gain by moving in or out.",
+      ask: "The nucleus attracts the electron. Why doesn't it fall in?",
+      points: ["Getting closer gains electric energy", "But less room means a shorter wave and more momentum", "The price goes up four times when the gain only doubles", "So there's a size where the total is lowest, and the atom stays there"],
+      model: "Getting closer does gain electric energy. But the electron is a wave, and with less room its wave is shorter, so it has more momentum and more energy of motion. At half the distance the gain doubles, but the price goes up four times. So below a certain size it no longer pays. The total is lowest at 0.053 nm, and there the electron has nothing to gain by moving in or out.",
     },
     step: "The size of hydrogen",
-    before: { lesson: "electric-energy", what: "why the electric energy of two charges goes as one over their distance" },
+    before: { lesson: "electric-energy", what: "why the electric energy of two charges goes as one over the distance between them" },
     make: atomBargain,
   },
   {
     id: "solid-matter", name: "Why matter takes up room", concept: true,
-    spot: "The question asks why something is hard, why it cannot be pressed together, or what holds a thing up from the inside.",
+    spot: "You're asked why something is hard, why it can't be squeezed, or what holds it up from the inside.",
     teach: [
-      "Two rules make matter solid. The first is the one from the atom: less room means shorter waves, more momentum and more energy. The second is that each electron needs a state of its own, as each visitor of a theater needs a seat. When the front row is full, the next ones have to climb to the rows behind, and every row costs more climbing.",
-      "Now make the theater smaller. Every seat gets more expensive, all at once, and someone has to pay. You pay with force times distance. So the stone pushes back. Nothing in it has to touch like marbles, and no extra force is needed.",
-      "How strong is that? Squeeze an electron from 0.10 to 0.09 nm. Its energy of motion goes up from 3.8 to 4.7 eV. Nearly 1 eV over a hundredth of a nanometer is a force of about 10⁻⁸ newton for one single atom. In a square centimeter there are about 10¹⁵ atoms side by side. Together that is more than the weight of a thousand tons.",
-      "It works far beyond stones. In a burnt-out star nothing burns any more, and gravity would crush it to a point. What holds it up is the same resistance of electrons against less room.",
+      "Two rules make matter solid. The first is the one from the atom: less room means shorter waves, more momentum and more energy. The second is that each electron needs its own state, the way each person in a theater needs a seat. When the front row is full, the next ones have to climb to the rows behind it, and every row costs more climbing.",
+      "Now make the theater smaller. Every seat gets more expensive at once, and someone has to pay. You pay with force times distance, and that's why the stone pushes back. Nothing in it has to touch like marbles, and it doesn't take any extra force.",
+      "How strong is that? Squeeze an electron from 0.10 to 0.09 nm, and its energy of motion goes up from 3.8 to 4.7 eV. Nearly 1 eV over a hundredth of a nanometer is a force of about 10⁻⁸ newtons for a single atom. A square centimeter has about 10¹⁵ atoms side by side, and together that's more than the weight of a thousand tons.",
+      "This goes far beyond stones. In a burned-out star nothing is burning anymore, and gravity would crush it to a point. What holds it up is the same resistance of electrons to being squeezed.",
     ],
     see: {
       demo: { plot: "takeone" },
-      guess: "This graph shows how much energy it takes to pull the outermost electron out of each element. It starts at lithium, number 3. Lithium has one charge more in its nucleus than helium, and still it holds that electron with only 5.4 eV, while helium needs 24.6. Now go to neon, number 10. It needs 21.6 eV. Sodium, number 11, again has one charge more. Will it hold its outermost electron more strongly or more weakly?",
-      saw: "Much more weakly, with 5.1 eV. In helium two electrons fill the first row, and in neon the second row is full as well. The next electron has to take a place farther out, where it is easy to pull away. The same drop comes after argon. Whenever a row is full, the next one must go to the row behind.",
+      guess: "This graph shows how much energy it takes to pull the outermost electron out of each element, starting at lithium, number 3. Lithium has one more charge in its nucleus than helium, but it holds that electron with only 5.4 eV, while helium needs 24.6. Now go to neon, number 10, which needs 21.6 eV. Sodium, number 11, has one more charge again. Will it hold its outermost electron more strongly or more weakly?",
+      saw: "Much more weakly, with 5.1 eV. In helium two electrons fill the first row, and in neon the second row is full too. The next electron has to go farther out, where it's easy to pull away. The same drop comes after argon. Whenever a row is full, the next electron has to go to the row behind it.",
     },
     plan: [
-      "Ask whose room gets smaller. It is nearly always the electrons'.",
+      "Ask whose room is getting smaller. It's nearly always the electrons'.",
       "Less room: shorter waves, more momentum, more energy. Who pays for it?",
-      "Is there still a free state? If not, the next electron must take a higher one.",
-      "Only then ask whether gravity or a charge matters here. In a stone, gravity does not.",
+      "Is there still a free state? If not, the next electron has to take a higher one.",
+      "Only then ask whether gravity or a charge matters here. In a stone, gravity doesn't.",
     ],
     say: {
-      ask: "An atom is nearly all empty room. Why do you not sink through your chair?",
-      points: ["The electrons weigh little, and their waves fill the whole room of the atom", "Pressing atoms together gives them less room", "That costs energy, so it pushes back", "And each electron needs its own state, so they cannot all share the cheapest place"],
-      model: "The atoms of my body and of the chair would have to push into each other. Then their electrons would have less room. Their waves would get shorter, and that means more momentum and more energy. They also cannot share the same states, for each electron needs its own. Somebody would have to supply all that energy, and my weight is far too small for it. So the chair pushes back, and I stay on top.",
+      ask: "An atom is nearly all empty space. Why don't you sink through your chair?",
+      points: ["The electrons weigh little, but their waves fill the whole atom", "Pressing atoms together gives them less room", "That costs energy, so it pushes back", "And each electron needs its own state, so they can't all share the cheapest place"],
+      model: "The atoms of my body and the chair would have to push into each other, and then their electrons would have less room. Their waves would get shorter, which means more momentum and more energy. They can't share the same states either, because each electron needs its own. Something would have to supply all that energy, and my weight is far too small for that. So the chair pushes back, and I stay on top.",
     },
     step: "Each electron needs its own room",
-    before: { lesson: "atoms", what: "how closely atoms sit in solids, liquids and gases" },
+    before: { lesson: "atoms", what: "how closely atoms are packed in solids, liquids and gases" },
     make: fromCases(solid),
   },
   {
     id: "box-steps", name: "Only certain waves fit",
-    spot: "Something is shut in a small space and has steps of energy, or light comes from a fall between two steps.",
+    spot: "Something is trapped in a small space and has steps of energy, or light comes from a drop between two steps.",
     teach: [
-      "Two children swing a long jump rope. Slowly, and it makes one big arc. Faster, and it splits into two arcs with a quiet point in the middle. Faster still, and there are three. Two and a half never work, because both ends are held. A wave between two walls is held at both ends in the same way. So 1, 2, 3 or more arcs fit, and nothing in between.",
-      "Each arc is half a wave. With n arcs in the length L the whole wave is 2 L/n long. Twice as many arcs means half the wavelength, twice the momentum and four times the energy. That is why the steps stand at 1, 4, 9 and 16. For an electron in a box of 1 nm the lowest one is 0.376 eV. In a box half as long every step is four times as high.",
-      "When the electron falls, light carries the difference away. Count in units of the lowest step. From 3 to 2 that is 9 − 4 = 5 units, from 2 to 1 it is 4 − 1 = 3 units. And 5 + 3 = 8 is the fall from 3 straight to 1. So in the light of an atom some frequencies are the sum of two others.",
-      "A step that does not last long is not quite sharp. To know a rate of turning you must watch for a while. In a short time Δt the energy stays vague by about ħ/Δt.",
+      "Two children are swinging a long jump rope. When they go slowly, it makes one big arc. Faster, and it splits into two arcs with a still point in the middle. Faster still, and there are three. Two and a half never works, because both ends are held. A wave between two walls is held at both ends in the same way, so 1, 2, 3 or more arcs fit, and nothing in between.",
+      "Each arc is half a wave, so with n arcs in the length L, the whole wave is 2 L/n long. Twice as many arcs means half the wavelength, twice the momentum and four times the energy. That's why the steps are at 1, 4, 9 and 16. For an electron in a box of 1 nm, the lowest one is 0.376 eV. In a box half as long, every step is four times as high.",
+      "When the electron drops, light carries the difference away. Count in units of the lowest step. From 3 to 2 is 9 − 4 = 5 units, and from 2 to 1 is 4 − 1 = 3 units. And 5 + 3 = 8 is the drop straight from 3 to 1. So in the light of an atom, some frequencies are the sum of two others.",
+      "A step that doesn't last long isn't quite sharp, because to know a rate of turning you have to watch it for a while. In a short time Δt, the energy stays uncertain by about ħ/Δt.",
     ],
     see: {
       demo: { plot: "well" },
-      guess: "In state 1 the wave in the box has one arc. In state 3 it has three. How many times the lowest energy will state 3 have? And state 6?",
-      saw: "State 3 has 9 times the lowest energy, and state 6 has 36 times. Twice as many arcs, four times the energy. In every state the wave is zero at both walls, and there is no setting between two whole numbers.",
+      guess: "In state 1 the wave in the box has one arc, and in state 3 it has three. How many times the lowest energy will state 3 have? And state 6?",
+      saw: "State 3 has 9 times the lowest energy, and state 6 has 36 times. Twice as many arcs means four times the energy. In every state the wave is zero at both walls, and there's no setting between two whole numbers.",
     },
     plan: [
-      "How many half-waves are in the box? That is n.",
-      "The energy is n² times the lowest one. The lowest one goes with 1/L² and with 1/m.",
-      "For light write down both steps and subtract: h f = E₂ − E₁.",
-      "Several electrons? Fill the steps from below, two on each.",
-      "Check: a smaller box gives larger steps and bluer light.",
+      "How many half-waves are in the box? That's n.",
+      "The energy is n² times the lowest one, and the lowest one goes with 1/L² and with 1/m.",
+      "For light, write down both steps and subtract: h f = E₂ − E₁.",
+      "Several electrons? Fill the steps from the bottom, two on each.",
+      "To check: a smaller box gives bigger steps and bluer light.",
     ],
     say: {
-      ask: "Why does the light of a gas have only a few colors, and not all of them?",
-      points: ["An electron in an atom is a wave in a small space", "Only certain waves fit, so only certain energies are possible", "Light carries the difference of two of these energies", "Its frequency goes with that difference, so only a few frequencies come out"],
-      model: "In an atom the electron is a wave that is held in a small space. As on a guitar string, only certain waves fit, and each of them has its own energy. There is nothing in between. When the electron falls from one of these energies to a lower one, light carries the difference away. A few energies have only a few differences. And since the frequency goes with the energy, only a few colors come out.",
+      ask: "Why does the light from a gas have only a few colors instead of all of them?",
+      points: ["An electron in an atom is a wave in a small space", "Only certain waves fit, so only certain energies are possible", "Light carries the difference between two of these energies", "The frequency goes with that difference, so only a few frequencies come out"],
+      model: "In an atom, the electron is a wave trapped in a small space. As on a guitar string, only certain waves fit, and each one has its own energy, with nothing in between. When the electron drops from one of these energies to a lower one, light carries the difference away. A few energies have only a few differences. And since the frequency goes with the energy, only a few colors come out.",
     },
     step: "Only certain energies",
-    before: { lesson: "modes", what: "why a string that is held at both ends has only certain ways to swing" },
+    before: { lesson: "modes", what: "why a string held at both ends can swing only in certain ways" },
     make: boxSteps,
   },
 ];
@@ -1892,99 +1892,99 @@ export const coach: LessonCoach = {
   questions: {
     // You make a slit narrower to aim a beam of electrons more exactly.
     "1tsp8o1": {
-      idea: "one-slit", level: 1, options: [{ mistake: "narrower-is-sharper" }, { mistake: "daily-picture", work: ["Little balls fly straight on, however wide the gap is."] }, null],
-      solution: ["Two things make up the spot: the width of the slit itself, and the fan behind it.", "Make a wide slit narrower, and the first part shrinks. At first the spot does get smaller.", "But the angle of the fan is λ/w. With half the width the fan is twice as wide.", "Below a certain width the fan is the larger part, and from there on the spot gets wider."],
-      sense: "In the language of particles: the sideways place is known better, so the sideways momentum must be known worse.",
+      idea: "one-slit", level: 1, options: [{ mistake: "narrower-is-sharper" }, { mistake: "daily-picture", work: ["Little balls fly straight on, no matter how wide the gap is."] }, null],
+      solution: ["Two things make up the spot: the width of the slit itself, and the fan behind it.", "If you start with a wide slit and make it narrower, the first part shrinks. So at first the spot does get smaller.", "But the angle of the fan is λ/w, so with half the width, the fan is twice as wide.", "Below a certain width the fan is the bigger part, and from there on the spot gets wider."],
+      sense: "For a particle, that means you know its sideways position better, so you have to know its sideways momentum less well.",
     },
     // A neutron of 1.67 × 10⁻²⁷ kg at 2000 m/s. What is its wavelength?
     "fn96mk": {
       idea: "turning-arrows", level: 2,
       typed: [
-        { value: 1.98, why: "The digits are right. But 1.98 × 10⁻¹⁰ m is 0.198 nm, because a nanometer is 10⁻⁹ m.", mistake: "power-of-ten", work: ["λ = 1.98 × 10⁻¹⁰ m", "taken as 1.98 nm"] },
-        { value: 0.0316, why: "You divided ħ by the momentum. That is the way for one radian. A whole wave is a full turn, and that goes with h.", mistake: "h-or-hbar", work: ["1.055 × 10⁻³⁴ / (3.34 × 10⁻²⁴) = 3.16 × 10⁻¹¹ m"] },
+        { value: 1.98, why: "Your digits are right. But 1.98 × 10⁻¹⁰ m is 0.198 nm, because a nanometer is 10⁻⁹ m.", mistake: "power-of-ten", work: ["λ = 1.98 × 10⁻¹⁰ m", "taken as 1.98 nm"] },
+        { value: 0.0316, why: "You divided ħ by the momentum, which gives the distance for one radian. A whole wave is a full turn, so it goes with h.", mistake: "h-or-hbar", work: ["1.055 × 10⁻³⁴ / (3.34 × 10⁻²⁴) = 3.16 × 10⁻¹¹ m"] },
         { value: 3.34, why: "Those are the digits of the momentum, 3.34 × 10⁻²⁴ kg·m/s. The wavelength is h divided by it.", mistake: "stopped-early", work: ["1.67 × 10⁻²⁷ × 2,000 = 3.34 × 10⁻²⁴"] },
-        { value: 5.04, why: "You divided the momentum by h. It is the other way around, for more momentum makes a shorter wave.", mistake: "wrong-way", work: ["3.34 × 10⁻²⁴ / (6.63 × 10⁻³⁴) = 5.04 × 10⁹"] },
+        { value: 5.04, why: "You divided the momentum by h. It's the other way around, because more momentum makes a shorter wave.", mistake: "wrong-way", work: ["3.34 × 10⁻²⁴ / (6.63 × 10⁻³⁴) = 5.04 × 10⁹"] },
       ],
-      solution: ["The wavelength goes with the momentum, so that comes first: p = m v.", "p = 1.67 × 10⁻²⁷ × 2,000 = 3.34 × 10⁻²⁴ kg·m/s.", "λ = h/p = 6.63 × 10⁻³⁴ / (3.34 × 10⁻²⁴) = 1.985 × 10⁻¹⁰ m.", "A nanometer is 10⁻⁹ m, so λ = 0.198 nm."],
-      sense: "Atoms in a solid sit 0.2 to 0.3 nm apart. So a crystal is a good grating for such neutrons.",
+      solution: ["The wavelength depends on the momentum, so that comes first: p = m v.", "p = 1.67 × 10⁻²⁷ × 2,000 = 3.34 × 10⁻²⁴ kg·m/s.", "λ = h/p = 6.63 × 10⁻³⁴ / (3.34 × 10⁻²⁴) = 1.985 × 10⁻¹⁰ m.", "A nanometer is 10⁻⁹ m, so λ = 0.198 nm."],
+      sense: "Atoms in a solid are 0.2 to 0.3 nm apart, so a crystal makes a good grating for these neutrons.",
     },
     // At noon you know very well where a free electron is.
     "1q01wke": {
       idea: "short-lump", level: 2, options: [null, { mistake: "bad-tools" }, { mistake: "daily-picture" }],
-      solution: ["A sharp place needs a short lump, and a short lump is built from very different waves.", "Different waves are different momenta, so the electron has a wide range of speeds.", "Each of these speeds carries it to another place. After an hour the range is enormous.", "With a rougher place at noon the speeds would have differed less, and the electron would have stayed closer together."],
-      sense: "Pinned to 0.1 nm, its speed is uncertain by about 600 km/s. In an hour that makes 2 million kilometers.",
+      solution: ["A sharp position needs a short lump, and a short lump is made of very different waves.", "Different waves are different momenta, so the electron has a wide range of speeds.", "Each of those speeds takes it to a different place, and after an hour the range is enormous.", "If you'd measured more roughly at noon, the range of speeds would have been smaller, and so would the range of places."],
+      sense: "If it's pinned down to 0.1 nm, its speed is uncertain by about 600 km/s. In an hour that adds up to 2 million kilometers.",
     },
     // Light of 0.0005 mm through a slit of 0.1 mm onto a wall 2000 mm away.
     "18trm5q": {
       idea: "one-slit", level: 2,
       typed: [
-        { value: 20, why: "That is the width of the whole band, from the dark line on the left to the one on the right. The question asks from the middle.", mistake: "only-half", work: ["2 × 10 = 20 mm"] },
-        { value: 0.005, why: "That is the angle, in radians. Multiply it by the 2,000 mm to the wall.", mistake: "stopped-early", work: ["0.0005 / 0.1 = 0.005"] },
-        { value: 400000, why: "You divided the slit by the wavelength. Then a wider slit would make a wider fan, and it is the other way around.", mistake: "wrong-way", work: ["0.1 / 0.0005 = 200", "200 × 2,000 = 400,000"] },
-        { value: 0.01, why: "That is in meters. The question asks for millimeters.", mistake: "power-of-ten", work: ["0.005 × 2 m = 0.01 m"] },
+        { value: 20, why: "That's the width of the whole band, from the dark line on the left to the one on the right. The question asks for the distance from the middle.", mistake: "only-half", work: ["2 × 10 = 20 mm"] },
+        { value: 0.005, why: "That's the angle, in radians. You still have to multiply it by the 2,000 mm to the wall.", mistake: "stopped-early", work: ["0.0005 / 0.1 = 0.005"] },
+        { value: 400000, why: "You divided the slit by the wavelength. That would make a wider slit give a wider fan, and it's the other way around.", mistake: "wrong-way", work: ["0.1 / 0.0005 = 200", "200 × 2,000 = 400,000"] },
+        { value: 0.01, why: "That's in meters, but the question asks for millimeters.", mistake: "power-of-ten", work: ["0.005 × 2 m = 0.01 m"] },
       ],
-      solution: ["All lengths are in mm already. The slit is 0.1 / 0.0005 = 200 wavelengths wide.", "The first dark direction is at θ = λ/w = 0.0005 / 0.1 = 0.005 radians.", "On the wall that is 0.005 × 2,000 mm = 10 mm to the side."],
-      sense: "The slit is a tenth of a millimeter wide, and the bright band behind it is 20 mm. The light has spread two hundredfold.",
+      solution: ["All the lengths are in mm already. The slit is 0.1 / 0.0005 = 200 wavelengths wide.", "The first dark direction is at θ = λ/w = 0.0005 / 0.1 = 0.005 radians.", "On the wall, that's 0.005 × 2,000 mm = 10 mm to the side."],
+      sense: "The slit is a tenth of a millimeter wide, and the bright band behind it is 20 mm, two hundred times as wide.",
     },
     // A particle passes a pinhole and is caught 100 m away. Has the principle been beaten?
     "1ctn5cy": {
       idea: "what-is-forbidden", level: 2, options: [{ mistake: "past-is-future" }, null, { mistake: "bad-tools" }],
-      solution: ["From two places and a time you get the momentum on the way, as exactly as you wish. That is allowed.", "But this number belongs to a flight that ended at the detector.", "The detector has pressed the particle into a small place. From now on its momentum is wide open.", "The principle forbids both to be sharp from now on. So nothing has been beaten."],
-      sense: "Send a second particle in the same way. You could not have foretold where it lands, and that is what the principle says.",
+      solution: ["From two places and a time, you get the momentum along the way, as exactly as you wish. That's allowed.", "But that number belongs to a flight that ended at the detector.", "The detector has caught the particle in a small place, so from now on its momentum is wide open.", "The principle forbids having both sharp from now on, so nothing has been beaten."],
+      sense: "Send a second particle through in the same way. You couldn't have predicted where it lands, and that's what the principle is about.",
     },
     // X-rays of 0.12 nm, first strong beam at 20°. How far apart are the layers?
     "1ha66nu": {
       idea: "layers", level: 2,
       typed: [
-        { value: 0.351, why: "You left out the 2. The wave goes down to the deeper layer and up again.", mistake: "only-half", work: ["0.12 / 0.342 = 0.351"] },
-        { value: 0.06, why: "You left out the angle. That would be right for a ray that comes straight down on the layers.", mistake: "one-side", work: ["0.12 / 2 = 0.06"] },
-        { value: 0.0205, why: "You multiplied by the sine. In 2 d sin θ = λ it stands beside d, so on the other side it must stand below.", mistake: "wrong-way", work: ["0.12 × 0.342 / 2 = 0.0205"] },
-        { value: 0.0821, why: "You multiplied by the 2 and by the sine. In 2 d sin θ = λ both stand beside d, so on the other side both must stand below.", mistake: "wrong-way", work: ["2 × 0.12 × 0.342 = 0.0821"] },
+        { value: 0.351, why: "You left out the 2. The wave goes down to the deeper layer and back up again.", mistake: "only-half", work: ["0.12 / 0.342 = 0.351"] },
+        { value: 0.06, why: "You left out the angle. That would be right for a ray coming straight down on the layers.", mistake: "one-side", work: ["0.12 / 2 = 0.06"] },
+        { value: 0.0205, why: "You multiplied by the sine. In 2 d sin θ = λ it multiplies d, so when you solve for d you have to divide by it.", mistake: "wrong-way", work: ["0.12 × 0.342 / 2 = 0.0205"] },
+        { value: 0.0821, why: "You multiplied by the 2 and by the sine. In 2 d sin θ = λ both multiply d, so when you solve for d you have to divide by both.", mistake: "wrong-way", work: ["2 × 0.12 × 0.342 = 0.0821"] },
       ],
-      solution: ["The wave from the second layer goes farther by 2 d sin θ, there and back.", "At the first strong beam this is one wavelength: 2 d sin θ = λ.", "Divide by 2 sin θ: d = 0.12 / (2 × 0.342) = 0.12 / 0.684 = 0.175 nm."],
-      sense: "Check it: 2 × 0.175 × 0.342 = 0.12 nm, one wavelength. And a few tenths of a nanometer is what one expects between layers of atoms.",
+      solution: ["The wave from the second layer travels 2 d sin θ farther, there and back.", "At the first strong beam that's one wavelength: 2 d sin θ = λ.", "Divide by 2 sin θ: d = 0.12 / (2 × 0.342) = 0.12 / 0.684 = 0.175 nm."],
+      sense: "To check, 2 × 0.175 × 0.342 = 0.12 nm, which is one wavelength. And a few tenths of a nanometer is what you'd expect between layers of atoms.",
     },
     // Neutrons of every speed go into a long block of graphite.
     "1sa1gsr": {
       idea: "layers", level: 2, options: [null, { mistake: "daily-picture" }, { mistake: "daily-picture" }],
-      solution: ["A layer throws a wave aside when 2 d sin θ = n λ. The sine is never more than 1.", "So the longest wave that graphite can throw aside is 2 × 0.335 = 0.67 nm.", "The block has countless grains, turned every way. For a shorter wave one of them always lies at the right angle, and the neutron is lost to the side.", "A wave longer than 0.67 nm finds no such grain and goes straight through. Long waves belong to slow neutrons."],
-      sense: "λ = h/(m v) with 0.67 nm gives about 590 m/s. Only neutrons slower than that come through.",
+      solution: ["Layers throw a wave out when 2 d sin θ = n λ, and the sine is never more than 1.", "So the longest wave that graphite can throw out is 2 × 0.335 = 0.67 nm.", "The block has countless grains, turned every which way. For a shorter wave, one of them is always at the right angle, and the neutron gets thrown out sideways.", "A wave longer than 0.67 nm never meets a grain like that, so it goes straight through. And long waves belong to slow neutrons."],
+      sense: "For 0.67 nm, λ = h/(m v) gives about 590 m/s, so only neutrons slower than that come through.",
     },
     // A helium ion: two charges and one electron. How many eV to take it away?
     "1go5msm": {
       idea: "atom-bargain", level: 2,
       typed: [
-        { value: 27.2, why: "You doubled the energy because the pull is doubled. But the electron also sits at half the distance, and that doubles it once more.", mistake: "lost-square", work: ["2 × 13.6 = 27.2"] },
-        { value: 108.8, why: "That is the gain from the pull alone. Half of it goes into the energy of motion.", mistake: "one-side", work: ["4 × 27.2 = 108.8"] },
-        { value: 13.6, why: "That is hydrogen. Here the pull is stronger, and the electron sits closer.", mistake: "one-side", work: ["one electron, so the same as hydrogen"] },
+        { value: 27.2, why: "You doubled the energy because the pull is doubled. But the electron is also at half the distance, and that doubles it again.", mistake: "lost-square", work: ["2 × 13.6 = 27.2"] },
+        { value: 108.8, why: "That's the gain from the pull alone. Half of it goes into the energy of motion.", mistake: "one-side", work: ["4 × 27.2 = 108.8"] },
+        { value: 13.6, why: "That's hydrogen. Here the pull is stronger and the electron is closer.", mistake: "one-side", work: ["one electron, so the same as hydrogen"] },
         { value: 3.4, why: "You divided by 4. But a stronger pull holds the electron more tightly, not less.", mistake: "wrong-way", work: ["13.6 / 4 = 3.4"] },
       ],
-      solution: ["Hydrogen has 13.6 eV of motion and −27.2 eV from the pull.", "At half the size the energy of motion is 4 times as large: 54.4 eV.", "The pull is twice as strong and acts at half the distance, so it gives 2 × 2 = 4 times as much: −108.8 eV.", "Together that is 54.4 − 108.8 = −54.4 eV. So 54.4 eV are needed to take the electron away."],
-      sense: "In general it goes with the square of the charge. With three charges it is 9 × 13.6 = 122 eV.",
+      solution: ["In hydrogen, the energy of motion is 13.6 eV and the pull gives −27.2 eV.", "At half the size, the energy of motion is 4 times as big: 54.4 eV.", "The pull is twice as strong and acts at half the distance, so it gives 2 × 2 = 4 times as much: −108.8 eV.", "Together that's 54.4 − 108.8 = −54.4 eV, so it takes 54.4 eV to pull the electron away."],
+      sense: "In general, it goes with the square of the charge. With three charges it's 9 × 13.6 = 122 eV.",
     },
     // Why is a stone hard?
     "1gw17v": {
       idea: "solid-matter", level: 1, options: [null, { mistake: "daily-picture" }, { mistake: "push-from-outside" }],
-      solution: ["To press a stone together you must bring its atoms closer, and then their electrons have less room.", "Less room means shorter waves, more momentum and more energy of motion.", "And they cannot all share the cheapest state, for each electron needs its own.", "You would have to supply that energy. So the stone pushes back, and that is what hard means."],
-      sense: "A stone far out in space, where nothing weighs anything, is just as hard. So gravity cannot be the reason.",
+      solution: ["To squeeze a stone you have to bring its atoms closer together, and then their electrons have less room.", "Less room means shorter waves, more momentum and more energy of motion.", "And they can't all share the cheapest state, because each electron needs its own.", "You'd have to supply that energy. So the stone pushes back, and that's what being hard means."],
+      sense: "A stone far out in space, where nothing weighs anything, is just as hard. So it can't be gravity.",
     },
     // An electron in a box 1 nm long falls from step 3 to step 2.
     "105abtz": {
       idea: "box-steps", level: 2,
       typed: [
-        { value: 3.384, why: "That is the whole energy of step 3. The electron keeps 4 units on step 2.", mistake: "step-for-jump", work: ["9 × 0.376 = 3.384"] },
+        { value: 3.384, why: "That's the whole energy of step 3. The electron keeps 4 units on step 2.", mistake: "step-for-jump", work: ["9 × 0.376 = 3.384"] },
         { value: 0.376, why: "You counted one step as one unit, or squared the difference 3 − 2. Square each number first, then subtract.", mistake: "lost-square", work: ["(3 − 2)² × 0.376 = 0.376"] },
-        { value: 1.504, why: "That is the energy of step 2, where the electron lands. The photon carries what lies between step 3 and step 2.", mistake: "step-for-jump", work: ["4 × 0.376 = 1.504"] },
-        { value: 4.888, why: "You added the two steps. The light carries only the difference.", mistake: "step-for-jump", work: ["(9 + 4) × 0.376 = 4.888"] },
+        { value: 1.504, why: "That's the energy of step 2, where the electron lands. The photon carries the difference between step 3 and step 2.", mistake: "step-for-jump", work: ["4 × 0.376 = 1.504"] },
+        { value: 4.888, why: "You added the two steps, but the light carries only the difference.", mistake: "step-for-jump", work: ["(9 + 4) × 0.376 = 4.888"] },
       ],
-      solution: ["The steps stand at 1, 4 and 9 units, and one unit is 0.376 eV.", "Step 3 has 9 units and step 2 has 4.", "The photon carries the difference, 9 − 4 = 5 units.", "5 × 0.376 = 1.88 eV."],
-      sense: "Light that we can see lies between 1.6 and 3.2 eV. This one is red.",
+      solution: ["The steps are at 1, 4 and 9 units, and one unit is 0.376 eV.", "Step 3 is at 9 units and step 2 is at 4.", "The photon carries the difference, 9 − 4 = 5 units.", "5 × 0.376 = 1.88 eV."],
+      sense: "Visible light is between 1.6 and 3.2 eV, and this is red.",
     },
     // Nobody has ever seen an amplitude. Should it be thrown out of physics?
     "1vs0si7": {
       idea: "what-is-forbidden", level: 1, options: [{ mistake: "unseen-is-unreal" }, { mistake: "bad-tools" }, null],
-      solution: ["That nobody can see a thing is no reason to drop it. Nobody has seen a field or the wind either.", "Ask what follows from it. From amplitudes follow the size of atoms, the colors of light and the angles at crystals.", "All of these can be measured, and they come out right. So the idea stays."],
-      sense: "It would be different if nothing followed from it, or if something false did.",
+      solution: ["Not being able to see something is no reason to drop it. Nobody has seen a field or the wind either.", "Ask what follows from it. Amplitudes give us the size of atoms, the colors of light and the angles of the beams from a crystal.", "All of those can be measured, and they come out right. So the idea stays."],
+      sense: "It would be different if nothing followed from it, or if what followed turned out to be wrong.",
     },
   },
 };

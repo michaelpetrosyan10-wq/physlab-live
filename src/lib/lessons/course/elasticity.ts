@@ -418,7 +418,7 @@ export const LESSON = lesson("elasticity", "Stretch and bend", "Why is a thick s
       { arrow: [[-0.2, 0], [0, 0]], tone: "purple", label: "F", side: "above" }, { arrow: [[RULER[1000][0] + 0.2, 0], [RULER[1000][0], 0]], tone: "purple", label: "F", side: "above" },
     ] }),
   work("An old friend in the ruler", ["The torques still have to balance, Y I/R = F y, but this time we use the exact 1/R.", {
-    kind: "pair", names: ["Along the ruler", "A pendulum"], alt: "Two sketches. Along the ruler: a small triangle with a right angle. Its slanted side is one step ds along the ruler, at the angle θ, and its upright side is dy. A pendulum: a ball on a string, at the angle θ to the upright line, with its path to both sides.",
+    kind: "pair", names: ["Along the ruler", "A pendulum"], alt: "Two sketches. Along the ruler: a small triangle with a right angle. Its slanted side is one step ds along the ruler, at the angle θ, and its vertical side is dy. A pendulum: a ball on a string, at the angle θ to the vertical line, with its path to both sides.",
     left: { kind: "triangle", base: 1.6, high: 1.6, labels: { base: "", high: "dy", long: "ds", angle: "θ" } },
     right: { kind: "pendulum", angle: 45, show: ["length", "angle"], labels: { length: "length", angle: "θ" } },
   }], [

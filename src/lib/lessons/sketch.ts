@@ -246,7 +246,7 @@ export interface CurvesSketch extends Common {
   area?: { from: number; to: number; on?: number; label?: string; strips?: number; /** One strip that stands out, counted from 0. */ strip?: number };
   /** Places on a curve. `drop` draws lines down and to the side, with labels at the axes. */
   marks?: { x: number; on?: number; label?: string; name?: string; drop?: [string, string] }[];
-  /** Level lines, such as a total energy. */
+  /** Horizontal lines, such as a total energy. */
   levels?: { y: number; label?: string; name?: string; tone?: Tone; from?: number; to?: number }[];
   /** Fills the ground below the first curve. */
   land?: boolean;

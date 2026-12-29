@@ -5,7 +5,7 @@ type XY = [number, number];
 /** A place, so far from another and turned by so many degrees against the clock. */
 const reach = (r: number, degrees: number, [x, y]: XY = [0, 0]): XY => [x + r * Math.cos((degrees * Math.PI) / 180), y + r * Math.sin((degrees * Math.PI) / 180)];
 const count = (n: number, from = 0) => Array.from({ length: n }, (_, i) => i + from);
-/** A level line, such as the zero line of a wave. */
+/** A horizontal line, such as the zero line of a wave. */
 const level = (y: number, from: number, to: number, name: string): Part => ({ line: [[from, y], [to, y]], tone: "quiet", weight: "thin", name });
 /** An arrow of a wave that has its middle at a place. */
 const hand = (at: XY, long: number, turn: number, tone: Tone, name: string): Part => ({ arrow: [reach(long / 2, turn + 180, at), reach(long / 2, turn, at)], tone, name });
@@ -13,8 +13,8 @@ const hand = (at: XY, long: number, turn: number, tone: Tone, name: string): Par
 /** An amplitude for every place, long in the middle, turning as one walks to the right. */
 const amplitude = (x: number, y: number, tone: Tone, name: string): Part => ({ arrow: [[x, y], reach(0.3 + 0.75 * Math.exp(-((x - 3) ** 2) / 2.4), 30 + 20 * x, [x, y])], tone, weight: "thin", name });
 
-/** Three upright lines with these heights. The one in the middle is orange. */
-const three = (heights: [number, number, number]): Of<"free"> => ({ kind: "free", shows: `Three upright lines with the heights ${heights.join(", ")}`, parts: [
+/** Three vertical lines with these heights. The one in the middle is orange. */
+const three = (heights: [number, number, number]): Of<"free"> => ({ kind: "free", shows: `Three vertical lines with the heights ${heights.join(", ")}`, parts: [
   level(0, -0.4, 2.8, "neighbors"), { line: [[0, heights[0] * 0.5], [2.4, heights[2] * 0.5]], dash: true, tone: "quiet", name: "straight" }, ...heights.flatMap((high, i): Part[] => [{ line: [[1.2 * i, 0], [1.2 * i, high * 0.5]], weight: "thick", tone: i === 1 ? "orange" : "blue", label: String(high), side: "above", name: i === 1 ? "me" : "neighbors" }]),
 ] });
 
@@ -47,7 +47,7 @@ export const LESSON = lesson("wave-function", "The wave function", "What does Sc
     "On the left, dCₙ/dt is how fast the amplitude at atom n is changing. The i is the square root of −1, and ħ (“h bar”) is Planck's constant divided by 2π. On the right are the amplitude itself and its two neighbors. So the way each amplitude changes depends only on itself and the ones right next to it.",
     "We'd like to push the atoms together now, but in this form it's hard to see what would happen. If we rearrange the right side first, it'll show us what the law really cares about."),
   work("Make the row finer", ["We'll only touch the right side, which has three terms. Once it's in its new form, we'll try it on three neighbors with ordinary heights, to get a feeling for what it says.",
-    { kind: "pair", names: ["Middle at 4", "Middle at 6"], alt: "Two pictures of three upright lines. The outer two are the neighbors, with the heights 3 and 5. A dotted line joins their tops. On the left the middle one has the height 4, and its top lies just on the dotted line. On the right it has the height 6 and sticks out above the line.", left: three([3, 4, 5]), right: three([3, 6, 5]) }], [
+    { kind: "pair", names: ["Middle at 4", "Middle at 6"], alt: "Two pictures of three vertical lines. The outer two are the neighbors, with the heights 3 and 5. A dotted line joins their tops. On the left the middle one has the height 4, and its top lies just on the dotted line. On the right it has the height 6 and sticks out above the line.", left: three([3, 4, 5]), right: three([3, 6, 5]) }], [
     ["E₀ = 2A", "We can measure energy from any zero we like, just as we can measure height from sea level or from the floor. This choice of zero is handy, because then all three terms fit into one bracket."],
     ["2A Cₙ − A Cₙ₊₁ − A Cₙ₋₁", "This is the right side with our choice put in."],
     ["−A (Cₙ₊₁ + Cₙ₋₁ − 2 Cₙ)", "All three terms contain A, so we pull out −A and look at what's left in the bracket."],

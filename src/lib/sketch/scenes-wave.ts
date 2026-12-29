@@ -281,9 +281,9 @@ export function surface(p: Of<"surface">): Scene {
   return {
     pieces, problems, points: { O, in: A, back: B, bent: C },
     words: [
-      `Light comes down from the upper left onto a level surface, ${num(i)} degrees away from the upright line.`,
+      `Light comes down from the upper left onto a level surface, ${num(i)} degrees away from the vertical line.`,
       ...(shown("back") ? ["A part goes back up to the right at the same angle."] : []),
-      ...(shown("bent") && passes ? [`The rest goes on below, ${num(r)} degrees away from the upright line${r < i ? ", so it is bent toward it" : r > i ? ", so it is bent away from it" : ""}.`] : passes ? [] : ["Nothing gets through."]),
+      ...(shown("bent") && passes ? [`The rest goes on below, ${num(r)} degrees away from the vertical line${r < i ? ", so it is bent toward it" : r > i ? ", so it is bent away from it" : ""}.`] : passes ? [] : ["Nothing gets through."]),
       ...(p.shakes ? [`${p.shakes === "level" ? "Dots on the rays: the light shakes straight out of the picture and back." : p.shakes === "plane" ? "Short double arrows across the rays: the light shakes in the picture." : "Dots mark light that shakes straight out of the picture, short double arrows light that shakes in it."}${p.shakes !== "level" && plane < 0.004 ? " On the ray that comes back there are no double arrows." : ""}`] : []),
       ...(p.crests ? [`Lines across the rays are crests. Below they are ${num(n1 / n2, 2)} times as far apart as above.`] : []),
     ],
@@ -366,7 +366,7 @@ export function slits(p: Of<"slits">): Scene {
         { line: [[0, k / 2], P], tone: "blue", name: "ways, way0" }, { line: [[0, -k / 2], P], tone: "purple", name: "ways, way1" }, { line: [[0, 0], P], ...CONSTRUCTION },
         { hang: [X * 0.62, 0], label: labels[0], side: "below", name: "away", away: 3 }, { line: [[X, 0], P], tone: "orange", weight: "thick", label: labels[1], name: "up", side: "left", free: true }, ...one("angle", { angle: [[X, 0], [0, 0], P], out: 1.5 }), { dot: P, tone: "orange", size: 1.3, name: "up" },
       ],
-      words: [`Two slits in a screen on the left, and a wall on the right. From each slit a line leads to one place on the wall, above the middle. The slanted line to it, the level line${labels[0] ? ` (${spoken(labels[0])})` : ""} and the height on the wall${labels[1] ? ` (${spoken(labels[1])})` : ""} make a right-angled triangle. The picture is not to scale${far ? "" : ""}: the slits are much closer together than drawn.`],
+      words: [`Two slits in a screen on the left, and a wall on the right. From each slit a line leads to one place on the wall, above the middle. The slanted line to it, the horizontal line${labels[0] ? ` (${spoken(labels[0])})` : ""} and the height on the wall${labels[1] ? ` (${spoken(labels[1])})` : ""} make a right-angled triangle. The picture is not to scale${far ? "" : ""}: the slits are much closer together than drawn.`],
     };
   }
   const d = 2, u = polar(1, 90 - a), last: V = [(n - 1) * d, 0];
@@ -422,7 +422,7 @@ export function layers(p: Of<"layers">): Scene {
   if (shown("gap")) pieces.push({ line: [U, D], tone: "ink", dash: true, name: "gap" }, { span: [[end + 0.35, 0], [end + 0.35, -d]], label: label("gap"), name: "gap", side: "right" });
   return {
     pieces, problems: a < 8 || a > 70 ? ["the angle must be between 8 and 70 degrees"] : [], points: { upper: U, lower: D, in: P, out: Q }, high: 340,
-    words: [`${rows} level layers of atoms, one below the other. Two rays come down from the left at ${num(a)} degrees to the layers and go up to the right at the same angle. One bounces off an atom of the first layer, the other off the atom straight below it. Lines from the upper atom square to the lower ray cut off the extra path: two equal pieces, one on the way in and one on the way out, each ${num(Math.sin(a * RAD), 2)} of the distance between two layers.`],
+    words: [`${rows} level layers of atoms, one below the other. Two rays come down from the left at ${num(a)} degrees to the layers and go up to the right at the same angle. One bounces off an atom of the first layer, the other off the atom straight below it. Lines from the upper atom at right angles to the lower ray cut off the extra path: two equal pieces, one on the way in and one on the way out, each ${num(Math.sin(a * RAD), 2)} of the distance between two layers.`],
   };
 }
 

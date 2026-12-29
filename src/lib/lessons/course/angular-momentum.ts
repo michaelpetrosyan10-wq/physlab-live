@@ -12,7 +12,7 @@ const halves = ([x, y]: Place, spins: string, name: string, step = 0.5): Part[] 
   const way = /u/i.test(s) ? 0.4 : -0.4, px = x + (i - (spins.length - 1) / 2) * step;
   return { arrow: [[px, y - way], [px, y + way]], tone: /[ud]/.test(s) ? "blue" : "orange", name };
 });
-/** A bow that shows how something turns around an upright line, seen a little from above. m = +1 turns against the clock. */
+/** A bow that shows how something turns around a vertical line, seen a little from above. m = +1 turns against the clock. */
 const turning = (m: number, x: number, up: number, r: number, tone: Tone, name: string): Part => ({ arc: [x, 0, up], r, from: m > 0 ? 200 : 340, to: m > 0 ? 335 : 205, around: UP, tip: true, tone, weight: "normal", name });
 
 /** Three stairs of m, for spins of one half, one, and three halves. */
@@ -94,7 +94,7 @@ const wheelTurned: Free = { kind: "free", shows: "A wheel from above, with one p
   { arc: [0, 0], r: 1.2, from: 100, to: 175, tip: true, tone: "purple", weight: "normal", name: "turning" },
 ] };
 
-const fromTheSide: Free = { kind: "free", shows: "An atom and light that leaves to the side", view: { turn: 22, lift: 20 }, alt: "An atom turns around its upright axis. Light leaves it exactly to the side, to the right. Across this flight there are two directions. The line x runs up and down, along the axis of the atom. The line y runs level, from the front to the back, across that axis.", parts: [
+const fromTheSide: Free = { kind: "free", shows: "An atom and light that leaves to the side", view: { turn: 22, lift: 20 }, alt: "An atom turns around its vertical axis. Light leaves it exactly to the side, to the right. Across this flight there are two directions. The line x runs up and down, along the axis of the atom. The line y runs level, from the front to the back, across that axis.", parts: [
   { line: [[0, 0, -1.7], [0, 0, 2]], dash: true, tone: "quiet", name: "axis" }, { text: "axis", at: [0, 0, 2.35], tone: "quiet", name: "axis" },
   { circle: [0, 0, 0], r: 0.5, fill: true, tone: "gold", name: "atom" }, { arc: [0, 0, 0], r: 0.95, from: 195, to: 330, around: UP, tip: true, tone: "purple", weight: "normal", name: "atom" }, { text: "m = +1", at: [-0.35, 0, -1.25], tone: "purple", name: "atom" },
   { arrow: [[0.8, 0, 0], [4.2, 0, 0]], tone: "ink", name: "light" }, { line: [[4.4, 0, 0], [6.1, 0, 0]], dash: true, tone: "quiet" }, { text: "light", at: [2.4, 0, 0.55], name: "light" },
@@ -123,7 +123,7 @@ const scattered: Free = { kind: "free", shows: "Light that comes in from below a
 ] };
 
 /** What three eyes see of a line that shakes level: its width square to their line of sight. */
-const seen: Free = { kind: "free", shows: "A shaking line and three eyes", alt: "An atom shakes along a level line. Three eyes look at it. The one straight above sees the whole line, 1. The one at the angle θ from the vertical sees it shortened, cosine θ. The one at the side looks along the line and sees nothing of it, 0.", parts: [
+const seen: Free = { kind: "free", shows: "A shaking line and three eyes", alt: "An atom shakes along a horizontal line. Three eyes look at it. The one straight above sees the whole line, 1. The one at the angle θ from the vertical sees it shortened, cosine θ. The one at the side looks along the line and sees nothing of it, 0.", parts: [
   { arrow: [[-1, 0], [1, 0]], both: true, tone: "orange", weight: "thick", name: "shaking" }, { circle: [0, 0], r: 0.24, fill: true, tone: "gold", name: "shaking" },
   ...([[90, "1"], [50, "cos θ"], [0, "0"]] as [number, string][]).flatMap(([a, label]): Part[] => {
     const half = Math.sin((a * Math.PI) / 180), far = a === 50 ? 3 : 2.3, mid = reach(far, a), ends = [1, -1].map((s) => reach(half * s, a - 90, mid));
@@ -142,8 +142,8 @@ const positronium = (parallel: boolean): Free => ({ kind: "free", shows: paralle
   ...(parallel ? [90, 210, 330] : [90, 270]).map((a): Part => ({ wave: [reach(a % 180 === 90 ? 1 : 1.45, a), reach(3.2, a)], tip: true, tone: "blue", name: "photons" })),
 ] });
 
-/** Two photons that fly apart along an upright line. A thick arrow is the ħ of each, along its flight if it is right-handed. */
-const pairs: Free = { kind: "free", shows: "Four pairs of photons", alt: "Four pairs of photons, each with one that flies up and one that flies down. A thick arrow beside each shows its ħ, counted along the upright line. Both right: up above, down below, together 0. Both left: down above, up below, together 0. Upper right and lower left: both up, together +2. Upper left and lower right: both down, together −2.", parts: ([["both\nright", 1, 1, "0", "both right"], ["both\nleft", -1, -1, "0", "both left"], ["right,\nleft", 1, -1, "+2", "one of each"], ["left,\nright", -1, 1, "−2", "one of each"]] as [string, number, number, string, string][]).flatMap(([title, upper, lower, sum, name], i): Part[] => {
+/** Two photons that fly apart along a vertical line. A thick arrow is the ħ of each, along its flight if it is right-handed. */
+const pairs: Free = { kind: "free", shows: "Four pairs of photons", alt: "Four pairs of photons, each with one that flies up and one that flies down. A thick arrow beside each shows its ħ, counted along the vertical line. Both right: up above, down below, together 0. Both left: down above, up below, together 0. Upper right and lower left: both up, together +2. Upper left and lower right: both down, together −2.", parts: ([["both\nright", 1, 1, "0", "both right"], ["both\nleft", -1, -1, "0", "both left"], ["right,\nleft", 1, -1, "+2", "one of each"], ["left,\nright", -1, 1, "−2", "one of each"]] as [string, number, number, string, string][]).flatMap(([title, upper, lower, sum, name], i): Part[] => {
   const x = 2.4 * i, tone = (hand: number): Tone => (hand > 0 ? "blue" : "orange");
   return [
     { wave: [[x, 0.2], [x, 2.4]], tip: true, tone: "quiet", name: "flight" }, { wave: [[x, -0.2], [x, -2.4]], tip: true, tone: "quiet", name: "flight" }, { dot: [x, 0], tone: "gold", size: 1.6, name: "flight" },
@@ -151,7 +151,7 @@ const pairs: Free = { kind: "free", shows: "Four pairs of photons", alt: "Four p
     { text: title, at: [x + 0.25, 3.3], name: `title of ${name}` }, { text: sum, at: [x + 0.25, -3], name },
   ];
 }) };
-/** The same two photons at first, after all directions are turned around, and after half a turn about the dotted level line. Each keeps its color. */
+/** The same two photons at first, after all directions are turned around, and after half a turn about the dotted horizontal line. Each keeps its color. */
 const linked = (move?: "inversion" | "half turn"): Free => ({ kind: "free", shows: "Two photons that fly apart", view: { turn: 0, lift: 22 }, parts: [
   ...(["blue", "orange"] as Tone[]).flatMap((tone, i): Part[] => {
     // Inversion turns the flight around and not the turning. Half a turn turns both.
@@ -160,7 +160,7 @@ const linked = (move?: "inversion" | "half turn"): Free => ({ kind: "free", show
   }),
   { dot: [0, 0, 0], tone: "gold", size: 1.6 },
 ] });
-/** With the level line about which the half turn is made. */
+/** With the horizontal line about which the half turn is made. */
 const withAxle = (sketch: Free): Free => ({ ...sketch, parts: [{ line: [[-1.6, 0, 0], [1.9, 0, 0]], dash: true, tone: "purple", name: "axle" }, ...sketch.parts] });
 
 /** What sends the light, and how the light shakes for someone who looks from the side: across the axis or along it. */
@@ -202,7 +202,7 @@ const lists: Free = { kind: "free", shows: "Three lists with four answers each",
 ] };
 
 /** The second photon shakes along 90 degrees and meets a filter at 30. */
-const bell: Free = { kind: "free", shows: "The line of the light and the line of a filter", alt: "The first filter stood at 0 degrees, a dotted level line. The second photon shakes straight up, along 90 degrees, with an arrow of length 1. The line of its own filter lies at 30 degrees. Between the two are 60 degrees. The part of the arrow along the filter is 0.5 long.", points: { O: [0, 0], light: [0, 3], foot: reach(1.5, 30), far: reach(3.6, 30) }, parts: [
+const bell: Free = { kind: "free", shows: "The line of the light and the line of a filter", alt: "The first filter stood at 0 degrees, a dotted horizontal line. The second photon shakes straight up, along 90 degrees, with an arrow of length 1. The line of its own filter lies at 30 degrees. Between the two are 60 degrees. The part of the arrow along the filter is 0.5 long.", points: { O: [0, 0], light: [0, 3], foot: reach(1.5, 30), far: reach(3.6, 30) }, parts: [
   { line: ["O", [3.6, 0]], dash: true, tone: "quiet", name: "first filter" }, { text: "first filter, 0°", at: [2.1, -0.42], tone: "quiet", name: "first filter" },
   { line: "O far", tone: "gold", name: "filter" }, { text: "filter, 30°", at: [4.3, 2.1], tone: "gold", name: "filter" }, { line: "light foot", dash: true, tone: "quiet" }, { angle: "O foot light", tone: "quiet" },
   { arrow: "O light", tone: "blue", weight: "thick", name: "light" }, { text: "light, 90°", at: [-1.15, 2.6], tone: "blue", name: "light" }, { text: "1", at: [-0.35, 1.5], tone: "blue", name: "light" },
@@ -381,7 +381,7 @@ export const LESSON = lesson("angular-momentum", "Angular momentum", "How do you
     ], "So a polarizing filter at the side can tell you whether the atom's parity changed when it let go of the light."),
   read("What the filter tells",
     "Each result has a simple picture behind it. With P = −1 we get the light of a charge going around in a circle. If you look at the circle edge-on, you see the charge moving back and forth across the axis, and its light is polarized the same way.",
-    { kind: "pair", names: ["P = −1: a charge", "P = +1: a magnet"], left: sender(false), right: sender(true), alt: "Two pictures to compare, both with a dotted upright axis. On the left an electron runs around the axis on a level circle. Below it a level arrow with two heads shows how the light shakes that goes to the side: across the axis. On the right a small level magnet turns around the axis. The arrow below it is upright: this light shakes along the axis." },
+    { kind: "pair", names: ["P = −1: a charge", "P = +1: a magnet"], left: sender(false), right: sender(true), alt: "Two pictures to compare, both with a dotted vertical axis. On the left an electron runs around the axis on a level circle. Below it a level arrow with two heads shows how the light shakes that goes to the side: across the axis. On the right a small level magnet turns around the axis. The arrow below it is upright: this light shakes along the axis." },
     "With P = +1 we get the light of a tiny rotating magnet. Now it's the magnetic field that goes back and forth across the axis. The electric field is at right angles to it, so it points along the axis, and the direction of the electric field is what we call the polarization.",
     "The first kind is much stronger. A tiny magnet in an atom is really a circulating charge, and its amplitude to send out light is smaller by about the charge's speed divided by the speed of light. In an atom that's about one hundredth, and squaring it leaves less than one part in ten thousand. So nearly all the light you see from atoms comes from jumps that change their parity."),
   read("Light that bounces off an atom",
@@ -427,13 +427,13 @@ export const LESSON = lesson("angular-momentum", "Angular momentum", "How do you
     ]),
   read("Is the middle state left?",
     "So the only chance is an atom with m = 0 along the photons' line. To see whether that works, give everything half a turn about a horizontal axis. The two photons trade places, and a right-handed photon is still right-handed after you turn it. In the drawing, the only thing that has changed is which color is on top. But photons are identical, so this is the same state as before.",
-    { kind: "pair", names: ["Both right", "After half a turn"], left: withAxle(linked()), right: withAxle(linked("half turn")), alt: "Two pictures to compare, each with a dotted level line through the middle. On the left the blue photon flies up and turns against the clock, seen from above, and the orange one flies down and turns with the clock. Both are right-handed. On the right everything has made half a turn about the dotted line. Now the orange one flies up and turns against the clock, and the blue one flies down and turns with the clock. Both are still right-handed. Without the colors the two pictures would be the same." },
+    { kind: "pair", names: ["Both right", "After half a turn"], left: withAxle(linked()), right: withAxle(linked("half turn")), alt: "Two pictures to compare, each with a dotted horizontal line through the middle. On the left the blue photon flies up and turns against the clock, seen from above, and the orange one flies down and turns with the clock. Both are right-handed. On the right everything has made half a turn about the dotted line. Now the orange one flies up and turns against the clock, and the blue one flies down and turns with the clock. Both are still right-handed. Without the colors the two pictures would be the same." },
     "Now do the same to the atom. A spin-one state with m = 0 has the amplitude cos θ to still be in the middle state after a tilt by θ, and at 180 degrees that's −1. So the half turn changes the atom's sign.",
     "The last lesson told us that a sign like that is conserved: whatever comes out of the atom has to change its sign in a half turn, too. But the pair of photons doesn't change at all. The only way for something to stay the same and also change its sign is to be zero. So the amplitude is zero, and spin one can never go to two photons."),
   read("What one more photon costs",
     "That leaves the spin-one atom with three photons, and three are harder to make. Every extra photon costs you a factor of about 137, a number that says how weakly charge is connected to light. The rest of the thousand, a factor of about 8, comes from all the ways three photons can share the energy. Working that out takes the full theory of light and electrons, which is beyond this course."),
   number("An electron at rest has an energy of 511 keV, and so has a positron. (1 keV is a thousand electronvolts.) Positronium with spin one turns into three photons. If they share the energy equally, how many keV does each get?", 340.7, "keV", "The two together have 2 × 511 keV.", "1,022 ÷ 3 = 340.7 keV. The three would then fly apart at 120 degrees from each other, though usually the shares aren't equal. With two photons, each one gets 511 keV. That's how most positrons end up in ordinary matter, including your body, and hospitals use those pairs of photons to make PET scans."),
-  read("Two linked photons",
+  read("Two entangled photons",
     "The two photons from the spin-zero atom deserve a closer look. They might both be right-handed or both be left-handed, and nothing about the atom tells us which. So their state is an equal mixture of the two possibilities. Physicists say that the photons are entangled. But is it one possibility plus the other, or one minus the other?",
     "Parity decides. An electron and a positron have opposite parity (a deeper part coming up shows why), so this atom is odd. If you invert it, its state changes sign, and the pair of photons it leaves behind has to do the same.",
     { kind: "pair", names: ["Both right", "After inversion"], left: linked(), right: linked("inversion"), alt: "Two pictures to compare. On the left the blue photon flies up and turns against the clock, seen from above, and the orange one flies down and turns with the clock. Both are right-handed. On the right everything is turned around. Now the blue one flies down and the orange one up, but each still turns the way it did. So both have become left-handed." },

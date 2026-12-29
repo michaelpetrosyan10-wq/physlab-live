@@ -1,7 +1,7 @@
 import type { Part, Sketch } from "../sketch";
 import { ask, graph, lesson, number, point, read, work } from "../write";
 
-/** Layers of air, seen from the side as upright lines. `shift` says how far the layer that belongs at x has been moved to the right. */
+/** Layers of air, seen from the side as vertical lines. `shift` says how far the layer that belongs at x has been moved to the right. */
 const air = (places: number[], [low, high]: [number, number], shift: (x: number) => number, name: string): Part[] =>
   places.map((x) => ({ line: [[x + shift(x), low], [x + shift(x), high]], tone: "blue", name }));
 const upTo = (count: number) => Array.from({ length: count }, (_, i) => i);
@@ -227,7 +227,7 @@ export const LESSON = lesson("sound", "Sound", "What travels when you speak?", "
     "When you talk to a friend across the room, something gets from you to them, and it isn't the air from your mouth. In ordinary speech the air moves back and forth by much less than the width of a hair. So what makes the trip?",
     "A loudspeaker shows it most clearly. When its cone jumps forward, it squeezes the air right in front of it. Squeezed air pushes harder than normal air, like the air in a tire, so it shoves the next layer forward. In doing that it spreads out again and goes back to normal, but now the next layer is the squeezed one. That layer shoves the one after it, and so on across the room. What travels is the squeeze.",
     PASSING,
-    "The drawing shows three moments, one below the other, with each upright line standing for a layer of air. Follow the orange layer. It takes one small step to the right as the squeeze goes by, and then it stays put while the squeeze keeps going.",
+    "The drawing shows three moments, one below the other, with each vertical line standing for a layer of air. Follow the orange layer. It takes one small step to the right as the squeeze goes by, and then it stays put while the squeeze keeps going.",
     "Sound covers about 340 meters every second. By the end of this lesson we'll be able to calculate that number without ever timing a sound, just from how air pushes and how much it weighs."),
   read("What all waves share",
     "Physics is full of waves. There are waves on water, on guitar strings, in the ground during an earthquake, and in light. What's doing the waving is different each time, and so is the direction it moves in.",

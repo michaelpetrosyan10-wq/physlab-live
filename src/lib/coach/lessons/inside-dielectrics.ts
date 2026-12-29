@@ -5,164 +5,164 @@ import { capital, num, PEOPLE, round } from "../write";
 
 const mistakes: Mistake[] = [
   {
-    id: "grows-evenly", habit: "scaling", name: "Let it grow evenly",
-    thinking: "Twice as much of one thing, twice or half as much of the other. That is how most things in daily life go together, so it is the first guess. But here something counts more than once, or not at all.",
+    id: "grows-evenly", habit: "scaling", name: "Expected everything to grow evenly",
+    thinking: "In daily life, twice as much of one thing usually means twice or half as much of the other, so it's natural to try that first. But here something counts more than once, or it doesn't count at all.",
     why: [
-      "Take a dipole that is twice as strong. The field turns it twice as easily, so there is twice the order. And each molecule in line then gives twice as much. Two effects, each a factor of 2: together 4.",
-      "The spring in an atom is the same kind of trap. Swinging twice as fast takes a spring four times as stiff, not twice. You can hear it: to raise a guitar string by one octave, you must pull it four times as hard.",
+      "Say a dipole is twice as strong. The field gets twice the grip on it, so there's twice the order, and each molecule that lines up also contributes twice as much. That's two factors of 2, so the effect is 4 times as large.",
+      "The spring in an atom works the same way. To swing twice as fast it has to be four times as stiff, not twice. Guitar strings do this too: to raise one by an octave, you'd need four times the tension.",
     ],
-    fix: "Find the power in the rule before you change anything: ω₀² below the line, p² above it, R³ for the field of a dipole.",
-    always: "Ask which power it goes with before you double anything.",
+    fix: "Before you change anything, find the power in the formula: ω₀² in the bottom, p² in the top, R³ for the field of a dipole.",
+    always: "Before you double anything, check which power it comes in with.",
   },
   {
-    id: "upside-down", habit: "sums", name: "Put it the wrong way around",
-    thinking: "You had the right pieces, but one of them went in the wrong way around: multiplied where the physics divides, or more where it should be less. A rule that is remembered and not pictured turns over easily.",
+    id: "upside-down", habit: "sums", name: "Turned the formula upside down",
+    thinking: "You had the right pieces, but one of them ended up on the wrong side: multiplied where it should divide, or more where it should be less. That happens easily when you remember a formula without a picture of what it says.",
     why: [
-      "Take an extreme. Make the heat a thousand times larger. The molecules tumble wildly, and hardly any order can be left. If your way gives a thousand times more order, it is turned over.",
-      "Or make the spring in the atom extremely stiff. Then the electron can hardly move, and the atom cannot answer. More stiffness must mean less response.",
+      "Try an extreme case. Make it a thousand times hotter. The molecules tumble wildly, so there should be hardly any order left. If your formula gives a thousand times more order, it's upside down.",
+      "Or make the spring in the atom extremely stiff. Then the electron can hardly move, and the atom can't respond much. So more stiffness has to mean less response.",
     ],
-    fix: "Say in words what must become larger and what smaller, and only then put in the numbers.",
+    fix: "Before you put in numbers, say in words what should get bigger and what should get smaller.",
     always: "Make one number huge and see if the answer moves the right way.",
   },
   {
-    id: "heat-loosens", habit: "everyday", name: "Heat makes it answer more easily",
-    thinking: "Warm things are softer and livelier. Butter gets soft, honey runs, molecules move more freely. So it seems that something warm should also answer a field more willingly.",
+    id: "heat-loosens", habit: "everyday", name: "Thought heat makes it respond more",
+    thinking: "Warm things do seem softer and livelier. Butter melts, honey runs, and molecules move around more. So it makes sense to expect that something warm would also respond to a field more willingly.",
     why: [
-      "Put a few compass needles on a tray and shake it. The harder you shake, the less they point north. The shaking does make them move, but not in line. Heat is this shaking.",
-      "Stretching is not helped by heat either. Warm a gas of molecules without dipoles in a closed box, and its κ does not change at all. The springs of the electrons are as stiff as before.",
+      "Put a few compass needles on a tray and shake it. The harder you shake, the less they point north. The shaking makes them move, all right, but not into line. Heat is that shaking.",
+      "Heat doesn't help with stretching either. If you warm a gas of nonpolar molecules in a closed box, its κ doesn't change at all, because the springs on the electrons are as stiff as before.",
     ],
-    fix: "Heat spoils order. Ask what is being put in order here, and let more heat mean less of it.",
-    always: "Heat is shaking, and shaking spoils order.",
+    fix: "Heat destroys order. Ask what is being lined up here, and expect less of it when it's hotter.",
+    always: "Heat is shaking, and shaking destroys order.",
   },
   {
     id: "one-rule-for-both", habit: "part", name: "Used one rule for both parts",
-    thinking: "κ − 1 is given as one number, so you treated it as one thing. But two things are in it: the stretching of the electrons, and the turning of whole molecules. Only one of them follows the rule that you used.",
+    thinking: "κ − 1 comes as a single number, so it's natural to treat it as a single thing. But it has two parts, the stretching of the electrons and the turning of whole molecules, and heat only affects how well the molecules line up.",
     why: [
-      "Think of a bill with a fixed fee of 5 and a charge of 1 for each hour. After 10 hours it is 15. Is it 30 after 20 hours? No, it is 25. Only the part with the hours has doubled.",
-      "In the same way heat halves the turning when the kelvins double, but leaves the stretching as it was. The sum of the two does not fall to half.",
+      "Think of a bill with a fixed fee of 5 plus 1 for every hour. After 10 hours it's 15, but after 20 hours it's 25, not 30, because only the part that depends on the hours has doubled.",
+      "It's the same here. If you double the temperature in a closed box, the turning drops to half but the stretching stays where it was, so the total doesn't drop to half.",
     ],
-    fix: "Write κ − 1 as stretching plus turning. Change each part by its own rule, and add again.",
+    fix: "Write κ − 1 as stretching plus turning, change each part by its own rule, and add them again.",
     always: "First split κ − 1 into stretching and turning.",
   },
   {
-    id: "all-in-line", habit: "picture", name: "Saw all molecules stand in line",
-    thinking: "A compass needle swings into line with the field and stays there. The picture in the book shows neat rows of arrows. So it seems that dipoles in a field, above all strong ones, would also stand in line like that.",
+    id: "all-in-line", habit: "picture", name: "Pictured all the molecules lined up",
+    thinking: "A compass needle swings into line with the field and stays there, and drawings of dipoles often show neat rows of arrows. So it's easy to imagine that molecules in a field, especially strong dipoles, line up just as neatly.",
     why: [
-      "A compass needle weighs a gram, and the bumps of single molecules do nothing to it. A water molecule is itself one of the crowd. Even in a field of 100,000 volts per meter it could gain only a 7,000th part of what each bump gives it.",
-      "So for every 7,000 molecules that point some way without a field there is now one more along it and one less against it. If all did stand in line, even thin steam would have a κ above that of liquid water.",
+      "A compass needle is so heavy that bumps from single molecules do nothing to it, but a water molecule is one of the crowd. Even in a field of 100,000 volts per meter, lining up gains it only 1/7,000 of the energy of a typical bump.",
+      "So for every 7,000 molecules that would point some way without a field, there's now one extra along the field and one missing against it. If they all did line up, even thin steam would have a higher κ than liquid water.",
     ],
-    fix: "Compare p E with k T. Only when p E is much larger do the molecules stand in line.",
-    always: "Field against heat: compare p E with k T before you draw the arrows.",
+    fix: "Compare p E with k T. The molecules only line up well when p E is much larger.",
+    always: "Compare p E with k T before you draw the arrows.",
   },
   {
-    id: "neighbors-forgotten", habit: "limits", name: "Counted the neighbors too little",
-    thinking: "In a gas the neighbors may be forgotten, and then everything is short and easy. So you left them out here too, or you added their first help and stopped there. It feels complete, because nothing in the formula looks missing.",
+    id: "neighbors-forgotten", habit: "limits", name: "Left out some of the neighbors' help",
+    thinking: "In a gas you can ignore the neighbors, and everything stays short and easy. So you left them out here too, or you added their first bit of help and stopped. It feels complete, because nothing in the formula looks missing.",
     why: [
-      "In a gas the neighbors are ten molecules away, and their fields have faded. In a liquid they touch. Liquid argon shows it: without the neighbors you would get κ = 1.43, and it is measured to be 1.51.",
-      "And their help does not end after one round. The neighbors polarize a molecule a bit more, it does the same to them, and so on. With a half given back each time, 1 + ½ + ¼ + ⅛ and so on makes 2, not 1½.",
+      "In a gas the neighbors are about ten molecules away, so their fields have faded. In a liquid they touch, and you can see the difference in liquid argon. Without the neighbors you'd predict κ = 1.43, but it's measured to be 1.51.",
+      "And their help doesn't stop after one round. The neighbors polarize a molecule a bit more, it does the same to them, and so on. If half comes back each time, 1 + ½ + ¼ + ⅛ and so on adds up to 2, not 1½.",
     ],
-    fix: "In dense matter divide by 1 − N α / 3. That adds up all the rounds at once.",
-    always: "Gas: 1 + N α. Dense: divide N α by 1 − N α / 3 first.",
+    fix: "In dense matter, divide by 1 − N α / 3. That adds up all the echoes at once.",
+    always: "For a gas, κ − 1 is N α. In dense matter, divide that by 1 − N α / 3.",
   },
   {
     id: "wrong-hole", habit: "names", name: "Mixed up the shapes of the hole",
-    thinking: "There are three holes with three answers: nothing added, a third of P/ε₀ added, all of it added. You knew that something is added, and took the piece that belongs to another shape.",
+    thinking: "There are three holes and three answers: nothing added, a third of P/ε₀ added, or all of it added. They're easy to mix up, and you took the one that belongs to a different shape.",
     why: [
-      "The rule can be seen in a drawing. Charge lies only on walls that P runs into head on. In a slot along P these are its two tiny ends, far from the middle, and they do nothing there. In a flat slit across P they are two wide faces close together, and they work like the plates of a capacitor.",
-      "A round hole has walls of every slant. It lies between the two, and its share is one third.",
+      "A drawing shows you which is which. Charge only appears on walls that P runs into. In a slot along P, those are the two tiny ends, too small and far away to matter. In a flat slit across P, they're two wide faces close together, just like the plates of a capacitor.",
+      "A round hole has walls at every angle, so it comes out in between, and its share is one third.",
     ],
-    fix: "Draw the arrows of P and look at which walls they run into. Wide and close means much, tiny and far means nothing.",
-    always: "Slot nothing, round hole a third, slit all of P/ε₀.",
+    fix: "Draw the arrows of P and see which walls they run into. Wide and close walls add a lot, tiny and distant ones add nothing.",
+    always: "A slot adds nothing, a round hole a third, a slit all of P/ε₀.",
   },
   {
     id: "short-rule-too-far", habit: "limits", name: "Trusted a short rule too far",
-    thinking: "The short rules came out of a long calculation, and they work so well: y / 3, 1 − 1/y, or 1 + x for e^x. It is easy to forget that each of them assumed something at the start, a very weak field or a very strong one.",
+    thinking: "The short rules work so well: y / 3, 1 − 1/y, or 1 + x for e^x. It's easy to forget that each of them assumed something at the start, like a very weak field or a very strong one.",
     why: [
-      "Try y = 6, with p E six times as large as k T. The short rule gives 6 / 3 = 2, twice as much as perfect order. But no arrow can point more along the field than fully along it.",
-      "The curve in the lesson shows why. It begins as a straight line, and then it bends and creeps up to 1. The short rule is only that first straight piece.",
+      "Try y = 6, where p E is six times as large as k T. The short rule for weak fields gives 6 / 3 = 2, which is twice perfect order. But a molecule can't point more along the field than completely along it.",
+      "The curve in the lesson shows why. It starts out as a straight line, but then it bends over and creeps up to 1. The rule y / 3 is only that first straight piece.",
     ],
-    fix: "Look at y = p E / (k T) first. Far below 1 take y / 3. Far above 1 take 1 − 1/y. Between them use the whole formula.",
-    always: "Work out y first. y / 3 is only for small y.",
+    fix: "Find y = p E / (k T) first. If it's far below 1, use y / 3. If it's far above 1, use 1 − 1/y. In between, use the whole formula.",
+    always: "Work out y first, because y / 3 only works when y is small.",
   },
   {
-    id: "celsius", habit: "units", name: "Counted the heat in °C",
-    thinking: "From 20 °C to 40 °C is twice as many degrees, so it feels like twice as much heat. All thermometers at home count like this.",
+    id: "celsius", habit: "units", name: "Used °C where it needs kelvin",
+    thinking: "40 °C is twice as many degrees as 20 °C, so it feels like twice as much heat. The thermometer at home counts that way too, so this is a very natural thing to do.",
     why: [
-      "The zero of the Celsius scale is only the point where water freezes. The molecules of ice still shake a lot there. The shaking stops counting down only at −273 °C, and k T has to start from there.",
-      "Try it with 0 °C. Dividing by the temperature would make the order endless at the freezing point of water. Nothing of the kind is seen.",
+      "Zero on the Celsius scale is just the point where water freezes, and the molecules in ice are still shaking a lot. You'd have to go all the way down to −273 °C to run out of heat, so that's where k T has to start counting.",
+      "Try it with 0 °C. If you divided by that, the order would become infinite right where water freezes, and nothing like that happens.",
     ],
-    fix: "Add 273 to every temperature in °C before it goes into k T. For the distance from a critical temperature, take the difference of the two.",
-    always: "Kelvin first: add 273.",
+    fix: "Add 273 to every temperature in °C before it goes into k T. For the distance from a critical temperature, just subtract the two temperatures.",
+    always: "For k T, go to kelvin first: add 273.",
   },
   {
     id: "familiar-cause", habit: "cause", name: "Took the first cause that came to mind",
-    thinking: "You looked for something that you know and that goes along with this, and there is one: ice is lighter than water, rubbing makes heat, heat changes how stiff things are, things can be charged beforehand, much effect needs much charge. It fits well enough to feel like an answer.",
+    thinking: "You looked for something familiar that goes along with this, and there usually is something: ice is lighter than water, rubbing makes heat, things can be charged in advance. It fits well enough to feel like the answer.",
     why: [
-      "A cause must also be large enough. Ice has 8 percent fewer molecules than water. That can lower κ by some percent, but not from 80 to 3.",
-      "And it must explain what you see each time. If a lighter had a store of charge, it would work once. If rubbing made the spark, you would not hear one short click.",
+      "A cause also has to be big enough. Ice has 8 percent fewer molecules than water in the same space. That can lower κ by a few percent, but it can't take it from 80 to 3.",
+      "And it has to work every time. If a lighter had charge stored inside, it would only work once. And if rubbing made the spark, you wouldn't hear one sharp click.",
     ],
-    fix: "Put your cause to the test: is it big enough, and would it work again and again in the same way?",
-    always: "Ask of every cause: is it large enough, and does it fit every time?",
+    fix: "Test your cause: is it big enough, and would it work the same way again and again?",
+    always: "For any cause, ask if it's big enough and if it works every time.",
   },
   {
-    id: "time-forgotten", habit: "change", name: "Forgot that answering takes time",
-    thinking: "κ looks like a fixed number of a material, and a dipole like a fixed part of a molecule. So if the answer is weak, the dipole must be gone. Or if it is strong in a steady field, it must be strong for light as well.",
+    id: "time-forgotten", habit: "change", name: "Forgot that responding takes time",
+    thinking: "κ looks like a fixed number for a material, and a dipole is a fixed part of a molecule. So if the response is weak, it seems the dipole must be gone, and if it's strong in a steady field, it should be strong for light too.",
     why: [
-      "Follow a finger with your eyes as it moves slowly from side to side. That is easy. Now let it go faster and faster. In the end your eyes stand still, though nothing is wrong with them. They are only too slow.",
-      "A molecule that has to turn over among its neighbors is slow, too. An electron is thousands of times lighter and keeps up even with light. So the same water has 80 for a slow field and 1.8 for light.",
+      "Move a finger slowly from side to side and follow it with your eyes. That's easy. Now move it faster and faster, and at some point your eyes give up. There's nothing wrong with them, they're just too slow.",
+      "A molecule that has to turn around among its neighbors is slow too. An electron is thousands of times lighter and keeps up even with light. That's how the same water can have a κ of 80 in a slow field and 1.8 in light.",
     ],
-    fix: "For every question about κ, ask how fast the field flips, and which parts are light and free enough to follow.",
-    always: "Ask how fast the field flips, and who can still follow.",
+    fix: "Whenever you see κ, ask how fast the field flips and which parts are light and free enough to follow.",
+    always: "Ask how fast the field flips and what can still keep up.",
   },
   {
-    id: "steady-part", habit: "change", name: "Took one steady thing for all",
-    thinking: "One thing here does stay the same: the number of molecules, their springs, or the answer when the heat changes. You noticed that, and it is right. From there it is a short step to say that nothing changes at all, or that nothing is there at all.",
+    id: "steady-part", habit: "change", name: "Took one steady thing for everything",
+    thinking: "You noticed that something here stays the same, like the number of molecules, their springs, or the response when it gets warmer. That's a good observation. But it's a short step from there to thinking that nothing changes at all, or that there's nothing there.",
     why: [
-      "A baker sells 50 loaves every day. The sales are steady, but they are not zero. And if the baker doubles the price and still sells 50, the loaves stay the same and the money in the till does not. How much there is, what changes, and what does not are separate questions.",
-      "It is the same with atoms. A gas whose κ does not care about heat still answers a field, or its κ would be 1 exactly, and no gas has that. And as many atoms as before can still answer more or less than before.",
+      "A baker who sells 50 loaves every day has steady sales, but they aren't zero. And if the baker doubles the price and still sells 50, the number of loaves stays the same while the money doubles. How much there is and what changes are separate questions.",
+      "It's the same with atoms. A gas whose κ ignores heat still responds to a field. If it didn't, its κ would be exactly 1, and no gas has that. And the same number of atoms can still respond more or less than before.",
     ],
-    fix: "Make a short list: what is there, what stays the same, what has changed. Only the last item decides whether the result changes.",
-    always: "Steady is not zero, and one steady thing is not all.",
+    fix: "Make a short list of what's there, what stays the same and what changes. Then follow the thing that changes through to the result.",
+    always: "Steady doesn't mean zero, and one steady thing doesn't make everything steady.",
   },
   {
     id: "forgot-the-one", habit: "names", name: "Lost the 1 of empty space",
-    thinking: "The formulas are about κ − 1, what the material adds. The question was about κ, or the other way around. The two numbers stand close together in the text, and for a liquid with a large κ it hardly matters.",
+    thinking: "The formulas give κ − 1, which is what the material adds, but sometimes the question is about κ. The two always show up together, and for a liquid with a big κ they're nearly the same, so they're easy to swap.",
     why: [
-      "For a gas it matters a lot. κ is 1.0005, and κ − 1 is 0.0005. One is two thousand times the other.",
-      "Ask what an empty box would have. It has κ = 1, because empty plates also hold charge, and κ − 1 = 0, because nothing is there to answer. If your answer for an empty box is wrong, the 1 is missing or stands there twice.",
+      "For a gas it matters a lot. If κ is 1.0005, then κ − 1 is 0.0005, and one is two thousand times the other.",
+      "Think about an empty box. Its κ is 1, because even empty plates hold some charge, and its κ − 1 is 0, because there's nothing in it to respond. If your method gets the empty box wrong, the 1 is missing or it's in there twice.",
     ],
-    fix: "Write \"κ − 1 =\" in front of every line that comes from N α. Add the 1 only at the end, if κ is asked.",
-    always: "Is it κ or κ − 1? Test it with an empty box.",
+    fix: "Write \"κ − 1 =\" in front of every line that comes from N α, and only add the 1 at the end if the question asks for κ.",
+    always: "Is it κ or κ − 1? Test it on an empty box.",
   },
   {
-    id: "arrows-as-numbers", habit: "adding", name: "Added arrows like plain numbers",
-    thinking: "You put the parts together as sizes. Each half of the molecule is a dipole, so the whole must be one, too. Or plus and minus are equal in amount, so nothing can be left. For things without a direction that would be right.",
+    id: "arrows-as-numbers", habit: "adding", name: "Forgot that arrows have directions",
+    thinking: "You looked at the size of the parts. If each half of the molecule is a dipole, the whole thing should be one too, or if plus and minus are equal in amount, there should be nothing left. For things without a direction, that would be right.",
     why: [
-      "Two children pull a cart with equal ropes. If both pull forward, it moves. If one pulls left and one right, it stands still, though both ropes are tight. In carbon dioxide the two halves pull like that. In water, which is bent, they both have a part that points the same way.",
-      "In a crystal, look from an atom to one side and then to the opposite side. If you see the same thing, whatever happens on the one side is undone by the other.",
+      "If two children pull a cart forward, it moves. If one pulls left and the other pulls right just as hard, it stands still, even though both ropes are tight. The two halves of carbon dioxide pull like that. Water is bent, so its two halves partly pull the same way.",
+      "In a crystal, look from an atom in one direction and then in the opposite direction. If you see the same thing both ways, whatever happens on one side is canceled by the other.",
     ],
-    fix: "Draw an arrow for each part, from minus to plus, and put the arrows together. Look for a partner that points the opposite way.",
+    fix: "Draw an arrow for each part, from minus to plus, and put the arrows together. Look for partners that point opposite ways.",
     always: "Draw the arrows and look for pairs that cancel.",
   },
   {
-    id: "stopped-early", habit: "reading", name: "Gave a number from the middle",
-    thinking: "What you worked out is true, and you need it on the way. After the work it took, it feels like the answer. But one step is still missing, or it is the partner of what was asked.",
+    id: "stopped-early", habit: "reading", name: "Stopped one step early",
+    thinking: "What you worked out makes sense, and it's close to what was asked. After all that work it feels like the answer. But there's still a step missing, or it's the partner of the number you want.",
     why: [
-      "In these sums there are many numbers of the same kind. N α, the number 1 − N α / 3, κ − 1 and κ are all plain numbers without a unit. So nothing warns you when you hand in the wrong one.",
-      "Take N α = 1. The number below the line is 0.67, κ − 1 is 1.5, and κ is 2.5. Four numbers, and each answers another question.",
+      "These problems are full of similar numbers. N α, 1 − N α / 3, κ − 1 and κ are all plain numbers without units, so nothing warns you when you pick the wrong one.",
+      "Take N α = 1. The bottom of the fraction is 0.67, κ − 1 is 1.5, and κ is 2.5. Each of those numbers answers a different question.",
     ],
-    fix: "Give each line a name on the left: \"N α =\", \"κ − 1 =\", \"κ =\". Then compare the last name with the question.",
-    always: "Give your number its name, then read the question once more.",
+    fix: "Label each line on the left: \"N α =\", \"κ − 1 =\", \"κ =\". Then compare the last label with the question.",
+    always: "Name your number, then read the question once more.",
   },
   {
     id: "powers-of-ten", habit: "units", name: "Lost a power of ten",
-    thinking: "Your way was right. But the numbers here run from 10⁻³⁴ to 10²⁹, and when so many powers have to be added and taken away, one of them slips by.",
+    thinking: "Your method was right. But the numbers here run from 10⁻³⁴ to 10²⁹, and when you have to add and subtract that many powers, it's easy for one to slip.",
     why: [
-      "It happens most often with a square. (6 × 10⁻³⁰)² is 36 × 10⁻⁶⁰, for the power doubles along with the rest. And 36 × 10⁻⁶⁰ is 3.6 × 10⁻⁵⁹, not 10⁻⁶¹.",
-      "A second look at the size catches most slips. For a gas κ − 1 lies between a ten thousandth and a hundredth. If you get 5 or 0.0000005, a power has gone astray.",
+      "It happens most often with squares. (6 × 10⁻³⁰)² is 36 × 10⁻⁶⁰, because the power doubles when you square. And 36 × 10⁻⁶⁰ is 3.6 × 10⁻⁵⁹, not 10⁻⁶¹.",
+      "Checking the size catches most slips. For a gas, κ − 1 is usually somewhere between one ten-thousandth and one hundredth. If you get 5 or 0.0000005, a power went missing.",
     ],
-    fix: "Do the plain numbers in one line and the powers of ten in another. Then compare with a value that you know.",
-    always: "Plain numbers in one line, powers of ten in another.",
+    fix: "Do the plain numbers on one line and the powers of ten on another. Then compare with a value you know.",
+    always: "Plain numbers on one line, powers of ten on another.",
   },
 ];
 
@@ -193,7 +193,7 @@ const sum = (r: Random, s: Sum): Made => {
   };
 };
 /** The field against the heat, in words. */
-const over = (y: number) => (y === 1 ? "just as large as k T" : `${num(y)} times k T`);
+const over = (y: number) => (y === 1 ? "as large as k T" : `${num(y)} times k T`);
 /** The average of cos θ, found by adding up all directions with their shares. Not the finished formula. */
 const order = (y: number) => { const big = Math.exp(y); return area((s) => s * (Math.exp(y * s) / big), -1, 1, 4000) / area((s) => Math.exp(y * s) / big, -1, 1, 4000); };
 /** How much each molecule answers in the end, echo after echo: 1 + x + x² + … */
@@ -201,98 +201,98 @@ const echoes = (x: number) => { let all = 0, one = 1; for (let i = 0; i < 4000 &
 
 const ideas: Idea[] = [
   {
-    id: "stretching", name: "How far an atom lets itself be stretched",
-    spot: "A gas is in a field, and you are told how fast its electrons swing, how stiffly they are held, or how many there are. You want κ − 1, or the shift.",
+    id: "stretching", name: "How easily an atom stretches",
+    spot: "There's a gas in a field, and you know how fast its electrons swing, how stiffly they're held, or how many there are. You want κ − 1, or how far an electron moves.",
     teach: [
-      "Hang the same small weight on two rubber bands, a slack one and a tight one. The slack one gives way a lot, the tight one hardly at all. Now pluck them. The slack one swings slowly, the tight one hums fast. So the speed of the swinging tells you how much something gives way, and you need not even pull.",
-      "An electron in an atom is such a weight on a spring. The stiffness is m ω₀²: to swing twice as fast the spring must be four times as stiff. Then the same field pulls the electron only a quarter as far, x = q E / (m ω₀²).",
-      "One atom with its shifted electron is a dipole q x. All atoms in a cubic meter together give N q x. Compared with ε₀ E that is what they add to κ: κ − 1 = N q² / (ε₀ m ω₀²), or N α for short. Twice as many atoms, twice as much. A stronger field changes nothing here, because it stands in the shift and in the comparison, and cancels.",
-      "The numbers are small. A gas adds only some ten thousandths to the 1 of empty space.",
+      "Hang the same small weight on two rubber bands, a loose one and a tight one. The loose one gives a lot and the tight one hardly at all. Now pluck them, and the loose one swings slowly while the tight one hums. So how fast something swings tells you how easily it stretches, and you don't even have to pull on it.",
+      "An electron in an atom is like that weight. The stiffness of its spring is m ω₀², so to swing twice as fast the spring has to be four times as stiff. Then the same field pulls the electron only a quarter as far, since x = q E / (m ω₀²).",
+      "An atom with its electron pulled aside is a dipole q x, and all the atoms in a cubic meter together give N q x. Divide that by ε₀ E and you have what they add to κ: κ − 1 = N q² / (ε₀ m ω₀²), or N α for short. Twice as many atoms give twice as much. A stronger field changes nothing, because the electrons move farther by the same factor and it cancels.",
+      "The numbers are small. A gas adds only a few ten-thousandths to the 1 of empty space.",
     ],
     plan: [
-      "Write down κ − 1 = N q² / (ε₀ m ω₀²). For several electrons in each molecule, count them all in N.",
-      "See what changes: the number, the swinging rate ω₀, or the stiffness itself.",
-      "The number counts once, the stiffness once below the line, ω₀ squared below the line.",
-      "Is κ asked, or κ − 1? Add the 1 only at the end.",
+      "Write down κ − 1 = N q² / (ε₀ m ω₀²). If each molecule has several electrons, count all of them in N.",
+      "See what changes: the number of electrons, their natural frequency ω₀, or the stiffness itself.",
+      "N is in the top. The stiffness is in the bottom, and so is ω₀, but squared.",
+      "Does the question ask for κ or κ − 1? Only add the 1 at the end.",
     ],
     say: {
       ask: "Why does helium in a capacitor make almost no difference, less than any other gas?",
-      points: ["A field can only stretch its atoms", "Its electrons are held very tightly, as by stiff springs", "Stiff springs give way little, so the shift is tiny", "There are only two electrons in each atom"],
-      model: "A helium atom has no dipole of its own, so a field can only pull its electrons a little to one side. Helium holds its electrons more tightly than any other atom does. That is like a very stiff spring, and a stiff spring gives way very little. There are also only two electrons in each atom to be shifted. So the atoms hardly become dipoles, and κ stays very close to 1.",
+      points: ["A field can only stretch its atoms", "Its electrons are held very tightly, as if by stiff springs", "Stiff springs hardly stretch, so the electrons barely move", "Each atom has only two electrons"],
+      model: "A helium atom has no dipole of its own, so all a field can do is pull its electrons a little to one side. Helium holds its electrons more tightly than any other atom, as if they were on very stiff springs, so they barely move. And each atom has only two of them. So the atoms hardly become dipoles at all, and κ stays very close to 1.",
     },
     see: {
       demo: { module: "oscillator", params: { springConstant: 20, mass: 1, damping: 0, displacement: 0.5 }, sliders: ["springConstant", "mass"] },
-      guess: "With a spring of 20 N/m this block needs about 1.4 seconds for one swing. Which spring makes it swing twice as fast, in 0.7 seconds: one of 40 or one of 80? Guess, then try both.",
-      saw: "With 40 a swing still takes about 1 second. Only 80 brings it down to 0.7. So twice the rate takes a spring four times as stiff. An electron that swings twice as fast is held four times as hard, and the same field pulls it only a quarter as far.",
+      guess: "With a spring of 20 N/m, this block takes about 1.4 seconds for one swing. Which spring makes it swing twice as fast, in 0.7 seconds, one of 40 or one of 80? Guess, then try both.",
+      saw: "With 40, a swing still takes about 1 second. It takes 80 to bring it down to 0.7, so swinging twice as fast needs a spring four times as stiff. An electron that swings twice as fast is held four times as stiffly, and the same field pulls it only a quarter as far.",
     },
     step: "Stretching an atom",
     before: { lesson: "harmonic-oscillator", what: "the weight on a spring, and why ω₀² is the stiffness divided by the mass" },
     make: (r, level): Made | null => {
-      const gas = r.pick(["A gas", "A noble gas", "A gas of round molecules", "A gas without dipoles"]);
+      const gas = r.pick(["A gas", "A noble gas", "A gas of nonpolar molecules", "A nonpolar gas"]);
       if (level === 1) {
         const kind = r.int(0, 3), a = r.pick([2, 3, 4, 5, 6, 8, 9, 12, 16, 18, 20, 24]), k = r.pick([2, 3, 4, 1.5, 0.5, 2.5]);
         if (kind === 0) {
           const v = a / (k * k);
           return sum(r, {
-            q: `Two gases have equally many atoms in each cubic meter. The first has κ − 1 = ${a} ten-thousandths. In the second the electrons swing by themselves ${k === 0.5 ? "half as fast" : `${k} times as fast`} (that is the natural frequency ω₀). What is its κ − 1, in ten-thousandths?`,
-            unit: "ten-thousandths", v, why: `The stiffness goes with ω₀², so the springs are ${k === 0.5 ? "a quarter" : `${num(k * k)} times`} as stiff, and the stretch is ${a} / ${br(k * k)} = ${num(v)}.`,
+            q: `Two gases have the same number of atoms in each cubic meter. The first has κ − 1 = ${a} ten-thousandths. In the second, the electrons naturally swing ${k === 0.5 ? "half as fast" : `${k} times as fast`} (that's their natural frequency ω₀). What is its κ − 1, in ten-thousandths?`,
+            unit: "ten-thousandths", v, why: `The stiffness goes as ω₀², so the springs are ${k === 0.5 ? "a quarter" : `${num(k * k)} times`} as stiff, and the response is ${a} / ${br(k * k)} = ${num(v)}.`,
             miss: [
-              [a / k, "grows-evenly", "You divided by the factor once. The stiffness goes with the square of ω₀.", `${a} / ${k} = ${num(a / k)}`],
-              [a * k * k, "upside-down", k > 1 ? "Faster swinging means a stiffer spring, and a stiffer spring gives way less." : "Slower swinging means a softer spring, and a softer spring gives way more.", `${a} × ${num(k * k)} = ${num(a * k * k)}`],
-              [a, "steady-part", "The number of atoms is the same, but each atom answers differently, because its springs are different.", `Still ${a}`],
-              [a * k, "upside-down", "ω₀ stands below the line, and it is squared.", `${a} × ${k} = ${num(a * k)}`],
+              [a / k, "grows-evenly", "You divided by the factor once, but the stiffness goes as the square of ω₀.", `${a} / ${k} = ${num(a / k)}`],
+              [a * k * k, "upside-down", k > 1 ? "Swinging faster means a stiffer spring, and a stiffer spring stretches less." : "Swinging slower means a softer spring, and a softer spring stretches more.", `${a} × ${num(k * k)} = ${num(a * k * k)}`],
+              [a, "steady-part", "The number of atoms is the same, but each one responds differently, because its springs are different.", `Still ${a}`],
+              [a * k, "upside-down", "ω₀ is in the bottom of the formula, and it's squared.", `${a} × ${k} = ${num(a * k)}`],
             ],
-            hint: "How stiff is a spring that swings at this rate, compared with the first one? The rate is squared.",
-            sol: ["The spring in an atom has the stiffness m ω₀².", `ω₀ changes by the factor ${k}, so the stiffness changes by ${k} × ${k} = ${num(k * k)}.`, `The stretch goes with one over the stiffness: ${a} / ${br(k * k)} = ${num(v)} ten-thousandths.`],
-            sense: k > 1 ? "Tightly held electrons hardly answer. Helium is the extreme case." : "Loosely held electrons answer a lot, as in large atoms.",
+            hint: "How stiff is a spring that swings at this rate, compared with the first one? Remember to square.",
+            sol: ["The spring that holds an electron has the stiffness m ω₀².", `ω₀ changes by the factor ${k}, so the stiffness changes by ${k} × ${k} = ${num(k * k)}.`, `The response goes as one over the stiffness: ${a} / ${br(k * k)} = ${num(v)} ten-thousandths.`],
+            sense: k > 1 ? "Tightly held electrons hardly respond. Helium is the extreme case." : "Loosely held electrons respond a lot, as they do in large atoms.",
             // Pull at one electron and let the energy find its place: ½ m ω₀² x² − q E x is lowest there.
             proof: () => { const place = (w: number) => solve((x) => ME * w * w * x - QE * 1e5, 0, 1e-9); return (a * place(2e16 * k)) / place(2e16); },
           });
         }
         if (kind === 1) {
-          const f = r.pick([2, 3, 4, 5, 10, 0.5]), v = a * f, how = f === 0.5 ? "Half of it is let out of the box" : `It is pressed into the box until there are ${f} times as many molecules`;
+          const f = r.pick([2, 3, 4, 5, 10, 0.5]), v = a * f, how = f === 0.5 ? "Half of it is let out of the box" : `More gas is pressed into the box until there are ${f} times as many molecules`;
           return sum(r, {
-            q: `${gas} has κ − 1 = ${a} ten-thousandths. ${how}, at the same temperature. What is κ − 1 now, in ten-thousandths?`,
-            unit: "ten-thousandths", v, why: `κ − 1 = N α. There are ${f === 0.5 ? "half" : `${f} times`} as many molecules, and each answers as before: ${num(v)}.`,
+            q: `${gas} has κ − 1 = ${a} ten-thousandths. ${how}, and the temperature stays the same. What is κ − 1 now, in ten-thousandths?`,
+            unit: "ten-thousandths", v, why: `κ − 1 = N α. There are ${f === 0.5 ? "half" : `${f} times`} as many molecules, and each one responds as before, so it's ${num(v)}.`,
             miss: [
-              [a, "steady-part", "Each molecule answers as before, that is right. But κ − 1 counts all of them in a cubic meter.", `Still ${a}`],
+              [a, "steady-part", "You're right that each molecule responds as before. But κ − 1 counts all the molecules in a cubic meter.", `Still ${a}`],
               [a / f, "upside-down", f > 1 ? "More molecules make more dipoles, not fewer." : "Fewer molecules make fewer dipoles.", `${a} / ${f} = ${num(a / f)}`],
-              [a * f * f, "grows-evenly", "The number counts only once. Only what is inside each atom, such as ω₀, comes in squared.", `${a} × ${f} × ${f} = ${num(a * f * f)}`],
+              [a * f * f, "grows-evenly", "The number of molecules counts only once. It's ω₀, inside each atom, that comes in squared.", `${a} × ${f} × ${f} = ${num(a * f * f)}`],
             ],
-            hint: "Which factor in N α has changed?",
-            sol: ["In a gas each molecule answers by itself, and all the little dipoles add up.", `N is ${f === 0.5 ? "half" : `${f} times`} as large, and α belongs to the single molecule and stays.`, `κ − 1 = ${a} × ${f} = ${num(v)} ten-thousandths.`],
-            sense: "In an ordinary gas the molecules are too far apart to help each other, so plain counting is good enough.",
+            hint: "Which of the two factors in N α has changed?",
+            sol: ["In a gas each molecule responds on its own, and all the little dipoles add up.", `N is ${f === 0.5 ? "half" : `${f} times`} as large, but α belongs to the single molecule, so it stays the same.`, `κ − 1 = ${a} × ${f} = ${num(v)} ten-thousandths.`],
+            sense: "In an ordinary gas the molecules are too far apart to help each other, so we can just count them.",
             proof: () => { const one = a / 1000; let all = 0; for (let i = 0; i < 1000 * f; i++) all += one; return all; },
           });
         }
         if (kind === 2) {
           const f = r.pick([2, 3, 5, 10]), who = r.pick(PEOPLE);
           return sum(r, {
-            q: `${who} measures κ − 1 = ${a} ten-thousandths for a gas of round molecules. Then ${who} makes the field ${f} times as strong and measures again. What does κ − 1 come out as, in ten-thousandths?`,
-            unit: "ten-thousandths", v: a, why: `The electrons shift ${f} times as far, so P is ${f} times as large. But κ − 1 compares P with the field, and that is ${f} times as large as well.`,
+            q: `${who} measures κ − 1 = ${a} ten-thousandths for a gas of nonpolar molecules, then makes the field ${f} times as strong and measures again. What does κ − 1 come out as this time, in ten-thousandths?`,
+            unit: "ten-thousandths", v: a, why: `The electrons move ${f} times as far, so P is ${f} times as large. But κ − 1 compares P with the field, and the field is ${f} times as large too.`,
             miss: [
-              [a * f, "grows-evenly", `The shift does get ${f} times as large. κ − 1 is the shift compared with the field, and both have grown alike.`, `${a} × ${f} = ${num(a * f)}`],
-              [a / f, "upside-down", "The field is stronger, and so is the answer, by the same factor. The ratio stays.", `${a} / ${f} = ${num(a / f)}`],
-              [a * f * f, "grows-evenly", "The energy goes with the square of the field. κ − 1 does not depend on it at all.", `${a} × ${f}² = ${num(a * f * f)}`],
+              [a * f, "grows-evenly", `The electrons do move ${f} times as far. But κ − 1 compares that with the field, and both have grown by the same factor.`, `${a} × ${f} = ${num(a * f)}`],
+              [a / f, "upside-down", "The field is stronger, but the response grew by the same factor, so the ratio stays the same.", `${a} / ${f} = ${num(a / f)}`],
+              [a * f * f, "grows-evenly", "The energy in a field goes as its square, but κ − 1 doesn't depend on the field at all.", `${a} × ${f}² = ${num(a * f * f)}`],
             ],
-            hint: "κ − 1 is P divided by ε₀ E. What happens to each of the two?",
-            sol: [`The spring gives way ${f} times as far, so each dipole and P are ${f} times as large.`, `κ − 1 is P / (ε₀ E), and E is ${f} times as large, too.`, `The factor cancels. κ − 1 is still ${a} ten-thousandths.`],
-            sense: "That is why κ is a number of the material and not of the experiment, as long as the springs hold.",
+            hint: "κ − 1 is P divided by ε₀ E. What happens to each of them?",
+            sol: [`The springs stretch ${f} times as far, so each dipole is ${f} times as strong, and so is P.`, `κ − 1 is P / (ε₀ E), and E is ${f} times as large too.`, `The factor cancels, so κ − 1 is still ${a} ten-thousandths.`],
+            sense: "That's why κ belongs to the material and not to the experiment, as long as the springs hold.",
             proof: () => { const place = (E: number) => solve((x) => ME * 4e32 * x - QE * E, 0, 1e-8); return (a * (place(1e5 * f) / (1e5 * f))) / (place(1e5) / 1e5); },
           });
         }
         const s = r.pick([2, 3, 4, 5, 0.5]), v = a / s;
         return sum(r, {
-          q: `In one gas κ − 1 is ${a} ten-thousandths. In another, with as many atoms in each cubic meter, the springs that hold the electrons are ${s === 0.5 ? "half" : `${s} times`} as stiff. What is its κ − 1, in ten-thousandths?`,
-          unit: "ten-thousandths", v, why: `The stretch goes with one over the stiffness: ${a} / ${s} = ${num(v)}.`,
+          q: `In one gas κ − 1 is ${a} ten-thousandths. In another gas with the same number of atoms in each cubic meter, the springs that hold the electrons are ${s === 0.5 ? "half" : `${s} times`} as stiff. What is its κ − 1, in ten-thousandths?`,
+          unit: "ten-thousandths", v, why: `The response goes as one over the stiffness: ${a} / ${s} = ${num(v)}.`,
           miss: [
-            [a / (s * s), "grows-evenly", "You squared the factor. That would be right for the swinging rate ω₀. The stiffness itself counts once.", `${a} / ${br(s * s)} = ${num(a / (s * s))}`],
-            [a * s, "upside-down", s > 1 ? "A stiffer spring gives way less, not more." : "A softer spring gives way more, not less.", `${a} × ${s} = ${num(a * s)}`],
-            [a / Math.sqrt(s), "grows-evenly", "You took the root. That gives how the swinging rate changes, not how far the spring gives way.", `${a} / √${s} = ${num(a / Math.sqrt(s))}`],
+            [a / (s * s), "grows-evenly", "You squared the factor. That would be right for ω₀, but the stiffness itself counts only once.", `${a} / ${br(s * s)} = ${num(a / (s * s))}`],
+            [a * s, "upside-down", s > 1 ? "A stiffer spring stretches less, not more." : "A softer spring stretches more, not less.", `${a} × ${s} = ${num(a * s)}`],
+            [a / Math.sqrt(s), "grows-evenly", "You took the square root. That tells you how ω₀ changes, not how far the spring stretches.", `${a} / √${s} = ${num(a / Math.sqrt(s))}`],
           ],
-          hint: "Here the stiffness is given, not the rate of swinging. How far does a spring give way that is so much stiffer?",
-          sol: [`The electron moves until the spring pulls as hard as the field.`, `A spring that is ${s === 0.5 ? "half" : `${s} times`} as stiff reaches this pull at ${s === 0.5 ? "twice" : `1/${s} of`} the distance.`, `So κ − 1 = ${a} / ${s} = ${num(v)} ten-thousandths.`],
-          sense: "Stiffness counts once, the rate of swinging twice. Both say the same, since ω₀² is the stiffness over the mass.",
+          hint: "This time you're given the stiffness itself, not ω₀. How does that change how far a spring stretches?",
+          sol: [`The electron moves until the spring pulls as hard as the field.`, `A spring that's ${s === 0.5 ? "half" : `${s} times`} as stiff reaches that pull at ${s === 0.5 ? "twice" : `1/${s} of`} the distance.`, `So κ − 1 = ${a} / ${s} = ${num(v)} ten-thousandths.`],
+          sense: "The stiffness counts once and ω₀ counts twice. Both say the same thing, since ω₀² is the stiffness over the mass.",
           proof: () => { const place = (stiff: number) => solve((x) => stiff * x - QE * 1e5, 0, 1e-8); return (a * place(400 * s)) / place(400); },
         });
       }
@@ -301,67 +301,67 @@ const ideas: Idea[] = [
         if (kind === 0) {
           const E = r.pick([1, 2, 3, 5, 8, 10, 15, 20]), v = (QE * E * 1e5) / (ME * w * w * 1e32) / 1e-17;
           return sum(r, {
-            q: `An electron in an atom would swing at ω₀ = ${w} × 10¹⁶ per second by itself. How far does a field of ${num(E * 1e5)} volts per meter pull it to the side? Give it in units of 10⁻¹⁷ m. The electron has 1.6 × 10⁻¹⁹ C and 9.11 × 10⁻³¹ kg.`,
+            q: `An electron in an atom has a natural frequency of ω₀ = ${w} × 10¹⁶ per second. How far does a field of ${num(E * 1e5)} volts per meter pull it to one side, in units of 10⁻¹⁷ m? Its charge is 1.6 × 10⁻¹⁹ C and its mass is 9.11 × 10⁻³¹ kg.`,
             unit: "", v, why: `x = q E / (m ω₀²) = ${num(QE * E * 1e5)} / ${br(ME * w * w * 1e32)} = ${num(v)} × 10⁻¹⁷ m.`,
             miss: [
-              [v * w, "grows-evenly", "ω₀ has to be squared, the plain number too, not only its power of ten.", `${num(QE * E * 1e5)} / (9.11 × 10⁻³¹ × ${w} × 10³²) = ${num(v * w * 1e-17)}`],
-              [v / 10, "powers-of-ten", "One power of ten went astray. The square of 10¹⁶ is 10³².", `${num(v / 10)}`],
-              [v * 10, "powers-of-ten", "One power of ten went astray. −31 + 32 is 1.", `${num(v * 10)}`],
-              [1 / v, "upside-down", "The pull of the field stands above the line, the stiffness below. A stiffer spring must give a smaller shift.", `${num(1 / v)}`],
+              [v * w, "grows-evenly", "ω₀ has to be squared, and that includes the plain number, not only the power of ten.", `${num(QE * E * 1e5)} / (9.11 × 10⁻³¹ × ${w} × 10³²) = ${num(v * w * 1e-17)}`],
+              [v / 10, "powers-of-ten", "A power of ten went missing. The square of 10¹⁶ is 10³².", `${num(v / 10)}`],
+              [v * 10, "powers-of-ten", "A power of ten went missing. −31 + 32 is 1.", `${num(v * 10)}`],
+              [1 / v, "upside-down", "The field's pull belongs in the top and the stiffness in the bottom, because a stiffer spring has to move less.", `${num(1 / v)}`],
             ].filter(([x]) => Math.abs((x as number) / v - 1) > 0.05) as Sum["miss"],
-            hint: "The field pulls with q E, the spring pulls back with m ω₀² x. Where do they balance?",
-            sol: [`The field pulls with q E = 1.6 × 10⁻¹⁹ × ${num(E * 1e5)} = ${num(QE * E * 1e5)} N.`, `The spring has the stiffness m ω₀² = 9.11 × 10⁻³¹ × (${w} × 10¹⁶)² = ${num(ME * w * w * 1e32)} N for each meter.`, `They balance at x = ${num(QE * E * 1e5)} / ${br(ME * w * w * 1e32)} = ${num(v)} × 10⁻¹⁷ m.`],
-            sense: "An atom is about 10⁻¹⁰ m wide. The shift is a tiny part of that.",
+            hint: "The field pulls with q E and the spring pulls back with m ω₀² x. Where do they balance?",
+            sol: [`The field pulls with q E = 1.6 × 10⁻¹⁹ × ${num(E * 1e5)} = ${num(QE * E * 1e5)} N.`, `The spring has the stiffness m ω₀² = 9.11 × 10⁻³¹ × (${w} × 10¹⁶)² = ${num(ME * w * w * 1e32)} N per meter.`, `They balance at x = ${num(QE * E * 1e5)} / ${br(ME * w * w * 1e32)} = ${num(v)} × 10⁻¹⁷ m.`],
+            sense: "An atom is about 10⁻¹⁰ m wide, so the electron moves by only a tiny fraction of that.",
             proof: () => { const U = (x: number) => 0.5 * ME * w * w * 1e32 * (x * 1e-17) ** 2 - QE * E * 1e5 * x * 1e-17; return solve((x) => slope(U, x, 1e-3), 0, 1e4); },
           });
         }
         if (kind === 1) {
           const a = r.pick([2, 3, 4, 5, 6, 8, 10]), n = r.pick([2, 3, 4, 5, 6, 8]), k = r.pick([2, 3, 1.5, 0.5]), v = (a * n) / (k * k);
           return sum(r, {
-            q: `Gas A has κ − 1 = ${a} ten-thousandths. Gas B has ${n} times as many electrons in each cubic meter, and they swing by themselves ${k === 0.5 ? "half as fast" : `${k} times as fast`}. What is κ − 1 of gas B, in ten-thousandths?`,
-            unit: "ten-thousandths", v, why: `The number multiplies by ${n}, the rate divides by ${k}² = ${num(k * k)}: ${a} × ${n} / ${br(k * k)} = ${num(v)}.`,
+            q: `Gas A has κ − 1 = ${a} ten-thousandths. Gas B has ${n} times as many electrons in each cubic meter, and they naturally swing ${k === 0.5 ? "half as fast" : `${k} times as fast`}. What is κ − 1 of gas B, in ten-thousandths?`,
+            unit: "ten-thousandths", v, why: `With ${n} times as many electrons you multiply by ${n}, and for ω₀ you divide by ${k}² = ${num(k * k)}: ${a} × ${n} / ${br(k * k)} = ${num(v)}.`,
             miss: [
-              [(a * n) / k, "grows-evenly", "You used the rate once. It has to be squared, because the stiffness goes with ω₀².", `${a} × ${n} / ${k} = ${num((a * n) / k)}`],
-              [a * n, "stopped-early", "You counted the electrons. Each of them also answers differently, because it is held differently.", `${a} × ${n} = ${num(a * n)}`],
-              [a * n * k * k, "upside-down", "Electrons that swing faster are held by stiffer springs and answer less. The square belongs below the line.", `${a} × ${n} × ${num(k * k)} = ${num(a * n * k * k)}`],
-              [a / (k * k), "stopped-early", "You took care of the springs. The number of electrons is different, too.", `${a} / ${br(k * k)} = ${num(a / (k * k))}`],
+              [(a * n) / k, "grows-evenly", "You used ω₀ only once. It has to be squared, because the stiffness goes as ω₀².", `${a} × ${n} / ${k} = ${num((a * n) / k)}`],
+              [a * n, "stopped-early", "You counted the electrons, but each one also responds differently, because it's held differently.", `${a} × ${n} = ${num(a * n)}`],
+              [a * n * k * k, "upside-down", "Electrons that swing faster are on stiffer springs and respond less, so the square belongs in the bottom.", `${a} × ${n} × ${num(k * k)} = ${num(a * n * k * k)}`],
+              [a / (k * k), "stopped-early", "You took care of the springs, but the number of electrons is different too.", `${a} / ${br(k * k)} = ${num(a / (k * k))}`],
             ],
-            hint: "Change one thing at a time: first the number of electrons, then how stiffly each is held.",
-            sol: [`κ − 1 = N q² / (ε₀ m ω₀²). The charge and mass of an electron are always the same.`, `N is ${n} times as large: ${a} × ${n} = ${num(a * n)}.`, `ω₀ changes by the factor ${k}, and it counts squared below the line: ${num(a * n)} / ${br(k * k)} = ${num(v)} ten-thousandths.`],
-            sense: v > a ? "All in all gas B answers more strongly than gas A." : v < a ? "All in all gas B answers more weakly than gas A, though it has more electrons." : "The two changes happen to cancel.",
+            hint: "Change one thing at a time: first the number of electrons, then how stiffly each one is held.",
+            sol: [`κ − 1 = N q² / (ε₀ m ω₀²). The charge and mass of an electron never change.`, `N is ${n} times as large: ${a} × ${n} = ${num(a * n)}.`, `ω₀ changes by the factor ${k}, and it's squared in the bottom: ${num(a * n)} / ${br(k * k)} = ${num(v)} ten-thousandths.`],
+            sense: v > a ? "Overall, gas B responds more strongly than gas A." : v < a ? "Overall, gas B responds more weakly than gas A, even with more electrons." : "The two changes happen to cancel.",
             proof: () => { const add = (num0: number, rate: number) => { let P = 0; const x = solve((d) => ME * rate * rate * d - QE * 1e5, 0, 1e-9); for (let i = 0; i < 100; i++) P += (num0 / 100) * QE * x; return P / (E0 * 1e5); }; return (a * add(n * 1e25, k * 2e16)) / add(1e25, 2e16); },
           });
         }
         if (kind === 2) {
           const [name, x] = r.pick([["Hydrogen", 2.7], ["Nitrogen", 5.9], ["Oxygen", 5.3], ["Argon", 5.55], ["Krypton", 8.4], ["Neon", 1.35], ["Helium", 0.7]] as const), bar = r.pick([1, 2, 5, 10, 20]), back = r.chance(0.5), k1 = x * bar, n1 = k1 / 2;
           return sum(r, {
-            q: back ? `For light, ${name.toLowerCase()} at ${bar === 1 ? "normal pressure" : `${bar} times normal pressure`} has the refractive index n, and n − 1 is ${num(n1)} ten-thousandths. Its electrons follow light as easily as a steady field. What is κ − 1, in ten-thousandths?` : `${name} at ${bar === 1 ? "normal pressure" : `${bar} times normal pressure`} has κ − 1 = ${num(k1)} ten-thousandths, and its electrons follow light just as easily as a steady field. What is n − 1 for light, in ten-thousandths? Here n is the refractive index.`,
-            unit: "ten-thousandths", v: back ? k1 : n1, why: back ? `κ is n², and the square of 1 + a tiny number is 1 + twice that number: ${num(k1)}.` : `n² = κ, and the root of 1 + a tiny number is 1 + half of it: ${num(n1)}.`,
+            q: back ? `For ${name.toLowerCase()} at ${bar === 1 ? "normal pressure" : `${bar} times normal pressure`}, the refractive index n for light is only slightly above 1: n − 1 is ${num(n1)} ten-thousandths. Its electrons follow light as easily as a steady field. What is κ − 1, in ten-thousandths?` : `${name} at ${bar === 1 ? "normal pressure" : `${bar} times normal pressure`} has κ − 1 = ${num(k1)} ten-thousandths, and its electrons follow light as easily as a steady field. Its refractive index for light is n. What is n − 1, in ten-thousandths?`,
+            unit: "ten-thousandths", v: back ? k1 : n1, why: back ? `κ is n², and squaring 1 + a tiny number gives 1 + twice that number: ${num(k1)}.` : `n² = κ, and the square root of 1 + a tiny number is 1 + half of it: ${num(n1)}.`,
             miss: [
-              [back ? n1 : k1, "grows-evenly", "κ and n are not equal. κ is the square of n, and for numbers just above 1 squaring doubles what is above 1.", `n − 1 = κ − 1 = ${num(back ? n1 : k1)}`],
-              [back ? n1 / 2 : k1 * 2, "upside-down", back ? "κ is the square of n, so it is farther from 1 than n is." : "n is the root of κ, so it is closer to 1 than κ is.", num(back ? n1 / 2 : k1 * 2)],
-              [back ? n1 * n1 : Math.sqrt(k1), "forgot-the-one", `You ${back ? "squared" : "took the root of"} the small number alone. It is the whole ${back ? "n" : "κ"}, with its 1, that is meant.`, back ? `${num(n1)}² = ${num(n1 * n1)}` : `√${num(k1)} = ${num(Math.sqrt(k1))}`],
+              [back ? n1 : k1, "grows-evenly", "κ and n aren't equal. κ is the square of n, and when a number is just above 1, squaring doubles the part above 1.", `n − 1 = κ − 1 = ${num(back ? n1 : k1)}`],
+              [back ? n1 / 2 : k1 * 2, "upside-down", back ? "κ is the square of n, so it's farther from 1 than n is." : "n is the square root of κ, so it's closer to 1 than κ is.", num(back ? n1 / 2 : k1 * 2)],
+              [back ? n1 * n1 : Math.sqrt(k1), "forgot-the-one", `You ${back ? "squared" : "took the square root of"} the small number alone. You need the whole ${back ? "n" : "κ"}, including its 1.`, back ? `${num(n1)}² = ${num(n1 * n1)}` : `√${num(k1)} = ${num(Math.sqrt(k1))}`],
             ],
-            hint: `κ = n². ${back ? "Square" : "Take the root of"} a number that is only a little above 1.`,
-            sol: ["For electrons that follow light as easily as a steady field, κ = n².", back ? `n = 1 + s with a tiny s. Then n² = 1 + 2 s + s², and s² is far too small to count.` : `κ = 1 + 2 s with a tiny s. Its root is 1 + s, because (1 + s)² = 1 + 2 s + s², and s² is far too small to count.`, back ? `So κ − 1 is 2 × ${num(n1)} = ${num(k1)} ten-thousandths.` : `So n − 1 is ${num(k1)} / 2 = ${num(n1)} ten-thousandths.`],
-            sense: "Try it on a calculator with 1.001. Its square is 1.002 and a trace more.",
+            hint: `κ = n². ${back ? "Square" : "Take the square root of"} a number that's only slightly above 1.`,
+            sol: ["Since the electrons follow light as easily as a steady field, κ = n².", back ? `Write n = 1 + s with a tiny s. Then n² = 1 + 2 s + s², and s² is far too small to matter.` : `Write κ = 1 + 2 s with a tiny s. Its square root is 1 + s, because (1 + s)² = 1 + 2 s + s², and s² is far too small to matter.`, back ? `So κ − 1 is 2 × ${num(n1)} = ${num(k1)} ten-thousandths.` : `So n − 1 is ${num(k1)} / 2 = ${num(n1)} ten-thousandths.`],
+            sense: "Try it on a calculator with 1.001. Its square is 1.002 and a tiny bit more.",
             proof: () => (back ? (1 + n1 * 1e-4) ** 2 - 1 : Math.sqrt(1 + k1 * 1e-4) - 1) * 1e4,
           });
         }
         const [name, x] = r.pick([["nitrogen", 5.9], ["oxygen", 5.3], ["argon", 5.55], ["methane", 8.9], ["neon", 1.35], ["carbon dioxide", 9.9], ["hydrogen", 2.7]] as const), p = r.pick([2, 3, 4, 5, 8, 10]), T = r.pick([273, 546, 819]), v = (x * p * 273) / T;
         if (p * 273 === T) return null;
         return sum(r, {
-          q: `At 0 °C and normal pressure ${name} has κ − 1 = ${x} ten-thousandths. What is it at ${p} times this pressure and at ${T === 273 ? "0 °C" : `${T - 273} °C`}? The number of molecules in a cubic meter goes with the pressure, divided by the temperature in kelvin. Answer in ten-thousandths.`,
-          unit: "ten-thousandths", v, why: `Stretching counts only the molecules. There are ${p} × 273 / ${T} = ${num((p * 273) / T, 4)} times as many: ${num(v)}.`,
+          q: `At 0 °C and normal pressure ${name} has κ − 1 = ${x} ten-thousandths. What is it at ${p} times that pressure and ${T === 273 ? "0 °C" : `${T - 273} °C`}? The number of molecules in a cubic meter goes as the pressure divided by the temperature in kelvin. Answer in ten-thousandths.`,
+          unit: "ten-thousandths", v, why: `Stretching depends only on how many molecules there are. There are ${p} × 273 / ${T} = ${num((p * 273) / T, 4)} times as many, so κ − 1 is ${num(v)}.`,
           miss: [
-            [x * p, "stopped-early", "You counted the pressure. At the higher temperature the gas also needs more room, so there are fewer molecules in each cubic meter.", `${x} × ${p} = ${num(x * p)}`],
-            [(x * p * 273 * 273) / T / T, "one-rule-for-both", "You divided by the temperature twice. Once is for the number of molecules. The second time would be for turning, and these molecules have no dipoles.", `${num((x * p * 273 * 273) / T / T)}`],
+            [x * p, "stopped-early", "You took care of the pressure. But the hotter gas also takes up more room, so there are fewer molecules in each cubic meter.", `${x} × ${p} = ${num(x * p)}`],
+            [(x * p * 273 * 273) / T / T, "one-rule-for-both", "You divided by the temperature twice. Once is for the number of molecules. The second time would be for turning, but these molecules have no dipoles.", `${num((x * p * 273 * 273) / T / T)}`],
             [(x * p * T) / 273, "upside-down", "A hot gas is thinner, not denser.", `${x} × ${p} × ${T} / 273 = ${num((x * p * T) / 273)}`],
-            [x, "steady-part", "α of a single molecule stays the same. But N has changed, and κ − 1 is N α.", `Still ${x}`],
+            [x, "steady-part", "α of a single molecule stays the same, but N has changed, and κ − 1 is N α.", `Still ${x}`],
           ],
-          hint: "α does not change. How many times as many molecules are in a cubic meter now?",
-          sol: ["These molecules can only be stretched, and heat does not change how stiff the springs are. So only N counts.", `N goes with the pressure over the kelvins: ${p} × 273 / ${T} = ${num((p * 273) / T, 4)} times as many.`, `κ − 1 = ${x} × ${num((p * 273) / T, 4)} = ${num(v)} ten-thousandths.`],
-          sense: "Even now it is a small number. A gas never does much for a capacitor.",
+          hint: "α doesn't change. How many times as many molecules are in a cubic meter now?",
+          sol: ["These molecules can only be stretched, and heat doesn't change how stiff the springs are. So only N matters.", `N goes as the pressure over the temperature in kelvin: ${p} × 273 / ${T} = ${num((p * 273) / T, 4)} times as many.`, `κ − 1 = ${x} × ${num((p * 273) / T, 4)} = ${num(v)} ten-thousandths.`],
+          sense: "It's still a small number. A gas never does much for a capacitor.",
           proof: () => { const n = (P: number, t: number) => P / (KB * t), alpha = (x * 1e-4) / n(101300, 273); return n(101300 * p, T) * alpha * 1e4; },
         });
       }
@@ -369,77 +369,77 @@ const ideas: Idea[] = [
       if (kind === 0) {
         const z = r.pick([2, 4, 6, 8, 10]), W = r.pick([12, 14, 15, 16, 18, 20, 22, 24]), w = (W * QE) / HB, top = z * N0 * QE * QE, low = E0 * ME * w * w, v = (top / low) * 1e4;
         return sum(r, {
-          q: `At 0 °C and normal pressure a gas has 2.69 × 10²⁵ molecules in each cubic meter. In each of them ${z} electrons act like balls on springs that take up energy in lumps of ħ ω₀ = ${W} eV. What does the simple picture give for κ − 1, in ten-thousandths? Use 1 eV = 1.6 × 10⁻¹⁹ J, ħ = 1.055 × 10⁻³⁴, m = 9.11 × 10⁻³¹ kg.`,
+          q: `At 0 °C and normal pressure a gas has 2.69 × 10²⁵ molecules in each cubic meter. In each molecule, ${z} electrons act like weights on springs that take up energy in lumps of ħ ω₀ = ${W} eV. What does this simple picture give for κ − 1, in ten-thousandths? Use 1 eV = 1.6 × 10⁻¹⁹ J, ħ = 1.055 × 10⁻³⁴, m = 9.11 × 10⁻³¹ kg.`,
           unit: "ten-thousandths", v, why: `ω₀ = ${num(w, 4)} per second. N q² = ${num(top, 4)}, ε₀ m ω₀² = ${num(low, 4)}, and the ratio is ${num(v * 1e-4)}.`,
           miss: [
-            [v / z, "stopped-early", `You counted one electron in each molecule. There are ${z}, and each is on a spring of its own.`, `${num(top / z, 4)} / ${br(low, 4)} = ${num((v / z) * 1e-4)}`],
-            [v * 10, "powers-of-ten", "One power of ten went astray. Do the powers in a line of their own.", num(v * 1e-3)],
-            [v / 10, "powers-of-ten", "One power of ten went astray. The square of 10⁻¹⁹ is 10⁻³⁸, and the square of 10¹⁶ is 10³².", num(v * 1e-5)],
-            [v / 2, "stopped-early", "The 2 below the line belongs to the refractive index. For κ there is no 2, because κ is n².", `${num(v / 2)}`],
+            [v / z, "stopped-early", `You counted one electron in each molecule. There are ${z}, and each one is on its own spring.`, `${num(top / z, 4)} / ${br(low, 4)} = ${num((v / z) * 1e-4)}`],
+            [v * 10, "powers-of-ten", "A power of ten went missing. Try doing the powers on their own line.", num(v * 1e-3)],
+            [v / 10, "powers-of-ten", "A power of ten went missing. The square of 10⁻¹⁹ is 10⁻³⁸, and the square of 10¹⁶ is 10³².", num(v * 1e-5)],
+            [v / 2, "stopped-early", "The 2 in the bottom belongs to the refractive index. There's no 2 for κ, because κ is n².", `${num(v / 2)}`],
           ],
-          hint: "First ω₀ from the lump of energy. Then κ − 1 = N q² / (ε₀ m ω₀²), with all the electrons counted in N.",
+          hint: "First get ω₀ from the lump of energy. Then use κ − 1 = N q² / (ε₀ m ω₀²), with all the electrons counted in N.",
           sol: [`ω₀ = ${W} × 1.6 × 10⁻¹⁹ / (1.055 × 10⁻³⁴) = ${num(w, 4)} per second.`, `There are N = ${z} × 2.69 × 10²⁵ = ${num(z * N0)} electrons in each cubic meter.`, `Top: N q² = ${num(z * N0)} × (1.6 × 10⁻¹⁹)² = ${num(top, 4)}.`, `Bottom: ε₀ m ω₀² = 8.85 × 10⁻¹² × 9.11 × 10⁻³¹ × (${num(w, 4)})² = ${num(low, 4)}.`, `κ − 1 = ${num(top, 4)} / ${br(low, 4)} = ${num(v * 1e-4)}, or ${num(v)} ten-thousandths.`],
-          sense: "Real gases lie between 0.7 for helium and some tens of ten-thousandths. The picture gets the size right, and often misses by a factor of two.",
+          sense: "Real gases run from 0.7 for helium to a few dozen ten-thousandths. This picture gets the size right but is often off by a factor of two.",
           proof: () => { const E = 1e5, x = solve((d) => ME * w * w * d - QE * E, 0, 1e-9); let P = 0; for (let i = 0; i < z; i++) P += N0 * QE * x; return (P / (E0 * E)) * 1e4; },
         });
       }
       if (kind === 1) {
         const [A, a] = r.pick([["hydrogen", 2.7], ["helium", 0.7], ["neon", 1.35]] as const), [B, b] = r.pick([["methane", 8.9], ["carbon dioxide", 9.9], ["argon", 5.55], ["nitrogen", 5.9]] as const), pct = r.pick([10, 20, 25, 30, 40, 60, 70, 75, 80, 90]), mix = (a * (100 - pct) + b * pct) / 100;
         return sum(r, {
-          q: `At the same pressure and temperature every gas has equally many molecules in a cubic meter. For ${A} κ − 1 is ${a} ten-thousandths, for ${B} ${b}. A mixture of the two shows ${num(mix)} ten-thousandths. What percent of its molecules are ${B}?`,
-          unit: "%", v: pct, why: `From ${a} to ${b} is a way of ${num(b - a)}. The mixture has gone ${num(mix - a)} of it, and that is ${pct} percent.`,
+          q: `At the same pressure and temperature, every gas has the same number of molecules in a cubic meter. κ − 1 is ${a} ten-thousandths for ${A} and ${b} for ${B}. A mixture of the two shows ${num(mix)} ten-thousandths. What percent of its molecules are ${B}?`,
+          unit: "%", v: pct, why: `From ${a} to ${b} is a step of ${num(b - a)}. The mixture is ${num(mix - a)} above ${a}, which is ${pct} percent of that step.`,
           miss: [
-            [(mix / b) * 100, "grows-evenly", `You let κ − 1 grow in step with the share, as if it began at nothing. But without any ${B} the ${A} is still there and answers.`, `${num(mix)} / ${b} = ${num(mix / b)}`],
-            [100 - pct, "stopped-early", `That is the share of the ${A}.`, `${num(b - mix)} / ${br(b - a)} = ${num((100 - pct) / 100)}`],
-            [((mix - a) / b) * 100, "stopped-early", `You took the ${a} of the ${A} away above the line. Below the line belongs the whole way from ${a} to ${b}, and that is ${num(b - a)}.`, `${num(mix - a)} / ${b} = ${num((mix - a) / b)}`],
+            [(mix / b) * 100, "grows-evenly", `You let κ − 1 grow in step with the share, as if it started at zero. But even without any ${B}, the ${A} is still there and responds.`, `${num(mix)} / ${b} = ${num(mix / b)}`],
+            [100 - pct, "stopped-early", `That's the share of the ${A}.`, `${num(b - mix)} / ${br(b - a)} = ${num((100 - pct) / 100)}`],
+            [((mix - a) / b) * 100, "stopped-early", `You subtracted the ${a} of the ${A} in the top. The bottom needs the same thing, the whole distance from ${a} to ${b}, which is ${num(b - a)}.`, `${num(mix - a)} / ${b} = ${num((mix - a) / b)}`],
           ].filter(([x]) => (x as number) < 100) as Sum["miss"],
-          hint: "In a gas each molecule answers by itself. So the N α of the two parts add, each with its share.",
-          sol: [`In a gas the parts add. Let s be the share of ${B}. Then ${a} × (1 − s) + ${b} × s = ${num(mix)}.`, `That is ${a} + ${num(b - a)} s = ${num(mix)}.`, `s = ${num(mix - a)} / ${br(b - a)} = ${num(pct / 100)}, or ${pct} percent.`],
-          sense: `It lies between the two pure gases, and ${pct > 50 ? "closer to" : "farther from"} ${B}.`,
+          hint: "In a gas each molecule responds on its own. So the two gases just add up, each with its share.",
+          sol: [`In a gas the two parts add. Let s be the share of ${B}. Then ${a} × (1 − s) + ${b} × s = ${num(mix)}.`, `That's ${a} + ${num(b - a)} s = ${num(mix)}.`, `s = ${num(mix - a)} / ${br(b - a)} = ${num(pct / 100)}, or ${pct} percent.`],
+          sense: `The mixture lies between the two pure gases, ${pct > 50 ? "closer to" : "farther from"} ${B}.`,
           proof: () => solve((s) => { let all = 0; for (let i = 0; i < 1000; i++) all += ((i + 0.5) / 1000 < s / 100 ? b : a) / 1000; return all - mix; }, 0, 100),
         });
       }
       const [name, x, real] = r.pick([["hydrogen", 2.7, "0.14"], ["argon", 5.55, "0.19"], ["neon", 1.35, "0.15"], ["methane", 8.9, "0.19"], ["helium", 0.7, "0.14"], ["nitrogen", 5.9, "0.18"], ["krypton", 8.4, "0.20"], ["xenon", 13.7, "0.22"]] as const), dense = r.pick([1, 2, 5, 10, 20, 50]), R = Math.cbrt((x * 1e-4) / (4 * Math.PI * N0)) * 1e9;
       return sum(r, {
-        q: `Here is another picture of an atom: a tiny metal ball. A metal ball of radius R in a field E becomes a dipole of 4 π ε₀ R³ E, so its α is 4 π R³. At ${dense === 1 ? "normal density" : `${dense} times its normal density`}, ${name} has κ − 1 = ${num(x * dense)} ten-thousandths and ${num(N0 * dense)} molecules in each cubic meter. How large would the balls be? Give R in nanometers.`,
-        unit: "nm", v: R, why: `α = (κ − 1) / N = ${num((x * 1e-4) / N0)} m³. Divide by 4 π and take the third root: ${num(R * 1e-9)} m.`,
+        q: `Let's picture an atom another way, as a tiny metal ball. A metal ball of radius R in a field E becomes a dipole of strength 4 π ε₀ R³ E, so its α is 4 π R³. At ${dense === 1 ? "normal density" : `${dense} times its normal density`}, ${name} has κ − 1 = ${num(x * dense)} ten-thousandths and ${num(N0 * dense)} molecules in each cubic meter. How large would R have to be, in nanometers?`,
+        unit: "nm", v: R, why: `α = (κ − 1) / N = ${num((x * 1e-4) / N0)} m³. Divide by 4 π and take the cube root: ${num(R * 1e-9)} m.`,
         miss: [
-          [R * Math.cbrt(4 * Math.PI), "stopped-early", "You took the third root of α itself. First divide by 4 π.", `The third root of ${num((x * 1e-4) / N0)} is ${num(R * Math.cbrt(4 * Math.PI) * 1e-9)}`],
-          [R * Math.cbrt(3), "grows-evenly", "You used the volume of a ball, 4/3 π R³. The dipole goes with 4 π R³, three times that.", `R³ = 3 α / (4 π), so R = ${num(R * Math.cbrt(3) * 1e-9)} m`],
-          [R * 10, "powers-of-ten", "One power of ten went astray. The third root of 10⁻³⁰ is 10⁻¹⁰.", `${num(R * 10)} nm`],
+          [R * Math.cbrt(4 * Math.PI), "stopped-early", "You took the cube root of α itself. Divide by 4 π first.", `The cube root of ${num((x * 1e-4) / N0)} is ${num(R * Math.cbrt(4 * Math.PI) * 1e-9)}`],
+          [R * Math.cbrt(3), "grows-evenly", "You used the volume of a ball, 4/3 π R³. But α is 4 π R³, three times that.", `R³ = 3 α / (4 π), so R = ${num(R * Math.cbrt(3) * 1e-9)} m`],
+          [R * 10, "powers-of-ten", "A power of ten went missing. The cube root of 10⁻³⁰ is 10⁻¹⁰.", `${num(R * 10)} nm`],
         ],
-        hint: "κ − 1 = N α gives α, a volume. Then 4 π R³ = α.",
-        sol: [`κ − 1 = N α, so α = ${num(x * dense * 1e-4)} / (${num(N0 * dense)}) = ${num((x * 1e-4) / N0)} m³.`, `4 π R³ = α, so R³ = ${num((x * 1e-4) / N0 / 4 / Math.PI)} m³.`, `The third root is ${num(R * 1e-9)} m, or ${num(R)} nm.`],
-        sense: `From the way the atoms push each other when they touch, one finds a radius of roughly ${real} nm. So this gives the right order of size, somewhat too small. Not bad for so rough a picture.`,
+        hint: "κ − 1 = N α gives you α, which is a volume. Then set 4 π R³ = α.",
+        sol: [`κ − 1 = N α, so α = ${num(x * dense * 1e-4)} / (${num(N0 * dense)}) = ${num((x * 1e-4) / N0)} m³.`, `4 π R³ = α, so R³ = ${num((x * 1e-4) / N0 / 4 / Math.PI)} m³.`, `The cube root is ${num(R * 1e-9)} m, or ${num(R)} nm.`],
+        sense: `From how atoms push on each other when they touch, the radius is roughly ${real} nm. So this comes out a bit small but about the right size, which isn't bad for such a rough picture.`,
         proof: () => solve((q) => { let all = 0; const one = 4 * Math.PI * (q * 1e-9) ** 3; for (let i = 0; i < 100; i++) all += (N0 * dense * one) / 100; return all - x * dense * 1e-4; }, 0.001, 5),
       });
     },
   },
   {
     id: "turning", name: "Turning against the heat",
-    spot: "Molecules that are dipoles are in a field, and the temperature, the field or the dipole changes. Or κ is measured at two temperatures.",
+    spot: "Polar molecules are in a field, and the temperature, the field or the dipole changes. Or κ is measured at two temperatures.",
     teach: [
-      "Put a hundred small compass needles on a tray and shake it. The Earth's field tries to line them up, the shaking throws them about. Look at one moment only, and they seem to point anywhere. Count carefully, and a few more point north than south. That small surplus is all there is of order.",
-      "For molecules the shaking is k T, and what a molecule gains by standing along the field is p E. Their ratio decides, and it is small: 1 to 7,000 for water in 100,000 volts per meter. The surplus goes with this ratio. On average cos θ is p E / (3 k T).",
-      "Now multiply by p for each molecule and by N: P = N p² E / (3 k T). The p counts twice. A stronger dipole is turned more easily, and it gives more once it stands right. The kelvins stand below the line, because twice the shaking leaves half the surplus.",
-      "Every molecule can also be stretched, and that part does not care about heat. So κ − 1 is a fixed part plus a part that goes with 1/T. This is how one can tell the two apart from outside.",
+      "Put a hundred small compass needles on a tray and shake it. The Earth's field tries to line them up, and the shaking throws them around. At any moment they seem to point anywhere, but if you count carefully, a few more point north than south. That small surplus is all the order there is.",
+      "For molecules, the shaking is k T, and lining up with the field gains a molecule p E. What matters is the ratio of the two, and it's tiny: 1 to 7,000 for water at 100,000 volts per meter. The surplus grows with that ratio, and the average of cos θ comes out as p E / (3 k T).",
+      "Now multiply by p for each molecule and by N, and you get P = N p² E / (3 k T). The p counts twice, because a stronger dipole is easier to turn and also contributes more once it has turned. T is in the bottom, because twice the shaking leaves half the surplus.",
+      "Every molecule also gets stretched, and that part doesn't care about heat. So κ − 1 is a fixed part plus a part that goes as 1/T, and that's how you can tell the two apart from outside.",
     ],
     see: {
       demo: { plot: "polargas" },
-      guess: "With the dipole of water, 1.85, κ at 300 K is 1.0098, so κ − 1 is 9.8 thousandths. Make the dipole about half as strong, 0.95. Will κ − 1 fall to half, to a quarter, or to something else?",
-      saw: "It falls to about 3 thousandths. The turning went from 9.3 to about 2.5, close to a quarter, because the dipole counts twice. But the 0.5 thousandths from stretching stayed. So the sum is a bit more than a quarter.",
+      guess: "With the dipole of water, 1.85, κ at 300 K is 1.0098, so κ − 1 is 9.8 thousandths. Now make the dipole about half as strong, 0.95. Will κ − 1 drop to half, to a quarter, or to something else?",
+      saw: "It drops to about 3 thousandths. The turning went from 9.3 to about 2.5, which is close to a quarter, because the dipole counts twice. But the 0.5 thousandths from stretching stayed, so the total is a bit more than a quarter.",
     },
     plan: [
-      "Turn °C into kelvin first.",
-      "Split κ − 1 into stretching, which stays, and turning, which goes with 1/T.",
-      "Change the turning by its rule: p² above the line, T below it, N above it.",
+      "Change °C to kelvin first.",
+      "Split κ − 1 into stretching, which stays the same, and turning, which goes as 1/T.",
+      "Change the turning by its rule: N and p² in the top, T in the bottom.",
       "Add the two parts again.",
-      "For the order of single molecules use p E / (3 k T), without the second p.",
+      "If you only want how well the molecules line up, use p E / (3 k T), without the second p.",
     ],
     say: {
-      ask: "If only one water molecule in many thousands is in line with the field, how can turning matter at all?",
-      points: ["The dipole of a water molecule is built in and large", "Stretching moves the electrons by far less than an atom's width, about a million times less", "A tiny surplus of large dipoles is still a lot", "There are very many molecules"],
-      model: "The dipole of a water molecule is huge compared with what a field can do by stretching. Stretching shifts the charges about a million times less than they are already apart in a water molecule. So even if the order is only one in many thousands, there are so many molecules that this small surplus of large dipoles adds up to more than all the stretched electrons together.",
+      ask: "If it's as if only one water molecule in many thousands were lined up with the field, how can turning matter at all?",
+      points: ["A water molecule has a large dipole built in", "Stretching separates the charges about a million times less than that", "A tiny surplus of large dipoles is still a lot", "There are a huge number of molecules"],
+      model: "The dipole of a water molecule is huge compared with anything a field can do by stretching. In water the charges are already about a million times farther apart than a field could pull them. So even if the order is only one part in many thousands, that small surplus of large dipoles adds up to more than all the stretched electrons together.",
     },
     step: "Strong dipoles and cool gases",
     before: { lesson: "statistical-mechanics", what: "k T as the typical energy of a bump, and why states with more energy are rarer" },
@@ -450,63 +450,63 @@ const ideas: Idea[] = [
           const T1 = r.pick([250, 300, 320, 350, 400]), f = r.pick([1.25, 1.5, 2, 2.5, 3, 0.8]), T2 = T1 * f, v = a / f;
           if (!Number.isInteger(T2) || T2 > 900) return null;
           return sum(r, {
-            q: `A gas of polar molecules is in a closed box. At ${T1} K the turning of its molecules adds ${a} thousandths to κ. What does the turning add at ${T2} K, in thousandths?`,
-            unit: "thousandths", v, why: `The order goes with 1/T: ${a} × ${T1} / ${T2} = ${num(v)}.`,
+            q: `A gas of polar molecules is in a closed box. At ${T1} K the turning of its molecules adds ${a} thousandths to κ. How much does it add at ${T2} K, in thousandths?`,
+            unit: "thousandths", v, why: `The order goes as 1/T: ${a} × ${T1} / ${T2} = ${num(v)}.`,
             miss: [
-              [a * f, "heat-loosens", f > 1 ? "Heat makes the molecules move more, but not in line. It shakes the order away." : "Less heat means less shaking, so there is more order and not less.", `${a} × ${T2} / ${T1} = ${num(a * f)}`],
-              [a, "steady-part", "The molecules and their number are the same. But how well they line up depends on the heat.", `Still ${a}`],
-              [a / (f * f), "grows-evenly", "The temperature counts only once. It is the dipole that is squared.", `${a} / ${br(f * f)} = ${num(a / (f * f))}`],
+              [a * f, "heat-loosens", f > 1 ? "Heat makes the molecules move more, but not into line. It shakes the order away." : "Less heat means less shaking, so there's more order, not less.", `${a} × ${T2} / ${T1} = ${num(a * f)}`],
+              [a, "steady-part", "The molecules and their number are the same, but how well they line up depends on the heat.", `Still ${a}`],
+              [a / (f * f), "grows-evenly", "The temperature counts only once. It's the dipole that's squared.", `${a} / ${br(f * f)} = ${num(a / (f * f))}`],
             ],
             hint: "The number of molecules is the same. How much order is left when the shaking changes by this factor?",
-            sol: [`The box is closed, so the number of molecules is the same, and so are their dipoles.`, `The shaking k T changes by the factor ${T2} / ${T1} = ${num(f)}, and the order by one over it.`, `${a} / ${br(f)} = ${num(v)} thousandths.`],
-            sense: f > 1 ? "Hotter, so less. A gas of molecules that are only stretched would not change at all." : "Colder, so more. A gas of molecules that are only stretched would not change at all.",
+            sol: [`The box is closed, so it has the same molecules with the same dipoles as before.`, `The shaking k T changes by the factor ${T2} / ${T1} = ${num(f)}, and the order goes as one over that.`, `${a} / ${br(f)} = ${num(v)} thousandths.`],
+            sense: f > 1 ? "It's hotter, so there's less order. A gas that can only be stretched wouldn't change at all." : "It's colder, so there's more order. A gas that can only be stretched wouldn't change at all.",
             proof: () => { const y = 1e-3; return (a * order(y / T2 * T1)) / order(y); },
           });
         }
         if (kind === 1) {
           const k = r.pick([2, 3, 0.5, 1.5, 4]), v = a * k * k, how = k === 0.5 ? "half as strong" : `${k} times as strong`;
           return sum(r, {
-            q: `In one gas the turning of the molecules adds ${a} ten-thousandths to κ. In another gas, equally dense and equally warm, the dipole of each molecule is ${how}. What does the turning add there, in ten-thousandths?`,
+            q: `In one gas turning adds ${a} ten-thousandths to κ. In another gas with the same density and temperature, each molecule's dipole is ${how}. How much does turning add there, in ten-thousandths?`,
             unit: "ten-thousandths", v, why: `The dipole counts twice: ${a} × ${k}² = ${num(v)}.`,
             miss: [
-              [a * k, "grows-evenly", "You counted the dipole once. It decides how well a molecule is turned, and also how much it gives once it is turned.", `${a} × ${k} = ${num(a * k)}`],
-              [a, "steady-part", "The number of molecules is the same, but each of them answers differently.", `Still ${a}`],
-              [a / (k * k), "upside-down", k > 1 ? "A stronger dipole answers more, not less." : "A weaker dipole answers less, not more.", `${a} / ${br(k * k)} = ${num(a / (k * k))}`],
+              [a * k, "grows-evenly", "You counted the dipole once. But it decides how easily a molecule is turned and also how much it contributes once it has turned.", `${a} × ${k} = ${num(a * k)}`],
+              [a, "steady-part", "The number of molecules is the same, but each one responds differently.", `Still ${a}`],
+              [a / (k * k), "upside-down", k > 1 ? "A stronger dipole responds more, not less." : "A weaker dipole responds less, not more.", `${a} / ${br(k * k)} = ${num(a / (k * k))}`],
             ],
-            hint: "In how many ways does a stronger dipole help?",
-            sol: [`The field gets a better hold on a stronger dipole: the order changes by the factor ${k}.`, `Each molecule in line also gives ${k} times as much.`, `Together ${k} × ${k} = ${num(k * k)}, and ${a} × ${num(k * k)} = ${num(v)} ten-thousandths.`],
-            sense: "Since the dipole counts twice, a molecule with a weak dipole hardly shows it, and water stands out.",
+            hint: "There are two ways a stronger dipole helps. What are they?",
+            sol: [`The field has a better grip on a stronger dipole, so the order changes by the factor ${k}.`, `Each molecule that lines up also contributes ${k} times as much.`, `Together that's ${k} × ${k} = ${num(k * k)}, and ${a} × ${num(k * k)} = ${num(v)} ten-thousandths.`],
+            sense: "Because the dipole counts twice, weak dipoles hardly show up at all, and water stands out.",
             proof: () => { const y = 1e-3; return (a * k * order(y * k)) / order(y); },
           });
         }
         if (kind === 2) {
           const c1 = r.pick([0, 20, 27, 50, 77, 100]), f = r.pick([1.5, 2, 1.2, 1.25]), T1 = c1 + 273, T2 = Math.round(T1 * f), c2 = T2 - 273, v = (a * T1) / T2;
           return sum(r, {
-            q: `Polar molecules in a closed box add ${a} thousandths to κ by turning, at ${c1} °C. The box is heated to ${c2} °C. What do they add now, in thousandths?`,
-            unit: "thousandths", v, why: `In kelvin that is ${T1} and ${T2}. ${a} × ${T1} / ${T2} = ${num(v)}.`,
+            q: `In a closed box at ${c1} °C, the turning of polar molecules adds ${a} thousandths to κ. The box is heated to ${c2} °C. How much does turning add now, in thousandths?`,
+            unit: "thousandths", v, why: `In kelvin that's ${T1} and ${T2}, so ${a} × ${T1} / ${T2} = ${num(v)}.`,
             miss: [
-              ...(c1 > 0 ? [[(a * c1) / c2, "celsius", "You compared the degrees Celsius. The shaking counts from −273 °C, so add 273 to both.", `${a} × ${c1} / ${c2} = ${num((a * c1) / c2)}`]] as Sum["miss"] : [[a / 273, "celsius", "You divided by the 273 kelvins between the two scales. What counts is the ratio of the two temperatures in kelvin.", `${a} / 273 = ${num(a / 273)}`]] as Sum["miss"]),
-              [(a * T2) / T1, "heat-loosens", "Heat spoils the order. There must be less of it afterward, not more.", `${a} × ${T2} / ${T1} = ${num((a * T2) / T1)}`],
-              [a, "steady-part", "The box is closed, so the molecules are the same. But their order depends on the heat.", `Still ${a}`],
+              ...(c1 > 0 ? [[(a * c1) / c2, "celsius", "You compared the temperatures in °C. The shaking counts from −273 °C, so add 273 to both.", `${a} × ${c1} / ${c2} = ${num((a * c1) / c2)}`]] as Sum["miss"] : [[a / 273, "celsius", "You divided by 273, which is only the shift between the two scales. What you need is the ratio of the two temperatures in kelvin.", `${a} / 273 = ${num(a / 273)}`]] as Sum["miss"]),
+              [(a * T2) / T1, "heat-loosens", "Heat destroys order, so there has to be less of it afterward, not more.", `${a} × ${T2} / ${T1} = ${num((a * T2) / T1)}`],
+              [a, "steady-part", "The box is closed, so the molecules are the same, but how well they line up depends on the heat.", `Still ${a}`],
             ],
-            hint: "Turn both temperatures into kelvin first.",
-            sol: [`Turn into kelvin: ${c1} + 273 = ${T1} and ${c2} + 273 = ${T2}.`, "The order goes with one over the kelvins.", `${a} × ${T1} / ${T2} = ${num(v)} thousandths.`],
-            sense: `On a thermometer it looks like a much larger change, but the shaking grew by only ${num((T2 / T1 - 1) * 100, 2)} percent.`,
+            hint: "Change both temperatures to kelvin first.",
+            sol: [`In kelvin: ${c1} + 273 = ${T1} and ${c2} + 273 = ${T2}.`, "The order goes as one over the temperature in kelvin.", `${a} × ${T1} / ${T2} = ${num(v)} thousandths.`],
+            sense: `The change looks much bigger in °C, but the shaking really grew by ${num((T2 / T1 - 1) * 100, 2)} percent.`,
             proof: () => { const y = 0.3 / T1; return (a * order((y * T1) / T2)) / order(y); },
           });
         }
         const p = r.pick([2, 3, 4, 5, 6.2]), E = r.pick([1, 2, 5, 10]), T = r.pick([250, 300, 350, 400]), v = (KB * T) / (p * 1e-30 * E * 1e5);
         return sum(r, {
-          q: `A molecule has a dipole of ${p} × 10⁻³⁰ C m. It is in a field of ${num(E * 1e5)} volts per meter at ${T} K. How many times larger is the typical energy of a bump, k T, than p E, the most it can gain from the field by turning? Here k = 1.38 × 10⁻²³ J/K.`,
-          unit: "times", v, why: `k T = ${num(KB * T)} J and p E = ${num(p * E * 1e-25)} J. Their ratio is ${num(v)}.`,
+          q: `A molecule with a dipole of ${p} × 10⁻³⁰ C m is in a field of ${num(E * 1e5)} volts per meter at ${T} K. Lining up with the field gains it p E, and a typical bump has the energy k T. How many times larger is k T than p E? Use k = 1.38 × 10⁻²³ J/K.`,
+          unit: "times", v, why: `k T = ${num(KB * T)} J and p E = ${num(p * E * 1e-25)} J, and their ratio is ${num(v)}.`,
           miss: [
-            [1 / v, "upside-down", "You divided the other way around. The bump is the larger one.", `${num(p * E * 1e-25)} / ${br(KB * T)} = ${num(1 / v)}`],
-            [v * 10, "powers-of-ten", "One power of ten went astray. Count the powers in p E and in k T once more.", num(v * 10)],
-            [v * 3, "stopped-early", "The 3 belongs to the average of cos θ. Here only the two energies are compared.", `3 × ${num(v)} = ${num(3 * v)}`],
+            [1 / v, "upside-down", "You divided the other way around. The energy of a bump is the larger one.", `${num(p * E * 1e-25)} / ${br(KB * T)} = ${num(1 / v)}`],
+            [v * 10, "powers-of-ten", "A power of ten went missing. Check the powers in p E and in k T again.", num(v * 10)],
+            [v * 3, "stopped-early", "The 3 belongs to the average of cos θ. Here you're only comparing two energies.", `3 × ${num(v)} = ${num(3 * v)}`],
           ],
-          hint: "Work out both energies in joules, then divide.",
-          sol: [`The field offers p E = ${p} × 10⁻³⁰ × ${num(E * 1e5)} = ${num(p * E * 1e-25)} J.`, `A bump has k T = 1.38 × 10⁻²³ × ${T} = ${num(KB * T)} J.`, `Divide: ${num(KB * T)} / (${num(p * E * 1e-25)}) = ${num(v)} times.`],
-          sense: "So the field only whispers. Air breaks down at 3 million volts per meter, and even there the bumps win by far.",
+          hint: "Find both energies in joules, then divide.",
+          sol: [`Lining up gains p E = ${p} × 10⁻³⁰ × ${num(E * 1e5)} = ${num(p * E * 1e-25)} J.`, `A bump has k T = 1.38 × 10⁻²³ × ${T} = ${num(KB * T)} J.`, `Divide: ${num(KB * T)} / (${num(p * E * 1e-25)}) = ${num(v)} times.`],
+          sense: "So the field hardly has a say. Air breaks down at 3 million volts per meter, and even there the bumps would win easily.",
           proof: () => 1 / (3 * order((p * 1e-30 * E * 1e5) / (KB * T))),
         });
       }
@@ -515,33 +515,33 @@ const ideas: Idea[] = [
         if (kind === 0) {
           const s = r.pick([0.5, 1, 2, 3, 4, 5]), t = r.pick([3, 4, 6, 8, 9, 10, 12, 15, 20, 24, 30]), T1 = r.pick([250, 300, 400]), f = r.pick([1.5, 2, 2.5, 3, 0.8]), T2 = T1 * f, v = s + t / f;
           return sum(r, {
-            q: `For a gas in a closed box κ − 1 is ${num(s + t)} thousandths at ${T1} K. Of these, ${s} come from stretching and the rest from turning. What is κ − 1 at ${num(T2)} K, in thousandths?`,
-            unit: "thousandths", v, why: `The stretching stays at ${s}. The turning falls or rises with 1/T, from ${t} to ${num(t / f)}. Together ${num(v)}.`.replace("falls or rises", f > 1 ? "falls" : "rises"),
+            q: `For a gas in a closed box, κ − 1 is ${num(s + t)} thousandths at ${T1} K. Stretching gives ${s} of that and turning gives the rest. What is κ − 1 at ${num(T2)} K, in thousandths?`,
+            unit: "thousandths", v, why: `The stretching stays at ${s}. The turning goes as 1/T, so it falls or rises from ${t} to ${num(t / f)}. Together that's ${num(v)}.`.replace("falls or rises", f > 1 ? "falls" : "rises"),
             miss: [
-              [(s + t) / f, "one-rule-for-both", "You let the heat change everything. The springs of the electrons do not notice it. Only the turning changes.", `${num(s + t)} / ${br(f)} = ${num((s + t) / f)}`],
-              [t / f, "stopped-early", "That is the turning alone. The stretching is still there.", `${t} / ${br(f)} = ${num(t / f)}`],
-              [s + t * f, "heat-loosens", f > 1 ? "Heat spoils the order, so the turning must get smaller." : "Less heat leaves more order, so the turning must get larger.", `${s} + ${t} × ${num(f)} = ${num(s + t * f)}`],
-              [s / f + t, "one-rule-for-both", "You changed the wrong part. Heat does not touch the stretching, but it spoils the turning.", `${s} / ${br(f)} + ${t} = ${num(s / f + t)}`],
+              [(s + t) / f, "one-rule-for-both", "You let the heat change everything. But the springs of the electrons don't notice it, so only the turning changes.", `${num(s + t)} / ${br(f)} = ${num((s + t) / f)}`],
+              [t / f, "stopped-early", "That's just the turning. The stretching is still there too.", `${t} / ${br(f)} = ${num(t / f)}`],
+              [s + t * f, "heat-loosens", f > 1 ? "Heat destroys order, so the turning has to get smaller." : "Less heat leaves more order, so the turning has to get larger.", `${s} + ${t} × ${num(f)} = ${num(s + t * f)}`],
+              [s / f + t, "one-rule-for-both", "You changed the wrong part. Heat doesn't affect the stretching, but it does affect the turning.", `${s} / ${br(f)} + ${t} = ${num(s / f + t)}`],
             ],
-            hint: "Split κ − 1 into its two parts. Which one knows about the temperature?",
-            sol: [`Turning at ${T1} K: ${num(s + t)} − ${s} = ${t} thousandths.`, `It goes with 1/T. At ${num(T2)} K it is ${t} / ${br(f)} = ${num(t / f)}.`, `Stretching does not depend on heat: still ${s}.`, `Together ${s} + ${num(t / f)} = ${num(v)} thousandths.`],
-            sense: `However hot it gets, κ − 1 never falls below the ${s} of the stretching.`,
+            hint: "Split κ − 1 into its two parts. Which one depends on the temperature?",
+            sol: [`Turning at ${T1} K: ${num(s + t)} − ${s} = ${t} thousandths.`, `That goes as 1/T, so at ${num(T2)} K it's ${t} / ${br(f)} = ${num(t / f)}.`, `Stretching doesn't depend on heat, so it's still ${s}.`, `Together that's ${s} + ${num(t / f)} = ${num(v)} thousandths.`],
+            sense: `However hot it gets, κ − 1 never drops below the ${s} from stretching.`,
             proof: () => { const y = 2e-3; return s + (t * order(y / f)) / order(y); },
           });
         }
         if (kind === 1) {
           const [name, p] = r.pick([["water", 6.2], ["ammonia", 4.9], ["sulfur dioxide", 5.4], ["hydrogen chloride", 3.6], ["chloromethane", 6.3]] as const), E = r.pick([1, 2, 5, 10, 20]), T = r.pick([280, 300, 350, 400, 500]), v = (3 * KB * T) / (p * 1e-30 * E * 1e5);
           return sum(r, {
-            q: `Molecules of ${name} have a dipole of ${p} × 10⁻³⁰ C m. In a field of ${num(E * 1e5)} volts per meter at ${T} K it is as if one molecule out of how many stood in line, and all the others pointed anywhere? Here k = 1.38 × 10⁻²³ J/K.`,
+            q: `A molecule of ${name} has a dipole of ${p} × 10⁻³⁰ C m. In a field of ${num(E * 1e5)} volts per meter at ${T} K, it's as if one molecule out of how many were lined up perfectly, while the others pointed anywhere? Use k = 1.38 × 10⁻²³ J/K.`,
             unit: "", v, why: `The average of cos θ is p E / (3 k T) = ${num(p * E * 1e-25)} / ${br(3 * KB * T)} = 1/${num(v)}.`,
             miss: [
-              [v / 3, "stopped-early", "That compares k T with p E. Averaged over all directions in space, the order is only a third of p E / (k T).", `${num(KB * T)} / (${num(p * E * 1e-25)}) = ${num(v / 3)}`],
-              [v / 10, "powers-of-ten", "One power of ten went astray. Count the powers in p E and in k T once more.", num(v / 10)],
-              [v / 9, "upside-down", "The 3 belongs below the line in p E / (3 k T). So the number of molecules is 3 k T / (p E).", `${num(KB * T)} / (3 × ${num(p * E * 1e-25)}) = ${num(v / 9)}`],
+              [v / 3, "stopped-early", "That's k T compared with p E. When you average over all directions in space, the order is only a third of p E / (k T).", `${num(KB * T)} / (${num(p * E * 1e-25)}) = ${num(v / 3)}`],
+              [v / 10, "powers-of-ten", "A power of ten went missing. Check the powers in p E and in k T again.", num(v / 10)],
+              [v / 9, "upside-down", "The 3 belongs in the bottom of p E / (3 k T), so the number of molecules is 3 k T / (p E).", `${num(KB * T)} / (3 × ${num(p * E * 1e-25)}) = ${num(v / 9)}`],
             ],
-            hint: "The average of cos θ is p E / (3 k T). Turn this small number into \"one out of\".",
-            sol: [`p E = ${p} × 10⁻³⁰ × ${num(E * 1e5)} = ${num(p * E * 1e-25)} J.`, `3 k T = 3 × 1.38 × 10⁻²³ × ${T} = ${num(3 * KB * T)} J.`, `The average of cos θ is the first divided by the second, and that is one part in ${num(v)}.`],
-            sense: "So few, in a field that is far stronger than any in a house. Order in a gas is always this faint.",
+            hint: "The average of cos θ is p E / (3 k T). Turn that small number into \"one out of\".",
+            sol: [`p E = ${p} × 10⁻³⁰ × ${num(E * 1e5)} = ${num(p * E * 1e-25)} J.`, `3 k T = 3 × 1.38 × 10⁻²³ × ${T} = ${num(3 * KB * T)} J.`, `The average of cos θ is the first divided by the second, which is one part in ${num(v)}.`],
+            sense: "And this is already a very strong field. Order in a gas is always this faint.",
             proof: () => 1 / order((p * 1e-30 * E * 1e5) / (KB * T)),
           });
         }
@@ -549,17 +549,17 @@ const ideas: Idea[] = [
         // Denser than this, steam would turn into water at 400 K.
         if (name === "steam" && (T < 400 || (T === 400 && n > 1))) return null;
         return sum(r, {
-          q: `${capital(name)} at ${T} K has ${num(n * N0)} molecules in each cubic meter, each with a dipole of ${p} × 10⁻³⁰ C m. How much does their turning add to κ, in thousandths? Use ε₀ = 8.85 × 10⁻¹² and k = 1.38 × 10⁻²³ J/K.`,
+          q: `${capital(name)} at ${T} K has ${num(n * N0)} molecules in each cubic meter, each with a dipole of ${p} × 10⁻³⁰ C m. How much does turning add to κ, in thousandths? Use ε₀ = 8.85 × 10⁻¹² and k = 1.38 × 10⁻²³ J/K.`,
           unit: "thousandths", v, why: `N p² / (3 ε₀ k T) = ${num(n * N0 * p * p * 1e-60, 4)} / ${br(3 * E0 * KB * T, 4)} = ${num(v / 1000)}.`,
           miss: [
-            [v * 3, "stopped-early", "The 3 is missing. Averaged over all directions, only a third counts.", `${num((v * 3) / 1000)}`],
-            [v / p, "grows-evenly", "The dipole has to be squared, the plain number as well as its power of ten.", `${num(n * N0)} × ${p} × 10⁻⁶⁰ = ${num(n * N0 * p * 1e-60)}`],
-            [v * 10, "powers-of-ten", "One power of ten went astray. The square of 10⁻³⁰ is 10⁻⁶⁰.", num(v / 100)],
-            [(v * T) / (T - 273), "celsius", `You used ${T - 273} °C. In k T the temperature must be in kelvin.`, `T = ${T - 273}: ${num((v * T) / (T - 273) / 1000)}`],
+            [v * 3, "stopped-early", "The 3 is missing. It's there because we average over all directions.", `${num((v * 3) / 1000)}`],
+            [v / p, "grows-evenly", "The dipole has to be squared, both the plain number and its power of ten.", `${num(n * N0)} × ${p} × 10⁻⁶⁰ = ${num(n * N0 * p * 1e-60)}`],
+            [v * 10, "powers-of-ten", "A power of ten went missing. The square of 10⁻³⁰ is 10⁻⁶⁰.", num(v / 100)],
+            [(v * T) / (T - 273), "celsius", `You used ${T - 273} °C, but the temperature in k T has to be in kelvin.`, `T = ${T - 273}: ${num((v * T) / (T - 273) / 1000)}`],
           ],
-          hint: "Turning adds N p² / (3 ε₀ k T). Do the plain numbers and the powers of ten in separate lines.",
+          hint: "Turning adds N p² / (3 ε₀ k T). Do the plain numbers and the powers of ten on separate lines.",
           sol: [`Top: N p² = ${num(n * N0)} × (${p} × 10⁻³⁰)² = ${num(n * N0 * p * p * 1e-60, 4)}.`, `Bottom: 3 ε₀ k T = 3 × 8.85 × 10⁻¹² × 1.38 × 10⁻²³ × ${T} = ${num(3 * E0 * KB * T, 4)}.`, `Divide: ${num(v / 1000)}, or ${num(v)} thousandths.`],
-          sense: "Stretching adds only some tenths of a thousandth in such a gas. So the turning wins, though hardly any molecule is in line.",
+          sense: "Stretching adds less than that in a gas like this. So turning wins, even though hardly any molecules line up.",
           proof: () => { const E = 1e5, one = p * 1e-30, P = n * N0 * one * order((one * E) / (KB * T)); return (P / (E0 * E)) * 1000; },
         });
       }
@@ -568,15 +568,15 @@ const ideas: Idea[] = [
         const s = r.pick([0.5, 1, 1.5, 2, 3, 4]), b = r.pick([1200, 1800, 2400, 3000, 3600, 4800, 6000]), [T1, T2] = r.pick([[300, 400], [300, 600], [400, 600], [300, 500], [250, 500], [240, 400]] as const), a1 = s + b / T1, a2 = s + b / T2, ask = r.chance(0.6);
         const v = ask ? s : b / T1;
         return sum(r, {
-          q: `A gas in a closed box has κ − 1 = ${num(a1)} thousandths at ${T1} K and ${num(a2)} thousandths at ${T2} K. How much of ${ask ? "this comes from the stretching of the electrons" : `the value at ${T1} K comes from the turning of the molecules`}, in thousandths?`,
-          unit: "thousandths", v, why: `Between the two temperatures the turning falls by ${num(a1 - a2)}. That is the share 1 − ${T1}/${T2} of it, so at ${T1} K it is ${num(b / T1)}. The stretching is the rest, ${num(s)}.`,
+          q: `A gas in a closed box has κ − 1 = ${num(a1)} thousandths at ${T1} K and ${num(a2)} thousandths at ${T2} K. How much of ${ask ? "κ − 1 comes from stretching" : `the value at ${T1} K comes from turning`}, in thousandths?`,
+          unit: "thousandths", v, why: `From ${T1} K to ${T2} K the turning drops by ${num(a1 - a2)}, which is 1 − ${T1}/${T2} of what it was. So at ${T1} K the turning is ${num(b / T1)}, and the stretching is the rest, ${num(s)}.`,
           miss: [
-            [ask ? b / T1 : s, "stopped-early", ask ? `That is the turning at ${T1} K. The stretching is the rest.` : "That is the stretching, the part that never changes.", ask ? num(b / T1) : `${num(a1)} − ${num(b / T1)} = ${num(s)}`],
-            [ask ? a2 : a1 - a2, "one-rule-for-both", ask ? `At ${T2} K there is still some turning. It fades with 1/T, but it does not stop.` : `That is how much the turning has lost. At ${T2} K a part of it is still there.`, ask ? `Taken as pure stretching: ${num(a2)}` : `${num(a1)} − ${num(a2)} = ${num(a1 - a2)}`],
-            [ask ? a1 - a2 : a1, "one-rule-for-both", ask ? "That is what changes with the heat, so it belongs to the turning." : "You took all of it for turning. Then it would have to fall exactly with 1/T, and it does not.", ask ? `${num(a1)} − ${num(a2)} = ${num(a1 - a2)}` : `All ${num(a1)}`],
+            [ask ? b / T1 : s, "stopped-early", ask ? `That's the turning at ${T1} K. The stretching is the rest.` : "That's the stretching, the part that never changes.", ask ? num(b / T1) : `${num(a1)} − ${num(b / T1)} = ${num(s)}`],
+            [ask ? a2 : a1 - a2, "one-rule-for-both", ask ? `At ${T2} K there's still some turning left. It fades as 1/T but never quite stops.` : `That's how much turning was lost. At ${T2} K some of it is still there.`, ask ? `All of it taken as stretching: ${num(a2)}` : `${num(a1)} − ${num(a2)} = ${num(a1 - a2)}`],
+            [ask ? a1 - a2 : a1, "one-rule-for-both", ask ? "That's the part that changes with the heat, so it belongs to the turning." : "You took all of it as turning. But then it would have to drop exactly as 1/T, and it doesn't.", ask ? `${num(a1)} − ${num(a2)} = ${num(a1 - a2)}` : `All ${num(a1)}`],
           ],
-          hint: "Write κ − 1 = s + b / T for both temperatures. Take one from the other, and s is gone.",
-          sol: [`At each temperature κ − 1 = s + b / T, with the stretching s and the turning b / T.`, `Take one from the other: ${num(a1)} − ${num(a2)} = ${num(a1 - a2)} = b (1/${T1} − 1/${T2}).`, `So b = ${num(a1 - a2)} / (1/${T1} − 1/${T2}) = ${num(b)}, and the turning at ${T1} K is ${num(b)} / ${T1} = ${num(b / T1)}.`, `The stretching is ${num(a1)} − ${num(b / T1)} = ${num(s)}.`],
+          hint: "Write κ − 1 = s + b / T for both temperatures. When you subtract one from the other, s is gone.",
+          sol: [`At each temperature κ − 1 = s + b / T, where s is the stretching and b / T is the turning.`, `Subtract one from the other: ${num(a1)} − ${num(a2)} = ${num(a1 - a2)} = b (1/${T1} − 1/${T2}).`, `So b = ${num(a1 - a2)} / (1/${T1} − 1/${T2}) = ${num(b)}, and the turning at ${T1} K is ${num(b)} / ${T1} = ${num(b / T1)}.`, `The stretching is ${num(a1)} − ${num(b / T1)} = ${num(s)}.`],
           sense: `Check at ${T2} K: ${num(s)} + ${num(b)} / ${T2} = ${num(a2)}. It fits.`,
           proof: () => { const f = (x: number) => x + (a1 - x) * (T1 / T2) - a2, x = solve(f, 0, a2); return ask ? x : a1 - x; },
         });
@@ -584,63 +584,63 @@ const ideas: Idea[] = [
       if (kind === 1) {
         const t = r.pick([4, 6, 8, 9, 10, 12, 16, 18, 20]), s = r.pick([0.5, 1, 2, 3]), T1 = r.pick([300, 320, 400]), f = r.pick([1.25, 1.5, 2]), T2 = T1 * f, v = s / f + t / (f * f);
         return sum(r, {
-          q: `A gas of polar molecules is in an open vessel, so its pressure stays the same. At ${T1} K stretching adds ${s} and turning ${t} thousandths to κ. The gas is heated to ${num(T2)} K, and a part of it flows out. What is κ − 1 now, in thousandths?`,
-          unit: "thousandths", v, why: `There are ${num(f)} times fewer molecules in each cubic meter, which hits both parts, and the order is ${num(f)} times less, which hits only the turning: ${num(s / f)} + ${num(t / (f * f))} = ${num(v)}.`,
+          q: `A gas of polar molecules is in an open container, so its pressure stays the same. At ${T1} K, stretching adds ${s} and turning adds ${t} thousandths to κ. The gas is heated to ${num(T2)} K, and some of it flows out. What is κ − 1 now, in thousandths?`,
+          unit: "thousandths", v, why: `The gas gets thinner, so both parts are divided by ${num(f)}. The order also drops, so the turning is divided by ${num(f)} once more: ${num(s / f)} + ${num(t / (f * f))} = ${num(v)}.`,
           miss: [
-            [s + t / f, "stopped-early", `That is right for a closed box. Here the gas also gets thinner, so both parts have ${num(f)} times fewer molecules.`, `${s} + ${t} / ${br(f)} = ${num(s + t / f)}`],
-            [(s + t) / f, "one-rule-for-both", "You counted the thinner gas, but not that the remaining molecules are also shaken harder.", `${num(s + t)} / ${br(f)} = ${num((s + t) / f)}`],
-            [(s + t) / (f * f), "one-rule-for-both", "You gave the stretching the shaking as well. It only suffers from the smaller number of molecules.", `${num(s + t)} / ${br(f * f)} = ${num((s + t) / (f * f))}`],
+            [s + t / f, "stopped-early", `That's right for a closed box. Here the gas also gets thinner, which divides both parts by ${num(f)}.`, `${s} + ${t} / ${br(f)} = ${num(s + t / f)}`],
+            [(s + t) / f, "one-rule-for-both", "You took care of the thinner gas, but the molecules that are left are also shaken harder.", `${num(s + t)} / ${br(f)} = ${num((s + t) / f)}`],
+            [(s + t) / (f * f), "one-rule-for-both", "You let the extra shaking affect the stretching too. Stretching only suffers from the smaller number of molecules.", `${num(s + t)} / ${br(f * f)} = ${num((s + t) / (f * f))}`],
           ],
-          hint: "At a steady pressure the number of molecules in a cubic meter goes with 1/T. Which parts does that change, and what else changes?",
-          sol: [`At a steady pressure N goes with 1/T. So there are ${num(f)} times fewer molecules in each cubic meter.`, `Stretching, N α, falls to ${s} / ${br(f)} = ${num(s / f)}.`, `Turning, N p² / (3 ε₀ k T), falls by this factor and once more because of the shaking: ${t} / ${br(f * f)} = ${num(t / (f * f))}.`, `Together ${num(s / f)} + ${num(t / (f * f))} = ${num(v)} thousandths.`],
-          sense: "This is why such measurements are made in closed boxes. Then only the turning changes.",
+          hint: "At constant pressure, the number of molecules in a cubic meter goes as 1/T. Which parts does that change, and what else changes?",
+          sol: [`At constant pressure N goes as 1/T, so the number of molecules in each cubic meter is divided by ${num(f)}.`, `Stretching, N α, falls to ${s} / ${br(f)} = ${num(s / f)}.`, `Turning, N p² / (3 ε₀ k T), falls by that factor and then again because of the extra shaking: ${t} / ${br(f * f)} = ${num(t / (f * f))}.`, `Together that's ${num(s / f)} + ${num(t / (f * f))} = ${num(v)} thousandths.`],
+          sense: "That's why these measurements are done in closed boxes, where only the turning changes.",
           proof: () => { const n = (T: number) => 1e5 / (KB * T), y = 2e-3; return (s * n(T2)) / n(T1) + (t * n(T2) * order((y * T1) / T2)) / (n(T1) * order(y)); },
         });
       }
       const p = r.pick([1, 1.5, 2, 2.5, 3, 3.6, 4, 4.9, 5.4, 6.2]), T1 = 300, T2 = r.pick([400, 450, 500, 600]), turn = (T: number) => ((N0 * p * p * 1e-60) / (3 * E0 * KB * T)) * 1000, drop = turn(T1) - turn(T2);
       return sum(r, {
-        q: `A gas has 2.69 × 10²⁵ molecules in each cubic meter of a closed box. From ${T1} K to ${T2} K its κ falls by ${num(drop / 1000, 4)}. How strong is the dipole of one molecule, in units of 10⁻³⁰ C m? Use ε₀ = 8.85 × 10⁻¹² and k = 1.38 × 10⁻²³ J/K.`,
-        unit: "", v: p, why: `Only the turning N p² / (3 ε₀ k T) changes. So p² = ${num(drop / 1000, 4)} × 3 ε₀ k / (N (1/${T1} − 1/${T2})) = ${num(p * p * 1e-60)}, and its root is ${num(p * 1e-30)} C m.`,
+        q: `A gas in a closed box has 2.69 × 10²⁵ molecules in each cubic meter. From ${T1} K to ${T2} K its κ drops by ${num(drop / 1000, 4)}. How strong is the dipole of one molecule, in units of 10⁻³⁰ C m? Use ε₀ = 8.85 × 10⁻¹² and k = 1.38 × 10⁻²³ J/K.`,
+        unit: "", v: p, why: `Only the turning, N p² / (3 ε₀ k T), changes. So p² = ${num(drop / 1000, 4)} × 3 ε₀ k / (N (1/${T1} − 1/${T2})) = ${num(p * p * 1e-60)}, and its square root is ${num(p * 1e-30)} C m.`,
         miss: [
-          [p * p, "stopped-early", "That is p². The root is still missing.", `p² = ${num(p * p)} × 10⁻⁶⁰`],
-          [p * Math.sqrt(1 - T1 / T2), "one-rule-for-both", `You took the drop for all of the turning at ${T1} K. But at ${T2} K a part of it is still there.`, `${num(drop / 1000, 4)} = N p² / (3 ε₀ k × ${T1})`],
-          [p / Math.sqrt(3), "stopped-early", "The 3 from the average over all directions is missing.", num(p / Math.sqrt(3))],
+          [p * p, "stopped-early", "That's p². You still need to take the square root.", `p² = ${num(p * p)} × 10⁻⁶⁰`],
+          [p * Math.sqrt(1 - T1 / T2), "one-rule-for-both", `You took the drop to be all of the turning at ${T1} K. But at ${T2} K some of it is still there.`, `${num(drop / 1000, 4)} = N p² / (3 ε₀ k × ${T1})`],
+          [p / Math.sqrt(3), "stopped-early", "The 3 from averaging over all directions is missing.", num(p / Math.sqrt(3))],
         ],
-        hint: "Stretching cancels when you take the difference. What is left is N p² / (3 ε₀ k) × (1/T₁ − 1/T₂).",
-        sol: ["Stretching does not change with the heat, so the drop comes from the turning alone.", `${num(drop / 1000, 4)} = N p² / (3 ε₀ k) × (1/${T1} − 1/${T2}), and the bracket is ${num(1 / T1 - 1 / T2, 4)}.`, `3 ε₀ k / N = 3 × 8.85 × 10⁻¹² × 1.38 × 10⁻²³ / (2.69 × 10²⁵) = ${num((3 * E0 * KB) / N0, 4)}.`, `p² = ${num(drop / 1000, 4)} × ${num((3 * E0 * KB) / N0, 4)} / ${br(1 / T1 - 1 / T2, 4)} = ${num(p * p * 1e-60)}.`, `The root is ${num(p * 1e-30)} C m.`],
-        sense: `Water has 6.2, hydrogen chloride 3.6. The stretching, some tenths of a thousandth, never entered.`,
+        hint: "Stretching cancels when you take the difference, and what's left is N p² / (3 ε₀ k) × (1/T₁ − 1/T₂).",
+        sol: ["Stretching doesn't change with the heat, so the whole drop comes from the turning.", `${num(drop / 1000, 4)} = N p² / (3 ε₀ k) × (1/${T1} − 1/${T2}), and the bracket is ${num(1 / T1 - 1 / T2, 4)}.`, `3 ε₀ k / N = 3 × 8.85 × 10⁻¹² × 1.38 × 10⁻²³ / (2.69 × 10²⁵) = ${num((3 * E0 * KB) / N0, 4)}.`, `p² = ${num(drop / 1000, 4)} × ${num((3 * E0 * KB) / N0, 4)} / ${br(1 / T1 - 1 / T2, 4)} = ${num(p * p * 1e-60)}.`, `The square root is ${num(p * 1e-30)} C m.`],
+        sense: `For comparison, water has 6.2 and hydrogen chloride 3.6. We never needed to know the stretching at all.`,
         proof: () => solve((q) => { const add = (T: number) => { const one = q * 1e-30, E = 1e6; return (N0 * one * order((one * E) / (KB * T))) / (E0 * E); }; return add(T1) - add(T2) - drop / 1000; }, 0.1, 20),
       });
     },
   },
   {
     id: "whole-curve", name: "How well they line up in any field",
-    spot: "The field is not weak against the heat: p E is as large as k T or larger. Or you are asked how the directions of molecules are spread.",
+    spot: "The field isn't weak compared with the heat, so p E is as large as k T or larger. Or you're asked how the directions of the molecules are spread out.",
     teach: [
-      "Give each molecule a slider s = cos θ. At the top, s = 1, it points along the field, at the bottom, s = −1, against it. Without a field every place of the slider is equally common. (That is a small gift of the round ball: slices of equal thickness have equal skin.)",
-      "Switch the field on, and heat gives each place a share e^(y s), where y is p E divided by k T. It is like air above the ground, only upside down: thickest at the top, and thinner by the factor e each time you go down by 1/y.",
-      "If y is large, all the molecules crowd below the ceiling at s = 1, in a layer with an average depth of 1/y. So the average of s is 1 − 1/y. With y = 10 that is 0.9.",
-      "If y is small, the share hardly changes from bottom to top, and the tilt gives an average of y / 3. In between you need the whole formula: (e^y + e^(−y)) / (e^y − e^(−y)) − 1/y.",
+      "Give each molecule a slider s = cos θ. At the top, s = 1, it points along the field, and at the bottom, s = −1, it points against it. Without a field, every position of the slider is equally common. (We get that from the shape of a ball: slices of equal thickness have equal amounts of skin.)",
+      "Switch the field on, and the number of molecules at each position goes as e^(y s), where y is p E divided by k T. It's like the air above the ground, only upside down: most crowded at the top, and thinner by the factor e each time you go down by 1/y.",
+      "If y is large, all the molecules crowd just below the ceiling at s = 1, on average 1/y below it. So the average of s is 1 − 1/y. For y = 10, that's 0.9.",
+      "If y is small, the numbers hardly change from bottom to top, and that slight tilt gives an average of y / 3. In between, you need the whole formula: (e^y + e^(−y)) / (e^y − e^(−y)) − 1/y.",
     ],
     see: {
       demo: { plot: "align" },
-      guess: "At temperature 1 and field 5, how close to 1 is the alignment? Now set the temperature to 2 and leave the field. Will the alignment fall to half?",
-      saw: "It is 0.80 at first, just 1 − 1/5. At temperature 2 it is about 0.61. That is much more than half, because the curve is already bent here. Only on the straight piece at the start does twice the heat leave half the order.",
+      guess: "At temperature 1 and field 5, how close to 1 is the alignment? Now set the temperature to 2 and leave the field alone. Will the alignment drop to half?",
+      saw: "It starts at 0.80, which is 1 − 1/5. At temperature 2 it's about 0.61, much more than half, because the curve is already bent here. Doubling the heat only halves the order on the straight piece at the start.",
     },
     plan: [
-      "Work out y = p E / (k T), the field against the heat.",
-      "If y is about 5 or more, the order is 1 − 1/y.",
-      "If y is about 0.3 or less, it is y / 3.",
-      "Between them put y into the whole formula, with e^y and e^(−y).",
-      "Check: it must lie between 0 and 1, and grow with y.",
+      "Find y = p E / (k T), which compares the field with the heat.",
+      "If y is about 5 or more, the average of cos θ is 1 − 1/y.",
+      "If y is about 0.3 or less, it's y / 3.",
+      "In between, put y into the whole formula with e^y and e^(−y).",
+      "Check: the result has to lie between 0 and 1, and grow with y.",
     ],
     say: {
-      ask: "Why can the rule \"twice the field, twice the order\" not go on forever?",
-      points: ["Perfect order means that all molecules point along the field", "More than that is not possible", "So the curve must bend and creep up to 1", "The straight rule holds only while the field is weak against the heat"],
-      model: "Order has a limit. When every molecule points along the field, a stronger field cannot improve anything. So the curve that starts as a straight line must bend over and creep toward 1. The simple rule was worked out for a field that is weak against the heat, and only there may I double the one with the other.",
+      ask: "Why can't the rule \"twice the field, twice the order\" go on forever?",
+      points: ["Perfect order means that every molecule points along the field", "You can't do better than that", "So the curve has to bend and creep up to 1", "The straight-line rule only works while the field is weak compared with the heat"],
+      model: "Order has a limit. Once every molecule points along the field, a stronger field can't improve anything. So the curve starts out as a straight line, but then it has to bend over and creep up to 1. The simple rule was worked out for a field that's weak compared with the heat, and only there does doubling one double the other.",
     },
     step: "Going deeper: test it at both ends",
-    before: { lesson: "statistical-mechanics", what: "why a state with the energy U has the share e^(−U/kT)" },
+    before: { lesson: "statistical-mechanics", what: "why the number of molecules in a state with energy U goes as e^(−U/kT)" },
     make: (r, level): Made | null => {
       const where = r.pick(["Strong dipoles in a very cold gas", "Long molecules with a large dipole", "Tiny grains, each with a strong dipole,", "Dipoles in a cold vapor"]);
       const whole = (y: number) => (Math.exp(y) + Math.exp(-y)) / (Math.exp(y) - Math.exp(-y)) - 1 / y;
@@ -649,48 +649,48 @@ const ideas: Idea[] = [
         if (kind === 0) {
           const v = 100 * (1 - 1 / y);
           return sum(r, {
-            q: `${where} are in a very strong field. There p E is ${over(y)}. How well do they line up, in percent of perfect order?`,
+            q: `${where} are in a very strong field, where p E is ${over(y)}. How well do they line up, in percent of perfect order?`,
             unit: "%", v, why: `For large y the average of cos θ is 1 − 1/y = 1 − 1/${y} = ${num(v / 100)}.`,
             miss: [
-              [(100 * y) / 3, "short-rule-too-far", "The rule y / 3 holds only for a weak field. No order can be better than 100 percent.", `${y} / 3 = ${num(y / 3)}`],
-              [100 / y, "stopped-early", "That is what is missing to perfect order.", `1 / ${y} = ${num(1 / y)}`],
-              [100, "all-in-line", "Very nearly, but the bumps still tip each molecule a little to the side.", "All in line"],
-              [100 * (1 - 3 / y), "short-rule-too-far", "The 3 belongs to the weak field. In a strong one 1/y is missing, not 3/y.", `1 − 3/${y} = ${num(1 - 3 / y)}`],
+              [(100 * y) / 3, "short-rule-too-far", "The rule y / 3 only works for a weak field. Order can't be better than 100 percent.", `${y} / 3 = ${num(y / 3)}`],
+              [100 / y, "stopped-early", "That's what's missing from perfect order.", `1 / ${y} = ${num(1 / y)}`],
+              [100, "all-in-line", "Very nearly, but the bumps still tip each molecule a little to one side.", "All lined up"],
+              [100 * (1 - 3 / y), "short-rule-too-far", "The 3 belongs to the rule for a weak field. In a strong one, 1/y is missing, not 3/y.", `1 − 3/${y} = ${num(1 - 3 / y)}`],
             ],
-            hint: "e^(−y) is as good as zero here. What is left of (e^y + e^(−y)) / (e^y − e^(−y)) − 1/y?",
-            sol: [`Here y = p E / (k T) = ${y}, so e^(−y) is as good as zero.`, "The first piece of the formula is then e^y / e^y = 1.", `What is left is 1 − 1/y = 1 − ${num(1 / y)} = ${num(v / 100)}, or ${num(v)} percent.`],
-            sense: "Close to perfect, but never quite there.",
+            hint: "e^(−y) is practically zero here. What's left of (e^y + e^(−y)) / (e^y − e^(−y)) − 1/y?",
+            sol: [`Here y = p E / (k T) = ${y}, so e^(−y) is practically zero.`, "Then the first term of the formula is e^y / e^y = 1.", `That leaves 1 − 1/y = 1 − ${num(1 / y)} = ${num(v / 100)}, or ${num(v)} percent.`],
+            sense: "That's close to perfect, but the last bit is never quite reached.",
             proof: () => 100 * order(y),
           });
         }
         if (kind === 1) {
           const v = y, o = 100 * (1 - 1 / y);
           return sum(r, {
-            q: `${where} should line up to ${num(o)} percent of perfect order. How many times as large as k T must p E be?`,
+            q: `${where} are supposed to line up to ${num(o)} percent of perfect order. How many times as large as k T does p E have to be?`,
             unit: "times", v, why: `1 − 1/y = ${num(o / 100)}, so 1/y = ${num(1 / y)} and y = ${y}.`,
             miss: [
-              [(3 * o) / 100, "short-rule-too-far", "You used y / 3. That rule is for a field that is weak against the heat, and here the order is almost perfect.", `3 × ${num(o / 100)} = ${num((3 * o) / 100)}`],
-              [3 * y, "short-rule-too-far", "The 3 belongs to the rule for a weak field. In a strong one 1/y is missing.", `3 / ${br(1 / y)} = ${num(3 * y)}`],
-              [1 / (o / 100), "upside-down", "You turned the order itself upside down. What is missing to perfect order is 1/y.", `1 / ${br(o / 100)} = ${num(100 / o)}`],
+              [(3 * o) / 100, "short-rule-too-far", "You used y / 3. That rule is for a field that's weak compared with the heat, and here the order is almost perfect.", `3 × ${num(o / 100)} = ${num((3 * o) / 100)}`],
+              [3 * y, "short-rule-too-far", "The 3 belongs to the rule for a weak field. In a strong one, just 1/y is missing.", `3 / ${br(1 / y)} = ${num(3 * y)}`],
+              [1 / (o / 100), "upside-down", "You took one over the order itself. It's the part missing from perfect order that equals 1/y.", `1 / ${br(o / 100)} = ${num(100 / o)}`],
             ],
-            hint: "How much is missing to perfect order? In a strong field that is 1/y.",
-            sol: [`In a strong field the order is 1 − 1/y.`, `Here ${num(100 - o)} percent are missing, so 1/y = ${num(1 / y)}.`, `y = 1 / ${br(1 / y)} = ${y}.`],
-            sense: "The last few percent are the hardest: to halve what is missing you must double the field.",
+            hint: "How much is missing from perfect order? In a strong field, that's 1/y.",
+            sol: [`In a strong field the order is 1 − 1/y.`, `Here ${num(100 - o)} percent is missing, so 1/y = ${num(1 / y)}.`, `y = 1 / ${br(1 / y)} = ${y}.`],
+            sense: "The last few percent are the hardest. To cut what's missing in half, you have to double the field.",
             proof: () => solve((x) => order(x) - o / 100, 1, 200),
           });
         }
         const small = r.pick([0.03, 0.06, 0.09, 0.12, 0.15, 0.18, 0.21, 0.24, 0.27, 0.3]), v = (100 * small) / 3;
         return sum(r, {
-          q: `${where} are in a field in which p E is only ${small} times k T. How well do they line up, in percent of perfect order?`,
+          q: `${where} are in a field where p E is only ${small} times k T. How well do they line up, in percent of perfect order?`,
           unit: "%", v, why: `For small y the average of cos θ is y / 3 = ${small} / 3 = ${num(v / 100)}.`,
           miss: [
-            [100 * small, "stopped-early", "That is p E / (k T) itself. Averaged over all directions in space, only a third of it is left.", `${num(100 * small)}%`],
-            [300 * small, "upside-down", "The 3 belongs below the line.", `3 × ${small} = ${num(3 * small)}`],
-            [100, "all-in-line", "The bumps are far stronger than the field here. Only a faint surplus points along it.", "All in line"],
+            [100 * small, "stopped-early", "That's p E / (k T) itself. When you average over all directions in space, only a third of it is left.", `${num(100 * small)}%`],
+            [300 * small, "upside-down", "The 3 belongs in the bottom.", `3 × ${small} = ${num(3 * small)}`],
+            [100, "all-in-line", "The bumps are far stronger than the field here, so there's only a faint surplus along it.", "All lined up"],
           ],
-          hint: "The field is weak against the heat. Which short rule holds then?",
-          sol: [`y = ${small} is small, so the straight start of the curve is good enough.`, `The average of cos θ is y / 3 = ${num(v / 100)}, or ${num(v)} percent.`],
-          sense: "Ordinary fields never get even this far with single molecules.",
+          hint: "The field is weak compared with the heat. Which short rule works then?",
+          sol: [`y = ${small} is small, so we can use the straight start of the curve.`, `The average of cos θ is y / 3 = ${num(v / 100)}, or ${num(v)} percent.`],
+          sense: "Ordinary fields never get single molecules even this far.",
           proof: () => 100 * order(small),
         });
       }
@@ -699,47 +699,47 @@ const ideas: Idea[] = [
         if (kind === 0) {
           const y = r.pick([0.8, 1, 1.2, 1.5, 1.8, 2, 2.2, 2.5, 2.8, 3, 3.5, 4]), up = Math.exp(y), dn = Math.exp(-y), first = (up + dn) / (up - dn), v = 100 * whole(y), r3 = (x: number) => round(x, 4);
           return sum(r, {
-            q: `${where} are in a field in which p E is ${over(y)}. How well do they line up, in percent of perfect order? (e^${y} = ${num(up, 4)} and e^(−${y}) = ${num(dn, 3)}.)`,
-            unit: "%", v, why: `(${num(up, 4)} + ${num(dn)}) / (${num(up, 4)} − ${num(dn)}) = ${num(first, 4)}. Take away 1/y = ${num(1 / y)}, and ${num(v / 100)} is left.`,
+            q: `${where} are in a field where p E is ${over(y)}. How well do they line up, in percent of perfect order? (e^${y} = ${num(up, 4)} and e^(−${y}) = ${num(dn, 3)}.)`,
+            unit: "%", v, why: `(${num(up, 4)} + ${num(dn)}) / (${num(up, 4)} − ${num(dn)}) = ${num(first, 4)}. Subtract 1/y = ${num(1 / y)}, and ${num(v / 100)} is left.`,
             miss: [
-              [(100 * y) / 3, "short-rule-too-far", `The rule y / 3 is only the straight start of the curve. At y = ${y} the curve is already bent.`, `${y} / 3 = ${num(y / 3)}`],
-              [100 * (1 - 1 / y), "short-rule-too-far", "1 − 1/y is for a very strong field, where e^(−y) is as good as zero. Here it still counts.", `1 − 1/${y} = ${num(1 - 1 / y)}`],
-              [100 / first, "upside-down", "The fraction is turned over, and the 1/y is missing.", `${num(1 / first)}`],
+              [(100 * y) / 3, "short-rule-too-far", `The rule y / 3 is only for the straight start of the curve, and at y = ${y} it's already bent.`, `${y} / 3 = ${num(y / 3)}`],
+              [100 * (1 - 1 / y), "short-rule-too-far", "1 − 1/y is for a very strong field, where e^(−y) is practically zero. Here it still matters.", `1 − 1/${y} = ${num(1 - 1 / y)}`],
+              [100 / first, "upside-down", "The fraction is upside down, and the 1/y is missing.", `${num(1 / first)}`],
             ].filter(([x]) => (x as number) > 2) as Sum["miss"],
             hint: "Put y into (e^y + e^(−y)) / (e^y − e^(−y)) − 1/y.",
-            sol: [`y is neither small nor very large, so use the whole formula.`, `Sum: ${num(up, 4)} + ${num(dn)} = ${num(r3(up + dn), 4)}. Difference: ${num(up, 4)} − ${num(dn)} = ${num(r3(up - dn), 4)}.`, `Divide: ${num(first, 4)}. Take away 1/y = ${num(1 / y)}.`, `${num(v / 100)} is left, or ${num(v)} percent.`],
-            sense: `The short rule would say ${num((100 * y) / 3)} percent${y > 3 ? ", which is more than perfect" : ", which is too much"}.`,
+            sol: [`y is neither small nor very large, so we need the whole formula.`, `Sum: ${num(up, 4)} + ${num(dn)} = ${num(r3(up + dn), 4)}. Difference: ${num(up, 4)} − ${num(dn)} = ${num(r3(up - dn), 4)}.`, `Divide: ${num(first, 4)}. Then subtract 1/y = ${num(1 / y)}.`, `That leaves ${num(v / 100)}, or ${num(v)} percent.`],
+            sense: `The short rule would say ${num((100 * y) / 3)} percent${y > 3 ? ", which is better than perfect" : ", which is too much"}.`,
             proof: () => 100 * order(y),
           });
         }
         if (kind === 1) {
           const th = r.pick([20, 25, 30, 40, 45, 50, 60, 70, 75, 80, 100, 110, 120, 135]), c = Math.cos((th * Math.PI) / 180), v = 50 * (1 - c);
           return sum(r, {
-            q: `Without a field molecules point in all directions equally often. How many percent of them point less than ${th}° away from a certain direction, say straight up?`,
-            unit: "%", v, why: `These have cos θ between ${num(c, 4)} and 1. All values of cos θ from −1 to 1 are equally common, so it is (1 ${c < 0 ? "+" : "−"} ${num(Math.abs(c), 4)}) / 2 = ${num(v / 100)}.`,
+            q: `Without a field, molecules point in all directions equally often. What percent of them point less than ${th}° away from a particular direction, say straight up?`,
+            unit: "%", v, why: `For these, cos θ is between ${num(c, 4)} and 1. All values of cos θ from −1 to 1 are equally common, so it's (1 ${c < 0 ? "+" : "−"} ${num(Math.abs(c), 4)}) / 2 = ${num(v / 100)}.`,
             miss: [
-              [(100 * th) / 180, "grows-evenly", "You shared out the angles evenly. But around the pole of a ball there is little skin, and around its waist a lot. It is cos θ that is spread evenly.", `${th} / 180 = ${num(th / 180)}`],
-              [100 * (1 - c), "stopped-early", "The values of cos θ run from −1 to 1, and that is a way of 2, not of 1.", `1 ${c < 0 ? "+" : "−"} ${num(Math.abs(c), 4)} = ${num(1 - c, 4)}`],
-              [50 * (1 + c), "stopped-early", `That is the share of all the others, more than ${th}° away.`, `(1 ${c < 0 ? "−" : "+"} ${num(Math.abs(c), 4)}) / 2 = ${num((1 + c) / 2)}`],
+              [(100 * th) / 180, "grows-evenly", "You spread out the angles evenly. But a ball has little skin around its poles and a lot around its middle. It's cos θ that's spread evenly.", `${th} / 180 = ${num(th / 180)}`],
+              [100 * (1 - c), "stopped-early", "The values of cos θ run from −1 to 1, which is a range of 2, not 1.", `1 ${c < 0 ? "+" : "−"} ${num(Math.abs(c), 4)} = ${num(1 - c, 4)}`],
+              [50 * (1 + c), "stopped-early", `That's the share of all the others, more than ${th}° away.`, `(1 ${c < 0 ? "−" : "+"} ${num(Math.abs(c), 4)}) / 2 = ${num((1 + c) / 2)}`],
             ].filter(([x]) => (x as number) < 100) as Sum["miss"],
-            hint: "All values of cos θ from −1 to 1 are equally common. Which part of that way belongs to these directions?",
-            sol: ["Let all the arrows start in the middle of a ball. Slices of equal thickness have equal skin, so all values of cos θ are equally common.", `Directions within ${th}° have cos θ from cos ${th}° = ${num(c, 4)} up to 1.`, `That is a way of ${num(1 - c, 4)} out of 2: ${num(v / 100)}, or ${num(v)} percent.`],
-            sense: th === 60 ? "A cone that opens by 60° to each side looks large, and yet it holds only a quarter." : "At 90° it must be half, and at 180° all.",
+            hint: "All values of cos θ from −1 to 1 are equally common. How much of that range belongs to these directions?",
+            sol: ["Draw all the molecules as arrows from the center of a ball. Slices of equal thickness have equal skin, so all values of cos θ are equally common.", `Directions within ${th}° have cos θ between cos ${th}° = ${num(c, 4)} and 1.`, `That's a range of ${num(1 - c, 4)} out of 2, so ${num(v / 100)}, or ${num(v)} percent.`],
+            sense: th === 60 ? "A cone that opens 60° to every side looks huge, but it only holds a quarter of the directions." : "As a check, 90° has to give half and 180° has to give all of them.",
             proof: () => (100 * area((t) => Math.sin(t), 0, (th * Math.PI) / 180)) / area((t) => Math.sin(t), 0, Math.PI),
           });
         }
         const y = r.pick([1, 1.5, 2, 2.5, 3, 4, 5]), T1 = r.pick([10, 20, 30, 50, 100, 200, 300]), f = r.pick([2, 3, 4, 5]), y2 = y / f, v = y2;
         return sum(r, {
-          q: `At ${T1} K p E is ${over(y)} for some molecules. They are warmed to ${T1 * f} K in the same field. What is y = p E / (k T) now?`,
-          unit: "", v, why: `p E stays the same, and k T is ${f} times as large. So y is ${num(y)} / ${f} = ${num(y2)}.`,
+          q: `For some molecules at ${T1} K, p E is ${over(y)}. They're warmed to ${T1 * f} K in the same field. What is y = p E / (k T) now?`,
+          unit: "", v, why: `p E stays the same and k T is ${f} times as large, so y is ${num(y)} / ${f} = ${num(y2)}.`,
           miss: [
-            [y * f, "heat-loosens", "Heat works against the field. So the field counts for less when it gets warmer.", `${num(y)} × ${f} = ${num(y * f)}`],
-            [y, "steady-part", "The field and the dipoles are the same. But y compares them with the heat, and the heat has changed.", `Still ${num(y)}`],
+            [y * f, "heat-loosens", "Heat works against the field, so the field counts for less when it gets warmer.", `${num(y)} × ${f} = ${num(y * f)}`],
+            [y, "steady-part", "The field and the dipoles are the same. But y compares them with the heat, and that has changed.", `Still ${num(y)}`],
             [y / (f * f), "grows-evenly", "The temperature counts only once in y.", `${num(y)} / ${f * f} = ${num(y / (f * f))}`],
           ],
-          hint: "Which of p, E, k and T has changed, and does it stand above or below the line?",
-          sol: ["p E does not depend on the temperature.", `k T is ${f} times as large at ${T1 * f} K.`, `So y = ${num(y)} / ${f} = ${num(y2)}.`],
-          sense: `The order goes from ${num(100 * whole(y), 2)} to ${num(100 * whole(y2), 2)} percent. ${y2 < 0.5 ? "From here on it nearly follows the short rule y / 3." : "It is still on the bent part of the curve."}`,
+          hint: "Which of p, E, k and T has changed, and is it in the top or the bottom?",
+          sol: ["p E doesn't depend on the temperature.", `k T is ${f} times as large at ${T1 * f} K.`, `So y = ${num(y)} / ${f} = ${num(y2)}.`],
+          sense: `The order goes from ${num(100 * whole(y), 2)} to ${num(100 * whole(y2), 2)} percent. ${y2 < 0.5 ? "From here on, the short rule y / 3 works well." : "That's still on the bent part of the curve."}`,
           proof: () => { const pE = y * KB * T1; let n = 0; for (let i = 0; i < 1000; i++) n += pE / 1000 / (KB * T1 * f); return n; },
         });
       }
@@ -747,91 +747,91 @@ const ideas: Idea[] = [
       if (kind === 0) {
         const y = r.pick([0.5, 0.8, 1, 1.2, 1.5, 2, 2.5, 3]), c = r.pick([0, 0.5, -0.5, 0.8]), up = Math.exp(y), dn = Math.exp(-y), at = Math.exp(y * c), v = (100 * (up - at)) / (up - dn), flat = 50 * (1 - c), th = { 0: "90°", 0.5: "60°", "-0.5": "120°", 0.8: "37°" }[String(c)];
         return sum(r, {
-          q: `Dipoles are in a field in which p E is ${over(y)}. How many percent of them point less than ${th} away from the field? There cos θ is above ${num(c)}. (e^${y} = ${num(up, 4)}, e^(−${y}) = ${num(dn, 4)}${c === 0 ? "" : `, e^(${num(y * c)}) = ${num(at, 4)}`}.)`,
-          unit: "%", v, why: `Add up the shares e^(y s) from s = ${num(c)} to 1, and divide by the sum from −1 to 1: (${num(up, 4)} − ${num(at, 4)}) / (${num(up, 4)} − ${num(dn, 4)}) = ${num(v / 100)}.`,
+          q: `Dipoles are in a field where p E is ${over(y)}. What percent of them point less than ${th} away from the field, so that cos θ is above ${num(c)}? (e^${y} = ${num(up, 4)}, e^(−${y}) = ${num(dn, 4)}${c === 0 ? "" : `, e^(${num(y * c)}) = ${num(at, 4)}`}.)`,
+          unit: "%", v, why: `Add up e^(y s) from s = ${num(c)} to 1 and divide by the sum from −1 to 1: (${num(up, 4)} − ${num(at, 4)}) / (${num(up, 4)} − ${num(dn, 4)}) = ${num(v / 100)}.`,
           miss: [
-            [flat, "steady-part", "That is right without a field. With it, the directions along the field are more common.", `(1 ${c < 0 ? "+" : "−"} ${num(Math.abs(c))}) / 2 = ${num(flat / 100)}`],
-            [100 - v, "stopped-early", "That is the share of those that point farther away.", `(${num(at, 4)} − ${num(dn, 4)}) / (${num(up, 4)} − ${num(dn, 4)}) = ${num(1 - v / 100)}`],
-            [100 * whole(y), "stopped-early", "That is the average of cos θ, the order. The question is how many point into this cone.", num(whole(y))],
-            [Math.min(99, (100 * at) / up), "stopped-early", "You compared the shares of two single directions. All the directions between them have to be added up.", `${num(at, 4)} / ${br(up, 4)} = ${num(at / up)}`],
+            [flat, "steady-part", "That's right without a field. With the field on, directions along it are more common.", `(1 ${c < 0 ? "+" : "−"} ${num(Math.abs(c))}) / 2 = ${num(flat / 100)}`],
+            [100 - v, "stopped-early", "That's the share of the molecules that point farther away.", `(${num(at, 4)} − ${num(dn, 4)}) / (${num(up, 4)} − ${num(dn, 4)}) = ${num(1 - v / 100)}`],
+            [100 * whole(y), "stopped-early", "That's the average of cos θ, the order. The question is how many molecules point into this cone.", num(whole(y))],
+            [Math.min(99, (100 * at) / up), "stopped-early", "You compared just two single directions. You have to add up all the directions in between.", `${num(at, 4)} / ${br(up, 4)} = ${num(at / up)}`],
           ],
-          hint: "The shares go as e^(y s), and the sum over a range of s is the climb of e^(y s) / y.",
-          sol: [`Every s = cos θ has the share e^(y s), and without a field all s are equally common.`, `The curve whose slope is e^(y s) is e^(y s) / y. So the sum from ${num(c)} to 1 is (e^${y} − ${c === 0 ? "1" : `e^(${num(y * c)})`}) / y.`, `The sum from −1 to 1 is (e^${y} − e^(−${y})) / y. When you divide, the y cancels.`, `(${num(up, 4)} − ${num(at, 4)}) / (${num(up, 4)} − ${num(dn, 4)}) = ${num(v / 100)}, or ${num(v)} percent.`],
-          sense: `Without a field it would be ${num(flat)} percent. The field has drawn some more into the cone.`,
+          hint: "The number at each s goes as e^(y s), and the sum over a range of s is how much e^(y s) / y climbs there.",
+          sol: [`Without a field, all values of s = cos θ are equally common. With it, the number at each s goes as e^(y s).`, `The curve whose slope is e^(y s) is e^(y s) / y, so the sum from ${num(c)} to 1 is (e^${y} − ${c === 0 ? "1" : `e^(${num(y * c)})`}) / y.`, `The sum from −1 to 1 is (e^${y} − e^(−${y})) / y. When you divide, the y cancels.`, `(${num(up, 4)} − ${num(at, 4)}) / (${num(up, 4)} − ${num(dn, 4)}) = ${num(v / 100)}, or ${num(v)} percent.`],
+          sense: `Without a field it would be ${num(flat)} percent. The field has pulled some more into the cone.`,
           proof: () => (100 * area((s) => Math.exp(y * s), c, 1)) / area((s) => Math.exp(y * s), -1, 1),
         });
       }
       if (kind === 1) {
         const p = r.pick([2, 3, 3.6, 4.9, 5.4, 6.2, 8, 10]), T = r.pick([4, 10, 20, 50, 77, 100, 300]), y = r.pick([5, 8, 10, 20]), v = (y * KB * T) / (p * 1e-30) / 1e6;
         return sum(r, {
-          q: `Molecules with a dipole of ${p} × 10⁻³⁰ C m are held at ${T} K. How strong a field lines them up to ${num(100 * (1 - 1 / y))} percent of perfect order, in millions of volts per meter? Here k = 1.38 × 10⁻²³ J/K. Suppose that they can turn freely.`,
-          unit: "", v, why: `The order 1 − 1/y needs y = ${y}. So E = ${y} k T / p = ${num(v * 1e6)} volts per meter.`,
+          q: `Molecules with a dipole of ${p} × 10⁻³⁰ C m are held at ${T} K. They can turn freely. How strong a field do you need to line them up to ${num(100 * (1 - 1 / y))} percent of perfect order, in millions of volts per meter? Use k = 1.38 × 10⁻²³ J/K.`,
+          unit: "", v, why: `For this order, 1 − 1/y, we need y = ${y}. So E = ${y} k T / p = ${num(v * 1e6)} volts per meter.`,
           miss: [
-            [(3 * (1 - 1 / y) * KB * T) / (p * 1e-30) / 1e6, "short-rule-too-far", "You used y / 3 for the order. So close to perfect order the curve is long bent, and it takes a much stronger field.", `y = 3 × ${num(1 - 1 / y)} = ${num(3 * (1 - 1 / y))}`],
-            [v / y, "stopped-early", "That is the field at which p E is just as large as k T. It gives only 31 percent.", `k T / p = ${num((v / y) * 1e6)}`],
-            [v * 10, "powers-of-ten", "One power of ten went astray. −23 + 30 is 7.", num(v * 10)],
+            [(3 * (1 - 1 / y) * KB * T) / (p * 1e-30) / 1e6, "short-rule-too-far", "You used y / 3 for the order. This close to perfect order the curve has long been bent, and it takes a much stronger field.", `y = 3 × ${num(1 - 1 / y)} = ${num(3 * (1 - 1 / y))}`],
+            [v / y, "stopped-early", "That's the field where p E is just as large as k T. It only gives 31 percent.", `k T / p = ${num((v / y) * 1e6)}`],
+            [v * 10, "powers-of-ten", "A power of ten went missing. −23 + 30 is 7.", num(v * 10)],
           ],
-          hint: "First find y from the order, with 1 − 1/y. Then p E = y k T.",
-          sol: [`What is missing to perfect order is 1/y = ${num(1 / y)}, so y = ${y}.`, `y is p E / (k T), so p E = ${y} × 1.38 × 10⁻²³ × ${T} = ${num(y * KB * T)} J.`, `E = ${num(y * KB * T)} / (${p} × 10⁻³⁰) = ${num(v * 1e6)} volts per meter, or ${num(v)} million.`],
-          sense: v > 30 ? "No insulator stands such a field. Single molecules cannot be lined up this way unless it is very cold." : v > 3 ? "Air would break down at 3 million. In a vacuum such fields can be made." : "At such low temperatures it can really be done.",
+          hint: "First find y from the order, using 1 − 1/y. Then p E = y k T.",
+          sol: [`What's missing from perfect order is 1/y = ${num(1 / y)}, so y = ${y}.`, `y is p E / (k T), so p E = ${y} × 1.38 × 10⁻²³ × ${T} = ${num(y * KB * T)} J.`, `E = ${num(y * KB * T)} / (${p} × 10⁻³⁰) = ${num(v * 1e6)} volts per meter, or ${num(v)} million.`],
+          sense: v > 30 ? "No insulator can take a field like that. You can't line up single molecules this way unless it's very cold." : v > 3 ? "Air would break down at 3 million, but in a vacuum you can make fields like this." : "At temperatures this low, it can really be done.",
           proof: () => solve((E) => order((p * 1e-30 * E * 1e6) / (KB * T)) - (1 - 1 / y), v / 50, v * 3),
         });
       }
       const ratio = r.chance(0.5), y = r.pick(ratio ? [1, 1.5, 2, 2.5, 3, 4] : [0.5, 1, 1.5, 2, 2.5, 3, 4]), v = Math.exp(2 * y);
       if (ratio) return sum(r, {
-        q: `In a strong field p E is ${over(y)}. How many times as many molecules point almost exactly along the field as point almost exactly against it, within equally small cones?`,
-        unit: "times", v, why: `Along the field the energy is −p E, against it +p E. The difference is ${num(2 * y)} k T, so the ratio is e^${num(2 * y)} = ${num(v)}.`,
+        q: `In a strong field, p E is ${over(y)}. Compare two equally small cones, one along the field and one against it. How many times as many molecules point into the first one?`,
+        unit: "times", v, why: `Along the field the energy is −p E, and against it it's +p E. The difference is ${num(2 * y)} k T, so the ratio is e^${num(2 * y)} = ${num(v)}.`,
         miss: [
-          [Math.exp(y), "stopped-early", "You counted the way from across the field to along it. From against to along it is twice as far.", `e^${y} = ${num(Math.exp(y))}`],
-          [2 * y, "short-rule-too-far", "You took the exponent for the answer. e^x is close to 1 + x only for tiny x.", `2 × ${y} = ${num(2 * y)}`],
-          [1 + 2 * y, "short-rule-too-far", "You used 1 + x for e^x. That holds only for a tiny x, so for a field that is weak against the heat.", `1 + ${num(2 * y)} = ${num(1 + 2 * y)}`],
+          [Math.exp(y), "stopped-early", "That's the ratio between along the field and at right angles to it. From against the field to along it, the energy changes by twice as much.", `e^${y} = ${num(Math.exp(y))}`],
+          [2 * y, "short-rule-too-far", "You gave the exponent as the answer. The ratio is e to that power.", `2 × ${y} = ${num(2 * y)}`],
+          [1 + 2 * y, "short-rule-too-far", "You used 1 + x for e^x. That only works for a tiny x, which means a field that's weak compared with the heat.", `1 + ${num(2 * y)} = ${num(1 + 2 * y)}`],
         ],
-        hint: "What is the energy along the field, and what against it? The share goes as e^(−U/kT).",
-        sol: ["Along the field U = −p E, against it U = +p E.", `The shares are e^${y} and e^(−${y}).`, `Their ratio is e^(2 × ${y}) = ${num(v)}.`],
-        sense: `For water in 100,000 volts per meter it would be 7,001 to 6,999. Here y is not tiny any more.`,
+        hint: "What's the energy along the field, and what is it against the field? The number of molecules goes as e^(−U/kT).",
+        sol: ["Along the field U = −p E, and against it U = +p E.", `So the numbers of molecules go as e^${y} and e^(−${y}).`, `Their ratio is e^(2 × ${y}) = ${num(v)}.`],
+        sense: `For water at 100,000 volts per meter it would be 7,001 to 6,999, but here y isn't tiny anymore.`,
         proof: () => area((s) => Math.exp(y * s), 0.9999, 1, 10) / area((s) => Math.exp(y * s), -1, -0.9999, 10),
       });
       const E = y * whole(y);
       return sum(r, {
-        q: `In a strong field p E is ${over(y)}. What is the average energy that a dipole has given up by turning, in units of k T? (${num((Math.exp(y) + Math.exp(-y)) / (Math.exp(y) - Math.exp(-y)), 4)} is the value of (e^y + e^(−y)) / (e^y − e^(−y)).)`,
-        unit: "k T", v: E, why: `The energy is −p E cos θ. The average of cos θ is ${num(whole(y))}, so it is ${y} × ${num(whole(y))} = ${num(E)} k T.`,
+        q: `In a strong field, p E is ${over(y)}. A dipole at right angles to the field has zero energy. How far below zero is the average energy of the dipoles, in units of k T? (${num((Math.exp(y) + Math.exp(-y)) / (Math.exp(y) - Math.exp(-y)), 4)} is the value of (e^y + e^(−y)) / (e^y − e^(−y)).)`,
+        unit: "k T", v: E, why: `The energy is −p E cos θ. The average of cos θ is ${num(whole(y))}, so on average it's ${y} × ${num(whole(y))} = ${num(E)} k T below zero.`,
         miss: [
-          [y, "all-in-line", "That is what a dipole gives up if it stands exactly in line. On average they do not.", `${y} k T`],
-          [(y * y) / 3, "short-rule-too-far", "You used y / 3 for the average of cos θ. Here the curve is already bent.", `${y} × ${num(y / 3)} = ${num((y * y) / 3)}`],
-          [whole(y), "stopped-early", "That is the average of cos θ. The energy is p E times that.", num(whole(y))],
+          [y, "all-in-line", "That's for a dipole that points exactly along the field. On average they don't.", `${y} k T`],
+          [(y * y) / 3, "short-rule-too-far", "You used y / 3 for the average of cos θ, but here the curve is already bent.", `${y} × ${num(y / 3)} = ${num((y * y) / 3)}`],
+          [whole(y), "stopped-early", "That's the average of cos θ. The energy is p E times that.", num(whole(y))],
         ],
-        hint: "First the average of cos θ from the whole formula. Then U = −p E cos θ.",
-        sol: [`The average of cos θ is ${num(whole(y) + 1 / y, 4)} − 1/${y} = ${num(whole(y))}.`, "The energy given up is p E cos θ, and p E does not depend on the angle.", `On average it is ${y} k T × ${num(whole(y))} = ${num(E)} k T.`],
-        sense: `It is less than the ${y} k T of perfect order, as it must be.`,
+        hint: "First find the average of cos θ from the whole formula. Then use U = −p E cos θ.",
+        sol: [`The average of cos θ is ${num(whole(y) + 1 / y, 4)} − 1/${y} = ${num(whole(y))}.`, "The energy is p E cos θ below zero, and p E is the same at every angle.", `On average that's ${y} k T × ${num(whole(y))} = ${num(E)} k T.`],
+        sense: `It's less than the ${y} k T of perfect order, as it has to be.`,
         proof: () => area((s) => y * s * Math.exp(y * s), -1, 1) / area((s) => Math.exp(y * s), -1, 1),
       });
     },
   },
   {
-    id: "who-can-follow", name: "Which part of a material answers", concept: true,
-    spot: "κ is measured for different molecules, at different temperatures or with a field that flips faster and faster, and you are asked what that tells about the molecules.",
+    id: "who-can-follow", name: "Which part of a material responds", concept: true,
+    spot: "κ is measured for different molecules, at different temperatures, or with a field that flips faster and faster, and you're asked what that says about the molecules.",
     teach: [
-      "Music plays, and people move to it. A heavy couple that has to turn around in a crowd can follow a slow waltz. Play faster, and they give up and stand still. Someone who only taps a finger follows even very fast music. Three kinds of dancers live in a material: molecules that turn, whole atoms that shift against each other, and electrons.",
-      "Play the field slowly, and all three join in. Water has κ = 80. For a field that flips a thousand million million times a second, as in light, only the electrons are left, and it has 1.8. The electrons do much the same all the time.",
-      "Then there is the heat. It disturbs only the turning. So if you warm a gas in a closed box and κ − 1 falls, there are molecules that turn. If it does not change, they are only stretched.",
-      "And who can turn? Only a molecule with two ends. Draw an arrow for each bond, from minus to plus, and put the arrows together. In a straight or evenly built molecule they cancel. In a bent or lopsided one something is left.",
+      "Picture people moving to music. A couple that has to turn around in a crowd can follow a slow waltz, but if you speed up the music, they give up and stand still. Someone just tapping a finger can follow even very fast music. A material has three kinds of dancers: molecules that turn, whole atoms that shift against each other, and electrons.",
+      "If the field changes slowly, everything that can move joins in, and water has κ = 80. Light flips about a million billion times a second, and then only the electrons are left, so κ is just 1.8. The electrons do much the same thing in both cases.",
+      "Then there's heat, which only disturbs the turning. So if you warm a gas in a closed box and κ − 1 drops, some of its molecules turn. If it doesn't change, they're only being stretched.",
+      "And which molecules can turn? Only those with a plus end and a minus end. Draw an arrow for each bond, from minus to plus, and put the arrows together. In a straight or evenly built molecule they cancel, and in a bent or lopsided one something is left over.",
     ],
     see: {
       demo: { plot: "polargas" },
-      guess: "The gas has dipoles, and its line slopes. Pull the dipole down to 0. What happens to the slope, and does the line fall to zero?",
-      saw: "The line becomes flat, but it does not fall to zero. It stays at 0.5 thousandths, the stretching. So the slope tells about turning and the height on the left tells about stretching. They are two separate pieces of news.",
+      guess: "This gas has dipoles, and its line slopes. Pull the dipole down to 0. What happens to the slope, and does the line drop to zero?",
+      saw: "The line goes flat, but it doesn't drop to zero. It stays at 0.5 thousandths, which is the stretching. So the slope tells you about turning, and the height at the far left tells you about stretching.",
     },
     plan: [
-      "Shape first: draw the arrows of the bonds. Do they cancel?",
-      "Does κ − 1 change with the heat? Then something turns.",
-      "How fast does the field flip? Cross out all that cannot keep up: first turning molecules, then shifting atoms, at last electrons.",
-      "Is the molecule free to turn, or held in a crystal?",
-      "What is left gives κ.",
+      "Start with the shape. Draw the arrows of the bonds and see if they cancel.",
+      "Does κ − 1 change with the heat, in a closed box? Then something turns.",
+      "How fast does the field flip? Cross out whatever can't keep up: first the turning molecules, then the shifting atoms.",
+      "Is the molecule free to turn, or is it held in a crystal?",
+      "Whatever is left gives you κ.",
     ],
     say: {
-      ask: "A plate made of glass stays cool in a microwave oven, while the soup on it gets hot. Why?",
-      points: ["Water molecules are dipoles and turn with the field", "They cannot quite keep up and are dragged along among their neighbors, which makes heat", "In glass there are hardly any molecules that can turn", "The electrons in the glass follow without lagging and give everything back"],
-      model: "In the soup the water molecules try to turn with the field, about five thousand million times a second. They are always a little late and rub against their neighbors, and that makes heat. In glass everything is held in place. Only electrons and atoms shift a little, and they follow so easily that they give back what they take. So the glass gets warm only from the soup.",
+      ask: "A glass plate stays cool in a microwave oven while the soup on it gets hot. Why?",
+      points: ["Water molecules are dipoles and turn with the field", "They're always a little late and get dragged along among their neighbors, which makes heat", "Hardly anything in glass can turn", "The electrons in the glass keep up easily and give back all the energy they take"],
+      model: "In the soup, the water molecules try to turn with the field, which flips about 5 billion times a second. They're always a little late, so they get dragged through their neighbors, and that makes heat. In glass everything is held in place. Only the electrons and atoms shift a little, and they follow so easily that they give back nearly all the energy they take. So the glass mostly gets its warmth from the soup.",
     },
     step: "Too slow for light",
     before: { lesson: "refractive-index", what: "how electrons that swing in the light make it seem slower, and what n is" },
@@ -840,54 +840,54 @@ const ideas: Idea[] = [
         (r) => {
           const [name, shape, polar, why] = r.pick([
             ["Carbon dioxide", "a straight row, O C O", false, "The two halves pull in opposite directions and cancel."],
-            ["Water", "bent like a wide V, with the oxygen at the tip", true, "Both halves have a part that points toward the open side, and these add up."],
+            ["Water", "bent like a wide V, with the oxygen at the tip", true, "Both halves partly point toward the open side, and those parts add up."],
             ["Carbon disulfide", "a straight row, S C S", false, "The two halves pull in opposite directions and cancel."],
-            ["Hydrogen chloride", "one hydrogen and one chlorine, and the chlorine holds the electrons more tightly", true, "There is only one arrow, so nothing can cancel it."],
-            ["Nitrogen", "two equal atoms", false, "The two ends are alike, so neither can be plus or minus."],
-            ["Ammonia", "a low pyramid, with the nitrogen at the top and three hydrogens below", true, "The three arrows all have a part that points from the top to the base, and these add up."],
-            ["Methane", "a carbon in the middle and four hydrogens, evenly spread around it in space", false, "Four equal arrows, evenly spread in all directions, cancel."],
+            ["Hydrogen chloride", "one hydrogen and one chlorine, and the chlorine holds the electrons more tightly", true, "There's only one arrow, so nothing can cancel it."],
+            ["Nitrogen", "two equal atoms", false, "The two ends are the same, so neither has a reason to be plus or minus."],
+            ["Ammonia", "a low pyramid, with the nitrogen at the top and three hydrogens below", true, "The three arrows all partly point from the top toward the base, and those parts add up."],
+            ["Methane", "a carbon in the middle and four hydrogens, evenly spread around it in space", false, "Four equal arrows spread evenly in all directions cancel."],
           ] as const);
           return {
-            question: `${name}: ${shape}. Does this molecule have two charged ends of its own, without any field?`,
-            right: [polar ? "Yes, it is polar" : "No, it is nonpolar", why],
+            question: `${name}: ${shape}. Does this molecule have a plus end and a minus end of its own, even without a field?`,
+            right: [polar ? "Yes, it's polar" : "No, it's nonpolar", why],
             wrong: [
-              polar ? ["No, because the molecule as a whole is neutral", "Neutral means that plus and minus are equal in amount. Their middles can still be in different places.", "arrows-as-numbers"] : [name === "Nitrogen" ? "Yes, because every atom has plus and minus in it" : "Yes, because each of its bonds has a plus and a minus end", name === "Nitrogen" ? "It has both, but their middles lie at the same place." : "Each bond does. But arrows that point in opposite directions cancel.", "arrows-as-numbers"],
-              ["Only when it is warm enough", "Heat turns the molecule about. It does not give it a dipole, or take one away.", "heat-loosens"],
+              polar ? ["No, because the whole molecule is neutral", "Neutral only means there's as much plus as minus. The middle of the plus can still be in a different place from the middle of the minus.", "arrows-as-numbers"] : [name === "Nitrogen" ? "Yes, because every atom has plus and minus in it" : "Yes, because each of its bonds has a plus and a minus end", name === "Nitrogen" ? "It does have both, but their middles are in the same place." : "Each bond does. But arrows that point in opposite directions cancel.", "arrows-as-numbers"],
+              ["Only when it's warm enough", "Heat knocks the molecule around, but it doesn't give it a dipole or take one away.", "heat-loosens"],
             ],
-            solution: ["Draw an arrow for each bond, from its minus end to its plus end.", `Look at the shape: ${shape}.`, why],
-            sense: polar ? "In a field such a molecule is turned, and its κ falls when the gas is warmed." : "In a field such a molecule can only be stretched, and its κ does not depend on the heat.",
-            because: polar ? "Measured in a closed box, κ − 1 of this gas falls when it is warmed. That shows that something turns." : "Measured in a closed box, κ of this gas is the same at every temperature. So nothing turns.",
+            solution: ["Draw an arrow for each bond, from its minus end to its plus end.", `Now look at the shape: ${shape}.`, why],
+            sense: polar ? "A field turns a molecule like this, and κ of the gas drops when you warm it." : "A field can only stretch a molecule like this, so κ doesn't depend on the heat.",
+            because: polar ? "In a closed box, κ − 1 of this gas drops when you warm it, and that shows that something turns." : "In a closed box, κ of this gas is the same at every temperature, so nothing in it turns.",
           };
         },
         (r) => {
           const change = r.chance(0.5), who = r.pick(PEOPLE), T2 = r.pick([400, 500, 600]), hot = num(0.4 + (6 * 300) / T2);
           return {
-            question: `${who} warms a gas in a closed box. At 300 K κ − 1 is ${change ? "6.4" : "0.9"} thousandths, and at ${T2} K it is ${change ? hot : "still 0.9"}. What does that say about the molecules?`,
-            right: change ? ["They are polar, and heat disturbs their order", "Only turning depends on the heat. So something in this gas turns."] : ["They are nonpolar and are only stretched", "Heat does not change how stiffly electrons are held, so the stretching stays."],
+            question: `${who} warms a gas in a closed box. At 300 K κ − 1 is ${change ? "6.4" : "0.9"} thousandths, and at ${T2} K it is ${change ? hot : "still 0.9"}. What does that tell you about its molecules?`,
+            right: change ? ["They're polar, and heat disturbs their order", "Only turning depends on the heat, so something in this gas must be turning."] : ["They're nonpolar and are only stretched", "Heat doesn't change how stiffly electrons are held, so the stretching stays the same."],
             wrong: change ? [
-              ["They are nonpolar, and heat makes them stiffer", "The springs of the electrons do not notice the heat. If they were alone, nothing would change.", "familiar-cause"],
-              ["There are fewer of them in the box now", "The box is closed. Every molecule is still there.", "familiar-cause"],
+              ["They're nonpolar, and heat makes them stiffer", "The springs of the electrons don't notice the heat. If stretching were all there was, nothing would change.", "familiar-cause"],
+              ["There are fewer of them in the box now", "The box is closed, so every molecule is still there.", "familiar-cause"],
             ] : [
-              ["They do not answer the field at all", "Then κ − 1 would be zero. It is small and steady, and that is something else.", "steady-part"],
-              ["They are strong dipoles that heat cannot disturb", "Heat disturbs every dipole of a molecule's size. A strong one would show it most clearly.", "all-in-line"],
+              ["They don't respond to the field at all", "Then κ − 1 would be zero. It's small and steady, but it isn't zero.", "steady-part"],
+              ["They're strong dipoles that heat can't disturb", "Heat disturbs every dipole the size of a molecule, and a strong one would show it most clearly.", "all-in-line"],
             ],
-            solution: ["κ − 1 has two parts. Stretching does not depend on the heat, and turning goes with one over the kelvins.", change ? "Here κ − 1 changes, though no molecule can leave. So there is a part that turns." : "Here nothing changes. So there is no part that turns.", change ? "Molecules that turn have two ends of their own: they are polar." : "The molecules have no two ends of their own, and the 0.9 comes from their stretched electrons."],
-            sense: "In this way people found the shapes of molecules long before they could be seen.",
-            because: change ? "Plot κ − 1 against 1/T, and the points lie on a line that slopes. A slope means a dipole." : "Plot κ − 1 against 1/T, and the points lie on a flat line. No slope means no dipole.",
+            solution: ["κ − 1 has two parts. Stretching doesn't depend on the heat, and turning goes as one over the temperature in kelvin.", change ? "Here κ − 1 changes even though no molecule can leave, so part of it must be turning." : "Here nothing changes, so there's no turning.", change ? "Molecules that a field can turn have a plus end and a minus end, so they're polar." : "So the molecules have no dipole of their own, and the 0.9 comes from their stretched electrons."],
+            sense: "This is how people worked out the shapes of molecules long before anyone could see them.",
+            because: change ? "Plot κ − 1 against 1/T and you get a line that slopes. A slope means there's a dipole." : "Plot κ − 1 against 1/T and you get a flat line. No slope means no dipole.",
           };
         },
         (r) => {
-          const [fast, how] = r.pick([["visible light", "a thousand million million times"], ["green light from a laser", "a thousand million million times"], ["the light of a lamp", "several hundred million million times"]] as const);
+          const [fast, how] = r.pick([["visible light", "a million billion times"], ["green light from a laser", "a million billion times"], ["the light of a lamp", "several hundred trillion times"]] as const);
           return {
-            question: `Water has κ = 80 in a steady field. In ${fast} the field flips ${how} each second, and water acts as if κ were 1.8. Why?`,
-            right: ["The molecules have no time to turn over in light", "Only their electrons can follow. An electron is light and free enough, and a whole molecule among its neighbors is much too slow."],
+            question: `Water has κ = 80 in a steady field. In ${fast} the field flips ${how} a second, and water behaves as if κ were only 1.8. Why?`,
+            right: ["In light, the molecules have no time to turn around", "Only their electrons can keep up. An electron is very light, while a whole molecule crowded by neighbors is much too slow."],
             wrong: [
-              ["Light takes away the dipole of the molecules", "The bent shape stays, and with it the dipole. It is only too slow to follow.", "time-forgotten"],
-              ["The light heats the water, and that spoils the order", "Even boiling water has a κ of about 55 in a steady field. Heat cannot do this.", "familiar-cause"],
+              ["Light takes away the dipole of the molecules", "The molecules stay bent, so they keep their dipole. They're just too slow to follow.", "time-forgotten"],
+              ["The light heats the water, and that destroys the order", "Even boiling water has a κ of about 55 in a steady field, so heat can't be the reason.", "familiar-cause"],
             ],
-            solution: ["In a steady field two things answer: whole molecules turn, and electrons shift.", "To follow light, a molecule would have to turn over in far less than a millionth of a millionth of a second. It hardly begins to move.", "Electrons can do it. What is left is their part, and it gives 1.8, the square of the refractive index 1.33."],
-            sense: "For gases without dipoles, κ and the square of the refractive index are the same, for only electrons take part in both cases.",
-            because: "Go down with the frequency, from light to radio waves, and the 80 comes back. So nothing about the molecules has changed.",
+            solution: ["In a steady field two things respond: whole molecules turn, and electrons shift.", "To follow light, a molecule would have to turn around in far less than a trillionth of a second. It hardly begins to move.", "Electrons can do it. So their part is what's left, and it gives 1.8, the square of the refractive index 1.33."],
+            sense: "For gases without dipoles, κ and the square of the refractive index are nearly the same, because only electrons respond in both cases.",
+            because: "Lower the frequency from light down to radio waves, and the 80 comes back. So nothing about the molecules had changed.",
           };
         },
       ],
@@ -895,124 +895,124 @@ const ideas: Idea[] = [
         (r) => {
           const [name, k, n2, polar] = r.pick([["Benzene", 2.28, 2.25, false], ["Acetone", 21, 1.85, true], ["Liquid paraffin", 2.2, 2.2, false], ["Alcohol", 25, 1.85, true], ["Carbon tetrachloride", 2.24, 2.13, false], ["Glycerin", 42, 2.17, true]] as const);
           return {
-            question: `For the liquid ${name.toLowerCase()} κ is ${k} in a slow field, and the square of its refractive index for light is ${n2}. What does the comparison tell you?`,
-            right: polar ? ["Its molecules turn in the slow field, but not in light", `They are polar. The electrons account for ${n2}. All the rest needs time, so it comes from turning.`] : ["Its molecules have no dipoles of their own", "They are nonpolar, and electrons do nearly all of the answering in both cases. If something slow took part, the slow field would give much more than light does."],
+            question: `For the liquid ${name.toLowerCase()}, κ is ${k} in a slow field, and the square of its refractive index for light is ${n2}. What does comparing the two tell you?`,
+            right: polar ? ["Its molecules turn in the slow field, but not in light", `They're polar. The electrons account for the ${n2}. Everything above that comes from something slow, the turning.`] : ["Its molecules have no dipoles of their own", "They're nonpolar, and electrons do nearly all of the work in both cases. If something slow took part, κ would be much bigger in the slow field than in light."],
             wrong: polar ? [
-              ["One of the two must be a mistake, because κ is always n²", "That holds only if the same parts answer in both cases. Light is too fast for whole molecules.", "time-forgotten"],
-              ["Its electrons are held very loosely", "Then light would show it as well. Loose electrons would make n large, too.", "familiar-cause"],
+              ["One of them must be a mistake, because κ is always n²", "That's only true if the same things respond in both cases. Light is too fast for whole molecules.", "time-forgotten"],
+              ["Its electrons are held very loosely", "Then light would show it as well, because loose electrons would make n large too.", "familiar-cause"],
             ] : [
-              ["Its molecules are strong dipoles, all in line even in light", "No molecule turns over fast enough for light. And dipoles that turn would show in the slow field.", "all-in-line"],
-              ["Its molecules do not answer the field at all", "Then both numbers would be 1. They are alike, but they are not nothing.", "steady-part"],
+              ["Its molecules are strong dipoles, all lined up even in light", "No molecule can turn fast enough for light. And if dipoles could turn, you'd see it in the slow field.", "all-in-line"],
+              ["Its molecules don't respond to the field at all", "Then both numbers would be 1. They're nearly equal, but they aren't 1.", "steady-part"],
             ],
-            solution: [`Light is too fast for everything but electrons. So ${n2} is what the electrons give.`, `In a slow field all parts can answer, and the result is ${k}.`, polar ? `The large difference comes from something slow: molecules that turn. So they have two ends of their own.` : "The two are nearly equal, so hardly anything slow takes part. The molecules have no dipoles of their own."],
-            sense: polar ? "Water is the extreme case, with 80 and 1.8." : "Pure oils behave much like this. That is why oil warms so slowly in a microwave oven.",
-            because: polar ? "Freeze the liquid, and in the same slow field κ falls to a few units. The electrons are all still there, but nothing can turn quickly any more." : "Warm it, and κ changes only a little, as the liquid expands. Dipoles that turn would show the heat much more.",
+            solution: [`Light is too fast for everything except electrons, so ${n2} is what the electrons give.`, `In a slow field everything can respond, and the result is ${k}.`, polar ? `The big difference comes from something slow, molecules that turn. So they must have dipoles of their own.` : "The two are nearly equal, so hardly anything slow takes part. The molecules have no dipoles of their own."],
+            sense: polar ? "Water is the extreme case, with 80 and 1.8." : "Pure oils behave much like this, which is why oil warms up so slowly in a microwave oven.",
+            because: polar ? "Freeze the liquid, and in the same slow field κ drops to a few units. The electrons are all still there, but nothing can turn quickly anymore." : "Warm it, and κ changes only a little, as the liquid expands. Dipoles that turn would react to the heat much more.",
           };
         },
         (r) => {
           const [ice, water] = r.pick([["frozen berries", "a cup of cold water"], ["an ice cube", "a spoonful of water"], ["frozen soup", "soup from the refrigerator"], ["frozen bread dough", "fresh dough"]] as const);
           return {
-            question: `In a microwave oven ${water} gets hot quickly, but ${ice} at first hardly at all. Once a wet spot has formed, it races ahead. Why?`,
-            right: ["The water molecules in ice cannot turn quickly", "Held in a crystal, a molecule turns over far too slowly for this field. In liquid water it follows, a little late, and that makes heat."],
+            question: `In a microwave oven ${water} gets hot quickly, but at first hardly anything happens to ${ice}. Once a wet spot forms, that spot heats up much faster than the rest. Why?`,
+            right: ["The water molecules in ice can't turn quickly", "A molecule held in a crystal turns far too slowly for this field. In liquid water it follows a little late, and that makes heat."],
             wrong: [
-              ["Ice has far fewer molecules in it than water", "It has only about 8 percent fewer. That cannot make such a difference.", "familiar-cause"],
-              ["The water molecules in ice have no dipole", "Their shape is the same, and so is their dipole. What they lack is the freedom to turn quickly.", "time-forgotten"],
-              ["Ice reflects the waves like a mirror", "It lets most of them pass. That is why they do nothing to it.", "familiar-cause"],
+              ["Ice has far fewer molecules in it than water", "It has only about 8 percent fewer in the same space. That can't make such a big difference.", "familiar-cause"],
+              ["The water molecules in ice have no dipole", "They have the same shape, so they have the same dipole. What they've lost is the freedom to turn quickly.", "time-forgotten"],
+              ["Ice reflects the waves like a mirror", "Most of the waves go right through it, and that's why they do so little to it.", "familiar-cause"],
             ],
-            solution: ["The oven warms by turning molecules, about five thousand million times a second.", "In water they follow, but a little late, and so they are dragged through their neighbors. That is heat.", "In ice each molecule is held by its neighbors and hardly turns in so short a time.", "Where some ice has melted, the water takes in much more, and melts the rest around it."],
-            sense: "So ovens defrost with pauses, to give the warmth time to spread.",
-            because: "In a field that changes only a few times a second, ice answers about as strongly as water. So its molecules can turn, only not quickly.",
+            solution: ["The oven heats by turning molecules, with a field that flips about 5 billion times a second.", "In water they follow a little late, so they get dragged through their neighbors, and that makes heat.", "In ice each molecule is held by its neighbors and hardly turns at all in such a short time.", "Where some ice has melted, the water takes in much more energy and melts the ice around it."],
+            sense: "That's why the defrost setting has pauses, to give the heat time to spread.",
+            because: "In a field that changes only a few times a second, ice responds about as strongly as water. So its molecules can turn, just not quickly.",
           };
         },
         (r) => {
           const [one, two] = r.pick([["Chlorine", "a flat ring of carbon"], ["Fluorine", "a flat ring of carbon"], ["Bromine", "a flat ring of carbon"]] as const);
           return {
-            question: `Two kinds of molecules are both built from ${two}, with two ${one.toLowerCase()} atoms on the rim. In the first kind the two sit exactly opposite each other, in the second right beside each other. As gases, how does κ − 1 change when they are warmed in closed boxes?`,
-            right: ["It stays for the first kind and falls for the second", "Opposite each other, the two arrows cancel. Side by side, they add up to a dipole, and heat disturbs its order."],
+            question: `Two kinds of molecules are both built from ${two} with two ${one.toLowerCase()} atoms on the rim. In the first kind the two sit exactly opposite each other, and in the second they're right next to each other. You warm each gas in a closed box. How does κ − 1 change?`,
+            right: ["It stays for the first kind and drops for the second", "Opposite each other, the two arrows cancel. Next to each other, they add up to a dipole, and heat disturbs its order."],
             wrong: [
-              ["It falls for both, because both have two such atoms", "Both have the same two arrows. But arrows can cancel, and in the first kind they do.", "arrows-as-numbers"],
-              ["It stays for both, because both are made of the same atoms", "What counts is where the atoms sit. The same arrows can cancel or add.", "arrows-as-numbers"],
-              ["It rises for both, because heat lets them turn more easily", "Heat does make them turn about, but in all directions. That is less order, not more.", "heat-loosens"],
+              ["It drops for both, because both have two of these atoms", "Both do have the same two arrows. But arrows can cancel, and in the first kind they do.", "arrows-as-numbers"],
+              ["It stays for both, because they're made of the same atoms", "What matters is where the atoms sit. The same arrows can cancel or add up.", "arrows-as-numbers"],
+              ["It rises for both, because heat lets them turn more easily", "Heat does make them turn around more, but in all directions. That's less order, not more.", "heat-loosens"],
             ],
-            solution: [`Each ${one.toLowerCase()} atom holds electrons tightly and gives the molecule an arrow along its bond.`, "Opposite each other the two arrows point in opposite directions and cancel. This molecule is only stretched, and heat does not matter.", "Side by side the two arrows have a large part in common. This molecule has a dipole, and its order goes with 1/T."],
-            sense: "Chemists really did tell such twins apart in this way.",
-            because: "The first kind looks the same if you turn it by half a circle. A molecule with a plus end would not look the same after that.",
+            solution: [`Each ${one.toLowerCase()} atom holds electrons tightly and gives the molecule an arrow along its bond.`, "Opposite each other, the two arrows cancel. This molecule is only stretched, so heat doesn't matter.", "Next to each other, the two arrows point mostly the same way. This molecule has a dipole, and its order goes as 1/T."],
+            sense: "Chemists really did tell twins like these apart this way.",
+            because: "The first kind looks the same after half a turn. If one end were plus, it would now be on the other side, so the molecule can't have a plus end.",
           };
         },
         (r) => {
           const [solid, k, n2] = r.pick([["Kitchen salt", 5.9, 2.4], ["Potassium chloride", 4.8, 2.2], ["Lithium fluoride", 9, 1.9]] as const);
           return {
-            question: `${solid} is a crystal of plus and minus atoms. It has κ = ${k} for radio waves, but light gives only ${n2}. There are no molecules in it that could turn. Where does the difference come from?`,
-            right: ["Plus and minus atoms shift too, but too slowly for light", "Whole atoms are thousands of times heavier than electrons. They keep up with radio waves, not with light."],
+            question: `${solid} is a crystal of plus and minus atoms. Its κ is ${k} for radio waves, but the square of its refractive index for light is only ${n2}. It has no molecules that could turn. Where does the difference come from?`,
+            right: ["Plus and minus atoms shift too, but too slowly for light", "Whole atoms are thousands of times heavier than electrons. They can keep up with radio waves, but not with light."],
             wrong: [
-              ["Radio waves pull the electrons farther, because they are longer", "In both cases the electrons shift equally far for the same field. What counts is who can follow.", "familiar-cause"],
-              ["The crystal has a hidden dipole that light removes", "It has none, for every plus atom has minus atoms evenly around it. And light does not change that.", "time-forgotten"],
+              ["Radio waves pull the electrons farther, because they're longer", "The same field moves the electrons just about as far in both cases. What matters is what can keep up.", "familiar-cause"],
+              ["The crystal has a hidden dipole that light removes", "It has none, because every plus atom has minus atoms evenly around it. And light doesn't change that.", "time-forgotten"],
             ],
-            solution: [`For light only electrons are quick enough, and they give ${n2}.`, "In a slower field the plus atoms are pulled one way and the minus atoms the other.", `Nothing has to turn over, so they are quicker than molecules, but much slower than electrons. They make up the rest, from ${n2} to ${k}.`],
-            sense: "In between, in the infrared, such a crystal takes in light strongly, just where its atoms swing by themselves.",
-            because: "In a diamond all atoms are alike, so none can shift against the others. There κ in a slow field and for light are nearly the same.",
+            solution: [`For light only the electrons are fast enough, and they give ${n2}.`, "In a slower field the plus atoms are pulled one way and the minus atoms the other way.", `Nothing has to turn around, so they're faster than turning molecules, but still much slower than electrons. They make up the rest, from ${n2} to ${k}.`],
+            sense: "In between, in the infrared, a crystal like this absorbs light strongly, right around where its atoms naturally swing.",
+            because: "In a diamond all the atoms are alike, so a field can't shift one kind against another. There κ in a slow field and n² for light are nearly the same.",
           };
         },
       ],
       3: [
         (r) => {
-          const [name, a, b, c] = r.pick([["A clear liquid", 30, 4, 2], ["A liquid from a bottle without a label", 18, 3, 2], ["An unknown liquid", 45, 5, 2.2]] as const);
+          const [name, a, b, c] = r.pick([["A clear liquid", 30, 4, 2], ["A liquid from an unlabeled bottle", 18, 3, 2], ["An unknown liquid", 45, 5, 2.2]] as const);
           return {
-            question: `${name} has κ = ${a} for a field that flips a thousand times a second, κ = ${b} in the infrared, and κ = ${c} for visible light. How much of κ comes from molecules that turn?`,
-            right: [`${num(a - b)}`, `Between the first and the second value the turning has dropped out: ${a} − ${b} = ${num(a - b)}.`],
+            question: `${name} has κ = ${a} for a field that flips a thousand times a second, κ = ${b} in the infrared, and κ = ${c} for visible light. How much of the first κ comes from molecules that turn?`,
+            right: [`${num(a - b)}`, `Between the first value and the second, the turning has dropped out: ${a} − ${b} = ${num(a - b)}.`],
             wrong: [
-              [`${num(a - c)}`, `That counts everything but the electrons. Between ${b} and ${c} it is the shifting of whole atoms that drops out.`, "stopped-early", [`${a} − ${c} = ${num(a - c)}`]],
-              [`${a}`, "That is all of it together, with electrons, shifting atoms and the 1 of empty space.", "one-rule-for-both"],
-              [`${num(b - c)}`, "That is the part of the shifting atoms. They keep up longer than molecules that have to turn.", "time-forgotten", [`${b} − ${c} = ${num(b - c)}`]],
+              [`${num(a - c)}`, `That's everything except the electrons and empty space. From ${b} to ${c} it's the shifting atoms that drop out.`, "stopped-early", [`${a} − ${c} = ${num(a - c)}`]],
+              [`${a}`, "That's everything together, with the electrons, the shifting atoms and the 1 of empty space.", "one-rule-for-both"],
+              [`${num(b - c)}`, "That's the part of the shifting atoms. They keep up longer than molecules that have to turn.", "time-forgotten", [`${b} − ${c} = ${num(b - c)}`]],
             ],
-            solution: ["Turn up the frequency and watch who drops out. First the molecules that turn, then the atoms that shift, and electrons last.", `At a thousand times a second all take part: ${a}.`, `In the infrared the turning is gone, and the atoms still shift: ${b}. For light only electrons are left: ${c}.`, `So the turning made ${a} − ${b} = ${num(a - b)}.`],
-            sense: `The atoms make ${num(b - c)}, the electrons ${num(c - 1)}, and empty space 1. Together that is ${a} again.`,
-            because: "Freeze the liquid, so that no molecule can turn over quickly, and even a slow field gives not much more than the infrared value.",
+            solution: ["Turn up the frequency and see what drops out. The turning molecules go first, then the shifting atoms, and the electrons last.", `At a thousand flips a second everything takes part: ${a}.`, `In the infrared the turning is gone but the atoms still shift: ${b}. For light only the electrons are left: ${c}.`, `So the turning gave ${a} − ${b} = ${num(a - b)}.`],
+            sense: `The atoms give ${num(b - c)}, the electrons ${num(c - 1)}, and empty space 1. With the turning, that adds up to ${a} again.`,
+            because: "Freeze the liquid so that no molecule can turn quickly, and even a slow field gives not much more than the infrared value.",
           };
         },
         (r) => {
           const [what, field] = r.pick([["thin steam", "a strong laser beam"], ["ammonia gas", "a beam of ultraviolet light"], ["steam at 400 K", "green light"]] as const);
           return {
-            question: `The molecules of ${what} are polar. In a steady field, turning makes most of κ − 1, and heating lowers it. Now κ − 1 is taken from the refractive index for ${field}. How does that value change when the gas is heated in a closed box?`,
-            right: ["It does not change", "Light is too fast for turning. Only the electrons answer, and heat does not touch them."],
+            question: `The molecules of ${what} are polar. In a steady field most of κ − 1 comes from turning, and heating lowers it. Now you get κ from the refractive index for ${field} instead, as n². How does this κ − 1 change when the gas is heated in a closed box?`,
+            right: ["It doesn't change", "Light is too fast for turning. Only the electrons respond, and they don't care about heat."],
             wrong: [
-              ["It falls with one over the kelvins, as before", "That rule belongs to the turning, and in light nothing turns over.", "time-forgotten"],
-              ["It rises, because hot molecules follow more easily", "Even hot molecules take about a millionth of a millionth of a second to turn. Light flips hundreds of times in that time.", "heat-loosens"],
-              ["It falls to zero, because polar molecules cannot follow", "They cannot. But their electrons can, and they go on answering.", "steady-part"],
+              ["It drops as one over the temperature in kelvin, as before", "That's the rule for turning, and in light no molecule has time to turn.", "time-forgotten"],
+              ["It rises, because hot molecules follow more easily", "Even a hot molecule takes about a trillionth of a second to turn, and light flips hundreds of times in that time.", "heat-loosens"],
+              ["It drops to zero, because polar molecules can't follow", "They can't. But their electrons can, and they keep responding.", "steady-part"],
             ],
-            solution: ["κ − 1 is stretching plus turning. The turning depends on the heat, the stretching does not.", "Light flips so fast that no molecule can turn over. That part is missing from the start.", "The electrons are left. In a closed box their number is the same, and so is the stiffness of their springs."],
-            sense: "So one can measure the two parts apart: light gives the stretching, a steady field gives both together.",
-            because: "The refractive index of steam, corrected for its density, is found to be the same at all temperatures.",
+            solution: ["κ − 1 is stretching plus turning. The turning depends on the heat and the stretching doesn't.", "Light flips so fast that no molecule can turn, so that part is missing from the start.", "That leaves the electrons. In a closed box there are always the same number of them, and their springs stay just as stiff."],
+            sense: "So you can measure the two parts separately. Light gives you the stretching, and a steady field gives you both together.",
+            because: "The refractive index of steam, corrected for its density, comes out the same at all temperatures.",
           };
         },
         (r) => {
           const [mol, bonds] = r.pick([["sulfur dioxide, two oxygens and one sulfur", "O S O"], ["hydrogen selenide, two hydrogens and one selenium", "H Se H"], ["hydrogen sulfide, two hydrogens and one sulfur", "H S H"]] as const);
           return {
-            question: `Is the molecule of ${mol}, straight like ${bonds} in a row or bent? You may only measure κ of the gas in a closed box. Which result shows that it is bent?`,
-            right: ["κ − 1 falls when the gas is warmed", "In a straight row the two halves would cancel. A dipole that heat can disturb must come from a bend."],
+            question: `You want to know if the molecule of ${mol}, is bent or straight, like ${bonds} in a row. All you can measure is κ of the gas in a closed box. Which result shows that it's bent?`,
+            right: ["κ − 1 drops when the gas is warmed", "In a straight row the two halves would cancel. If there's a dipole for heat to disturb, the molecule must be bent."],
             wrong: [
-              ["κ − 1 is larger than zero", "Every gas shows that, because all electrons can be stretched. It says nothing about the shape.", "one-rule-for-both"],
-              ["κ − 1 stays the same when the gas is warmed", "That is what a straight one would do. It has no dipole, so there is nothing to disturb.", "upside-down"],
-              ["κ − 1 rises when the gas is warmed", "No gas in a closed box does that. Heat never brings more order.", "heat-loosens"],
+              ["κ − 1 is larger than zero", "Every gas does that, because all electrons can be stretched. It says nothing about the shape.", "one-rule-for-both"],
+              ["κ − 1 stays the same when the gas is warmed", "That's what a straight one would do. It has no dipole, so there's nothing for the heat to disturb.", "upside-down"],
+              ["κ − 1 rises when the gas is warmed", "No gas like this does that in a closed box, because heat doesn't create order.", "heat-loosens"],
             ],
-            solution: ["Straight: the two halves are equal arrows in opposite directions. No dipole, only stretching, no change with heat.", "Bent: the two arrows have a part in common. There is a dipole, and its order goes with one over the kelvins.", "So warm it. If κ − 1 falls, the molecule is bent."],
-            sense: "It turns out to be bent, just like water. Carbon dioxide, tested in the same way, is straight.",
-            because: "From how much κ − 1 falls one even gets the size of the dipole, and with the known charges the angle of the bend.",
+            solution: ["If it's straight, the two halves are equal arrows in opposite directions. There's no dipole, only stretching, and heat changes nothing.", "If it's bent, the two arrows partly point the same way. There's a dipole, and its order goes as one over the temperature in kelvin.", "So warm it up. If κ − 1 drops, the molecule is bent."],
+            sense: "It turns out to be bent, just like water. Carbon dioxide, tested the same way, is straight.",
+            because: "From how much κ − 1 drops you even get the size of the dipole, and if you know the charges, the angle of the bend.",
           };
         },
         (r) => {
           const [c1, k1, c2, k2] = r.pick([[0, 88, 100, 56], [20, 80, 100, 56], [0, 88, 80, 61], [10, 84, 90, 58]] as const), T1 = c1 + 273, T2 = c2 + 273;
           return {
-            question: `In a slow field the κ of liquid water falls from ${k1} at ${c1} °C to ${k2} at ${c2} °C. Its refractive index hardly changes on the way. What is the main reason?`,
-            right: ["Stronger bumps leave less order among the turned molecules", "Turning makes nearly all of the κ of water, and the order goes down when k T goes up."],
+            question: `In a slow field the κ of liquid water falls from ${k1} at ${c1} °C to ${k2} at ${c2} °C. Its refractive index hardly changes. What is the main reason?`,
+            right: ["Stronger bumps leave less order among the molecules", "Nearly all of water's κ comes from turning, and the order goes down when k T goes up."],
             wrong: [
-              ["Water expands, so fewer molecules are left in each cubic meter", "It does expand, but by only 3 or 4 percent. κ falls by about ten times as much.", "familiar-cause"],
-              ["In warm water the electrons are held more stiffly", "Heat does not change how electrons are held. And the refractive index would show it at once.", "familiar-cause"],
-              ["Warm molecules are too slow to follow the field", "The field is slow here, and warm molecules are even quicker than cold ones. What they lose is order, not speed.", "familiar-cause"],
+              ["Water expands, so there are fewer molecules in each cubic meter", "It does expand, but only by 3 or 4 percent. κ drops by about ten times as much.", "familiar-cause"],
+              ["In warm water the electrons are held more stiffly", "Heat doesn't change how electrons are held. If it did, the refractive index would show it.", "familiar-cause"],
+              ["Warm molecules are too slow to follow the field", "The field is slow here, and warm molecules turn even faster than cold ones. What they lose is order, not speed.", "familiar-cause"],
             ],
-            solution: ["The refractive index tells about the electrons. It hardly changes, so they are not the reason.", "What is left is the turning, and it makes nearly all of κ.", `The order goes with one over the kelvins. From ${T1} K to ${T2} K that alone brings ${k1} down to about ${num((k1 * T1) / T2, 2)}.`, "The rest comes from the grip of the neighbors on each other, which gets weaker in warm water, and from the expansion."],
-            sense: "Hot water is still a strong answerer, far above any oil.",
-            because: "A liquid without dipoles, such as benzene, loses only some hundredths of its κ over the same range of heat.",
+            solution: ["The refractive index tells you about the electrons. It hardly changes, so they aren't the reason.", "That leaves the turning, which gives nearly all of κ.", `The order goes as one over the temperature in kelvin. From ${T1} K to ${T2} K, that alone brings ${k1} down to about ${num((k1 * T1) / T2, 2)}.`, "The rest comes from the expansion and from the neighbors, which grip each other less firmly in warm water."],
+            sense: "Even hot water still has a κ far above any oil.",
+            because: "A liquid without dipoles, like benzene, loses less than a tenth of its κ over the same range of temperature.",
           };
         },
       ],
@@ -1020,24 +1020,24 @@ const ideas: Idea[] = [
   },
   {
     id: "field-in-a-hole", name: "The field that a molecule feels",
-    spot: "A hole in a polarized material is described, a slot, a slit or a round one, and you want the field in it. Or you want the field that one molecule feels.",
+    spot: "There's a hole in a polarized material, a slot, a slit or a round one, and you want the field in it. Or you want the field that a single molecule feels.",
     teach: [
-      "To hear what others say about you when you are not there, you have to leave the room. It is the same for a molecule. The field E in the material also contains what the molecule itself makes. To find what it feels, take it out and look at the hole.",
-      "The hole has walls, and where P runs into a wall, charge sticks out. In a flat slit across P two wide walls face each other like the plates of a capacitor. They add P/ε₀, along E. In a thin slot along P the charge sits only at the two far ends and adds nothing.",
-      "A round hole lies between them, and there is a neat way to remember its share. Space has three directions, and the shares of a hole for P along each of them always add up to 1. A flat slit gives all of it to one direction: 1, 0, 0. A round hole is the same in every direction, so each gets a third. (That the sum is 1 follows from Gauss's law, and the lesson has worked out the third in another way.)",
-      "So a molecule feels E + P/(3 ε₀). Since P/ε₀ is (κ − 1) E, that is E × (κ + 2)/3, always more than E.",
+      "If you want to know what people say about you when you're not there, you have to leave the room. It's the same for a molecule. The field E in the material includes the field of the molecule itself, so to find what it feels from the others, we take it out and look at the hole it leaves.",
+      "The hole has walls, and wherever P runs into a wall, charge shows up on it. In a flat slit across P, two wide walls face each other like the plates of a capacitor, and they add P/ε₀ along E. In a thin slot along P, there's only charge at the two far ends, and it adds nothing.",
+      "A round hole is in between, and there's a neat way to remember its share. Take a hole and add up its shares for P along each of the three directions of space, and you always get 1. A flat slit gives everything to one direction: 1, 0, 0. A round hole is the same in every direction, so each one gets a third. (That the sum is 1 comes from Gauss's law. The lesson found the third in a different way.)",
+      "So a molecule feels E + P/(3 ε₀). Since P/ε₀ is (κ − 1) E, that's E × (κ + 2)/3, which is always more than E.",
     ],
     plan: [
-      "Draw P, and the walls that it runs into.",
-      "Slot along P: E. Slit across P: E + P/ε₀. Round: E + P/(3 ε₀).",
-      "If P is not given, use P/ε₀ = (κ − 1) E.",
-      "Watch the sign of E. In a material that stays polarized by itself, E inside may point against P.",
-      "Check: the round hole must lie between the slot and the slit.",
+      "Draw P and the walls it runs into.",
+      "For a slot along P it's E, for a slit across P it's E + P/ε₀, and for a round hole it's E + P/(3 ε₀).",
+      "If you don't know P, use P/ε₀ = (κ − 1) E.",
+      "Watch the sign of E. In a material that stays polarized on its own, E inside can point against P.",
+      "Check that the round hole comes out between the slot and the slit.",
     ],
     say: {
-      ask: "Why does the field in a hole depend on its shape, when the material around it is the same?",
-      points: ["Where P ends at a wall, charge sticks out", "How much, and how close, depends on the shape", "A flat slit has two wide charged walls close together, a long slot only two tiny far ends", "These charges add their own field to E"],
-      model: "Cutting a hole makes new walls, and wherever the polarization runs into a wall, charge sticks out. In a flat slit across the field two wide walls with opposite charge are close together, so they add a strong field. In a long thin slot along the field only the tiny ends carry charge, and they are far away. A round hole lies in between. So the walls decide, and the walls are the shape.",
+      ask: "Why does the field in a hole depend on its shape, if the material around it is the same?",
+      points: ["Wherever P runs into a wall, charge shows up", "How much charge there is, and how close, depends on the shape", "A flat slit has two wide charged walls close together, and a long slot has only two tiny ends far away", "These charges add their own field to E"],
+      model: "When you cut a hole you make new walls, and wherever the polarization runs into a wall, charge shows up. A flat slit across the field has two wide walls with opposite charge close together, so they add a strong field. A long thin slot along the field only has charge on its tiny ends, and they're far away. A round hole is in between. So the shape matters because it decides where the charge sits.",
     },
     step: "The field that a molecule feels",
     before: { lesson: "dielectrics", what: "the polarization P, the layer of charge on a face, and κ = 1 + χ" },
@@ -1048,22 +1048,22 @@ const ideas: Idea[] = [
       /** A flat slit of a width w that is small against its size, and a slot that is long against its width: two charged disks at the ends. */
       const disks = (wide: number, apart: number) => 1 - apart / Math.hypot(apart, wide);
       const wall = share === 0 ? () => disks(1, 2000) : share === 1 ? () => disks(5000, 1) : round3;
-      const names = { slot: "Its long walls run along P and carry no charge, and its ends are tiny and far away.", slit: "Its two wide walls lie across P. They work like the plates of a capacitor and add the whole P/ε₀.", "round hole": "Its walls have every slant. Added up, they give a third of P/ε₀." };
+      const names = { slot: "The long walls of the slot run along P and carry no charge, and its ends are tiny and far away.", slit: "The two wide walls of the slit lie across P, so they work like the plates of a capacitor and add the full P/ε₀.", "round hole": "The walls of a round hole are at every angle to P, and together they give a third of P/ε₀." };
       if (level === 1) {
         const E = r.pick([100, 200, 300, 400, 500, 600, 800, 1000]), X = E * r.pick([0.5, 1, 1.5, 2, 3, 4, 6]), v = E + share * X, who = r.pick(PEOPLE);
         return sum(r, {
-          q: `In a polarized block the field is ${num(E)} V/m, and P/ε₀ is ${num(X)} V/m, in the same direction. In thought ${who} cuts out ${shape}. How strong is the field in it?`,
-          unit: "V/m", v, why: `${names[tell]} So it is ${share === 0 ? "still" : `${num(E)} + ${num(share * X)} =`} ${num(v)} V/m.`,
+          q: `In a polarized block the field is ${num(E)} V/m, and P/ε₀ is ${num(X)} V/m, in the same direction. ${who} imagines cutting out ${shape}. How strong is the field in it?`,
+          unit: "V/m", v, why: `${names[tell]} So it's ${share === 0 ? "still" : `${num(E)} + ${num(share * X)} =`} ${num(v)} V/m.`,
           miss: [
-            ...(share !== 0 ? [[E, "wrong-hole", "That is the field in a slot along P. Here P runs into the walls, and the charge on them adds something.", `${num(E)} V/m`]] as Sum["miss"] : []),
-            ...(share !== 1 ? [[E + X, "wrong-hole", "That is the field in a flat slit across P, where two wide charged walls face each other.", `${num(E)} + ${num(X)} = ${num(E + X)} V/m`]] as Sum["miss"] : []),
-            ...(share !== 1 / 3 ? [[E + X / 3, "wrong-hole", "A third is added in a round hole. This one has another shape.", `${num(E)} + ${num(X)} / 3 = ${num(E + X / 3)} V/m`]] as Sum["miss"] : []),
-            [E - share * X, "upside-down", "The charge on the walls of a hole helps the field. Plus sits on the wall where P ends, and the field goes from there across the hole.", `${num(E)} − ${num(share * X)}`],
-            [X, "stopped-early", "That is P/ε₀ alone. The field E is there as well.", `${num(X)} V/m`],
+            ...(share !== 0 ? [[E, "wrong-hole", "That's the field in a slot along P. Here P runs into the walls, and the charge on them adds something.", `${num(E)} V/m`]] as Sum["miss"] : []),
+            ...(share !== 1 ? [[E + X, "wrong-hole", "That's the field in a flat slit across P, where two wide charged walls face each other.", `${num(E)} + ${num(X)} = ${num(E + X)} V/m`]] as Sum["miss"] : []),
+            ...(share !== 1 / 3 ? [[E + X / 3, "wrong-hole", "You added a third, which is right for a round hole. This one has a different shape.", `${num(E)} + ${num(X)} / 3 = ${num(E + X / 3)} V/m`]] as Sum["miss"] : []),
+            [E - share * X, "upside-down", "The charge on the walls of a hole helps the field. The plus is on the wall where P ends, so its field points across the hole in the direction of P.", `${num(E)} − ${num(share * X)}`],
+            [X, "stopped-early", "That's P/ε₀ alone. The field E is there as well.", `${num(X)} V/m`],
           ].filter(([x]) => (x as number) > 0) as Sum["miss"],
-          hint: "On which walls of this hole does charge stick out, and how close are they?",
-          sol: ["The field in the hole is E plus what the charge on its walls adds.", names[tell], share === 0 ? `So the field is still ${num(E)} V/m.` : `So the field is ${num(E)} + ${num(share * X)} = ${num(v)} V/m.`],
-          sense: `The three shapes would give ${num(E)}, ${num(E + X / 3)} and ${num(E + X)} V/m: slot, round, slit.`,
+          hint: "Which walls of this hole does P run into, and how close together are they?",
+          sol: ["The field in the hole is E plus whatever the charge on its walls adds.", names[tell], share === 0 ? `So the field is still ${num(E)} V/m.` : `So the field is ${num(E)} + ${num(share * X)} = ${num(v)} V/m.`],
+          sense: `In V/m, you'd get ${num(E)} in the slot, ${num(E + X / 3)} in the round hole and ${num(E + X)} in the slit.`,
           proof: () => E + X * wall(),
         });
       }
@@ -1072,34 +1072,34 @@ const ideas: Idea[] = [
         if (kind < 2) {
           const v = E * (1 + share * (k - 1)), felt = tell === "round hole" && r.chance(0.5);
           return sum(r, {
-            q: `In ${stuff}, with κ = ${k}, there is a field of ${num(E)} V/m. ${felt ? "How strong is the field that a single molecule in it feels, by the round hole?" : `How strong would the field be in ${shape}, cut in thought?`}`,
-            unit: "V/m", v, why: `P/ε₀ = (κ − 1) E = ${num((k - 1) * E)} V/m. ${names[tell]} That makes ${num(v)} V/m.`,
+            q: `In ${stuff}, with κ = ${k}, there is a field of ${num(E)} V/m. ${felt ? "How strong is the field that a single molecule in it feels, if we use the round hole?" : `Imagine cutting ${shape} in it. How strong is the field in there?`}`,
+            unit: "V/m", v, why: `P/ε₀ = (κ − 1) E = ${num((k - 1) * E)} V/m. ${names[tell]} So the field is ${num(v)} V/m.`,
             miss: [
-              ...(share !== 0 ? [[E, felt ? "neighbors-forgotten" : "wrong-hole", felt ? "That is the average field in the material. The polarized neighbors add to it at the place of the molecule." : "That would be so in a slot along the field. Here charge sticks out on the walls.", `${num(E)} V/m`]] as Sum["miss"] : [[E * k, "wrong-hole", "That is the field in a flat slit across the field, with its two wide charged walls.", `${k} × ${num(E)} = ${num(k * E)} V/m`]] as Sum["miss"]),
-              ...(share !== 1 / 3 ? [[E * (1 + (k - 1) / 3), "wrong-hole", "A third of P/ε₀ is added in a round hole. This one has another shape.", `${num(E)} + ${num((k - 1) * E)} / 3 = ${num(E * (1 + (k - 1) / 3))} V/m`]] as Sum["miss"] : [[E * k, "wrong-hole", "You added all of P/ε₀. That is for a flat slit across the field.", `${k} × ${num(E)} = ${num(k * E)} V/m`]] as Sum["miss"]),
-              share === 0 ? [(k - 1) * E, "stopped-early", "That is P/ε₀ alone. In this slot it adds nothing, and the field E is what is left.", `(${k} − 1) × ${num(E)} = ${num((k - 1) * E)} V/m`] : [E * (1 + share * k), "forgot-the-one", "You used κ for P. The polarization goes with κ − 1, for empty space has none.", `${num(E)} + ${share === 1 ? num(k * E) : `${num(k * E)} / 3`} = ${num(E * (1 + share * k))} V/m`],
-              [E / k, "upside-down", "The weakening by κ is already in the field that you were given. In a hole the field is never weaker than in the material.", `${num(E)} / ${k} = ${num(E / k)} V/m`],
+              ...(share !== 0 ? [[E, felt ? "neighbors-forgotten" : "wrong-hole", felt ? "That's the average field in the material. At the molecule, the polarized neighbors add to it." : "That would be right in a slot along the field. Here charge shows up on the walls.", `${num(E)} V/m`]] as Sum["miss"] : [[E * k, "wrong-hole", "That's the field in a flat slit across the field, with its two wide charged walls.", `${k} × ${num(E)} = ${num(k * E)} V/m`]] as Sum["miss"]),
+              ...(share !== 1 / 3 ? [[E * (1 + (k - 1) / 3), "wrong-hole", "You added a third of P/ε₀, which is right for a round hole. This one has a different shape.", `${num(E)} + ${num((k - 1) * E)} / 3 = ${num(E * (1 + (k - 1) / 3))} V/m`]] as Sum["miss"] : [[E * k, "wrong-hole", "You added all of P/ε₀. That's for a flat slit across the field.", `${k} × ${num(E)} = ${num(k * E)} V/m`]] as Sum["miss"]),
+              share === 0 ? [(k - 1) * E, "stopped-early", "That's P/ε₀ alone. This slot adds none of it, so what you want is the field E.", `(${k} − 1) × ${num(E)} = ${num((k - 1) * E)} V/m`] : [E * (1 + share * k), "forgot-the-one", "You used κ for P. The polarization goes as κ − 1, because empty space has none.", `${num(E)} + ${share === 1 ? num(k * E) : `${num(k * E)} / 3`} = ${num(E * (1 + share * k))} V/m`],
+              [E / k, "upside-down", "The field you were given is already the weakened one inside the material. And in a hole like this the field is never weaker than in the material.", `${num(E)} / ${k} = ${num(E / k)} V/m`],
             ],
-            hint: "First P/ε₀ = (κ − 1) E. Which share of it does this shape add?",
-            sol: [`P = (κ − 1) ε₀ E, so P/ε₀ = ${num(k - 1)} × ${num(E)} = ${num((k - 1) * E)} V/m.`, names[tell], share === 0 ? `So the field in it is as in the material: ${num(E)} V/m.` : share === 1 ? `So it is ${num(E)} + ${num((k - 1) * E)} = ${num(v)} V/m. That is κ times E.` : `So it is ${num(E)} + ${num((k - 1) * E)} / 3 = ${num(v)} V/m.`],
-            sense: share === 0 ? "A loop shows it as well: along the slot and back beside it the field does no net work." : share === 1 ? "The field in the slit is what it would be in the air outside, straight in front of the material." : `It is (κ + 2) / 3 = ${num((k + 2) / 3)} times the field in the material.`,
+            hint: "First find P/ε₀ = (κ − 1) E. How much of it does this shape add?",
+            sol: [`P = (κ − 1) ε₀ E, so P/ε₀ = ${num(k - 1)} × ${num(E)} = ${num((k - 1) * E)} V/m.`, names[tell], share === 0 ? `So the field in it is the same as in the material: ${num(E)} V/m.` : share === 1 ? `So it's ${num(E)} + ${num((k - 1) * E)} = ${num(v)} V/m, which is κ times E.` : `So it's ${num(E)} + ${num((k - 1) * E)} / 3 = ${num(v)} V/m.`],
+            sense: share === 0 ? "You can check it with a loop: going along the slot and back through the material next to it, the field does no net work." : share === 1 ? "That's the same field you'd have in the air just outside, where the field goes straight into the material." : `That's (κ + 2) / 3 = ${num((k + 2) / 3)} times the field in the material.`,
             proof: () => E + (k - 1) * E * wall(),
           });
         }
         const P = r.pick([1, 2, 3, 5, 6, 9, 10, 12, 15, 20]), Ein = r.pick([0.1, 0.2, 0.3, 0.5, 0.6, 1]), add = (P * 1e-6) / E0 / 1e6, v = Ein + share * add;
         if (add / Ein > 12 || add / Ein < 0.4) return null;
         return sum(r, {
-          q: `A material is polarized with P = ${P} µC on each square meter, and in it the field is ${Ein} million volts per meter, in the same direction. How strong is the field in ${shape}, in millions of volts per meter? Use ε₀ = 8.85 × 10⁻¹².`,
-          unit: "", v, why: `P/ε₀ = ${P} × 10⁻⁶ / (8.85 × 10⁻¹²) = ${num(add * 1e6)} V/m. ${names[tell]} So it is ${num(v)} million volts per meter.`,
+          q: `A material has a polarization of P = ${P} µC per square meter, and the field in it is ${Ein} million volts per meter, in the same direction. How strong is the field in ${shape}, in millions of volts per meter? Use ε₀ = 8.85 × 10⁻¹².`,
+          unit: "", v, why: `P/ε₀ = ${P} × 10⁻⁶ / (8.85 × 10⁻¹²) = ${num(add * 1e6)} V/m. ${names[tell]} So it's ${num(v)} million volts per meter.`,
           miss: [
-            ...(share !== 0 ? [[Ein, "wrong-hole", "That is the field in a slot along P. Here charge sticks out on the walls.", `${Ein}`]] as Sum["miss"] : []),
-            ...(share !== 1 ? [[Ein + add, "wrong-hole", "You added all of P/ε₀. That is for a flat slit across P.", `${Ein} + ${num(add)} = ${num(Ein + add)}`]] as Sum["miss"] : []),
-            ...(share !== 1 / 3 ? [[Ein + add / 3, "wrong-hole", "A third is added in a round hole. This one has another shape.", `${Ein} + ${num(add)} / 3 = ${num(Ein + add / 3)}`]] as Sum["miss"] : []),
-            [(share || 1) * add, "stopped-early", share === 0 ? "That is P/ε₀ alone, and in this slot it adds nothing." : "That is only what the walls add. The field E is there as well.", num((share || 1) * add)],
+            ...(share !== 0 ? [[Ein, "wrong-hole", "That's the field in a slot along P. Here charge shows up on the walls.", `${Ein}`]] as Sum["miss"] : []),
+            ...(share !== 1 ? [[Ein + add, "wrong-hole", "You added all of P/ε₀. That's for a flat slit across P.", `${Ein} + ${num(add)} = ${num(Ein + add)}`]] as Sum["miss"] : []),
+            ...(share !== 1 / 3 ? [[Ein + add / 3, "wrong-hole", "You added a third, which is right for a round hole. This one has a different shape.", `${Ein} + ${num(add)} / 3 = ${num(Ein + add / 3)}`]] as Sum["miss"] : []),
+            [(share || 1) * add, "stopped-early", share === 0 ? "That's P/ε₀ alone, and this slot adds none of it." : "That's only what the walls add. The field E is there as well.", num((share || 1) * add)],
           ],
-          hint: "Turn P into P/ε₀, a field. Then add the share that belongs to the shape.",
+          hint: "Turn P into a field, P/ε₀. Then add the share that goes with the shape.",
           sol: [`P/ε₀ = ${P} × 10⁻⁶ / (8.85 × 10⁻¹²) = ${num(add * 1e6)} V/m, or ${num(add)} million.`, names[tell], share === 0 ? `So the field stays at ${Ein} million volts per meter.` : `${Ein} + ${share === 1 ? num(add) : `${num(add)} / 3`} = ${num(v)} million volts per meter.`],
-          sense: `κ of this material is 1 + ${num(add)} / ${Ein} = ${num(1 + add / Ein)}.`,
+          sense: `You can also get κ of this material: 1 + ${num(add)} / ${Ein} = ${num(1 + add / Ein)}.`,
           proof: () => Ein + add * wall(),
         });
       }
@@ -1107,53 +1107,53 @@ const ideas: Idea[] = [
       if (kind === 0) {
         const X = r.pick([3, 6, 9, 12, 15, 18, 24, 30]), plate = r.chance(0.6), inside = plate ? -X : 0, v = inside + share * X;
         if (v === 0) return null;
-        const body = plate ? "A wide flat plate of wax is polarized straight through its thickness and stays so by itself" : "A very long thin rod of wax is polarized along its length and stays so by itself";
+        const body = plate ? "A wide flat plate of wax stays polarized on its own, straight through its thickness" : "A very long thin rod of wax stays polarized on its own, along its length";
         return sum(r, {
-          q: `${body}. No other field is there, and its faces carry no stray charge. P/ε₀ is ${X} kV/m. What is the field in ${shape} deep inside, along P, with its sign? (Plus means the way of P.)`,
-          unit: "kV/m", v, why: `${plate ? `The two faces of the plate make E = −${X} kV/m inside, against P.` : "The ends of the rod are tiny and far away, so E = 0 inside."} The hole adds ${num(share * X)}. That makes ${num(v)} kV/m.`,
+          q: `${body}. There's no other field, and no stray charge on its faces. P/ε₀ is ${X} kV/m. What is the field in ${shape} deep inside? Count the direction of P as plus.`,
+          unit: "kV/m", v, why: `${plate ? `The two faces of the plate make E = −${X} kV/m inside, against P.` : "The ends of the rod are tiny and far away, so E = 0 inside."} The hole adds ${num(share * X)}, which makes ${num(v)} kV/m.`,
           miss: [
-            ...([[0, "a thin slot along P"], [1, "a flat slit across P"], [1 / 3, "a round hole"]] as const).filter(([x]) => x !== share).map(([x, other]) => [inside + x * X, "wrong-hole", `That belongs to ${other}. Look again at which walls P runs into here.`, `${num(inside)} + ${num(x * X)} = ${num(inside + x * X)} kV/m`]),
-            ...(share === 0 ? [[X, "upside-down", "Plus shows on the face where P comes out. Its field inside the plate goes back, against P, so the sign is minus.", `+${X} kV/m`]] : [[inside - share * X, "upside-down", "On the walls of a hole plus sits where P ends. So a hole always adds along P, not against it.", `${num(inside)} − ${num(share * X)} = ${num(inside - share * X)} kV/m`]]),
-            ...(plate && share !== 0 ? [[share * X, "stopped-early", "That is what the hole adds. The outer faces of the plate have charge as well, and their field goes through the whole plate.", `${num(share * X)} kV/m`]] : []),
+            ...([[0, "a thin slot along P"], [1, "a flat slit across P"], [1 / 3, "a round hole"]] as const).filter(([x]) => x !== share).map(([x, other]) => [inside + x * X, "wrong-hole", `That goes with ${other}. Look again at which walls P runs into here.`, `${num(inside)} + ${num(x * X)} = ${num(inside + x * X)} kV/m`]),
+            ...(share === 0 ? [[X, "upside-down", "Plus shows up on the face where P comes out. Its field inside the plate points back, against P, so the sign is minus.", `+${X} kV/m`]] : [[inside - share * X, "upside-down", "In a hole, the plus is on the wall where P ends. So a hole always adds along P, not against it.", `${num(inside)} − ${num(share * X)} = ${num(inside - share * X)} kV/m`]]),
+            ...(plate && share !== 0 ? [[share * X, "stopped-early", "That's what the hole adds. The outer faces of the plate are charged too, and their field goes through the whole plate.", `${num(share * X)} kV/m`]] : []),
           ] as Sum["miss"],
-          hint: "First ask for E itself. What do the outer faces of the body do inside it?",
+          hint: "Start with E itself. What do the outer faces of the wax do inside it?",
           sol: [
-            plate ? `The plate shows plus on the face where P comes out and minus on the other. Inside, their field goes from plus to minus, against P: E = −P/ε₀ = −${X} kV/m.` : "The rod shows charge only at its two ends. They are tiny and far away, so deep inside E = 0.",
+            plate ? `The plate has plus on the face where P comes out and minus on the other. Inside, their field goes from plus to minus, against P: E = −P/ε₀ = −${X} kV/m.` : "The rod only has charge at its two ends. They're tiny and far away, so deep inside E = 0.",
             names[tell],
             `So the hole adds ${share === 0 ? "nothing" : `+${num(share * X)}`}: ${num(inside)} + ${num(share * X)} = ${num(v)} kV/m.`,
           ],
-          sense: plate ? "It still points against P. So such a plate slowly loses its order, unless stray charge covers its faces." : "No field comes from outside. What there is in the hole is made by the polarized wax alone.",
+          sense: plate ? "Inside the plate the field works against P. So a plate like this slowly loses its order, unless stray charge covers its faces." : "No field comes from outside. Whatever there is in the hole is made by the polarized wax alone.",
           proof: () => inside + X * wall(),
         });
       }
       if (kind === 1) {
         const k = r.pick([2, 2.5, 3, 4, 5, 6, 7, 8, 10]), slotE = r.pick([100, 200, 300, 400, 500, 1000]), other = r.pick(["slit", "round"] as const), seen = other === "slit" ? k * slotE : (slotE * (k + 2)) / 3;
         return sum(r, {
-          q: `In thought two holes are cut in the same polarized material: a thin slot along the field and a ${other === "slit" ? "flat slit across it" : "round hole"}. In the slot the field would be ${num(slotE)} V/m, in the ${other === "slit" ? "slit" : "round hole"} ${num(seen, 4)} V/m. What is its κ?`,
-          unit: "", v: k, why: other === "slit" ? `The slot shows E, the slit E + P/ε₀ = κ E. So κ = ${num(seen, 4)} / ${br(slotE)} = ${k}.` : `The slot shows E. The round hole adds P/(3 ε₀) = ${num(seen - slotE, 4)}, so P/ε₀ = ${num(3 * (seen - slotE))}, and κ = 1 + ${num(3 * (seen - slotE))} / ${br(slotE)} = ${k}.`,
+          q: `Imagine cutting two holes in the same polarized material, a thin slot along the field and a ${other === "slit" ? "flat slit across it" : "round hole"}. In the slot the field would be ${num(slotE)} V/m, in the ${other === "slit" ? "slit" : "round hole"} ${num(seen, 4)} V/m. What is κ of the material?`,
+          unit: "", v: k, why: other === "slit" ? `The field in the slot is E, and in the slit it's E + P/ε₀ = κ E. So κ = ${num(seen, 4)} / ${br(slotE)} = ${k}.` : `The field in the slot is E. The round hole adds P/(3 ε₀) = ${num(seen - slotE, 4)}, so P/ε₀ = ${num(3 * (seen - slotE))}, and κ = 1 + ${num(3 * (seen - slotE))} / ${br(slotE)} = ${k}.`,
           miss: [
-            [k - 1, "forgot-the-one", "That is P compared with ε₀ E, which is κ − 1. The 1 of empty space is missing.", `${num((k - 1) * slotE)} / ${br(slotE)} = ${num(k - 1)}`],
-            ...(other === "round" ? [[seen / slotE, "wrong-hole", "The ratio is κ only for a flat slit. A round hole shows only a third of P/ε₀.", `${num(seen, 4)} / ${br(slotE)} = ${num(seen / slotE)}`]] as Sum["miss"] : [[3 * (k - 1) + 1, "wrong-hole", "The factor 3 belongs to a round hole. A slit shows all of P/ε₀.", `1 + 3 × ${num(k - 1)} = ${num(3 * (k - 1) + 1)}`]] as Sum["miss"]),
-            [slotE / seen, "upside-down", "κ is never below 1. The field in the slot is the smaller one, and it belongs below the line.", `${num(slotE)} / ${br(seen, 4)} = ${num(slotE / seen)}`],
+            [k - 1, "forgot-the-one", "That's P divided by ε₀ E, which is κ − 1. The 1 of empty space is missing.", `${num((k - 1) * slotE)} / ${br(slotE)} = ${num(k - 1)}`],
+            ...(other === "round" ? [[seen / slotE, "wrong-hole", "The ratio is only κ for a flat slit. A round hole adds only a third of P/ε₀.", `${num(seen, 4)} / ${br(slotE)} = ${num(seen / slotE)}`]] as Sum["miss"] : [[3 * (k - 1) + 1, "wrong-hole", "The factor 3 belongs to a round hole. A slit adds all of P/ε₀.", `1 + 3 × ${num(k - 1)} = ${num(3 * (k - 1) + 1)}`]] as Sum["miss"]),
+            [slotE / seen, "upside-down", "κ of an insulator is never below 1 in a steady field. The field in the slot is the smaller one, so it belongs in the bottom.", `${num(slotE)} / ${br(seen, 4)} = ${num(slotE / seen)}`],
           ],
-          hint: "The slot shows the field E of the material itself. What does the other hole show on top of it?",
-          sol: [`In the slot the field is E = ${num(slotE)} V/m.`, other === "slit" ? `In the slit it is E + P/ε₀, so P/ε₀ = ${num(seen, 4)} − ${num(slotE)} = ${num((k - 1) * slotE)} V/m.` : `In the round hole it is E + P/(3 ε₀), so P/ε₀ = 3 × (${num(seen, 4)} − ${num(slotE)}) = ${num((k - 1) * slotE)} V/m.`, `P/(ε₀ E) is κ − 1 = ${num((k - 1) * slotE)} / ${br(slotE)} = ${num(k - 1)}.`, `So κ = ${k}.`],
-          sense: "In this way κ could in principle be found from inside a material, without any plates.",
+          hint: "The slot gives you the field E of the material itself. What does the other hole add to it?",
+          sol: [`In the slot the field is E = ${num(slotE)} V/m.`, other === "slit" ? `In the slit it's E + P/ε₀, so P/ε₀ = ${num(seen, 4)} − ${num(slotE)} = ${num((k - 1) * slotE)} V/m.` : `In the round hole it's E + P/(3 ε₀), so P/ε₀ = 3 × (${num(seen, 4)} − ${num(slotE)}) = ${num((k - 1) * slotE)} V/m.`, `P/(ε₀ E) is κ − 1 = ${num((k - 1) * slotE)} / ${br(slotE)} = ${num(k - 1)}.`, `So κ = ${k}.`],
+          sense: "So in principle you could find κ from inside a material, without any plates.",
           proof: () => solve((x) => slotE + (x - 1) * slotE * (other === "slit" ? disks(5000, 1) : round3()) - seen, 1, 60),
         });
       }
       const k = r.pick([2, 2.3, 2.6, 3, 4, 5, 7]), out = r.pick([300, 600, 900, 1200, 1500, 2100, 3000]), E = out / k, v = (E * (k + 2)) / 3;
       return sum(r, {
-        q: `A field of ${num(out)} V/m in air goes straight into a wide flat plate with κ = ${k}. How strong is the field that a single molecule inside the plate feels, by the round hole?`,
-        unit: "V/m", v, why: `Inside E = ${num(out)} / ${k} = ${num(E, 4)} V/m, and the neighbors make it (κ + 2)/3 = ${num((k + 2) / 3)} times as large: ${num(v, 4)} V/m.`,
+        q: `A field of ${num(out)} V/m in air goes straight into a wide flat plate with κ = ${k}. How strong is the field that a single molecule inside the plate feels, if we use the round hole?`,
+        unit: "V/m", v, why: `Inside, E = ${num(out)} / ${k} = ${num(E, 4)} V/m, and the neighbors make it (κ + 2)/3 = ${num((k + 2) / 3)} times as large: ${num(v, 4)} V/m.`,
         miss: [
-          [E, "neighbors-forgotten", "That is the average field in the plate. At the place of a molecule the polarized neighbors add to it.", `${num(out)} / ${k} = ${num(E, 4)} V/m`],
-          [(out * (k + 2)) / 3, "stopped-early", "You used the field in the air. Inside the plate E is first weakened κ times.", `${num(out)} × ${num((k + 2) / 3)} = ${num((out * (k + 2)) / 3)} V/m`],
-          [out, "wrong-hole", "You added all of P/ε₀. That is for a flat slit across the field, and it gives back the field in the air.", `${num(E, 4)} + ${num((k - 1) * E, 4)} = ${num(out)} V/m`],
-          [E * (1 + k / 3), "forgot-the-one", "You used κ for P. The polarization goes with κ − 1.", `${num(E, 4)} × (1 + ${k}/3) = ${num(E * (1 + k / 3))} V/m`],
+          [E, "neighbors-forgotten", "That's the average field in the plate. At the molecule, the polarized neighbors add to it.", `${num(out)} / ${k} = ${num(E, 4)} V/m`],
+          [(out * (k + 2)) / 3, "stopped-early", "You used the field in the air. Inside the plate, E is κ times weaker.", `${num(out)} × ${num((k + 2) / 3)} = ${num((out * (k + 2)) / 3)} V/m`],
+          [out, "wrong-hole", "You added all of P/ε₀. That's for a flat slit across the field, and it just gives you back the field in the air.", `${num(E, 4)} + ${num((k - 1) * E, 4)} = ${num(out)} V/m`],
+          [E * (1 + k / 3), "forgot-the-one", "You used κ for P. The polarization goes as κ − 1.", `${num(E, 4)} × (1 + ${k}/3) = ${num(E * (1 + k / 3))} V/m`],
         ],
-        hint: "Two steps: first the field E inside the plate, then what the neighbors add to it.",
-        sol: [`Going straight in, the field gets κ times weaker: E = ${num(out)} / ${k} = ${num(E, 4)} V/m.`, `The plate is polarized with P/ε₀ = (κ − 1) E = ${num((k - 1) * E, 4)} V/m.`, `A round hole adds a third of that: ${num(((k - 1) * E) / 3, 4)} V/m.`, `Together ${num(E, 4)} + ${num(((k - 1) * E) / 3, 4)} = ${num(v, 4)} V/m.`],
+        hint: "There are two steps: first the field E inside the plate, then what the neighbors add to it.",
+        sol: [`When a field goes straight in, it gets κ times weaker: E = ${num(out)} / ${k} = ${num(E, 4)} V/m.`, `The plate is polarized with P/ε₀ = (κ − 1) E = ${num((k - 1) * E, 4)} V/m.`, `A round hole adds a third of that: ${num(((k - 1) * E) / 3, 4)} V/m.`, `Together that's ${num(E, 4)} + ${num(((k - 1) * E) / 3, 4)} = ${num(v, 4)} V/m.`],
         sense: `It lies between the ${num(E, 4)} V/m of the material and the ${num(out)} V/m of the air.`,
         proof: () => { const inside = solve((x) => x + (k - 1) * x - out, 0, out); return inside + (k - 1) * inside * round3(); },
       });
@@ -1161,29 +1161,29 @@ const ideas: Idea[] = [
   },
   {
     id: "neighbors-help", name: "How neighbors raise κ",
-    spot: "A liquid or solid made of molecules without dipoles. You know N α, or the gas and how much denser the liquid is, and want κ, or the way back.",
+    spot: "You have a liquid or solid made of nonpolar molecules. You know N α, or you know the gas and how much denser the liquid is, and you want κ. Or you have to go the other way.",
     teach: [
-      "In a full classroom somebody giggles. The neighbors hear it and giggle a little too. That makes the first one giggle more, and so on. If each round is a third as loud as the one before, it all adds up to 1 + 1/3 + 1/9 and so on, which is 1.5 times the first giggle. In an empty hall with a few people far apart, there would be only the first.",
-      "Molecules do the same. The field stretches each one. In dense matter the stretched neighbors add a field x times as large, with x = N α / 3. That stretches each molecule some more, and the neighbors again, and so on. All rounds together make 1 / (1 − x) times the first answer.",
-      "So κ − 1 is not N α but N α / (1 − N α / 3). For a gas x is a few ten-thousandths, and nobody notices. In a liquid N α may be 0.5. Then x is 0.17, and the answer is 1.2 times as large.",
-      "This is useful. α belongs to the single molecule. Measure it in the thin gas, count how much denser the liquid is, and you can say what κ the liquid must have.",
+      "Someone giggles in a full classroom. The neighbors hear it and giggle a little too, which makes the first one giggle more, and so on. If each round is a third as loud as the one before, it adds up to 1 + 1/3 + 1/9 and so on, which is 1.5 times the first giggle. With just a few people spread out in a huge hall, you'd only get the first one.",
+      "Molecules do the same thing. The field stretches each one, and in dense matter the stretched neighbors add a field x times as large, where x = N α / 3. That stretches every molecule a bit more, which makes the neighbors' field a bit stronger, and so on. All the echoes together make 1 / (1 − x) times the first response.",
+      "So κ − 1 isn't N α but N α / (1 − N α / 3). In a gas x is only about a ten-thousandth, and nobody notices. In a liquid N α might be 0.5. Then x is 0.17, and the response is 1.2 times as large.",
+      "This is useful, because α belongs to the single molecule. Measure it in the thin gas, find out how much denser the liquid is, and you can predict κ of the liquid.",
     ],
     see: {
       demo: { plot: "neighbors" },
-      guess: "At N α = 0.45 the two curves are close: 1.53 with the neighbors, 1.45 without. Make N α twice as large, then six times. Does the help of the neighbors also become only twice and six times as large?",
-      saw: "At 0.9 the values are 2.29 and 1.90, at 2.7 they are 28 and 3.7. The help grows much faster than N α, since it feeds itself. Near 3 it has no limit any more.",
+      guess: "At N α = 0.45 the two curves are close: 1.53 with the neighbors and 1.45 without. Now make N α twice as large, then six times. Does the help from the neighbors also become only two and six times as large?",
+      saw: "At 0.9 the values are 2.29 and 1.90, and at 2.7 they're 28 and 3.7. The help grows much faster than N α, because it feeds on itself. Close to 3 there's no limit to it anymore.",
     },
     plan: [
-      "Find N α. From a gas: its κ − 1, times how much denser the matter is.",
-      "Work out the number below the line, 1 − N α / 3.",
+      "Find N α. If you know the gas, it's the κ − 1 of the gas times how much denser the liquid or solid is.",
+      "Work out the bottom of the fraction, 1 − N α / 3.",
       "Divide: κ − 1 = N α / (1 − N α / 3).",
-      "Add 1 if κ is asked.",
-      "Going back from κ: N α = 3 (κ − 1) / (κ + 2).",
+      "Add 1 if the question asks for κ.",
+      "To go back from κ, use N α = 3 (κ − 1) / (κ + 2).",
     ],
     say: {
-      ask: "Why can you not just multiply κ − 1 of a gas by the density to get κ − 1 of the liquid?",
-      points: ["In the gas each molecule feels only the field that is applied", "In the liquid the neighbors are polarized and add their field", "So each molecule is stretched more than it would be alone", "N α does grow with the density, but κ − 1 grows faster"],
-      model: "The number of molecules does grow with the density, and so does N α. But in the liquid the molecules touch. Each one feels not only the field that I apply but also the field of its stretched neighbors. So it is stretched more than it would be alone, and it passes that on. This extra help is missing in the gas. So κ − 1 of the liquid comes out larger than plain counting says.",
+      ask: "Why can't you just multiply κ − 1 of a gas by the density to get κ − 1 of the liquid?",
+      points: ["In the gas each molecule feels only the field you apply", "In the liquid the neighbors are polarized too and add their field", "So each molecule is stretched more than it would be alone", "N α does grow in step with the density, but κ − 1 grows faster"],
+      model: "N α does grow in step with the density, because it counts the molecules. But in a liquid the molecules touch, so each one feels the field of its stretched neighbors as well as the field I apply. That stretches it more than it would be alone, and it passes that on to its neighbors. In the gas there's hardly any of this extra help, so κ − 1 of the liquid comes out larger than you'd get by just counting molecules.",
     },
     step: "What the equation claims",
     before: { lesson: "dielectrics", what: "κ = 1 + χ, and what the polarization P is" },
@@ -1194,53 +1194,53 @@ const ideas: Idea[] = [
       if (level === 1) {
         const kind = r.int(0, 2), x = r.pick([0.3, 0.45, 0.5, 0.6, 0.75, 0.8, 0.9, 1, 1.05, 1.2, 1.25, 1.5, 1.65, 1.8, 2, 2.1, 2.25, 2.4, 2.5]), solid = r.pick(["a solid", "a crystal", "a clear crystal"]), what = x > 1.1 ? solid : r.pick(["a liquid", "a dense liquid", "an oil", "a solid", "a crystal"]);
         if (kind === 0) {
-          const ask = x >= 0.9 && r.chance(0.6), v = cm(x) + (ask ? 1 : 0), then1 = ask ? ["and 1 more for empty space"] : [];
+          const ask = x >= 0.9 && r.chance(0.6), v = cm(x) + (ask ? 1 : 0), then1 = ask ? ["then add 1 for empty space"] : [];
           return sum(r, {
-            q: `In ${what} without dipoles N α is ${x}. What is ${ask ? "κ" : "κ − 1"}?`,
-            unit: "", v, why: `1 − ${x}/3 = ${num(1 - x / 3)}, and ${x} / ${br(1 - x / 3)} = ${num(cm(x))}. ${ask ? `Add the 1: κ = ${num(v)}.` : "That is κ − 1."}`,
+            q: `In ${what} made of nonpolar molecules, N α is ${x}. What is ${ask ? "κ" : "κ − 1"}?`,
+            unit: "", v, why: `1 − ${x}/3 = ${num(1 - x / 3)}, and ${x} / ${br(1 - x / 3)} = ${num(cm(x))}. ${ask ? `Then add 1: κ = ${num(v)}.` : "That's κ − 1."}`,
             miss: [
-              [ask ? 1 + x : x, "neighbors-forgotten", "That is the rule for a gas. Here the molecules touch, and the neighbors help.", ask ? `1 + ${x} = ${num(1 + x)}` : `κ − 1 = N α = ${x}`],
-              [ask ? cm(x) : cm(x) + 1, "forgot-the-one", ask ? "That is κ − 1, what the material adds. The 1 of empty space is missing." : "That is κ. The question asks for κ − 1, the part of the material.", ask ? `${x} / ${br(1 - x / 3)} = ${num(cm(x))}` : `1 + ${num(cm(x))} = ${num(cm(x) + 1)}`],
-              [(ask ? 1 : 0) + x / (1 + x / 3), "upside-down", "With a plus below the line the neighbors would hinder. They help, so the number below the line must be less than 1.", `${x} / (1 + ${num(x / 3)}) = ${num(x / (1 + x / 3))}`, ...then1],
-              [(ask ? 1 : 0) + x * (1 + x / 3), "neighbors-forgotten", "You counted the first round of help and stopped. That help polarizes the neighbors again, and so on.", `${x} × (1 + ${num(x / 3)}) = ${num(x * (1 + x / 3))}`, ...then1],
-              ...(1 - x > 0.05 ? [[(ask ? 1 : 0) + x / (1 - x), "wrong-hole", "You left out the 3. The neighbors around a round hole add only a third of P/ε₀.", `${x} / (1 − ${x}) = ${num(x / (1 - x))}`, ...then1]] as Sum["miss"] : []),
+              [ask ? 1 + x : x, "neighbors-forgotten", "That's the rule for a gas. Here the molecules touch, and the neighbors help.", ask ? `1 + ${x} = ${num(1 + x)}` : `κ − 1 = N α = ${x}`],
+              [ask ? cm(x) : cm(x) + 1, "forgot-the-one", ask ? "That's κ − 1, what the material adds. The 1 of empty space is missing." : "That's κ. The question asks for κ − 1, what the material adds.", ask ? `${x} / ${br(1 - x / 3)} = ${num(cm(x))}` : `1 + ${num(cm(x))} = ${num(cm(x) + 1)}`],
+              [(ask ? 1 : 0) + x / (1 + x / 3), "upside-down", "A plus in the bottom would mean the neighbors get in the way. They help, so the bottom has to be less than 1.", `${x} / (1 + ${num(x / 3)}) = ${num(x / (1 + x / 3))}`, ...then1],
+              [(ask ? 1 : 0) + x * (1 + x / 3), "neighbors-forgotten", "You counted the first echo and stopped. But it polarizes the neighbors again, and so on.", `${x} × (1 + ${num(x / 3)}) = ${num(x * (1 + x / 3))}`, ...then1],
+              ...(1 - x > 0.05 ? [[(ask ? 1 : 0) + x / (1 - x), "wrong-hole", "You left out the 3. In a round hole, the neighbors add only a third of P/ε₀.", `${x} / (1 − ${x}) = ${num(x / (1 - x))}`, ...then1]] as Sum["miss"] : []),
             ],
-            hint: "κ − 1 = N α / (1 − N α / 3). First work out the number below the line.",
-            sol: [`Below the line: 1 − ${x} / 3 = ${num(1 - x / 3)}.`, `κ − 1 = ${x} / ${br(1 - x / 3)} = ${num(cm(x))}.`, ...(ask ? [`κ = 1 + ${num(cm(x))} = ${num(v)}.`] : [])],
-            sense: `The neighbors make the answer ${num(1 / (1 - x / 3))} times as large as plain counting would give.`,
+            hint: "κ − 1 = N α / (1 − N α / 3). Work out the bottom first.",
+            sol: [`The bottom: 1 − ${x} / 3 = ${num(1 - x / 3)}.`, `κ − 1 = ${x} / ${br(1 - x / 3)} = ${num(cm(x))}.`, ...(ask ? [`κ = 1 + ${num(cm(x))} = ${num(v)}.`] : [])],
+            sense: `The neighbors make the response ${num(1 / (1 - x / 3))} times as large as it would be without them.`,
             proof: () => rounds(x) + (ask ? 1 : 0),
           });
         }
         if (kind === 1) {
           const [n, d] = r.pick([[1, 2], [1, 3], [1, 4], [2, 3], [1, 5], [2, 5], [3, 4], [3, 5], [4, 5], [1, 10], [3, 10], [7, 10], [9, 10], [1, 6], [5, 6]] as const), q = n / d, start = r.pick([1, 2, 3, 6, 10, 12, 30]), v = start / (1 - q);
           return sum(r, {
-            q: `A field alone would give each molecule a dipole of ${start} ${start === 1 ? "unit" : "units"}. In a dense material the neighbors answer, and each round of answers is ${n}/${d} of the one before, without end. How large does the dipole become in all?`,
-            unit: "units", v, why: `All rounds together make 1 / (1 − ${n}/${d}) = ${num(1 / (1 - q))} times the first: ${num(v)}.`,
+            q: `Without any neighbors, a field would give each molecule a dipole of ${start} ${start === 1 ? "unit" : "units"}. In a dense material the neighbors respond too, and each echo is ${n}/${d} as strong as the one before, without end. How large does the dipole get in total?`,
+            unit: "units", v, why: `All the echoes together make 1 / (1 − ${n}/${d}) = ${num(1 / (1 - q))} times the first response: ${num(v)}.`,
             miss: [
-              [start * (1 + q), "neighbors-forgotten", "That is the first answer and one round more. The rounds go on.", `${start} × (1 + ${n}/${d}) = ${num(start * (1 + q))}`],
-              [start * (1 + q + q * q), "neighbors-forgotten", "Two rounds are counted here. Each further one adds a bit more.", `${num(start * (1 + q + q * q))}`],
-              [start / q, "upside-down", `You divided by ${n}/${d}. Below the line stands what is missing to 1.`, `${start} / (${n}/${d}) = ${num(start / q)}`],
-              [start * q, "stopped-early", "That is the first round of help alone.", `${start} × ${n}/${d} = ${num(start * q)}`],
+              [start * (1 + q), "neighbors-forgotten", "That's the first response and one echo. But the echoes keep going.", `${start} × (1 + ${n}/${d}) = ${num(start * (1 + q))}`],
+              [start * (1 + q + q * q), "neighbors-forgotten", "You counted two echoes. Every further one adds a bit more.", `${num(start * (1 + q + q * q))}`],
+              [start / q, "upside-down", `You divided by ${n}/${d}. The bottom needs 1 minus that.`, `${start} / (${n}/${d}) = ${num(start / q)}`],
+              [start * q, "stopped-early", "That's the first echo alone.", `${start} × ${n}/${d} = ${num(start * q)}`],
             ],
             hint: "1 + x + x² + x³ and so on is 1 / (1 − x).",
-            sol: [`The rounds are ${start} × (1 + ${n}/${d} + (${n}/${d})² + …).`, `The row in the bracket adds up to 1 / (1 − ${n}/${d}) = ${num(1 / (1 - q))}.`, `So the dipole becomes ${start} × ${num(1 / (1 - q))} = ${num(v)} units.`],
-            sense: q > 0.7 ? "When each round is nearly as strong as the last, the sum gets large. At 1 it has no end." : "Only the first few rounds matter here.",
+            sol: [`The total is ${start} × (1 + ${n}/${d} + (${n}/${d})² + …).`, `The sum in the brackets is 1 / (1 − ${n}/${d}) = ${num(1 / (1 - q))}.`, `So the dipole gets to ${start} × ${num(1 / (1 - q))} = ${num(v)} units.`],
+            sense: q > 0.7 ? "When each echo is nearly as strong as the last, the sum gets large. If they were equally strong, it would grow without limit." : "Only the first few echoes matter here.",
             proof: () => start * echoes(q),
           });
         }
         const k = r.pick([1.5, 1.8, 2, 2.2, 2.3, 2.5, 2.6, 3, 3.4, 4, 5, 6, 7, 10]);
         return sum(r, {
-          q: `${capital(k > 2.7 ? solid : r.pick(["a liquid", "an oil", "a solid", "a plastic"]))} without dipoles has κ = ${k}. How large is N α in it, the response that its molecules would have without any help from neighbors?`,
-          unit: "", v: back(k), why: `Solve κ − 1 = N α / (1 − N α / 3) for N α: 3 (κ − 1) / (κ + 2) = ${num(3 * (k - 1))} / ${br(k + 2)} = ${num(back(k))}.`,
+          q: `${capital(k > 2.7 ? solid : r.pick(["a liquid", "an oil", "a solid", "a plastic"]))} made of nonpolar molecules has κ = ${k}. What is its N α, the response its molecules would have without any help from their neighbors?`,
+          unit: "", v: back(k), why: `Solve κ − 1 = N α / (1 − N α / 3) for N α, and you get 3 (κ − 1) / (κ + 2) = ${num(3 * (k - 1))} / ${br(k + 2)} = ${num(back(k))}.`,
           miss: [
-            [k - 1, "neighbors-forgotten", "That holds for a gas. Here a part of κ − 1 comes from the help of the neighbors.", `${k} − 1 = ${num(k - 1)}`],
-            [(k - 1) / (k + 2), "stopped-early", "That is N α / 3. The factor 3 is still missing.", `${num(k - 1)} / ${br(k + 2)} = ${num((k - 1) / (k + 2))}`],
-            [(3 * k) / (k + 2), "forgot-the-one", "Above the line stands κ − 1, not κ.", `3 × ${k} / ${br(k + 2)} = ${num((3 * k) / (k + 2))}`],
-            [cm(k - 1) > 0 ? cm(k - 1) : (k + 2) / (3 * (k - 1)), "upside-down", cm(k - 1) > 0 ? "You put κ − 1 in the place of N α. That goes the wrong way: N α must be smaller than κ − 1." : "The fraction is turned over.", cm(k - 1) > 0 ? `${num(k - 1)} / (1 − ${num((k - 1) / 3)}) = ${num(cm(k - 1))}` : `${num(k + 2)} / ${br(3 * (k - 1))}`],
+            [k - 1, "neighbors-forgotten", "That works for a gas. Here part of κ − 1 comes from the neighbors' help.", `${k} − 1 = ${num(k - 1)}`],
+            [(k - 1) / (k + 2), "stopped-early", "That's N α / 3. You still need to multiply by 3.", `${num(k - 1)} / ${br(k + 2)} = ${num((k - 1) / (k + 2))}`],
+            [(3 * k) / (k + 2), "forgot-the-one", "The top needs κ − 1, not κ.", `3 × ${k} / ${br(k + 2)} = ${num((3 * k) / (k + 2))}`],
+            [cm(k - 1) > 0 ? cm(k - 1) : (k + 2) / (3 * (k - 1)), "upside-down", cm(k - 1) > 0 ? "You used κ − 1 as if it were N α. That goes the wrong way, because N α has to be smaller than κ − 1." : "The fraction is upside down.", cm(k - 1) > 0 ? `${num(k - 1)} / (1 − ${num((k - 1) / 3)}) = ${num(cm(k - 1))}` : `${num(k + 2)} / ${br(3 * (k - 1))}`],
           ],
           hint: "N α = 3 (κ − 1) / (κ + 2). It has to come out smaller than κ − 1.",
-          sol: ["κ − 1 = N α / (1 − N α / 3). Multiply by the number below the line: κ − 1 − (κ − 1) N α / 3 = N α.", `Collect N α: κ − 1 = N α (κ + 2) / 3, so N α = 3 (κ − 1) / (κ + 2).`, `3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}.`],
-          sense: `Check: ${num(back(k))} / (1 − ${num(back(k) / 3)}) = ${num(k - 1)}. It fits.`,
+          sol: ["Start from κ − 1 = N α / (1 − N α / 3) and multiply by the bottom: κ − 1 − (κ − 1) N α / 3 = N α.", `Collect the terms with N α: κ − 1 = N α (κ + 2) / 3, so N α = 3 (κ − 1) / (κ + 2).`, `With our numbers, 3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}.`],
+          sense: `Check it: ${num(back(k))} / (1 − ${num(back(k) / 3)}) = ${num(k - 1)}, as it should be.`,
           proof: () => solve((x) => rounds(x) - (k - 1), 0, 2.95),
         });
       }
@@ -1249,33 +1249,33 @@ const ideas: Idea[] = [
         if (kind === 0) {
           const [name, a, dense, real] = r.pick([["argon", 5.55, 782, "1.50 to 1.51"], ["nitrogen", 5.9, 646, "1.43 to 1.45"], ["oxygen", 5.3, 798, "1.49"], ["methane", 8.9, 590, "1.67"], ["krypton", 8.4, 645, "1.66"], ["xenon", 13.7, 500, "1.88"]] as const), part = r.pick([1, 1, 0.95, 0.9, 0.85]), D = Math.round(dense * part), x = a * 1e-4 * D, v = cm(x), full = part === 1;
           return sum(r, {
-            q: `For ${name} gas κ − 1 is ${num(a * 1e-4)}. ${full ? `Liquid ${name} is ${D} times as dense` : `Slightly warmed, liquid ${name} is ${D} times as dense`} as this gas. What does the equation with the neighbors give for κ − 1 of the liquid?`,
-            unit: "", v, why: `N α = ${num(a * 1e-4)} × ${D} = ${num(x)}. Then ${num(x)} / (1 − ${num(x / 3)}) = ${num(v)}.`,
+            q: `For ${name} gas κ − 1 is ${num(a * 1e-4)}. ${full ? `Liquid ${name} is ${D} times as dense` : `Liquid ${name} that's slightly warmer is ${D} times as dense`} as this gas. If you include the neighbors, what is κ − 1 of the liquid?`,
+            unit: "", v, why: `N α = ${num(a * 1e-4)} × ${D} = ${num(x)}, and then ${num(x)} / (1 − ${num(x / 3)}) = ${num(v)}.`,
             miss: [
-              [x, "neighbors-forgotten", "You multiplied by the density and stopped. In the liquid the neighbors help as well.", `${num(a * 1e-4)} × ${D} = ${num(x)}`],
-              [x / (1 + x / 3), "upside-down", "With a plus below the line the neighbors would hinder each other.", `${num(x)} / (1 + ${num(x / 3)}) = ${num(x / (1 + x / 3))}`],
-              [1 + v, "forgot-the-one", "That is κ. The question asks for κ − 1.", `1 + ${num(v)} = ${num(1 + v)}`],
-              [x / (1 - x), "wrong-hole", "You left out the 3. Around a round hole the neighbors add a third of P/ε₀.", `${num(x)} / (1 − ${num(x)}) = ${num(x / (1 - x))}`],
+              [x, "neighbors-forgotten", "You multiplied by the density and stopped. In the liquid the neighbors help too.", `${num(a * 1e-4)} × ${D} = ${num(x)}`],
+              [x / (1 + x / 3), "upside-down", "A plus in the bottom would mean the neighbors get in the way, but they help.", `${num(x)} / (1 + ${num(x / 3)}) = ${num(x / (1 + x / 3))}`],
+              [1 + v, "forgot-the-one", "That's κ. The question asks for κ − 1.", `1 + ${num(v)} = ${num(1 + v)}`],
+              [x / (1 - x), "wrong-hole", "You left out the 3. In a round hole, the neighbors add a third of P/ε₀.", `${num(x)} / (1 − ${num(x)}) = ${num(x / (1 - x))}`],
             ],
-            hint: "α belongs to the molecule and stays. So N α grows just like the density. Then count the neighbors in.",
-            sol: [`In the gas the neighbors do not matter, so N α is ${num(a * 1e-4)}.`, `The liquid has ${D} times as many molecules in each cubic meter: N α = ${num(x)}.`, `Now the neighbors: 1 − ${num(x)} / 3 = ${num(1 - x / 3)}.`, `κ − 1 = ${num(x)} / ${br(1 - x / 3)} = ${num(v)}.`],
-            sense: full ? `So κ is ${num(1 + v)}. Measurements give about ${real}. Without the neighbors it would be ${num(1 + x)}.` : `So κ is ${num(1 + v)}, a little less than for the colder and denser liquid.`,
+            hint: "α belongs to the molecule and stays the same, so N α grows in step with the density. After that, include the neighbors.",
+            sol: [`In the gas the neighbors don't matter, so N α is ${num(a * 1e-4)}.`, `The liquid has ${D} times as many molecules in each cubic meter: N α = ${num(x)}.`, `Now include the neighbors: 1 − ${num(x)} / 3 = ${num(1 - x / 3)}.`, `κ − 1 = ${num(x)} / ${br(1 - x / 3)} = ${num(v)}.`],
+            sense: full ? `So κ is ${num(1 + v)}, and measurements give about ${real}. Without the neighbors you'd get ${num(1 + x)}.` : `So κ is ${num(1 + v)}, a little less than for the colder, denser liquid.`,
             proof: () => rounds(x),
           });
         }
         const [name, k] = r.pick([["Benzene", 2.28], ["Liquid paraffin", 2.2], ["Carbon tetrachloride", 2.24], ["Carbon disulfide", 2.64], ["Liquid argon", 1.51], ["Polyethylene", 2.3], ["Teflon", 2.1], ["Polystyrene", 2.6]] as const), f = r.pick([1.1, 1.15, 1.2, 1.25, 1.3, 0.9, 0.8, 0.7]), x = back(k), y = x * f, v = cm(y);
         return sum(r, {
-          q: `${name} has κ = ${k}. ${f > 1 ? `Suppose that high pressure makes it ${f} times as dense` : `Suppose that it is spread out until its density is ${f} of the usual one`}. What κ − 1 does the equation with the neighbors give for it then?`,
+          q: `${name} has κ = ${k}. ${f > 1 ? `Suppose high pressure makes it ${f} times as dense` : `Suppose it's spread out until its density is ${f} times the usual one`}. If you include the neighbors, what is κ − 1 then?`,
           unit: "", v, why: `N α goes from ${num(x)} to ${num(y)}, and ${num(y)} / (1 − ${num(y / 3)}) = ${num(v)}.`,
           miss: [
-            [(k - 1) * f, "neighbors-forgotten", "You let κ − 1 grow like the density. It is N α that does. The help of the neighbors changes on top of it.", `${num(k - 1)} × ${f} = ${num((k - 1) * f)}`],
-            [y, "stopped-early", "That is the new N α. The neighbors still have to be counted in.", `${num(x)} × ${f} = ${num(y)}`],
-            [k - 1, "steady-part", "The molecules are the same, but there are more or fewer of them in each cubic meter.", `Still ${num(k - 1)}`],
-            [1 + v, "forgot-the-one", "That is κ. The question asks for κ − 1.", `1 + ${num(v)} = ${num(1 + v)}`],
+            [(k - 1) * f, "neighbors-forgotten", "You let κ − 1 grow in step with the density, but it's N α that does that. The neighbors' help changes on top of it.", `${num(k - 1)} × ${f} = ${num((k - 1) * f)}`],
+            [y, "stopped-early", "That's the new N α. You still need to include the neighbors.", `${num(x)} × ${f} = ${num(y)}`],
+            [k - 1, "steady-part", "The molecules are the same, but now a different number of them sit in each cubic meter.", `Still ${num(k - 1)}`],
+            [1 + v, "forgot-the-one", "That's κ. The question asks for κ − 1.", `1 + ${num(v)} = ${num(1 + v)}`],
           ],
-          hint: "Go back to N α first: 3 (κ − 1) / (κ + 2). That is what goes with the density.",
-          sol: [`First N α: 3 (κ − 1) / (κ + 2) = ${num(3 * (k - 1))} / ${br(k + 2)} = ${num(x)}.`, `It goes with the density: ${num(x)} × ${f} = ${num(y)}.`, `Back to κ: 1 − ${num(y)} / 3 = ${num(1 - y / 3)}, and κ − 1 = ${num(y)} / ${br(1 - y / 3)} = ${num(v)}.`],
-          sense: f > 1 ? `κ − 1 grew by ${num((v / (k - 1) - 1) * 100, 2)} percent, more than the density did.` : `κ − 1 fell by ${num((1 - v / (k - 1)) * 100, 2)} percent, more than the density did.`,
+          hint: "First go back to N α, which is 3 (κ − 1) / (κ + 2). That's what changes in step with the density.",
+          sol: [`First N α: 3 (κ − 1) / (κ + 2) = ${num(3 * (k - 1))} / ${br(k + 2)} = ${num(x)}.`, `It changes in step with the density: ${num(x)} × ${f} = ${num(y)}.`, `Now back to κ: 1 − ${num(y)} / 3 = ${num(1 - y / 3)}, and κ − 1 = ${num(y)} / ${br(1 - y / 3)} = ${num(v)}.`],
+          sense: f > 1 ? `κ − 1 grew by ${num((v / (k - 1) - 1) * 100, 2)} percent, more than the density did.` : `κ − 1 dropped by ${num((1 - v / (k - 1)) * 100, 2)} percent, more than the density did.`,
           proof: () => rounds(solve((q) => rounds(q) - (k - 1), 0, 2.95) * f),
         });
       }
@@ -1284,16 +1284,16 @@ const ideas: Idea[] = [
         const [[A, ka], [B, kb]] = r.some([["pentane", 1.84], ["hexane", 1.89], ["benzene", 2.28], ["paraffin oil", 2.2], ["carbon tetrachloride", 2.24], ["carbon disulfide", 2.64]] as const, 2), share = r.pick([20, 25, 30, 40, 50, 60, 70, 75, 80]), x = (back(ka) * (100 - share) + back(kb) * share) / 100, v = 1 + cm(x);
         if (Math.abs(ka - kb) < 0.3) return null;
         return sum(r, {
-          q: `Two liquids without dipoles are mixed: ${100 - share} percent of the volume is ${A} (κ = ${ka}), and ${share} percent ${B} (κ = ${kb}). The volumes add. Each molecule brings its own α along. What is κ of the mixture?`,
-          unit: "", v, why: `N α is ${num(back(ka))} for the first and ${num(back(kb))} for the second. The mixture has ${num(x)}, and that gives κ = ${num(v)}.`,
+          q: `Two nonpolar liquids are mixed: ${100 - share} percent of the volume is ${A} (κ = ${ka}) and ${share} percent is ${B} (κ = ${kb}). The volumes add, and each molecule keeps its own α. What is κ of the mixture?`,
+          unit: "", v, why: `N α is ${num(back(ka))} for the first liquid and ${num(back(kb))} for the second. The mixture has ${num(x)}, and that gives κ = ${num(v)}.`,
           miss: [
-            [1 + x, "neighbors-forgotten", "You mixed N α, and that is right. But then the neighbors have to be counted in again.", `1 + ${num(x)} = ${num(1 + x)}`],
-            [cm(x), "forgot-the-one", "That is κ − 1. The 1 of empty space is missing.", num(cm(x))],
-            [ka + kb - 1, "stopped-early", "You added both materials as if each filled the whole space.", `1 + ${num(ka - 1)} + ${num(kb - 1)} = ${num(ka + kb - 1)}`],
-            [1 + cm((back(kb) * (100 - share) + back(ka) * share) / 100), "upside-down", "The two shares changed places.", num(1 + cm((back(kb) * (100 - share) + back(ka) * share) / 100))],
+            [1 + x, "neighbors-forgotten", "You mixed the N α, and that's right. But then you have to include the neighbors again.", `1 + ${num(x)} = ${num(1 + x)}`],
+            [cm(x), "forgot-the-one", "That's κ − 1. The 1 of empty space is missing.", num(cm(x))],
+            [ka + kb - 1, "stopped-early", "You added both liquids as if each one filled the whole space.", `1 + ${num(ka - 1)} + ${num(kb - 1)} = ${num(ka + kb - 1)}`],
+            [1 + cm((back(kb) * (100 - share) + back(ka) * share) / 100), "upside-down", "The two shares got swapped.", num(1 + cm((back(kb) * (100 - share) + back(ka) * share) / 100))],
           ],
-          hint: "What adds up in a mixture is N α. Find it for each liquid first, with 3 (κ − 1) / (κ + 2).",
-          sol: [`${capital(A)}: N α = 3 × ${num(ka - 1)} / ${br(ka + 2)} = ${num(back(ka))}. ${capital(B)}: 3 × ${num(kb - 1)} / ${br(kb + 2)} = ${num(back(kb))}.`, `Each counts with its share: ${num((100 - share) / 100)} × ${num(back(ka))} + ${num(share / 100)} × ${num(back(kb))} = ${num(x)}.`, `Now the neighbors: κ − 1 = ${num(x)} / (1 − ${num(x / 3)}) = ${num(cm(x))}.`, `κ = ${num(v)}.`],
+          hint: "What adds up in a mixture is N α. First find it for each liquid, with 3 (κ − 1) / (κ + 2).",
+          sol: [`${capital(A)}: N α = 3 × ${num(ka - 1)} / ${br(ka + 2)} = ${num(back(ka))}. ${capital(B)}: 3 × ${num(kb - 1)} / ${br(kb + 2)} = ${num(back(kb))}.`, `Each counts with its share: ${num((100 - share) / 100)} × ${num(back(ka))} + ${num(share / 100)} × ${num(back(kb))} = ${num(x)}.`, `Now include the neighbors: κ − 1 = ${num(x)} / (1 − ${num(x / 3)}) = ${num(cm(x))}.`, `κ = ${num(v)}.`],
           sense: `It lies between ${Math.min(ka, kb)} and ${Math.max(ka, kb)}, a little below the plain average of ${num((ka * (100 - share) + kb * share) / 100)}.`,
           proof: () => { const a = solve((q) => rounds(q) - (ka - 1), 0, 2.95), b = solve((q) => rounds(q) - (kb - 1), 0, 2.95); return 1 + rounds(a + ((b - a) * share) / 100); },
         });
@@ -1301,65 +1301,65 @@ const ideas: Idea[] = [
       if (kind === 1) {
         const [name, k] = r.pick([["polystyrene", 2.6], ["polyethylene", 2.3], ["rubber", 3], ["quartz glass", 3.8], ["Teflon", 2.1]] as const), pct = r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]), x = (back(k) * pct) / 100, v = cm(x);
         return sum(r, {
-          q: `A foam is ${pct} percent ${name} by volume and otherwise air. Solid ${name} has κ = ${k}. Treat the foam as ${name} whose molecules have been spread out evenly. What is κ − 1 of the foam?`,
-          unit: "", v, why: `N α of the solid is 3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}. In the foam it is ${num(x)}, and κ − 1 = ${num(x)} / (1 − ${num(x / 3)}) = ${num(v)}.`,
+          q: `A foam is ${pct} percent ${name} by volume and otherwise air. Solid ${name} has κ = ${k}. Treat it as ${name} whose molecules have been spread out evenly. What is κ − 1 of the foam?`,
+          unit: "", v, why: `N α of the solid is 3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}. In the foam it's only ${num(x)}, and κ − 1 = ${num(x)} / (1 − ${num(x / 3)}) = ${num(v)}.`,
           miss: [
-            [((k - 1) * pct) / 100, "neighbors-forgotten", "You took a share of κ − 1. But a part of the solid's κ − 1 comes from neighbors that are close, and in the foam they are far apart.", `${num(k - 1)} × ${num(pct / 100)} = ${num(((k - 1) * pct) / 100)}`],
-            [(k * pct) / 100, "forgot-the-one", "You took a share of κ. The 1 in it belongs to empty space, and that is there anyway.", `${k} × ${num(pct / 100)} = ${num((k * pct) / 100)}`],
-            [1 + v, "forgot-the-one", "That is κ. The question asks for κ − 1.", num(1 + v)],
-            [cm(back(k)) - v, "stopped-early", "That is how much more the solid has than the foam.", `${num(k - 1)} − ${num(v)} = ${num(k - 1 - v)}`],
+            [((k - 1) * pct) / 100, "neighbors-forgotten", "You took a share of κ − 1. But part of the solid's κ − 1 comes from the help of close neighbors, and in the foam the neighbors are far apart.", `${num(k - 1)} × ${num(pct / 100)} = ${num(((k - 1) * pct) / 100)}`],
+            [(k * pct) / 100, "forgot-the-one", "You took a share of κ. But the 1 in κ belongs to empty space, which is there anyway.", `${k} × ${num(pct / 100)} = ${num((k * pct) / 100)}`],
+            [1 + v, "forgot-the-one", "That's κ. The question asks for κ − 1.", num(1 + v)],
+            [cm(back(k)) - v, "stopped-early", "That's how much more the solid has than the foam.", `${num(k - 1)} − ${num(v)} = ${num(k - 1 - v)}`],
           ],
-          hint: "What goes with the number of molecules is N α, not κ − 1. Find it for the solid first.",
-          sol: [`For the solid N α = 3 (κ − 1) / (κ + 2) = 3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}.`, `The foam has ${pct} percent as many molecules in each cubic meter: N α = ${num(x)}.`, `So far apart the neighbors help ${x > 0.1 ? "only a little" : "hardly at all"}: 1 − ${num(x / 3)} = ${num(1 - x / 3)}.`, `κ − 1 = ${num(x)} / ${br(1 - x / 3)} = ${num(v)}.`],
-          sense: `So the foam has κ = ${num(1 + v, 4)}, ${v < 0.1 ? "nearly like air" : "much closer to air than to the solid"}. That is why foam is used inside good cables. Real foams have bubbles and walls, and that changes the result a little.`,
+          hint: "It's N α that changes in step with the number of molecules, not κ − 1. Find it for the solid first.",
+          sol: [`For the solid N α = 3 (κ − 1) / (κ + 2) = 3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}.`, `The foam has only ${pct} percent as many molecules in each cubic meter, so N α = ${num(x)}.`, `This far apart, the neighbors help ${x > 0.1 ? "only a little" : "hardly at all"}: 1 − ${num(x / 3)} = ${num(1 - x / 3)}.`, `κ − 1 = ${num(x)} / ${br(1 - x / 3)} = ${num(v)}.`],
+          sense: `So the foam has κ = ${num(1 + v, 4)}, ${v < 0.1 ? "nearly like air" : "much closer to air than to the solid"}. That's why good cables have foam inside. Real foams have bubbles and walls, which changes the result a little.`,
           proof: () => rounds((solve((q) => rounds(q) - (k - 1), 0, 2.95) * pct) / 100),
         });
       }
       const [name, k] = r.pick([["Benzene", 2.28], ["Carbon disulfide", 2.64], ["Liquid argon", 1.51], ["Polyethylene", 2.3], ["Polystyrene", 2.6], ["Quartz glass", 3.8], ["Diamond", 5.7], ["Liquid xenon", 1.88], ["Sulfur", 3.8], ["Hard rubber", 3]] as const), goal = r.pick([1.5, 2, 2.5, 3].filter((q) => q > back(k) * 1.15)), v = goal / back(k), end = goal === 3;
       return sum(r, {
-        q: end ? `${name} has κ = ${k}. If the equation with the neighbors held at any density, how many times as dense would it have to be for κ to grow without limit?` : `${name} has κ = ${k}. If the equation with the neighbors held at any density, how many times as dense would it have to be for κ to reach ${num(1 + cm(goal))}?`,
-        unit: "times", v, why: `Now N α is 3 (κ − 1) / (κ + 2) = ${num(back(k))}. It would have to be ${goal}, so ${num(v)} times as large.`,
+        q: end ? `${name} has κ = ${k}. If our equation worked at any density, how many times as dense would it have to be for κ to grow without limit?` : `${name} has κ = ${k}. If our equation worked at any density, how many times as dense would it have to be for κ to reach ${num(1 + cm(goal))}?`,
+        unit: "times", v, why: `Now N α is 3 (κ − 1) / (κ + 2) = ${num(back(k))}. It would have to be ${goal}, which is ${num(v)} times as large.`,
         miss: [
-          [end ? 3 / (k - 1) : cm(goal) / (k - 1), "neighbors-forgotten", end ? "You compared 3 with κ − 1. It is N α that has to reach 3, and that is smaller now." : "You let κ − 1 grow like the density. It is N α that does.", end ? `3 / ${br(k - 1)} = ${num(3 / (k - 1))}` : `${num(cm(goal))} / ${br(k - 1)} = ${num(cm(goal) / (k - 1))}`],
-          [goal, "stopped-early", `That is the N α that is needed. The question is how many times as large as now, and now it is ${num(back(k))}.`, `N α = ${goal}`],
-          [1 / v, "upside-down", "It must become denser, not thinner.", `${num(back(k))} / ${goal} = ${num(1 / v)}`],
+          [end ? 3 / (k - 1) : cm(goal) / (k - 1), "neighbors-forgotten", end ? "You compared 3 with κ − 1. But it's N α that has to reach 3, and that's smaller now." : "You let κ − 1 grow in step with the density, but it's N α that does that.", end ? `3 / ${br(k - 1)} = ${num(3 / (k - 1))}` : `${num(cm(goal))} / ${br(k - 1)} = ${num(cm(goal) / (k - 1))}`],
+          [goal, "stopped-early", `That's the N α you need. The question is how many times larger that is than now, and now it's ${num(back(k))}.`, `N α = ${goal}`],
+          [1 / v, "upside-down", "It has to get denser, not thinner.", `${num(back(k))} / ${goal} = ${num(1 / v)}`],
         ],
-        hint: end ? "When does the number below the line become zero? And how large is N α now?" : "Find the N α that belongs to each of the two values of κ.",
-        sol: [`Now N α = 3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}.`, end ? "κ grows without limit when 1 − N α / 3 becomes zero, so at N α = 3." : `For κ − 1 = ${num(cm(goal))} it must be 3 × ${num(cm(goal))} / ${br(cm(goal) + 3)} = ${goal}.`, `N α goes with the density: ${goal} / ${br(back(k))} = ${num(v)} times.`],
-        sense: end ? "Near such a density the atoms are pressed into each other. Their outer electrons come loose, and the insulator turns into a metal. With xenon this has been done, and it happened close to where this sum puts it." : "Only the huge pressures deep inside planets could do that. How far the simple equation can be trusted there is another matter.",
+        hint: end ? "When does the bottom of the fraction become zero? And how large is N α now?" : "Find the N α that goes with each of the two values of κ.",
+        sol: [`Now N α = 3 × ${num(k - 1)} / ${br(k + 2)} = ${num(back(k))}.`, end ? "κ grows without limit when 1 − N α / 3 becomes zero, which is at N α = 3." : `For κ − 1 = ${num(cm(goal))}, N α has to be 3 × ${num(cm(goal))} / ${br(cm(goal) + 3)} = ${goal}.`, `N α grows in step with the density: ${goal} / ${br(back(k))} = ${num(v)} times.`],
+        sense: end ? "When atoms are squeezed together that tightly, their outer electrons can come loose, and the insulator turns into a metal. This has been done with xenon, and it happened close to where this formula puts it." : "It would take huge pressures, like those deep inside planets, and it's another question how far you can trust such a simple equation there.",
         proof: () => { const now = solve((q) => rounds(q) - (k - 1), 0, 2.95); return end ? solve((d) => 1 - (now * d) / 3, 0.01, 50) : solve((d) => rounds(now * d) - cm(goal), 0.5, 2.99 / now); },
       });
     },
   },
   {
     id: "order-by-itself", name: "When the order keeps itself going",
-    spot: "A crystal polarizes itself, or is close to it: N α near 3, a critical temperature, rows of atoms that help each other, or a κ of many thousands.",
+    spot: "A crystal polarizes itself or is close to it: N α is near 3, there's a critical temperature, rows of atoms help each other, or κ is in the thousands.",
     teach: [
-      "Think of a cold that goes around. If every sick person infects half a person on average, it dies out by itself. If each infects exactly one, it goes on forever. And if it is only a little less than one, a single case leads to a very long chain before it ends. Everything depends on this one number.",
-      "In a crystal the number is N α / 3. An atom that is polarized a bit makes its neighbors answer with this share of it. At N α = 1.5 the share is a half, and any order dies out quickly. At N α = 3 the order keeps itself up without any field. That is ferroelectricity.",
-      "Just below 3 a tiny field sets off a very long chain. All rounds together make 1 / (1 − N α / 3). At N α = 2.97 that is 100 times the answer of the atoms alone. So κ is huge, though each atom is quite ordinary.",
-      "What moves N α is the heat: a warm crystal swells, and N falls a little. t degrees above the critical temperature 3 − N α is a small number times t. So κ goes as 1/t. Twice as far above, half as large.",
-      "If an atom feels something other than the field in a round hole, say f × P/ε₀, the order holds itself up when N α × f = 1.",
+      "Think of a cold going around. If every sick person infects half a person on average, it dies out by itself. If each infects exactly one, it keeps going forever. And if it's only slightly less than one, a single case can start a very long chain before it ends. Everything depends on that one number.",
+      "In a crystal that number is N α / 3. When the atoms are slightly polarized, the echo from their neighbors is N α / 3 as strong as what was there. At N α = 1.5 that's a half, so any order quickly dies out. At N α = 3 the order keeps itself going without any field, and that's ferroelectricity.",
+      "Just below 3, a tiny field sets off a very long chain of echoes that add up to 1 / (1 − N α / 3). At N α = 2.97 that's 100 times the response of the atoms alone. So κ is huge even though each atom is quite ordinary.",
+      "What changes N α is heat. A warm crystal expands, so N drops a little. At t degrees above the critical temperature, 3 − N α is a small number times t, so κ goes as 1/t. Twice as far above it, κ is half as large.",
+      "If the atoms sit so that each one feels a different field than in a round hole, say f × P/ε₀, the order keeps itself going when N α × f = 1.",
     ],
     see: {
       demo: { plot: "neighbors" },
-      guess: "Set N α to 2.7. The curve has left the top of the graph, so read the number below it: κ is 28. Now go up by only 0.2, to 2.9. Will κ grow by a little, or by a lot?",
-      saw: "It goes to 88, three times as much. The number below the line fell from 0.1 to 0.033, and that is what counts here. So close to 3 a change of seven percent triples the answer. In barium titanate it takes only a few degrees, for its N α is much closer to 3 still.",
+      guess: "Set N α to 2.7. The curve has gone off the top of the graph, so read the number below it: κ is 28. Now go up by only 0.2, to 2.9. Will κ grow by a little or by a lot?",
+      saw: "It goes to 88, three times as much, because the bottom of the fraction dropped from 0.1 to 0.033. This close to 3, changing N α by seven percent triples the response. In barium titanate a few degrees are enough, because its N α is much closer to 3 still.",
     },
     plan: [
-      "Find the share that comes back in each round: N α / 3, or N α × f.",
-      "Below 1 the order dies out, at 1 it holds itself up.",
-      "For the size of the answer: 1 / (1 − share).",
-      "With temperatures: count degrees from the critical temperature. κ goes with one over them.",
-      "Check: closer to the critical temperature, larger κ.",
+      "Find how strong each echo is compared with the one before: N α / 3, or N α × f.",
+      "Below 1 the order dies out, and at 1 it keeps itself going.",
+      "To get the whole response, multiply by 1 / (1 − that number).",
+      "If you're given temperatures, count the degrees above the critical temperature. κ goes as one over that.",
+      "Check: the closer to the critical temperature, the larger κ.",
     ],
     say: {
-      ask: "Barium titanate has a κ of thousands. Are its atoms so much easier to polarize than others?",
-      points: ["Each atom alone answers quite normally", "Each polarized atom makes its neighbors answer, and they pass it on", "In this crystal almost all of it comes back in each round", "So a small push is repeated many times over before it fades"],
-      model: "No, one of its atoms alone would answer like many others. The secret is how they help each other. When one is polarized, its field polarizes the neighbors, and theirs works back on it. In this crystal nearly the whole push comes back each time. So a small field is echoed hundreds of times before it fades, and all the echoes add up to a huge answer.",
+      ask: "Barium titanate has a κ in the thousands. Are its atoms so much easier to polarize than others?",
+      points: ["Each atom on its own responds quite normally", "A polarized atom makes its neighbors respond, and they pass it on", "In this crystal each echo is almost as strong as the last", "So a small push is repeated many times before it fades"],
+      model: "No, one of its atoms alone would respond about like any other. What matters is how they help each other. When one is polarized, its field polarizes the neighbors, and their field works back on it. In this crystal almost all of it comes back each time, so a small push echoes hundreds of times before it fades, and all those echoes add up to a huge response.",
     },
     step: "How huge is the response?",
-    before: { lesson: "dipoles", what: "the field of a dipole: along its arrow ahead and behind, against it at the side, and falling with the cube of the distance" },
+    before: { lesson: "dipoles", what: "the field of a dipole: it points along the dipole's arrow ahead and behind, against it at the sides, and falls as the cube of the distance" },
     make: (r, level): Made | null => {
       if (level === 1) {
         const kind = r.int(0, 3), who = r.pick(PEOPLE);
@@ -1367,65 +1367,65 @@ const ideas: Idea[] = [
           const t1 = r.pick([2, 4, 5, 6, 8, 10, 12, 15, 20]), f = r.pick([2, 3, 4, 5, 0.5, 1.5, 2.5]), k1 = r.pick([3000, 5000, 6000, 8000, 9000, 10000, 12000, 15000, 18000]), t2 = t1 * f, v = k1 / f;
           if (v > 40000 || !Number.isInteger(t2 * 2) || t2 > 80) return null;
           return sum(r, {
-            q: `${who} measures a crystal ${t1} degrees above its critical temperature and finds κ = ${num(k1)}. What is κ ${num(t2)} degrees above it, if κ goes with one over the distance from the critical temperature?`,
+            q: `${who} measures a crystal ${t1} degrees above its critical temperature and finds κ = ${num(k1)}. What is κ at ${num(t2)} degrees above it, if κ goes as one over the number of degrees above the critical temperature?`,
             unit: "", v, why: `${num(t2)} is ${f} times ${t1}, so κ is ${num(k1)} / ${f} = ${num(v)}.`,
             miss: [
-              [k1 * f, "heat-loosens", f > 1 ? "Farther above, the echoes are weaker. Heat does not help this answer." : "Closer to the critical temperature the echoes are stronger, so κ must grow.", `${num(k1)} × ${f} = ${num(k1 * f)}`],
-              [k1, "steady-part", "The crystal is the same, but so close to 3 a few degrees change κ a lot.", `Still ${num(k1)}`],
-              [k1 / (f * f), "grows-evenly", "The distance counts once, not squared.", `${num(k1)} / ${br(f * f)} = ${num(k1 / (f * f))}`],
+              [k1 * f, "heat-loosens", f > 1 ? "Farther above, the echoes are weaker. Heat doesn't help here." : "Closer to the critical temperature the echoes are stronger, so κ has to grow.", `${num(k1)} × ${f} = ${num(k1 * f)}`],
+              [k1, "steady-part", "The crystal is the same, but when N α is this close to 3, a few degrees change κ a lot.", `Still ${num(k1)}`],
+              [k1 / (f * f), "grows-evenly", "The number of degrees counts only once. It isn't squared.", `${num(k1)} / ${br(f * f)} = ${num(k1 / (f * f))}`],
             ].filter(([x]) => (x as number) > 0 && (x as number) < 1e5) as Sum["miss"],
-            hint: "How many times as far above the critical temperature is it now?",
-            sol: [`κ goes with one over t, the degrees above the critical temperature.`, `t goes from ${t1} to ${num(t2)}, so it is ${f} times as large.`, `κ is ${f} times smaller: ${num(k1)} / ${f} = ${num(v)}.`],
-            sense: "The product of κ and t stays the same, and that is a quick way to check.",
+            hint: "Compared with before, how many times as far above the critical temperature is it?",
+            sol: [`κ goes as one over t, the number of degrees above the critical temperature.`, `t goes from ${t1} to ${num(t2)}, so it's ${f} times as large.`, `That means dividing κ by ${f}: ${num(k1)} / ${f} = ${num(v)}.`],
+            sense: "κ times t stays the same, which gives you a quick way to check.",
             proof: () => { const beta = 9 / (k1 * t1), below = (t: number) => 1 - (3 - beta * t) / 3; return (k1 * below(t1)) / below(t2); },
           });
         }
         if (kind === 1) {
           const f = r.pick([0.25, 0.28, 0.3, 0.32, 0.35, 0.36, 0.38, 0.4, 0.42, 0.45, 0.5, 0.55, 0.6]), v = 1 / f, [thing, only] = r.pick([["atom in a certain crystal", "its neighbors make a field of"], ["atom in a long chain", "the other atoms of the chain make a field of"], ["molecule in a layered crystal", "all the others make a field of"], ["ion in a crystal", "the ions around it make a field of"]] as const);
           return sum(r, {
-            q: `At the place of each ${thing}, ${only} ${f} × P/ε₀. No field comes from outside. So P = N α × ${f} × P. At which N α does the order hold itself up?`,
+            q: `At the place of each ${thing}, ${only} ${f} × P/ε₀. There's no field from outside, so P = N α × ${f} × P. How large must N α be for the order to keep itself going?`,
             unit: "", v, why: `P cancels: 1 = ${f} N α, so N α = 1 / ${f} = ${num(v)}.`,
             miss: [
-              [3, "wrong-hole", "3 belongs to the round hole, where the share is a third. Here the neighbors lie differently.", "1 / (1/3) = 3"],
-              [f, "upside-down", "That is the share of P that comes back as a field. N α has to make up for it.", `N α = ${f}`],
-              [3 * f, "upside-down", "You multiplied by 3. The 3 is one over a third, and here it is one over the new share.", `3 × ${f} = ${num(3 * f)}`],
+              [3, "wrong-hole", "3 belongs to the round hole, where the share is a third. Here the neighbors are arranged differently.", "1 / (1/3) = 3"],
+              [f, "upside-down", "That's how much field you get from P. N α has to make up for it.", `N α = ${f}`],
+              [3 * f, "upside-down", "You multiplied by 3. But the 3 was one over a third, and here you need one over the new share.", `3 × ${f} = ${num(3 * f)}`],
             ],
-            hint: "P stands on both sides. Divide it out.",
-            sol: [`The order holds itself up if what comes back is as much as was there: N α × ${f} × P = P.`, "Divide both sides by P. It may be of any size, as long as it is not zero.", `N α = 1 / ${f} = ${num(v)}.`],
-            sense: f > 1 / 3 ? "The neighbors help more than in the round hole, so less than 3 is enough." : "The neighbors help less than in the round hole, so it takes more than 3.",
+            hint: "P is on both sides, so you can divide it out.",
+            sol: [`The order keeps itself going if as much comes back as was there: N α × ${f} × P = P.`, "Divide both sides by P. Its size doesn't matter, as long as it isn't zero.", `N α = 1 / ${f} = ${num(v)}.`],
+            sense: f > 1 / 3 ? "The neighbors help more than in the round hole, so N α doesn't even have to reach 3." : "The neighbors help less than in the round hole, so N α has to go above 3.",
             proof: () => solve((x) => { let P = 1; for (let i = 0; i < 50; i++) P = x * f * P; return Math.log(P); }, 0.1, 20),
           });
         }
         if (kind === 2) {
           const x = r.pick([1.5, 2, 2.4, 2.7, 2.85, 2.94, 2.97, 2.98, 2.99, 2.4, 2.88]), v = 1 / (1 - x / 3), [who2, thing] = [r.pick(["crystal", "solid", "ceramic"]), r.pick(["a weak field", "a small voltage", "a tiny field"])];
           return sum(r, {
-            q: `In a ${who2} N α is ${x}, and each atom feels E + P/(3 ε₀). How many times as strongly does it answer ${thing} as it would if the neighbors did not help each other?`,
-            unit: "times", v, why: `Each round brings back ${x}/3 = ${num(x / 3, 5)} of the one before. All together that is 1 / (1 − ${num(x / 3, 5)}) = ${num(v)} times.`,
+            q: `In a ${who2} N α is ${x}, and each atom feels E + P/(3 ε₀). How many times as strongly does it respond to ${thing} as it would without the help of its neighbors?`,
+            unit: "times", v, why: `Each echo is ${x}/3 = ${num(x / 3, 5)} times as strong as the one before. All together that makes 1 / (1 − ${num(x / 3, 5)}) = ${num(v)} times.`,
             miss: [
-              [1 + x / 3, "neighbors-forgotten", "That is only the first round of help. Each round starts another one.", `1 + ${num(x / 3, 5)} = ${num(1 + x / 3)}`],
-              [x, "stopped-early", "That is N α itself, the answer of the atoms alone compared with ε₀ E.", `N α = ${x}`],
-              [x * v, "stopped-early", "That is κ − 1. The question compares it with N α, the answer without help.", `${x} / ${br(1 - x / 3, 4)} = ${num(x * v)}`],
-              [x < 2.5 ? 3 / x : NaN, "upside-down", "The share that comes back is N α / 3, and what is missing to 1 stands below the line.", `3 / ${x} = ${num(3 / x)}`],
+              [1 + x / 3, "neighbors-forgotten", "That's the first response and one echo. But each echo sets off another one.", `1 + ${num(x / 3, 5)} = ${num(1 + x / 3)}`],
+              [x, "stopped-early", "That's N α itself, the response of the atoms on their own.", `N α = ${x}`],
+              [x * v, "stopped-early", "That's κ − 1. The question compares it with N α, the response without help.", `${x} / ${br(1 - x / 3, 4)} = ${num(x * v)}`],
+              [x < 2.5 ? 3 / x : NaN, "upside-down", "Each echo is N α / 3 as strong as the last, and the bottom needs 1 minus that.", `3 / ${x} = ${num(3 / x)}`],
             ],
-            hint: "How much of each round comes back in the next? Then use 1 + x + x² and so on = 1 / (1 − x).",
-            sol: [`What one round gives, the neighbors answer with ${x} / 3 = ${num(x / 3, 5)} of it.`, `The rounds add up to 1 / (1 − ${num(x / 3, 5)}).`, `1 − ${num(x / 3, 5)} = ${num(1 - x / 3, 4)}, and 1 / ${br(1 - x / 3, 4)} = ${num(v)}.`],
-            sense: x > 2.8 ? "So close to 3 a very long chain of echoes builds up. That is the secret of barium titanate." : "A useful help, but the chain of echoes ends soon.",
+            hint: "How strong is each echo compared with the one before? Then use 1 + x + x² and so on = 1 / (1 − x).",
+            sol: [`Whatever polarization is there, the echo is ${x} / 3 = ${num(x / 3, 5)} times as strong.`, `The echoes add up to 1 / (1 − ${num(x / 3, 5)}).`, `1 − ${num(x / 3, 5)} = ${num(1 - x / 3, 4)}, and 1 / ${br(1 - x / 3, 4)} = ${num(v)}.`],
+            sense: x > 2.8 ? "This close to 3 you get a very long chain of echoes. That's the secret of barium titanate." : "That's real help, but the chain of echoes ends soon.",
             proof: () => echoes(x / 3),
           });
         }
         const x = r.pick([0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.3, 3.6]), n = r.pick([2, 3, 4]), v = 100 * (x / 3) ** n;
         return sum(r, {
-          q: `By a chance bump the atoms of a crystal are a little polarized. No field comes from outside, and N α is ${x}. In each round the neighbors answer with N α / 3 of what was there before. How much is the polarization after ${n} rounds, in percent of the first?`,
-          unit: "%", v, why: `Each round leaves ${num(x / 3)} of the one before. After ${n} rounds that is ${num(x / 3)}${n === 2 ? "²" : n === 3 ? "³" : "⁴"} = ${num(v / 100)}.`,
+          q: `A chance bump leaves the atoms of a crystal slightly polarized. There's no field from outside, and N α is ${x}, so each echo is N α / 3 as strong as what was there before. How strong is echo number ${n}, in percent of the first polarization?`,
+          unit: "%", v, why: `Each echo is ${num(x / 3)} times as strong as the one before. After ${n} echoes that's ${num(x / 3)}${n === 2 ? "²" : n === 3 ? "³" : "⁴"} = ${num(v / 100)}.`,
           miss: [
-            [100 * (x / 3), "stopped-early", `That is what is there after one round. There are ${n}.`, `${num(x / 3)}`],
-            [100 * (1 - n * (1 - x / 3)), "grows-evenly", "You took away the same amount in each round. But each round takes a share of what is still there.", num(1 - n * (1 - x / 3))],
-            [100 * x ** n, "wrong-hole", "You left out the 3. The neighbors give back only N α / 3.", `${Array(n).fill(String(x)).join(" × ")} = ${num(x ** n)}`],
-            [100, "steady-part", "It would stay only at N α = 3 exactly.", "Still 100 percent"],
+            [100 * (x / 3), "stopped-early", `That's what's there after one echo. The question asks for number ${n}.`, `${num(x / 3)}`],
+            [100 * (1 - n * (1 - x / 3)), "grows-evenly", "You took away the same amount each time. But each echo is a fraction of what was there just before.", num(1 - n * (1 - x / 3))],
+            [100 * x ** n, "wrong-hole", "You left out the 3. The echo is only N α / 3 as strong.", `${Array(n).fill(String(x)).join(" × ")} = ${num(x ** n)}`],
+            [100, "steady-part", "It would only stay the same if N α were exactly 3.", "Still 100 percent"],
           ].filter(([y]) => (y as number) > 0) as Sum["miss"],
-          hint: "What is left after one round? Take the same share of that for the next one.",
-          sol: [`The share that comes back is ${x} / 3 = ${num(x / 3)}.`, `After ${n} rounds: ${Array(n).fill(num(x / 3)).join(" × ")} = ${num(v / 100)}.`, `That is ${num(v)} percent of the first polarization.`],
-          sense: x > 3 ? "It grows from round to round. Such a crystal polarizes itself, until its springs get stiffer." : "It dies out. Without a field no order is left in the end.",
+          hint: "How strong is the first echo? Then take the same fraction of that for the next one.",
+          sol: [`Each echo is ${x} / 3 = ${num(x / 3)} times as strong as the last.`, `After ${n} echoes: ${Array(n).fill(num(x / 3)).join(" × ")} = ${num(v / 100)}.`, `That's ${num(v)} percent of the first polarization.`],
+          sense: x > 3 ? "It grows with every echo. A crystal like this polarizes itself, until its springs get stiffer." : "It dies out. Without a field, no order is left in the end.",
           proof: () => { let P = 100; for (let i = 0; i < n; i++) P = (x * P) / 3; return P; },
         });
       }
@@ -1435,48 +1435,48 @@ const ideas: Idea[] = [
           const C = r.pick([60000, 80000, 90000, 100000, 120000, 150000]), t1 = r.pick([5, 6, 8, 10, 12, 15, 20]), t2 = r.pick([4, 5, 8, 10, 15, 20, 24, 25, 30, 40, 50, 60].filter((t) => t !== t1 && Math.abs(t / t1 - 1) > 0.2)), k1 = C / t1, k2 = C / t2;
           if (k1 > 20000 || k2 > 20000) return null;
           if (kind === 0) return sum(r, {
-            q: `The critical temperature of a crystal is ${Tc} °C. At ${Tc + t1} °C it has κ = ${num(k1)}. What is κ at ${Tc + t2} °C, if it follows the simple rule?`,
-            unit: "", v: k2, why: `What counts is the distance from ${Tc} °C: ${t1} degrees, then ${t2}. κ = ${num(k1)} × ${t1} / ${t2} = ${num(k2)}.`,
+            q: `The critical temperature of a crystal is ${Tc} °C. At ${Tc + t1} °C it has κ = ${num(k1)}. What is κ at ${Tc + t2} °C, if it follows the simple 1/t rule?`,
+            unit: "", v: k2, why: `What counts is how far above ${Tc} °C it is: first ${t1} degrees, then ${t2}. So κ = ${num(k1)} × ${t1} / ${t2} = ${num(k2)}.`,
             miss: [
-              [(k1 * (Tc + t1)) / (Tc + t2), "celsius", `You compared the temperatures as they stand. The distance from ${Tc} °C decides, for there the echoes become endless.`, `${num(k1)} × ${Tc + t1} / ${Tc + t2} = ${num((k1 * (Tc + t1)) / (Tc + t2))}`],
+              [(k1 * (Tc + t1)) / (Tc + t2), "celsius", `You compared the temperatures themselves. What matters is how far they are above ${Tc} °C, because that's where κ would become infinite.`, `${num(k1)} × ${Tc + t1} / ${Tc + t2} = ${num((k1 * (Tc + t1)) / (Tc + t2))}`],
               [(k1 * t2) / t1, "heat-loosens", t2 > t1 ? "Farther above the critical temperature κ is smaller, not larger." : "Closer to the critical temperature κ is larger, not smaller.", `${num(k1)} × ${t2} / ${t1} = ${num((k1 * t2) / t1)}`],
-              [k1 * (t1 / t2) ** 2, "grows-evenly", "The distance counts once, not squared.", `${num(k1)} × (${t1}/${t2})² = ${num(k1 * (t1 / t2) ** 2)}`],
+              [k1 * (t1 / t2) ** 2, "grows-evenly", "The number of degrees counts only once. It isn't squared.", `${num(k1)} × (${t1}/${t2})² = ${num(k1 * (t1 / t2) ** 2)}`],
             ],
             hint: "How many degrees above the critical temperature is each of the two?",
-            sol: [`First: ${Tc + t1} − ${Tc} = ${t1} degrees above. Then: ${Tc + t2} − ${Tc} = ${t2} degrees above.`, "κ goes with one over this distance.", `κ = ${num(k1)} × ${t1} / ${t2} = ${num(k2)}.`],
-            sense: "Kelvin or °C makes no difference here, because a distance between two temperatures is the same in both.",
+            sol: [`First it's ${Tc + t1} − ${Tc} = ${t1} degrees above, then ${Tc + t2} − ${Tc} = ${t2} degrees above.`, "κ goes as one over the number of degrees above.", `κ = ${num(k1)} × ${t1} / ${t2} = ${num(k2)}.`],
+            sense: "Kelvin or °C makes no difference here, because the difference between two temperatures is the same in both.",
             proof: () => { const beta = 9 / (k1 * t1), below = (T: number) => 1 - (3 - beta * (T - Tc)) / 3; return (k1 * below(Tc + t1)) / below(Tc + t2); },
           });
           return sum(r, {
-            q: `The critical temperature of a crystal is ${Tc} °C. At ${Tc + t1} °C it has κ = ${num(k1)}. At which temperature, in °C, does κ come down or up to ${num(k2)}, if it follows the simple rule?`.replace("come down or up", k2 < k1 ? "come down" : "rise"),
-            unit: "°C", v: Tc + t2, why: `κ × t stays at ${num(k1)} × ${t1} = ${num(C)}. For ${num(k2)} that needs t = ${num(C)} / ${br(k2)} = ${num(t2)} degrees, so ${Tc + t2} °C.`,
+            q: `The critical temperature of a crystal is ${Tc} °C. At ${Tc + t1} °C it has κ = ${num(k1)}. At which temperature, in °C, does κ come down or up to ${num(k2)}, if it follows the simple 1/t rule?`.replace("come down or up", k2 < k1 ? "come down" : "rise"),
+            unit: "°C", v: Tc + t2, why: `κ × t stays at ${num(k1)} × ${t1} = ${num(C)}. For ${num(k2)} you need t = ${num(C)} / ${br(k2)} = ${num(t2)} degrees, which is ${Tc + t2} °C.`,
             miss: [
-              [t2, "stopped-early", "That is the distance from the critical temperature. Add it to get the temperature itself.", `${num(C)} / ${br(k2)} = ${num(t2)}`],
-              [((Tc + t1) * k1) / k2, "celsius", `You used the whole temperature in °C. Only the distance from ${Tc} °C goes with one over κ.`, `${Tc + t1} × ${num(k1)} / ${br(k2)} = ${num(((Tc + t1) * k1) / k2)}`],
-              [Tc - t2, "upside-down", "Below the critical temperature the crystal is polarized by itself, and this rule does not hold.", `${Tc} − ${num(t2)} = ${num(Tc - t2)}`],
+              [t2, "stopped-early", "That's how far above the critical temperature it is. Add the two to get the temperature itself.", `${num(C)} / ${br(k2)} = ${num(t2)}`],
+              [((Tc + t1) * k1) / k2, "celsius", `You used the whole temperature in °C. But κ depends only on how far it is above ${Tc} °C.`, `${Tc + t1} × ${num(k1)} / ${br(k2)} = ${num(((Tc + t1) * k1) / k2)}`],
+              [Tc - t2, "upside-down", "Below the critical temperature the crystal polarizes itself, and this rule doesn't work.", `${Tc} − ${num(t2)} = ${num(Tc - t2)}`],
             ],
-            hint: "The product of κ and the distance from the critical temperature stays the same.",
-            sol: [`At ${Tc + t1} °C the distance is ${t1} degrees, and κ × t = ${num(k1)} × ${t1} = ${num(C)}.`, `This product stays. So t = ${num(C)} / ${br(k2)} = ${num(t2)} degrees.`, `That is ${Tc} + ${num(t2)} = ${num(Tc + t2)} °C.`],
-            sense: "κ changes greatly over a few degrees. For a capacitor that is a nuisance, so other atoms are mixed in to make the curve flatter.",
+            hint: "κ times the number of degrees above the critical temperature always stays the same.",
+            sol: [`At ${Tc + t1} °C it's ${t1} degrees above, and κ × t = ${num(k1)} × ${t1} = ${num(C)}.`, `That product stays the same, so t = ${num(C)} / ${br(k2)} = ${num(t2)} degrees.`, `That's ${Tc} + ${num(t2)} = ${num(Tc + t2)} °C.`],
+            sense: "κ changes a lot over just a few degrees. In a capacitor that's a nuisance, so manufacturers mix in other atoms to make the curve flatter.",
             proof: () => { const beta = 9 / (k1 * t1), below = (T: number) => 1 - (3 - beta * (T - Tc)) / 3; return solve((T) => (k1 * below(Tc + t1)) / below(T) - k2, Tc + 0.01, Tc + 2000); },
           });
         }
         const beta = r.pick([0.0001, 0.0002, 0.0003, 0.0004, 0.0005]), t = r.pick([20, 30, 40, 50, 60, 80, 100, 120, 150]), now = round(3 - beta * t, 5), ask = r.chance(0.5), v = ask ? t : 1 + now / (1 - now / 3);
         return sum(r, {
-          q: `A crystal has N α = ${num(now)}. For every degree that it is cooled, N α grows by ${plain(beta)}, because the crystal shrinks a little. ${ask ? "After how many degrees of cooling does it polarize itself?" : "How large is its κ now?"}`,
-          unit: ask ? "degrees" : "", v, why: ask ? `It is ready at N α = 3. Missing are ${plain(3 - now)}, and ${plain(3 - now)} / ${plain(beta)} = ${t} degrees.` : `1 − ${num(now)}/3 = ${num(1 - now / 3, 4)}, and κ − 1 = ${num(now)} / ${br(1 - now / 3, 4)} = ${num(v - 1)}.`,
+          q: `A crystal has N α = ${num(now)}. Each degree of cooling raises N α by ${plain(beta)}, because the crystal shrinks a little. ${ask ? "After how many degrees of cooling does it polarize itself?" : "How large is its κ now?"}`,
+          unit: ask ? "degrees" : "", v, why: ask ? `It polarizes itself at N α = 3. It's ${plain(3 - now)} short of that, and ${plain(3 - now)} / ${plain(beta)} = ${t} degrees.` : `1 − ${num(now)}/3 = ${num(1 - now / 3, 4)}, and κ − 1 = ${num(now)} / ${br(1 - now / 3, 4)} = ${num(v - 1)}.`,
           miss: ask ? [
-            [3 / beta, "stopped-early", "Not the whole 3 is missing, only the small piece from here to 3.", `3 / ${plain(beta)} = ${num(3 / beta)}`],
-            [t / 3, "stopped-early", "You divided by 3 as well. N α itself has to reach 3, so its own distance to 3 counts.", `${plain((3 - now) / 3)} / ${plain(beta)} = ${num(t / 3)}`],
-            [((3 - now) / beta) * 3, "upside-down", "The 3 does not multiply the degrees. It is only the goal for N α.", `3 × ${t} = ${3 * t}`],
+            [3 / beta, "stopped-early", "N α doesn't have to grow by the whole 3, only by the little bit that's missing.", `3 / ${plain(beta)} = ${num(3 / beta)}`],
+            [t / 3, "stopped-early", "You divided by 3 as well. But it's N α itself that has to reach 3, so use the distance from N α to 3.", `${plain((3 - now) / 3)} / ${plain(beta)} = ${num(t / 3)}`],
+            [((3 - now) / beta) * 3, "upside-down", "The 3 doesn't multiply the degrees. It's only the value N α has to reach.", `3 × ${t} = ${3 * t}`],
           ] : [
-            [1 + now, "neighbors-forgotten", "That would hold for a gas. Here almost the whole answer comes from the echoes of the neighbors.", `1 + ${num(now)} = ${num(1 + now)}`],
-            [1 / (1 - now / 3), "stopped-early", "That is how many times the echoes multiply the answer. κ − 1 is N α times that.", `1 / ${br(1 - now / 3, 4)} = ${num(1 / (1 - now / 3))}`],
-            [1 / beta, "stopped-early", "That is one over the change for one degree. It says nothing about where the crystal is now.", `1 / ${plain(beta)} = ${num(1 / beta)}`],
+            [1 + now, "neighbors-forgotten", "That would be right for a gas. Here almost all of the response comes from the neighbors' echoes.", `1 + ${num(now)} = ${num(1 + now)}`],
+            [1 / (1 - now / 3), "stopped-early", "That's how many times larger the echoes make the response. κ − 1 is N α times that.", `1 / ${br(1 - now / 3, 4)} = ${num(1 / (1 - now / 3))}`],
+            [1 / beta, "stopped-early", "That's one over the change per degree. It tells you nothing about where the crystal is now.", `1 / ${plain(beta)} = ${num(1 / beta)}`],
           ],
-          hint: ask ? "At which N α does the order hold itself up? How far is it to there?" : "κ − 1 = N α / (1 − N α / 3). Keep all the digits below the line.",
-          sol: ask ? ["The order holds itself up when N α reaches 3.", `Missing are 3 − ${num(now)} = ${plain(3 - now)}.`, `Each degree brings ${plain(beta)}, so it takes ${plain(3 - now)} / ${plain(beta)} = ${t} degrees.`] : [`Below the line: 1 − ${num(now)} / 3 = ${num(1 - now / 3, 4)}. Here every digit counts.`, `κ − 1 = ${num(now)} / ${br(1 - now / 3, 4)} = ${num(v - 1)}.`, `κ is about the same: ${num(v)}.`],
-          sense: ask ? "A change of N α by one percent decides between an ordinary crystal and one that polarizes itself." : "A small distance to 3 makes a large number. That is why κ of such crystals reacts so strongly to a few degrees.",
+          hint: ask ? "How large does N α have to be for the order to keep itself going? How far away is that?" : "κ − 1 = N α / (1 − N α / 3). Keep all the digits in the bottom.",
+          sol: ask ? ["The order keeps itself going once N α reaches 3.", `It's 3 − ${num(now)} = ${plain(3 - now)} short of that.`, `Each degree adds ${plain(beta)}, so it takes ${plain(3 - now)} / ${plain(beta)} = ${t} degrees.`] : [`The bottom: 1 − ${num(now)} / 3 = ${num(1 - now / 3, 4)}. Every digit counts here.`, `κ − 1 = ${num(now)} / ${br(1 - now / 3, 4)} = ${num(v - 1)}.`, `Adding 1 hardly changes that, so κ is ${num(v)}.`],
+          sense: ask ? "So a tiny change in N α makes the difference between an ordinary crystal and one that polarizes itself." : "When N α is this close to 3, κ gets large. That's why κ of these crystals reacts so strongly to a few degrees.",
           proof: () => { if (ask) { let x = now, n = 0; while (x < 3 - beta / 2) { x += beta; n++; } return n; } let all = 0, one = now; for (let i = 0; i < 20000; i++) { all += one; one *= now / 3; } return 1 + all; },
         });
       }
@@ -1485,21 +1485,21 @@ const ideas: Idea[] = [
         const e = r.pick([8, 10, 12, 13, 15, 18, 20, 25]), soft = r.pick([0, 0, 6, 9, 12, 15, 18, 21]), t = r.pick([4, 5, 8, 10, 12, 15, 20, 25, 30]), lost = 3 * e - soft, beta = 3 * lost * 1e-6, v = 9 / (beta * t);
         if (lost < 6 || v > 60000) return null;
         return sum(r, {
-          q: `With each degree every edge of a crystal gets longer by ${e} millionths.${soft ? ` At the same time α grows by ${soft} millionths of itself, because the springs get a little softer.` : " α stays the same."} At the critical temperature N α is just 3. What is κ − 1 at ${t} degrees above it?`,
-          unit: "", v, why: `N falls by 3 × ${e} = ${3 * e} millionths each degree${soft ? `, and N α by ${3 * e} − ${soft} = ${lost}` : ""}. So β = 3 × ${lost} = ${3 * lost} millionths, and 9 / (β t) = ${num(v)}.`,
+          q: `When a crystal warms by one degree, every edge gets longer by ${e} millionths.${soft ? ` At the same time α grows by ${soft} millionths of itself, because the springs get a little softer.` : " Assume that α stays the same."} At the critical temperature N α is exactly 3. What is κ − 1 at ${t} degrees above it?`,
+          unit: "", v, why: `With each degree N drops by 3 × ${e} = ${3 * e} millionths${soft ? `, and N α by ${3 * e} − ${soft} = ${lost}` : ""}. So β = 3 × ${lost} = ${3 * lost} millionths, and 9 / (β t) = ${num(v)}.`,
           miss: [
-            ...(soft ? [[9 / (9 * e * 1e-6 * t), "stopped-early", "You counted the swelling and left out the softer springs. They win back a part of what N α loses.", `β taken as 3 × ${3 * e} = ${9 * e} millionths: ${num(9 / (9 * e * 1e-6 * t))}`]] as Sum["miss"] : []),
-            [v / 3, "stopped-early", "The 3 of N α ≈ 3 stands above the line as well. κ − 1 is 3 / (β t / 3), and that is 9 / (β t).", `3 / (β t) = ${num(v / 3)}`],
-            [v * 3, "stopped-early", `${lost} millionths are the share of N α that is lost. N α is 3, so it loses three times that.`, `β taken as ${lost} millionths: ${num(v * 3)}`],
+            ...(soft ? [[9 / (9 * e * 1e-6 * t), "stopped-early", "You counted the expansion but left out the softer springs. They make up for part of what N α loses.", `β taken as 3 × ${3 * e} = ${9 * e} millionths: ${num(9 / (9 * e * 1e-6 * t))}`]] as Sum["miss"] : []),
+            [v / 3, "stopped-early", "There's also a 3 in the top, because N α is about 3. So κ − 1 is 3 / (β t / 3), which is 9 / (β t).", `3 / (β t) = ${num(v / 3)}`],
+            [v * 3, "stopped-early", `N α loses ${lost} millionths of itself. Since N α is 3, that's three times as much.`, `β taken as ${lost} millionths: ${num(v * 3)}`],
           ],
-          hint: "How much of itself does N lose when all three edges get longer? Then N α = 3 − β t, and κ − 1 = 9 / (β t).",
+          hint: "What fraction of itself does N lose when all three edges get longer? Then N α = 3 − β t, and κ − 1 = 9 / (β t).",
           sol: [
-            `The volume has three edges, so it grows by 3 × ${e} = ${3 * e} millionths, and N falls by as much of itself.`,
-            soft ? `α makes up for ${soft} of them. So N α loses ${3 * e} − ${soft} = ${lost} millionths of itself with each degree.` : "α stays the same, so N α falls by the same share.",
+            `The volume has three edges, so it grows by 3 × ${e} = ${3 * e} millionths, and N drops by the same fraction.`,
+            soft ? `α makes up for ${soft} of those. So N α loses ${3 * e} − ${soft} = ${lost} millionths of itself with each degree.` : "α stays the same, so N α drops by the same fraction.",
             `N α is close to 3, so β = 3 × ${lost} = ${3 * lost} millionths.`,
             `κ − 1 = 9 / (β t) = 9 / (${3 * lost} × 10⁻⁶ × ${t}) = ${num(v)}.`,
           ],
-          sense: "For barium titanate one finds about 150,000 / t. So this is the right order of size.",
+          sense: "For barium titanate, measurements give about 150,000 / t. So this is the right order of magnitude.",
           proof: () => { const edge = 1 + e * 1e-6 * t, N = 1 / edge ** 3, x = 3 * N * (1 + soft * 1e-6 * t); return x / (1 - x / 3); },
         });
       }
@@ -1511,116 +1511,116 @@ const ideas: Idea[] = [
         const place = m === 0 ? `${n === 1 ? "one step" : `${n} steps`} ahead of it and ${n === 1 ? "one step" : `${n} steps`} behind it, on its own row` : n === 0 ? `${m === 1 ? "one step" : `${m} steps`} to its left and ${m === 1 ? "one step" : `${m} steps`} to its right` : count === 2 ? `${m === 1 ? "one step" : `${m} steps`} to the right and then ${n === 1 ? "one step" : `${n} steps`} forward or back` : `${m === 1 ? "one step" : `${m} steps`} to the right or the left and then ${n === 1 ? "one step" : `${n} steps`} forward or back`;
         const all = count === 2 ? "two" : "four", crystal = r.pick(["a simple crystal", "a flat layer of atoms on a square grid", "a crystal built of cubes"]);
         return sum(r, {
-          q: `In ${crystal} all dipoles point forward, and the steps between neighbors are equally long. At a place R steps away, at the angle θ from its arrow, a dipole gives (3 cos² θ − 1) / R³. Look from one atom at the ${all} that sit ${place}. How much do they give at its place together, with the sign?`,
-          unit: "", v, why: `R² = ${R2} and cos² θ = ${n * n}/${R2}. Each gives (${num(3 * c2, 4)} − 1) / ${br(cube, 4)} = ${num(one)}, and ${count} of them ${num(v)}.`,
+          q: `In ${crystal} all the dipoles point forward, and neighbors are one step apart. At a distance of R steps and an angle θ from its arrow, a dipole contributes (3 cos² θ − 1) / R³ to the field. Now take one atom and the ${all} others that sit ${place}. How much do those contribute together at our atom, including the sign?`,
+          unit: "", v, why: `R² = ${R2} and cos² θ = ${n * n}/${R2}. Each contributes (${num(3 * c2, 4)} − 1) / ${br(cube, 4)} = ${num(one)}, so ${count} of them contribute ${num(v)}.`,
           miss: [
-            [one, "stopped-early", `That is one of them. There are ${count}, and they all give the same.`, num(one)],
-            [(count * (3 * Math.sqrt(c2) - 1)) / cube, "grows-evenly", "The cosine has to be squared.", `3 × ${num(Math.sqrt(c2), 4)} − 1 = ${num(3 * Math.sqrt(c2) - 1)}`],
-            [(count * (3 * c2 - 1)) / R2, "grows-evenly", "The field of a dipole falls with the cube of the distance, not with its square.", `${num(3 * c2 - 1)} / ${R2} = ${num((3 * c2 - 1) / R2)} for each`],
-            [-v, "arrows-as-numbers", v > 0 ? "They help here. Ahead and behind, the field of a dipole points along its arrow." : "They hinder here. Beside a dipole its field points against its arrow.", num(-v)],
+            [one, "stopped-early", `That's one of them. There are ${count}, and they all contribute the same amount.`, num(one)],
+            [(count * (3 * Math.sqrt(c2) - 1)) / cube, "grows-evenly", "You need to square the cosine.", `3 × ${num(Math.sqrt(c2), 4)} − 1 = ${num(3 * Math.sqrt(c2) - 1)}`],
+            [(count * (3 * c2 - 1)) / R2, "grows-evenly", "The field of a dipole falls as the cube of the distance, not the square.", `${num(3 * c2 - 1)} / ${R2} = ${num((3 * c2 - 1) / R2)} for each`],
+            [-v, "arrows-as-numbers", v > 0 ? "These atoms help. Ahead of a dipole and behind it, the field points along its arrow." : "These atoms hinder. Out to the side of a dipole, its field points against its arrow.", num(-v)],
           ].filter(([x]) => x !== 0) as Sum["miss"],
-          hint: "Pythagoras gives R². cos θ is the way forward divided by R.",
-          sol: [`${m} to the side and ${n} forward: R² = ${m * m} + ${n * n} = ${R2}, so R³ = ${R2} × √${R2} = ${num(cube, 4)}.`, `cos θ is the forward part over R, so cos² θ = ${n * n}/${R2}${n * n % R2 === 0 ? "" : ` = ${num(c2, 4)}`}.`, `Each gives (3 × ${num(c2, 4)} − 1) / ${br(cube, 4)} = ${num(one)}.`, `The ${all} lie alike, so together it is ${num(v)}.`],
-          sense: v > 0 ? "Above zero: these neighbors help to keep the order." : "Below zero: these neighbors work against the order.",
+          hint: "The Pythagorean theorem gives you R², and cos θ is the forward distance divided by R.",
+          sol: [`It's ${m} to the side and ${n} forward, so R² = ${m * m} + ${n * n} = ${R2}, and R³ = ${R2} × √${R2} = ${num(cube, 4)}.`, `cos θ is the forward distance over R, so cos² θ = ${n * n}/${R2}${n * n % R2 === 0 ? "" : ` = ${num(c2, 4)}`}.`, `Each contributes (3 × ${num(c2, 4)} − 1) / ${br(cube, 4)} = ${num(one)}.`, `The ${all} are placed the same way, so together it's ${num(v)}.`],
+          sense: v > 0 ? "It's positive, so these neighbors help keep the order going." : "It's negative, so these neighbors work against the order.",
           // Two charges very close together, and their field at the place, worked out with Coulomb's law.
           proof: () => { const d = 1e-3, along = (y: number) => y / Math.hypot(m, y) ** 3; return (count * (along(n - d / 2) - along(n + d / 2))) / d; },
         });
       }
-      const own = r.pick([4.6, 4.7, 4.81, 4.9, 5]), near = r.pick([0.4, 0.5, 0.58, 0.7, 0.8, 1, 1.2]), corner = r.pick([0.04, 0.06, 0.1, 0.15]), pattern = r.pick([["all rows point the same way", -near - corner, "The four nearest rows and the four at the corners all take away."], ["every second row is turned around, like the black squares of a chessboard", near - corner, "The four nearest rows point the other way, so they now help. The four at the corners point the same way and still take away."], ["whole layers of rows alternate, one layer forward, the next one back", corner, "Of the four nearest rows two help and two hinder, and they cancel. The four at the corners are all turned, so they help."]] as const), total = own + pattern[1], v = (4 * Math.PI) / total;
+      const own = r.pick([4.6, 4.7, 4.81, 4.9, 5]), near = r.pick([0.4, 0.5, 0.58, 0.7, 0.8, 1, 1.2]), corner = r.pick([0.04, 0.06, 0.1, 0.15]), pattern = r.pick([["all rows point the same way", -near - corner, "The four nearest rows and the four at the corners all subtract."], ["every second row is turned around, like the black and white squares of a chessboard", near - corner, "The four nearest rows point the other way, so now they help. The four at the corners point the same way as ours and still subtract."], ["the rows alternate layer by layer, one layer forward and the next one back", corner, "Two of the four nearest rows help and two hinder, so they cancel. The four at the corners are all turned around, so they help."]] as const), total = own + pattern[1], v = (4 * Math.PI) / total;
       return sum(r, {
-        q: `In units of P/(4 π ε₀), an atom in a crystal feels ${own} from its own row. Rows that point the same way as its own take something away: the four nearest together ${near}, the four at the corners together ${corner}. Rows that are turned around add as much instead. Now ${pattern[0]}. At which N α does this order hold itself up?`,
-        unit: "", v, why: `The sum is ${num(total)}, so the field is ${num(total)} P/(4 π ε₀). The order holds itself up if N α × ${num(total)} / (4 π) = 1: N α = ${num(v)}.`,
+        q: `Measured in units of P/(4 π ε₀), the field at an atom in a crystal gets ${own} from the atom's own row. Rows that point the same way as its own subtract from that: ${near} for the four nearest together and ${corner} for the four at the corners together. Rows that are turned around add the same amount instead. Now ${pattern[0]}. How large must N α be for this order to keep itself going?`,
+        unit: "", v, why: `The rows add up to ${num(total)}, so the field is ${num(total)} P/(4 π ε₀). The order keeps itself going if N α × ${num(total)} / (4 π) = 1, so N α = ${num(v)}.`,
         miss: [
-          [(4 * Math.PI) / own, "neighbors-forgotten", "You counted only the atom's own row. The other rows help or hinder a little, too.", `12.57 / ${own} = ${num((4 * Math.PI) / own)}`],
-          [(4 * Math.PI) / (own - pattern[1]), "arrows-as-numbers", "The other rows went in with the wrong sign. Beside a row that points the same way, the field points back.", `12.57 / ${br(own - pattern[1])} = ${num((4 * Math.PI) / (own - pattern[1]))}`],
-          [total / (4 * Math.PI), "upside-down", "That is the share f in f × P/ε₀. N α is one over it.", `${num(total)} / 12.57 = ${num(total / (4 * Math.PI))}`],
-          [3, "wrong-hole", "3 belongs to the round hole, where the neighbors are taken as smooth stuff. Here the rows were added up one by one.", "1 / (1/3) = 3"],
+          [(4 * Math.PI) / own, "neighbors-forgotten", "You counted only the atom's own row. The other rows help or hinder a little too.", `12.57 / ${own} = ${num((4 * Math.PI) / own)}`],
+          [(4 * Math.PI) / (own - pattern[1]), "arrows-as-numbers", "The other rows went in with the wrong sign. Next to a row that points the same way as ours, its field points backward.", `12.57 / ${br(own - pattern[1])} = ${num((4 * Math.PI) / (own - pattern[1]))}`],
+          [total / (4 * Math.PI), "upside-down", "That's the share f in f × P/ε₀. N α is one over it.", `${num(total)} / 12.57 = ${num(total / (4 * Math.PI))}`],
+          [3, "wrong-hole", "3 belongs to the round hole, where we treat the neighbors as smooth stuff. Here you're adding up the rows one by one.", "1 / (1/3) = 3"],
         ],
-        hint: "First add up all the rows with their signs. Then P = N α × (sum) / (4 π) × P.",
-        sol: [`${pattern[2]}`, `The sum is ${own} ${pattern[1] < 0 ? "−" : "+"} ${num(Math.abs(pattern[1]))} = ${num(total)}, so the field at each atom is ${num(total)} P/(4 π ε₀).`, `Without a field from outside P = N α ε₀ × ${num(total)} P/(4 π ε₀). P and ε₀ cancel.`, `N α = 4 π / ${br(total)} = 12.57 / ${br(total)} = ${num(v)}.`],
-        sense: "The arrangement with the largest sum needs the smallest N α. So as a crystal cools and N α creeps up, that one orders first.",
+        hint: "First add up all the rows with their signs. Then use P = N α × (sum) / (4 π) × P.",
+        sol: [`${pattern[2]}`, `The sum is ${own} ${pattern[1] < 0 ? "−" : "+"} ${num(Math.abs(pattern[1]))} = ${num(total)}, so the field at each atom is ${num(total)} P/(4 π ε₀).`, `With no field from outside, P = N α ε₀ × ${num(total)} P/(4 π ε₀). P and ε₀ cancel.`, `N α = 4 π / ${br(total)} = 12.57 / ${br(total)} = ${num(v)}.`],
+        sense: "The arrangement with the largest sum needs the smallest N α. So as a crystal cools and N α creeps up, that's the one that becomes ordered first.",
         proof: () => solve((x) => (x * total) / (4 * Math.PI) - 1, 0.1, 20),
       });
     },
   },
   {
     id: "crystals-with-charge", name: "Crystals that charge themselves", concept: true,
-    spot: "A crystal or a piece of wax is squeezed, heated, broken or put under voltage, and charge appears, disappears or stays away.",
+    spot: "A crystal or a piece of wax is squeezed, heated, broken or put under a voltage, and charge appears, disappears or never shows up.",
     teach: [
-      "Look at two patterns of tiles. In the first, every arrow has a partner that points the opposite way. Press on the floor, and whatever one arrow does, its partner undoes. In the second, the arrows have no such partners. Press now, and something is left over. That is the whole secret of crystals that make a voltage.",
-      "The test is easy to say. Stand on an atom. Go some way in any direction, then just as far in the opposite direction. If you always meet the same thing, the crystal has a center of symmetry, and squeezing it gives no voltage. Table salt is like this. Quartz is not.",
-      "It works both ways. Squeeze quartz, and a voltage appears. Put a voltage on it, and it changes its shape by a hair. If the voltage swings to and fro, so does the crystal.",
-      "Some crystals are polarized all the time. Then why do they not pull at everything? Because stray charge from the air has settled on their faces and covers them. Heat or squeeze such a crystal, and its P changes at once. The cover needs time to follow, and until then you see charge.",
+      "Picture two floors with arrows on their tiles. On the first, every arrow has a partner that points the opposite way, so when you press on the floor, whatever one arrow does, its partner cancels. On the second, the arrows have no partners like that, and pressing leaves something over. That's the whole secret of crystals that make a voltage.",
+      "There's an easy test. Start at any atom and go some distance in any direction, then go just as far in the opposite direction. If you always find the same thing in both places, the crystal has a center of symmetry, and squeezing it gives no voltage. Table salt is like that. Quartz isn't.",
+      "It works both ways. Squeeze quartz and you get a voltage. Put a voltage on it and it changes its shape by a tiny amount, so if the voltage swings back and forth, the crystal does too.",
+      "Some crystals are polarized all the time. So why don't they attract everything around them? Because stray charge from the air has settled on their faces and canceled the charge there. If you heat or squeeze a crystal like that, its P changes at once, but the stray charge takes a while to catch up, and until then you can see charge.",
     ],
     plan: [
-      "Ask what changes the polarization here: a squeeze, heat, a voltage, or nothing.",
-      "Ask whether the pattern has a center of symmetry. If it has, squeezing gives nothing.",
-      "Ask what covers the faces. Stray charge from the air hides everything that stays the same for long.",
-      "So look for a change, and for how long ago it was.",
+      "What changes the polarization here: a squeeze, heat, a voltage, or nothing?",
+      "Does the pattern have a center of symmetry? If it does, squeezing gives nothing.",
+      "What has settled on the faces? Stray charge from the air hides anything that stays the same for long.",
+      "So look for a change, and ask how long ago it happened.",
     ],
     say: {
-      ask: "Tourmaline is polarized all the time. Why does it attract ash only when it has just been heated?",
-      points: ["Stray charges from the air settle on its faces and cover them", "So at a steady temperature nothing shows", "Heating makes the crystal swell and changes its polarization a little", "The cover fits no more, until new stray charge has come"],
-      model: "Its faces would always show charge, but the air has a few stray charges, and over time they settle there until the faces are covered. When I heat the crystal it swells, and its polarization changes a little. Now the cover does not fit any more, and some charge is bare. That pulls the ash. After a while new stray charge has come, and the effect is gone.",
+      ask: "Tourmaline is polarized all the time. So why does it attract ash only when it has just been heated?",
+      points: ["Stray charges from the air settle on its faces and cancel the charge there", "So at a steady temperature you don't notice anything", "Heating makes the crystal expand and changes its polarization a little", "The stray charge no longer matches, until more of it has arrived"],
+      model: "Its faces would always be charged, but the air has a few stray charges, and over time they settle there and cancel that charge. When I heat the crystal it expands, and its polarization changes a little. Now the stray charges don't match anymore, so some charge is left over, and that attracts the ash. After a while new stray charges have settled, and the effect is gone.",
     },
     step: "Crystals that charge when squeezed",
-    before: { lesson: "dielectrics", what: "what polarization is, and why charge shows on the faces of a polarized piece" },
+    before: { lesson: "dielectrics", what: "what polarization is, and why charge shows up on the faces of a polarized piece" },
     make: fromCases({
       1: [
         (r) => {
-          const [thing, act] = r.pick([["A gas lighter clicks and gives a spark, though it has no battery", "is struck by a spring hammer"], ["The button of a gas grill makes a spark with every push, year after year, without a battery", "is struck when the button snaps"], ["A toy flashes for a moment each time it is knocked on the table, without a battery", "is squeezed by the knock"]] as const);
+          const [thing, act] = r.pick([["A gas lighter clicks and makes a spark, though it has no battery", "gets hit by a spring hammer"], ["The button on a gas grill makes a spark with every push, year after year, without a battery", "gets hit when the button snaps"], ["A toy flashes for a moment each time you knock it on the table, without a battery", "gets squeezed by the knock"]] as const);
           return {
             question: `${thing}. Where does the voltage come from?`,
-            right: [`From a crystal that ${act}`, "Squeezing shifts its plus and minus atoms differently, and for a moment there are thousands of volts."],
+            right: [`From a crystal that ${act}`, "Squeezing shifts its plus and minus atoms by different amounts, and for a moment that gives thousands of volts."],
             wrong: [
-              ["From charge that was stored in it at the factory", "Stray charge would have covered that long ago. And a store would be empty after the first spark.", "familiar-cause"],
-              ["From the heat of rubbing parts", "Rubbing makes heat slowly and all the time. Here there is one sharp click, and the spark comes with it.", "familiar-cause"],
+              ["From charge that was stored in it at the factory", "Stray charge from the air would have canceled that long ago. And it would be used up after the first spark.", "familiar-cause"],
+              ["From the heat of parts rubbing together", "Rubbing makes heat slowly and steadily. Here there's one sharp click, and the spark comes with it.", "familiar-cause"],
             ],
-            solution: ["Something hits the crystal, and it is squeezed for a moment.", "Its pattern has no center of symmetry. So plus and minus shift by different amounts, and charge shows on its faces.", "The faces are small and the charge has no way out, so the voltage gets high enough to jump through air."],
-            sense: "The energy comes from your hand. It is little, but a spark needs only little.",
-            because: "It works again and again, and only when something is struck. That fits neither a store nor heat.",
+            solution: ["Something hits the crystal and squeezes it for a moment.", "Its pattern has no center of symmetry, so plus and minus shift by different amounts, and charge shows up on its faces.", "The faces are small and the charge has nowhere to go, so the voltage gets high enough to jump through air."],
+            sense: "The energy comes from your hand. It isn't much, but a spark doesn't need much.",
+            because: "It works again and again, but only when something gets hit. Neither stored charge nor heat would do that.",
           };
         },
         (r) => {
-          const [use, what] = r.pick([["In a watch a sliver of quartz", "keep the time"], ["In a computer a small plate of quartz", "set the beat"], ["In a radio transmitter a slice of quartz", "hold the frequency"]] as const);
+          const [use, what] = r.pick([["In a watch a sliver of quartz", "keep time"], ["In a computer a small plate of quartz", "set the pace"], ["In a radio transmitter a slice of quartz", "keep the frequency steady"]] as const);
           return {
-            question: `${use} swings to and fro and helps to ${what}. What keeps it swinging?`,
-            right: ["A small voltage that swings to and fro", "Quartz makes a voltage when it is squeezed, and the other way around it changes its shape under a voltage."],
+            question: `${use} vibrates and helps to ${what}. What keeps it vibrating?`,
+            right: ["A small voltage that swings back and forth", "Quartz makes a voltage when you squeeze it, and it works in reverse too: a voltage changes its shape."],
             wrong: [
-              ["Its own polarization, which turns around again and again by itself", "Nothing turns around by itself without end. The battery has to give a little energy at each swing.", "familiar-cause"],
-              ["The warmth of the hand or of the room", "The bumps of heat go in all directions and have no beat.", "heat-loosens"],
+              ["Its own polarization, which keeps flipping back and forth by itself", "Nothing keeps swinging forever on its own. The battery has to supply a little energy with each swing.", "familiar-cause"],
+              ["The warmth of your hand or of the room", "The bumps of heat go in all directions and have no rhythm.", "heat-loosens"],
             ],
-            solution: ["Squeezing quartz gives a voltage. This works backward, too: a voltage squeezes or stretches it a little.", "A voltage that swings makes the sliver swing.", "It swings most easily at its own rate, like a bell, and that rate is very steady."],
-            sense: "Most watch crystals swing 32,768 times a second. Halved fifteen times, that is one swing a second.",
-            because: "Without its battery the watch stops, and the crystal is still. So it is a voltage from outside that drives it.",
+            solution: ["Squeezing quartz gives a voltage. That also works in reverse, so a voltage squeezes or stretches it a little.", "A voltage that swings back and forth makes the crystal vibrate.", "It vibrates most easily at its own natural frequency, like a bell, and that frequency is very steady."],
+            sense: "Most watch crystals vibrate 32,768 times a second. Cut that in half fifteen times and you have one tick a second.",
+            because: "If the battery dies, the crystal stops vibrating. So it must be driven by a voltage from outside.",
           };
         },
         (r) => {
           const [stuff, who] = [r.pick(["wax", "waxy resin", "soft plastic", "beeswax"]), r.pick(PEOPLE)];
           return {
-            question: `${who} wants a piece of ${stuff} that stays polarized without any field. What should ${who} do?`,
-            right: ["Melt it, put it in a strong field, and let it set there", "While it is liquid its molecules can turn. When it sets, they are stuck the way they stand."],
+            question: `${who} wants a piece of ${stuff} that stays polarized with no field around. What should ${who} do?`,
+            right: ["Melt it, put it in a strong field, and let it harden there", "While it's liquid its molecules can turn. When it hardens, they get stuck the way they are."],
             wrong: [
-              ["Hold the cold, solid piece in a strong field for a moment", "In the solid the molecules cannot turn. Its electrons are pulled aside, but they spring back when the field is gone.", "all-in-line"],
-              ["Melt it and let it set, without any field", "Then the molecules point in all directions, and their arrows cancel.", "arrows-as-numbers"],
-              ["Heat it in the field and take the field away while it is hot", "Then the heat shakes the order away before the molecules are stuck.", "heat-loosens"],
+              ["Hold the cold, solid piece in a strong field for a moment, then take the field away", "In the solid the molecules can't turn. Its electrons get pulled aside, but they spring back when the field is gone.", "all-in-line"],
+              ["Melt it and let it harden without any field", "Then the molecules point in all directions, and their arrows cancel.", "arrows-as-numbers"],
+              ["Heat it in the field and take the field away while it's still hot", "Then the heat shakes the order away before the molecules are stuck.", "heat-loosens"],
             ],
-            solution: ["To turn, the molecules must be free: so melt it.", "To get some order, they need a field: so switch it on.", "To keep the order, they must get stuck while the field is still there: so let it set first."],
-            sense: "Such a piece is called an electret. It is for electricity what a magnet is for magnetism.",
-            because: "Iron nails become magnets in the same way: heated, put in a magnetic field, and cooled in it.",
+            solution: ["The molecules can only turn if they're free, so it has to be melted.", "They only line up if there's a field, so it has to be switched on.", "And the order only lasts if they get stuck while the field is still there, so let it harden first."],
+            sense: "A piece like this is called an electret. It's the electric version of a magnet.",
+            because: "You can magnetize steel the same way: heat it, put it in a magnetic field, and let it cool there.",
           };
         },
         (r) => {
-          const stuff = r.pick(["tourmaline", "lithium niobate, a crystal that is polarized by itself,", "a crystal that is polarized by itself"]);
+          const stuff = r.pick(["tourmaline", "lithium niobate, a crystal that stays polarized on its own,", "a crystal that stays polarized on its own"]);
           return {
-            question: `The cells of ${stuff} are all little dipoles that point the same way. But a piece that has lain on the shelf for a year pulls at nothing. Why?`,
-            right: ["Stray charge from the air has covered its faces", "Each face draws the opposite charge until nothing is felt outside any more."],
+            question: `The cells of ${stuff} are all little dipoles that point the same way. But a piece that has been on the shelf for a year doesn't attract anything. Why not?`,
+            right: ["Stray charge from the air has settled on its faces", "Each face attracts the opposite charge until its own is canceled, and then you can't feel anything outside."],
             wrong: [
-              ["Its dipoles have turned in all directions with time", "In the crystal they are part of the building plan. They cannot tumble like molecules in a gas.", "familiar-cause"],
-              ["The dipoles inside cancel each other", "Inside, plus and minus ends do cover each other. But at the two outer faces the last ends would be bare.", "arrows-as-numbers"],
+              ["Its dipoles have turned in all directions over time", "They're part of how the crystal is built, so they can't tumble around like molecules in a gas.", "familiar-cause"],
+              ["The dipoles inside cancel each other", "Inside, plus and minus ends do cancel. But that would still leave the last ends uncovered at the two outer faces.", "arrows-as-numbers"],
             ],
-            solution: ["All cells point the same way, so one face should show plus and the opposite one minus.", "In the air there are always a few charged particles. Each face draws those of the other sign.", "After a while they cover the faces, and outside nothing is left to be felt."],
-            sense: "Warm it a little, and the charge appears at once. So the order was there all the time.",
+            solution: ["All the cells point the same way, so one face should be plus and the opposite one minus.", "But there are always a few charged particles in the air, and each face attracts the ones with the opposite sign.", "After a while they've canceled the charge on the faces, and you can't feel anything outside."],
+            sense: "Warm it a little and the charge shows up right away. So the order was there all along.",
             because: "Break it in two in a vacuum, and the fresh faces do show charge.",
           };
         },
@@ -1629,57 +1629,57 @@ const ideas: Idea[] = [
         (r) => {
           const [salt, one, two] = r.pick([["table salt", "sodium", "chlorine"], ["potassium chloride", "potassium", "chlorine"], ["lithium fluoride", "lithium", "fluorine"]] as const);
           return {
-            question: `A crystal of ${salt} is built of charged atoms, ${one} plus and ${two} minus. You squeeze it hard. Does a voltage appear?`,
-            right: ["No, because the shifts in it cancel each other", "What shifts on one side is undone by the opposite side. From every atom the pattern looks the same in opposite directions, and a squeeze does not change that."],
+            question: `A crystal of ${salt} is made of charged atoms, ${one} plus and ${two} minus. You squeeze it hard. Does a voltage appear?`,
+            right: ["No, because the shifts in it cancel each other", "Whatever shifts on one side is canceled by the opposite side. From every atom the pattern looks the same in opposite directions, and a squeeze doesn't change that."],
             wrong: [
-              ["Yes, because its atoms are charged and are shifted", "They are shifted. But for every shift there is an equal one the opposite way, and the arrows cancel.", "arrows-as-numbers"],
-              ["No, because its atoms cannot move at all", "They move closer together, or it could not be squeezed. They only do it evenly.", "steady-part"],
+              ["Yes, because its atoms are charged and get shifted", "They do get shifted. But for every shift there's an equal one the opposite way, so the arrows cancel.", "arrows-as-numbers"],
+              ["No, because its atoms can't move at all", "They do move closer together, or you couldn't squeeze it. They just do it evenly.", "steady-part"],
             ],
-            solution: [`Stand on a ${one} atom. To the right comes a ${two} atom, and just as far to the left another one. So it goes on in every direction.`, "This is called a center of symmetry. Squeezing brings all of them closer, but the two sides stay alike.", "So the middle of the plus and the middle of the minus stay at the same place, and no voltage appears."],
-            sense: "Charged atoms alone are not enough. The pattern has to be lopsided.",
-            because: "Suppose it did become plus on the right. Turn the crystal around: it looks just as before, but now it would have to be plus on the left. Both cannot be.",
+            solution: [`Start at a ${one} atom. There's a ${two} atom to the right and another one just as far to the left, and it's like that in every direction.`, "That's called a center of symmetry. Squeezing pushes the atoms closer together, but the two sides stay alike.", "So the middle of the plus and the middle of the minus stay in the same place, and there's no voltage."],
+            sense: "Having charged atoms isn't enough. The pattern has to be lopsided.",
+            because: "Suppose it did become plus on the right. Now turn the crystal around. It looks just as it did before, so it should still be plus on the right, but the plus has moved to the left. It can't be both.",
           };
         },
         (r) => {
           const up = r.chance(0.5), who = r.pick(PEOPLE);
           return {
-            question: `${who} ${up ? "warms" : "cools"} a tourmaline crystal, and it attracts ash. Then the crystal stays at the new, steady temperature for a day. Does it still attract ash?`,
-            right: ["No, because new stray charge covers its faces", "The polarization is steady once more, so in time the cover fits again."],
+            question: `${who} ${up ? "warms" : "cools"} a tourmaline crystal, and it attracts ash. Then the crystal stays at the new temperature for a day. Does it still attract ash?`,
+            right: ["No, because new stray charge has settled on its faces", "The polarization is steady again, so in time the stray charge matches it again."],
             wrong: [
-              ["Yes, as long as it is not at the old temperature", "What shows is not the temperature but the part of P that is not covered yet. In a day the air has covered it.", "familiar-cause"],
-              ["No, because the heat has destroyed its order", "The order is part of how it is built. A new change of temperature brings the effect back.", "familiar-cause"],
+              ["Yes, as long as it isn't back at the old temperature", "What you notice isn't the temperature but the part of P that hasn't been canceled yet. In a day, stray charge from the air has taken care of that.", "familiar-cause"],
+              ["No, because the change has destroyed its order", "The order is part of how it's built. Change the temperature again and the effect comes back.", "familiar-cause"],
             ],
-            solution: ["A change of temperature makes the crystal swell or shrink, and its polarization changes a little.", "The old cover of stray charge does not fit any more, so some charge is bare and pulls the ash.", "At a steady temperature P stays the same, and new stray charge covers the faces within minutes or hours."],
-            sense: "It is the change that shows, never the steady state.",
-            because: `Bring it back to the old temperature and it attracts ash again, with plus and minus exchanged. So it was only covered, and not used up.`,
+            solution: ["When the temperature changes, the crystal expands or shrinks, and its polarization changes a little.", "The old stray charge doesn't match anymore, so some charge is left over and attracts the ash.", "At a steady temperature P stays the same, and new stray charge cancels what's left within minutes or hours."],
+            sense: "What you notice is the change, never the steady state.",
+            because: `Bring it back to the old temperature and it attracts ash again, with plus and minus swapped. So the charge had only been canceled, not used up.`,
           };
         },
         (r) => {
           const [first, second] = r.pick([["squeezed", "pulled"], ["pulled", "squeezed"], ["squeezed", "stretched"], ["stretched", "squeezed"]] as const), volts = r.pick([20, 50, 80, 200]);
           return {
-            question: `A thin slice of quartz is ${first} a little, and a meter shows +${volts} volts. Now it is ${second} just as much. What does the meter show?`,
-            right: [`About −${volts} volts, because the shift turns around`, "The atoms shift the other way by the same small amount, so the charges on the faces change places."],
+            question: `A thin slice of quartz is ${first} a little, and a meter shows +${volts} volts. Now it's ${second} just as much. What does the meter show?`,
+            right: [`About −${volts} volts, because the shift reverses`, "The atoms shift the other way by the same small amount, so the charges on the faces trade places."],
             wrong: [
-              [`+${volts} volts again, because it is the same strain`, "It is the same amount, but the opposite way. The shift inside turns around, and so does the voltage.", "arrows-as-numbers"],
-              first === "squeezed" ? ["Nothing, because only squeezing gives a voltage", "Any small change of shape that suits the crystal shifts plus against minus. Pulling does it as well.", "familiar-cause"] : ["Nothing, because the squeeze only undoes what was done before", `Undoing it brings the meter back to zero. But now the slice is squeezed just as much as it was ${first}, so it has gone past rest to the other side.`, "stopped-early"],
+              [`+${volts} volts again, because it's the same amount`, "It's the same amount, but in the opposite direction. The shift inside reverses, and so does the voltage.", "arrows-as-numbers"],
+              first === "squeezed" ? ["Nothing, because only squeezing gives a voltage", "Squeezing is just one way to shift plus against minus. Pulling does it too.", "familiar-cause"] : ["Nothing, because the squeeze just undoes what was done before", `Undoing it brings the meter back to zero. But now the slice is squeezed just as much as it was ${first} before, so it has gone past zero to the other side.`, "stopped-early"],
             ],
-            solution: [`When it is ${first}, plus shifts a little one way against minus, and the meter shows +${volts}.`, `When it is ${second}, every atom moves the opposite way.`, `For small changes the effect goes evenly with the strain. So with the strain it changes its sign: about −${volts} volts.`],
-            sense: "This is how a crystal picks up the sound of a guitar: to and fro in the wood, plus and minus in the wire.",
-            because: "At rest it shows zero. A smooth curve that is above zero on the one side of rest must go on below zero on the other side.",
+            solution: [`When it's ${first}, the plus shifts a little against the minus, and the meter shows +${volts}.`, `When it's ${second}, every atom moves the opposite way.`, `For small changes, twice the change in shape gives twice the voltage. So if you reverse the change, you reverse the voltage too: about −${volts} volts.`],
+            sense: "This is how a crystal pickup works on a guitar. The wood vibrates back and forth, and the voltage in the wire swings between plus and minus.",
+            because: "At rest it shows zero. If a smooth curve goes up through zero there, it has to be below zero on the other side.",
           };
         },
         (r) => {
-          const [thing, does] = r.pick([["The buzzer in a smoke alarm", "shrieks"], ["The small disk in a greeting card", "plays a tune"], ["The beeper in a kitchen timer", "beeps"]] as const);
+          const [thing, does] = r.pick([["The buzzer in a smoke alarm", "shrieks"], ["The small disk in a musical greeting card", "plays a tune"], ["The beeper in a kitchen timer", "beeps"]] as const);
           return {
-            question: `${thing} ${does}. Inside is a thin disk of a polarized ceramic with wires on both faces. How does it make sound?`,
-            right: ["A swinging voltage makes the disk bend to and fro", "Under a voltage such a material changes its shape. If the voltage swings, the disk swings as well, and that moves the air."],
+            question: `${thing} ${does}. Inside is a thin disk of a polarized ceramic with wires on both faces. How does it make a sound?`,
+            right: ["A swinging voltage makes the disk bend back and forth", "A voltage changes the shape of a material like this. If the voltage swings, the disk swings with it, and that moves the air."],
             wrong: [
-              ["The current heats the disk, and it expands and shrinks", "Heating and cooling are far too slow for a tone, and hardly any current flows through an insulator.", "familiar-cause"],
-              ["Sparks inside it crackle very quickly", "It works with a few volts. A spark in air needs hundreds at least.", "familiar-cause"],
+              ["The current heats the disk, so it expands and shrinks", "Heating and cooling are far too slow to make a tone like this, and hardly any current flows through an insulator.", "familiar-cause"],
+              ["Sparks inside it crackle very fast", "It runs on a few volts. A spark in air needs at least a few hundred.", "familiar-cause"],
             ],
-            solution: ["Squeezed, such a ceramic gives a voltage. The other way around, a voltage makes it a bit wider or narrower.", "Glued to a thin metal sheet, it bends the sheet when it gets wider.", "The voltage swings some thousand times a second. So does the sheet, and the air carries it to your ear."],
-            sense: "The same disk works as a microphone: sound bends it, and it gives a voltage.",
-            because: "The pitch follows the rate at which the voltage swings and not its size. So the disk must be following the voltage swing by swing.",
+            solution: ["Squeeze a ceramic like this and you get a voltage. In reverse, a voltage makes it slightly wider or narrower.", "It's glued to a thin metal sheet, so when it gets wider, the sheet bends.", "The voltage swings a few thousand times a second. So does the sheet, and the air carries that to your ear."],
+            sense: "The same disk can work as a microphone: sound bends it, and it makes a voltage.",
+            because: "The pitch depends on how fast the voltage swings, not on how large it is. So the disk must be following the voltage swing by swing.",
           };
         },
       ],
@@ -1687,73 +1687,73 @@ const ideas: Idea[] = [
         (r) => {
           const stuff = r.pick(["barium titanate", "a ceramic like barium titanate"]);
           return {
-            question: `A small disk is pressed and baked from a powder of ${stuff}. It holds countless tiny crystals that point in all directions. Each of them makes a voltage when it is squeezed. But the whole disk gives none. What helps?`,
-            right: ["Cool it through the critical temperature in a strong field", "As the order forms, the field makes it point the same way in all the grains, as far as they can."],
+            question: `A small disk is pressed and baked from a powder of ${stuff}. It contains countless tiny crystals that point in all directions. Each of them makes a voltage when it's squeezed, but the disk as a whole doesn't. How can you fix that?`,
+            right: ["Cool it through the critical temperature in a strong field", "As the order forms, the field makes it point the same way in all the tiny crystals, as nearly as they can."],
             wrong: [
-              ["Squeeze it much harder", "Every grain would answer more, but in all directions. Their arrows cancel at any strength.", "arrows-as-numbers"],
-              ["Heat it far above the critical temperature and use it there", "Up there the grains lose their order altogether, and with it the effect.", "heat-loosens"],
-              ["Nothing, because a powder has a center of symmetry in every grain", "The single grains have none, or they would not work. It is only their mixture that cancels.", "steady-part"],
+              ["Squeeze it much harder", "Every tiny crystal would respond more, but still in all directions. However hard you squeeze, the arrows cancel.", "arrows-as-numbers"],
+              ["Heat it far above the critical temperature and use it there", "Up there the tiny crystals lose their order altogether, and the effect goes with it.", "heat-loosens"],
+              ["Nothing, because every tiny crystal in it has a center of symmetry", "If they did, they couldn't make a voltage on their own. They only cancel because they're all mixed up.", "steady-part"],
             ],
-            solution: ["Each grain has its own arrow. With all directions mixed the arrows add up to nothing.", "Above the critical temperature there is no order yet. If a strong field is on while the piece cools through it, the order forms along the field.", "Afterward the arrows of the grains point more or less the same way, and the whole piece answers a squeeze."],
-            sense: "Nearly all buzzers and lighters use ceramics that were treated in this way.",
-            because: "It is like wax that sets in a field. The order must be made at the moment when it can still be chosen.",
+            solution: ["Each tiny crystal has its own arrow. With all directions mixed, the arrows add up to nothing.", "Above the critical temperature there's no order yet. If a strong field is on while the disk cools through it, the order forms along the field.", "Afterward the arrows all point roughly the same way, and the whole disk responds to a squeeze."],
+            sense: "Nearly all buzzers and lighters use ceramics that were treated this way.",
+            because: "It's like wax that hardens in a field. You have to set the order at the moment when it can still be chosen.",
           };
         },
         (r) => {
           const who = r.pick(PEOPLE), shape = r.pick(["disk", "small plate", "bar"]);
           return {
-            question: `Quartz gives a voltage when it is squeezed in the right direction. But when ${who} warms a whole ${shape} of it evenly, no voltage appears. How can that be?`,
-            right: ["Warming favors none of its three equal directions", "Evenly warmed, the three arrows grow alike, and three equal arrows spread evenly cancel. A squeeze picks one of them."],
+            question: `Quartz gives a voltage when you squeeze it in the right direction. But when ${who} warms a whole ${shape} of it evenly, there's no voltage. How can that be?`,
+            right: ["Warming doesn't favor any of its three equal directions", "When it's warmed evenly, the three arrows change by the same amount, and three equal arrows spread evenly cancel. A squeeze picks out one of them."],
             wrong: [
-              ["Warming does not move its atoms", "It swells like nearly everything, so the atoms do move. They only move alike in all three directions.", "steady-part"],
-              ["The voltage appears, but heat makes it leak away at once", "Quartz insulates very well, also when it is warm. There is nothing that could leak.", "familiar-cause"],
-              ["Quartz has a center of symmetry, but only when it is warm", "With a center of symmetry it would not answer a squeeze either. Mild warming does not change its pattern.", "familiar-cause"],
+              ["Warming doesn't move its atoms", "It expands like nearly everything else, so its atoms do move. They just move the same way in all three directions.", "steady-part"],
+              ["The voltage does appear, but heat makes it leak away at once", "Quartz is a very good insulator, even when it's warm, so a voltage wouldn't leak away that fast.", "familiar-cause"],
+              ["Quartz has a center of symmetry, but only when it's warm", "Then warm quartz couldn't respond to a squeeze either, but it does. A little warming doesn't change its pattern.", "familiar-cause"],
             ],
-            solution: ["In quartz the arrows lie in three directions, with a third of a circle between them. In a crystal at rest they cancel.", "Heat has no direction. All three arrows change by the same amount and still cancel.", "A squeeze along one of them changes this one more than the other two. Then something is left over."],
-            sense: "Tourmaline is different. It has one special direction, and there even heat leaves something over.",
-            because: "Suppose warming made one side plus. Turn the crystal by a third of a circle, and it looks the same as before. Then the plus would have to be in another place. So there can be none.",
+            solution: ["In quartz the arrows point in three directions, a third of a circle apart. When the crystal is at rest, they cancel.", "Heat has no direction, so all three arrows change by the same amount and still cancel.", "A squeeze along one of them changes that one more than the other two, and then something is left over."],
+            sense: "Tourmaline is different. It has one special direction, so even heat leaves something over.",
+            because: "Suppose warming made one side plus. Turn the crystal by a third of a circle and it looks the same as before, but the plus would now be somewhere else. So there can't be one.",
           };
         },
         (r) => {
-          const glass = r.pick(["window glass", "a clear plastic with molecules in disorder", "quartz glass, melted and cooled quickly"]);
+          const glass = r.pick(["window glass", "a clear plastic with its molecules in a jumble", "quartz glass, melted and cooled quickly"]);
           return {
-            question: `Ordinary quartz gives a voltage when it is squeezed. What about ${glass}?`,
-            right: ["No voltage, because its atoms lie in disorder", "So no direction is special. Each little region may be lopsided, but all ways equally often, and they cancel."],
+            question: `Ordinary quartz gives a voltage when you squeeze it. What about ${glass}?`,
+            right: ["No voltage, because its atoms are in a jumble", "No direction is special. Each little region may be lopsided, but in all directions equally often, so they cancel."],
             wrong: [
-              ["The same voltage, if it contains the same atoms", "It is the pattern that counts, and not the atoms. Without a pattern there is no common direction.", "arrows-as-numbers"],
-              ["A larger voltage, because its atoms are freer to move", "They may move more. But without order their shifts point in all directions and cancel.", "heat-loosens"],
+              ["The same voltage, as long as it contains the same atoms", "It's the pattern that counts, not the atoms. Without a pattern, there's no common direction.", "arrows-as-numbers"],
+              ["A larger voltage, because its atoms are freer to move", "They may move more. But without order, their shifts point in all directions and cancel.", "heat-loosens"],
             ],
-            solution: ["For a voltage, all the small shifts must have something in common.", "In a crystal of quartz every cell is built and turned like the next one, so all answer alike.", "In a glass every small region is turned in another way. Seen as a whole it looks the same in all directions."],
-            sense: "Only if a plastic is polarized while it sets does it get a direction, and then it can work.",
-            because: "Suppose it did give plus on the right. Seen in a mirror, a glass still looks like a glass, but the plus would be on the left. No direction can win.",
+            solution: ["To get a voltage, all the small shifts have to have some direction in common.", "In a quartz crystal every cell is built and turned like the next one, so they all respond alike.", "Here every small region is turned a different way, so the whole piece looks the same in all directions."],
+            sense: "A plastic can work if it's polarized while it hardens, because that gives it a direction.",
+            because: "Suppose it did become plus on the right. Turn the piece around and it's still the same kind of jumble, but now the plus is on the left. Neither side can win.",
           };
         },
         (r) => {
           const [rows, name] = r.pick([["every second row of dipoles points the other way", "lead zirconate"], ["neighboring rows of dipoles point in opposite directions", "one kind of crystal"]] as const);
           return {
-            question: `In ${name} the atoms shift by themselves below a critical temperature, but ${rows}. What does one find outside, on freshly cut faces?`,
-            right: ["Nothing. Inside there is perfect order, but the rows cancel", "As many arrows point one way as the other, so P is zero."],
+            question: `In ${name} the atoms shift by themselves below a critical temperature, but ${rows}. What do you find on its faces when they're freshly cut?`,
+            right: ["Nothing. It's perfectly ordered inside, but the rows cancel", "There are as many arrows one way as the other, so P is zero."],
             wrong: [
-              ["Plus and minus faces, as in barium titanate", "There all rows point the same way. Here each row undoes what its neighbor does.", "arrows-as-numbers"],
-              ["Nothing, because without a field there is no order in it", "There is order, and a very regular one. It only does not add up to a common direction.", "steady-part"],
+              ["Plus and minus faces, as in barium titanate", "In barium titanate all the rows point the same way. Here each row cancels its neighbor.", "arrows-as-numbers"],
+              ["Nothing, because without a field there's no order in it", "There is order, and it's very regular. It just doesn't add up to a common direction.", "steady-part"],
             ],
-            solution: ["Each atom is shifted, and the pattern is perfectly regular.", "But for every row that points one way there is one that points the other.", "Averaged over a few rows P is zero, and where P is zero, no charge shows on a face."],
-            sense: "Such crystals are called antiferroelectric. Their order shows up in how they scatter x-rays.",
-            because: "At the critical temperature their κ and the heat they take in do jump. So something does get in order there, even though nothing shows outside.",
+            solution: ["Each atom is shifted, and the pattern is perfectly regular.", "But for every row that points one way, there's one that points the other way.", "Averaged over a few rows P is zero, and where P is zero, no charge shows up on a face."],
+            sense: "Crystals like this are called antiferroelectric. Their order shows up in the way they scatter x-rays.",
+            because: "At the critical temperature there's a jump in their κ and in the heat they take in. So something does become ordered there, even though you can't see it from outside.",
           };
         },
         (r) => {
-          const [store, bit] = r.pick([["a memory chip", "a 1 or a 0"], ["a card for the bus", "a 1 or a 0"], ["a small control unit in a car", "a 1 or a 0"]] as const);
+          const [store, bit] = r.pick([["a memory chip", "a 1 or a 0"], ["a bus pass", "a 1 or a 0"], ["a small control unit in a car", "a 1 or a 0"]] as const);
           return {
-            question: `In ${store} tiny pieces of a ferroelectric crystal store ${bit}. Why does the bit stay when the power is off, though in an ordinary capacitor the charge leaks away?`,
-            right: ["The polarization holds itself up through the neighbors and needs no field", "Each atom is kept in place by the field of the others. Only a strong field from outside can flip them all."],
+            question: `In ${store} tiny pieces of a ferroelectric crystal store ${bit}. In an ordinary capacitor the charge leaks away. Why does the bit stay here when the power is off?`,
+            right: ["The polarization keeps itself going and doesn't need a field", "Each atom is held in place by the field of the others. It takes a strong field from outside to flip them all."],
             wrong: [
-              ["Because a ferroelectric is a perfect insulator, so that no charge can leak", "Some charge always leaks. But here the bit is not in the charge on the plates. It is in the order inside.", "familiar-cause"],
-              ["Because the order forms again whenever the power comes back", "A new order could not know which way the old one stood. The bit is there all the time, with power and without.", "familiar-cause"],
+              ["Because a ferroelectric is a perfect insulator, so no charge can leak", "Some charge always leaks. But the bit isn't in the charge on the plates. It's in the order inside.", "familiar-cause"],
+              ["Because the order forms again whenever the power comes back", "New order couldn't know which way the old one pointed. The bit is there all the time, with or without power.", "familiar-cause"],
             ],
-            solution: ["In an ordinary insulator the polarization is gone as soon as the field is gone.", "In a ferroelectric crystal each atom feels the field of its polarized neighbors, and that is enough to keep it polarized.", "There are two ways to be in order, up and down. One stands for 1, the other for 0. A strong field flips it, and then it stays."],
-            sense: "Heat such a chip above the critical temperature of its crystal, and all the bits are lost.",
-            because: "To read the bit, one applies a field and looks whether charge flows. It flows only if the order had to flip. So the bit was in the order.",
+            solution: ["In an ordinary insulator the polarization disappears as soon as the field does.", "In a ferroelectric crystal each atom feels the field of its polarized neighbors, and that's enough to keep it polarized.", "The order can point up or down, one for 1 and the other for 0. A strong field flips it, and then it stays that way."],
+            sense: "If you heat a chip like this above the critical temperature of its crystal, all the bits are lost.",
+            because: "To read the bit, you apply a field and see if a lot of charge flows. That only happens if the order had to flip. So the bit was in the order.",
           };
         },
       ],
@@ -1768,100 +1768,100 @@ export const coach: LessonCoach = {
     "1mxz477": {
       idea: "stretching", level: 1,
       typed: [
-        { value: 4, why: "You divided by 2. But the stiffness of the springs goes with the square of ω₀.", mistake: "grows-evenly", work: ["8 / 2 = 4"] },
-        { value: 32, why: "Electrons that swing faster are held by stiffer springs. They give way less, not more.", mistake: "upside-down", work: ["8 × 2² = 32"] },
-        { value: 16, why: "Twice as fast does not mean twice the answer. ω₀ stands below the line, and it is squared.", mistake: "upside-down", work: ["8 × 2 = 16"] },
-        { value: 8, why: "The number of atoms is the same, that is right. But each of them answers less, because its springs are stiffer.", mistake: "steady-part", work: ["Still 8"] },
+        { value: 4, why: "You divided by 2, but the stiffness of the springs goes as the square of ω₀.", mistake: "grows-evenly", work: ["8 / 2 = 4"] },
+        { value: 32, why: "Electrons that swing faster are on stiffer springs, so they move less, not more.", mistake: "upside-down", work: ["8 × 2² = 32"] },
+        { value: 16, why: "Swinging twice as fast doesn't mean responding twice as much. ω₀ is in the bottom of the formula, and it's squared.", mistake: "upside-down", work: ["8 × 2 = 16"] },
+        { value: 8, why: "You're right that the number of atoms is the same. But each of them responds less, because its springs are stiffer.", mistake: "steady-part", work: ["Still 8"] },
       ],
-      solution: ["An electron in an atom is like a weight on a spring, and the spring has the stiffness m ω₀².", "To swing twice as fast, the spring must be 2 × 2 = 4 times as stiff.", "The same field then moves the electron only a quarter as far, so each atom becomes a dipole a quarter as strong.", "There are as many atoms as before: 8 / 4 = 2 parts in ten thousand."],
-      sense: "Helium holds its electrons most tightly of all, and it has the smallest κ − 1 of all gases, less than 1 part in ten thousand.",
+      solution: ["An electron in an atom is like a weight on a spring, and that spring has the stiffness m ω₀².", "To swing twice as fast, the spring has to be 2 × 2 = 4 times as stiff.", "So the same field moves the electron only a quarter as far, and each atom becomes a dipole that's only a quarter as strong.", "There are just as many atoms as before, so κ − 1 is 8 / 4 = 2 parts in ten thousand."],
+      sense: "Helium holds its electrons more tightly than any other atom, and it has the smallest κ − 1 of all gases, less than 1 part in ten thousand.",
     },
     // In a gas of polar molecules the response from turning is 6 units at 300 K. You heat it to 600 K in a closed box.
     "1eptznw": {
       idea: "turning", level: 1,
       typed: [
         { value: 12, why: "Heat does make the molecules livelier, but not more orderly. It shakes them out of line.", mistake: "heat-loosens", work: ["6 × 600 / 300 = 12"] },
-        { value: 6, why: "The molecules and their number are the same. But how well they line up depends on how hard they are shaken.", mistake: "steady-part", work: ["Still 6"] },
-        { value: 1.5, why: "The temperature counts only once. It is the dipole that comes in squared.", mistake: "grows-evenly", work: ["6 / 2² = 1.5"] },
+        { value: 6, why: "The molecules and their number are the same. But how well they line up depends on how hard they're shaken.", mistake: "steady-part", work: ["Still 6"] },
+        { value: 1.5, why: "The temperature counts only once. It's the dipole that's squared.", mistake: "grows-evenly", work: ["6 / 2² = 1.5"] },
       ],
-      solution: ["The field tries to line the molecules up, and the bumps of heat throw them about.", "The order that is left goes as p E / (3 k T), so with one over the kelvins.", "The box is closed, so the number of molecules is the same.", "From 300 K to 600 K the shaking doubles, and the order is half: 6 / 2 = 3 units."],
-      sense: "In an open vessel some gas would flow out as well, and only 1.5 units would be left.",
+      solution: ["The field tries to line the molecules up, and the bumps of heat knock them around.", "The order that's left goes as p E / (3 k T), so it goes as one over the temperature in kelvin.", "The box is closed, so the number of molecules stays the same.", "From 300 K to 600 K the shaking doubles, so the order drops to half: 6 / 2 = 3 units."],
+      sense: "In an open container, some of the gas would also flow out, and only 1.5 units would be left.",
     },
     // For those who went deeper: in a very strong field p E is 8 times k T.
     "2pv3tu": {
       idea: "whole-curve", level: 1,
       typed: [
-        { value: 800 / 3, why: "The short rule y / 3 holds only while y is small. No order can be better than 100 percent.", mistake: "short-rule-too-far", work: ["8 / 3 = 2.67, or 267%"] },
-        { value: 12.5, why: "1/8 is what is missing to perfect order.", mistake: "stopped-early", work: ["1 / 8 = 0.125"] },
-        { value: 100, why: "Nearly, but the bumps still tip each molecule a little to the side.", mistake: "all-in-line", work: ["All in line"] },
-        { value: 62.5, why: "The 3 belongs to the rule for a weak field. In a strong one 1/y is missing, not 3/y.", mistake: "short-rule-too-far", work: ["1 − 3/8 = 0.625"] },
+        { value: 800 / 3, why: "The short rule y / 3 only works while y is small. Order can't be better than 100 percent.", mistake: "short-rule-too-far", work: ["8 / 3 = 2.67, or 267%"] },
+        { value: 12.5, why: "1/8 is what's missing from perfect order.", mistake: "stopped-early", work: ["1 / 8 = 0.125"] },
+        { value: 100, why: "Nearly, but the bumps still tip each molecule a little to one side.", mistake: "all-in-line", work: ["All lined up"] },
+        { value: 62.5, why: "The 3 belongs to the rule for a weak field. In a strong one, 1/y is missing, not 3/y.", mistake: "short-rule-too-far", work: ["1 − 3/8 = 0.625"] },
       ],
-      solution: ["Here y = p E / (k T) = 8.", "In the whole formula, (e^y + e^(−y)) / (e^y − e^(−y)) − 1/y, the e^(−y) is only 0.0003 while e^y is 2,981. So the fraction is as good as 1.", "What is left is 1 − 1/8 = 0.875, or 87.5 percent."],
-      sense: "It is less than 100, as it must be, and close to it, because the field is much stronger than the heat.",
+      solution: ["Here y = p E / (k T) = 8.", "In the whole formula, (e^y + e^(−y)) / (e^y − e^(−y)) − 1/y, the e^(−y) is only 0.0003 while e^y is 2,981, so the fraction is practically 1.", "That leaves 1 − 1/8 = 0.875, or 87.5 percent."],
+      sense: "It's below 100 percent, as it has to be, but close to it, because the field is much stronger than the heat.",
     },
     // You warm a gas at constant volume and find that its κ does not change at all.
     "1mkssr4": {
       idea: "who-can-follow", level: 1, options: [{ mistake: "all-in-line" }, { mistake: "steady-part" }, null],
-      solution: ["κ − 1 has two parts, stretching and turning.", "Turning goes with 1/T. If any molecules here had a dipole of their own, κ would fall when the gas is warmed.", "It does not, so nothing turns. The molecules are nonpolar.", "They do answer, for κ is above 1. That is the stretching of their electrons, and heat does not change it."],
-      sense: "Oxygen, nitrogen and carbon dioxide behave like this. Steam and ammonia do not.",
+      solution: ["κ − 1 has two parts, stretching and turning.", "Turning goes as 1/T. If the molecules had a dipole of their own, κ would drop when you warm the gas.", "It doesn't, so nothing in the gas turns, and the molecules must be nonpolar.", "They do respond, because κ is above 1. That's the stretching of their electrons, and heat doesn't change it."],
+      sense: "Oxygen, nitrogen and carbon dioxide behave like this. Steam and ammonia don't.",
     },
     // In a field that flips a million times a second, liquid water still has a κ of about 80. For ice about 3.
     "1rcivpq": {
       idea: "who-can-follow", level: 2, options: [{ mistake: "familiar-cause", work: ["8 percent fewer molecules: 80 × 0.92 = 74, not 3"] }, null, { mistake: "time-forgotten" }],
-      solution: ["Nearly all of the 80 of water comes from molecules that turn.", "In ice each molecule is held by its neighbors. It can turn over now and then, but not a million times a second.", "So at this rate the turning drops out, and what is left is the stretching of electrons and a small shift of atoms: about 3.", "In a field that changes very slowly, ice reaches about as much as water."],
-      sense: "A microwave oven flips the field even faster. So it warms ice poorly and water well.",
+      solution: ["Nearly all of water's 80 comes from molecules that turn.", "In ice each molecule is held by its neighbors. It can turn around now and then, but not a million times a second.", "So at this frequency the turning drops out. What's left is the stretching of the electrons and a small shift of the atoms, and that gives about 3.", "If the field changes very slowly, ice responds about as strongly as water."],
+      sense: "A microwave oven flips the field even faster, so it heats water well and ice poorly.",
     },
     // Three small holes are cut, in thought, in the same polarized block.
     "1yrkziv": {
       idea: "field-in-a-hole", level: 1, options: [null, { mistake: "wrong-hole", work: ["The field in the slot is E, with nothing added."] }, { mistake: "wrong-hole", work: ["The round hole has E + P/(3 ε₀)."] }],
-      solution: ["In each hole the field is E plus what the charge on its walls adds.", "Slot along the field: only its tiny far ends carry charge. It adds nothing.", "Slit across the field: two wide walls close together, like a capacitor. It adds the whole P/ε₀.", "Round hole: between the two, a third of P/ε₀. So the slit has the strongest field."],
-      sense: "All three have at least the field E. A hole never makes it weaker.",
+      solution: ["In each hole the field is E plus whatever the charge on its walls adds.", "The slot along the field has charge only on its tiny, distant ends, so it adds nothing.", "The slit across the field has two wide walls close together, like a capacitor, and adds the full P/ε₀.", "The round hole is in between and adds a third of P/ε₀. So the slit has the strongest field."],
+      sense: "All three have at least the field E. A hole like this never makes it weaker.",
     },
     // For argon gas κ − 1 is 0.000555. Liquid argon is 782 times as dense, so N α is 0.434.
     ftaj29: {
       idea: "neighbors-help", level: 2,
       typed: [
-        { value: 1.434, why: "That is the rule for a gas. In the liquid the atoms touch, and the polarized neighbors help.", mistake: "neighbors-forgotten", work: ["1 + 0.434 = 1.434"] },
-        { value: 0.507, why: "That is κ − 1. The 1 of empty space is missing.", mistake: "forgot-the-one", work: ["0.434 / 0.855 = 0.507"] },
-        { value: 0.855, why: "That is the number below the line. Divide 0.434 by it, and add 1.", mistake: "stopped-early", work: ["1 − 0.434 / 3 = 0.855"] },
-        { value: 1.767, why: "You left out the 3. The neighbors around a round hole add a third of P/ε₀, not all of it.", mistake: "wrong-hole", work: ["1 − 0.434 = 0.566", "1 + 0.434 / 0.566 = 1.767"] },
+        { value: 1.434, why: "That's the rule for a gas. In the liquid the atoms touch, and the polarized neighbors help.", mistake: "neighbors-forgotten", work: ["1 + 0.434 = 1.434"] },
+        { value: 0.507, why: "That's κ − 1. The 1 of empty space is missing.", mistake: "forgot-the-one", work: ["0.434 / 0.855 = 0.507"] },
+        { value: 0.855, why: "That's the bottom of the fraction. Divide 0.434 by it, and then add 1.", mistake: "stopped-early", work: ["1 − 0.434 / 3 = 0.855"] },
+        { value: 1.767, why: "You left out the 3. In a round hole, the neighbors add a third of P/ε₀, not all of it.", mistake: "wrong-hole", work: ["1 − 0.434 = 0.566", "1 + 0.434 / 0.566 = 1.767"] },
       ],
-      solution: ["Below the line: 1 − 0.434 / 3 = 1 − 0.145 = 0.855.", "κ − 1 = 0.434 / 0.855 = 0.507.", "κ = 1.507, or about 1.51."],
-      sense: "Measured on the liquid it is 1.50 to 1.51. From a thin gas one can foretell the liquid.",
+      solution: ["Start with the bottom of the fraction: 1 − 0.434 / 3 = 1 − 0.145 = 0.855.", "That gives κ − 1 = 0.434 / 0.855 = 0.507.", "Add 1, and κ = 1.507, or about 1.51."],
+      sense: "Measurements on the liquid give 1.50 to 1.51. So a thin gas can tell you about the liquid.",
     },
     // A gas lighter clicks and makes a spark without any battery. How?
     gq8to9: {
       idea: "crystals-with-charge", level: 1, options: [{ mistake: "familiar-cause" }, { mistake: "familiar-cause" }, null],
-      solution: ["The click is a small spring hammer that hits a crystal.", "The crystal is squeezed for a moment. Its pattern has no center of symmetry, so plus and minus shift by different amounts.", "Charge shows on its faces, and with it a voltage of thousands of volts.", "That is enough to jump through a small gap of air, and the spark lights the gas."],
-      sense: "It works every time, for years. The energy comes from your thumb.",
+      solution: ["The click is a small spring hammer hitting a crystal.", "That squeezes the crystal for a moment. Its pattern has no center of symmetry, so plus and minus shift by different amounts.", "So charge shows up on its faces, and with it a voltage of thousands of volts.", "That's enough to jump across a small gap of air, and the spark lights the gas."],
+      sense: "It works every time, for years, because the energy comes from your thumb.",
     },
     // At 10 degrees above its critical temperature κ is 15,000. What is κ at 30 degrees above it?
     j118j9: {
       idea: "order-by-itself", level: 1,
       typed: [
-        { value: 45000, why: "Farther from the critical temperature the echoes fade sooner, so κ gets smaller. Heat does not help here.", mistake: "heat-loosens", work: ["15,000 × 3 = 45,000"] },
-        { value: 15000, why: "The crystal is the same, but so close to the critical temperature a few degrees change its κ a lot.", mistake: "steady-part", work: ["Still 15,000"] },
-        { value: 1667, why: "The distance counts only once, not squared.", mistake: "grows-evenly", work: ["15,000 / 3² = 1,667"] },
+        { value: 45000, why: "Farther above the critical temperature the echoes fade sooner, so κ gets smaller. Heat doesn't help here.", mistake: "heat-loosens", work: ["15,000 × 3 = 45,000"] },
+        { value: 15000, why: "The crystal is the same, but this close to the critical temperature a few degrees change its κ a lot.", mistake: "steady-part", work: ["Still 15,000"] },
+        { value: 1667, why: "The number of degrees counts only once. It isn't squared.", mistake: "grows-evenly", work: ["15,000 / 3² = 1,667"] },
       ],
-      solution: ["Above the critical temperature N α = 3 − β t, where t is the number of degrees above it.", "This gives κ − 1 = 9 / (β t). So κ goes with one over t.", "From 10 to 30 degrees t becomes 3 times as large: 15,000 / 3 = 5,000."],
-      sense: "15,000 × 10 and 5,000 × 30 are both 150,000. This product stays the same.",
+      solution: ["Above the critical temperature, N α = 3 − β t, where t is the number of degrees above it.", "That gives κ − 1 = 9 / (β t), so κ goes as one over t.", "From 10 to 30 degrees, t gets 3 times as large, so κ is 15,000 / 3 = 5,000."],
+      sense: "15,000 × 10 and 5,000 × 30 are both 150,000. That product always stays the same.",
     },
     // Just above its critical temperature barium titanate answers a tiny field with a huge polarization. Why?
     zuw1gc: {
       idea: "order-by-itself", level: 2, options: [null, { mistake: "heat-loosens" }, { mistake: "familiar-cause" }],
-      solution: ["When one atom is polarized, its field polarizes the neighbors, and theirs works back on it. What comes back is N α / 3 of what went out.", "In barium titanate N α is just below 3, so almost all of it comes back, again and again.", "The rounds add up to 1 / (1 − N α / 3), and that is a huge number when N α / 3 is nearly 1.", "One step cooler N α reaches 3. Then the order keeps itself up without any field."],
-      sense: "If the heat were the reason, κ would go on growing with the temperature. It falls.",
+      solution: ["When one atom is polarized, its field polarizes the neighbors, and their field works back on it. Each echo is N α / 3 as strong as the one before.", "In barium titanate N α is just below 3, so almost all of it comes back, again and again.", "The echoes add up to 1 / (1 − N α / 3), and that's huge when N α / 3 is nearly 1.", "Cool it slightly more and N α reaches 3. Then the order keeps itself going without any field."],
+      sense: "If heat were the reason, κ would keep growing as you warm the crystal. Instead it drops.",
     },
     // Suppose each atom feels only its own row, and there is no outside field. Then P = N α × 0.38 P.
     "1w9hdk3": {
       idea: "order-by-itself", level: 1,
       typed: [
-        { value: 3, why: "3 belongs to the round hole, where the neighbors give back a third. A row gives back more, 0.38.", mistake: "wrong-hole", work: ["1 / (1/3) = 3"] },
-        { value: 0.38, why: "That is the share that comes back. N α is what makes up for it.", mistake: "upside-down", work: ["N α = 0.38"] },
-        { value: 1.14, why: "You multiplied by 3. The 3 is one over a third, and here it is one over 0.38.", mistake: "upside-down", work: ["3 × 0.38 = 1.14"] },
+        { value: 3, why: "3 belongs to the round hole, where a third comes back. A row gives back more, 0.38.", mistake: "wrong-hole", work: ["1 / (1/3) = 3"] },
+        { value: 0.38, why: "That's the share that comes back. N α has to make up for it.", mistake: "upside-down", work: ["N α = 0.38"] },
+        { value: 1.14, why: "You multiplied by 3. But the 3 was one over a third, and here you need one over 0.38.", mistake: "upside-down", work: ["3 × 0.38 = 1.14"] },
       ],
-      solution: ["The order holds itself up if the polarization that comes back is as large as the one that was there.", "P = N α × 0.38 P. Divide both sides by P: 1 = 0.38 N α.", "N α = 1 / 0.38 = 2.63."],
-      sense: "In a row the neighbors help more than in the round hole, so less than 3 is enough.",
+      solution: ["The order keeps itself going if the polarization that comes back is as large as the one that was there.", "P = N α × 0.38 P. Divide both sides by P: 1 = 0.38 N α.", "N α = 1 / 0.38 = 2.63."],
+      sense: "In a row the neighbors help more than in the round hole, so N α doesn't even have to reach 3.",
     },
   },
 };

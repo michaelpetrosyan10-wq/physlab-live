@@ -301,7 +301,7 @@ function lay(scene: Scene, s: number, problems: Set<string>) {
           return [[-w / 2, -h / 2 - 8], [-w / 2 - 16, -h / 2 - 8], ...(w < 40 ? [[w / 2 + 6, 0]] : [])].map(([dx, dy]) => ({ at: [x + dx, y + dy] as V, way: SIDES.below })).concat(side);
         }
         if (!piece.side || piece.side === "in" || side.some(({ way }) => dot(way, SIDES[piece.side as "above"]) > 0.35)) return side;
-        // An upright line with its name above has it beyond its end.
+        // A vertical line with its name above has it beyond its end.
         const [first, last] = [sub(line[0], line[1]), sub(line.at(-1)!, line.at(-2)!)];
         return [{ at: beside(line.at(-1)!, last, w, h, 5), way: last }, { at: beside(line[0], first, w, h, 5), way: first }];
       });

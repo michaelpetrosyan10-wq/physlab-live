@@ -84,7 +84,7 @@ const onTable = (more: Part[]): Sketch & { kind: "free" } => ({
 });
 const IN_AND_OUT: Sketch = {
   kind: "pair", names: ["On the way in", "On the way out"],
-  alt: "Two pictures of the same two lines, a distance d apart on a level table. On the way in the light comes down from the upper left, at the angle θ in from the upright. A dotted line from the left one, square to the rays, cuts off the extra path to the right one: d sin θ in. On the way out the light leaves to the upper right, at the larger angle θ out. Now the left one has the extra path, d sin θ out.",
+  alt: "Two pictures of the same two lines, a distance d apart on a level table. On the way in the light comes down from the upper left, at the angle θ in from the upright. A dotted line from the left one, at right angles to the rays, cuts off the extra path to the right one: d sin θ in. On the way out the light leaves to the upper right, at the larger angle θ out. Now the left one has the extra path, d sin θ out.",
   left: onTable([
     { arrow: [go(2.3, 115), "A"], tone: "blue", weight: "thin", name: "ways" }, { arrow: [go(2.3, 115, [2, 0]), "B"], tone: "blue", weight: "thin", name: "ways" },
     { line: "A sin", ...SQUARE, name: "extra" }, { angle: "A sin B", tone: "purple", name: "extra" }, { line: "sin B", tone: "orange", weight: "thick", name: "extra" }, { text: "d sin θ_in", at: [2.85, 1.12], tone: "orange", name: "extra" },
@@ -175,8 +175,8 @@ const LEANING: Sketch = {
 
 /** The arrows of five strips, and how far each reaches along the arrow of the middle. */
 const FIVE_ARROWS: Sketch = {
-  kind: "free", shows: "Five equal arrows that start at one point, turned against the arrow of the middle, which points to the right. Dotted lines drop from their tips to the level line",
-  alt: "Five equal arrows from one point. They are turned by 18, 54, 90, 126 and 162 degrees from a level line to the right. Dotted lines drop from their tips to this line. The first two reach 0.95 and 0.59 to the right, the third reaches 0, and the last two reach 0.59 and 0.95 to the left.",
+  kind: "free", shows: "Five equal arrows that start at one point, turned against the arrow of the middle, which points to the right. Dotted lines drop from their tips to the horizontal line",
+  alt: "Five equal arrows from one point. They are turned by 18, 54, 90, 126 and 162 degrees from a horizontal line to the right. Dotted lines drop from their tips to this line. The first two reach 0.95 and 0.59 to the right, the third reaches 0, and the last two reach 0.59 and 0.95 to the left.",
   parts: [
     { arrow: [[-1.25, 0], [1.35, 0]], tone: "quiet", weight: "thin", name: "middle" },
     ...[18, 54, 90, 126, 162].flatMap((angle, i): Part[] => {
@@ -274,7 +274,7 @@ const FLIP: Sketch = {
 const FAR = Math.hypot(4, 2);
 const ONE_STRIP: Sketch = {
   kind: "free", shows: "Strips of light on the left, one above the other, and a wall on the right. One strip stands straight across from a spot on the wall, another a height h above it",
-  alt: "Strips on the left, one above the other, and a wall on the right, a distance b away. A level line of the length b goes from one strip to a spot on the wall. A slanted line goes to the same spot from a strip that is higher by h. It is longer than b, and the extra piece at its upper end is marked. The two lines and h make a right-angled triangle.",
+  alt: "Strips on the left, one above the other, and a wall on the right, a distance b away. A horizontal line of the length b goes from one strip to a spot on the wall. A slanted line goes to the same spot from a strip that is higher by h. It is longer than b, and the extra piece at its upper end is marked. The two lines and h make a right-angled triangle.",
   points: { O: [0, 0], H: [0, 2], P: [4, 0], E: [4 - 16 / FAR, 8 / FAR] },
   parts: [
     { ground: [[4, -0.5], [4, 2.7]] }, ...upTo(12).map((i): Part => ({ line: [[0, 0.25 * i - 0.32], [0, 0.25 * i - 0.18]], tone: "blue", weight: "thick", name: "strips" })),
@@ -350,7 +350,7 @@ const OLD_NEWS: Sketch = {
 /** Crests of one charge and of a sheet. */
 const FLAT: Sketch = {
   kind: "pair", names: ["One charge", "A large sheet"],
-  alt: "Two pictures side by side. On the left the crests around one charge are bows that grow and get thinner on their way to the right. On the right the crests of a large upright sheet are straight upright lines. They are all equally long and equally thick.",
+  alt: "Two pictures side by side. On the left the crests around one charge are bows that grow and get thinner on their way to the right. On the right the crests of a large upright sheet are straight vertical lines. They are all equally long and equally thick.",
   left: { kind: "free", shows: "Bows of crests around one charge that get thinner on their way out", parts: [
     { dot: [0, 0], tone: "orange", size: 1.6, name: "charge" }, ...([["thick", 1], ["normal", 2], ["thin", 3], ["thin", 4]] as const).map(([weight, r]): Part => ({ arc: [0, 0], r, from: -38, to: 38, tone: "blue", weight, name: "crests" })), { arrow: [[1.3, -3.1], [3.6, -3.1]], weight: "thin", name: "way" },
   ] },

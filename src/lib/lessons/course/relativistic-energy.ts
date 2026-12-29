@@ -406,10 +406,10 @@ export const LESSON: Lesson = {
       "Photons, the particles of light, are like that. When a photon loses energy it doesn't slow down. It gets redder, because color is how light shows its energy: a blue photon has more, and a red one has less.",
     ], sketch: { after: 3,
       kind: "pair", names: ["With mass", "Without mass"],
-      left: { kind: "free", shows: "The triangle of energies of a thing with mass. The bottom side is m c², the upright side p c, and the long side E", points: { A: [0, 0], B: [1.7, 0], C: [1.7, 3] }, parts: [
+      left: { kind: "free", shows: "The triangle of energies of a thing with mass. The bottom side is m c², the vertical side p c, and the long side E", points: { A: [0, 0], B: [1.7, 0], C: [1.7, 3] }, parts: [
         { line: "A B C", closed: true, fill: true, weight: "none", tone: "blue", name: "triangle" }, { line: "A B", tone: "purple", weight: "thick", label: "m c²", side: "below" }, { line: "B C", tone: "blue", weight: "thick", label: "p c", side: "right" }, { line: "A C", tone: "orange", weight: "thick", label: "E", side: "left" }, { angle: "A B C" },
       ] },
-      right: { kind: "free", shows: "Without mass there is no bottom side. E and p c are one and the same upright line", parts: [
+      right: { kind: "free", shows: "Without mass there is no bottom side. E and p c are one and the same vertical line", parts: [
         { line: [[0, 0], [0, 3]], tone: "blue", weight: "thick", label: "p c", side: "right" }, { line: [[-0.09, 0], [-0.09, 3]], tone: "orange", weight: "thick", label: "E", side: "left" },
       ] },
     } },

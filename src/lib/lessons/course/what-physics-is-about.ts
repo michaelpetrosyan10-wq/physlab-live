@@ -240,7 +240,7 @@ export const LESSON: Lesson = {
       "Nobody has found an end to the family in either direction. The field around the wires in your wall shakes only 60 times a second (50 in many countries), so one of its waves would be 5,000 km long, farther than from New York to Los Angeles. At the other end, gamma rays from space have been caught with frequencies above 10²⁹.",
     ], sketch: {
       after: 1, kind: "free", shows: "The family of waves, one above the other", parts: FREQUENCIES,
-      alt: "An upright line of frequencies, ten times as many shakes a second with each step up. From the bottom: AM radio at 10 to the 6, FM radio at 10 to the 8, radar at 10 to the 10, a warm wall at 3 times 10 to the 13, then a narrow band for the light we see, X-rays at 10 to the 18, gamma rays at 10 to the 20.",
+      alt: "A vertical line of frequencies, ten times as many shakes a second with each step up. From the bottom: AM radio at 10 to the 6, FM radio at 10 to the 8, radar at 10 to the 10, a warm wall at 3 times 10 to the 13, then a narrow band for the light we see, X-rays at 10 to the 18, gamma rays at 10 to the 20.",
     } },
     { kind: "number", question: "A wireless router shakes its field 2.4 billion times a second (2.4 × 10⁹). With a speed of 3 × 10⁸ m/s, how long is one wave, in centimeters?", answer: 12.5, unit: "cm", hint: "Divide the speed by the frequency to get meters. Do 3 ÷ 2.4 first, and then the powers of ten. Multiply by 100 to get centimeters.", why: "3 ÷ 2.4 = 1.25, and 10⁸ ÷ 10⁹ = 0.1, so the wave is 0.125 m long. That's 12.5 cm, a bit more than the width of your hand." },
     { kind: "read", title: "Space bends, and small things follow other rules", body: [

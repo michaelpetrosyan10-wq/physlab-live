@@ -237,7 +237,7 @@ export const LESSON: Lesson = {
       "Here A is the area of the shape, and X is the distance of its center of mass from the axis. In one full turn the center goes around a circle of radius X, the orange one in the drawing, and that circle is 2π X long.",
       "We can test it on the flag. If it's w wide and h high, its area is w h. Its center is halfway out, at w/2, so it travels 2π × w/2 = π w, and the rule gives w h × π w = π w² h. That's right, because the flag sweeps out a can with radius w and height h.",
     ], sketch: {
-      kind: "free", after: 1, shows: "A flat rectangle with one side on an upright axis, like a stiff flag on a pole. As it swings once around, its middle moves around a level circle", view: { turn: 20, lift: 24 },
+      kind: "free", after: 1, shows: "A flat rectangle with one side on a vertical axis, like a stiff flag on a pole. As it swings once around, its middle moves around a level circle", view: { turn: 20, lift: 24 },
       points: { M: [1.35, 0, 1.1] },
       parts: [
         { circle: [0, 0, 0.3], r: 2.7, around: [0, 0, 1], dash: true, tone: "quiet", name: "solid" }, { circle: [0, 0, 1.9], r: 2.7, around: [0, 0, 1], dash: true, tone: "quiet", name: "solid" },
@@ -269,7 +269,7 @@ export const LESSON: Lesson = {
         { line: [[3.042, -1.5], [3.242, -1.5], [3.242, -1.28], [3.042, -1.28]], closed: true, fill: true, tone: "orange", name: "stick" },
         { span: [[-3.142, -1.7], [3.142, -1.7]], label: "2π x", side: "below", tone: "blue", name: "stick" },
       ],
-      alt: "A thin ring around an upright axis, swept out by a small patch a at the distance x from the axis. Below it the same ring is cut open and bent straight. It is now a stick with the end face a and the length 2π x.",
+      alt: "A thin ring around a vertical axis, swept out by a small patch a at the distance x from the axis. Below it the same ring is cut open and bent straight. It is now a stick with the end face a and the length 2π x.",
     }, lines: [
       { do: "a × 2π x", why: "A small patch of area a, at a distance x from the axis, sweeps out a thin ring. Cut that ring open and straighten it, and you have a thin stick with an end of area a and a length of 2π x, the distance around the circle. (The outside of the ring is a little longer than that and the inside a little shorter, but for a small patch it evens out.)", point: ["patch", "x", "ring", "stick"] },
       { do: "2π × (a₁ x₁ + a₂ x₂ + …)", why: "Add up the rings from all the patches. The 2π is in every term, so it goes in front.", point: ["x"] },
@@ -279,7 +279,7 @@ export const LESSON: Lesson = {
     { kind: "number", question: "Slice through a doughnut and you see a circle of dough with area 12 cm². The middle of that circle is 5 cm from the middle of the hole. What is the volume of the doughnut?", answer: 377, unit: "cm³", hint: "Multiply the area by the distance the center of the circle travels, which is 2π × 5.", why: "The center travels 2π × 5 = 31.4 cm, and 12 × 31.4 = 377 cm³. A doughnut would be an awkward thing to add up slice by slice, and we never had to." },
     { kind: "work", title: "Backward: the center of a half disc", body: [
       "The rule gets even more useful when you run it backward. If you already know the volume, it tells you where the center of mass is.",
-      "Take a half disc of radius R and swing it around its straight edge, the upright line in the drawing. It sweeps out a ball. We know the volume of a ball and the area of a half disc, so the rule has to tell us how far the center is from the straight edge.",
+      "Take a half disc of radius R and swing it around its straight edge, the vertical line in the drawing. It sweeps out a ball. We know the volume of a ball and the area of a half disc, so the rule has to tell us how far the center is from the straight edge.",
     ], sketch: {
       kind: "free", shows: "A half disc with its straight edge upright. Around it the dotted circle of the ball that it sweeps out when it swings around this edge", after: 2, points: { O: [0, 0], M: [0.424, 0] },
       parts: [
@@ -306,7 +306,7 @@ export const LESSON: Lesson = {
       { do: "X = 2R/π", why: "Divide by 2π. That comes to about 0.64 R." },
     ], end: "So the center of the wire is farther out than the center of the half disc, 0.64 R compared to 0.42 R. The disc has plenty of material near the straight line, while the wire has only its two ends there. And notice that this center is in empty air, where there isn't any wire at all." },
     { kind: "work", title: "Going deeper: the trick checks our triangle", body: [
-      "We can also use the rule to check what we found for triangles. Take a right triangle with an upright side H and a base D, and swing it around the upright side. It sweeps out a cone. How far is the triangle's center of mass from that side?",
+      "We can also use the rule to check what we found for triangles. Take a right triangle with a vertical side H and a base D, and swing it around the vertical side. It sweeps out a cone. How far is the triangle's center of mass from that side?",
     ], lines: [
       { do: "volume = π D² H/3", why: "A cone has a third of the volume of the cylinder that just fits around it, π D² H. That third comes from our rule for slices: counting from the tip down, the round slices grow as y², and y² adds up to y³/3." },
       { do: "area = D H/2", why: "The triangle is half of a rectangle with sides D and H." },
@@ -412,11 +412,11 @@ export const LESSON: Lesson = {
       { do: "I = ½ M R²", why: "Multiply by the mass, and there's the ½." },
     ] },
     { kind: "read", title: "A plan for the ball", body: [
-      "The ball takes more work, because there are two distances to keep apart. The one that counts is r, the distance from the axis, and that's not the same as the distance from the center. In the drawing, r is the short level line and s is the longer gold one. A bit at the very top of the ball is far from the center, and yet it's right on the axis, so its r is zero.",
+      "The ball takes more work, because there are two distances to keep apart. The one that counts is r, the distance from the axis, and that's not the same as the distance from the center. In the drawing, r is the short horizontal line and s is the longer gold one. A bit at the very top of the ball is far from the center, and yet it's right on the axis, so its r is zero.",
       "We'll do it in two steps. First we find the average of s², which is easier, because a ball is made of thin shells, like an onion, and everything in one shell is at the same distance s from the center. Then we figure out how much of s² has to do with the axis.",
     ], sketch: {
       kind: "free",
-      shows: "A ball with an upright axis through its center, and a bit of the ball up on the right. A level line leads from the axis to the bit, and a longer slanted line from the center",
+      shows: "A ball with a vertical axis through its center, and a bit of the ball up on the right. A horizontal line leads from the axis to the bit, and a longer slanted line from the center",
       points: { O: [0, 0], bit: [1.478, 1.891], foot: [0, 1.891] },
       parts: [
         { circle: "O", r: 3, fill: true, tone: "blue", name: "ball" }, { circle: "O", r: 2.4, dash: true, tone: "quiet", name: "shell" }, { line: [[0, -3.6], [0, 3.6]], tone: "ink", name: "axis" },
@@ -449,7 +449,7 @@ export const LESSON: Lesson = {
       { do: "s² = x² + y² + z²", why: "This is Pythagoras in space. On the level floor the distance squared is x² + y², and going up by z, at right angles to the floor, adds z² in the same way.", point: ["s", "x", "y", "z"] },
       { do: "average of x² = average of y² = average of z²", why: "A ball looks the same from every direction, so none of the three can be larger than the others.", point: ["x", "y", "z"] },
       { do: "each average = (3/5) R² / 3 = R²/5", why: "Together the three make (3/5) R², so each of them gets a third of that." },
-      { do: "r² = x² + y²", why: "How high up a bit is makes no difference to its distance from an upright axis, so z² drops out.", ask: "Which of the three has nothing to do with the distance from an upright line?", point: ["+r", "x", "y"] },
+      { do: "r² = x² + y²", why: "How high up a bit is makes no difference to its distance from a vertical axis, so z² drops out.", ask: "Which of the three has nothing to do with the distance from a vertical line?", point: ["+r", "x", "y"] },
       { do: "average of r² = R²/5 + R²/5 = (2/5) R²", why: "So we keep two of the three equal parts.", point: ["r", "x", "y"] },
       { do: "I = (2/5) M R²", why: "Multiply by the mass, and there's the 2/5." },
     ] },
@@ -472,7 +472,7 @@ export const LESSON: Lesson = {
       "Look straight down the axis, so that you see it as a dot, and draw a line from that dot to the center of mass and on beyond it. The distance to the center is d. Now pick any bit of mass m. It's x beyond the center along the line, and y off to the side.",
     ], sketch: {
       kind: "free",
-      shows: "A body seen along the axis, which stands outside of it as a dot. A level line leads from the axis to the center of mass and on. A bit of the body lies beyond the center and above this line",
+      shows: "A body seen along the axis, which stands outside of it as a dot. A horizontal line leads from the axis to the center of mass and on. A bit of the body lies beyond the center and above this line",
       points: { A: [0, 0], C: [4, 0], F: [5.4, 0], B: [5.4, 1.3] },
       parts: [
         { circle: "C", r: [2.7, 2], turn: 25, fill: true, tone: "blue", name: "body" }, { line: ["F", [7.1, 0]], dash: true, tone: "quiet" },
@@ -517,7 +517,7 @@ export const LESSON: Lesson = {
       "These three moments of inertia are connected: the upright one is the sum of the two flat ones. So if you know two of them, you get the third for free, and if the two flat ones are equal, knowing one is enough.",
     ], sketch: {
       kind: "free",
-      shows: "A flat plate on a table with two lines on it that cross at right angles, x and y, and an upright line through the crossing. A bent arrow around each of the three lines shows how the plate can turn",
+      shows: "A flat plate on a table with two lines on it that cross at right angles, x and y, and a vertical line through the crossing. A bent arrow around each of the three lines shows how the plate can turn",
       view: { turn: 28, lift: 30 },
       parts: [
         { line: [[-2.1, -1.3, 0], [2.1, -1.3, 0], [2.1, 1.3, 0], [-2.1, 1.3, 0]], closed: true, fill: true, tone: "quiet", name: "plate" }, { line: [[-2.8, 0, 0], [3.3, 0, 0]], tone: "blue", name: "x" },
@@ -540,11 +540,11 @@ export const LESSON: Lesson = {
         { line: "X B", tone: "blue", weight: "thick", label: "y", side: "right", name: "y" }, { dot: "B", tone: "ink", size: 1.7, name: "bit" },
       ],
     }, lines: [
-      { do: "r² = x² + y²", why: "Pythagoras gives us the distance r of the bit from the crossing, and that's also its distance from the upright axis.", point: ["r", "x", "y"] },
+      { do: "r² = x² + y²", why: "Pythagoras gives us the distance r of the bit from the crossing, and that's also its distance from the vertical axis.", point: ["r", "x", "y"] },
       { do: "m r² = m x² + m y²", why: "Multiply by m, and you have what this bit adds to the upright I." },
       { do: "m y² belongs to the line x", why: "This is easy to get backward. To reach the bit from the line x, you have to go a distance y, so for the line x it's y that counts.", ask: "How far is the bit at (x, y) from the line x?", point: ["y", "line x", "bit"] },
       { do: "m x² belongs to the line y", why: "In the same way, the bit is a distance x from the line y.", point: ["x", "line y", "bit"] },
-      { do: "the upright I is the sum of the two flat ones", why: "Now add up all the bits. What each one gives to the upright axis is what it gives to the line x plus what it gives to the line y, so the totals add up in the same way." },
+      { do: "the upright I is the sum of the two flat ones", why: "Now add up all the bits. What each one gives to the vertical axis is what it gives to the line x plus what it gives to the line y, so the totals add up in the same way." },
     ] },
     { kind: "read", title: "Coins and plates", body: [
       "Try it on a coin. When it turns like a wheel, its moment of inertia is ½ M R², like that of any solid disc. But if you stand it on edge and flick it so that it spins, it's turning around a line across its face. All such lines are alike, and two of them have to add up to ½ M R², so each one gets half of that, ¼ M R².",
@@ -571,7 +571,7 @@ export const LESSON: Lesson = {
       { do: "on its edge: ¼ M (a² + R²)", why: "This works just as it did for the coin. The lines across the face are all alike, so each one gets half." },
     ], end: "It's worth testing this at both extremes. With no hole, a = 0, we get the full disc, ½ M R². With a hole almost as large as the disc, a = R, we get a thin ring, M R²." },
     { kind: "read", title: "Does thickness matter?", body: [
-      "What if the thing isn't flat? For the upright axis, nothing changes. Stack up identical plates and each one turns just like the one below it, so their moments of inertia add up, and so do their masses. That's why a brick still has M (a² + b²)/12, and a solid cylinder, which is a stack of coins, still has ½ M R².",
+      "What if the thing isn't flat? For the vertical axis, nothing changes. Stack up identical plates and each one turns just like the one below it, so their moments of inertia add up, and so do their masses. That's why a brick still has M (a² + b²)/12, and a solid cylinder, which is a stack of coins, still has ½ M R².",
       "But adding up the two flat axes works only for flat things. It relied on each bit being exactly y away from the line x. In a tall stack, many of the bits are also far above or below that line, which puts them farther away and makes the stack harder to flip over.",
     ] },
     { kind: "number", question: "A thin hoop has a mass of 2 kg and a radius of 0.5 m. You spin it like a coin on a table, about a line straight across its middle. What is its moment of inertia?", answer: 0.25, unit: "kg·m²", hint: "Start with M R², for turning like a wheel. Two lines across the hoop share it equally.", why: "Turning like a wheel, the hoop has 2 × 0.5² = 0.5, and half of that is 0.25. Much of the hoop is now close to the axis, so it's easier to spin this way." },
