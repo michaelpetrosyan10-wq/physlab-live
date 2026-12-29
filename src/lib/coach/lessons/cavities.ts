@@ -1427,7 +1427,7 @@ export const coach: LessonCoach = {
   ideas: [realParts, roundAndRound, canNote, stillCircuit, whereFields, ringing, otherPatterns, halfWaves],
   questions: {
     // A coil of 10 millionths of a henry has 4 million-millionths of a farad between its turns.
-    "189xtrd": {
+    "1sp6p34": {
       idea: "real-parts", level: 2,
       typed: [
         { value: 1e3 / 6.3246, why: "That is ω, 158 million radians a second. A whole swing has 6.283 radians, so divide once more.", mistake: "swings-radians", work: ["1 ÷ (6.32 × 10⁻⁹) = 1.58 × 10⁸, or 158 million"] },
@@ -1439,13 +1439,13 @@ export const coach: LessonCoach = {
       sense: "Below 25 MHz this is a coil. FM stations are at 100 MHz. For them it is a capacitor, whatever is printed on it.",
     },
     // At 100 MHz the field at the edge of these plates is about 1% weaker than in the center. At 200 MHz?
-    eqytx1: {
+    "17gaixj": {
       idea: "round-and-round", level: 1, options: [{ mistake: "grows-evenly", work: ["Twice the frequency, twice the effect: 2 × 1% = 2%"] }, null, { mistake: "forgot-the-wave" }],
       solution: ["At twice the frequency E changes twice as fast. So it makes twice as much B.", "This B also changes twice as fast. So it takes away twice as much from E, for each bit of B.", "Two times two is four: the share goes with ω². So it is about 4%."],
       sense: "In the formula it is the square in ω² r²/(4c²). At twice the distance from the center the share would also be four times as large.",
     },
     // At some frequency the edge of the plates has x = ω r/c = 0.4.
-    "1g5yu39": {
+    "1y16vh": {
       idea: "round-and-round", level: 1,
       typed: [
         { value: 16, why: "You squared x and left out the 4. It comes from two sums, and each of them brings a 2 below the line.", mistake: "stopped-early", work: ["0.4² = 0.16, or 16%"] },
@@ -1463,7 +1463,7 @@ export const coach: LessonCoach = {
       sense: "It is like holding a jump rope at a point that stands still anyway. Hold it anywhere else, and the swing is broken.",
     },
     // A can has a radius of 5 cm. What is the frequency of its lowest upright swing, in GHz?
-    mve707: {
+    "1k2mum4": {
       idea: "can-note", level: 1,
       typed: [
         { value: 1.15, why: "You put in the way across, 10 cm. The rule counts from the middle to the wall, and that is 5 cm.", mistake: "neighbor-number", work: ["11.5 ÷ 10 = 1.15 GHz"] },
@@ -1481,7 +1481,7 @@ export const coach: LessonCoach = {
       sense: "Stack two equal cans on top of each other and take out the metal between them. Both rang in the same rhythm, and the tall can still does.",
     },
     // You want to start the upright swing in a can with a small loop of wire. Where do you put it?
-    "1wgtlbb": {
+    kjhbnf: {
       idea: "where-the-fields-are", level: 2, options: [{ mistake: "fields-swapped" }, { mistake: "lines-slide-past" }, null],
       solution: ["A loop works with the magnetic field: its lines have to pass through it.", "In the upright swing these lines are flat circles around the axis. In the middle there are none, and toward the wall they are strong. So the loop belongs near the wall.", "A loop that lies flat is only touched by the flat circles along its edge. Standing upright, with its flat side facing along the circles, it lets them through."],
       sense: "With a straight wire it would be the other way around: in the middle, and upright along the electric field.",
@@ -1499,7 +1499,7 @@ export const coach: LessonCoach = {
       sense: "Less than a millionth of a second, and yet it has swung to and fro 2,390 times.",
     },
     // The lowest upright mode of a flat can is at 2 GHz. Where is the one with a ring of opposite field around the middle?
-    "14kqxma": {
+    kekvep: {
       idea: "other-patterns", level: 1,
       typed: [
         { value: 4, why: "You doubled the first note, as on a string. A can is round, and its zeros are at 2.405 and 5.520. The second is more than twice as far out.", mistake: "whole-multiples", work: ["2 × 2 = 4 GHz"] },
@@ -1529,13 +1529,13 @@ export const coach: LessonCoach = {
       sense: "It is the same with a drum or a flute: all notes go down by an octave together, and the sound keeps its character.",
     },
     // Why do microwave ovens have a turning plate?
-    "8t49qt": {
+    "11j65o1": {
       idea: "half-waves", level: 1, options: [{ mistake: "stream-not-pattern" }, null, { mistake: "stream-not-pattern" }],
       solution: ["The metal walls throw the waves back again and again, so they run in all directions at once.", "Waves that run to and fro add up to a standing pattern. In it there are places where the field swings strongly, and others where it hardly swings at all.", "The pattern stays where it is. So the food has to move through it."],
       sense: "Without the plate one half of a pizza can be hot and the other half cold, only a few centimeters away.",
     },
     // Melted spots in an oven are roughly half a wavelength apart. At 2.45 GHz the waves are 12.2 cm.
-    "1wxtxij": {
+    vweujp: {
       idea: "half-waves", level: 1,
       typed: [
         { value: 12.2, why: "That is the whole wave. Crest and trough both make heat, so there are two spots in each wave.", mistake: "half-or-whole" },

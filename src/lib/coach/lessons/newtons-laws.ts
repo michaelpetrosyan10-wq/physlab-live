@@ -1073,7 +1073,7 @@ export const coach: LessonCoach = {
       sense: "The parts 6 and 8 give 10 again: 36 + 64 = 100.",
     },
     // Take G M = 1 again. A planet starts at its nearest point, r = 1, at a speed of 1.1.
-    dc0uok: {
+    "1o4fovy": {
       idea: "orbit-shape", level: 3,
       typed: [
         { value: 1.1, why: "The far end does not move out evenly with the speed. A tenth more speed does much more than that.", mistake: "grows-evenly", work: ["1.1 times the speed, 1.1 times the distance"] },
@@ -1096,7 +1096,7 @@ export const coach: LessonCoach = {
       sense: "A planet on a circle at 9 Earth distances, a little closer than Saturn, would take just as long. Saturn needs 29 years.",
     },
     // Look at the piece from the other planet, −G m (x − u) / d³.
-    "16sdgbs": {
+    "1tacuwk": {
       idea: "share-of-a-pull", level: 3, options: [{ mistake: "sign-in-front", work: ["There is a minus in front, and minus means to the left."] }, null, { mistake: "one-part-only" }],
       solution: ["Put in small numbers. Say we are at x = 2 and the other planet is at u = 5.", "Then x − u = −3, and the minus sign in front makes it +3.", "Plus along x means to the right, and that is where the other planet is.", "Put it at u = 1 instead, and the sign turns around by itself. The piece always pulls toward the other planet."],
       sense: "Gravity never pushes away. If a formula says so, one sign has been misread.",

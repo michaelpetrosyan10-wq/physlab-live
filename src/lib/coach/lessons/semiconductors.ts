@@ -1837,7 +1837,7 @@ export const coach: LessonCoach = {
   lesson: "semiconductors", mistakes, ideas: [fullOrFree, lightGap, steadyProduct, donorHydrogen, hall, junctionHill, diode, transistor],
   questions: {
     // There is no lack of electrons in diamond. Why does it not conduct?
-    "1h6okn4": {
+    "11yg9mc": {
       idea: "full-or-free", level: 1, options: [{ mistake: "looks-at-electrons" }, null, { mistake: "looks-at-electrons" }],
       solution: ["In any crystal the electrons run through the whole of it as waves. So “stuck” is not the answer, for diamond either.", "Now count. Each wave holds two electrons, and in diamond the outer electrons fill the lower bands exactly, to the last place.", "In a full band as many run left as right, and their currents cancel. A push cannot change that, for every place is taken.", "The next free place lies 5.5 eV higher. Heat at room temperature brings about 0.026 eV, so hardly any electron ever gets there."],
       sense: "Copper has only one loose electron for each atom, fewer than diamond, and it conducts splendidly. Its band is half full. So it is the free places that count.",
@@ -1903,7 +1903,7 @@ export const coach: LessonCoach = {
       sense: "A few thousandths of a volt: small, but any cheap voltmeter shows it. A sensor with fewer carriers would give more.",
     },
     // In a strip, the edge to which the carriers are pushed becomes negative. What do you know?
-    jqz607: {
+    "1dxb3vo": {
       idea: "hall", level: 1, options: [{ mistake: "lost-direction" }, { mistake: "one-part-only" }, null],
       solution: ["The field pushes the carriers to one edge, and there they gather.", "They bring their own charge along. If they are negative, the edge becomes negative.", "Plus charges would be pushed to the same edge, for they run the other way and have the other sign. But they would make it positive.", "Here it is negative, so the current is mostly carried by electrons."],
       sense: "It is one of the few experiments that can tell the two apart. A lamp glows in the same way with either.",

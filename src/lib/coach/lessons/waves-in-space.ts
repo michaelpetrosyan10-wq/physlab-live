@@ -1482,7 +1482,7 @@ export const coach: LessonCoach = {
       sense: "Follow a zero in the graph while time runs. It travels at c like everything else in the wave.",
     },
     // An aerial shakes charges at 150 MHz.
-    "1w9mnih": {
+    "9evutw": {
       idea: "sliding-shape", level: 1,
       typed: [
         { value: 0.5, why: "The fraction is upside down. With more crests in each second they must lie closer together. If you divide by 300, a higher frequency puts them farther apart.", mistake: "upside-down", work: ["150 / 300 = 0.5"] },
@@ -1511,7 +1511,7 @@ export const coach: LessonCoach = {
       sense: "With the wind it is similar. The cyclist and the person on the bench disagree about it, and both are right.",
     },
     // Close to a transmitter, at 100 m, the wave has a field of 0.6 V/m.
-    "1gztb6a": {
+    "xfc38g": {
       idea: "round-waves", level: 1,
       typed: [
         { value: 547.7, why: "You let the field fall with the square of the distance. That is the rule for the energy on a square meter. The field itself falls as 1/r.", mistake: "field-or-energy", work: ["0.6 / 0.02 = 30, and √30 = 5.48", "5.48 × 100 = 548 m"] },

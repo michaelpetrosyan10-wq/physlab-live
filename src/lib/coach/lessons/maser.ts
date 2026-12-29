@@ -1520,7 +1520,7 @@ export const coach: LessonCoach = {
   ideas: [heatFill, fieldLevels, sorting, flipTime, inStep, tuning, power, lightJumps],
   questions: {
     // Out of 1,000 molecules, how many more are in the lower state?
-    ipjliz: {
+    "61pv4i": {
       idea: "heat-fill", level: 1,
       solution: [
         "Compare the gap with the heat: 0.0001 eV against 0.026 eV. The gap is much smaller, so the short rule holds.",
@@ -1565,7 +1565,7 @@ export const coach: LessonCoach = {
       options: [{ mistake: "neutral-no-push", work: ["Plus and minus are equal, so the field has nothing to push at."] }, { mistake: "energy-is-push", work: ["They are not pushed apart, so their energies must be equal."] }, null],
     },
     // How strong must the field be to bring a molecule surely down in 0.0002 seconds?
-    "12k050i": {
+    "1ouorqu": {
       idea: "flip-time", level: 1,
       solution: [
         "Surely down for the first time means that the angle με T/2ħ is 90°, or π/2. That gives ε = πħ/(μT).",

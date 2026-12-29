@@ -1705,7 +1705,7 @@ export const coach: LessonCoach = {
   ideas: [overlap, devices, pickStates, lawOfChange, noLeak, flipping, gapRhythm, definite],
   questions: {
     // An atom has C₁ = 0.6 and C₂ = 0.8. What is the chance to find it in the state χ?
-    "7pxr5w": {
+    "1ygih58": {
       idea: "overlap", level: 1,
       solution: [
         "There are two ways from the atom's state to χ, one through state 1 and one through state 2.",
@@ -1722,7 +1722,7 @@ export const coach: LessonCoach = {
       ],
     },
     // Through two devices in a row. What is the chance, in percent, that it comes out in state 1?
-    "2jkxif": {
+    ev5z4n: {
       idea: "devices", level: 2,
       solution: [
         "It starts in 1 and must end in 1. In the middle it can be in 1 or in 2, so there are two ways.",
@@ -1740,7 +1740,7 @@ export const coach: LessonCoach = {
       ],
     },
     // Someone says: you must first list the states of all the quarks.
-    "1ekm055": {
+    "1gxicqp": {
       idea: "pick-states", level: 1,
       solution: [
         "Ask what can change in this question: only the side on which the nitrogen sits.",
@@ -1776,7 +1776,7 @@ export const coach: LessonCoach = {
       options: [{ mistake: "swapped", work: ["The link is the same both ways: 2 + 3i."] }, { mistake: "arrows-balanced", work: ["What one gains the other loses: −(2 + 3i)."] }, null],
     },
     // The chance to find the nitrogen below when A t/ħ is 0.5.
-    "2l2dtg": {
+    "3z955t": {
       idea: "flipping", level: 1,
       solution: [
         "The chance to have gone over is sin²(A t/ħ), and the angle is given: 0.5 radians. That is 28.6°.",
@@ -1792,7 +1792,7 @@ export const coach: LessonCoach = {
       ],
     },
     // Ammonia goes over and back 24 billion times a second. When is it surely below for the first time?
-    r7x91x: {
+    "1uyh5ml": {
       idea: "gap-rhythm", level: 1,
       solution: [
         "24 billion rounds fit into one second. So one round, over and back, takes 1 ÷ 24 billionths of a second.",
@@ -1832,7 +1832,7 @@ export const coach: LessonCoach = {
       options: [null, { mistake: "always-flips", work: ["Ammonia flips from top to bottom, so it depends on the time."] }, { mistake: "hidden-side", work: ["Half and half means halfway between top and bottom."] }],
     },
     // Start on top and wait until A t/ħ is 45°. Is this the added mixture?
-    "1i4adey": {
+    "1xkt14i": {
       idea: "definite-energy", level: 2,
       solution: [
         "From C₁ = 1 the law gives cos x and i sin x. At 45° that is 0.71 and 0.71 i.",

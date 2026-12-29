@@ -1762,7 +1762,7 @@ export const coach: LessonCoach = {
       sense: "The speed fits: 1 to 100 m/s. That is far too slow for a wire, and far too fast for something that has to drift through a thin tube.",
     },
     // A change goes downhill in energy but is very slow. You add the right enzyme.
-    zsuij4: {
+    "1cn8c1f": {
       idea: "lower-the-hill", level: 1, options: [null, { mistake: "speed-for-amount" }, { mistake: "enzyme-as-fuel" }],
       solution: ["Draw it: a start, a hill, and an end that lies lower.", "The energy that comes out is the difference between start and end. The enzyme changes neither, so this stays the same.", "The hill decides how often a molecule gets a knock that is hard enough to carry it over.", "The enzyme lowers the hill. So the change goes faster, and nothing else is altered."],
       sense: "The enzyme comes out of every round as it went in. What gives nothing away cannot be a source of energy.",
@@ -1797,7 +1797,7 @@ export const coach: LessonCoach = {
       sense: "It is about the weight of a small mountain lake every second. The Sun has 2 × 10³⁰ kg, so in 10 billion years it loses less than a thousandth in this way.",
     },
     // The coasts of Africa and South America fit together like torn paper.
-    ene5rq: {
+    "1mmvvg9": {
       idea: "so-much-for-each", level: 2,
       typed: [
         { value: 2000, why: "You divided kilometers by centimeters. One of them has to be changed before the two can meet.", mistake: "lost-unit", work: ["5,000 ÷ 2.5 = 2,000"] },

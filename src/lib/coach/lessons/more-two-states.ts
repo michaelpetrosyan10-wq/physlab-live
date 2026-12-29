@@ -1300,7 +1300,7 @@ export const coach: LessonCoach = {
   lesson: "more-two-states", mistakes, ideas: [littleTables, orderMatters, levelsAndShares, onePhoton, circularLight, strangeMesons, ringsAndRows],
   questions: {
     // Some two-state system has H₁₁ = 7, H₂₂ = 3 and no links.
-    "15ankkg": {
+    "1h1dz3i": {
       idea: "little-tables", level: 1, options: [{ mistake: "one-part-only", work: ["The 7 went to σz and the 3 to σx.", "The table 1 was left out."] }, { mistake: "half-the-gap", work: ["7 + 3 = 10", "7 − 3 = 4"] }, null],
       solution: ["There are no links, so σx and σy are not needed. Only 1 and σz have numbers on the diagonal.", "1 has the same sign at both places, so it carries the average: (7 + 3)/2 = 5.", "σz has 1 and −1, so it carries half the difference: (7 − 3)/2 = 2.", "Check: 5 + 2 = 7 and 5 − 2 = 3."],
       sense: "Shift the whole system by 5, and all that is left is a spin in a field that points along z.",
@@ -1324,7 +1324,7 @@ export const coach: LessonCoach = {
       sense: "11 lies above the 9 and 1 lies below the 3. The link has pushed them apart, and their sum is still 12.",
     },
     // The same atom sits in its upper state, with E = 11. What is the chance to find it in state 1?
-    "9usj2p": {
+    ll5fon: {
       idea: "levels-and-shares", level: 2,
       typed: [
         { value: 66.7, why: "You shared out by the amplitudes, 1 to 0.5. The chances are their squares, 1 to 0.25.", mistake: "not-squared", work: ["1/(1 + 0.5) = 0.667"] },
@@ -1367,13 +1367,13 @@ export const coach: LessonCoach = {
       sense: "Take the slanted filter away, and nothing gets through at all. It does not only stop photons, it also turns the others.",
     },
     // An R photon meets an ordinary upright filter.
-    "1izx2oq": {
+    "1eh9hub": {
       idea: "circular-light", level: 1, options: [{ mistake: "circle-as-line" }, null, { mistake: "circle-as-line" }],
       solution: ["R = (x + i y)/√2. So the amplitude for upright has the size 1/√2, and the chance is ½.", "Turn the filter by any angle. For the filter this is the same as turning the light the other way.", "But a turned R is again an R, only times a hand of length 1. So the chance stays ½."],
       sense: "What comes out is no longer circular. It shakes along the filter, and a second filter could stop it completely.",
     },
     // Light that shakes along a line is swallowed by a black disk. How much angular momentum does each photon bring?
-    "1c8ng3q": {
+    "1lrk14r": {
       idea: "circular-light", level: 2, options: [{ mistake: "average-is-answer" }, null, { mistake: "average-is-answer" }],
       solution: ["For its turning along the flight a photon has only two answers: +ħ in the state R and −ħ in the state L.", "Light along a line is x = (R + L)/√2. The amplitudes are 1/√2 each.", "So each photon brings +ħ or −ħ, with the chance ½ for each.", "The average is zero, but no photon ever brings zero."],
       sense: "It is the slanted photon at the filter once more: a whole answer every time, and only the average lies in between.",
@@ -1391,7 +1391,7 @@ export const coach: LessonCoach = {
       sense: "In the formula all terms with e are gone after a long time, and ¼ is left. A quarter of 1,000 is 250.",
     },
     // A slow beam of pure K never makes a Λ close to its source. Farther along, some do. Why?
-    "2pv0fk": {
+    "1e15wxy": {
       idea: "strange-mesons", level: 2, options: [null, { mistake: "must-be-hit" }, { mistake: "must-be-hit" }],
       solution: ["A Λ has S = −1, and a proton has S = 0. The strong force keeps the total, so only something with S = −1 can make a Λ. An anti-K can, and a K with S = +1 cannot.", "Near the source the beam is pure K, so there is no Λ.", "But K and anti-K are linked, since both can turn into two pions. A pure K is a mixture of a short-lived and a long-lived kind.", "As the short-lived part dies and the hands drift apart, an amplitude for anti-K appears. So farther along some of the mesons make a Λ."],
       sense: "It happens in empty space, just as ammonia turns over without anybody touching it.",

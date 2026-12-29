@@ -1264,7 +1264,7 @@ export const coach: LessonCoach = {
       sense: "The other 125 come out in +S and −S. And not one of the 125 in 0S was there before.",
     },
     // Between two sorters set to pass +S stands a tilted one, with all its beams open and rejoined.
-    r8gmfq: {
+    u5q3kz: {
       idea: "open-or-recorded", level: 1, options: [{ mistake: "add-chances" }, { mistake: "every-machine-changes" }, null],
       solution: ["All beams of the tilted machine are open, and they are joined again. Nothing holds the answer to which beam an atom took.", "So there is one end with three ways, and the amplitudes add. At 90° that is ¼ + ½ + ¼ = 1.", "The square of 1 is 1: all atoms arrive in +S and pass the last one."],
       sense: "It holds at every tilt. An open machine asks nothing, so it changes nothing.",
@@ -1294,7 +1294,7 @@ export const coach: LessonCoach = {
       sense: "Both lists pass the test: 0.36 + 0.64 = 1, and 0.25 + 0.25 + 0.5 = 1.",
     },
     // Now shut only the middle beam of T, at 90° again.
-    "1mf288g": {
+    "4p5uvx": {
       idea: "through-a-machine", level: 2,
       typed: [
         { value: 12.5, why: "You squared each way and then added. That is right only if something records the beam.", mistake: "add-chances", work: ["0.25² + 0.25² = 0.125"] },

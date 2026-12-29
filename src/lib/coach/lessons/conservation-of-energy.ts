@@ -1649,7 +1649,7 @@ export const coach: LessonCoach = {
       sense: "It does not tell how the change happens, or how quickly. But it can tell you at once that some changes are impossible.",
     },
     // A drawing of a wheel with sliding weights and magnets.
-    haj8g1: {
+    "1tu4mc1": {
       idea: "no-free-work", level: 1, options: [{ mistake: "clever-machine" }, { mistake: "forgot-rubbing" }, null],
       solution: ["Draw a box around the wheel. Nothing goes in: no fuel, no wire, no wind.", "After each turn all weights and magnets are back in their places. What they gave on the way down they took again on the way up.", "The lamp takes energy out all the time, and rubbing takes a little too.", "So the spin has to pay for everything, and it runs down. The wheel stops."],
       sense: "You need not find the mistake in the drawing. The law works without looking inside.",
@@ -1702,7 +1702,7 @@ export const coach: LessonCoach = {
       sense: "The fall takes 1 second, and gravity adds 10 m/s in each second. That gives the same number in another way.",
     },
     // You throw a ball straight up. When it has climbed to half its greatest height...
-    "1dqg934": {
+    "1eoo3hl": {
       idea: "height-into-speed", level: 2, options: [null, { mistake: "forgot-square" }, { mistake: "mass-matters" }],
       solution: ["At the start all the energy is movement. At the greatest height all of it is height.", "At half the height, half of the energy is in the height. So the other half is still in the movement.", "The energy of movement goes with v². If v² is half of what it was, v is √½ = 0.71 of what it was.", "So the ball still has about 70% of its speed."],
       sense: "The ball loses only 30% of its speed on the first half of the way and the other 70% on the second half. Up there it is slow, so gravity has more time to work on it.",
@@ -1714,7 +1714,7 @@ export const coach: LessonCoach = {
       sense: "Hit a squash ball hard for a few minutes and feel it. It gets quite warm.",
     },
     // How much energy is in 1 gram of matter at rest?
-    "1mri5hh": {
+    "1jxsj6h": {
       idea: "one-price-each", level: 1,
       typed: [
         { value: 90000, why: "You put in 1 for the gram. The formula wants kilograms, and 1 gram is 0.001 kg.", mistake: "lost-unit", work: ["1 × 9 × 10¹⁶ = 9 × 10¹⁶ J", "9 × 10¹⁶ J = 90,000 TJ"] },
@@ -1732,7 +1732,7 @@ export const coach: LessonCoach = {
       sense: "That is just why nobody had noticed it for so long. A particle without charge leaves no track.",
     },
     // A battery lamp is left on overnight in a closed room.
-    "1404ff2": {
+    "57xcvy": {
       idea: "spread-out", level: 1, options: [null, { mistake: "used-up" }, { mistake: "energy-is-stuff" }],
       solution: ["The room is closed, so no energy has left it. The total is the same as in the evening.", "The battery gave its chemical energy to the lamp. The lamp made light and heat, and the light warmed the walls.", "So now it is all a little warmth, spread over the walls and the air.", "To light the lamp it would have to be gathered in one place again, and that does not happen by itself."],
       sense: "The room is warmer than before by a tiny part of a degree. That is where to look for it.",

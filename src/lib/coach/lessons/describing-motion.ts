@@ -1316,7 +1316,7 @@ export const coach: LessonCoach = {
       sense: "Check it with numbers: 1.02 × 1.02 × 1.02 = 1.0612. That is 6%, and the small rest comes from the corners.",
     },
     // Thin air drags on a low satellite, and its orbit shrinks by 0.2% each day.
-    "18ljvsc": {
+    "1v6q0og": {
       idea: "shares", level: 3,
       typed: [
         { value: 0.2, why: "You let the time shrink in step with the size. The power 3/2 stands between them.", mistake: "in-step", work: ["0.2%, the same"] },
@@ -1386,7 +1386,7 @@ export const coach: LessonCoach = {
       sense: "The one that flies off covers a longer path, and it is faster along that path. The two just make up for each other.",
     },
     // A ball leaves a cliff at 15 m/s, exactly sideways.
-    "12ht9at": {
+    "8bcjre": {
       idea: "two-motions", level: 2,
       typed: [
         { value: 35, why: "You added the two speeds. They stand at a right angle, so they do not add up plainly.", mistake: "arrows-as-numbers", work: ["15 + 20 = 35 m/s"] },

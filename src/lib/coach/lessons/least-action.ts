@@ -1557,8 +1557,8 @@ export const coach: LessonCoach = {
       solution: ["Newton's law asks: here is the force, how does the speed change in the next moment?", "The principle asks: here are both ends, which path between them has the flat score?", "One bends the path at a single moment and gets m a = −(slope of V) there. So the two always give the same motion.", "Any potential energy will do. So it is not about balls."],
       sense: "It is like \"never turn\" and \"take the shortest way\". Both make you walk a straight line.",
     },
-    // A small block of ice slides without rubbing in a long, straight gutter that lies level.
-    vqs70h: {
+    // A small block of ice slides without friction along a straight, level gutter.
+    "5rhdeo": {
       idea: "symmetry-keeps", level: 2, options: [{ mistake: "momentum-in-one-piece" }, null, { mistake: "momentum-in-one-piece" }],
       solution: ["Ask for each direction whether V notices a small shift of the whole motion.", "Along the gutter: it is the same all along, and it is level. No energy changes, so the momentum along the gutter stays.", "Across it: the block would be higher or lower on the side. V notices, so this part does not stay. It turns around again and again.", "A delay: the gutter does not change with time. So the energy stays."],
       sense: "Seen from above, the block weaves from side to side and moves on along the gutter at a perfectly even speed.",

@@ -1130,7 +1130,7 @@ export const coach: LessonCoach = {
       sense: "It feels right on a playground. You give the push while the child is flying past you, and not when the swing hangs still at its highest point.",
     },
     // γ is 0.05 of ω₀. How many times bigger at resonance?
-    "15orik": {
+    "13dkovw": {
       idea: "sharpness", level: 1,
       typed: [
         { value: 0.05, why: "That is γ/ω₀. Turned around it is Q: little drag must give a large swing.", mistake: "wrong-way", work: ["γ/ω₀ = 0.05"] },

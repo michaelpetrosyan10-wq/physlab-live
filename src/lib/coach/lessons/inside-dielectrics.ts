@@ -1812,7 +1812,7 @@ export const coach: LessonCoach = {
       sense: "A microwave oven flips the field even faster. So it warms ice poorly and water well.",
     },
     // Three small holes are cut, in thought, in the same polarized block.
-    z0r4k7: {
+    "1yrkziv": {
       idea: "field-in-a-hole", level: 1, options: [null, { mistake: "wrong-hole", work: ["The field in the slot is E, with nothing added."] }, { mistake: "wrong-hole", work: ["The round hole has E + P/(3 ε₀)."] }],
       solution: ["In each hole the field is E plus what the charge on its walls adds.", "Slot along the field: only its tiny far ends carry charge. It adds nothing.", "Slit across the field: two wide walls close together, like a capacitor. It adds the whole P/ε₀.", "Round hole: between the two, a third of P/ε₀. So the slit has the strongest field."],
       sense: "All three have at least the field E. A hole never makes it weaker.",
@@ -1847,13 +1847,13 @@ export const coach: LessonCoach = {
       sense: "15,000 × 10 and 5,000 × 30 are both 150,000. This product stays the same.",
     },
     // Just above its critical temperature barium titanate answers a tiny field with a huge polarization. Why?
-    "1xz7s48": {
+    zuw1gc: {
       idea: "order-by-itself", level: 2, options: [null, { mistake: "heat-loosens" }, { mistake: "familiar-cause" }],
       solution: ["When one atom is polarized, its field polarizes the neighbors, and theirs works back on it. What comes back is N α / 3 of what went out.", "In barium titanate N α is just below 3, so almost all of it comes back, again and again.", "The rounds add up to 1 / (1 − N α / 3), and that is a huge number when N α / 3 is nearly 1.", "One step cooler N α reaches 3. Then the order keeps itself up without any field."],
       sense: "If the heat were the reason, κ would go on growing with the temperature. It falls.",
     },
     // Suppose each atom feels only its own row, and there is no outside field. Then P = N α × 0.38 P.
-    "1oshr12": {
+    "1w9hdk3": {
       idea: "order-by-itself", level: 1,
       typed: [
         { value: 3, why: "3 belongs to the round hole, where the neighbors give back a third. A row gives back more, 0.38.", mistake: "wrong-hole", work: ["1 / (1/3) = 3"] },

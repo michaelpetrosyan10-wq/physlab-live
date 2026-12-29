@@ -1634,7 +1634,7 @@ export const coach: LessonCoach = {
       sense: "Set the wavelength to 1 in the graph “Find the right angle”: the first strong beam stands at 30°.",
     },
     // Neutrons of all speeds from a reactor enter a long block of graphite.
-    "1b5rhkl": {
+    "vxv5k3": {
       idea: "crystal-layers", level: 3, options: [null, { mistake: "little-balls" }, { mistake: "lost-on-the-way" }],
       solution: ["Neutrons are waves with λ = h/p. Fast ones have short waves, slow ones long waves.", "The block is a heap of tiny crystals, tilted every way. If there is any angle that fits 2 d sin θ = λ, some crystal has it, and the neutron is thrown aside.", "But sin θ is at most 1, so waves longer than 2 d = 2 × 0.335 = 0.67 nm fit nowhere.", "These long waves belong to the slowest neutrons, below about 590 m/s. They go straight through, and all the others are lost at the sides."],
       sense: "It works like a sieve. A sieve does not make the grains smaller. It only keeps back the ones that do not fit.",
@@ -1646,7 +1646,7 @@ export const coach: LessonCoach = {
       sense: "Try it in the graph: at half the size the total energy has gone up from −13.6 eV to about 0.",
     },
     // A hydrogen atom on the third step falls to the second and sends out red light of 1.9 eV.
-    "19pog6r": {
+    "1cjq7l6": {
       idea: "energy-steps", level: 2,
       typed: [
         { value: 8.3, why: "You took one from the other. But both jumps go down, one after the other, so their energies add up.", mistake: "step-for-jump", work: ["10.2 − 1.9 = 8.3 eV"] },
@@ -1664,7 +1664,7 @@ export const coach: LessonCoach = {
       sense: "The electron torn free from the atom is not held any more. It can have any energy, and then the light can have any color, as in the glow of a hot wire.",
     },
     // An atom stays on an upper step for about 10⁻⁸ seconds. How blurred is its energy?
-    "1s19yay": {
+    "hvn24o": {
       idea: "blurred-steps", level: 1,
       typed: [
         { value: 41.4, why: "You used h instead of ħ, and that makes it 6.28 times too large. For a state that fades away, take ħ.", mistake: "h-or-hbar", work: ["4.14 × 10⁻¹⁵ / 10⁻⁸ = 41.4 × 10⁻⁸ eV"] },

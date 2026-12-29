@@ -1558,7 +1558,7 @@ export const coach: LessonCoach = {
       sense: "At 2 m it would be 22.5 units. The field falls quickly at first and then more and more slowly.",
     },
     // A plus bead sits exactly halfway between two fixed plus charges. What happens if you nudge it?
-    zftyqj: {
+    kj8hke: {
       idea: "no-trap", level: 2, options: [{ mistake: "one-direction" }, null, { mistake: "balanced-is-steady" }],
       solution: ["Exactly in the middle the two pushes are equally strong and opposite, so they cancel.", "Nudge it toward one of the charges. That one pushes harder now, so the bead is pushed back.", "Nudge it to the side. Both charges now push it a little outward, and nothing pushes it back. So it flies off.", "It has to be so: the spot is empty, and the field that comes in along the line must go out to the sides."],
       sense: "On a rod through both charges it does stay, since the rod takes care of the sides.",

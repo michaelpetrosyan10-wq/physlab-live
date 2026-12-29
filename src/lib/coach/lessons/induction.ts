@@ -1533,13 +1533,13 @@ export const coach: LessonCoach = {
   lesson: "induction", mistakes, ideas,
   questions: {
     // The contacts of a simple motor get stuck, so that the current is never turned around.
-    "1l5q94m": {
+    "1bn68af": {
       idea: "motor", level: 1, options: [{ mistake: "keeps-its-way", work: ["The current still flows, so the push goes on around, only less well."] }, null, { mistake: "one-part-only", work: ["The switch is broken, so the motor is dead."] }],
       solution: ["A loop with a current is a small magnet. The field turns it until its axis lies along the field.", "So at first it does turn: it gets its first push as always.", "It swings past the lined-up place. There the twist changes its sense and pulls it back, because nobody has turned the current around.", "It swings to and fro a few times, and the rubbing brings it to rest, lined up with the field."],
       sense: "A compass needle that you nudge does just the same.",
     },
     // Water in a pipe 10 cm across, 0.02 tesla, 3 millivolts. How fast does it flow?
-    "14vyh3e": {
+    "139r9nc": {
       idea: "moving-wire", level: 2,
       typed: [
         { value: 1500, why: "The 3 millivolts went in as 3 volts. A millivolt is a thousandth of a volt.", mistake: "units-slipped", work: ["3 / (0.02 × 0.1) = 1,500"] },

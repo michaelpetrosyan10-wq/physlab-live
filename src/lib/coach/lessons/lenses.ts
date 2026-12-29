@@ -1245,7 +1245,7 @@ export const coach: LessonCoach = {
   lesson: "lenses", mistakes, ideas,
   questions: {
     // Light goes 1 m to a lens. It could go straight to the middle, or slant to a point 20 mm above the middle.
-    "1ejj2r": {
+    "1dq5lqa": {
       idea: "extra-way", level: 1,
       typed: [
         { value: 0.4, why: "The 2 is missing below. s² − d² is (s − d) × (s + d), and s + d is about 2 d.", mistake: "one-part-only", work: ["20² / 1,000 = 0.4 mm"] },
@@ -1358,7 +1358,7 @@ export const coach: LessonCoach = {
       sense: "Closer than the 10 cm that the front alone would give, because both faces pull the light together.",
     },
     // Your eye is a small telescope. A car has two lamps 1.5 m apart.
-    "13m8l9h": {
+    "4a332m": {
       idea: "limit-of-sharpness", level: 2,
       typed: [
         { value: 7500, why: "That is the distance in meters. The question asks for kilometers.", mistake: "units-mixed", work: ["1.5 / 0.0002 = 7,500 m"] },

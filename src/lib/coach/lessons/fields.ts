@@ -1532,7 +1532,7 @@ export const coach: LessonCoach = {
   lesson: "fields", mistakes, ideas,
   questions: {
     // Heat flows through a block at 200 joules a second for each square meter. A tilted surface of 3 square meters, 60°.
-    "1j5t3a0": {
+    "bsz5ae": {
       idea: "straight-through", level: 2,
       typed: [
         { value: 600, why: "That goes through if the surface stands straight across the flow. At a slant it catches less.", mistake: "whole-arrow", work: ["200 × 3 = 600 J/s"] },

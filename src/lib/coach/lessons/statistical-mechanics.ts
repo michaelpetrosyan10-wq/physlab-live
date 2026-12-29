@@ -1517,7 +1517,7 @@ export const coach: LessonCoach = {
       sense: "On real mountains it is colder. That comes from wind and rising air, and not from the climbing of single molecules.",
     },
     // In still air at 285 K, nitrogen halves about every 6 km. In how many km does helium halve?
-    "1ciwd51": {
+    pojkxg: {
       idea: "same-share", level: 2,
       typed: [
         { value: 0.857, why: "You divided by 7. But the lighter gas pays less for each meter, so it must reach higher, not stay lower.", mistake: "upside-down", work: ["6 / 7 = 0.86 km"] },
@@ -1577,7 +1577,7 @@ export const coach: LessonCoach = {
       sense: "It lies between 1.67 for single atoms and 1.29 for pairs that also shake. And it is what one measures in air.",
     },
     // In nitrogen each atom is 14 times as heavy as in hydrogen, and the two are 1.5 times as far apart.
-    xpgstv: {
+    wzj4bw: {
       idea: "lump-against-kt", level: 2,
       typed: [
         { value: 21, why: "The distance counts with its square, because I = ½ m d².", mistake: "lost-square", work: ["14 × 1.5 = 21"] },

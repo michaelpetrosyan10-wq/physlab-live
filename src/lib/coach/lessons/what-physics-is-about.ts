@@ -1344,7 +1344,7 @@ export const coach: LessonCoach = {
       sense: "Upset the balance a little, as with a rubbed comb, and things begin to jump.",
     },
     // Suppose the nucleus were as big as a football, 22 cm across.
-    "1wievso": {
+    "1jxiecn": {
       idea: "scale-model", level: 1,
       typed: [
         { value: 2200000, why: "That is the size in centimeters. The question asks for kilometers.", mistake: "stopped-early", work: ["22 × 100,000 = 2,200,000 cm"] },

@@ -1273,7 +1273,7 @@ export const coach: LessonCoach = {
       sense: "It is measured in electronvolts. A layer of atoms would be measured in nanometers.",
     },
     // From one atom to the next, the hand of a wave makes three quarters of a turn forward.
-    "1rohbnt": {
+    "il4q38": {
       idea: "waves", level: 1, options: [{ mistake: "whole-turns", work: ["270° one way, 270° the other way"] }, { mistake: "whole-turns" }, null],
       solution: ["Three quarters of a turn are 270°.", "A full turn of 360° cannot be seen at the atoms, for there is nothing in between that could watch it.", "270° − 360° = −90°. So at every atom the hand points as if it had turned a quarter backward each time.", "Lay it out, beginning with a hand that points up: up, right, down, left, for both of them."],
       sense: "Four atoms make a full turn, so this wave is four atoms long, and it runs to the left.",
@@ -1291,7 +1291,7 @@ export const coach: LessonCoach = {
       sense: "Less than 1, so it is easier to push than in empty space. With 1 eV the link is large, and the electron passes easily from atom to atom.",
     },
     // An electron sits right at the top of the band, at kb = π, and stands still.
-    "16kownn": {
+    "76r8sb": {
       idea: "push", level: 2, options: [{ mistake: "always-forward" }, null, { mistake: "still-means-stays" }],
       solution: ["The push goes on, so k grows. From exactly half a turn, kb gets a little larger, say 190° instead of 180°.", "190° forward is the same as 170° backward, for a full turn cannot be seen.", "A hand that turns backward belongs to a wave that runs to the left. So the electron sets off to the left.", "The slope says the same: just past the top the energy curve falls."],
       sense: "Pushed to the right and moving off to the left: that is what a thing with a negative mass would do.",
@@ -1315,7 +1315,7 @@ export const coach: LessonCoach = {
       sense: "At the end it can come out as a photon of light, or set off some chemistry. In a leaf that is where sugar begins.",
     },
     // In a row the electron has kb = π/2, so sin kb = 1. It meets a foreign atom with F = A.
-    "1r3xjac": {
+    "v36db0": {
       idea: "odd-atom", level: 1,
       typed: [
         { value: 80, why: "That is the share that goes on. The question asks for what comes back.", mistake: "stopped-early", work: ["4 / (1 + 4) = 0.8"] },

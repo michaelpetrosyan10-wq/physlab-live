@@ -1238,7 +1238,7 @@ export const coach: LessonCoach = {
       sense: "The question does not tell how thick the wire is, and one does not have to know. A thinner wire has a stronger B at its skin and less skin.",
     },
     // A mirror sail 100 m by 100 m faces the Sun, 1,360 watts on each square meter.
-    "1s82z7s": {
+    "qjy2b9": {
       idea: "light-push", level: 2,
       typed: [
         { value: 0.0453, why: "That is the push of the light that arrives. This sail throws it back, and that gives the same push once more.", mistake: "forgot-the-way-back", work: ["13,600,000 / 300,000,000 = 0.0453 N"] },
@@ -1268,7 +1268,7 @@ export const coach: LessonCoach = {
       sense: "The circles use up nothing: as much flows into every place as out of it. So they can go on for ever without warming anything.",
     },
     // Two moving charges pushed on each other with forces that were not equal and opposite. How is momentum saved?
-    "13ll1bo": {
+    "1b6i03f": {
       idea: "partner", level: 2, options: [{ mistake: "only-the-things" }, null, { mistake: "only-the-things" }],
       solution: ["If the two pushes do not match, the momentum of the two charges together changes.", "The total cannot change, so somebody else must take up the difference.", "Around the charges there is a field with the momentum ε₀ E × B in each cubic meter. As they move, it changes.", "Added up over all space, this change makes up for the difference exactly."],
       sense: "Exactly, and not only roughly. A law that failed by a tiny bit each time would let closed boxes drift away by themselves.",

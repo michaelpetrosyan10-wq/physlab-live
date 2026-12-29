@@ -1926,7 +1926,7 @@ export const coach: LessonCoach = {
       sense: "In a whole atom protons and electrons are equally many, so the neutrons decide alone. Helium-3 has one, an odd number.",
     },
     // Take three particles that do not care about each other.
-    xgvlpm: {
+    rlsvwd: {
       idea: "crowd", level: 1,
       typed: [
         { value: 3, why: "Three particles do not make it three times as likely. Count the ways to share them out over three places: 3 × 2 × 1.", mistake: "grows-evenly", work: ["3 × 1 = 3"] },
@@ -1956,13 +1956,13 @@ export const coach: LessonCoach = {
       sense: "The photon is cheap here, less than a quarter of kT. So there are several, even in the cold.",
     },
     // At 1 degree above absolute zero, helium-4 flows without friction and helium-3 does not.
-    "13hpxxm": {
+    fp0iap: {
       idea: "odd-or-even", level: 2, options: [null, { mistake: "chemistry-decides" }, { mistake: "chemistry-decides" }],
       solution: ["Count the fermions in a whole atom. Helium-4: 2 protons, 2 neutrons, 2 electrons, which is 6. Helium-3: 2 + 1 + 2 = 5.", "Six is even, so helium-4 is a boson. A large crowd of its atoms can share one state, and that is what lets it flow without friction.", "Five is odd, so helium-3 is a fermion. No two of its atoms are ever in the same state, and there is no crowd.", "Only far colder, at a few thousandths of a degree, do its atoms join in pairs. A pair holds ten fermions, an even number, and then helium-3 flows freely too."],
       sense: "Weight cannot be the reason. A lighter atom has a longer wave, and that would make it easier to share a state, not harder.",
     },
     // Think of a liquid of bosons that do not push on each other at all.
-    "11ktu7u": {
+    kzma7o: {
       idea: "no-rubbing", level: 2, options: [{ mistake: "crowd-is-enough" }, null, { mistake: "side-story" }],
       solution: ["Friction means that the stone stirs something up and pays for it with energy and momentum. When it gives away the momentum p, it loses the energy V p.", "In this liquid the cheapest thing is a single atom. It costs ε = p²/(2m), so the stone needs the speed ε/p = p/(2m).", "For a gentle kick p is small, and then this speed is as small as you like.", "So there is always an atom that even a slow stone can knock out, and it is slowed down. The crowd alone does not protect it."],
       sense: "In real helium the atoms push each other. A nudge becomes sound, with ε/p = 238 m/s for every size of kick, and a slow stone cannot pay that.",

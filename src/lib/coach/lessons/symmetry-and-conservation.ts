@@ -1491,7 +1491,7 @@ export const coach: LessonCoach = {
   lesson: "symmetry-and-conservation", mistakes, ideas: [orderTest, numberStays, turningArrow, whichLaw, lightSpin, lineCount, lambdaAngles, twoPieces],
   questions: {
     // Replace the right proton by a helium nucleus, which pulls twice as strongly.
-    "10kn7nd": {
+    cqnt9c: {
       idea: "order-test", level: 2, options: [{ mistake: "one-part-only" }, null, { mistake: "law-not-setup" }],
       solution: [
         "We move only the electron from left to right. The two nuclei stay where they are.",
@@ -1542,7 +1542,7 @@ export const coach: LessonCoach = {
       sense: "Take the Earth along and shift both, and the symmetry is there again. The Earth gets just as much momentum upward.",
     },
     // A laser beam of 1 watt with a wavelength of 600 nm is R light, and a black disk swallows it.
-    fphzwz: {
+    "1ka5kak": {
       idea: "light-spin", level: 1,
       typed: [
         { value: 0.3185, why: "1 / 3.14 is 0.3185, but the powers of ten are not right yet. 0.3185 × 10⁻¹⁵ is 3.185 × 10⁻¹⁶.", mistake: "lost-factor", work: ["1 / 3.14 = 0.3185"] },
@@ -1587,7 +1587,7 @@ export const coach: LessonCoach = {
       sense: "The short form gives the same: ½ (1 + 0.75 × cos 60°) = ½ × 1.375 = 0.6875. It is more than the 0.5 of an even spread, as it should be on the preferred side.",
     },
     // Put a mirror flat on the floor under the Λ.
-    d404aa: {
+    "121lgjp": {
       idea: "lambda-angles", level: 2, options: [{ mistake: "average-for-each" }, null, { mistake: "mirror-flips-all" }],
       solution: [
         "In a floor mirror a turning about the upright line looks the same, so the spin arrow stays up.",

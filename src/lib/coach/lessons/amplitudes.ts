@@ -1404,7 +1404,7 @@ export const coach: LessonCoach = {
       sense: "Each step can only make it less likely. A product of two arrows shorter than 1 is shorter than both. A sum would be longer.",
     },
     // A wall with 2 holes, then a wall with 3 holes, then a screen.
-    "1w1h8tk": {
+    "nb5t8t": {
       idea: "steps-and-ways", level: 1,
       typed: [
         { value: 5, why: "You added the holes. But after each of the 2 holes any of the 3 can follow, so it is 2 times 3.", mistake: "plus-for-times", work: ["2 + 3 = 5"] },

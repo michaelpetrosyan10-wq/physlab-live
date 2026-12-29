@@ -1644,7 +1644,7 @@ export const coach: LessonCoach = {
       sense: "With a wall 5 m from the middle, a turn in 60 seconds gives v² / r = 0.055 m/s². That is about 1/180 of your usual weight, little, but easy to measure.",
     },
     // In 1972 the space probe Pioneer 10 left with a metal plate.
-    e2kpkq: {
+    "1rkwaxw": {
       idea: "size-ruler", level: 1,
       typed: [
         { value: 21.1, why: "That is one wave. The number beside the woman says that there are 8 of them.", mistake: "stopped-early", work: ["1 wave = 21.1 cm"] },
@@ -1703,7 +1703,7 @@ export const coach: LessonCoach = {
       sense: "Nothing is wrong with a particle that has several ways to break up. The trouble was only the sign.",
     },
     // Half lined up, the count along the arrow is 0.7, and against it 1.3.
-    o8tsfw: {
+    arw03b: {
       idea: "how-lopsided", level: 1,
       typed: [
         { value: 0.538, why: "You divided the other way around. More electrons fly against the arrow, so the number must be above 1.", mistake: "wrong-base", work: ["0.7 / 1.3 = 0.538"] },
@@ -1727,7 +1727,7 @@ export const coach: LessonCoach = {
       sense: "It is the same with any other place of the mirror. One swap makes it fail, two make it work again.",
     },
     // A proton has a mass of 938.27 units and a neutron 939.57 units.
-    "9e4n3m": {
+    b8wian: {
       idea: "how-lopsided", level: 1,
       typed: [
         { value: 1.3, why: "That is the difference in units. A percentage compares it with the whole mass.", mistake: "stopped-early", work: ["939.57 − 938.27 = 1.30"] },

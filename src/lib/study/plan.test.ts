@@ -23,7 +23,7 @@ describe("a lesson's plan", () => {
   });
   it("tells which lesson is meant by the last one, when the main road went past it", () => {
     expect(plan("induction").roadGap).toMatchObject({ slug: "vector-potential", says: "the last lesson" });
-    expect(plan("crystal-electrons").roadGap).toMatchObject({ slug: "more-two-states", says: "two lessons ago" });
+    expect(plan("hydrogen-atom").roadGap).toMatchObject({ slug: "angular-momentum", says: "the last lesson" });
     expect(plan("momentum").roadGap).toBeNull();
     for (const { slug } of LESSONS) expect(onMainRoad(plan(slug).roadGap?.slug ?? "none")).toBe(false);
   });

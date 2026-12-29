@@ -1894,7 +1894,7 @@ export const coach: LessonCoach = {
       sense: "It seems next to nothing. But the starter itself has only 9.6 ÷ 150 = 0.064 Ω, so the inside takes about a quarter of the voltage.",
     },
     // For those who went deeper: a box has three wires, with 30 Ω between each two of them.
-    "1rf10mq": {
+    "5m6dby": {
       idea: "three-wires", level: 2,
       typed: [
         { value: 20, why: "20 Ω is what you measure between two wires. In the T that is two arms in a row, so halve it.", mistake: "stopped-early", work: ["30 × 60 ÷ 90 = 20 Ω"] },

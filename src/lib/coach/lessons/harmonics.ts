@@ -1453,7 +1453,7 @@ export const coach: LessonCoach = {
       sense: "Twice as strong means four times the energy, and 80 is indeed four times 20.",
     },
     // One string plays 200 Hz. Another should play 300 Hz but gives 301 Hz.
-    "1aoejtp": {
+    "1thry1o": {
       idea: "shared-harmonics", level: 2,
       typed: [
         { value: 1, why: "That is how far the note itself is off. But it is its second harmonic that beats, and that is off twice as much.", mistake: "ground-tones-only", work: ["301 − 300 = 1"] },

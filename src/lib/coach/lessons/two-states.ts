@@ -1486,7 +1486,7 @@ export const coach: LessonCoach = {
       sense: "The rho is 5.54 times as heavy as the pion, so its reach is 5.54 times shorter: 1.41 ÷ 5.54 = 0.25.",
     },
     // Benzene gives only 208 kJ. How many kJ lower does it lie than its picture promises?
-    h1z187: {
+    "1ru5by8": {
       idea: "below-both", level: 2,
       typed: [
         { value: 360, why: "That is what the picture promises. How much of it is missing in the measurement?", mistake: "stopped-early", work: ["3 × 120 = 360"] },

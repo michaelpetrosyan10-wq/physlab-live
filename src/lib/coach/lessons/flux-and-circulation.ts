@@ -1244,7 +1244,7 @@ export const coach: LessonCoach = {
       sense: "A fast river sends more water in, and just as much more out.",
     },
     // Into a box flows 7 liters a second, and out flow 10.
-    "15izxia": {
+    "1h23w29": {
       idea: "in-and-out", level: 1,
       typed: [
         { value: 17, why: "You added the two. But what flows in only passes through, so it has to be taken away.", mistake: "lost-direction", work: ["10 + 7 = 17"] },
@@ -1302,7 +1302,7 @@ export const coach: LessonCoach = {
       sense: "In the equation: a straight line has no bend, so ∇²T is zero, and so is ∂T/∂t.",
     },
     // Water flows along y, v = (0, 3x, 0), a square from x = 1 m to x = 1.1 m.
-    fexzu4: {
+    "106hh6y": {
       idea: "around-a-loop", level: 2,
       typed: [
         { value: 0.33, why: "That is the right side only. Down the left side you walk against the water.", mistake: "one-side-only", work: ["3.3 × 0.1 = 0.33"] },
@@ -1326,7 +1326,7 @@ export const coach: LessonCoach = {
       sense: "Two ways and one result. That is the best check there is.",
     },
     // In that whirl you draw a small loop outside the core.
-    swc15y: {
+    "43u3qm": {
       idea: "edge-knows", level: 2, options: [{ mistake: "round-means-curl" }, { mistake: "round-means-curl" }, null],
       solution: ["By Stokes the circulation is the curl added up over the inside of the loop.", "All the curl of this whirl sits in the core, and the core is not inside this loop.", "So the sum is zero. On the near side the water is faster, on the far side the way is longer, and the two make up for each other exactly."],
       sense: "A tiny wheel there is carried around the whirl without turning on its own axle.",

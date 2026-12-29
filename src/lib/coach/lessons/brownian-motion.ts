@@ -1384,7 +1384,7 @@ export const coach: LessonCoach = {
       sense: "Cool the first amplifier, and the hiss gets weaker. A fault or a far station would not care.",
     },
     // A resistor hisses at 300 K. You want its voltage of noise to be half as large.
-    "1o5vvqz": {
+    s96zgq: {
       idea: "hiss", level: 2,
       typed: [
         { value: 150, why: "You let the voltage go with T. It is the square of the voltage that does: V² = 4 k T R Δf.", mistake: "lost-root", work: ["300 / 2 = 150 K"] },

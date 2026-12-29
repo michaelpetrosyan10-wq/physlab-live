@@ -1504,7 +1504,7 @@ export const coach: LessonCoach = {
       sense: "The wave tells where one is likely to land. It does not land itself.",
     },
     // Count the electrons on the whole screen, bright stripes and dark ones together.
-    "17qo3dx": {
+    "1hh98jp": {
       idea: "books-balance", level: 1, options: [{ mistake: "one-place-only", work: ["In the middle there are 2² = 4 times as many.", "So there are 4 times as many everywhere."] }, { mistake: "one-place-only", work: ["The dark stripes take away what the bright ones bring.", "So it stays as with one hole."] }, null],
       solution: ["Each hole lets through its own share, so two equal holes let through twice as many as one.", "At a single spot there may be four times as many, or none. The extra piece 2 a₁ a₂ cos δ is as often positive as negative.", "Over the whole screen it adds up to nothing. What is missing in the dark stripes lies in the bright ones.", "So the total is twice as many."],
       sense: "If there were four times as many in all, one could make electrons out of nothing by drilling a second hole.",
@@ -1527,8 +1527,8 @@ export const coach: LessonCoach = {
       solution: ["Compare for each machine the world after way 1 with the world after way 2.", "A: the atom is loose or it is in its place. That is a difference, so no stripes.", "B: the lamp at the source has blinked, whichever hole it was. No difference, so the arrows add, and there are stripes.", "C: a molecule near hole 1 was hit, or one near hole 2. That is a difference, so the stripes are lost for every electron that hits one."],
       sense: "None of the three asks whether a person is there. A mark counts only if it tells the ways apart.",
     },
-    // Suppose somebody builds a plate whose place and momentum are both known far better than Heisenberg allows.
-    "127bb9h": {
+    // Suppose somebody builds a plate whose position and momentum are both known far better than Heisenberg allows.
+    "1o85ldz": {
       idea: "the-bargain", level: 2, options: [null, { mistake: "big-is-exempt", work: ["Heisenberg's rule is about tiny things.", "A plate is large, so the rule says nothing about it."] }, { mistake: "better-tools", work: ["Better measurements always make a theory better.", "So the numbers for the electrons get more exact."] }],
       solution: ["An electron from the upper hole kicks the plate one way, one from the lower hole the other way. If the plate's momentum is known sharply enough, the kick gives the hole away.", "If its place is known sharply too, the holes do not wobble, and the stripes stay clear.", "Then one would have the hole and the stripes together. The rules for the electron say that this cannot be.", "So such a plate would show that quantum mechanics is wrong. The uncertainty principle must hold for plates as well."],
       sense: "In numbers: known well enough for the hole, the plate's place is uncertain by exactly one stripe.",

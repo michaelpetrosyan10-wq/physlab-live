@@ -995,8 +995,8 @@ export const PLOTS = {
   },
   array: {
     x: ["Direction, degrees", -90, 90], y: ["Strength, all in step = 1", 0, 1.05],
-    sliders: [["n", "Number of aerials", 2, 40, 1, 8, ""], ["l", "Delay from each to the next", -150, 150, 10, 0, "°"]],
-    curves: [["Row of aerials", "motion", (x, p) => slits(p.n, PI * sin((x * PI) / 180) - (p.l * PI) / 180)]],
+    sliders: [["n", "Number of antennas", 2, 40, 1, 8, ""], ["l", "Delay from each to the next", -150, 150, 10, 0, "°"]],
+    curves: [["Row of antennas", "motion", (x, p) => slits(p.n, PI * sin((x * PI) / 180) - (p.l * PI) / 180)]],
     readout: (p) => [["Beam points to", `${f((Math.asin(p.l / 180) * 180) / PI, 0)}°`], ["Length of the row", `${f((p.n - 1) / 2, 1)} wavelengths`]],
   },
   sodium: {
@@ -2420,7 +2420,7 @@ export const PLOTS = {
     x: ["Time, s (the pull lasts from 0 to 20)", -5, 60], y: ["Stretch, percent", 0, 15],
     sliders: [["e", "Springs at once", 0, 4, 0.5, 2, "%"], ["d", "Springs with a delay", 0, 4, 0.5, 3, "%"], ["f", "Flows each second", 0, 0.3, 0.02, 0.1, "%"]],
     curves: [["Soft plastic", "motion", puttyStretch]],
-    readout: (p) => [["When you let go", `${f(puttyStretch(20, p), 1)}%`], ["Left for ever", `${f(20 * p.f, 1)}%`]],
+    readout: (p) => [["When you let go", `${f(puttyStretch(20, p), 1)}%`], ["Left forever", `${f(20 * p.f, 1)}%`]],
   },
   bernoulli: {
     x: ["Width of the narrow part, share of the pipe", 0.4, 1], y: ["Pressure in the narrow part, kPa", 0, 105],

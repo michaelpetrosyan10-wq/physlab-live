@@ -1645,7 +1645,7 @@ export const coach: LessonCoach = {
       sense: "At 300 K and one atmosphere it climbs by 333 Pa. With a handle that slides freely it would climb by nothing.",
     },
     // In a certain liquid, held in a rigid bottle, the pressure climbs by 500,000 Pa for each degree.
-    tooyjx: {
+    z3bc5i: {
       idea: "heat-and-gauge", level: 1,
       typed: [
         { value: 1, why: "The temperature is missing. This would be the work won for one degree of difference, and the heat is T times as large.", mistake: "stopped-early", work: ["500,000 × 0.000002 = 1"] },

@@ -1628,7 +1628,7 @@ export const coach: LessonCoach = {
       sense: "London has no part in it. Its clock is only a good way to give one time to the whole Earth.",
     },
     // Air starts from the ground at 30 °C. It cools by 10 degrees in the first kilometer, then by 6 in each of the next 5.
-    "1sgdqb9": {
+    "1dh62ym": {
       idea: "rising-air", level: 2,
       typed: [
         { value: -15, why: "You let it cool by 10 degrees all the way. Once cloud forms, it loses only 6 in each kilometer.", mistake: "one-rate", work: ["30 − 10 × 6 = −30 °C", "−30 − (−15) = −15"] },

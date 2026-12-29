@@ -1854,7 +1854,7 @@ export const coach: LessonCoach = {
       sense: "It must be less than 10. The counting of the birthday flashes in the lesson gives 6 as well.",
     },
     // A ship passes us at 0.5 of light speed and fires a probe forward at 0.6.
-    "8wq398": {
+    "11wrctb": {
       idea: "adding-speeds", level: 1,
       typed: [
         { value: 1.1, why: "You added them plainly, and that is faster than light. The clocks and rulers on board are not ours.", mistake: "plain-adding", work: ["0.6 + 0.5 = 1.1"] },
@@ -1866,7 +1866,7 @@ export const coach: LessonCoach = {
       sense: "It is faster than the ship and faster than 0.6, and it stays below 1.",
     },
     // The ship flies at speed v, and the crew shines a light straight across it.
-    d5yz2x: {
+    iza1hz: {
       idea: "to-the-side", level: 2, options: [{ mistake: "one-time-for-all", work: ["Across still 1, as on board", "Along v, so √(1 + v²) in all, more than 1"] }, { mistake: "one-part-only", work: ["Across √(1 − v²), and nothing else"] }, null],
       solution: ["Split the motion of the light into two parts, as we see it.", "Along the flight it keeps up with the ship: v.", "Across, everything on board goes in slow motion for us: 1 × √(1 − v²).", "The two stand at a right angle, so square and add: v² + (1 − v²) = 1. The root of 1 is 1."],
       sense: "It has to come out so, for light has one speed for everybody. Only the direction is another one for us.",
@@ -1878,7 +1878,7 @@ export const coach: LessonCoach = {
       sense: "There was only 0.01% left to gain, so the speed could not have grown by more than that.",
     },
     // Two lumps, 1 kg each, meet head-on, each at 0.6 of light speed.
-    "146xbzw": {
+    "3mvsil": {
       idea: "heat-has-mass", level: 2,
       typed: [
         { value: 2, why: "You counted the clay. But their motion has become heat inside the lump, and heat has mass.", mistake: "mass-is-stuff", work: ["1 + 1 = 2 kg"] },
@@ -1909,7 +1909,7 @@ export const coach: LessonCoach = {
       sense: "A Sun that burned like coal would last only some thousands of years. With 0.7% of its hydrogen it can go on for billions.",
     },
     // A neutral kaon at rest has 498 MeV. It breaks into two pions of 140 MeV each.
-    "12rv9q6": {
+    v825vn: {
       idea: "one-line", level: 2,
       typed: [
         { value: 249, why: "That is all the energy of each pion. 140 of it are its own mass, and only the rest is motion.", mistake: "rest-energy", work: ["498 / 2 = 249 MeV"] },

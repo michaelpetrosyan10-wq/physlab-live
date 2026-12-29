@@ -1821,7 +1821,7 @@ export const coach: LessonCoach = {
   lesson: "angular-momentum", mistakes, ideas,
   questions: {
     // How many positions does a thing of spin 2 have?
-    f1to0u: {
+    "1com4vs": {
       idea: "adding-spins", level: 1,
       typed: [
         { value: 4, why: "4 is 2j, the number of steps from the top to the bottom. There is one place more than steps.", mistake: "j-is-a-count", work: ["2 × 2 = 4"] },
@@ -1838,7 +1838,7 @@ export const coach: LessonCoach = {
       sense: "Two photons can do it, because their +1 and −1 can cancel. That is much slower, and just what is seen in hydrogen.",
     },
     // An atom starts with m = +1. Straight up, 1,000 photons arrive in a counter in an hour.
-    "1qhww48": {
+    "1f6av4l": {
       idea: "light-pattern", level: 1,
       typed: [
         { value: 250, why: "cos² θ alone would leave nothing at the side. The 1 in 1 + cos² θ is there too: the shaking that you see from everywhere.", mistake: "one-way-only", work: ["1,000 × 0.25 = 250"] },
@@ -1857,7 +1857,7 @@ export const coach: LessonCoach = {
       sense: "A gas looks the same from all sides. If its light did not, you could read a direction off something that has none.",
     },
     // Light that shakes in the plane of the two flights is scattered by such atoms.
-    "1nz511g": {
+    "1wpbed8": {
       idea: "line-of-shaking", level: 1,
       typed: [
         { value: 50, why: "0.5 is the amplitude, the part of the shaking that you see. The photons are counted by its square.", mistake: "amplitude-not-chance", work: ["cos 60° = 0.5"] },
@@ -1870,7 +1870,7 @@ export const coach: LessonCoach = {
       sense: "At 90° you would look along the shaking and see nothing. At 60° a quarter is left.",
     },
     // Light from the Sun is an even mix. For those scattered by exactly 90° the light shakes along a straight line.
-    "10ai3us": {
+    "10kfqh3": {
       idea: "line-of-shaking", level: 2, options: [null, { mistake: "shakes-along-flight" }, { mistake: "equal-shares", work: ["Sunlight shakes in all directions, so what is scattered does too."] }],
       solution: ["Let the sunlight fly toward the north. It shakes the atoms in two directions, east and west or up and down, never along north and south.", "You stand to the east, so the scattered light reaches you flying east. Of the shaking east and west you see nothing, for you look along it.", "What is left is the shaking up and down. It stands across the flight of the sunlight and across your line of sight.", "So the light shakes along one line, across the direction in which the sunlight came."],
       sense: "Turn a polarizing filter toward such a patch of sky, and it gets dark and bright again.",
@@ -1887,13 +1887,13 @@ export const coach: LessonCoach = {
       sense: "Less than the 511 keV that each gets when there are two. A detector can tell the two kinds of positronium apart by that.",
     },
     // Can linked photons send news faster than light?
-    "1u9o5ej": {
+    naqvfn: {
       idea: "linked-photons", level: 2, options: [null, { mistake: "acts-over-there" }, { mistake: "acts-over-there" }],
       solution: ["News means that something over there depends on what I do here. So ask what can be counted over there alone.", "Say my filter stands at some angle from theirs. If my photon passes, theirs passes with sin² of this angle. If mine stops, theirs passes with cos².", "Each of the two happens half the time: ½ sin² + ½ cos² = ½. The angle has gone away.", "So over there one half pass, whatever I do. Only the two lists laid side by side show the link, and one of them must be sent in the ordinary way."],
       sense: "It is as if two people each threw a coin and found later that the coins had always fallen in opposite ways. Strange, but no message.",
     },
     // An atom has spin 3/2 and is in its top state. You tilt the machine by 90°.
-    "1j6z0wx": {
+    "1x0dtq9": {
       idea: "spin-from-halves", level: 1,
       typed: [
         { value: 50, why: "That is the chance of a single half. Here three of them must all stay up.", mistake: "one-way-only", work: ["cos² 45° = 0.5"] },
@@ -1917,7 +1917,7 @@ export const coach: LessonCoach = {
       sense: "Check it at 60°, a little beyond: (3 × 0.25 − 1)/2 = −0.125. The sign has changed, so the zero lies just before 60°.",
     },
     // How can one learn the spin of a state that lives a trillionth of a second?
-    "19wvyqw": {
+    "1sgladt": {
       idea: "hidden-spin", level: 1, options: [{ mistake: "must-be-seen", work: ["Make the picture quickly enough."] }, null, { mistake: "must-be-seen", work: ["What is gone at once cannot be examined."] }],
       solution: ["The state is made along a line by pieces without spin, so you know that m = 0 about this line.", "When it falls apart, each possible spin gives another pattern of directions.", "So repeat it many times and count the pieces at many angles.", "Then see which curve fits. Spin 1 has one gap, spin 2 has two, and so on."],
       sense: "The spins of a great many nuclei and particles are known in just this way.",
@@ -1929,7 +1929,7 @@ export const coach: LessonCoach = {
       sense: "Or two at a time: two halves make 1 or 0. With the third half, 1 gives 3/2 or ½, and 0 gives ½.",
     },
     // A deuteron and a neutron have a total spin of 3/2 and m = ½.
-    "1mauaqk": {
+    "8k11zq": {
       idea: "two-in-one", level: 1,
       typed: [
         { value: 66.67, why: "That is the chance to find the neutron up, with the deuteron at 0.", mistake: "other-share", work: ["(√(2/3))² = 2/3"] },

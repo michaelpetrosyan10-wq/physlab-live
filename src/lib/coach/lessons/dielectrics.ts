@@ -1886,7 +1886,7 @@ export const coach: LessonCoach = {
       sense: "If P is 3 on the left and 5 on the right, the box is left with 3 − 5 = −2.",
     },
     // A field line in air hits a flat piece of glass at a slant. How does it go on inside?
-    oky4oc: {
+    z7nf9u: {
       idea: "field-at-a-face", level: 2, options: [null, { mistake: "bends-like-light" }, { mistake: "whole-field-shrinks" }],
       solution: ["Cut the field into two parts, one straight through the surface and one along it.", "The part straight through meets the layer of charge on the face, and gets κ times weaker.", "The part along the surface meets no layer. It stays as it was.", "So inside, the part along the surface weighs more than before, and the line leans over toward the surface."],
       sense: "With κ = 7, 700 through and 100 along become 100 and 100. The lean grows from 8 to 45 degrees.",

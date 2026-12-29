@@ -1285,7 +1285,7 @@ const ideas: Idea[] = [
       points: ["The field of the wave lies across the way it comes", "It pushes the electrons in the rod only if it points along the rod", "Pointing the rod at the station puts it along the way of the wave", "Then the field lies across the rod and drives no current along it"],
       model: "The wave comes from the station, and its electric field lies across that direction. To make a current, the field has to push electrons along the rod. If I point the rod at the station, the field goes across the thin rod and can push nothing along it. If I hold it at a right angle to the direction of the station, along the field, the push goes the full length. Sending works the same way.",
     },
-    step: "A real aerial",
+    step: "A real antenna",
     make: around,
   },
   {
@@ -1417,7 +1417,7 @@ export const coach: LessonCoach = {
       sense: "If the pull changed at once, you could signal with it across the whole sky without delay. In 2017 ripples of gravity and light from the same event arrived within two seconds of each other, after 130 million years on the way.",
     },
     // A signal goes to the Moon, 384,000 km away, and back at 300,000 km/s.
-    "1ci4abq": {
+    "1umipsu": {
       idea: "old-news", level: 1,
       typed: [
         { value: 1.28, why: "That is one way. The signal also has to come back.", mistake: "one-part-only", work: ["384,000 / 300,000 = 1.28 s"] },
@@ -1435,7 +1435,7 @@ export const coach: LessonCoach = {
       sense: "A good reason must rule out the other answers. \"It fades with distance\" is true of every shape, so it rules out nothing.",
     },
     // You stand in line with two small charged balls, one 3 m away and one 9 m away.
-    rpaff9: {
+    "1c413ch": {
       idea: "old-news", level: 2,
       typed: [
         { value: 30, why: "That is how old the news of the far ball is. The news of the near one is not fresh either, it is 10 billionths of a second old. Take the difference.", mistake: "one-part-only", work: ["9 / 0.3 = 30"] },
@@ -1447,7 +1447,7 @@ export const coach: LessonCoach = {
       sense: "20 billionths of a second is two whole cycles of an FM station. So for quick changes it matters a lot.",
     },
     // A friend wants to save work: "Forget the potentials. Take Coulomb's law for the field E ..."
-    nufkqp: {
+    "4zgbq8": {
       idea: "delay-in-potentials", level: 2, options: [{ mistake: "only-late" }, null, { mistake: "when-or-how-strong" }],
       solution: ["The friend's sum has the right moments in it, but it is only the first of the three parts of the law.", "The fields come from slopes of φ and A. One step farther out the news is not only weaker, it is also older. This makes an extra slope.", "A late Coulomb field was made without that. The second and the third part of the law are missing.", "The third part is the one that falls as 1/r. It is the light, and far away it is nearly everything."],
       sense: "Test it on a star. A Coulomb field falls as 1/r², and over light-years nothing at all would be left. Yet you see the star.",
@@ -1459,13 +1459,13 @@ export const coach: LessonCoach = {
       sense: "It has to be so. The old laws were found with charges at rest and steady currents, and there they were right.",
     },
     // Suppose news took no time at all to travel. What would be left of the magnetic field B of the little aerial?
-    r2u6a3: {
+    "k3beg0": {
       idea: "three-pieces", level: 2, options: [{ mistake: "only-late" }, null, { mistake: "wrong-power" }],
       solution: ["B comes from how A = p′/(4πε₀ c² r) changes when you step outward.", "First reason: 1/r gets smaller. This gives p′/r², with a delay or without one.", "Second reason: the news gets older by the step divided by c, so p′ is a little different. This gives p″/(c r).", "Without a delay the news is equally fresh everywhere. The second reason is gone, and only the piece with 1/r² is left."],
       sense: "Look at the c below the line in p″/(c r). If c were endless, this piece would be zero. No delay, no light.",
     },
     // An FM station sends at 100 MHz, so its waves are 3 m long.
-    lwujbd: {
+    "10ohg36": {
       idea: "three-pieces", level: 1,
       typed: [
         { value: 300, why: "That is a whole wavelength. There the wave is already about 40 times as strong as the first piece. Divide by 2π.", mistake: "one-part-only", work: ["3 m = 300 cm"] },

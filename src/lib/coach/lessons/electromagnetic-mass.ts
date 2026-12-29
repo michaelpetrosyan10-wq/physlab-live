@@ -1609,21 +1609,21 @@ export const coach: LessonCoach = {
       options: [{ mistake: "blames-the-sums", work: ["Two results for one mass", "So one of the sums must rest on a false equation"] }, { mistake: "field-is-all", work: ["The field is the whole ball", "Its energy and its mass do not fit", "So energy and mass have nothing to do with each other here"] }, null],
     },
     // A shell got a short kick and has coasted since.
-    "1f588qt": {
+    "13jp28d": {
       idea: "self-push", level: 1,
       solution: ["The push on itself is the strength of the ball times (velocity a moment ago − velocity now). The moment is 2R/c, the time light needs to cross it.", "The kick is long over. So a moment ago the ball had the same velocity as now.", "The difference is zero, and so is the push."],
       sense: "Ride along with the shell: it is at rest, and all sides are alike. There is no direction in which it could push itself.",
       options: [{ mistake: "motion-is-braked", work: ["It moves, so it must be held back"] }, null, { mistake: "news-is-fresh", work: ["The field is there now, as it was during the kick", "So it pushes just as hard"] }],
     },
     // An electron should not act on itself. What is wrong with that?
-    "1je0jwo": {
+    elktva: {
       idea: "push-parts", level: 2,
       solution: ["The push of a charge on itself has several parts, and they all come out of one sum.", "One of them grows without limit as the ball shrinks. That is the infinite mass, and it would be nice to be rid of it.", "But another part does not depend on the size at all. It is the drag on a charge that gives off light.", "Light carries energy away, so this drag must be there. If you cross out the whole push, nothing pays for the light."],
       sense: "A radio mast feels this drag every second. That is why the transmitter needs power.",
       options: [{ mistake: "parts-alike", work: ["The push gives nonsense", "So all of it can go"] }, null, { mistake: "field-is-all", work: ["All mass is field mass", "No push of the field, so no mass"] }],
     },
     // Where does the drag come from in the idea of Wheeler and Feynman?
-    tjo5qr: {
+    "1vpj6yy": {
       idea: "repairs", level: 1,
       solution: ["In this idea a charge never pushes on itself. So every push on it must come from other charges.", "When it is shaken, its light will be taken up by matter somewhere. That matter reacts, half of it ahead of time.", "All these reactions together arrive just at the moment of shaking, and they add up to the right drag."],
       sense: "Light carries energy away, so some drag there must be. If the charge does not make it, only the others are left.",

@@ -1654,7 +1654,7 @@ export const coach: LessonCoach = {
       sense: "Joules times meters, divided by meters to the fourth, is joules for each cubic meter. That is the same as newtons for each square meter, as a stiffness must be.",
     },
     // You measure a new cube crystal and find C_xxyy = 100 and C_xyxy = 40.
-    "1fxhoyp": {
+    "1qszzom": {
       idea: "which-springs", level: 2, options: [{ mistake: "special-as-rule", work: ["For salt the two are equal, so they must be equal here."] }, { mistake: "special-as-rule", work: ["It does not follow the rule for springs, so there are no springs."] }, null],
       solution: ["For forces that act straight between pairs of atoms, the same diagonal springs are behind both numbers, and they come out equal.", "Here they differ by far. So the forces in this crystal are not of that simple kind.", "What makes C_xxyy the larger one? Something that resists a change of volume but not a shear. The free electrons of a metal do that."],
       sense: "Copper has 121 and 75, gold 163 and 42. This crystal would fit into that row.",

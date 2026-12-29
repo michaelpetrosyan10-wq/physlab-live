@@ -1777,7 +1777,7 @@ export const coach: LessonCoach = {
   lesson: "evaporation-and-reactions", mistakes, ideas: [traffic, luckyFew, hotWire, tornApart, roomAndPrice, hill, catalyst, lightAndAtoms].map(toTheEnd),
   questions: {
     // For water, W/(k T) is 17.00 at 20 °C and 16.44 at 30 °C. How many times more vapor?
-    "1cyu37h": {
+    a5p7tp: {
       idea: "lucky-few", level: 1,
       typed: [
         { value: 1.034, why: "You divided the two exponents. But the amounts are e to these powers, and there the difference counts.", mistake: "average-decides", work: ["17.00 / 16.44 = 1.03"] },

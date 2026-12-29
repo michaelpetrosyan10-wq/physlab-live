@@ -1541,7 +1541,7 @@ export const coach: LessonCoach = {
       sense: "The first 5 seconds take away 50 percent, the last 5 only 12.5. The factor is the same each time, not the amount.",
     },
     // A block has a natural rhythm of ω₀ = 5, and its drag is γ = 6.
-    "9su1kh": {
+    "dljpot": {
       idea: "true-rhythm", level: 1,
       typed: [
         { value: 5, why: "That is the rhythm without any drag. Here the drag is strong, and it slows the block.", mistake: "drag-left-out" },

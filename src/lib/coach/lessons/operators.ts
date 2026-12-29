@@ -1706,8 +1706,8 @@ export const coach: LessonCoach = {
       solution: ["For every packet the average momentum changes at the rate of the average force. That law has no exceptions.", "The average force is the force at the middle, if the force hardly changes from one end of the packet to the other.", "The packet of a baseball can be far narrower than an atom, and the hills that it meets are meters wide. So all of it feels the same push.", "Then the middle follows F = m a, and nothing else is there to be seen."],
       sense: "Take an electron near a nucleus instead. Its cloud is as wide as the whole region in which the pull changes, and there F = m a for a point is of no use.",
     },
-    // A quantity A has an operator that can be exchanged with H. What follows?
-    "15il1ij": {
+    // The operator of a quantity A commutes with H, so their order doesn't matter. What follows?
+    "1hjuqs": {
       idea: "order", level: 2, options: [{ mistake: "nothing-exact" }, null, { mistake: "one-case-for-all" }],
       solution: ["The average of A changes at the rate of the average of (i/ħ)(H A − A H).", "If H and A may be exchanged, H A − A H is zero. It is zero for every state, not only for special ones.", "So the average of A never changes. The quantity is conserved."],
       sense: "In words: H goes with waiting. If it makes no difference whether you first wait and then ask, or first ask and then wait, waiting changes nothing about the answer.",

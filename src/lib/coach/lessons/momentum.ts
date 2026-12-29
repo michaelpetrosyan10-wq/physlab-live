@@ -1507,7 +1507,7 @@ export const coach: LessonCoach = {
       sense: "This is the step that gives m v without the third law: twice the mass, half the speed.",
     },
     // An air track is 2 m long. A 1 kg cart and a 3 kg cart start at one place.
-    p53vgg: {
+    "19wpyqk": {
       idea: "pushed-apart", level: 2,
       typed: [
         no("masses-left-out", 1, "The middle is right only for equal carts. The light one is faster and gets farther in the same time.", "2 / 2 = 1 m"),
@@ -1518,7 +1518,7 @@ export const coach: LessonCoach = {
       sense: "The heavy cart has only 0.5 m to go. A small mass gets the long way.",
     },
     // A 1 kg lump at 4 m/s hits a 3 kg lump at rest and they stick.
-    cb5c3q: {
+    vduv4w: {
       idea: "energy-in-crashes", level: 2,
       typed: [
         no("stopped-early", 2, "2 J is what is still in the motion afterward. The question asks for what has left it.", "½ × 4 × 1² = 2 J"),
@@ -1531,7 +1531,7 @@ export const coach: LessonCoach = {
       sense: "Three quarters are gone, and three quarters of the mass was at rest. That is no accident: for a sticky hit on something at rest the two shares are always the same.",
     },
     // A gliding puck hits an identical puck at rest, straight on, and the bounce is perfectly elastic.
-    j72lv9: {
+    "7fnw85": {
       idea: "energy-in-crashes", level: 2, options: [null, { mistake: "stopped-early", work: ["v / 2 each: the momentum fits", "The energy was not checked"] }, { mistake: "lost-direction", work: ["½ m v² fits", "But m v has become −m v"] }],
       solution: ["Two sums must come out as before: m v, as always, and ½ m v², because the bounce is perfect.", "Half and half keeps m v. But 2 × ½ m (½ v)² is only half of the energy.", "Straight back keeps the energy, but the momentum changes from m v to −m v.", "Stop and hand over: 0 + m v and 0 + ½ m v². Both fit."],
       sense: "From the train that has a total of zero, the two come in equally fast and just turn around. Back on the ground, they have swapped velocities.",

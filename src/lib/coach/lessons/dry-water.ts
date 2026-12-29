@@ -1739,7 +1739,7 @@ export const coach: LessonCoach = {
   lesson: "dry-water", mistakes, ideas,
   questions: {
     // How much does water press at a depth of 30 m, on top of the pressure of the air?
-    "112r499": {
+    "1vslr63": {
       idea: "weight-above", level: 1,
       solution: ["Think of an upright column of water, 30 m high, with a bottom of one square meter. It holds 30 cubic meters, so 30,000 kg.", "Each kilogram is pulled down with 10 newtons. So the column weighs 300,000 N.", "All of that stands on one square meter: 300,000 N/m², or 300,000 Pa.", "1 kPa is 1,000 Pa, so it is 300 kPa. The question asks for what comes on top of the air, so the 100 kPa of the air are not added."],
       sense: "Ten meters of water press as much as the whole atmosphere. Thirty meters press three times as much.",
@@ -1787,7 +1787,7 @@ export const coach: LessonCoach = {
       options: [{ mistake: "around-means-turning", work: ["Nothing goes around, so nothing turns"] }, { mistake: "around-means-turning", work: ["It turns only where the river turns"] }, null],
     },
     // Water at 1 m/s, and at 3 m/s in the narrow part. How much lower is the pressure?
-    "16j9i1": {
+    c7azzs: {
       idea: "one-sum", level: 1,
       solution: ["The pipe is level, so the height is the same and drops out. p + ½ ρ v² is the same at both places.", "In the narrow part: ½ × 1,000 × 3² = 4,500 Pa of motion.", "In the wide part: ½ × 1,000 × 1² = 500 Pa of motion.", "The pressure pays for the difference: 4,500 − 500 = 4,000 Pa, or 4 kPa."],
       sense: "It is as much as 40 cm of water. You could read it off with two thin upright tubes and a ruler.",
@@ -1840,7 +1840,7 @@ export const coach: LessonCoach = {
       ],
     },
     // What does someone see who watches the air pass the wing?
-    "1fr9sdb": {
+    "11dd6rs": {
       idea: "bent-stream", level: 3,
       solution: ["Far away only the stream and the circling are left. The circling runs with the stream above the wing, down behind it, and up in front of it.", "So the air that comes in is rising a little, and the air that goes out is sinking a little.", "In between the wing has turned it from rising to sinking. For that it must have pushed the air down.", "The air pushes the wing up with the same force. This is one half of the lift, and the pressure on the great circle gives the other half."],
       sense: "A push up needs a change of the air's motion downward. A change along the stream would give a push along the stream.",

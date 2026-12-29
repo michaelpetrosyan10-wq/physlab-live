@@ -1573,7 +1573,7 @@ const questions: LessonCoach["questions"] = {
     sense: "Melted wax becomes the same wax again when it cools. So its molecules were never broken.",
   },
   // Salt shatters, gold gets flat
-  b97gf7: {
+  "1y33jni": {
     idea: "glue", level: 2,
     options: [{ mistake: "blame-the-bonds" }, { mistake: "from-outside" }, null],
     solution: ["A blow tries to slide layers of atoms past each other, in salt and in gold.", "In salt, plus sits beside minus like the colors of a chessboard. After one step along the row, plus faces plus and minus faces minus.", "Equal charges push each other away, and the crystal splits.", "In gold all atoms are alike, and free electrons hold them together. After a step each atom has neighbors just as good as before.", "So the layers of gold slide on, and it gets flat."],
@@ -1607,14 +1607,14 @@ const questions: LessonCoach["questions"] = {
     sense: "The honeycomb does repeat. What repeats is a pair of atoms and not a single one.",
   },
   // How many mirror lines at least, with third turns?
-  xn5snz: {
+  "89wt0v": {
     idea: "demands", level: 2,
     options: [{ mistake: "one-image-only" }, { mistake: "one-image-only" }, null],
     solution: ["Turn the wallpaper by a third. It looks the same, so where the first mirror line has gone there must be a mirror line too.", "Turn it by another third. That gives a third line.", "After the next third you are back at the first one. So there are at least three."],
     sense: "Try it on a triangle with equal sides. It has just these turns, and three mirror lines, one through each corner.",
   },
   // A cube with points only in floor and top
-  "166euyc": {
+  "1y54nb1": {
     idea: "demands", level: 2,
     options: [null, { mistake: "stuff-not-symmetry" }, { mistake: "stuff-not-symmetry" }],
     solution: ["A cubic crystal has to look the same after a third of a turn about a long diagonal of the cube.", "Hold a die at two opposite corners and turn it by a third. The top becomes a side, and that side becomes the next one.", "So if floor and top have a point in the middle, all side faces must have one too.", "In the drawing they have none. After the turn it looks different, so it is not cubic."],

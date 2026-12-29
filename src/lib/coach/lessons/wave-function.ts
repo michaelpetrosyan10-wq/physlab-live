@@ -1620,7 +1620,7 @@ export const coach: LessonCoach = {
   lesson: "wave-function", mistakes, ideas: [chanceStrip, bendEnergy, arrowTurns, narrowWide, trapLevels, boxLevels, oneLaw, sharedWave],
   questions: {
     // In a state with a definite energy E the change is simply iħ dψ/dt = E ψ.
-    "1wll8so": {
+    "1ye4sln": {
       idea: "bend-energy", level: 2,
       typed: [
         { value: 0.00762, why: "You left out the distance between the points. The heights 0.90, 1.00 and 0.90 are a sharp bend only because the points are so close together.", mistake: "one-part-only", work: ["0.90 + 0.90 − 2.00 = −0.20", "0.0381 × 0.20 = 0.00762"] },
@@ -1638,7 +1638,7 @@ export const coach: LessonCoach = {
       sense: "A free electron with this energy has a wave of 1.4 nm, a few atoms long. That is an ordinary energy for an electron in a solid.",
     },
     // In a hot rod every ripple fades until all is smooth.
-    "1on22x9": {
+    "1tj3hyb": {
       idea: "arrow-turns", level: 1, options: [{ mistake: "outside-cause" }, null, { mistake: "outside-cause" }],
       solution: [
         "Both equations say: the change at a point goes with the bend at that point. For an even ripple the bend is −k² times the height.",
@@ -1649,7 +1649,7 @@ export const coach: LessonCoach = {
       sense: "It must be so. If the arrows got shorter, the chances would no longer add up to 1, and the electron would slowly vanish.",
     },
     // At some place |ψ|² is 0.3 for each nanometer.
-    "1cqlilt": {
+    vvzgqm: {
       idea: "chance-strip", level: 1,
       typed: [
         { value: 30, why: "0.3 is the chance for a strip as wide as a whole nanometer. This one is 0.02 nm wide, fifty times thinner.", mistake: "height-is-chance", work: ["0.3 is 30 percent"] },
@@ -1673,7 +1673,7 @@ export const coach: LessonCoach = {
       sense: "That is a million kilometers in an hour. And yet it is slow next to the electrons in atoms, which move at about 2,000 km/s.",
     },
     // You want to describe a particle that is almost surely in a strip a thousandth of a nanometer wide.
-    "1s5koun": {
+    g9yzd7: {
       idea: "chance-strip", level: 2, options: [{ mistake: "height-is-chance", work: ["The chance is about 1, so |ψ|² is about 1."] }, { mistake: "one-part-only", work: ["A particle at one place is a spike, and a spike is endlessly high."] }, null],
       solution: ["Height × width is the chance, and the chance here is about 1.", "The width is 0.001 nm. So height × 0.001 = 1.", "The height is 1 / 0.001 = 1,000 for each nanometer."],
       sense: "A height far above 1 is fine, because it is a chance for each nanometer and not a chance. Halve the strip, and the height doubles.",

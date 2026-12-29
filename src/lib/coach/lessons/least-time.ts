@@ -1532,13 +1532,13 @@ export const coach: LessonCoach = {
       sense: "The wet patch moves away as you drive toward it, because the light must come in nearly flat to be turned.",
     },
     // A hall has a ceiling shaped like an ellipse.
-    "586opd": {
+    "1jb35oe": {
       idea: "equal-times", level: 2, options: [{ mistake: "only-the-least" }, { mistake: "surface-adds" }, null],
       solution: ["The whisper goes out in all directions. Most of it hits the ceiling, at very many different spots.", "For an ellipse the way from one special point to the ceiling and on to the other special point is always equally long.", "So all these parts arrive at your friend at the same moment and add up.", "A few steps to the side the ways differ in length. There the parts arrive one after the other, and the whisper is lost."],
       sense: "It is the pencil on the string: wherever the pencil is, the string keeps its length.",
     },
     // A lamp hangs above a mirror.
-    bh6ch1: {
+    "1lf41ii": {
       idea: "flat-among-neighbors", level: 3, options: [null, { mistake: "all-alike" }, { mistake: "only-the-least" }],
       solution: ["Do not compare the way over the mirror with the straight way. Compare it with its own neighbors.", "Move the bounce point a little. The way in gets longer and the way out shorter, or the other way around, by equal amounts. The time hardly changes.", "So this way is flat among its neighbors, and that is all light needs.", "The straight way is flat as well. There are two such ways, so you see the lamp twice."],
       sense: "With two mirrors you can see it three times and more. Each picture belongs to one flat way.",
@@ -1550,7 +1550,7 @@ export const coach: LessonCoach = {
       sense: "Sound does it at every door, because a door is about as wide as its waves are long.",
     },
     // Ten neighboring paths each give an arrow of length 1.
-    "1e0146w": {
+    "1vuajdp": {
       idea: "adding-arrows", level: 1,
       typed: [
         { value: 10, why: "10 is the length of the total arrow, and also what you get by adding ten chances. But the chance goes with the square of the total.", mistake: "added-chances", work: ["10 paths, 10 times the chance"] },

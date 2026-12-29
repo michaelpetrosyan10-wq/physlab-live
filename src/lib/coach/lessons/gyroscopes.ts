@@ -1250,11 +1250,11 @@ export const coach: LessonCoach = {
       ["The wheel lies flat, so its axle is upright. The arrow lies along the axle, and only up or down is left.", "Curl the fingers of your right hand counterclockwise, as you see it from above.", "The thumb points up, toward you."],
       "A screw turned counterclockwise comes out toward you. The arrow points the same way."),
     // A wheel spins with its arrow pointing east. You add an equal spin about an upright line.
-    "1ijwb9o": q("spin-arrow", 2, [null, by("arrows-as-numbers", "Two spins, so two lines"), by("arrows-as-numbers", "Spin and spin make more spin")],
+    u4g91q: q("spin-arrow", 2, [null, by("arrows-as-numbers", "Two spins, so two lines"), by("arrows-as-numbers", "Spin and spin make more spin")],
       ["Each of the two spins is an arrow, one pointing east and one pointing up, equally long.", "Spins add as arrows. Tip to tail they make the two equal sides of a right triangle.", "The sum slants halfway between east and up, at 45 degrees. That is the one line about which the wheel turns.", "Its length is √(1² + 1²) = 1.41 times each of the two."],
       "Points on that line are at rest: one spin carries them forward just as fast as the other carries them back."),
     // A lever ends 3 m east of its pivot. 2 N toward the east, 5 N toward the north.
-    j2i9zx: n("twist-arrow", 1, [
+    ra9zya: n("twist-arrow", 1, [
       miss(6, "You took the part toward the east. It runs along the lever, straight away from the pivot, and turns nothing.", "wrong-part", "3 × 2 = 6 N·m"),
       miss(21, "You added both parts of the push. Only the one square to the lever can turn it.", "arrows-as-numbers", "2 + 5 = 7 N", "3 × 7 = 21 N·m"),
       miss(16.2, "That is the lever times the whole push. The part along the lever has to be left out.", "wrong-part", "√(2² + 5²) = 5.39 N", "3 × 5.39 = 16.2 N·m"),
@@ -1274,7 +1274,7 @@ export const coach: LessonCoach = {
       ["The spin arrow of the Earth points along its axis, from the South Pole to the North Pole.", "A cross product is zero when its two arrows lie along one line. So look for the place where north runs parallel to the axis.", "That is at the equator. There the axis lies level under the sky and points due north. So someone who flies north moves parallel to it.", "The farther north you go, the more the path tips over against the axis. Near the pole they are square, and the force is full."],
       "With the latitude λ the size is 2 m v ω sin λ, and the sine of zero is zero."),
     // The wheel turns counterclockwise as seen from above. You flip it over. How do you turn?
-    "1ql2iuw": q("arrow-is-kept", 2, [null, by("arrow-not-change", "The wheel turns clockwise now, and it takes you along."), by("who-twists-whom", "I turned the wheel, and not myself.")],
+    "147dc2g": q("arrow-is-kept", 2, [null, by("arrow-not-change", "The wheel turns clockwise now, and it takes you along."), by("who-twists-whom", "I turned the wheel, and not myself.")],
       ["Before, all of the upright angular momentum is in the wheel. Counterclockwise from above means up: +L.", "The chair turns freely, so nothing from outside changes this total.", "After the flip the wheel has −L. You and the chair must have the rest: +L − (−L) = +2L.", "Plus means up, and up means counterclockwise."],
       "Flip the wheel back, and you stop. If you had turned clockwise, the sum could not come out."),
     // What would happen to the leaning top if it were not spinning?
@@ -1305,7 +1305,7 @@ export const coach: LessonCoach = {
     ], ["The axis swings around evenly, a full circle of 360 degrees in 26,000 years.", "Each degree takes the same time, one part in 360: 26,000 / 360 = 72.2 years."],
     "About one lifetime for a single degree. Nobody sees it happen, but old star maps show it."),
     // A box has edges of 30, 20 and 5 cm. About which line does it tumble?
-    "18o3vjj": q("special-axes", 1, [by("extreme-tumbles", "Long and thin looks shaky."), null, by("extreme-tumbles", "Wide and flat looks shaky.")],
+    "1pcufpt": q("special-axes", 1, [by("extreme-tumbles", "Long and thin looks shaky."), null, by("extreme-tumbles", "Wide and flat looks shaky.")],
       ["The special axes of a box run along its edges. The moment of inertia about one edge comes from how far the mass reaches out along the other two.", "About the 30 cm edge it reaches out by 20 and 5, which is the least. About the 5 cm edge it is 30 and 20, the most. About the 20 cm edge it is 30 and 5, in between.", "About the largest and the smallest moment a slip only runs in a small loop. About the middle one it grows, and the box turns over."],
       "The middle edge always has the middle moment. You can try it with a book and a rubber band."),
     // A wheel sits crooked on its shaft, but its center of mass is exactly on the shaft.

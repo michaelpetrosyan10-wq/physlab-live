@@ -1376,7 +1376,7 @@ export const coach: LessonCoach = {
       sense: "The astronaut is 40 times as heavy, so the way is 40 times shorter.",
     },
     // A merry-go-round turns at ω = 0.5 radians per second.
-    nf4cro: {
+    "43dvn3": {
       idea: "speed-and-angle", level: 1,
       typed: [
         { value: 0.5, why: "0.5 is the turning speed in radians per second. In meters per second it depends on how far out the horse is.", mistake: "turning-for-speed", work: ["v = ω = 0.5"] },
@@ -1464,7 +1464,7 @@ export const coach: LessonCoach = {
       sense: "Good skaters reach five turns a second and more, so 3 is quite normal.",
     },
     // The skater spins faster with arms in. Does their energy of movement change?
-    "1tysxmy": {
+    xocmx0: {
       idea: "spin-change", level: 3, options: [null, { mistake: "wrong-thing-stays" }, { mistake: "one-part-only", work: ["½ I ω² has I in it, and I gets smaller."] }],
       solution: ["The energy of turning is ½ I ω². That is the same as ½ × (I ω) × ω.", "I ω cannot change, because nothing outside twists the skater. But ω becomes three times as large.", "So the energy becomes three times as large too.", "It comes from the arms. They pull inward, the weights really move inward, and a force along a way is work."],
       sense: "Try it on a swivel chair with a heavy book in each hand. You feel clearly that pulling the books in takes strength while you turn.",

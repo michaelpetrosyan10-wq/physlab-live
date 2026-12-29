@@ -1338,7 +1338,7 @@ export const coach: LessonCoach = {
       sense: "It is the same as on a swivel chair with a spinning wheel in your hands: turn the wheel over, and you begin to turn, though nobody has touched you.",
     },
     // At its strongest, a cubic meter of nickel is a magnet of strength 5.1 × 10⁵ A·m².
-    "10foltw": {
+    "pxhbj3": {
       idea: "count-spins", level: 2,
       typed: [
         { value: 0.6, why: "That is for one atom. The question is about 100 of them.", mistake: "stopped-early", work: ["5.6 × 10⁻²⁴ / (9.3 × 10⁻²⁴) = 0.6"] },
@@ -1356,7 +1356,7 @@ export const coach: LessonCoach = {
       sense: "It would come out opposite only if one of the two atoms treated the wanderer differently. But both are iron.",
     },
     // In some metal I times D is 0.8. Turning over a few spins does not pay. Could it pay to turn over very many at once?
-    dmlvv9: {
+    "1rbp3r0": {
       idea: "does-it-pay", level: 2, options: [{ mistake: "many-help", work: ["More spins turned, more pairs saved.", "So at some number it must pay."] }, { mistake: "many-help" }, null],
       solution: ["Write down both sides for n electrons: the gain is I n², the cost is n²/D.", "Divide the gain by the cost. The n² drops out, and I × D = 0.8 is left.", "So for every number of electrons only 0.8 of the cost comes back, as long as D stays the same. It never pays."],
       sense: "Try it: with 10 times as many electrons the gain is 100 times as large, and so is the cost.",

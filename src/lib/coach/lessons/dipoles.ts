@@ -1791,7 +1791,7 @@ export const coach: LessonCoach = {
       sense: "A single charge would still have 20 units there. The pair has less, because from farther away its two halves cancel better.",
     },
     // The dipole moment of water is 6.2 × 10⁻³⁰ coulomb meters.
-    vs6w6x: {
+    "1we7mwx": {
       idea: "dipole-moment", level: 2,
       typed: [
         { value: 3.875, why: "The digits are right. But 10⁻³⁰ / 10⁻¹⁹ is 10⁻¹¹ m, and one of those is 10 picometers.", mistake: "powers-of-ten", work: ["6.2 / 1.6 = 3.875"] },
@@ -1820,7 +1820,7 @@ export const coach: LessonCoach = {
       sense: "Think of a photo that is made larger. All lengths grow alike, and the picture shows the same thing.",
     },
     // Some charged pieces of metal stand around in empty space.
-    ukrw0y: {
+    b5zvey: {
       idea: "average-rule", level: 2, options: [{ mistake: "empty-has-no-rule" }, null, { mistake: "empty-has-no-rule" }],
       solution: ["Take any spot between the pieces and draw a small ball around it. There is no charge in it.", "So as much field goes out through its skin as comes in, and the voltage in the middle is the average over the skin.", "An average lies between the highest and the lowest value. So the middle can never be higher than everything around it."],
       sense: "Between two equal minus charges there does seem to be a peak. But it is one only along the line that joins them. Sideways the voltage rises.",

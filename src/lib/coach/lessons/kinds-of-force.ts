@@ -1567,7 +1567,7 @@ export const coach: LessonCoach = {
       sense: "Work out the two forces first, 60 and 80, and add those: √(60² + 80²) = 100. The same.",
     },
     // The field between the plates is made twice as strong, and the electrons come twice as fast.
-    "1wpkmah": {
+    "997skk": {
       idea: "beam", level: 2,
       typed: [
         { value: 3.5, why: "You let the two changes cancel. They would if the time came in only once. But the distance aside goes with t², so half the time makes a quarter.", mistake: "forgot-the-square", work: ["3.5 × 2 / 2 = 3.5 mm"] },

@@ -77,7 +77,7 @@ export const IDEAS: [slug: string, start: string, from?: string][][] = [
   [["modes", "Why can't a string vibrate"], ["modes", "What do a guitar string"]],
   [["modes", "You pluck a string, then touch"], ["harmonics", "You pluck a string at one third", "harmonics"], ["harmonics", "Where should you pluck", "harmonics"]],
   // Light and waves
-  [["what-physics-is-about", "A wireless router shakes"], ["electromagnetic-radiation", "A radio station sends 100 million"], ["waves-in-space", "An aerial shakes charges at 150"]],
+  [["what-physics-is-about", "A wireless router shakes"], ["electromagnetic-radiation", "A radio station sends 100 million"], ["waves-in-space", "An antenna shakes charges at 150"]],
   [["electromagnetic-radiation", "At 10 km from a radio mast"], ["waves-in-space", "Close to a transmitter"]],
   [["electromagnetic-radiation", "What makes a charge give off"], ["moving-charges", "A charge moves in a straight line"]],
   [["electromagnetic-radiation", "When you look at the Andromeda"], ["moving-charges", "The Sun is 8 light-minutes"], ["moving-charges", "A signal goes to the Moon"]],

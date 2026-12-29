@@ -1673,7 +1673,7 @@ export const coach: LessonCoach = {
       sense: "It is the same rule that makes the sky blue. Blue has about 1.5 times the frequency of red, and 1.5 to the fourth power is about 5.",
     },
     // For those who went deeper: a short rod on a car
-    "9625o9": {
+    "9qkiis": {
       idea: "shaking-shines", level: 3,
       typed: [
         { value: 8, why: "A tenth of the length gives a tenth of the field. But resistance belongs to power, and that goes as the square of the field.", mistake: "field-for-brightness", work: ["80/10 = 8 ohms"] },
@@ -1695,7 +1695,7 @@ export const coach: LessonCoach = {
       sense: "With waves of 600 nm there are 8 million crests in it.",
     },
     // Take 100 equal atoms. Someone makes them all shine in step toward you.
-    kdftzt: {
+    "5l5f9m": {
       idea: "crowd-or-choir", level: 2, options: [{ mistake: "lamps-just-add", work: ["100 atoms before, 100 atoms now"] }, null, { mistake: "next-door", work: ["100² = 10,000, compared with one atom"] }],
       solution: ["At random the brightnesses add: 100 atoms give 100 times one atom.", "In step the waves add first. 100 waves of height 1 make one of height 100, and squared that is 10,000 times one atom.", "The question compares these two: 10,000/100 = 100 times as bright."],
       sense: "In other directions the waves are out of step and it is darker, so no energy comes from nothing.",
@@ -1707,7 +1707,7 @@ export const coach: LessonCoach = {
       sense: "A block of clear ice holds far more molecules than the same volume of air, and you can look right through it.",
     },
     // Before we put it together: a friend says that air is simply a blue gas, like very thin blue ink.
-    "1pzl7hj": {
+    m12i0t: {
       idea: "colors-of-the-sky", level: 2, options: [{ mistake: "next-door", work: ["This is so with thin ink, too."] }, { mistake: "next-door", work: ["This speaks against the mirror of the sea, not against ink."] }, null],
       solution: ["Take the ink seriously. It lets blue through and swallows the rest. Then more of it must make the light bluer.", "The light of the setting Sun has crossed the most air of all. If air were ink, that Sun would be the bluest.", "It is red. So the air does not let blue pass best. It turns blue aside, out of the beam.", "The other two facts would be the same for ink and for scattering, so they cannot decide."],
       sense: "A good test is a fact that would have to be different if the story were true.",

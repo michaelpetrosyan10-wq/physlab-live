@@ -1522,7 +1522,7 @@ export const coach: LessonCoach = {
       sense: "Television cables have 75 Ω. Between the two extremes, a very narrow and a very wide tube, real cables stay between about 30 and 100 Ω.",
     },
     // Old flat aerial leads are made for 300 Ω. Someone joins one straight to a 75 Ω cable.
-    y2yhd3: {
+    w503ky: {
       idea: "echo", level: 2,
       typed: [
         { value: 60, why: "That is the share of the voltage. The energy goes with its square.", mistake: "left-out-squares", work: ["225/375 = 0.6"] },
@@ -1540,7 +1540,7 @@ export const coach: LessonCoach = {
       sense: "A resistance would double with the length and heat up. This number does neither.",
     },
     // A pipe passes only waves shorter than twice its width. What is the longest wave for a pipe 5 cm wide?
-    jee1g: {
+    z030p9: {
       idea: "fits-across", level: 1,
       typed: [
         { value: 5, why: "You fitted the whole wave between the walls. Half a wave is enough to be zero at both.", mistake: "half-or-whole", work: ["λ = a = 5 cm"] },
@@ -1551,7 +1551,7 @@ export const coach: LessonCoach = {
       sense: "10 cm belong to 3 GHz. The 12 cm waves of a microwave oven would not get in.",
     },
     // Far below its limit, a pipe weakens the field 23 times for each width you go in.
-    ebw46s: {
+    "10b4c33": {
       idea: "fades", level: 1,
       typed: [
         { value: 46, why: "You added. But the second width does the same to what is left as the first one did to the whole: it divides by 23 once more.", mistake: "even-steps", work: ["2 × 23 = 46"] },
@@ -1568,7 +1568,7 @@ export const coach: LessonCoach = {
       sense: "FM waves are 3 m long and fit, and they really do get in farther. That speaks for the fit and against damp air or strength.",
     },
     // At a certain frequency the signal in a pipe goes at 0.8 of the speed of light.
-    "18zaep1": {
+    "1guyebo": {
       idea: "two-speeds", level: 1,
       typed: [
         { value: 0.8, why: "That is the signal again. The crests have their own speed, and in a pipe it is above c.", mistake: "crests-or-signal", work: ["Signal and crests both at 0.8 c"] },
@@ -1586,7 +1586,7 @@ export const coach: LessonCoach = {
       sense: "The spot of a lamp that sweeps over a far wall can also outrun light. Nobody on the wall can send anything with it to a neighbor.",
     },
     // Waves of 4 cm run in a pipe that is 4 cm wide. What angle do the zigzag waves make with the pipe?
-    "15pvrvm": {
+    df7u: {
       idea: "two-speeds", level: 2,
       typed: [
         { value: 90, why: "You took λ/a, which is 1 here. Neighboring images send opposite waves, so half a wave of extra way is enough.", mistake: "half-or-whole", work: ["sin θ = 4/4 = 1", "θ = 90°"] },

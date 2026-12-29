@@ -1325,7 +1325,7 @@ export const coach: LessonCoach = {
       sense: "This is the most that iron's own atoms can do. It is why electromagnets with iron get hard to push much beyond 2 teslas.",
     },
     // Now let the magnetization be uneven. In a block it points upward everywhere, but it is strong on the left side and weaker on the right.
-    "1iz867z": {
+    "68jgaz": {
       idea: "leftover-current", level: 1, options: [{ mistake: "always-cancel" }, null, { mistake: "lost-direction", work: ["M is strong on the left and weak on the right.", "So something flows from left to right and out."] }],
       solution: ["Look at the wall between two neighbors. On it the left atom's current runs one way, and the right atom's current the other way.", "If both are equally strong, nothing is left. Here the left one is a little stronger, so a little is left over.", "This happens at every wall, so a current runs through the inside. On each square meter it is as large as M changes in each meter sideways."],
       sense: "Take the extreme case: M drops to nothing at once. Then all of the current is left, and that is the skin current of a magnet.",
@@ -1392,7 +1392,7 @@ export const coach: LessonCoach = {
       sense: "Pull the pieces far apart, and the lines do spread out. Then the field between them gets weak.",
     },
     // Could the neighbors talk by plain magnetic forces, with λ = ⅓?
-    xemni: {
+    "1myf44b": {
       idea: "hole-and-push", level: 2,
       typed: [
         { value: 0.491, why: "That is for one Bohr magneton. An iron atom has 2.2 of them.", mistake: "one-part-only", work: ["0.73 × 0.672 = 0.491 K"] },

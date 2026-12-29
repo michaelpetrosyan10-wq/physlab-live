@@ -1244,7 +1244,7 @@ export const coach: LessonCoach = {
   lesson: "dense-materials", mistakes, ideas,
   questions: {
     // Glass lets no current through from a battery. Yet light makes a current in it.
-    kjyttw: {
+    txn272: {
       idea: "shaking-charge", level: 1, options: [null, { mistake: "charges-must-travel" }, { mistake: "light-is-stuff" }],
       solution: ["A current is charge that moves. Nobody asks whether it comes back.", "The electrons in glass are tied to their atoms, but the ties give way a little. A field can shift them.", "A battery shifts them once. After that they stand still, and the current is zero.", "Light pushes them one way and then the other, hundreds of million million times a second. They never come to rest, so there is a current all the time, back and forth."],
       sense: "In sunlight tens of amperes go to and fro through every square millimeter of a window pane, more than in the wire of a lamp. But each electron moves by far less than the width of an atom.",
@@ -1286,7 +1286,7 @@ export const coach: LessonCoach = {
       sense: "A little more than water, 1.333, as it should be, for the juice is denser. Pure sugar would be about 1.56.",
     },
     // A clear plastic with n₂ of one millionth, 600 nm.
-    "1novhiy": {
+    "38hd71": {
       idea: "fading", level: 1,
       typed: [
         { value: 9.549, why: "That is the depth for the field. Brightness is the field squared, so it is down to 37 percent already at half that depth.", mistake: "field-for-brightness", work: ["6 × 10⁻⁵ ÷ (2 π × 10⁻⁶) = 9.55 cm"] },
@@ -1298,7 +1298,7 @@ export const coach: LessonCoach = {
       sense: "That is 80,000 wavelengths. Each one takes only a hundred-thousandth, and still it adds up within the width of a hand.",
     },
     // A thin gas takes out narrow dark lines, the liquid broad bands somewhere else.
-    s0s347: {
+    "18wtr8g": {
       idea: "softer-spring", level: 1, options: [{ mistake: "standing-cause" }, { mistake: "standing-cause" }, null],
       solution: ["In the thin gas each atom is alone. It has one spring, one rhythm, and takes out one narrow line.", "In the liquid the neighbors shake along and push each electron farther the way it already goes. That acts like a softer spring, so the rhythm gets slower. The line moves.", "No two atoms have quite the same neighbors, and they change all the time. Each one is shifted a little differently, and the many lines melt into a broad band."],
       sense: "Boil the liquid, and the narrow lines come back at their old places. So the atoms themselves have not changed, only their company.",
@@ -1334,7 +1334,7 @@ export const coach: LessonCoach = {
       sense: "It explains why a coat of silver a ten-thousandth of a millimeter thick is enough for a good mirror, and why glass, which has no free electrons, sends back only 4 percent.",
     },
     // The edge at 9 √N hertz for the high air at noon.
-    "175rmga": {
+    "1glvioj": {
       idea: "plasma-edge", level: 1,
       typed: [
         { value: 9000000, why: "That is in hertz. The box asks for millions of hertz.", mistake: "size-lost", work: ["9 × 10⁶ hertz"] },

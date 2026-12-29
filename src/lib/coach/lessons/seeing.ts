@@ -1853,7 +1853,7 @@ export const coach: LessonCoach = {
       sense: "It has to be more than 12, because its dark neighbor holds it back less.",
     },
     // A hungry frog sits among fresh flies that are dead and lie perfectly still.
-    "125ktmt": {
+    socx4s: {
       idea: "cells-ask", level: 1, options: [null, { mistake: "eye-is-camera", work: ["The flies are in front of its eyes, so it sees them."] }, { mistake: "eye-is-camera", work: ["It sees them and can tell that they are dead."] }],
       solution: ["The frog's eye does not send a picture. It sends answers to a few questions.", "The answer that means food comes from fibers that ask: is there something small and dark that moves?", "The flies are small and dark, but they do not move. So these fibers stay silent.", "The brain never hears of any food, and the frog does nothing."],
       sense: "Pull one of the flies along on a thread, and it is snapped up at once. So the frog is hungry, and the fly is good. Only the movement was missing.",

@@ -1680,14 +1680,14 @@ export const coach: LessonCoach = {
       ],
       sense: "Three states with one spin, up, none and down along the field: this is just how a spin one behaves.",
     },
-    // Why can we hear hydrogen in the galaxy although each atom takes millions of years to send its wave?
-    "1cishny": {
+    // Why can we hear the hydrogen in the galaxy when each atom takes millions of years to send its wave?
+    s0a1j9: {
       idea: "many-atoms", level: 1, options: [null, { mistake: "must-be-hurried" }, { mistake: "must-be-hurried" }],
       solution: ["11 million years is the average for one atom. Some send earlier and some later, and nobody knows which one is next.", "As much hydrogen as the Sun has mass holds more than 10⁵⁷ atoms, and three quarters of them can send.", "Divide by 3.5 × 10¹⁴ seconds, and more than 10⁴² photons leave in every second.", "So nothing has to hurry the atoms. There are enough of them."],
       sense: "Most of the waves that we hear tonight left long ago, before there were radio telescopes. What we do here cannot have made them send.",
     },
     // A gas cloud is heard at 1 megahertz below 1,420 megahertz.
-    wluthr: {
+    "156vl9j": {
       idea: "shift-speed", level: 1,
       typed: [
         { value: 300, why: "You compared the shift with 1,000 megahertz. The line is at 1,420.", mistake: "unit-slip", work: ["300,000 / 1,000 = 300"] },

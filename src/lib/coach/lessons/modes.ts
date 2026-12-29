@@ -1725,7 +1725,7 @@ export const coach: LessonCoach = {
       ],
     },
     // A pipe closed at one end, lowest mode 170 Hz: what is the next one?
-    "1la2u5d": {
+    wcna4u: {
       idea: "quarter-waves", level: 1,
       solution: ["The closed end is a still place. At the open end the air swings the most.", "So the pipe holds an odd number of quarter waves: 1, 3, 5.", "The lowest mode holds 1, and the next one 3.", "The wave is three times shorter, so it is at 3 × 170 = 510 Hz."],
       sense: "At 340 Hz two quarter waves would fit, and then the open end would be a still place.",

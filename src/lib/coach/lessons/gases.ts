@@ -1434,7 +1434,7 @@ export const coach: LessonCoach = {
       sense: "At room temperature the real molecule has less than that inside, because most of its shaking is asleep. The question takes the rule at its word.",
     },
     // A helium atom and a big, wobbling molecule of gasoline vapor fly in the same warm air.
-    jkap3y: {
+    "1cu52z9": {
       idea: "same-energy", level: 1, options: [{ mistake: "one-of-two" }, { mistake: "one-of-two" }, null],
       solution: ["Both are bumped by the same air, so both have the same temperature.", "For the flight of a molecule as a whole, temperature means (3/2) k T, large or small.", "The heavy one is slower and the light one is faster, just so much that ½ m v² comes out the same.", "The gasoline molecule has more energy in all, but the extra is in its turning and shaking."],
       sense: "Read the question to its end: it asks about flying along, and not about all the energy.",

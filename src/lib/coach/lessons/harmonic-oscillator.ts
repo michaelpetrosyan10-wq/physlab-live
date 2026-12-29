@@ -1073,7 +1073,7 @@ export const coach: LessonCoach = {
     ] as Parameters<typeof n>[2], ["Only the ratio of the two paces matters: r = 2, and r² = 4.", "Compared with a very slow push the swing is 1/(1 − 4) = −1/3 times as large.", "3 cm × 1/3 = 1 cm. The minus sign says that it moves against the push."],
     "Just above its own pace it would still swing far. But at twice its own pace it can no longer follow, so less than 3 cm is right."),
     // Pushing exactly at ω₀ gives an endless swing. What do you expect with a real block?
-    lvocsk: q("own-pace", 2, [by("rule-out-of-place", "At ω = ω₀ the formula gives infinity."), by("rule-out-of-place", "Dividing by zero is not allowed, so nothing happens."), null],
+    d2ggvq: q("own-pace", 2, [by("rule-out-of-place", "At ω = ω₀ the formula gives infinity."), by("rule-out-of-place", "Dividing by zero is not allowed, so nothing happens."), null],
       ["The formula was found for a steady swing at the pace of the push. At exactly ω₀ there is no such swing, and that is all the zero below the line says.", "So begin from rest. Each push goes along with the motion and adds the same small amount: the size is F t/(2 m ω₀).", "It grows with every push, and in our formula nothing ends it.", "In a real block rubbing takes away more, the larger the swing, until it balances the pushes. Or the spring is stretched so far that it breaks."],
       "On a playground a small push in every swing takes a child up high, but never in one go."),
   },
